@@ -72,6 +72,8 @@ export interface ExpressRenderState {
   engine?: string;
   renderId?: string;
   error?: string;
+  /** img2img = from the 3D scene; text2img = fallback when the scene could not be captured */
+  mode?: "img2img" | "text2img";
 }
 
 /** Persisted in localStorage["modulca-express-job"] (Express-owned key). */

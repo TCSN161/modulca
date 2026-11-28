@@ -32,6 +32,8 @@ export interface ExpressStrings {
   openPresentation: string;
   editInWizard: string;
   retryRenders: string;
+  /** shown next to a render made from text only (no 3D scene / no WebGL) */
+  textOnly: string;
   estimate: string;
   modules: string;
   products: string;
@@ -89,6 +91,7 @@ const ro: ExpressStrings = {
   openPresentation: "Deschide prezentarea / PDF",
   editInWizard: "Editează în asistent",
   retryRenders: "Reîncearcă randările",
+  textOnly: "fără scena 3D (doar text)",
   estimate: "Estimare",
   modules: "module",
   products: "produse",
@@ -146,6 +149,7 @@ const en: ExpressStrings = {
   openPresentation: "Open presentation / PDF",
   editInWizard: "Edit in the wizard",
   retryRenders: "Retry renders",
+  textOnly: "without the 3D scene (text only)",
   estimate: "Estimate",
   modules: "modules",
   products: "products",
@@ -203,6 +207,7 @@ const nl: ExpressStrings = {
   openPresentation: "Presentatie / PDF openen",
   editInWizard: "Bewerken in de wizard",
   retryRenders: "Renders opnieuw proberen",
+  textOnly: "zonder 3D-scène (alleen tekst)",
   estimate: "Schatting",
   modules: "modules",
   products: "producten",

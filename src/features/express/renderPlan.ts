@@ -4,7 +4,7 @@
  * → null → the server img2img chain (cloudflare-klein first). No `tier` field:
  * the server derives it from the session (SEC-02).
  */
-import { buildViewPrompt } from "@/features/design/components/render/viewPrompt";
+import { buildViewPrompt, summarizeModules } from "@/features/design/components/render/viewPrompt";
 import { buildImg2ImgBody, sanitizePrompt, type Img2ImgBody } from "@/features/design/components/render/renderRequest";
 import type { ExpressRenderView } from "./types";
 
@@ -53,4 +53,47 @@ export function buildExpressRenderBody(
     controlImage: capture.controlImage ?? null,
     maxCostUsd: ctx.maxCostUsd,
   });
+}
+
+/**
+ * Text → image body (no baseImage): used when the 3D scene cannot be captured
+ * (no WebGL context, e.g. a Linux Chrome without GPU). POST /api/ai-render with
+ * no baseImage runs the text2img chain. The prompt describes the picture
+ * itself: the img2img "turn this 3D view into…" sentence means nothing here.
+ */
+export interface Txt2ImgBody {
+  prompt: string;
+  width: number;
+  height: number;
+  seed: string;
+  engine: null;
+  maxCostUsd: number;
+}
+
+export type ExpressRenderBody = Img2ImgBody | Txt2ImgBody;
+
+export function buildExpressTextPrompt(view: ExpressRenderView, ctx: RenderPlanContext): string {
+  const n = ctx.moduleLabels.length;
+  const house = `a single-storey modular house (${n} module${n === 1 ? "" : "s"}: ${summarizeModules(ctx.moduleLabels)})`;
+  const room = (ctx.interiorRoomLabel || "living room").toLowerCase();
+  const sentence =
+    view === "exterior"
+      ? `Eye-level exterior photograph of ${house}, flat roof, large windows, garden around it.`
+      : view === "overview"
+        ? `Aerial three-quarter view of ${house} on its plot, flat roof, garden around it.`
+        : `Interior photograph of the ${room} of a modular house, furnished, wide angle.`;
+  return sanitizePrompt(
+    `${sentence} ${ctx.styleName} design style, ${LIGHTING[view]} lighting, photorealistic, architectural photography`,
+    true,
+  );
+}
+
+export function buildExpressTextBody(view: ExpressRenderView, ctx: RenderPlanContext): Txt2ImgBody {
+  return {
+    prompt: buildExpressTextPrompt(view, ctx),
+    ...EXPRESS_RENDER_SIZE,
+    seed: `${ctx.seedBase}-${view}`,
+    engine: null,
+    maxCostUsd: ctx.maxCostUsd,
+  };
 }

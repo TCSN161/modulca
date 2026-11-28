@@ -8,13 +8,14 @@
 import type { GeneratedDesign, WizardInput } from "@/features/wizard/types";
 import type { SavedRender } from "@/features/design/store";
 import type { SelectedProduct } from "@/features/design/productSelection";
-import type { Img2ImgBody } from "@/features/design/components/render/renderRequest";
 import type { LatLng } from "@/features/land/store";
 import { PRESET_FOCAL_MM } from "@/features/design/components/render/cameraPresets";
 import { briefToWizardInput } from "./briefToWizardInput";
 import { COUNTY_CENTROIDS, squarePlot } from "./countyCentroids";
 import { pickProducts, type PickableProduct } from "./pickProducts";
-import { buildExpressPrompt, buildExpressRenderBody, EXPRESS_RENDER_SIZE } from "./renderPlan";
+import {
+  buildExpressRenderBody, buildExpressTextBody, EXPRESS_RENDER_SIZE, type ExpressRenderBody,
+} from "./renderPlan";
 import type { ExpressBrief, ExpressJob, ExpressRenderState, ExpressRenderView } from "./types";
 
 export type RenderResponse =
@@ -29,9 +30,9 @@ export interface ExpressDeps {
   styleName(styleId: string): string;
   saveProject(name: string): Promise<{ ok: true; id: string } | { ok: false; error: string }>;
   estimateEur(): number | null;
-  /** Capture the 3D scene from a camera preset (JPEG base + optional depth PNG). null = scene not ready. */
+  /** Capture the 3D scene from a camera preset (JPEG base + optional depth PNG). null = no scene (no WebGL) → text2img fallback. */
   captureView(view: ExpressRenderView): Promise<{ baseImage: string; controlImage?: string | null } | null>;
-  requestRender(body: Img2ImgBody): Promise<RenderResponse>;
+  requestRender(body: ExpressRenderBody): Promise<RenderResponse>;
   persistRender(render: SavedRender, projectId: string): Promise<boolean>;
   persistJob(job: ExpressJob): void;
   maxCostUsd: number;
@@ -169,9 +170,10 @@ async function renderViews(
     if (status !== "pending") continue;
     if (quotaHit) { set(i, { view, status: "failed", error: "quota" }); continue; }
 
-    const capture = await deps.captureView(view);
-    if (!capture) { set(i, { view, status: "failed", error: "scene" }); continue; }
-    const body = buildExpressRenderBody(view, ctx, capture);
+    // No 3D scene (no WebGL context, capture failed) → text2img, never a crash
+    const capture = await deps.captureView(view).catch(() => null);
+    const mode = capture ? ("img2img" as const) : ("text2img" as const);
+    const body = capture ? buildExpressRenderBody(view, ctx, capture) : buildExpressTextBody(view, ctx);
 
     let res = await deps.requestRender(body);
     if (!res.ok && res.status === 503) {
@@ -180,7 +182,7 @@ async function renderViews(
     }
     if (!res.ok) {
       if (res.status === 429 || res.status === 402) quotaHit = true;
-      set(i, { view, status: "failed", error: res.status === 429 || res.status === 402 ? "quota" : res.message });
+      set(i, { view, status: "failed", error: res.status === 429 || res.status === 402 ? "quota" : res.message, mode });
       continue;
     }
 
@@ -192,15 +194,15 @@ async function renderViews(
       engine: res.engine,
       moduleType: view === "interior" ? "living" : "house",
       createdAt: deps.now(),
-      prompt: buildExpressPrompt(view, ctx),
-      mode: "img2img",
-      baseSource: "scene",
+      prompt: body.prompt,
+      mode,
+      ...(capture ? { baseSource: "scene" as const } : {}),
       resolution: `${EXPRESS_RENDER_SIZE.width}x${EXPRESS_RENDER_SIZE.height}`,
       view: { camera: view, focalMm: PRESET_FOCAL_MM[view], viewMode: "all" },
     };
     const ok = await deps.persistRender(render, projectId);
     URL.revokeObjectURL(render.imageUrl);
-    set(i, ok ? { view, status: "ok", engine: res.engine, renderId } : { view, status: "failed", error: "persist" });
+    set(i, ok ? { view, status: "ok", engine: res.engine, renderId, mode } : { view, status: "failed", error: "persist", mode });
   }
   return { ...job, renders };
 }

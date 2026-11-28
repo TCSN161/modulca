@@ -26,10 +26,29 @@ export const EXPRESS_JOB_KEY = "modulca-express-job";
 
 type SceneCapture = (view: ExpressRenderView) => Promise<{ baseImage: string; controlImage?: string | null } | null>;
 let sceneCapture: SceneCapture | null = null;
+/** pending = the hidden scene is mounting; off = no WebGL / lost / unmounted → text2img */
+let sceneStatus: "pending" | "ready" | "off" = "off";
 
-/** Part 2: the hidden 3D scene registers its preset capturer here. */
+/** The hidden 3D scene (ExpressCaptureScene) registers its preset capturer here; null = unavailable. */
 export function registerSceneCapture(fn: SceneCapture | null): void {
   sceneCapture = fn;
+  sceneStatus = fn ? "ready" : "off";
+}
+
+/** Called when the hidden scene starts mounting: captureView waits for it a little. */
+export function markSceneCapturePending(): void {
+  if (!sceneCapture) sceneStatus = "pending";
+}
+
+/** Covers the lazy 3D chunk + canvas start; a missing WebGL reports "off" at once. */
+const SCENE_MOUNT_WAIT_MS = 15_000;
+
+async function waitForScene(): Promise<SceneCapture | null> {
+  const t0 = Date.now();
+  while (sceneStatus === "pending" && Date.now() - t0 < SCENE_MOUNT_WAIT_MS) {
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return sceneCapture;
 }
 
 export function loadExpressJob(): ExpressJob | null {
@@ -78,7 +97,8 @@ export function createClientDeps(): ExpressDeps {
       return computeProjectCost({ modules: d.modules, finishLevel: d.finishLevel, selectedProducts: getSelectedProducts() }).grandTotal;
     },
     async captureView(view) {
-      return sceneCapture ? sceneCapture(view) : null;
+      const fn = await waitForScene();
+      return fn ? fn(view) : null; // null → the orchestrator sends text2img
     },
     async requestRender(body) {
       const controller = new AbortController();

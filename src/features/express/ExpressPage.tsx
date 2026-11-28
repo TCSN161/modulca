@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useLocale } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "@/features/design/store";
@@ -13,10 +14,13 @@ import { STYLE_DIRECTIONS } from "@/features/design/styles";
 import { COUNTY_CENTROIDS } from "./countyCentroids";
 import { EMPTY_ANSWERS, normalizeBrief } from "./normalize";
 import { runExpress, retryFailedRenders, presentationUrl } from "./orchestrator";
-import { createClientDeps, loadExpressJob } from "./clientDeps";
+import { createClientDeps, loadExpressJob, markSceneCapturePending } from "./clientDeps";
 import { expressT, toExpressLocale } from "./i18n";
 import type { BudgetBand, ExpressAnswers, ExpressJob, ExpressStage, ExpressStyleId } from "./types";
 import type { FinishLevelId } from "@/features/design/store";
+
+// Hidden 3D scene for img2img; client only, mounted while a run is busy (WebGL is heavy)
+const ExpressCaptureScene = dynamic(() => import("./ExpressCaptureScene"), { ssr: false });
 
 const STAGES: ExpressStage[] = ["design", "land", "products", "save", "renders", "done"];
 
@@ -43,6 +47,7 @@ export default function ExpressPage() {
   useEffect(() => {
     const last = loadExpressJob();
     if (last && (last.stage === "done" || last.stage === "failed")) setJob(last);
+    void import("./ExpressCaptureScene"); // preload the 3D chunk before a run needs it
   }, []);
 
   const set = <K extends keyof ExpressAnswers>(k: K, v: ExpressAnswers[K]) => setA((p) => ({ ...p, [k]: v }));
@@ -53,6 +58,7 @@ export default function ExpressPage() {
     try {
       const f = getTierConfig(userTier).features;
       const brief = normalizeBrief(a, { locale, maxModules: f.maxModules, rendersPerDay: f.aiRendersPerDay });
+      markSceneCapturePending(); // the hidden scene mounts now: renders wait for it, not text2img
       await runExpress(brief, createClientDeps(), setJob);
     } finally {
       setBusy(false);
@@ -64,6 +70,7 @@ export default function ExpressPage() {
     setBusy(true);
     try {
       const d = useDesignStore.getState();
+      markSceneCapturePending();
       await retryFailedRenders(job, { modules: d.modules, styleDirection: d.styleDirection ?? job.brief.styleId }, createClientDeps(), setJob);
     } finally {
       setBusy(false);
@@ -82,6 +89,7 @@ export default function ExpressPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
+      {busy && <ExpressCaptureScene />}
       <h1 className="text-2xl font-bold text-brand-teal-800">{t.title}</h1>
       <p className="mt-2 text-sm text-gray-600">{t.subtitle}</p>
 
@@ -186,6 +194,7 @@ export default function ExpressPage() {
             {job.renders.map((r) => (
               <li key={r.view}>
                 {r.status === "ok" ? "✓" : r.status === "failed" ? "✗" : "…"} {t.renderViews[r.view]}
+                {r.mode === "text2img" && <span className="text-gray-500"> ({t.textOnly})</span>}
                 {r.status === "failed" && (
                   <span className="text-gray-500"> — {t.renderErrors[(r.error === "quota" || r.error === "scene" || r.error === "persist") ? r.error : "other"]}</span>
                 )}

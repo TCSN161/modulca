@@ -5,7 +5,7 @@ import { describe, it, expect, vi, beforeAll } from "vitest";
 import { runExpress, retryFailedRenders, presentationUrl, type ExpressDeps, type RenderResponse } from "./orchestrator";
 import { normalizeBrief } from "./normalize";
 import { generateDesign } from "@/features/wizard/generator";
-import type { Img2ImgBody } from "@/features/design/components/render/renderRequest";
+import type { ExpressRenderBody } from "./renderPlan";
 import type { ExpressJob } from "./types";
 
 beforeAll(() => {
@@ -18,7 +18,7 @@ const okImage = (): RenderResponse => ({ ok: true, blob: new Blob([new Uint8Arra
 
 function makeDeps(over: Partial<ExpressDeps> = {}) {
   const jobs: ExpressJob[] = [];
-  const bodies: Img2ImgBody[] = [];
+  const bodies: ExpressRenderBody[] = [];
   const deps: ExpressDeps = {
     applyDesign: vi.fn((input) => generateDesign(input)),
     applyLand: vi.fn(),
@@ -31,7 +31,7 @@ function makeDeps(over: Partial<ExpressDeps> = {}) {
     saveProject: vi.fn(async () => ({ ok: true as const, id: "proj-1" })),
     estimateEur: () => 123_000,
     captureView: vi.fn(async () => ({ baseImage: "data:image/jpeg;base64,AAAA", controlImage: "data:image/png;base64,BBBB" })),
-    requestRender: vi.fn(async (b: Img2ImgBody) => { bodies.push(b); return okImage(); }),
+    requestRender: vi.fn(async (b: ExpressRenderBody) => { bodies.push(b); return okImage(); }),
     persistRender: vi.fn(async () => true),
     persistJob: (j) => jobs.push(j),
     maxCostUsd: 0.003,
@@ -71,8 +71,8 @@ describe("runExpress", () => {
     expect(bodies).toHaveLength(3);
     for (const b of bodies) {
       expect(b.engine).toBeNull();
-      expect(b.baseImage).toMatch(/^data:image\/jpeg/);
-      expect(b.controlType).toBe("depth");
+      expect("baseImage" in b && b.baseImage).toMatch(/^data:image\/jpeg/);
+      expect("controlType" in b && b.controlType).toBe("depth");
       expect(b).not.toHaveProperty("tier");
       expect(b.width).toBe(1024);
     }
@@ -111,11 +111,27 @@ describe("runExpress", () => {
     expect(job.stage).toBe("done");
   });
 
-  it("scene not ready → render marked failed, no request sent", async () => {
-    const { deps } = makeDeps({ captureView: vi.fn(async () => null) });
+  it("no 3D scene (no WebGL) → text2img fallback, 3 renders, no crash", async () => {
+    const { deps, bodies } = makeDeps({ captureView: vi.fn(async () => null) });
     const job = await runExpress(g1, deps);
-    expect(deps.requestRender).not.toHaveBeenCalled();
-    expect(job.renders.every((r) => r.error === "scene")).toBe(true);
+    expect(job.stage).toBe("done");
+    expect(job.renders.map((r) => [r.status, r.mode])).toEqual([["ok", "text2img"], ["ok", "text2img"], ["ok", "text2img"]]);
+    expect(bodies).toHaveLength(3);
+    for (const b of bodies) {
+      expect(b).not.toHaveProperty("baseImage");
+      expect(b).not.toHaveProperty("controlImage");
+      expect(b.engine).toBeNull();
+      expect(b.prompt).not.toMatch(/Turn this 3D/);
+    }
+    expect(bodies[0].prompt).toMatch(/^Eye-level exterior photograph of a single-storey modular house \(12 modules/);
+    const saved = vi.mocked(deps.persistRender).mock.calls.map(([r]) => r);
+    expect(saved.every((r) => r.mode === "text2img" && r.baseSource === undefined)).toBe(true);
+  });
+
+  it("a capture that throws (WebGL context lost) also falls back to text2img", async () => {
+    const { deps } = makeDeps({ captureView: vi.fn(async () => { throw new Error("Error creating WebGL context."); }) });
+    const job = await runExpress(g1, deps);
+    expect(job.renders.every((r) => r.status === "ok" && r.mode === "text2img")).toBe(true);
   });
 
   it("save failure stops before renders", async () => {
