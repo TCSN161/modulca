@@ -8,6 +8,7 @@ import { useDesignStore, type ModuleConfig } from "@/features/design/store";
 import { MODULE_TYPES, FINISH_LEVELS } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "@/features/design/layouts";
 import * as THREE from "three";
+import { hasWebGL, WebGLBoundary } from "@/shared/lib/webgl";
 
 const MODULE_SIZE = 3;
 const MODULE_HEIGHT = 2.8;
@@ -344,6 +345,9 @@ export default function Scene3D() {
   const [waited, setWaited] = useState(false);
   const [contextMenu, setContextMenu] = useState<ContextMenuState>(null);
   const [swapSource, setSwapSource] = useState<SwapState>(null);
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+
+  useEffect(() => setWebgl(hasWebGL()), []);
 
   // Try to hydrate from localStorage if modules are empty
   useEffect(() => {
@@ -390,6 +394,13 @@ export default function Scene3D() {
     ? modules.find((m) => m.row === selectedModule.row && m.col === selectedModule.col)
     : null;
 
+  const no3D = (
+    <div className="flex h-full items-center justify-center px-6 text-center text-gray-400">
+      3D preview is not available in this browser (WebGL is off or unsupported). Renders and the PDF still work.
+    </div>
+  );
+  if (webgl === false) return no3D;
+
   if (modules.length === 0) {
     return (
       <div className="flex h-full items-center justify-center text-gray-400">
@@ -405,6 +416,7 @@ export default function Scene3D() {
         <ModuleInfoPanel mod={selectedMod} position={clickPos} />
       )}
 
+      <WebGLBoundary fallback={no3D}>
       <Canvas
         shadows
         className="h-full w-full"
@@ -491,6 +503,7 @@ export default function Scene3D() {
         })}
 
       </Canvas>
+      </WebGLBoundary>
 
       {/* Right-click context menu */}
       {contextMenu && (
