@@ -177,7 +177,7 @@ Each chat writes only within its ownership paths. Prevents accidental cross-chat
 | **7. Partners** | `docs/MCA-DOC-VLAD-*`, `docs/MCA-DOC-PARTNERS-*`, DPA templates, startup app docs, press kit docs, email outreach drafts | Code anywhere, pricing logic |
 | **8. Express** | `src/features/express/**`, `src/app/api/express/**`, `src/app/(app)/express/**`, `tests/e2e/express*`, `docs/MCA-SPEC-EXPRESS-*` | Other features' internals, engines, creditManager, legal text |
 | **9. Radar** | `docs/MCA-DOC-AI-RADAR.md`, `docs/radar/**` | Code anywhere, other chats' docs |
-| **10. Business** | `docs/MCA-STRAT-REVENUE-*`, `docs/MCA-STRAT-BUSINESS-*`, `docs/business/**` | Code anywhere |
+| **10. Business** | `docs/MCA-STRAT-REVENUE-*`, `docs/MCA-STRAT-BUSINESS-*`, `C:/Users/Costin/Documents/modulca-private/business/` (privat, în afara repo-ului) | Code anywhere |
 
 **Shared infrastructure** (everyone can touch, with explicit intention):
 - `.gitignore`, `README.md`, `supabase/migrations/**` (coordinate via handoff first — never two chats editing migrations)

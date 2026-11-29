@@ -1,7 +1,7 @@
 # NEXT-7 — Chat 7 Partners
 
 **Sesiunea următoare**: `7.03.Partners_Send-After-OK` (după OK-ul lui Costin, Lun 30 nov) · **Model**: Sonnet
-**Făcut în 7.02** (27 nov): 4 drafturi în `docs/partners/`. Nimic trimis, semnat sau acceptat.
+**Făcut în 7.02** (27 nov): 4 drafturi, acum în `C:/Users/Costin/Documents/modulca-private/partners/` (mutate din repo-ul public pe 29 nov). Nimic trimis, semnat sau acceptat.
 
 ## Ce aprobă Costin întâi
 
@@ -25,4 +25,4 @@
 - Chat 3: AI Horde în lanțurile de rezervă; inventarul cheilor de motoare din producție.
 - MAIN: repo-ul este public; de decis înainte de push dacă acordul și onorariul rămân în repo și de verificat documentele mai vechi față de regula numelui.
 
-Fișierele din `docs/partners/` nu conțin date personale; exemplarele completate se țin în afara repo-ului.
+Fișierele din `C:/Users/Costin/Documents/modulca-private/partners/` nu conțin date personale; exemplarele completate se țin în afara repo-ului.

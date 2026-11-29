@@ -1,6 +1,6 @@
 # Per-user monthly cost cap — spec (4.05, Chat 4, 2026-11-28)
 
-Source: business plan v0 §5 (`docs/business/MCA-STRAT-BUSINESS-PLAN-v0.md`, line 52), decision 10.01.
+Source: business plan v0 §5 (private: `C:/Users/Costin/Documents/modulca-private/business/MCA-STRAT-BUSINESS-PLAN-v0.md`, line 52), decision 10.01.
 Status: **spec only, no code**. Why: it does not fit cleanly in the current `quota.ts` / creditManager (see §4).
 
 ## 1. Rule
