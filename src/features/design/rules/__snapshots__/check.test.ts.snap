@@ -50,7 +50,6 @@ exports[`24 presets against the A0 rules > violation list (snapshot = open quest
     "GEN-13 block [screen] backed onto a window on side 3, not a solid wall",
   ],
   "office/dual": [
-    "OFF-02 block [desk1] free depth in front (south) 60 cm",
     "GEN-07 warn [chair2] top 100 cm within 40 cm of the window on side 1",
     "GEN-07 block [shelf] top 150 cm within 40 cm of the window on side 3",
     "GEN-13 block [shelf] backed onto a window on side 3, not a solid wall",

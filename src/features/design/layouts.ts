@@ -294,7 +294,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
           { id: "desk2", label: "Desk 2", x: 1.55, z: 0.25, width: 1.2, depth: 0.6, height: 0.75, color: "#C4A882" },
           { id: "chair1", label: "Chair", x: 0.65, z: 0.9, width: 0.5, depth: 0.5, height: 1.0, color: "#333333", facing: "north" },
           { id: "chair2", label: "Chair", x: 1.9, z: 0.9, width: 0.5, depth: 0.5, height: 1.0, color: "#333333", facing: "north" },
-          { id: "shelf", label: "Shared Shelf", x: 0.25, z: 1.45, width: 0.35, depth: 1.3, height: 1.5, color: "#A0926B", facing: "east" },
+          { id: "shelf", label: "Shared Shelf", x: 0.25, z: 1.65, width: 0.35, depth: 1.1, height: 1.5, color: "#A0926B", facing: "east" },
         ],
       },
       {
