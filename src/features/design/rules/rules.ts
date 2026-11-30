@@ -15,6 +15,10 @@
  *    open, so a grab bar below the sill is on solid wall.
  *  - KIT-01: work faces are counters, sink and hob fronts (one cook, 100).
  *    The island is an obstacle, not a work face (island aisles: R1 §10, 2+ modules).
+ *
+ * Decided by Costin, 30 Nov 2026 (A1, 5.10): wardrobes default to sliding doors
+ * (BED-05 needs 60, adapt.ts sets doorType); movable seats (stools, chairs)
+ * stay floor obstacles for KIT-01, GEN-05 and GEN-07.
  */
 import type { LayoutRule } from "./types";
 

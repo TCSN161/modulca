@@ -2,21 +2,31 @@
  * Adapter: today's single-module presets (meters, module coords, labels)
  * → checker input (cm, room-interior coords, tags).
  *
- * Default room = one standalone module as the store's smart defaults build it
- * (store.ts computeWallConfigs): interior 250 × 250, ceiling 270, a 90 cm door
- * centred in the south wall swinging in (the contract of layouts.overlap.test),
- * windows on every other exterior wall for bedroom / living / office / kitchen,
- * one north window for the bathroom, none for storage / hallway, terrace open on
- * all sides. Window glass = 70 % of the 3 m wall (module3d.tsx) → interior
- * 20–230 cm, sill 90, head 210.
+ * A1 (5.10): the room is built from the module's REAL walls (`wallConfigs` in
+ * the design store, same as the 3D): door = 90 cm centred, swinging in;
+ * window = the 3D glass (70 % of the 3 m wall → interior 20–230, sill 90,
+ * head 210); shared / none = open (module3d draws no wall there); solid = wall.
+ * `standaloneWalls()` is the fallback when there is no house context: one
+ * module as A0 assumed it (south door; windows N/E/W for bedroom / living /
+ * office / kitchen; north window for the bathroom; terrace open).
+ *
+ * Costin, 30 Nov: wardrobes default to sliding doors (BED-05 60 cm); movable
+ * seats stay obstacles.
  */
-import { INTERIOR_MIN, type Facing, type FurnitureItem } from "../layouts";
-import type { ItemTag, Opening, RoomInput, RoomType, RuleItem, Vec2 } from "./types";
+import {
+  INTERIOR_MIN, getPreset, getPresetsForType,
+  type Facing, type FurnitureItem, type LayoutPreset,
+} from "../layouts";
+import type { Dir, ItemTag, Opening, RoomInput, RoomType, RuleItem, Vec2 } from "./types";
 
 export const MODULE_INTERIOR = 250;
 export const CEILING = 270;
 export const DOOR = { width: 90, head: 210 };
 export const WINDOW = { from: 20, to: 230, sill: 90, head: 210 };
+
+/** Same values as the store's WallType (kept here so rules/ stays store-free). */
+export type WallKind = "solid" | "window" | "door" | "none" | "shared";
+export type ModuleWalls = Record<Dir, WallKind>;
 
 /** Label → tags. Order matters only for readability; all matches are merged. */
 const TAG_RULES: [RegExp, ItemTag[]][] = [
@@ -53,13 +63,47 @@ const toRoom = (m: number) => cm(m - INTERIOR_MIN);
 
 export function presetItemToRuleItem(f: FurnitureItem): RuleItem {
   const base = cm(f.mountY ?? 0);
+  const tags = tagsForLabel(f.label);
   return {
-    id: f.id, label: f.label, tags: tagsForLabel(f.label),
+    id: f.id, label: f.label, tags,
     x0: toRoom(f.x), x1: toRoom(f.x + f.width), z0: toRoom(f.z), z1: toRoom(f.z + f.depth),
     base, top: Math.round((base + cm(f.height)) * 10) / 10,
     front: (f.facing ?? "south") as Facing,
+    ...(tags.includes("wardrobe") ? { doorType: f.doorType ?? "sliding" } : {}),
   };
 }
+
+// ── User moves (furniture overrides) ─────────────────────────────────
+
+/** Same shape as the store's FurnitureOverride (position in m, rotation in rad). */
+export interface ItemOverride { x?: number; z?: number; rotation?: number }
+
+/** +π/2 about Y turns south → east → north → west (three.js, see layouts ROT). */
+const TURN: Facing[] = ["south", "east", "north", "west"];
+const MODULE_M = 3;
+const validPos = (v: unknown): v is number =>
+  typeof v === "number" && Number.isFinite(v) && v >= -0.5 && v <= MODULE_M + 0.5;
+
+/**
+ * The item as the 3D shows it after a user move: same validation as
+ * FurniturePiece (FurnitureRenderer.tsx), rotation about the footprint centre.
+ * A non-quarter turn uses the rotated box's bounds and the nearest facing.
+ */
+export function applyOverride(f: FurnitureItem, ov?: ItemOverride): FurnitureItem {
+  if (!ov) return f;
+  const x = validPos(ov.x) ? ov.x : f.x;
+  const z = validPos(ov.z) ? ov.z : f.z;
+  const rot = typeof ov.rotation === "number" && Number.isFinite(ov.rotation) ? ov.rotation : 0;
+  if (!rot) return { ...f, x, z };
+  const c = Math.abs(Math.cos(rot)), s = Math.abs(Math.sin(rot));
+  const width = f.width * c + f.depth * s, depth = f.width * s + f.depth * c;
+  const quarters = ((Math.round(rot / (Math.PI / 2)) % 4) + 4) % 4;
+  const facing = TURN[(TURN.indexOf(f.facing ?? "south") + quarters) % 4];
+  const cx = x + f.width / 2, cz = z + f.depth / 2;
+  return { ...f, x: cx - width / 2, z: cz - depth / 2, width, depth, facing };
+}
+
+// ── Rooms ────────────────────────────────────────────────────────────
 
 /** Square module polygon: side 0 north, 1 east, 2 south, 3 west. */
 export function modulePolygon(): Vec2[] {
@@ -67,22 +111,67 @@ export function modulePolygon(): Vec2[] {
   return [{ x: 0, z: 0 }, { x: s, z: 0 }, { x: s, z: s }, { x: 0, z: s }];
 }
 
-const SIDE = { north: 0, east: 1, south: 2, west: 3 } as const;
+export const SIDE_INDEX: Record<Dir, number> = { north: 0, east: 1, south: 2, west: 3 };
+export const DIRS: Dir[] = ["north", "east", "south", "west"];
 
-export function defaultModuleRoom(type: RoomType): RoomInput {
+/** One standalone module (no house context), as A0 assumed. */
+export function standaloneWalls(type: RoomType): ModuleWalls {
+  if (type === "terrace") return { north: "none", east: "none", south: "none", west: "none" };
+  const win: WallKind = ["bedroom", "living", "office", "kitchen"].includes(type) ? "window" : "solid";
+  return { north: type === "bathroom" ? "window" : win, east: win, south: "door", west: win };
+}
+
+/** Checker room for one module with the given walls. */
+export function moduleRoom(type: RoomType, walls: ModuleWalls): RoomInput {
   const openings: Opening[] = [];
   const mid = MODULE_INTERIOR / 2;
-  const win = (side: number): Opening => ({ kind: "window", side, ...WINDOW });
-  if (type === "terrace") {
-    for (const side of [0, 1, 2, 3]) openings.push({ kind: "open", side, from: 0, to: MODULE_INTERIOR, sill: 0, head: CEILING });
-  } else {
-    openings.push({ kind: "door", side: SIDE.south, from: mid - DOOR.width / 2, to: mid + DOOR.width / 2, sill: 0, head: DOOR.head, swing: "in" });
-    if (["bedroom", "living", "office", "kitchen"].includes(type)) openings.push(win(SIDE.north), win(SIDE.east), win(SIDE.west));
-    if (type === "bathroom") openings.push(win(SIDE.north));
+  for (const dir of DIRS) {
+    const side = SIDE_INDEX[dir];
+    const kind = walls[dir] ?? "solid";
+    if (kind === "door") openings.push({ kind: "door", side, from: mid - DOOR.width / 2, to: mid + DOOR.width / 2, sill: 0, head: DOOR.head, swing: "in" });
+    else if (kind === "window") openings.push({ kind: "window", side, ...WINDOW });
+    else if (kind === "none" || kind === "shared") openings.push({ kind: "open", side, from: 0, to: MODULE_INTERIOR, sill: 0, head: CEILING });
   }
   return { type, polygon: modulePolygon(), openings, ceiling: CEILING, modules: 1 };
 }
 
+export function defaultModuleRoom(type: RoomType): RoomInput {
+  return moduleRoom(type, standaloneWalls(type));
+}
+
 export function presetToCheckInput(moduleType: string, furniture: FurnitureItem[]): { room: RoomInput; items: RuleItem[] } {
   return { room: defaultModuleRoom(moduleType as RoomType), items: furniture.map(presetItemToRuleItem) };
+}
+
+/** What the checker needs from a store ModuleConfig (structural, no store import). */
+export interface ModuleLike {
+  moduleType: string;
+  layoutPreset: string;
+  wallConfigs?: Partial<ModuleWalls>;
+  furnitureOverrides?: Record<string, Record<string, ItemOverride>>;
+}
+
+/** Real module → checker input: real walls, active preset, user moves applied. */
+export function moduleCheckInput(mod: ModuleLike): { room: RoomInput; items: RuleItem[] } {
+  const type = mod.moduleType as RoomType;
+  const preset = getPreset(mod.moduleType, mod.layoutPreset) ?? getPresetsForType(mod.moduleType)[0];
+  const overrides = mod.furnitureOverrides?.[preset?.id ?? mod.layoutPreset] ?? {};
+  const walls = mod.wallConfigs ? { ...standaloneWalls(type), ...mod.wallConfigs } : standaloneWalls(type);
+  return {
+    room: moduleRoom(type, walls),
+    items: (preset?.furniture ?? []).map((f) => presetItemToRuleItem(applyOverride(f, overrides[f.id]))),
+  };
+}
+
+// ── Preset picker ────────────────────────────────────────────────────
+
+/**
+ * A preset fits when every side it backs tall / wall-mounted items onto is a
+ * solid wall. South may also be the door: presets keep the centred south door
+ * zone free (layouts DOOR_ZONE), so items beside it stay on solid wall.
+ */
+export function presetFitsWalls(preset: LayoutPreset, walls: Partial<ModuleWalls> | undefined): boolean {
+  if (!walls) return true;
+  return (preset.needsSolidWall ?? []).every((dir) =>
+    walls[dir] === undefined || walls[dir] === "solid" || (dir === "south" && walls[dir] === "door"));
 }

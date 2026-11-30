@@ -211,7 +211,16 @@ function gap(a: Rect, b: Rect): number {
 }
 
 function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
-  const ds = doors(c);
+  // Entries: the doors. A module without a door (bathroom off a hallway,
+  // terrace) is entered through its open sides (shared / none walls, A1):
+  // those count as one entry, reaching a target from any of them is enough.
+  const realDoors = doors(c);
+  const openSides = c.room.openings.filter((o) => o.kind === "open").map((o) => {
+    const side = c.sides[o.side];
+    return { o, side, ...openingSpan(o, side) };
+  });
+  const ds = realDoors.length ? realDoors : openSides;
+  const grouped = !realDoors.length;
   if (!ds.length) return;
   const xs = c.room.polygon.map((p) => p.x), zs = c.room.polygon.map((p) => p.z);
   const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
@@ -230,7 +239,8 @@ function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
     return { at: d.side.at, lo: m - half, hi: m + half, dir: d.side.inward };
   };
 
-  // reach[w][door] = set of reachable cells
+  // reach[w][entry] = set of reachable cells (one entry per door, or all open sides together)
+  const entries = grouped ? [ds] : ds.map((d) => [d]);
   const reachCache = new Map<number, { walk: Uint8Array; seen: Uint8Array[] }>();
   const solve = (w: number) => {
     const hit = reachCache.get(w);
@@ -243,12 +253,12 @@ function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
       if (obs.some((o) => { const r = rectOverlap(o, body); return r.dx > 0.5 && r.dz > 0.5; })) continue;
       walk[i * nz + k] = 1;
     }
-    const seen = ds.map((d) => {
+    const seen = entries.map((group) => {
       const vis = new Uint8Array(nx * nz);
       const q: number[] = [];
-      const face = doorFace(d, w);
+      const faces = group.map((d) => doorFace(d, w));
       for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) {
-        if (walk[i * nz + k] && near(minX + i * g, minZ + k * g, face, w)) { vis[i * nz + k] = 1; q.push(i * nz + k); }
+        if (walk[i * nz + k] && faces.some((face) => near(minX + i * g, minZ + k * g, face, w))) { vis[i * nz + k] = 1; q.push(i * nz + k); }
       }
       while (q.length) {
         const cur = q.pop()!;
@@ -275,6 +285,15 @@ function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
   };
 
   const targets = pathTargets(c);
+  if (grouped) {
+    const sidesLabel = ds.map((d) => d.side.index).join("+");
+    for (const t of targets) {
+      const best = widths.find((w) => reaches(w, 0, t.faces)) ?? 0;
+      const res = gradeMin(best, s.width);
+      if (res) push(c, res, [t.id], `from the open side(s) ${sidesLabel} to ${t.id}: widest clear path ${best} cm`, best, s.width.pass);
+    }
+    return;
+  }
   ds.forEach((d, di) => {
     const all = [
       ...targets,

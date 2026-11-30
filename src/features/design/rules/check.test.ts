@@ -7,7 +7,7 @@
 import { describe, it, expect } from "vitest";
 import { ROOM_LAYOUTS } from "../layouts";
 import { checkLayout, gradeMin } from "./check";
-import { defaultModuleRoom, presetToCheckInput, tagsForLabel } from "./adapt";
+import { applyOverride, defaultModuleRoom, moduleCheckInput, moduleRoom, presetItemToRuleItem, presetToCheckInput, tagsForLabel } from "./adapt";
 import { LAYOUT_RULES } from "./rules";
 import type { RoomType, RuleItem } from "./types";
 
@@ -77,6 +77,52 @@ describe("checker unit cases (one module, south door 80–170)", () => {
     expect(ids("GEN-07", [tall])[0]?.severity).toBe("block");
     expect(ids("GEN-13", [tall])).toHaveLength(1);
     expect(ids("GEN-13", [tall], "storage")).toHaveLength(0);
+  });
+});
+
+describe("A1: real walls, user moves, defaults (5.10)", () => {
+  it("walls → openings: door / window / shared + none = open / solid = nothing", () => {
+    const r = moduleRoom("bedroom", { north: "solid", east: "shared", south: "door", west: "window" });
+    expect(r.openings.map((o) => `${o.side}:${o.kind}`)).toEqual(["1:open", "2:door", "3:window"]);
+    expect(defaultModuleRoom("bedroom").openings.map((o) => o.kind)).toEqual(["window", "window", "door", "window"]);
+  });
+  it("wardrobes default to sliding doors; a preset can still say swing", () => {
+    const w = { id: "w", label: "Wardrobe", x: 0.25, z: 0.25, width: 0.8, depth: 0.5, height: 2.2, color: "#000" };
+    expect(presetItemToRuleItem(w).doorType).toBe("sliding");
+    expect(presetItemToRuleItem({ ...w, doorType: "swing" }).doorType).toBe("swing");
+    expect(presetItemToRuleItem({ ...w, label: "Desk" }).doorType).toBeUndefined();
+  });
+  it("seats stay floor obstacles (KIT-01 sees a stool in front of a counter)", () => {
+    const counter = item({ id: "c", tags: ["counter", "worktop"], x0: 0, x1: 60, z0: 0, z1: 60, top: 90 });
+    const stool = item({ id: "s", tags: ["seat"], x0: 0, x1: 35, z0: 120, z1: 155, top: 70 });
+    expect(ids("KIT-01", [counter, stool], "kitchen")[0]).toMatchObject({ severity: "block", measured: 60 });
+  });
+  it("user move: x/z override and a quarter turn about the centre", () => {
+    const f = { id: "d", label: "Desk", x: 0.25, z: 0.25, width: 1.2, depth: 0.6, height: 0.75, color: "#000" };
+    expect(applyOverride(f, { x: 1, z: 1 })).toMatchObject({ x: 1, z: 1, width: 1.2 });
+    const t = applyOverride(f, { rotation: Math.PI / 2 });
+    expect(t.facing).toBe("east");
+    expect(t.width).toBeCloseTo(0.6); expect(t.depth).toBeCloseTo(1.2);
+    expect(t.x + t.width / 2).toBeCloseTo(0.85); expect(t.z + t.depth / 2).toBeCloseTo(0.55);
+    expect(applyOverride(f, { x: Number.NaN }).x).toBe(0.25);
+  });
+  it("moduleCheckInput: real walls + overrides of the active preset", () => {
+    const mod = {
+      moduleType: "bedroom", layoutPreset: "rest",
+      wallConfigs: { north: "solid", east: "solid", south: "door", west: "shared" } as const,
+      furnitureOverrides: { rest: { wardrobe: { x: 1.2, z: 2.25 } } },
+    };
+    const { room, items } = moduleCheckInput(mod);
+    expect(room.openings.map((o) => o.kind)).toEqual(["door", "open"]);
+    // wardrobe dragged in front of the door
+    expect(checkLayout(room, items).some((v) => v.ruleId === "GEN-03" && v.items.includes("wardrobe"))).toBe(true);
+  });
+  it("GEN-05 without a door: entered from the open sides", () => {
+    const room = moduleRoom("bathroom", { north: "solid", east: "solid", south: "shared", west: "solid" });
+    const wc = item({ id: "wc", tags: ["toilet", "fixture"], x0: 0, x1: 60, z0: 0, z1: 40, top: 40 });
+    const wall = item({ id: "x", x0: 0, x1: 250, z0: 120, z1: 160 });
+    expect(checkLayout(room, [wc]).filter((v) => v.ruleId === "GEN-05")).toHaveLength(0);
+    expect(checkLayout(room, [wc, wall]).find((v) => v.ruleId === "GEN-05")?.detail).toMatch(/open side\(s\) 2/);
   });
 });
 

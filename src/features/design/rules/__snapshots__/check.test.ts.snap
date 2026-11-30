@@ -16,7 +16,6 @@ exports[`24 presets against the A0 rules > violation list (snapshot = open quest
   ],
   "bedroom/rest": [
     "GEN-04 warn [bed] bed within 120 cm straight in from the door on side 2",
-    "BED-05 warn [wardrobe] free depth in front (north) 60 cm",
     "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
   ],
   "bedroom/social": [],

@@ -29,6 +29,8 @@ export interface FurnitureItem {
   facing?: Facing;
   /** Wall-mounted items: height of the item's bottom above the floor (m). */
   mountY?: number;
+  /** Wardrobes: door type for BED-05. Default "sliding" (Costin, 30 Nov 2026). */
+  doorType?: "swing" | "sliding";
 }
 
 export interface LayoutPreset {
@@ -37,6 +39,13 @@ export interface LayoutPreset {
   description: string;
   tier: "free" | "premium";
   furniture: FurnitureItem[];
+  /**
+   * Sides where the preset backs tall or wall-mounted items (A1, 5.10): each
+   * must be a solid wall (south may be the centred door). The preset picker
+   * hides presets that do not fit the module's walls. Guarded by
+   * rules/needsSolidWall.test.ts (derived from GEN-07 + GEN-13).
+   */
+  needsSolidWall?: Facing[];
 }
 
 export interface RoomLayouts {
@@ -79,6 +88,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Rest (Default)",
         description: "Double bed, nightstand & wardrobe",
         tier: "free",
+        needsSolidWall: ["east", "south"],
         furniture: [
           { id: "bed", label: "Double Bed", x: 0.25, z: 0.25, width: 2.0, depth: 1.4, height: 0.5, color: "#8B7355", facing: "east" },
           { id: "nightstand-l", label: "Nightstand", x: 0.25, z: 1.65, width: 0.45, depth: 0.4, height: 0.5, color: "#8B7355" },
@@ -90,6 +100,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Workspace",
         description: "Single bed, desk & bookshelf",
         tier: "free",
+        needsSolidWall: ["east", "south"],
         furniture: [
           { id: "bed", label: "Single Bed", x: 0.25, z: 0.25, width: 0.8, depth: 2.0, height: 0.45, color: "#8B7355" },
           { id: "desk", label: "Desk", x: 1.55, z: 0.25, width: 1.2, depth: 0.6, height: 0.75, color: "#C4A882" },
@@ -119,6 +130,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "L-Shape (Default)",
         description: "Counter along two walls, open center",
         tier: "free",
+        needsSolidWall: ["north", "west"],
         furniture: [
           { id: "fridge", label: "Fridge", x: 0.25, z: 0.25, width: 0.6, depth: 0.6, height: 1.85, color: "#C0C0C0" },
           { id: "sink", label: "Kitchen Sink", x: 0.85, z: 0.25, width: 0.6, depth: 0.6, height: 0.9, color: "#E8E0D0" },
@@ -133,6 +145,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Galley",
         description: "Parallel counters, efficient workflow",
         tier: "free",
+        needsSolidWall: ["north", "west"],
         furniture: [
           { id: "fridge", label: "Fridge", x: 0.25, z: 0.25, width: 0.6, depth: 0.6, height: 1.85, color: "#C0C0C0", facing: "east" },
           { id: "sink", label: "Kitchen Sink", x: 0.25, z: 0.85, width: 0.6, depth: 0.6, height: 0.9, color: "#E8E0D0", facing: "east" },
@@ -146,6 +159,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Island",
         description: "Island bar with two stools",
         tier: "free",
+        needsSolidWall: ["north", "west"],
         furniture: [
           { id: "fridge", label: "Fridge", x: 0.25, z: 0.25, width: 0.6, depth: 0.6, height: 1.85, color: "#C0C0C0" },
           { id: "counter-back", label: "Back Counter", x: 0.85, z: 0.25, width: 0.7, depth: 0.6, height: 0.9, color: "#E8E0D0" },
@@ -166,6 +180,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Standard",
         description: "Shower, vanity, mirror & toilet",
         tier: "free",
+        needsSolidWall: ["north", "west"],
         furniture: [
           { id: "shower", label: "Shower", x: 0.25, z: 0.25, width: 0.9, depth: 0.9, height: 2.1, color: "#D4E6F1" },
           { id: "vanity", label: "Vanity", x: 1.35, z: 0.25, width: 0.8, depth: 0.5, height: 0.85, color: "#E8E0D0" },
@@ -178,6 +193,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Spa Bath",
         description: "Bathtub, rain shower, vanity & toilet",
         tier: "free",
+        needsSolidWall: ["east", "north", "west"],
         furniture: [
           { id: "tub", label: "Freestanding Tub", x: 0.25, z: 0.25, width: 1.7, depth: 0.8, height: 0.55, color: "#F5F5F5" },
           { id: "shower", label: "Rain Shower", x: 1.95, z: 0.25, width: 0.8, depth: 0.9, height: 2.1, color: "#D4E6F1" },
@@ -191,6 +207,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Accessible",
         description: "Barrier-free, grab bar, roll-in shower",
         tier: "free",
+        needsSolidWall: ["east"],
         furniture: [
           { id: "shower", label: "Roll-in Shower", x: 0.25, z: 0.25, width: 1.2, depth: 1.2, height: 0.05, color: "#D4E6F1" },
           { id: "vanity", label: "Low Vanity", x: 2.25, z: 0.25, width: 0.5, depth: 1.0, height: 0.7, color: "#E8E0D0", facing: "west" },
@@ -209,6 +226,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Lounge (Default)",
         description: "Sofa, coffee table & wall TV",
         tier: "free",
+        needsSolidWall: ["west"],
         furniture: [
           { id: "sofa", label: "L-Sofa", x: 1.95, z: 0.25, width: 0.8, depth: 2.0, height: 0.7, color: "#7A8B99", facing: "west" },
           { id: "coffee-table", label: "Coffee Table", x: 1.25, z: 0.75, width: 0.4, depth: 1.0, height: 0.4, color: "#8B7355", facing: "west" },
@@ -238,6 +256,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Media Room",
         description: "Home theater setup",
         tier: "free",
+        needsSolidWall: ["west"],
         furniture: [
           { id: "sofa", label: "Recliner Sofa", x: 1.95, z: 0.25, width: 0.8, depth: 2.0, height: 0.8, color: "#4A4A4A", facing: "west" },
           { id: "screen", label: "Projector Screen", x: 0.25, z: 0.45, width: 0.03, depth: 1.6, height: 1.0, color: "#F0F0F0", facing: "east", mountY: 0.8 },
@@ -254,6 +273,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Single Desk",
         description: "One workstation with storage",
         tier: "free",
+        needsSolidWall: ["east", "north"],
         furniture: [
           { id: "desk", label: "L-Desk", x: 0.25, z: 0.25, width: 1.6, depth: 0.7, height: 0.75, color: "#C4A882" },
           { id: "chair", label: "Office Chair", x: 0.8, z: 1.05, width: 0.55, depth: 0.55, height: 1.0, color: "#333333", facing: "north" },
@@ -266,6 +286,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Dual Workspace",
         description: "Two people, side by side",
         tier: "free",
+        needsSolidWall: ["east", "south", "west"],
         furniture: [
           { id: "desk1", label: "Desk 1", x: 0.25, z: 0.25, width: 1.2, depth: 0.6, height: 0.75, color: "#C4A882" },
           { id: "desk2", label: "Desk 2", x: 1.55, z: 0.25, width: 1.2, depth: 0.6, height: 0.75, color: "#C4A882" },
@@ -279,6 +300,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Meeting Room",
         description: "Round table with 4 chairs",
         tier: "free",
+        needsSolidWall: ["west"],
         furniture: [
           { id: "table", label: "Round Table", x: 1.3, z: 0.65, width: 0.8, depth: 0.8, height: 0.75, color: "#C4A882" },
           { id: "chair1", label: "Chair", x: 1.5, z: 0.25, width: 0.4, depth: 0.4, height: 0.8, color: "#555555" },
@@ -298,6 +320,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Full Shelving",
         description: "Wall-to-wall storage shelves",
         tier: "free",
+        needsSolidWall: ["east", "north", "south", "west"],
         furniture: [
           { id: "shelf-l", label: "Left Shelves", x: 0.25, z: 0.25, width: 0.5, depth: 2.5, height: 2.2, color: "#A0926B", facing: "east" },
           { id: "shelf-r", label: "Right Shelves", x: 2.25, z: 0.25, width: 0.5, depth: 2.5, height: 2.2, color: "#A0926B", facing: "west" },
@@ -309,6 +332,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Workshop",
         description: "Workbench & tool wall",
         tier: "free",
+        needsSolidWall: ["east", "north"],
         furniture: [
           { id: "bench", label: "Workbench", x: 0.25, z: 0.25, width: 1.8, depth: 0.7, height: 0.9, color: "#8B7355" },
           { id: "pegboard", label: "Tool Wall", x: 0.25, z: 0.25, width: 1.8, depth: 0.03, height: 1.0, color: "#D0D0D0", mountY: 1.1 },
@@ -321,6 +345,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Utility Room",
         description: "Laundry, mechanicals & drying",
         tier: "free",
+        needsSolidWall: ["east", "north", "south"],
         furniture: [
           { id: "washer", label: "Washer", x: 0.25, z: 0.25, width: 0.6, depth: 0.6, height: 0.85, color: "#F0F0F0" },
           { id: "dryer", label: "Dryer", x: 0.85, z: 0.25, width: 0.6, depth: 0.6, height: 0.85, color: "#F0F0F0" },
@@ -340,6 +365,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Corridor",
         description: "Simple pass-through hallway with coat hooks",
         tier: "free",
+        needsSolidWall: ["west"],
         furniture: [
           { id: "coat-rack", label: "Coat Rack", x: 0.25, z: 0.45, width: 0.08, depth: 1.0, height: 0.25, color: "#8B7355", facing: "east", mountY: 1.6 },
           { id: "shoe-bench", label: "Shoe Bench", x: 0.25, z: 0.45, width: 0.4, depth: 1.0, height: 0.45, color: "#D4A76A", facing: "east" },
@@ -351,6 +377,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Entryway",
         description: "Welcoming entrance with mirror & storage",
         tier: "free",
+        needsSolidWall: ["east", "north", "west"],
         furniture: [
           { id: "wardrobe", label: "Hall Wardrobe", x: 0.25, z: 0.25, width: 0.6, depth: 1.4, height: 2.0, color: "#F0EDE5", facing: "east" },
           { id: "mirror", label: "Mirror", x: 2.72, z: 0.85, width: 0.03, depth: 0.6, height: 1.2, color: "#C0C0C0", facing: "west", mountY: 0.75 },
@@ -362,6 +389,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Gallery Hall",
         description: "Display hallway with shelving",
         tier: "free",
+        needsSolidWall: ["east", "north", "south", "west"],
         furniture: [
           { id: "shelf-l", label: "Display Shelf", x: 0.25, z: 0.25, width: 0.3, depth: 2.5, height: 1.8, color: "#F0EDE5", facing: "east" },
           { id: "shelf-r", label: "Display Shelf", x: 2.45, z: 0.25, width: 0.3, depth: 2.5, height: 1.8, color: "#F0EDE5", facing: "west" },

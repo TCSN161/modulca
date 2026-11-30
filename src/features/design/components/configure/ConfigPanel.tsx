@@ -5,6 +5,9 @@ import { formatNumber } from "@/shared/lib/format";
 import { useDesignStore } from "../../store";
 import { FINISH_LEVELS } from "@/shared/types";
 import { getPresetsForType, getPreset, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { useLocale } from "next-intl";
+import { presetFitsWalls } from "../../rules/adapt";
+import { DIR_TEXT, RULE_UI, uiLocale } from "../../rules/uiText";
 
 /** All available fixture options */
 const FIXTURE_OPTIONS = [
@@ -31,10 +34,18 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
   const { modules, updateModuleConfig, finishLevel, moduleFixtures, setModuleFixtures } = useDesignStore();
   const mod = modules.find((m) => m.row === moduleRow && m.col === moduleCol);
   const [activeTab, setActiveTab] = useState<"layouts" | "materials" | "fixtures" | "review">("layouts");
+  const lang = uiLocale(useLocale());
 
   if (!mod) return null;
 
-  const presets = getPresetsForType(mod.moduleType);
+  // A1 (5.10): hide presets that need a solid wall where this module has a
+  // window / open side; keep the active one; show all if none fits.
+  const allPresets = getPresetsForType(mod.moduleType);
+  const fitting = allPresets.filter((p) => presetFitsWalls(p, mod.wallConfigs) || p.id === mod.layoutPreset);
+  const noneFit = !allPresets.some((p) => presetFitsWalls(p, mod.wallConfigs));
+  const presets = noneFit ? allPresets : fitting;
+  const hidden = noneFit ? [] : allPresets.filter((p) => !fitting.includes(p));
+  const hiddenSides = [...new Set(hidden.flatMap((p) => (p.needsSolidWall ?? []).filter((d) => mod.wallConfigs?.[d] !== "solid")))];
   const finish = FINISH_LEVELS.find((f) => f.id === finishLevel)!;
   const modulePrice = finish.pricePerModule;
 
@@ -123,6 +134,13 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                 </button>
               ))}
             </div>
+            {(noneFit || hidden.length > 0) && (
+              <p className="mt-2 text-[11px] leading-snug text-gray-500" data-testid="preset-fit-note">
+                {noneFit
+                  ? RULE_UI.noneFit[lang]
+                  : `${hidden.length} ${RULE_UI.hiddenPresets[lang]} ${hiddenSides.map((d) => DIR_TEXT[d][lang]).join(", ")}.`}
+              </p>
+            )}
           </div>
         )}
 
