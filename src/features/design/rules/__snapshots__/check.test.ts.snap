@@ -1,0 +1,81 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`24 presets against the A0 rules > violation list (snapshot = open questions for Costin) 1`] = `
+{
+  "bathroom/accessible": [],
+  "bathroom/spa": [
+    "GEN-05 block [shower] from the door on side 2 to shower: widest clear path 40 cm",
+    "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
+    "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
+  ],
+  "bathroom/standard": [
+    "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
+    "GEN-07 block [mirror] top 185 cm within 40 cm of the window on side 0",
+    "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
+    "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
+  ],
+  "bedroom/rest": [
+    "GEN-04 warn [bed] bed within 120 cm straight in from the door on side 2",
+    "BED-05 warn [wardrobe] free depth in front (north) 60 cm",
+    "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
+  ],
+  "bedroom/social": [],
+  "bedroom/workspace": [
+    "OFF-02 warn [desk] free depth in front (south) 75 cm",
+    "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
+    "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
+  ],
+  "hallway/corridor": [],
+  "hallway/entry": [],
+  "hallway/gallery": [],
+  "kitchen/galley": [
+    "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 0",
+    "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 3",
+    "GEN-13 block [fridge] backed onto a window on side 3, not a solid wall",
+  ],
+  "kitchen/island": [
+    "KIT-01 block [counter-back] free depth in front (south) 60 cm",
+    "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 0",
+    "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 3",
+    "GEN-13 block [fridge] backed onto a window on side 0, not a solid wall",
+  ],
+  "kitchen/l-shape": [
+    "GEN-05 block [stove] from the door on side 2 to stove: widest clear path 0 cm",
+    "KIT-01 block [sink] free depth in front (south) 60 cm",
+    "KIT-01 block [stove] free depth in front (south) 0 cm",
+    "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 0",
+    "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 3",
+    "GEN-13 block [fridge] backed onto a window on side 0, not a solid wall",
+  ],
+  "living/dining": [],
+  "living/lounge": [
+    "GEN-07 block [tv] top 155 cm within 40 cm of the window on side 3",
+    "GEN-13 block [tv] backed onto a window on side 3, not a solid wall",
+  ],
+  "living/media": [
+    "GEN-07 block [screen] top 180 cm within 40 cm of the window on side 3",
+    "GEN-13 block [screen] backed onto a window on side 3, not a solid wall",
+  ],
+  "office/dual": [
+    "OFF-02 block [desk1] free depth in front (south) 60 cm",
+    "GEN-07 warn [chair2] top 100 cm within 40 cm of the window on side 1",
+    "GEN-07 block [shelf] top 150 cm within 40 cm of the window on side 3",
+    "GEN-13 block [shelf] backed onto a window on side 3, not a solid wall",
+  ],
+  "office/meeting": [
+    "GEN-07 block [whiteboard] top 190 cm within 40 cm of the window on side 3",
+    "GEN-13 block [whiteboard] backed onto a window on side 3, not a solid wall",
+  ],
+  "office/single": [
+    "GEN-07 block [shelf] top 180 cm within 40 cm of the window on side 0",
+    "GEN-07 block [shelf] top 180 cm within 40 cm of the window on side 1",
+    "GEN-13 block [shelf] backed onto a window on side 1, not a solid wall",
+  ],
+  "storage/shelves": [],
+  "storage/utility": [],
+  "storage/workshop": [],
+  "terrace/dining": [],
+  "terrace/garden": [],
+  "terrace/lounge": [],
+}
+`;

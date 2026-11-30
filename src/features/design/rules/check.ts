@@ -1,0 +1,307 @@
+/**
+ * Pure layout checker: room polygon + items (cm) + rules → violations.
+ * No React, no store. Rules are data in ./rules.ts.
+ */
+import {
+  depthProfile, faceOf, getSides, isFlat, longSides, maxSide, minSide, opposite,
+  openingSpan, overlap1D, rectInPolygon, rectOverlap, zoneFromSide, type Rect, type Side,
+} from "./geometry";
+import { FLAT_HEIGHT, FLOOR_OBSTACLE_MAX_BASE, LAYOUT_RULES } from "./rules";
+import type {
+  CheckSpec, Dir, LayoutRule, MinGrade, Opening, RoomInput, RuleItem, Severity, Violation,
+} from "./types";
+
+type Graded = "warn" | "block" | null;
+
+/** value ≥ pass → ok; block ≤ value < pass → warn; value < block → block. */
+export function gradeMin(value: number, g: MinGrade): Graded {
+  const v = Math.round(value * 10) / 10;
+  if (v >= g.pass) return null;
+  return v >= g.block ? "warn" : "block";
+}
+
+function resolve(rule: LayoutRule, room: RoomInput, g: Exclude<Graded, null>): Severity {
+  const base = room.modules >= 2 && rule.severityMultiModule ? rule.severityMultiModule : rule.severity;
+  if (base === "block") return g;
+  return base === "warn" ? "warn" : "recommend";
+}
+
+interface Ctx {
+  room: RoomInput;
+  sides: Side[];
+  items: RuleItem[];
+  targets: RuleItem[];
+  rule: LayoutRule;
+  out: Violation[];
+}
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+function push(c: Ctx, g: Exclude<Graded, null>, items: string[], detail: string, measured?: number, required?: number) {
+  c.out.push({
+    ruleId: c.rule.id, severity: resolve(c.rule, c.room, g), items, detail,
+    ...(measured !== undefined ? { measured: r1(measured) } : {}),
+    ...(required !== undefined ? { required } : {}),
+  });
+}
+
+/** Floor obstacles: not flat and low enough to stand in the way. */
+function obstacles(items: RuleItem[], self?: RuleItem, ignoreTags: string[] = []): Rect[] {
+  return items.filter((o) =>
+    o !== self && !isFlat(o, FLAT_HEIGHT) && o.base < FLOOR_OBSTACLE_MAX_BASE &&
+    !o.tags.some((t) => ignoreTags.includes(t)) &&
+    // stacked on / under the item itself (e.g. pegboard over a bench)
+    !(self && overlap1D(o.x0, o.x1, self.x0, self.x1) > 2 && overlap1D(o.z0, o.z1, self.z0, self.z1) > 2));
+}
+
+function doors(c: Ctx): { o: Opening; side: Side; lo: number; hi: number }[] {
+  return c.room.openings.filter((o) => o.kind === "door").map((o) => {
+    const side = c.sides[o.side];
+    return { o, side, ...openingSpan(o, side) };
+  });
+}
+
+// ── Check implementations ────────────────────────────────────────────
+
+const CHECKS: { [K in CheckSpec["type"]]: (c: Ctx, s: Extract<CheckSpec, { type: K }>) => void } = {
+  inside(c, s) {
+    const maxTop = Math.min(s.maxTop, c.room.ceiling);
+    for (const it of c.targets) {
+      if (!rectInPolygon(it, c.room.polygon)) push(c, "block", [it.id], "footprint leaves the room polygon");
+      else if (it.top > maxTop + 1e-6) push(c, "block", [it.id], "taller than the ceiling", it.top, maxTop);
+    }
+  },
+
+  overlap(c, s) {
+    const solid = c.targets.filter((it) => !isFlat(it, s.flatHeight));
+    for (let i = 0; i < solid.length; i++) {
+      for (let j = i + 1; j < solid.length; j++) {
+        const a = solid[i], b = solid[j];
+        const { dx, dz } = rectOverlap(a, b);
+        const dy = overlap1D(a.base, a.top, b.base, b.top);
+        if (dx > s.tolerance && dz > s.tolerance && dy > s.tolerance) {
+          push(c, "block", [a.id, b.id], `3D overlap ${r1(dx)}×${r1(dz)}×${r1(dy)} cm`);
+        }
+      }
+    }
+  },
+
+  doorSwing(c, s) {
+    for (const d of doors(c)) {
+      if (d.o.swing !== "in") continue;
+      const zone = zoneFromSide(d.side, d.lo, d.hi, 0, d.hi - d.lo);
+      for (const it of c.targets) {
+        if (isFlat(it, FLAT_HEIGHT) || it.base >= s.clearHeight) continue;
+        const { dx, dz } = rectOverlap(it, zone);
+        if (dx > s.tolerance && dz > s.tolerance) push(c, "block", [it.id], `in the swing zone of the door on side ${d.side.index}`);
+      }
+    }
+  },
+
+  doorCorridor(c, s) {
+    for (const d of doors(c)) {
+      for (const it of c.targets) {
+        const inner = rectOverlap(it, zoneFromSide(d.side, d.lo, d.hi, 0, s.blockDepth));
+        const outer = rectOverlap(it, zoneFromSide(d.side, d.lo, d.hi, s.blockDepth, s.warnDepth));
+        if (inner.dx > s.tolerance && inner.dz > s.tolerance) push(c, "block", [it.id], `bed within ${s.blockDepth} cm straight in from the door on side ${d.side.index}`);
+        else if (outer.dx > s.tolerance && outer.dz > s.tolerance) push(c, "warn", [it.id], `bed within ${s.warnDepth} cm straight in from the door on side ${d.side.index}`);
+      }
+    }
+  },
+
+  path(c, s) { checkPath(c, s); },
+
+  clearFront(c, s) {
+    for (const it of c.targets) {
+      const face = faceOf(it, it.front);
+      const obs = obstacles(c.items, it, s.ignoreTags);
+      const prof = depthProfile(c.sides, face, it.front, obs);
+      const depth = prof.length ? Math.min(...prof) : 0;
+      const g = s.swingDepth && it.doorType !== "sliding" ? s.swingDepth : s.depth;
+      const res = gradeMin(depth, g);
+      if (res) push(c, res, [it.id], `free depth in front (${it.front}) ${r1(depth)} cm`, depth, g.pass);
+    }
+  },
+
+  clearLongSide(c, s) {
+    for (const it of c.targets) {
+      if (minSide(it) < s.minWidth || maxSide(it) < s.minLength) {
+        push(c, "block", [it.id], `bed ${r1(minSide(it))}×${r1(maxSide(it))} cm is below the adult minimum ${s.minWidth}×${s.minLength}`);
+      }
+      const obs = obstacles(c.items, it);
+      let best = 0;
+      for (const dir of longSides(it)) {
+        const prof = depthProfile(c.sides, faceOf(it, dir), dir, obs);
+        let run = 0;
+        for (const d of prof) { run = d >= s.depth ? run + 1 : 0; best = Math.max(best, run); }
+      }
+      if (best < s.minRun) push(c, "block", [it.id], `longest long-side stretch with ${s.depth} cm free is ${best} cm`, best, s.minRun);
+    }
+  },
+
+  minSize(c, s) {
+    for (const it of c.targets) {
+      const res = gradeMin(minSide(it), s.side);
+      if (res) push(c, res, [it.id], `shortest side ${r1(minSide(it))} cm`, minSide(it), s.side.pass);
+    }
+  },
+
+  windowHeight(c, s) {
+    for (const o of c.room.openings) {
+      if (o.kind !== "window") continue;
+      const side = c.sides[o.side];
+      const span = openingSpan(o, side);
+      const zone = zoneFromSide(side, span.lo, span.hi, 0, s.zone);
+      for (const it of c.targets) {
+        if (isFlat(it, FLAT_HEIGHT) || it.base >= o.head) continue;
+        const { dx, dz } = rectOverlap(it, zone);
+        if (dx <= 1 || dz <= 1 || it.top <= s.okTop) continue;
+        push(c, it.top > s.blockAbove ? "block" : "warn", [it.id], `top ${r1(it.top)} cm within ${s.zone} cm of the window on side ${o.side}`, it.top, s.okTop);
+      }
+    }
+  },
+
+  wallType(c, s) {
+    for (const it of c.targets) {
+      const mounted = it.base > 0;
+      const tall = !mounted && it.top >= s.tallHeight;
+      if (!mounted && !tall && !it.tags.some((t) => t === "wardrobe" || t === "tv")) continue;
+      const back = opposite[it.front];
+      const face = faceOf(it, back);
+      const walls = c.sides.filter((w) => w.axis === face.axis && w.inward === it.front &&
+        Math.abs(w.at - face.at) <= s.touch && overlap1D(w.lo, w.hi, face.lo, face.hi) > 1);
+      if (!walls.length) {
+        push(c, "block", [it.id], `${mounted ? "wall-mounted" : "wall-backed"} item has no wall behind it (${back})`);
+        continue;
+      }
+      for (const w of walls) {
+        for (const o of c.room.openings.filter((op) => op.side === w.index)) {
+          const span = openingSpan(o, w);
+          if (overlap1D(span.lo, span.hi, face.lo, face.hi) > 1 && overlap1D(o.sill, o.head, it.base, it.top) > 0) {
+            push(c, "block", [it.id], `backed onto a ${o.kind} on side ${w.index}, not a solid wall`);
+          }
+        }
+      }
+    }
+  },
+};
+
+// ── GEN-05: grid flood fill ──────────────────────────────────────────
+
+interface Face { at: number; lo: number; hi: number; dir: Dir }
+
+function pathTargets(c: Ctx): { id: string; faces: Face[] }[] {
+  const t: { id: string; faces: Face[] }[] = [];
+  const f = (it: RuleItem, dir: Dir): Face => ({ ...faceOf(it, dir), dir });
+  const desks = c.items.filter((i) => i.tags.includes("desk"));
+  for (const it of c.items) {
+    if (it.tags.includes("bed")) t.push({ id: it.id, faces: longSides(it).map((d) => f(it, d)) });
+    else if (it.tags.includes("wardrobe") || it.tags.includes("fixture")) t.push({ id: it.id, faces: [f(it, it.front)] });
+    else if (it.tags.includes("seat") && desks.some((d) => gap(it, d) <= 40)) {
+      t.push({ id: it.id, faces: (["north", "south", "east", "west"] as Dir[]).map((d) => f(it, d)) });
+    }
+  }
+  return t;
+}
+
+function gap(a: Rect, b: Rect): number {
+  const gx = Math.max(0, Math.max(a.x0, b.x0) - Math.min(a.x1, b.x1));
+  const gz = Math.max(0, Math.max(a.z0, b.z0) - Math.min(a.z1, b.z1));
+  return Math.max(gx, gz);
+}
+
+function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
+  const ds = doors(c);
+  if (!ds.length) return;
+  const xs = c.room.polygon.map((p) => p.x), zs = c.room.polygon.map((p) => p.z);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
+  const g = s.grid;
+  const nx = Math.floor((maxX - minX) / g) + 1, nz = Math.floor((maxZ - minZ) / g) + 1;
+  const obs = obstacles(c.items);
+  const widths: number[] = [];
+  for (let w = s.width.pass; w >= 30; w -= 5) widths.push(w);
+  const near = (cx: number, cz: number, face: Face, w: number) => {
+    const along = face.dir === "north" || face.dir === "south" ? cx : cz;
+    const d = face.dir === "north" ? face.at - cz : face.dir === "south" ? cz - face.at : face.dir === "west" ? face.at - cx : cx - face.at;
+    return along >= face.lo - 1e-6 && along <= face.hi + 1e-6 && d >= -1e-6 && d <= w / 2 + g;
+  };
+  const doorFace = (d: (typeof ds)[number], w: number): Face => {
+    const m = (d.lo + d.hi) / 2, half = Math.max(0, (d.hi - d.lo - w) / 2 + g);
+    return { at: d.side.at, lo: m - half, hi: m + half, dir: d.side.inward };
+  };
+
+  // reach[w][door] = set of reachable cells
+  const reachCache = new Map<number, { walk: Uint8Array; seen: Uint8Array[] }>();
+  const solve = (w: number) => {
+    const hit = reachCache.get(w);
+    if (hit) return hit;
+    const walk = new Uint8Array(nx * nz);
+    for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) {
+      const cx = minX + i * g, cz = minZ + k * g;
+      const body = { x0: cx - w / 2, x1: cx + w / 2, z0: cz - w / 2, z1: cz + w / 2 };
+      if (!rectInPolygon(body, c.room.polygon)) continue;
+      if (obs.some((o) => { const r = rectOverlap(o, body); return r.dx > 0.5 && r.dz > 0.5; })) continue;
+      walk[i * nz + k] = 1;
+    }
+    const seen = ds.map((d) => {
+      const vis = new Uint8Array(nx * nz);
+      const q: number[] = [];
+      const face = doorFace(d, w);
+      for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) {
+        if (walk[i * nz + k] && near(minX + i * g, minZ + k * g, face, w)) { vis[i * nz + k] = 1; q.push(i * nz + k); }
+      }
+      while (q.length) {
+        const cur = q.pop()!;
+        const i = Math.floor(cur / nz), k = cur % nz;
+        for (const [di, dk] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const ni = i + di, nk = k + dk;
+          if (ni < 0 || nk < 0 || ni >= nx || nk >= nz) continue;
+          const n = ni * nz + nk;
+          if (walk[n] && !vis[n]) { vis[n] = 1; q.push(n); }
+        }
+      }
+      return vis;
+    });
+    const res = { walk, seen };
+    reachCache.set(w, res);
+    return res;
+  };
+  const reaches = (w: number, di: number, faces: Face[]) => {
+    const { seen } = solve(w);
+    for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) {
+      if (seen[di][i * nz + k] && faces.some((f) => near(minX + i * g, minZ + k * g, f, w))) return true;
+    }
+    return false;
+  };
+
+  const targets = pathTargets(c);
+  ds.forEach((d, di) => {
+    const all = [
+      ...targets,
+      ...ds.filter((_, j) => j !== di).map((o, j) => ({ id: `door@side${o.side.index}#${j}`, faces: [doorFace(o, s.width.pass)] })),
+    ];
+    for (const t of all) {
+      const best = widths.find((w) => reaches(w, di, t.faces)) ?? 0;
+      const res = gradeMin(best, s.width);
+      if (res) push(c, res, t.id.startsWith("door@") ? [] : [t.id],
+        `from the door on side ${d.side.index} to ${t.id}: widest clear path ${best} cm`, best, s.width.pass);
+    }
+  });
+}
+
+// ── Entry point ──────────────────────────────────────────────────────
+
+/** Run every applicable rule; violations come back in rule order. */
+export function checkLayout(room: RoomInput, items: RuleItem[], rules: LayoutRule[] = LAYOUT_RULES): Violation[] {
+  const sides = getSides(room.polygon);
+  const out: Violation[] = [];
+  for (const rule of rules) {
+    if (rule.rooms !== "any" && !rule.rooms.includes(room.type)) continue;
+    const tags = rule.appliesTo?.itemTags;
+    const targets = tags ? items.filter((it) => it.tags.some((t) => tags.includes(t))) : items;
+    if (tags && !targets.length) continue;
+    const ctx: Ctx = { room, sides, items, targets, rule, out };
+    (CHECKS[rule.check.type] as (c: Ctx, s: CheckSpec) => void)(ctx, rule.check);
+  }
+  return out;
+}
