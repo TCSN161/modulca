@@ -844,5 +844,9 @@
     "engineUsed": "Rendered with {engine}",
     "fallback": "(fallback: {failed} unavailable)",
     "baseNotKept": "The 3D view was not kept: this engine works from text only."
+  },
+  "permits": {
+    "contactsUnverified": "Contact details not verified yet. Check the phone, e-mail and address on the city hall's official website before you call or write.",
+    "draftNote": "This project is not saved yet: the tracker is kept for the unsaved draft. Save the project to keep its own tracker."
   }
 }

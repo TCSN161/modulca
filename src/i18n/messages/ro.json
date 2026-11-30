@@ -844,5 +844,9 @@
     "engineUsed": "Randat cu {engine}",
     "fallback": "(alternativă: {failed} indisponibil)",
     "baseNotKept": "Vederea 3D nu a fost păstrată: acest motor lucrează doar din text."
+  },
+  "permits": {
+    "contactsUnverified": "Datele de contact nu sunt încă verificate. Verificați telefonul, e-mailul și adresa pe site-ul oficial al primăriei înainte să sunați sau să scrieți.",
+    "draftNote": "Proiectul nu este încă salvat: tracker-ul se păstrează pentru ciorna nesalvată. Salvați proiectul ca să aibă propriul tracker."
   }
 }

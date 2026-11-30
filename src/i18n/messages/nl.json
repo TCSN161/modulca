@@ -844,5 +844,9 @@
     "engineUsed": "Gerenderd met {engine}",
     "fallback": "(alternatief: {failed} niet beschikbaar)",
     "baseNotKept": "De 3D-weergave is niet behouden: deze engine werkt alleen met tekst."
+  },
+  "permits": {
+    "contactsUnverified": "Contactgegevens nog niet gecontroleerd. Controleer telefoon, e-mail en adres op de officiële website van het gemeentehuis voordat u belt of schrijft.",
+    "draftNote": "Dit project is nog niet opgeslagen: de tracker wordt bewaard voor het niet-opgeslagen concept. Sla het project op om een eigen tracker te houden."
   }
 }
