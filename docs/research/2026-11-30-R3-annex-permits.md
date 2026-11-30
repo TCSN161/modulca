@@ -113,6 +113,20 @@ NotebookLM is a reading aid, not a legal opinion. ✅ = matches the article text
 
 Still for Chat 2 / the partner architect: 1, 3 (cumulative), 5–8, 10–15.
 
+### 6c. Notification steps (NotebookLM outline, checked by MAIN against the code text, 30 Nov)
+
+1. **Project**: simplified execution project by a team with a licensed architect and engineers (art. 295 (4)) ✅. Geotechnical and topographic studies are required only for the 150 m² standard rural house, art. 294 (2) a) (ii) (art. 298 (3)) ✅, not for annexes.
+2. **Fees**: half the permit fee (art. 313) ✅. The state construction inspectorate (ISC) share "0.05 %" is ❓ (not in the code text; small either way).
+3. **Filing**: notification form + project + proof of payment, on paper or digitally, **before** works; filed by the owner or holder of a real right (art. 295 (1)–(6)) ✅. The form model is approved by **Order MDLPA 975 of 25 Aug 2026**, Official Gazette no. 711 of 26 Aug 2026 (cited in the code text, art. 295 (10)) ✅.
+4. **Town hall decision within 15 working days** (art. 296 (1)) ✅: tacit approval · request for clarifications · complementary documents for approvals · redirect to a building permit · reasoned rejection.
+5. **Registers**: town-hall notification register; designers enter project and notification in the National Construction Register (art. 296 (2)) ✅. Site panel at start (art. 298 (5)) ✅.
+6. **Start**: after the term in art. 296 (6) (art. 298 (1)) ✅.
+7. **Works**: by a contractor or self-build; no technical checking; the design team is liable (art. 298 (2), (4)) ✅.
+8. **Reception**: contractor, owner and a town-hall representative; the report is registered (art. 298 (6)) ✅.
+9. **Land book**: entry based on proof of notification and registered reception (art. 298 (7)) 🟡 not re-read.
+
+Annex 3 of the code is the simplified framework for the **permit project of a rural single-family house up to P+M and 150 m²** ✅; it is a useful model for the content of an annex project but is not written for annexes 🟡.
+
 ## 7. For PermitTracker (Chat 5, after Chat 2 confirms)
 
 `src/features/design/permits/route.ts` today: (a) returns AC for every non-rural annex, so it misses F2 and N2; (b) has no annex type, attached/detached or "exterior to a single-family house" input; (c) offers F1 to any light annex ≤ 20 m², regardless of use (commercial, office).
