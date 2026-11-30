@@ -10,6 +10,7 @@ import { MODULE_TYPES } from "@/shared/types";
 import { getPreset, getPresetsForType } from "../../layouts";
 import { FURNITURE_COLORS } from "../../styles";
 import ConfigPanel from "../configure/ConfigPanel";
+import RuleWarningsPanel from "./RuleWarningsPanel";
 import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -29,6 +30,8 @@ export default function VisualizePage() {
   } = useDesignStore();
   const [viewMode, setViewMode] = useState<ViewMode>("single");
   const [mobileSidebar, setMobileSidebar] = useState<"left" | "right" | null>(null);
+  // A1 (5.10): items of the rule warning under the pointer, highlighted in 3D
+  const [ruleHover, setRuleHover] = useState<string[] | null>(null);
   const { saved, handleSave } = useSaveDesign();
 
   useEffect(() => {
@@ -56,6 +59,7 @@ export default function VisualizePage() {
     : null;
   const furnitureList = preset?.furniture || [];
   const selectedItem = furnitureList.find((f) => f.id === selectedFurniture);
+  const furnitureLabels = Object.fromEntries(furnitureList.map((f) => [f.id, f.label]));
 
   // Color palette based on style direction
   const colorPalette = styleDirection
@@ -200,6 +204,10 @@ export default function VisualizePage() {
               </div>
             </div>
 
+            {currentMod && (
+              <RuleWarningsPanel module={currentMod} labels={furnitureLabels} onHover={setRuleHover} />
+            )}
+
             {/* Color picker for selected furniture */}
             {selectedItem && currentMod && (
               <div className="border-t border-gray-200 p-4">
@@ -319,7 +327,7 @@ export default function VisualizePage() {
             className="absolute inset-0"
             style={{ visibility: viewMode === "single" ? "visible" : "hidden" }}
           >
-            {currentMod && <ModuleScene3D module={currentMod} />}
+            {currentMod && <ModuleScene3D module={currentMod} highlightIds={ruleHover ?? undefined} />}
           </div>
         </main>
 
@@ -394,6 +402,11 @@ export default function VisualizePage() {
                       );
                     })}
                   </div>
+                  {currentMod && (
+                    <div className="-mx-4 mt-4">
+                      <RuleWarningsPanel module={currentMod} labels={furnitureLabels} onHover={setRuleHover} />
+                    </div>
+                  )}
                   {selectedItem && currentMod && (
                     <div className="border-t border-gray-200 pt-4 mt-4">
                       <h4 className="mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider">Color — {selectedItem.label}</h4>

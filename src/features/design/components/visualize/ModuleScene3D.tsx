@@ -30,9 +30,10 @@ interface SceneContentProps {
   furniture: FurnitureItem[];
   floorColor: string;
   wallColor: string;
+  highlightIds?: string[];
 }
 
-function SceneContent({ module, furniture, floorColor, wallColor }: SceneContentProps) {
+function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }: SceneContentProps) {
   const orbitRef = useRef<any>(null);
   useWASD(orbitRef);
 
@@ -211,7 +212,7 @@ function SceneContent({ module, furniture, floorColor, wallColor }: SceneContent
             key={item.id}
             item={item}
             override={(module.furnitureOverrides[module.layoutPreset] ?? {})[item.id]}
-            isSelected={selectedFurniture === item.id}
+            isSelected={selectedFurniture === item.id || !!highlightIds?.includes(item.id)}
             isDragging={dragging?.id === item.id}
             onSelect={() => setSelectedFurniture(item.id)}
             onDragStart={handleDragStart}
@@ -258,9 +259,11 @@ function SceneContent({ module, furniture, floorColor, wallColor }: SceneContent
 
 interface ModuleScene3DProps {
   module: ModuleConfig;
+  /** A1 (5.10): items to highlight (rule warning under the pointer). */
+  highlightIds?: string[];
 }
 
-export default function ModuleScene3D({ module }: ModuleScene3DProps) {
+export default function ModuleScene3D({ module, highlightIds }: ModuleScene3DProps) {
   const preset = getPreset(module.moduleType, module.layoutPreset)
     || getPresetsForType(module.moduleType)[0];
   const furniture = preset?.furniture || [];
@@ -286,6 +289,7 @@ export default function ModuleScene3D({ module }: ModuleScene3DProps) {
               furniture={furniture}
               floorColor={floorColor}
               wallColor={wallColor}
+              highlightIds={highlightIds}
             />
           </Suspense>
         </Canvas>

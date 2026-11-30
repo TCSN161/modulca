@@ -45,7 +45,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
   const noneFit = !allPresets.some((p) => presetFitsWalls(p, mod.wallConfigs));
   const presets = noneFit ? allPresets : fitting;
   const hidden = noneFit ? [] : allPresets.filter((p) => !fitting.includes(p));
-  const hiddenSides = [...new Set(hidden.flatMap((p) => (p.needsSolidWall ?? []).filter((d) => mod.wallConfigs?.[d] !== "solid")))];
+  const hiddenSides = [...new Set(hidden.flatMap((p) => (p.needsSolidWall ?? []).filter((d) => !presetFitsWalls({ ...p, needsSolidWall: [d] }, mod.wallConfigs))))];
   const finish = FINISH_LEVELS.find((f) => f.id === finishLevel)!;
   const modulePrice = finish.pricePerModule;
 
