@@ -33,15 +33,11 @@ exports[`24 presets against the A0 rules > violation list (snapshot = open quest
     "GEN-13 block [fridge] backed onto a window on side 3, not a solid wall",
   ],
   "kitchen/island": [
-    "KIT-01 block [counter-back] free depth in front (south) 60 cm",
     "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 0",
     "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 3",
     "GEN-13 block [fridge] backed onto a window on side 0, not a solid wall",
   ],
   "kitchen/l-shape": [
-    "GEN-05 block [stove] from the door on side 2 to stove: widest clear path 0 cm",
-    "KIT-01 block [sink] free depth in front (south) 60 cm",
-    "KIT-01 block [stove] free depth in front (south) 0 cm",
     "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 0",
     "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 3",
     "GEN-13 block [fridge] backed onto a window on side 0, not a solid wall",

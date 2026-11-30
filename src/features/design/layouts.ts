@@ -134,10 +134,11 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         furniture: [
           { id: "fridge", label: "Fridge", x: 0.25, z: 0.25, width: 0.6, depth: 0.6, height: 1.85, color: "#C0C0C0" },
           { id: "sink", label: "Kitchen Sink", x: 0.85, z: 0.25, width: 0.6, depth: 0.6, height: 0.9, color: "#E8E0D0" },
-          { id: "counter-back", label: "Back Counter", x: 1.45, z: 0.25, width: 0.7, depth: 0.6, height: 0.9, color: "#E8E0D0" },
-          { id: "stove", label: "Stove", x: 2.15, z: 0.25, width: 0.6, depth: 0.6, height: 0.9, color: "#D8D8D8" },
+          { id: "stove", label: "Stove", x: 1.45, z: 0.25, width: 0.6, depth: 0.6, height: 0.9, color: "#D8D8D8" },
+          // 5.10: blind corner (no work face) so both runs keep a 100 cm aisle (KIT-01)
+          { id: "corner", label: "Corner Cabinet", x: 2.05, z: 0.25, width: 0.7, depth: 0.6, height: 0.9, color: "#E8E0D0" },
           { id: "counter-left", label: "Side Counter", x: 2.15, z: 0.85, width: 0.6, depth: 0.9, height: 0.9, color: "#E8E0D0", facing: "west" },
-          { id: "table", label: "Dining Table", x: 0.25, z: 1.45, width: 0.8, depth: 1.2, height: 0.75, color: "#8B7355" },
+          { id: "table", label: "Dining Table", x: 0.25, z: 1.95, width: 0.8, depth: 0.8, height: 0.75, color: "#8B7355" },
         ],
       },
       {
@@ -161,13 +162,14 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         tier: "free",
         needsSolidWall: ["north", "west"],
         furniture: [
-          { id: "fridge", label: "Fridge", x: 0.25, z: 0.25, width: 0.6, depth: 0.6, height: 1.85, color: "#C0C0C0" },
-          { id: "counter-back", label: "Back Counter", x: 0.85, z: 0.25, width: 0.7, depth: 0.6, height: 0.9, color: "#E8E0D0" },
+          // 5.10: 15 cm corner filler west of the fridge; back counter 55 cm so no stool sits in front of a worktop (KIT-01)
+          { id: "fridge", label: "Fridge", x: 0.4, z: 0.25, width: 0.6, depth: 0.6, height: 1.85, color: "#C0C0C0" },
+          { id: "counter-back", label: "Back Counter", x: 1.0, z: 0.25, width: 0.55, depth: 0.6, height: 0.9, color: "#E8E0D0" },
           { id: "sink", label: "Kitchen Sink", x: 1.55, z: 0.25, width: 0.6, depth: 0.6, height: 0.9, color: "#E8E0D0" },
           { id: "stove", label: "Stove", x: 2.15, z: 0.25, width: 0.6, depth: 0.6, height: 0.9, color: "#D8D8D8" },
           { id: "island", label: "Kitchen Island", x: 0.25, z: 1.85, width: 0.8, depth: 0.8, height: 0.9, color: "#C4A882", facing: "north" },
-          { id: "stool1", label: "Bar Stool", x: 0.28, z: 1.45, width: 0.35, depth: 0.35, height: 0.7, color: "#555555" },
-          { id: "stool2", label: "Bar Stool", x: 0.68, z: 1.45, width: 0.35, depth: 0.35, height: 0.7, color: "#555555" },
+          { id: "stool1", label: "Bar Stool", x: 0.25, z: 1.45, width: 0.35, depth: 0.35, height: 0.7, color: "#555555" },
+          { id: "stool2", label: "Bar Stool", x: 0.65, z: 1.45, width: 0.35, depth: 0.35, height: 0.7, color: "#555555" },
         ],
       },
     ],

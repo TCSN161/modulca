@@ -12,6 +12,7 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   // Kitchen
   "back counter": "base cabinet + worktop, 60 cm deep, 90 cm high, modular 30/60 cm",
   "side counter": "same as back counter (corner run)",
+  "corner cabinet": "blind corner base cabinet + worktop, 60 cm deep (5.10, L-shape)",
   "left counter": "same as back counter",
   "right counter": "same as back counter",
   "kitchen island": "island / bar block 90 cm high with overhang",
