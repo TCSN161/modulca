@@ -848,5 +848,66 @@
   "permits": {
     "contactsUnverified": "Datele de contact nu sunt încă verificate. Verificați telefonul, e-mailul și adresa pe site-ul oficial al primăriei înainte să sunați sau să scrieți.",
     "draftNote": "Proiectul nu este încă salvat: tracker-ul se păstrează pentru ciorna nesalvată. Salvați proiectul ca să aibă propriul tracker."
+  },
+  "permitRoute": {
+    "title": "Traseu probabil de autorizare",
+    "edit": "Răspundeți la întrebări",
+    "hide": "Ascundeți întrebările",
+    "route": {
+      "ac": "Autorizație de construire (AC)",
+      "notification": "Notificare (procedură simplificată)",
+      "none": "Fără formalități",
+      "unknown": "Încă nu sunt destule răspunsuri"
+    },
+    "fields": {
+      "kind": "Ce construiți?",
+      "levels": "Regim de înălțime",
+      "basement": "Subsol?",
+      "grossAreaM2": "Suprafață desfășurată (mp)",
+      "setting": "Unde este terenul?",
+      "protectedZone": "Zonă protejată sau zonă de protecție a unui monument?",
+      "metropolitanZone": "Localitate rurală dintr-o zonă metropolitană?",
+      "annexHeightM": "Înălțime (m)",
+      "annexLightweight": "Fără fundație, demontabilă, pe structură de lemn sau metal?"
+    },
+    "options": {
+      "house": "Locuință unifamilială",
+      "annex": "Anexă (magazie, bucătărie de vară, pergolă…)",
+      "P": "Parter (P)",
+      "D+P": "Demisol + parter (D+P)",
+      "P+M": "Parter + mansardă (P+M)",
+      "P+1": "Parter + etaj (P+1)",
+      "P+2+": "P+2 sau mai mult",
+      "rural-intravilan": "Sat / comună, în intravilan",
+      "urban": "Oraș sau municipiu",
+      "extravilan": "În extravilan",
+      "yes": "Da",
+      "no": "Nu",
+      "unset": "—"
+    },
+    "areaFromDesign": "Din proiectul dumneavoastră: {area} mp",
+    "missing": "Mai răspundeți la: {fields}",
+    "articles": "CATUC: {list}",
+    "reason": {
+      "notRural": "Notificarea este doar pentru intravilanul din mediul rural.",
+      "protectedZone": "Terenul este într-o zonă protejată sau de protecție a unui monument.",
+      "basement": "O casă cu subsol are nevoie de autorizație de construire.",
+      "levels": "Doar casele P sau D+P pot folosi notificarea.",
+      "areaOver150": "Suprafața desfășurată depășește 150 mp.",
+      "houseQualifies": "Locuință unifamilială, P sau D+P, fără subsol, ≤ 150 mp, intravilan rural, în afara zonelor protejate.",
+      "annexNoFormalities": "Anexă ≤ 20 mp, ≤ 2,5 m, fără fundație, demontabilă, din lemn sau metal.",
+      "annexQualifies": "Anexă ≤ 50 mp în intravilanul rural, în afara zonelor protejate.",
+      "annexOver50": "Anexele peste 50 mp au nevoie de autorizație de construire.",
+      "annexMetropolitan": "În localitățile rurale din zonele metropolitane, anexele nu pot folosi notificarea."
+    },
+    "note": {
+      "cuDecides": "Doar traseu probabil: decide certificatul de urbanism (CU) pentru terenul dumneavoastră (art. 257).",
+      "metropolitanHouse": "Zonă metropolitană: textul legii exclude doar anexele, nu și casa. Aplicarea de către primării nu este încă clară; CU-ul arată regimul.",
+      "notificationProject": "Proiectul trebuie să fie un proiect-tip sau un proiect individual al unui arhitect cu drept de semnătură, avizat de arhitectul-șef de județ.",
+      "notificationStudies": "Studiul geotehnic și cel topografic rămân obligatorii (art. 298 alin. (3)).",
+      "environmentalImpact": "Notificarea este interzisă dacă lucrarea încalcă regulile privind impactul asupra mediului (art. 297 alin. (6)).",
+      "annexMaybeNoFormalities": "Dacă nu are fundație, are ≤ 2,5 m, este demontabilă și din lemn sau metal, s-ar putea să nu fie nevoie de nicio formalitate (art. 299).",
+      "heritageRulesApply": "În zona protejată se aplică în continuare regulile de patrimoniu și urbanism (art. 299 alin. (3))."
+    }
   }
 }

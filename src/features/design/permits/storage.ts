@@ -8,6 +8,8 @@
  * Supabase `permit_trackers` replaces this in PT-5.
  */
 
+import type { RouteInputs } from "./route";
+
 export const LEGACY_STORAGE_KEY = "modulca-permit-tracker";
 export const DRAFT_PROJECT_ID = "draft";
 
@@ -21,6 +23,8 @@ export interface PermitStepState {
 export interface PermitTrackerState {
   steps: Record<string, PermitStepState>;
   selectedCity: string;
+  /** PT-3 route check answers; partial until the user answers everything */
+  routeInputs?: Partial<RouteInputs>;
 }
 
 export const EMPTY_STEP: PermitStepState = {
@@ -38,7 +42,7 @@ export function permitStorageKey(projectId?: string | null): string {
   return `${LEGACY_STORAGE_KEY}-${projectId || DRAFT_PROJECT_ID}`;
 }
 
-/** Accepts every shape ever written: {steps, selectedCity} or the oldest bare steps map. */
+/** Accepts every shape ever written: {steps, selectedCity, routeInputs?} or the oldest bare steps map. */
 export function parseTrackerState(raw: string | null): PermitTrackerState | null {
   if (!raw) return null;
   try {
@@ -49,6 +53,10 @@ export function parseTrackerState(raw: string | null): PermitTrackerState | null
       return {
         steps: p.steps as Record<string, PermitStepState>,
         selectedCity: typeof p.selectedCity === "string" ? p.selectedCity : "",
+        routeInputs:
+          p.routeInputs && typeof p.routeInputs === "object" && !Array.isArray(p.routeInputs)
+            ? (p.routeInputs as Partial<RouteInputs>)
+            : {},
       };
     }
     return { steps: p as Record<string, PermitStepState>, selectedCity: "" };

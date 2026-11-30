@@ -848,5 +848,66 @@
   "permits": {
     "contactsUnverified": "Contact details not verified yet. Check the phone, e-mail and address on the city hall's official website before you call or write.",
     "draftNote": "This project is not saved yet: the tracker is kept for the unsaved draft. Save the project to keep its own tracker."
+  },
+  "permitRoute": {
+    "title": "Probable permit route",
+    "edit": "Answer the questions",
+    "hide": "Hide the questions",
+    "route": {
+      "ac": "Building permit (AC)",
+      "notification": "Notification (simplified procedure)",
+      "none": "No formalities",
+      "unknown": "Not enough answers yet"
+    },
+    "fields": {
+      "kind": "What are you building?",
+      "levels": "Levels",
+      "basement": "Full basement (subsol)?",
+      "grossAreaM2": "Gross floor area (m²)",
+      "setting": "Where is the plot?",
+      "protectedZone": "Protected zone or near a historic monument?",
+      "metropolitanZone": "Rural locality inside a metropolitan zone?",
+      "annexHeightM": "Height (m)",
+      "annexLightweight": "No foundation, demountable, wood or metal structure?"
+    },
+    "options": {
+      "house": "Single-family house",
+      "annex": "Outbuilding (shed, summer kitchen, pergola…)",
+      "P": "Ground floor (P)",
+      "D+P": "Semi-basement + ground floor (D+P)",
+      "P+M": "Ground floor + attic (P+M)",
+      "P+1": "Ground floor + 1 (P+1)",
+      "P+2+": "P+2 or more",
+      "rural-intravilan": "Village / commune, inside the built-up area (intravilan)",
+      "urban": "Town or city",
+      "extravilan": "Outside the built-up area (extravilan)",
+      "yes": "Yes",
+      "no": "No",
+      "unset": "—"
+    },
+    "areaFromDesign": "From your design: {area} m²",
+    "missing": "Still to answer: {fields}",
+    "articles": "CATUC: {list}",
+    "reason": {
+      "notRural": "The notification route is only for the rural built-up area (intravilan).",
+      "protectedZone": "The plot is in a protected zone or a monument protection zone.",
+      "basement": "A house with a full basement needs a building permit.",
+      "levels": "Only P or D+P houses can use the notification route.",
+      "areaOver150": "The gross floor area is over 150 m².",
+      "houseQualifies": "Single-family house, P or D+P, no basement, ≤ 150 m², rural intravilan, outside protected zones.",
+      "annexNoFormalities": "Outbuilding ≤ 20 m², ≤ 2.5 m, no foundation, demountable, wood or metal.",
+      "annexQualifies": "Outbuilding ≤ 50 m² in the rural intravilan, outside protected zones.",
+      "annexOver50": "Outbuildings over 50 m² need a building permit.",
+      "annexMetropolitan": "In rural localities of a metropolitan zone, outbuildings cannot use the notification route."
+    },
+    "note": {
+      "cuDecides": "Probable route only: the certificate of urbanism (CU) for your plot decides (art. 257).",
+      "metropolitanHouse": "Metropolitan zone: the law text excludes only outbuildings, not the house. How city halls apply this is not settled yet; the CU shows the regime.",
+      "notificationProject": "The project must be a standard design or an individual design by an architect with signing rights, endorsed by the county chief architect.",
+      "notificationStudies": "The geotechnical and topographic studies are still required (art. 298 (3)).",
+      "environmentalImpact": "Notification is not allowed if the works break the environmental impact rules (art. 297 (6)).",
+      "annexMaybeNoFormalities": "If it has no foundation, is ≤ 2.5 m high, demountable and of wood or metal, no formalities may be needed (art. 299).",
+      "heritageRulesApply": "Heritage and urbanism rules still apply in the protected zone (art. 299 (3))."
+    }
   }
 }

@@ -13,6 +13,8 @@ import {
 import { getActiveProject } from "../../projectSnapshot";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import PermitCityContact from "./PermitCityContact";
+import PermitRouteCard from "./PermitRouteCard";
+import type { RouteInputs } from "../../permits/route";
 
 /**
  * Building Permit Tracker — project management zone for tracking
@@ -33,6 +35,7 @@ export default function PermitTracker({
   const [projectId, setProjectId] = useState<string | null | undefined>(undefined);
   const [steps, setSteps] = useState<Record<string, PermitStepState>>({});
   const [selectedCity, setSelectedCity] = useState("");
+  const [routeInputs, setRouteInputs] = useState<Partial<RouteInputs>>({});
   const [expandedStep, setExpandedStep] = useState<string | null>(null);
 
   useEffect(() => {
@@ -44,6 +47,7 @@ export default function PermitTracker({
       setProjectId(id ?? null);
       setSteps(state.steps);
       setSelectedCity(state.selectedCity);
+      setRouteInputs(state.routeInputs ?? {});
     }
   }, [open, routeProjectId]);
 
@@ -53,14 +57,19 @@ export default function PermitTracker({
         ...prev,
         [id]: { ...EMPTY_STEP, ...prev[id], ...update },
       };
-      saveTrackerState(projectId, { steps: next, selectedCity });
+      saveTrackerState(projectId, { steps: next, selectedCity, routeInputs });
       return next;
     });
-  }, [projectId, selectedCity]);
+  }, [projectId, selectedCity, routeInputs]);
 
   const handleCityChange = (city: string) => {
     setSelectedCity(city);
-    saveTrackerState(projectId, { steps, selectedCity: city });
+    saveTrackerState(projectId, { steps, selectedCity: city, routeInputs });
+  };
+
+  const handleRouteChange = (next: Partial<RouteInputs>) => {
+    setRouteInputs(next);
+    saveTrackerState(projectId, { steps, selectedCity, routeInputs: next });
   };
   const cityContact = CITY_CONTACTS.find((c) => c.city === selectedCity);
   const completedCount = PERMIT_STEPS.filter((s) => steps[s.id]?.completed).length;
@@ -126,6 +135,10 @@ export default function PermitTracker({
 
         {/* Steps */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-2">
+          {/* PT-3: probable route (AC / notification / none), first thing in the list */}
+          <div className="-mt-3 mb-1">
+            <PermitRouteCard inputs={routeInputs} onChange={handleRouteChange} />
+          </div>
           {PERMIT_STEPS.map((step, i) => {
             const state = steps[step.id] || EMPTY_STEP;
             const isExpanded = expandedStep === step.id;

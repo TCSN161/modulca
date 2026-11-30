@@ -53,3 +53,41 @@ describe("PermitTracker (PT-1)", () => {
     expect(localStorage.getItem("modulca-permit-tracker-url-proj")).toContain("Iași");
   });
 });
+
+describe("PermitTracker route card (PT-3)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    params.id = "p-route";
+  });
+
+  const pick = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+  it("starts as 'not enough answers', becomes notification, then AC over 150 m², and is saved", () => {
+    renderTracker();
+    expect(screen.getByTestId("permit-route").textContent).toBe("Încă nu sunt destule răspunsuri");
+    fireEvent.click(screen.getByText("Răspundeți la întrebări"));
+    pick("Unde este terenul?", "rural-intravilan");
+    pick("Regim de înălțime", "P");
+    pick("Subsol?", "no");
+    pick("Suprafață desfășurată (mp)", "150");
+    pick("Zonă protejată sau zonă de protecție a unui monument?", "no");
+    expect(screen.getByTestId("permit-route").textContent).toBe("Notificare (procedură simplificată)");
+    expect(screen.getByTestId("permit-route-card").textContent).toContain("decide certificatul de urbanism");
+
+    pick("Suprafață desfășurată (mp)", "151");
+    expect(screen.getByTestId("permit-route").textContent).toBe("Autorizație de construire (AC)");
+    expect(screen.getByTestId("permit-route-card").textContent).toContain("depășește 150 mp");
+    const saved = JSON.parse(localStorage.getItem("modulca-permit-tracker-p-route") ?? "{}");
+    expect(saved.routeInputs).toMatchObject({ setting: "rural-intravilan", levels: "P", grossAreaM2: 151 });
+  });
+
+  it("restores saved answers on open", () => {
+    localStorage.setItem(
+      "modulca-permit-tracker-p-route",
+      JSON.stringify({ steps: {}, selectedCity: "", routeInputs: { kind: "house", setting: "urban" } }),
+    );
+    renderTracker();
+    expect(screen.getByTestId("permit-route").textContent).toBe("Autorizație de construire (AC)");
+  });
+});

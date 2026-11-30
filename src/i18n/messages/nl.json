@@ -848,5 +848,66 @@
   "permits": {
     "contactsUnverified": "Contactgegevens nog niet gecontroleerd. Controleer telefoon, e-mail en adres op de officiële website van het gemeentehuis voordat u belt of schrijft.",
     "draftNote": "Dit project is nog niet opgeslagen: de tracker wordt bewaard voor het niet-opgeslagen concept. Sla het project op om een eigen tracker te houden."
+  },
+  "permitRoute": {
+    "title": "Waarschijnlijke vergunningsroute",
+    "edit": "Beantwoord de vragen",
+    "hide": "Verberg de vragen",
+    "route": {
+      "ac": "Bouwvergunning (AC)",
+      "notification": "Melding (vereenvoudigde procedure)",
+      "none": "Geen formaliteiten",
+      "unknown": "Nog niet genoeg antwoorden"
+    },
+    "fields": {
+      "kind": "Wat bouwt u?",
+      "levels": "Bouwlagen",
+      "basement": "Volledige kelder (subsol)?",
+      "grossAreaM2": "Bruto vloeroppervlak (m²)",
+      "setting": "Waar ligt het perceel?",
+      "protectedZone": "Beschermd gebied of bij een historisch monument?",
+      "metropolitanZone": "Landelijke gemeente binnen een metropoolgebied?",
+      "annexHeightM": "Hoogte (m)",
+      "annexLightweight": "Zonder fundering, demonteerbaar, houten of metalen constructie?"
+    },
+    "options": {
+      "house": "Eengezinswoning",
+      "annex": "Bijgebouw (schuur, zomerkeuken, pergola…)",
+      "P": "Begane grond (P)",
+      "D+P": "Souterrain + begane grond (D+P)",
+      "P+M": "Begane grond + zolder (P+M)",
+      "P+1": "Begane grond + 1 (P+1)",
+      "P+2+": "P+2 of meer",
+      "rural-intravilan": "Dorp / landelijke gemeente, binnen de bebouwde kom (intravilan)",
+      "urban": "Stad",
+      "extravilan": "Buiten de bebouwde kom (extravilan)",
+      "yes": "Ja",
+      "no": "Nee",
+      "unset": "—"
+    },
+    "areaFromDesign": "Uit uw ontwerp: {area} m²",
+    "missing": "Nog te beantwoorden: {fields}",
+    "articles": "CATUC: {list}",
+    "reason": {
+      "notRural": "De meldingsroute geldt alleen binnen de bebouwde kom op het platteland (intravilan).",
+      "protectedZone": "Het perceel ligt in een beschermd gebied of een monumentenbeschermingszone.",
+      "basement": "Een woning met een volledige kelder heeft een bouwvergunning nodig.",
+      "levels": "Alleen woningen P of D+P kunnen de meldingsroute gebruiken.",
+      "areaOver150": "Het bruto vloeroppervlak is groter dan 150 m².",
+      "houseQualifies": "Eengezinswoning, P of D+P, zonder kelder, ≤ 150 m², landelijk intravilan, buiten beschermde gebieden.",
+      "annexNoFormalities": "Bijgebouw ≤ 20 m², ≤ 2,5 m, zonder fundering, demonteerbaar, hout of metaal.",
+      "annexQualifies": "Bijgebouw ≤ 50 m² in het landelijk intravilan, buiten beschermde gebieden.",
+      "annexOver50": "Bijgebouwen groter dan 50 m² hebben een bouwvergunning nodig.",
+      "annexMetropolitan": "In landelijke gemeenten binnen een metropoolgebied kunnen bijgebouwen de meldingsroute niet gebruiken."
+    },
+    "note": {
+      "cuDecides": "Alleen een waarschijnlijke route: het stedenbouwkundig certificaat (CU) voor uw perceel beslist (art. 257).",
+      "metropolitanHouse": "Metropoolgebied: de wettekst sluit alleen bijgebouwen uit, niet de woning. Hoe gemeenten dit toepassen is nog niet duidelijk; het CU toont het regime.",
+      "notificationProject": "Het project moet een standaardontwerp zijn of een individueel ontwerp van een architect met tekenbevoegdheid, goedgekeurd door de hoofdarchitect van het district.",
+      "notificationStudies": "Het geotechnisch en topografisch onderzoek blijven verplicht (art. 298 lid 3).",
+      "environmentalImpact": "Een melding is niet toegestaan als de werken de regels voor milieueffecten schenden (art. 297 lid 6).",
+      "annexMaybeNoFormalities": "Zonder fundering, ≤ 2,5 m hoog, demonteerbaar en van hout of metaal zijn mogelijk geen formaliteiten nodig (art. 299).",
+      "heritageRulesApply": "In het beschermde gebied blijven de erfgoed- en stedenbouwregels gelden (art. 299 lid 3)."
+    }
   }
 }
