@@ -76,7 +76,7 @@ Penalties (art. 357 (4) a)–b)): without notification RON 5,000–50,000; witho
 1. Does "and the like" in art. 299 (2) c) cover sauna, workshop, garage, laundry, technical room, garden office, gym, stove room? Is *foișor* a *chioșc*?
 2. Art. 294 (2) a) (i): does the metropolitan-zone exclusion cover all annexes ≤ 50 m², or only the "under 20 m² with foundation" part? (PermitTracker applies it to all.)
 3. Exactly 20 m² with foundation: still in N1? Is "cumulative" counted over all annexes on the plot, including existing ones?
-4. Art. 299 (2) c) height "2.5 m": measured at eaves or ridge? A module about 3 m high does not fit F1.
+4. Art. 299 (2) c) height "2.5 m": measured at eaves or ridge? The article says only "înălțime 2,5 m". Annex 1 defines both a total height (to the ridge or highest element) and a facade height (to the eaves/cornice, or the parapet of a flat roof), each measured from the lowest point of natural ground. Safe design until confirmed: flat or low-pitch roof, ≤ 2.5 m total. A module about 3 m high does not fit F1.
 5. Attached modules: ever F1/N1, or always an extension?
 6. N2: urban use, and does adding a new module qualify?
 7. F2: any area or height limit for demountable terraces/pergolas (from other rules)? Does a roofed, closed gazebo qualify?
@@ -85,6 +85,9 @@ Penalties (art. 357 (4) a)–b)): without notification RON 5,000–50,000; witho
 10. Civil Code art. 612/615 wording; fire distances and rules for sauna and stove rooms.
 11. Storage rooms intended for firearms: Law 295/2004 and its norms (GD 11/2018) require secure keeping at the home or residence on the permit. The exact safe or room requirement, and whether a detached annex qualifies, were **not** confirmed (secondary search only).
 12. Guest rooms and rental studios: dwelling requirements and tourism-rental rules (not researched).
+13. Commercial modules on a rural homestead (small shop, barber, bike repair, parcel point, farm shop): permit route, plus operating approvals per activity (town hall operating agreement, public health, food safety) and registering a company work point.
+14. Price announcements: a "launch price" versus a "reduced price" under the EU Omnibus rules as applied in Romania (lowest price of the previous 30 days as the reference).
+15. Private home gym (household members only): does it count as an annex "of this kind" under art. 299 (2) c) / 294 (2) a) (i)?
 
 ## 7. For PermitTracker (Chat 5, after Chat 2 confirms)
 
