@@ -19,7 +19,6 @@ exports[`24 presets against the A0 rules > violation list (snapshot = open quest
   ],
   "bedroom/social": [],
   "bedroom/workspace": [
-    "OFF-02 warn [desk] free depth in front (south) 75 cm",
     "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
   ],

@@ -105,7 +105,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
           { id: "bed", label: "Single Bed", x: 0.25, z: 0.25, width: 0.8, depth: 2.0, height: 0.45, color: "#8B7355" },
           { id: "desk", label: "Desk", x: 1.55, z: 0.25, width: 1.2, depth: 0.6, height: 0.75, color: "#C4A882" },
           { id: "chair", label: "Chair", x: 1.9, z: 0.95, width: 0.5, depth: 0.5, height: 0.8, color: "#555555", facing: "north" },
-          { id: "bookshelf", label: "Bookshelf", x: 2.4, z: 1.6, width: 0.35, depth: 1.0, height: 1.8, color: "#A0926B", facing: "west" },
+          { id: "bookshelf", label: "Bookshelf", x: 2.4, z: 1.65, width: 0.35, depth: 1.0, height: 1.8, color: "#A0926B", facing: "west" },
         ],
       },
       {
