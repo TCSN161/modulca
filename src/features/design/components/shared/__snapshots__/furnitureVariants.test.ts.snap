@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`3.12 furniture variant registry > preset slots: which ones take a real variant today (the rest are listed for Chat 5 in NEXT-3) 1`] = `
+[
+  "bedroom/workspace/chair",
+  "kitchen/l-shape/table",
+  "office/dual/chair1",
+  "office/dual/chair2",
+  "terrace/dining/dining-table",
+]
+`;

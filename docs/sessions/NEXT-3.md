@@ -3,6 +3,37 @@
 **Session:** `3.09.Engines_Free-Capacity-GLB-Compression_2026MMDD` (W50; date = day MAIN starts it)
 **Written by:** 3.07 (2026-11-27), renumbered by 3.08 (MAIN moved this work to 3.09; 3.08 = PDF ST29–ST32) · **Model:** Opus (code) · Keep it lean.
 
+## ✅ 3.12 done (Mon 30 Nov): furniture variants, stage A batch 1
+
+**Session:** `3.12.Engines_Furniture-Variants-A_20261130` (started by MAIN 1.06).
+- Source: `docs/research/blender-3d/3.12/build_variants.py` (sibling of 3.11 `build_bedroom.py`, reuses its materials/bake/export; run `ns={}; exec(open(p).read(), ns); ns["build"]("table-4-120")`), `variants-3.12.blend` (saved as a new file, 3.11 blend untouched), `variants-preview.png`.
+- **10 new GLBs** in `public/models/real/` (nothing overwritten), real size, same PBR look (oak albedo UV1, baked AO UV2, bevel + weighted normals), meshopt + webp:
+  | id | size (w×d×h m) | tris | KB |
+  |---|---|---|---|
+  | bed-single-80 | 0.80×2.00×0.85 | 1 256 | 111 |
+  | bed-single-90 | 0.90×2.00×0.85 | 1 256 | 112 |
+  | bed-double-160 | 1.60×2.00×0.95 | 1 556 | 138 |
+  | nightstand-40 / -55 | 0.40×0.35×0.45 / 0.55×0.40×0.55 | 456 each | 56 / 57 |
+  | table-2-80 / -4-120 / -6-180 | 0.80×0.80 / 1.20×0.75 / 1.80×0.90, h 0.75 | 716 each | 81 / 131 / 161 |
+  | chair-back-41 (with backrest) | 0.41×0.41×0.82 | 712 | 65 |
+  | stool-bar-35 (no backrest) | 0.35×0.35×0.70 | 648 | 67 |
+  Batch = 8 488 tris, 0.98 MB. Living/dining as rendered (table + 6 chairs) = 4 988 tris, 196 KB (one GLB per type, cloned).
+- **Registry** `src/features/design/components/shared/furnitureVariants.ts`: `FURNITURE_VARIANTS` (type → variants: id, label RO/EN/NL, w/d/h, glb), `LABEL_TO_TYPE`, `LABEL_DEFAULT`, `variantsForLabel`, `variantById`. Covers all 17 real models. `realModels.ts` now reads it (same label + slot ±5 % rule, nothing else changed). Test `furnitureVariants.test.ts` (GLB on disk, labels, size → variant, snapshot of preset misfits).
+- Before/after, same camera (All Modules, top tilt), demo living/dining + kitchen/island + bedroom/workspace: `3.12/3.12-before-kit.png` (`?real3d=0`) → `3.12-after-real.png`. All new GLBs 200 in the app (table-4, chair, stool, bed-single-80 + 3.11 fridge/bookshelf).
+
+### For Chat 5 (preset slots that fit no real variant → still the kit/primitive; Chat 5 decides, 3.12 changed no preset)
+- `bedroom/workspace/chair` 0.5×0.5 and `office/dual/chair1-2` 0.5×0.5×1.0: real dining chair is 0.41; an office chair is its own model (stage A batch 2).
+- `kitchen/l-shape/table` 0.8 wide × 1.2 deep, facing south: rotate (facing east, 1.2×0.8 → table-4 needs 0.75 deep, or make a 120×80) or use table-2 0.8×0.8.
+- `terrace/dining/dining-table` 1.2×1.2: no square 4-seat table; outdoor set is its own piece.
+- Picker: `FURNITURE_VARIANTS[type]` gives the choices; a chosen variant should set the slot's w/d to the variant's w/d so the renderer picks it (today size picks the model).
+
+### Stage A remaining (batch 2, W50)
+- office chair (0.55, h 1.0), work stool 0.40×0.60, round table 0.80, lounge chair, sofa 2/3-seat, desk 1.2/1.4, sideboard, coffee table; the 3.11 left-overs (Display/Shared Shelf, storage racks, dryer, stove, counters).
+- Not verified: FPS on Costin's phone (pane is rAF-throttled); beds 90/160, nightstands 40/55, tables 2/6 not seen in the app (no preset uses those sizes yet; only GLB-on-disk + unit test).
+
+### ▶ Sun 6 Dec: tiny-house bed with drawers + headboard shelving
+- One piece, real size, same pipeline (`build_variants.py` → new `tinyhouse_bed()`): bed 140×200 (and 90×200) on a 0.40 m drawer base (2–3 drawers per long side, front handles), headboard as open shelving 0.25 deep × 1.0–1.2 high (2 shelves, a few books / a lamp), total depth ≈ 2.25 m → check it still fits the 2.5 m interior with the door zone free. Budget ≤ 5k tris, ≤ 250 KB. Register as `bed` variants (`bed-storage-140`, `-90`) in `furnitureVariants.ts`; Chat 5 adds the preset slot. Cross-check against the 2.12 tiny-house patterns (`docs/research/2026-11-30-R1-layout-rules.md`).
+
 ## ▶ Next up first: 3.11 (Sun 6 Dec or next quota), written by 3.10 on 28 Nov
 
 ### ⏸ 3.11 progress (running 28 Nov night; resume here after the 06:00 quota reset)
