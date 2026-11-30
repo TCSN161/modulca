@@ -59,3 +59,24 @@ Finish:
 - F3 done. The review list for the partner architect (F2 + F3, 12 questions) is in `docs/research/2026-11-26-catuc-partner-review-list.md`, and Chat 7 packages it for Sat 28.
 - Open question that may change F2: Annex 6 puts P/P+1 single-family houses in **CC1**, and art. 440(3) says CC1 projects need no technical checking. F2 §3.2/§4.6 say checking is required for a permit. Wait for the architect's answer and don't edit F2 before then.
 - Legea 10/1995 is mostly repealed (art. 576(3)(c)). If F4/F6 or the live files cite it as in force, correct it.
+
+---
+
+# Hand-over to Chat 5 — "A0: layout rules as data" (written by 2.12, 2026-11-30)
+
+**Model:** Opus or Sonnet · code, Chat 5 paths only · does not replace the 2.06 prompt above.
+
+## Prompt
+
+You are Chat 5 Design + Drawings, session `5.NN.Drawings_A0-LayoutRules_YYYYMMDD`. Talk to Costin in Romanian.
+
+Read first: the §9 files in `docs/MCA-DOC-CHAT-WORKFLOW-2026-11-22.md`, `docs/research/2026-11-30-R1-layout-rules.md` (§0, §1–§4, §6, §10, §12, §13), `src/features/design/layouts.ts` and `layouts.overlap.test.ts`.
+
+Task: turn rules into typed data plus a pure checker (no UI yet). Interior 2.5 × 2.5 m; every rule keeps its R1 id, severity, cm values, RO+EN+NL text, source and `status: "draft"` (no architect review yet). Suggested files: `src/features/design/rules/{types,rules,check}.ts`, each under 500 lines.
+
+Code in this order (block level, fits one module):
+1. GEN-01, GEN-02, GEN-03 (move from the overlap test; the 24 presets must stay green).
+2. GEN-04, GEN-05, BED-02, BED-05, KIT-01, BTH-01, BTH-04, OFF-02. Needs item tags and a front/head side per item; `path` = grid flood fill.
+3. GEN-07, GEN-13 (need wall type per side).
+
+Run the checker on all 24 presets and report every violation. Do not silently loosen a rule or move furniture to make it pass: list the failures and ask Costin which to fix. Leave GEN-11, GEN-12, BTH-05, BTH-06, KIT-06, KIT-09 for later (data missing in the model). Design the room input as a polygon with doors per side, so 2+ modules (R1 §10) need no rewrite.
