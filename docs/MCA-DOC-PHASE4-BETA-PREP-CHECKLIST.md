@@ -3,7 +3,7 @@
 **Phase**: 4 — Dec 15-22, 2026  
 **Prev**: [[MCA-SPEC-CATUC-PHASE3-PLATFORM]]  
 **Next**: Invite-only beta Dec 15 - Jan 15  
-**Owner**: Costin + Claude + Vlad (sign-off)
+**Owner**: Costin + Claude + Arhitectul Partener (sign-off)
 
 ---
 
@@ -13,23 +13,23 @@
 
 - [ ] F1 PermitTracker.tsx — live (done Nov 20)
 - [ ] F2 building-permit-process.md — deployed from .new.md (Phase 2)
-- [ ] F3 modular-prefab-regulations.md — deployed + Vlad sign-off
-- [ ] F4 urban-planning-pug-puz.md — deployed + Vlad sign-off
+- [ ] F3 modular-prefab-regulations.md — deployed + Arhitectul Partener sign-off
+- [ ] F4 urban-planning-pug-puz.md — deployed + Arhitectul Partener sign-off
 - [ ] F5 _meta.yaml — live (done Nov 20)
 - [ ] F6 building-permit-romania.md — body complete + deployed
 - [ ] F7 choosing-land-modular-home.md — live (done Nov 21)
 - [ ] F9 articles-ro.ts — live (done Nov 21)
 - [ ] F10 ro-03 draft — live (done Nov 21)
-- [ ] New: catuc-169-2026.md — Vlad sign-off + deployed
+- [ ] New: catuc-169-2026.md — Arhitectul Partener sign-off + deployed
 - [ ] New: catuc-clarificari.md — deployed (Ministry answers)
 
-**Deploy procedure**: for each `.new.md` file approved by Vlad:
+**Deploy procedure**: for each `.new.md` file approved by Arhitectul Partener:
 ```bash
 # In repo
 git mv src/knowledge/path/to/file.new.md src/knowledge/path/to/file.md
 npm run build:kb   # regen _index.ts
 npm run build      # verify
-git commit -m "feat(catuc): deploy F<N> after Vlad review"
+git commit -m "feat(catuc): deploy F<N> after Arhitectul Partener review"
 git push
 # Vercel auto-deploys
 ```
@@ -39,7 +39,7 @@ git push
 - [ ] `/catuc-check` route live + 10+ tests green
 - [ ] PermitTracker v0 downloads notification package
 - [ ] Profile engine returns consistent output
-- [ ] Vlad sign-off on PDF templates (with "DRAFT - pending signatory architect validation" removed)
+- [ ] Arhitectul Partener sign-off on PDF templates (with "DRAFT - pending signatory architect validation" removed)
 - [ ] E2E Playwright test: Step 1 → Step 14 → download works
 
 ### 1.3 Infrastructure gates
@@ -55,15 +55,15 @@ git push
 
 ### 1.4 Legal/Human gates
 
-- [ ] Arh. Vlad Ioniță formal engagement signed (B4 resolved)
-- [ ] Vlad listed on `/about` or `/team` page (if agreed)
+- [ ] Arhitectul Partener formal engagement signed (B4 resolved)
+- [ ] Arhitectul Partener listed on `/about` or `/team` page (if agreed)
 - [ ] Privacy Policy up-to-date (CATUC content references)
 - [ ] Terms of Service: beta user clause ("preview product, no SLA")
 - [ ] GDPR DPA with Supabase + Resend + Sentry + Vercel (EXT-OPS-001 from April)
 
 ### 1.5 Beta cohort prep
 
-- [ ] 10-20 invite-only user list (Vlad recommendations + personal network)
+- [ ] 10-20 invite-only user list (Arhitectul Partener recommendations + personal network)
 - [ ] Invite email template drafted
 - [ ] Beta-specific onboarding flow (show "BETA" badge + feedback widget)
 - [ ] Feedback form (Google Form or built-in /feedback)
@@ -119,7 +119,7 @@ Weekly:
 
 | Risk | Mitigation |
 |---|---|
-| Vlad doesn't sign off F3 in time | Backup: deploy F3 with explicit "unreviewed draft" banner, defer full deploy to Jan |
+| Arhitectul Partener doesn't sign off F3 in time | Backup: deploy F3 with explicit "unreviewed draft" banner, defer full deploy to Jan |
 | Critical bug mid-beta | Hotfix workflow: push to master → auto-deploy → notify affected users via Resend |
 | Beta users confused by missing features | Beta badge + "coming soon" markers on Step 14 advanced tools |
 | Low signup rate (< 5 in first week) | Costin personal outreach + reduce ask (just signup, no review needed) |
@@ -132,7 +132,7 @@ Weekly:
 - [ ] All 10 CATUC files live
 - [ ] 10+ beta signups within 72h of invite
 - [ ] 0 critical errors in Sentry first 48h
-- [ ] First user successfully downloads notification package (Vlad reviews it)
+- [ ] First user successfully downloads notification package (Arhitectul Partener reviews it)
 
 If 3/4 → GREEN. If 2/4 → YELLOW, iterate before Jan go/no-go. If 1/4 → consider delaying public launch Feb 1.
 

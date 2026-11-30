@@ -37,7 +37,7 @@ Rule: **one deliverable per session**. Start a new session when the old one is p
 | 4 Billing | last session 19 Nov | **New `4.0x.Billing_Full-Account-Beta-Promo_20261126`** |
 | 5 Drawings | never opened | **New `5.01.Drawings_Export-Audit_20261127`**, read-only |
 | 6 Marketing | 6.02 running | Continue; nothing to add for this sprint |
-| 7 Partners | last session 23 Nov | **New `7.0x.Partners_Vlad-Agreement-DPA_20261127`** |
+| 7 Partners | last session 23 Nov | **New `7.0x.Partners_Architect-Agreement-DPA_20261127`** |
 
 Sessions are started by MAIN in the same folder and touch only their own §10 paths, so parallel runs don't collide. At most **3 running at the same time** (RAM; see the Nahimic note in the W48 log).
 
@@ -61,7 +61,7 @@ Time estimates are agent time. Token estimates are Claude Code subscription usag
 | # | Item | When | Time / tokens |
 |---|---|---|---|
 | N1 | **Consultant Claude fix (§4.1)**: drop `temperature` for Sonnet 5.5; move to `@anthropic-ai/sdk`; set effort; add prompt caching on the KB system prompt; smoke test 5 questions | Thu 26 | 1 h / M |
-| N2 | F3 modular-prefab-regulations (critical, Claude only) + Vlad package note | Fri 27 | 3–4 h / L |
+| N2 | F3 modular-prefab-regulations (critical, Claude only) + Arhitectul Partener package note | Fri 27 | 3–4 h / L |
 | N3 | (W49) F4 + F6 | Mon 30 | 3 h / L |
 
 ### Chat 3 — Engines
@@ -74,7 +74,7 @@ Time estimates are agent time. Token estimates are Claude Code subscription usag
 ### Chat 4 — Billing
 | # | Item | When | Time / tokens |
 |---|---|---|---|
-| B1 | Full-account path: confirm that `profiles.tier = 'constructor'` unlocks everything (credits, quotas, consultant tier); document an **admin "comp account" procedure** (no Stripe charge) for Costin, Vlad and testers | Thu 26 | 1 h / M |
+| B1 | Full-account path: confirm that `profiles.tier = 'constructor'` unlocks everything (credits, quotas, consultant tier); document an **admin "comp account" procedure** (no Stripe charge) for Costin, Arhitectul Partener and testers | Thu 26 | 1 h / M |
 | B2 | Beta promo path end-to-end in Stripe TEST (invite → Premium 3 months → dated downgrade) | Fri 27 | 1.5 h / M |
 | B3 | (W50) beta badge + feedback widget | later | — |
 
@@ -89,7 +89,7 @@ Time estimates are agent time. Token estimates are Claude Code subscription usag
 ### Chat 7 — Partners
 | # | Item | When | Time / tokens |
 |---|---|---|---|
-| P1 | Vlad agreement draft (Layer A €50 + €100 deferred) + email/handoff wording DTAC→PAC | Fri 27 | 1 h / M |
+| P1 | Arhitectul Partener agreement draft (Layer A €50 + €100 deferred) + email/handoff wording DTAC→PAC | Fri 27 | 1 h / M |
 | P2 | DPA emails to Supabase, Resend, Sentry and Vercel, ready to send | Fri 27 | 45 min / S |
 
 **Sprint total (agents)**: ~15–18 h of agent work, spread over 2 days in parallel. Usage is roughly **2–3 full 5-hour windows**, or about **15–25% of a weekly limit** (rough; depends on the plan; Settings → Usage shows the real number).
@@ -106,7 +106,7 @@ Time estimates are agent time. Token estimates are Claude Code subscription usag
 | Thu 26 | Reserve the @modulca handles (Chat 6 list) | 20 min |
 | Fri 27 | Walk the smoke test yourself **after** MAIN's run: look and feel, render quality, "would I show this to a client?" Write notes freely; MAIN turns them into BUG lines | 1–1.5 h |
 | Fri 27 | Read F3 | 30 min |
-| on reply | Vlad call | 45 min |
+| on reply | Arhitectul Partener call | 45 min |
 | optional | Disable NahimicService permanently (services.msc) | 2 min |
 
 ---

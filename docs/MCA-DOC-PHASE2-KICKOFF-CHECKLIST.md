@@ -10,7 +10,7 @@ Checklist concret pentru ziua de kickoff. Dacă prep-ul weekend-ului a mers → 
 
 ## ✅ Pre-condiții din weekend (verifică că sunt done)
 
-- [ ] **Vlad Ioniță** — email trimis (Lu 23 sau mai devreme), ideal confirmat că e disponibil Nov 28-Dec 3 pentru review
+- [ ] **Arhitectul Partener** — email trimis (Lu 23 sau mai devreme), ideal confirmat că e disponibil Nov 28-Dec 3 pentru review
 - [ ] **NotebookLM Q&A** — Q1-Q10 (minim) ingestate, răspunsurile într-un JSON structurat
 - [ ] **Weekly budget** reset (Sâmbătă 6 AM, deja trecut Mi)
 
@@ -53,9 +53,9 @@ Pauză. Decizi tu: cu Claude sau fără pentru etapa următoare.
 - Delegate primul draft la DeepSeek dacă vrei (cost ~$0.50)
 - Claude review final + refining
 
-**Pas 5 — Send F2 to Vlad pentru review** — tu
+**Pas 5 — Send F2 to Arhitectul Partener pentru review** — tu
 - Email cu link către branch sau atașat PDF export
-- "Vlad, primul draft CATUC pentru review. Fereastră Nov 28 - Dec 3. Focus pe secțiunile [X, Y]."
+- "Arhitectul Partener, primul draft CATUC pentru review. Fereastră Nov 28 - Dec 3. Focus pe secțiunile [X, Y]."
 
 ### Seară (18:00-20:00) — F3 kickoff (CRITICAL)
 
@@ -63,18 +63,18 @@ Pauză. Decizi tu: cu Claude sau fără pentru etapa următoare.
 - Skeleton la `modular-prefab-regulations.new.md`
 - Content din NotebookLM Q5 (modular/prefab mentions) + Q7 (anexe) + Q10 (architect role)
 - **MULT mai atent decât F2** — e critical legal content pentru USP-ul nostru
-- Marchez TBD pe orice unclear → așteaptă Vlad
+- Marchez TBD pe orice unclear → așteaptă Arhitectul Partener
 
 ---
 
 ## 🎯 Deliverables fin ziua
 
-- [ ] F2 `.new.md` COMPLETE (deploy gated pe Vlad)
-- [ ] F3 `.new.md` 50-60% done, restul așteaptă Vlad per-paragraph
+- [ ] F2 `.new.md` COMPLETE (deploy gated pe Arhitectul Partener)
+- [ ] F3 `.new.md` 50-60% done, restul așteaptă Arhitectul Partener per-paragraph
 - [ ] Article mapping table 80%+ filled în MCA-SPEC-CATUC-PHASE2-PLAN
-- [ ] First Vlad email sent cu F2 draft
+- [ ] First Arhitectul Partener email sent cu F2 draft
 
-**Fail state tolerable**: dacă F3 nu avansează, nu-i panică — F3 e gated de Vlad anyway.
+**Fail state tolerable**: dacă F3 nu avansează, nu-i panică — F3 e gated de Arhitectul Partener anyway.
 
 **Hard fail state**: dacă F2 nu-i done, Phase 2 timeline alunecă — risk pentru Dec 15 beta.
 
@@ -94,9 +94,9 @@ Pauză. Decizi tu: cu Claude sau fără pentru etapa următoare.
 
 ## 📅 Joi 27 Nov — continuare
 
-- F3 complete + handoff Vlad full review
+- F3 complete + handoff Arhitectul Partener full review
 - F4 `urban-planning-pug-puz.new.md` start (skeleton deja făcut sâmbătă dimineață)
-- Vlad primește primele feedback-uri pe F2 (hopefully)
+- Arhitectul Partener primește primele feedback-uri pe F2 (hopefully)
 
 ---
 
@@ -106,20 +106,20 @@ Pauză. Decizi tu: cu Claude sau fără pentru etapa următoare.
 |---|---|
 | NotebookLM n-a răspuns bine la 3+ queries | Fallback: Perplexity cu aceleași Q, sau direct grep `catuc-169-2026-text.md` |
 | DeepSeek balance $0 | Chat 4 action: $5 top-up | Sau alternativ: Groq free tier gpt-oss-120b |
-| Vlad nu răspunde până vineri | Follow-up email, apoi backup architect (user to identify) |
+| Arhitectul Partener nu răspunde până vineri | Follow-up email, apoi backup architect (user to identify) |
 | Prod cade mid-phase | Sentry alert → pausăm Phase 2, fix prod primul |
 
 ---
 
 ## ✅ Success criteria sfârșit săptămână (vineri 28)
 
-- F2 deployed `.new.md` → `.md` dacă Vlad aprobă până vineri după-amiază
-- F3 50%+ complete, waiting Vlad specifics
+- F2 deployed `.new.md` → `.md` dacă Arhitectul Partener aprobă până vineri după-amiază
+- F3 50%+ complete, waiting Arhitectul Partener specifics
 - F4 draft complete
 - Zero prod incidents
 - MCA-LOG-2026-11-28 written cu progress real
 
-**Phase 2 health check vineri**: 60-70% complete = good; >80% = excellent; <50% = reschedule Vlad.
+**Phase 2 health check vineri**: 60-70% complete = good; >80% = excellent; <50% = reschedule Arhitectul Partener.
 
 ---
 

@@ -187,7 +187,7 @@ Return as markdown with:
   - NotebookLM → raw CATUC synthesis (user drives, free)
   - DeepSeek → first-pass translation of 9 files (API calls, ~$5 total)
   - Opus 4.7 extra → final legal wording review per file (expensive but critical)
-  - Vlad Ioniță → final human check
+  - Arhitectul Partener → final human check
 - Phase 3 PermitTracker — Sonnet 5.5 for coding, Opus extra only for schema design
 
 ### Long term (Dec 15+, Phase 4-7)

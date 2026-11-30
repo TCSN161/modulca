@@ -50,7 +50,7 @@ Prod verified healthy after each rotation (ops:check 30 ✅, /api/health status 
 - [x] Pre-Phase 2 body inline refs: F9 (articles-ro.ts 2 blog bodies), F10 (ro-03 blog draft)
 - [x] F2 skeleton stub (`building-permit-process.new.md`) — chapters + TBD markers ready for NotebookLM content fill
 - [x] knowledge/_index.ts regenerated (reflects all frontmatter updates)
-- [ ] Vlad Ioniță formal engagement (user coordinate — email template at `docs/MCA-DOC-VLAD-EMAIL-TEMPLATE.md`)
+- [ ] Arhitectul Partener formal engagement (user coordinate — email template at `docs/MCA-DOC-ARCHITECT-EMAIL-TEMPLATE.md`)
 - [ ] NotebookLM upload done by user (step-by-step in `docs/MCA-DOC-WEEKEND-PLAN-2026-11-22.md`)
 - [ ] F3, F4, F6 body — Phase 2 kickoff work (needs NotebookLM content)
 
@@ -62,7 +62,7 @@ Prod verified healthy after each rotation (ops:check 30 ✅, /api/health status 
 
 Open:
 - **B2** 7 remaining CATUC files — Phase 2 Nov 26
-- **B4** Vlad Ioniță formal engagement — user action this week
+- **B4** Arhitectul Partener formal engagement — user action this week
 - **B8** EXT-OPS-001 user decisions — Phase 6 reactivate
 - **B15** 6 remaining vulnerabilities (require sharp breaking change) — dedicated session
 - **B16** Novita top-up decision — deferred when revenue
@@ -86,7 +86,7 @@ Closed yesterday:
 | Day | Priority |
 |---|---|
 | **Sat 21 (today)** | Rotations + status doc + F7 |
-| **Sun 22** | Vlad Ioniță outreach, NotebookLM upload (user, 30 min) |
+| **Sun 22** | Arhitectul Partener outreach, NotebookLM upload (user, 30 min) |
 | **Mon 23** | Rest / optional: minor doc cleanup, Weekly Ops setup if desired |
 | **Tue 24** | Prep Phase 2 — identify first batch of articles for DeepSeek translate |
 | **Wed 25** | Prep continue |

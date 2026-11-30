@@ -52,7 +52,7 @@ If Chat 3's billing audit cron picks up anything that looks "not configured", ch
 - 4 critical keys rotated (Anthropic, Supabase x2, OpenAI); exposed screenshot keys all revoked
 
 ### Phase 2 pre-prep complete
-- **10/10 CATUC files** touched (F1, F5, F6 frontmatter + F7 frontmatter + F9/F10 body refs + F2/F3/F4 full skeletons marked TBD for Vlad)
+- **10/10 CATUC files** touched (F1, F5, F6 frontmatter + F7 frontmatter + F9/F10 body refs + F2/F3/F4 full skeletons marked TBD for Arhitectul Partener)
 - `/api/catuc-translate` route deployed
 - NotebookLM query packet complete
 

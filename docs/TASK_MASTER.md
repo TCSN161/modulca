@@ -61,16 +61,16 @@ See `docs/MCA-SPEC-CATUC-PHASE2-PLAN.md` for detailed per-file plan. Summary:
 | MCA-P2-T03 | Claude: integrate NotebookLM answers into article mapping table | M | ⏳ | Claude | Fills `MCA-SPEC-CATUC-PHASE2-PLAN` §4 |
 | MCA-P2-T04 | F1 PermitTracker.tsx — update legal text | S | ⏳ | Claude | 1 line edit |
 | MCA-P2-T05 | F2 building-permit-process.new.md | L | ⏳ | Claude + DeepSeek | 2-3h rewrite |
-| MCA-P2-T06 | F3 modular-prefab-regulations.new.md (CRITICAL legal) | L | ⏳ | Claude + Vlad | 3-4h, every word reviewed |
+| MCA-P2-T06 | F3 modular-prefab-regulations.new.md (CRITICAL legal) | L | ⏳ | Claude + Arhitectul Partener | 3-4h, every word reviewed |
 | MCA-P2-T07 | F4 urban-planning-pug-puz.new.md | M | ⏳ | Claude | 2h |
 | MCA-P2-T08 | F5 _meta.yaml sources | S | ⏳ | Claude | 5 min |
 | MCA-P2-T09 | F6 building-permit-romania.new.md (17-guides) | L | ⏳ | Claude + DeepSeek | 3-4h |
 | MCA-P2-T10 | F7 choosing-land-modular-home.new.md | S | ⏳ | Claude | 1h |
 | MCA-P2-T11 | F9 articles-ro.new.ts blog refs | M | ⏳ | Claude | 1h |
 | MCA-P2-T12 | F10 docs/blog-drafts in-place rewrite | S | ⏳ | Claude | 30 min |
-| MCA-P2-T13 | New: catuc-169-2026.new.md authoritative chapter | L | ⏳ | Claude + Vlad | 4-5h |
+| MCA-P2-T13 | New: catuc-169-2026.new.md authoritative chapter | L | ⏳ | Claude + Arhitectul Partener | 4-5h |
 | MCA-P2-T14 | New: catuc-clarificari.new.md Ministry answers | M | ⏳ | Claude | 2-3h |
-| MCA-P2-T15 | Vlad Ioniță formal review window | user | ⏳ | User + Vlad | Nov 28 - Dec 3 |
+| MCA-P2-T15 | Arhitectul Partener formal review window | user | ⏳ | User + Arhitectul Partener | Nov 28 - Dec 3 |
 | MCA-P2-T16 | Deploy: mv .new.md → .md + build:kb regen + commit | S | ⏳ | Claude | Atomic step |
 
 ### Phase 3-7 — High-level placeholders
@@ -96,7 +96,7 @@ Linked: `docs/MCA-DOC-BLOCKERS-2026-11-19.md`
 | ~~B1 Supabase paused~~ | ~~Phase 1 audit~~ | ✅ RESOLVED | — |
 | B2 11→10 files with repealed law refs | Phase 2 deploy | Claude (Phase 2 writes) | Dec 5 |
 | B3 NeufertAI model outdated | Better UX | Claude (quick fix) | Phase 1-2 |
-| B4 Vlad Ioniță formal engagement | Phase 2 CATUC review | User | Before Dec 1 |
+| B4 Arhitectul Partener formal engagement | Phase 2 CATUC review | User | Before Dec 1 |
 | B5 CATUC folder not committed | Repo integrity | ✅ RESOLVED | — |
 | B6 npm version outdated | Minor | User | Phase 1 cleanup |
 | B7 April sessions status in TRACKER | Documentation | ✅ RESOLVED | — |

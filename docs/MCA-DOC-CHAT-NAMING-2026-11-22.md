@@ -19,7 +19,7 @@ Use single-word English short names. No RO/EN mixing, no spaces, no slashes.
 | 4 | **Billing** | Pricing, subscriptions, credit manager, Stripe, bank, CUI, API-key signup | "Prices/Accounts", "Preturi, conturi", "Preturi conturi" |
 | 5 | **Design + Drawings** | Configurator core (wizard, design, land, products, project save) + technical drawings, DWG/PDF export, CAD standards (renamed 2026-11-26) | "Technical Drawings", "desen tehnic" |
 | 6 | **Marketing** | Communication, content strategy, YouTube/social, NotebookLM Studio outputs, CATUC service positioning | — (registered 2026-11-25) |
-| 7 | **Partners** | Collaborators + partners: Vlad engagement, engineers, module producers, DPAs, startup programs, journalists, strategic partners | "Colaboratori si parteneri" |
+| 7 | **Partners** | Collaborators + partners: Arhitectul Partener engagement, engineers, module producers, DPAs, startup programs, journalists, strategic partners | "Colaboratori si parteneri" |
 | 8 | **Express** | Automated wizard (prompt/questions → full project, renders, presentation) + golden-brief E2E tests | — (registered 2026-11-26) |
 | 9 | **Radar** | AI/tools news intake, AI radar, monthly upgrade-day sweep | — (registered 2026-11-26) |
 | 10 | **Business** | Business plan, revenue streams, unit economics, market, investors | — (registered 2026-11-26) |
@@ -88,7 +88,7 @@ Phase 2 (10 days) is NOT one session — it's 5-7 sessions:
 2.02.Neufert_Phase2-F2-Content_20261126
 2.03.Neufert_Phase2-F3-Content_20261127
 2.04.Neufert_Phase2-F4-Content_20261128
-1.05.MAIN_Phase2-Vlad-Integration_20261201
+1.05.MAIN_Phase2-Architect-Integration_20261201
 1.06.MAIN_Phase2-Deploy_20261205
 ```
 
@@ -119,7 +119,7 @@ Content:
 | Day | Chat | Session name | Est. duration | Est. tokens |
 |---|---|---|---|---|
 | Mon 23 | 1.MAIN | 1.02.MAIN_WeeklyPlan_20261123 | 20 min | 5k |
-| Mon 23 | user | — Vlad email send | 30 min | 0 |
+| Mon 23 | user | — Arhitectul Partener email send | 30 min | 0 |
 | Tue 24 | user | — NotebookLM Q1-Q10 | 1h | 0 |
 | Tue 24 | 1.MAIN | 1.03.MAIN_NotebookLM-Ingest_20261124 | 20 min | 5k |
 | Wed 26 | 2.Neufert | 2.02.Neufert_Phase2-F2-Content_20261126 | 3h | 30k |
@@ -131,14 +131,14 @@ Content:
 
 ## Priorities
 1. Phase 2 content (F2 → F3 → F4 order)
-2. Vlad review loop (start Nov 28)
+2. Arhitectul Partener review loop (start Nov 28)
 
 ## Dependencies
 - NotebookLM Q&A must land before F2 content work
-- Vlad availability window (Nov 28 - Dec 3)
+- Arhitectul Partener availability window (Nov 28 - Dec 3)
 
 ## Risks
-- Vlad slow to reply → activate backup template from MCA-DOC-VLAD-EMAIL-TEMPLATE.md §Notes
+- Arhitectul Partener slow to reply → activate backup template from MCA-DOC-ARCHITECT-EMAIL-TEMPLATE.md §Notes
 - NotebookLM quality poor → fallback Perplexity
 
 ## Lessons applied from W{nn-1}

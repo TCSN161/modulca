@@ -85,7 +85,7 @@
 | `supabase/migrations/**` | Database schema — breaking changes irreversible |
 | `.env.local` + `.env.example` | Secrets — never leave Claude orchestration |
 | Stripe live keys | Financial — never share externally |
-| CATUC legal content FINAL review | Legal liability — final version needs arhitect semnatar (Vlad Ioniță) |
+| CATUC legal content FINAL review | Legal liability — final version needs arhitect semnatar (Arhitectul Partener) |
 | Deploy scripts (`stripe:go-live`, env:sync) | Prod state — one wrong env = site down |
 | User PII (test accounts, DPA replies) | GDPR |
 | Commit author & push commands | Audit trail integrity |

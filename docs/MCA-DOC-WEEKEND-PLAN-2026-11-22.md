@@ -18,10 +18,10 @@ Ai livrat 3 zile intense. Weekend-ul merită liniște. Nu-ți face program dens 
 
 ### 🌟 Prioritate MARE (impact mare / timp mic)
 
-#### A. Vlad Ioniță outreach (30 min)
+#### A. Arhitectul Partener outreach (30 min)
 - **Când**: Duminică seara sau Luni dimineața
-- **Ce**: Open [docs/MCA-DOC-VLAD-EMAIL-TEMPLATE.md](MCA-DOC-VLAD-EMAIL-TEMPLATE.md) → personalize (adaugă sume, nr telefon, zile preferate call) → send
-- **De ce**: Phase 2 deploy e blocat fără Vlad engagement. Mai repede îl începi, mai repede închidem blocker B4.
+- **Ce**: Open [docs/MCA-DOC-ARCHITECT-EMAIL-TEMPLATE.md](MCA-DOC-ARCHITECT-EMAIL-TEMPLATE.md) → personalize (adaugă sume, nr telefon, zile preferate call) → send
+- **De ce**: Phase 2 deploy e blocat fără Arhitectul Partener engagement. Mai repede îl începi, mai repede închidem blocker B4.
 
 #### B. NotebookLM CATUC upload (15 min + 1h paste)
 - **Când**: Când ai 1-2h liber și calm (Sâmbătă după-amiază, Duminică dimineață?)
@@ -73,15 +73,15 @@ Ai livrat 3 zile intense. Weekend-ul merită liniște. Nu-ți face program dens 
 
 | Zi | Priority | Ce |
 |---|---|---|
-| **Lu 23** | Vlad outreach (dacă nu ai făcut în weekend) | Email send |
+| **Lu 23** | Arhitectul Partener outreach (dacă nu ai făcut în weekend) | Email send |
 | **Lu 23** | Opt: light cleanup/review cu Claude dacă vrei | ~30 min |
 | **Ma 24** | NotebookLM Q&A dacă n-ai făcut weekend | ~1h user + 1h Claude integration |
 | **Mi 25** | Prep ultim: verific toate deferredele deschise, revizuim planul Phase 2 | ~30 min cu Claude |
 | **Mi 26** | **PHASE 2 KICKOFF** — F2 building-permit-process.new.md | ~3h Claude + review cu tine |
-| **Jo 27** | F3 modular-prefab-regulations.new.md (CRITICAL — fiecare cuvânt review Vlad) | ~4h Claude + 2h Vlad |
+| **Jo 27** | F3 modular-prefab-regulations.new.md (CRITICAL — fiecare cuvânt review Arhitectul Partener) | ~4h Claude + 2h Arhitectul Partener |
 | **Vi 28** | F4 + F6 body rewrites | ~3h |
 
-Vlad window pentru review: **Nov 28 - Dec 3** (din email template suggerit). Depinde de când răspunde.
+Arhitectul Partener window pentru review: **Nov 28 - Dec 3** (din email template suggerit). Depinde de când răspunde.
 
 ---
 
@@ -98,14 +98,14 @@ Vlad window pentru review: **Nov 28 - Dec 3** (din email template suggerit). Dep
 
 - **Prod cade** (modulca.eu nu răspunde): deschizi Claude Code → "sentry errors?" + verific log
 - **Workflow failure email de la GitHub**: forward sau paste în chat
-- **Vlad întreabă ceva tehnic imediat**: link-l la `docs/MCA-SPEC-CATUC-PHASE2-PLAN.md` ca să vadă scope
+- **Arhitectul Partener întreabă ceva tehnic imediat**: link-l la `docs/MCA-SPEC-CATUC-PHASE2-PLAN.md` ca să vadă scope
 - **Orice dubiu**: deschide Claude Code, întreabă — mai bine să întrebi 1 min decât să strici ceva
 
 ---
 
 ## ☕ Bottom line
 
-Weekend-ul = ori odihnă pură, ori max **A + B** (Vlad email + NotebookLM Q&A) = ~2h total, nimic mai mult. Restul aștepta până Luni/Miercuri.
+Weekend-ul = ori odihnă pură, ori max **A + B** (Arhitectul Partener email + NotebookLM Q&A) = ~2h total, nimic mai mult. Restul aștepta până Luni/Miercuri.
 
 Phase 2 va porni în ritm bun pentru că:
 - Infrastructure 100% ready

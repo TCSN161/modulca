@@ -63,12 +63,12 @@ Links can be YouTube, X, blogs or Anthropic posts. Radar reads or summarizes eac
 | Claude Sheets (beta, 10 Nov; exports .xlsx/CSV; paid plans per secondary sources) | Beta cohort tracker (budget done in [MCA-DOC-BUDGET-2026](MCA-DOC-BUDGET-2026.md)), cost estimator — [note](radar/2026-11-26-claude-sheets-office.md) | 🧪 |
 | Claude for Google Docs / Sheets / Slides add-on (beta) | Same sheets, edited where Costin already keeps them; needed plan not stated on the product page | 🧪 |
 | Claude for Excel / Word / PowerPoint / Outlook add-ins (Pro, Max, Team, Enterprise) | Only if you work in Microsoft 365 | 👀 |
-| Word / Google Docs, Claude Docs (in any chat since 16 Sep) | Vlad agreement, DPA letters, press kit | 🧪 |
+| Word / Google Docs, Claude Docs (in any chat since 16 Sep) | Arhitectul Partener agreement, DPA letters, press kit | 🧪 |
 | PowerPoint / Claude Slides (in any chat since 16 Sep) | Investor deck, webinar slides for architects | 🧪 |
 | Artifacts (all plans; install as desktop app in beta, 24 Nov) | Investor one-pager, internal dashboards (sprint board, budget) | 🧪 |
 | Interactive connectors (10 Nov): partner apps open inside Claude (Adobe, Notion; Figma announced per secondary source) | Marketing visuals without leaving the chat | 👀 (Chat 6) |
 | Send/save files with connected apps (beta, 24 Nov, Pro/Max) | Drop generated PDFs into Drive | 👀 |
-| Gmail / Calendar connectors | Draft partner emails, schedule the Vlad call | 👀 (always with your approval before sending) |
+| Gmail / Calendar connectors | Draft partner emails, schedule the partner architect call | 👀 (always with your approval before sending) |
 | Claude Meetings (beta, Team/Enterprise only) | Notes on partner calls; needs a pricier plan | ⛔ for now |
 
 ## 4. Visuals: renders, video, 3D, presentation, promotion

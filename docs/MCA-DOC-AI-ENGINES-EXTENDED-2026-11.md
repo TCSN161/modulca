@@ -42,7 +42,7 @@
 - ElevenLabs = audio/voice/dubbing focus, NOT image
 - They released **ElevenLabs Sound Effects 2.0** (Oct 2026) — image-adjacent (generates ambient audio from image/text)
 - No image generation product from ElevenLabs
-- **Verdict**: ❌ **Not applicable for image render pipeline**. HOWEVER, ElevenLabs IS relevant for **Phase 5 marketing** — generate Romanian voiceover for walkthrough videos from Vlad's architect script. Track for later.
+- **Verdict**: ❌ **Not applicable for image render pipeline**. HOWEVER, ElevenLabs IS relevant for **Phase 5 marketing** — generate Romanian voiceover for walkthrough videos from the partner architect's architect script. Track for later.
 
 ### 1.6 Raphael AI (raphael.app)
 - Free FLUX wrapper (frontend over free providers)

@@ -15,12 +15,12 @@ Post Phase 1 close, consolidated clean list. Old blockers (B1, B3, B5, B7, B10, 
 - **Status**: 4/10 pre-prepped (F1, F5, F6 frontmatter, F7 frontmatter, F9 body, F10 body)
 - **Blocked on**: NotebookLM upload by user → `scripts/catuc-ingest.mjs` processes → .new.md siblings
 - **Phase**: 2 (Nov 25 - Dec 5)
-- **Owner**: User (NotebookLM) + Claude (writing) + Vlad Ioniță (review)
+- **Owner**: User (NotebookLM) + Claude (writing) + Arhitectul Partener (review)
 
-### B4. Vlad Ioniță formal engagement not documented
+### B4. Arhitectul Partener formal engagement not documented
 - **Impact**: Legal exposure if we deploy CATUC content without signatory architect
-- **Fix**: User sends outreach email (template ready in `docs/MCA-DOC-VLAD-EMAIL-TEMPLATE.md`)
-- **Deadline**: Before Dec 1 (Vlad window Nov 28 - Dec 3)
+- **Fix**: User sends outreach email (template ready in `docs/MCA-DOC-ARCHITECT-EMAIL-TEMPLATE.md`)
+- **Deadline**: Before Dec 1 (Arhitectul Partener window Nov 28 - Dec 3)
 - **Owner**: Costin
 - **Phase**: This week
 
@@ -68,4 +68,4 @@ Post Phase 1 close, consolidated clean list. Old blockers (B1, B3, B5, B7, B10, 
 
 **No critical blockers** (all B1/B3/etc. resolved Phase 1).
 
-**Phase 2 primary gating**: B2 → gated on B4 (Vlad engagement) for deploy.
+**Phase 2 primary gating**: B2 → gated on B4 (Arhitectul Partener engagement) for deploy.

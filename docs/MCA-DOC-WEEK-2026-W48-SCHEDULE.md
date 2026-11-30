@@ -13,7 +13,7 @@ Earlier docs say "Phase 2 kickoff **Wed 26** Nov". **26 Nov 2026 is a Thursday.*
 
 **Decision (Costin, 2026-11-23): keep the weekday, move the date → kickoff Wed 25 Nov.**
 - Sequence stays as originally intended: Wed F2 → Thu F3 → Fri F4 + F6. Phase 2 content is done before the weekend.
-- Vlad's review window (Nov 28 – Dec 3) is unchanged and now gets F2–F6 together.
+- the partner architect's review window (Nov 28 – Dec 3) is unchanged and now gets F2–F6 together.
 - Cost: one day less buffer. NotebookLM Q1–Q10 must be ingested by **Tue 24 EOD**.
 - Live docs updated to 25 Nov (KICKOFF-CHECKLIST, PHASE2-PLAN, BLOCKERS-ACTIVE). STATUS-2026-11-21 and WEEKEND-PLAN are point-in-time snapshots and stay as written; this doc supersedes their calendars.
 
@@ -23,8 +23,8 @@ Earlier docs say "Phase 2 kickoff **Wed 26** Nov". **26 Nov 2026 is a Thursday.*
 
 | Day | Chat | Session name | Est. duration | Est. tokens |
 |---|---|---|---|---|
-| Mon 23 | 1.MAIN | 1.02.MAIN_WeeklyPlan-W48_20261123 (this one; stays open for Vlad + NotebookLM updates) | 30 min | 8k |
-| Mon 23 | user | — Vlad email: personalize + send ([template](MCA-DOC-VLAD-EMAIL-TEMPLATE.md)) | 30 min | 0 |
+| Mon 23 | 1.MAIN | 1.02.MAIN_WeeklyPlan-W48_20261123 (this one; stays open for Arhitectul Partener + NotebookLM updates) | 30 min | 8k |
+| Mon 23 | user | — Arhitectul Partener email: personalize + send ([template](MCA-DOC-ARCHITECT-EMAIL-TEMPLATE.md)) | 30 min | 0 |
 | **Wed 25** | user | — NotebookLM: upload 3 CATUC sources + Q1–Q10 ([queries](research/2026-11-19-notebooklm-catuc-queries.md)) | 1–1.5h | 0 |
 | Wed 25 | user | — DeepSeek $5 top-up (Phase 2 translation from Wed 25; or tell MAIN "no") | 2 min | 0 |
 | Wed 25 | 2.Neufert | 2.02.Neufert_NotebookLM-Ingest_20261125 | 30 min | 8k |
@@ -34,7 +34,7 @@ Earlier docs say "Phase 2 kickoff **Wed 26** Nov". **26 Nov 2026 is a Thursday.*
 | Mon 30 (W49) | 2.Neufert | 2.05.Neufert_Phase2-F4-F6-Content_20261130 | 3h | 25k |
 | Fri 27 | 1.MAIN | 1.04.MAIN_Week-Wrap-W48_20261127 (W48 wrap + W49 schedule) | 30 min | 8k |
 | Sat 28 | — | Buffer only (overflow from F3/F4/F6). Default: rest. | — | 0 |
-| Sat 28 → | 7.Partners | Only if Vlad replies: 7.0x.Partners_Vlad-Engagement_{date} | 30 min | 5k |
+| Sat 28 → | 7.Partners | Only if Arhitectul Partener replies: 7.0x.Partners_Architect-Engagement_{date} | 30 min | 5k |
 | Sun 29 | 1.MAIN | 1.05.MAIN_Month-Retro-2026-11_20261129 (last Sunday of month ritual) | 30 min | 8k |
 
 **Total estimated tokens**: ~160k (≈ 103k Neufert, ≈ 22k MAIN, ≈ 5k Partners, rest margin). Weekly budget resets Sat 06:00.
@@ -48,16 +48,16 @@ NAMING doc §3 lists the ingest as `1.03.MAIN_NotebookLM-Ingest`. But `scripts/c
 
 ## 2. Day-by-day detail
 
-### Mon 23 — plan + Vlad outreach
+### Mon 23 — plan + Arhitectul Partener outreach
 - MAIN: this schedule (done). Stays on standby for two user updates:
-  1. **Vlad replied / email sent** → MAIN logs it here (§6) and, if the reply needs follow-up (contract, fee, call), writes `docs/handoffs/MCA-HANDOFF-7-VLAD-ENGAGEMENT-{date}.md` for Chat 7.
+  1. **Arhitectul Partener replied / email sent** → MAIN logs it here (§6) and, if the reply needs follow-up (contract, fee, call), writes `docs/handoffs/MCA-HANDOFF-7-ARCHITECT-ENGAGEMENT-{date}.md` for Chat 7.
   2. **NotebookLM Q1–Q10 done** → MAIN confirms the answers file path and gives the Chat 2 opening prompt (§5).
-- User: send Vlad email. Ask him to confirm the **Nov 28 – Dec 3** review window.
+- User: send Arhitectul Partener email. Ask him to confirm the **Nov 28 – Dec 3** review window.
 
 ### Tue 24 — NotebookLM + readiness gate
 - User (morning, if possible): NotebookLM steps 1–7 from WEEKEND-PLAN §B. Save answers as JSON (or paste in chat; MAIN converts to JSON).
 - Chat 2: `node scripts/catuc-ingest.mjs <qa.json>` → produces `docs/research/2026-11-24-notebooklm-catuc-answers.md` + populated `catuc-169-2026.new.md`. Commit.
-- MAIN (evening): run the "pre-conditions" block of PHASE2-KICKOFF-CHECKLIST (ops:check, workflows, ingest committed, Vlad status). Write `docs/handoffs/MCA-HANDOFF-2-PHASE2-KICKOFF-2026-11-24.md`: F2 → F3 → F4/F6 order, done criteria, which parts go to DeepSeek (translation / boilerplate only — no CATUC legal reasoning).
+- MAIN (evening): run the "pre-conditions" block of PHASE2-KICKOFF-CHECKLIST (ops:check, workflows, ingest committed, Arhitectul Partener status). Write `docs/handoffs/MCA-HANDOFF-2-PHASE2-KICKOFF-2026-11-24.md`: F2 → F3 → F4/F6 order, done criteria, which parts go to DeepSeek (translation / boilerplate only — no CATUC legal reasoning).
 - **Go** if ingest is committed. **No-Go** → F2 slips to Thu 26, F3 to Fri 27, F4 + F6 to Mon 30.
 
 ### Wed 25 — Phase 2 kickoff: F2
@@ -65,21 +65,21 @@ NAMING doc §3 lists the ingest as `1.03.MAIN_NotebookLM-Ingest`. But `scripts/c
 - Done = file complete, frontmatter sources updated, tests green, committed.
 
 ### Thu 26 — F3 (critical legal)
-- `modular-prefab-regulations.new.md`. Every sentence is checked against the CATUC article text; Vlad reviews it in his window.
+- `modular-prefab-regulations.new.md`. Every sentence is checked against the CATUC article text; Arhitectul Partener reviews it in his window.
 
 ### Fri 27 — F4 + F6 + week wrap
 - F4 `urban-planning-pug-puz` (PUG/PUZ remap) + F6 `building-permit-romania.md` body rewrite.
-- Evening MAIN: W48 wrap + `MCA-DOC-WEEK-2026-W49-SCHEDULE.md` (Vlad review loop, fixes from review, F8 index regen after deploy, Phase 2 deploy).
+- Evening MAIN: W48 wrap + `MCA-DOC-WEEK-2026-W49-SCHEDULE.md` (Arhitectul Partener review loop, fixes from review, F8 index regen after deploy, Phase 2 deploy).
 
 ### Sat 28 / Sun 29 — rest
-- Vlad review window opens Sat 28 (if confirmed). Review block = F2 + F3 + F4 + F6 + the already-prepped F1/F5/F7/F9/F10.
+- Arhitectul Partener review window opens Sat 28 (if confirmed). Review block = F2 + F3 + F4 + F6 + the already-prepped F1/F5/F7/F9/F10.
 
 ---
 
 ## 3. Priorities
 
 1. **NotebookLM Q1–Q10 ingested by Tue 24 EOD.** Hard gate for F2.
-2. **Vlad email sent Mon 23.** Closes B4 sooner; his window starts Sat 28.
+2. **Arhitectul Partener email sent Mon 23.** Closes B4 sooner; his window starts Sat 28.
 3. **F2 → F3 → F4/F6** in that order (F3 is the critical legal one).
 4. W49 schedule written on Fri 27 (first real Friday ritual).
 
@@ -91,8 +91,8 @@ NAMING doc §3 lists the ingest as `1.03.MAIN_NotebookLM-Ingest`. But `scripts/c
 |---|---|---|
 | NotebookLM Q&A not done by Tue 24 | User busy / tool friction | No-Go at Tue gate: F2 Thu 26, F3 Fri 27, F4+F6 Mon 30. No work on F2 without source answers. |
 | NotebookLM answers poor quality | Vague or wrong article references | Re-query with exact article numbers; fallback Perplexity (free tier) or Gemini Flash on the PDF. Cross-check every cited article against `catuc-169-2026-articole.json`. |
-| Vlad silent by Fri 27 | No reply | Follow-up email Mon 30; backup plan per VLAD-EMAIL-TEMPLATE "If Vlad declines" section. Content is committed but **not deployed** without his review. |
-| Vlad window shifts | He proposes other dates | Fine. Content stays undeployed; W49 adapts. Beta 15 Dec has slack. |
+| Arhitectul Partener silent by Fri 27 | No reply | Follow-up email Mon 30; backup plan per ARCHITECT-EMAIL-TEMPLATE "If Arhitectul Partener declines" section. Content is committed but **not deployed** without his review. |
+| Arhitectul Partener window shifts | He proposes other dates | Fine. Content stays undeployed; W49 adapts. Beta 15 Dec has slack. |
 | F3 overruns 4h | Legal complexity | Push F4/F6 to Sat 28 buffer or Mon 30; never rush F3. |
 | Token budget | F3 heavier than estimated | ~160k is within the weekly allowance; MAIN sessions stay short. |
 
@@ -115,13 +115,13 @@ NAMING doc §3 lists the ingest as `1.03.MAIN_NotebookLM-Ingest`. But `scripts/c
 
 | When | Event |
 |---|---|
-| Mon 23 | W48 schedule written. Kickoff moved to Wed 25 (Costin). Waiting on: Vlad email (sent? reply?), NotebookLM Q1–Q10. |
-| Mon 23 | **Vlad: OK in principle.** Next: 30-min call (questions + fee structure in `handoffs/MCA-HANDOFF-7-VLAD-ENGAGEMENT-2026-11-23.md`), then agreement draft in Chat 7. |
+| Mon 23 | W48 schedule written. Kickoff moved to Wed 25 (Costin). Waiting on: Arhitectul Partener email (sent? reply?), NotebookLM Q1–Q10. |
+| Mon 23 | **Arhitectul Partener: OK in principle.** Next: 30-min call (questions + fee structure in `handoffs/MCA-HANDOFF-7-ARCHITECT-ENGAGEMENT-2026-11-23.md`), then agreement draft in Chat 7. |
 | Tue 24 AM | Readiness gate (infra half) done early by MAIN: ops:check 29/2/0, CI green. Local `.env.local` anon key is the disabled legacy JWT (local auth 401; prod OK). Kickoff handoff written: `handoffs/MCA-HANDOFF-2-PHASE2-KICKOFF-2026-11-24.md` → **evening session 1.03 not needed**. Remaining gate: NotebookLM Q1–Q10 ingested by EOD. |
-| Wed 25 | **No-Go applied**: NotebookLM not done Tue → ingest today, F2 Thu 26, F3 Fri 27, F4+F6 Mon 30. Vlad scope (F2, F3, PDFs) still ready for Sat 28 — no impact on his window. |
+| Wed 25 | **No-Go applied**: NotebookLM not done Tue → ingest today, F2 Thu 26, F3 Fri 27, F4+F6 Mon 30. Arhitectul Partener scope (F2, F3, PDFs) still ready for Sat 28 — no impact on his window. |
 | Wed 25 PM | NotebookLM Q1–Q10 done (Costin), file `research/2026-11-25-notebooklm-raw.txt`. MAIN spot-check: Q1 verbatim ✅, Q2 → DTAC is now **PAC** (ITEM-6), Q9 order number unverified (ITEM-7). Next: Chat 2 ingest. |
 | Wed 25 eve | **Chat 2 ITEM-1 done** (2.02): `research/2026-11-25-notebooklm-catuc-qa.json` → `catuc-ingest.mjs` → `research/2026-11-25-notebooklm-catuc-answers.md` (+ Verification section). All cited CATUC articles exist (0 phantom; 415/524 only in text.md — JSON parser merged them into 414/523). Q1 + Q6 verbatim ✅. **Errata**: Q2 AC validity wrong (law: 3 ani, prelungire valabilitate interzisă, art. 309), Q2 art. 272→**273**, Q9 "24 aug 2026" cut-off not in art. 582. Spec §4 mapping table filled (🟩 except 1 🟨 transitory row + 2 ⚠️ order numbers). |
-| Wed 25 eve | **Chat 2 ITEM-6 done**: PAC + one "PAC (fostul DTAC)" line in `building-permit-process.new.md` and `modular-prefab-regulations.new.md`. **For MAIN to route** (outside Chat 2 paths or live/no-`.new.md`): i18n `en/nl/ro.json` (3 each), `PermitTracker.tsx` (2), `consultant/neufertKB.ts` (1), `blog/articles-ro.ts` (8) + `articles.ts` (2) [Chat 2 path but live → F9], live KB `building-permit-process.md` (2), `17-guides/building-permit-romania.md` (3, F6), `17-guides/first-time-builder-checklist.md` (1), `blog-drafts/ro-01` (1), `ro-03` (5, F10), `ro-05` (6); docs: `MCA-DOC-VLAD-EMAIL-TEMPLATE.md` (5), `handoffs/MCA-HANDOFF-7-VLAD-ENGAGEMENT` (6) → Chat 7; `MCA-SPEC-CATUC-PHASE3-PLATFORM.md` (3), `MCA-STRAT-CATUC-SERVICE-CONTENT` (2), `ROADMAP-ALL-CHATS`, `STRAT-DECISIONS`, `STRAT-TOKEN-ECONOMY` (1 each). |
+| Wed 25 eve | **Chat 2 ITEM-6 done**: PAC + one "PAC (fostul DTAC)" line in `building-permit-process.new.md` and `modular-prefab-regulations.new.md`. **For MAIN to route** (outside Chat 2 paths or live/no-`.new.md`): i18n `en/nl/ro.json` (3 each), `PermitTracker.tsx` (2), `consultant/neufertKB.ts` (1), `blog/articles-ro.ts` (8) + `articles.ts` (2) [Chat 2 path but live → F9], live KB `building-permit-process.md` (2), `17-guides/building-permit-romania.md` (3, F6), `17-guides/first-time-builder-checklist.md` (1), `blog-drafts/ro-01` (1), `ro-03` (5, F10), `ro-05` (6); docs: `MCA-DOC-ARCHITECT-EMAIL-TEMPLATE.md` (5), `handoffs/MCA-HANDOFF-7-ARCHITECT-ENGAGEMENT` (6) → Chat 7; `MCA-SPEC-CATUC-PHASE3-PLATFORM.md` (3), `MCA-STRAT-CATUC-SERVICE-CONTENT` (2), `ROADMAP-ALL-CHATS`, `STRAT-DECISIONS`, `STRAT-TOKEN-ECONOMY` (1 each). |
 | Wed 25 eve | **Chat 2 ITEM-7 done**: Ord. 1022/2026 (and 975/2026) marked ⚠️ UNVERIFIED / do-not-publish in answers doc, spec §4, chapter draft. FYI: both *are* in `catuc-169-2026-text.md` as Portal Legislativ notes — written **"nr. 1.022"** (dot ⇒ grep "1022" = 0), M.Of. 724/28.08.2026 (on art. 31, 55, 87); Ord. 975 din 25.08.2026, M.Of. 711/26.08.2026 (on art. 262). Strong corroboration; one look on legislatie.just.ro would close it. |
 | Wed 25 eve | ⚠️ **For MAIN — drafts are live**: `scripts/build-knowledge.mjs` (prebuild) indexes `.new.md` too → the F2/F3/F4 skeletons are public on modulca.eu (e.g. `/library/building-permit-process` showed "DRAFT SKELETON" + the reviewer's full name). Chat 2 removed the name from all three `.new.md` (push redeploys without it) and parked the ingest chapter stub in `research/2026-11-25-catuc-169-2026-chapter-draft.new.md` instead of `src/knowledge/`. Fix needed (MAIN, `scripts/`): skip `*.new.md` in build-knowledge before F2 content lands Thu 26. Also `catuc-ingest.mjs` hard-codes the reviewer's name in the stub template. |
 | Thu 26 | **Chat 2 ITEM-2 done** (2.03): `building-permit-process.new.md` filled — 0 TBD, RO primary + EN (Claude; DeepSeek balance $0.00), every legal line cites CATUC (art. 253–299, 309–313, 367, 575–582), errata applied (AC 3 ani/prelungire interzisă art. 309, art. 273, no 24-aug cut-off), Ord. 975/1022 not named. Skeleton decision table corrected: notification = **rural intravilan only**. `id` → `ro-building-permit` (= live, swap keeps URL). 4 questions for partner architect in file provenance (309(5)/(6)/310(5), metropolitan exclusion in 294(2)(a)(ii), aviz arhitect-șef scope, L.50 transitory). ⚠️ vitest not run: machine out of commit memory (node OOM at startup); build-knowledge OK, draft not indexed. |

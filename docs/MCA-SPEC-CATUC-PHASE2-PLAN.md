@@ -1,9 +1,9 @@
 # MCA-SPEC-CATUC-PHASE2-PLAN
 
 **Status**: Active plan — Phase 2 of ModulCA 2.0 (CATUC content rewrite)  
-**Owner**: Claude Code + Costin (coordination) + Arh. Vlad Ioniță (legal review)  
+**Owner**: Claude Code + Costin (coordination) + Arhitectul Partener (legal review)  
 **Dates**: 2026-11-26 → 2026-12-05 (10 days)  
-**Non-destructive**: All work goes to `.new.md` siblings until Vlad validates  
+**Non-destructive**: All work goes to `.new.md` siblings until Arhitectul Partener validates  
 **Related**: [[MCA-DOC-STATUS-2026-11-19]] · [[MCA-DOC-BLOCKERS-2026-11-19]] · [[MCA-STRAT-AI-DELEGATION-2026-11-19]] · `docs/references/catuc/`
 
 ---
@@ -48,12 +48,12 @@ Rewrite all code + content references from repealed laws (**Legea 50/1991, Legea
 └───────────────────┬──────────────────────────────────┘
                     ▼
 ┌─ Step 4 ─────────────────────────────────────────────┐
-│ Arh. Vlad Ioniță reviews .new.md files               │
+│ Arhitectul Partener reviews .new.md files               │
 │ (user forwards via email or shared doc)              │
 └───────────────────┬──────────────────────────────────┘
                     ▼
 ┌─ Step 5 ─────────────────────────────────────────────┐
-│ Claude integrates Vlad's edits → final .new.md        │
+│ Claude integrates the partner architect's edits → final .new.md        │
 └───────────────────┬──────────────────────────────────┘
                     ▼
 ┌─ Step 6 ─────────────────────────────────────────────┐
@@ -63,7 +63,7 @@ Rewrite all code + content references from repealed laws (**Legea 50/1991, Legea
 └──────────────────────────────────────────────────────┘
 ```
 
-**Rule**: No `X.md` touched until `X.new.md` is Vlad-approved. Prevents partial-deploy accidents.
+**Rule**: No `X.md` touched until `X.new.md` is Arhitectul Partener-approved. Prevents partial-deploy accidents.
 
 ---
 
@@ -118,7 +118,7 @@ sources:
 5. Common mistakes & delays
 
 **Effort**: 2-3 hours Claude (needs NotebookLM input first).  
-**Delegation**: Translation + first draft → DeepSeek. Legal wording → Claude. Final review → Vlad.  
+**Delegation**: Translation + first draft → DeepSeek. Legal wording → Claude. Final review → Arhitectul Partener.  
 **File sibling**: `building-permit-process.new.md`
 
 ---
@@ -135,8 +135,8 @@ sources:
 - Articles 415, 524 — pending NotebookLM lookup
 - How module dimensions map to CATUC area caps (16 modules × 9m² = 144m² fits in notification)
 
-**Effort**: 3-4 hours Claude + Vlad legal review (this is the one where legal exposure is highest).  
-**Delegation**: Claude writes, Vlad reviews EVERY word.  
+**Effort**: 3-4 hours Claude + Arhitectul Partener legal review (this is the one where legal exposure is highest).  
+**Delegation**: Claude writes, Arhitectul Partener reviews EVERY word.  
 **File sibling**: `modular-prefab-regulations.new.md`
 
 ---
@@ -417,24 +417,24 @@ Q20. Summary: Top 10 changes a Romanian homeowner/developer needs to know about 
 | F9 articles-ro.ts | 1 hour | Claude | Inline Edit |
 | F10 blog-draft | 30 min | Claude | In-place rewrite |
 | F8 _index.ts regen | 2 min (auto) | `npm run build:kb` | After F2-F7 deploy |
-| New: catuc-169-2026.new.md chapter | 4-5 hours | Claude + Vlad | New authoritative doc |
+| New: catuc-169-2026.new.md chapter | 4-5 hours | Claude + Arhitectul Partener | New authoritative doc |
 | New: catuc-clarificari.new.md | 2-3 hours | Claude | Ministry answers |
-| Vlad review all files | 2-4 hours (user time) | Vlad | External |
-| Vlad corrections integrated | 1-2 hours | Claude | Iterative |
+| Arhitectul Partener review all files | 2-4 hours (user time) | Arhitectul Partener | External |
+| Arhitectul Partener corrections integrated | 1-2 hours | Claude | Iterative |
 | Deploy + build + verify | 30 min | Claude | Automated |
 | **TOTAL CLAUDE TIME** | **~26 hours** | - | Spread over 10 days |
-| **TOTAL USER TIME** | **~5 hours** | - | Vlad review + NotebookLM upload |
+| **TOTAL USER TIME** | **~5 hours** | - | Arhitectul Partener review + NotebookLM upload |
 
 **Daily plan** (10 days):
 - Day 1 (Nov 25): NotebookLM upload + Q1-Q10 synthesis
 - Day 2: Finish Q11-Q20 + article mapping table
 - Day 3: F1 + F5 (quick wins) + start F3 (critical)
-- Day 4: Finish F3 (modular-prefab) + send to Vlad for early review
+- Day 4: Finish F3 (modular-prefab) + send to Arhitectul Partener for early review
 - Day 5: F2 (building-permit-process) + F4 (urban-planning)
 - Day 6: F6 + F7
 - Day 7: F9 + F10 (blog)
 - Day 8: New CATUC authoritative chapter + clarificări
-- Day 9: Vlad feedback integration
+- Day 9: Arhitectul Partener feedback integration
 - Day 10: Deploy + build + commit + verify ops:check unchanged
 
 ---
@@ -443,11 +443,11 @@ Q20. Summary: Top 10 changes a Romanian homeowner/developer needs to know about 
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Vlad unavailable or slow to review | Delays Phase 3 | Start early engagement (Nov 20-21), book Vlad time for Nov 28 - Dec 3 |
+| Arhitectul Partener unavailable or slow to review | Delays Phase 3 | Start early engagement (Nov 20-21), book Arhitectul Partener time for Nov 28 - Dec 3 |
 | NotebookLM misses articles 415, 524 | Mapping incomplete | Fallback: ask Perplexity "verify CATUC art. 415" + manual check in `catuc-169-2026-text.md` |
-| DeepSeek translation misses legal nuance | Content invalid | Claude reviews EVERY DeepSeek output; Vlad final approval |
+| DeepSeek translation misses legal nuance | Content invalid | Claude reviews EVERY DeepSeek output; Arhitectul Partener final approval |
 | `_index.ts` regen fails after .md changes | Build broken | Run `npm run build:kb` incrementally; keep backup |
-| Vercel auto-deploys before Vlad approves | Public site shows WIP | Keep .new.md pattern strict; only mv .new.md → .md AFTER Vlad sign-off |
+| Vercel auto-deploys before Arhitectul Partener approves | Public site shows WIP | Keep .new.md pattern strict; only mv .new.md → .md AFTER Arhitectul Partener sign-off |
 | CATUC Norme metodologice not yet published | Content incomplete | Note "pending official norms" in doc; update when Ministry publishes |
 | Transitory provisions (projects started pre-25.08) | Users confused | Dedicate section in catuc-169-2026.new.md explaining transition rules |
 
@@ -456,7 +456,7 @@ Q20. Summary: Top 10 changes a Romanian homeowner/developer needs to know about 
 ## 8. Deploy Gate (end of Phase 2)
 
 Before mv `.new.md` → `.md`:
-- [ ] Vlad Ioniță has reviewed and signed off (email or doc comment)
+- [ ] Arhitectul Partener has reviewed and signed off (email or doc comment)
 - [ ] NotebookLM article mapping table 100% filled (no 🟩 TBD rows)
 - [ ] `npm run test:run` passes (147 tests, no regressions)
 - [ ] `npm run typecheck` 0 errors
@@ -482,5 +482,5 @@ Next doc to write: `MCA-SPEC-CATUC-PHASE3-PLATFORM.md` for Phase 3 (Dec 6-14) co
 ## 10. Review cadence during Phase 2
 
 - Daily Claude note to MCA-LOG — what shipped, what blocked
-- Mid-week (Dec 1): status check with Costin, confirm Vlad timeline
+- Mid-week (Dec 1): status check with Costin, confirm Arhitectul Partener timeline
 - End of phase (Dec 5): MCA-DOC-STATUS-2026-12-05 snapshot + phase retrospective

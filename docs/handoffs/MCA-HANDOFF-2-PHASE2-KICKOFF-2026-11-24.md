@@ -43,9 +43,9 @@
 ### ITEM-4 — F4 + F6 (Mon 30, session 2.05)
 - F4 `urban-planning-pug-puz.new.md` (PUG/PUZ remap), F6 `17-guides/building-permit-romania.md` body → create `.new.md` sibling.
 
-### ITEM-5 — Vlad review package (Fri 27, end of day — F2 + F3 only)
-- Vlad's **full review** covers F2, F3 + notification PDFs only (decision 2026-11-23, fee cap). For F1, F4–F10: Chat 2 does a self-check against the article text and marks each file `self-checked` in the mapping table.
-- List what goes to Vlad on Sat 28 in a short note; Chat 7 packages it (`MCA-DOC-VLAD-REVIEW-PACKAGE-2026-11-28.md`).
+### ITEM-5 — Arhitectul Partener review package (Fri 27, end of day — F2 + F3 only)
+- the partner architect's **full review** covers F2, F3 + notification PDFs only (decision 2026-11-23, fee cap). For F1, F4–F10: Chat 2 does a self-check against the article text and marks each file `self-checked` in the mapping table.
+- List what goes to Arhitectul Partener on Sat 28 in a short note; Chat 7 packages it (`MCA-DOC-ARCHITECT-REVIEW-PACKAGE-2026-11-28.md`).
 
 ---
 
@@ -63,7 +63,7 @@ Claude reviews every DeepSeek output before commit.
 
 ## 3. Rules for this week
 
-- Write only in Chat 2 paths (WORKFLOW §10). `.new.md` siblings only — **never overwrite the live `.md`** until the §8 deploy gate (W49, after Vlad).
+- Write only in Chat 2 paths (WORKFLOW §10). `.new.md` siblings only — **never overwrite the live `.md`** until the §8 deploy gate (W49, after Arhitectul Partener).
 - One session per item; end each with the standard end-of-session line and the next session's opening prompt.
 - If an item overruns, carry it over; never rush F3.
 - Report back: one line per finished item in `docs/MCA-DOC-WEEK-2026-W48-SCHEDULE.md` §6 (live log) is enough — no separate handoff needed unless something blocks.
@@ -89,9 +89,9 @@ CATUC never uses "DTAC" (0 hits in `catuc-169-2026-text.md`). The authorization 
 
 - In all `.new.md` content: use PAC, with one line explaining "PAC (fostul DTAC)" for readers who know the old term.
 - Code/UI strings outside Chat 2 paths: list them in the W48 live log; MAIN routes them (no edits outside Chat 2 paths).
-- Partners: the Vlad email template and handoff also say DTAC → Chat 7 updates wording.
+- Partners: the partner architect email template and handoff also say DTAC → Chat 7 updates wording.
 
 ### ITEM-7 — Q9 claim needs external verification before use
-NotebookLM Q9 cites **"Ordinul MDLPA nr. 1022/2026, M.Of. nr. 724 din 28.08.2026"**. Not found in `catuc-169-2026-text.md`; the Clarificări PDF is a **scanned image** (no extractable text), so it can't be checked locally. Treat as **unverified**: do not publish order numbers/dates until confirmed on legislatie.just.ro / Monitorul Oficial or by Vlad. Same rule for any act number NotebookLM cites that is not in the law text.
+NotebookLM Q9 cites **"Ordinul MDLPA nr. 1022/2026, M.Of. nr. 724 din 28.08.2026"**. Not found in `catuc-169-2026-text.md`; the Clarificări PDF is a **scanned image** (no extractable text), so it can't be checked locally. Treat as **unverified**: do not publish order numbers/dates until confirmed on legislatie.just.ro / Monitorul Oficial or by Arhitectul Partener. Same rule for any act number NotebookLM cites that is not in the law text.
 
 **Input file**: answers are complete (Q1–Q10) in `docs/research/2026-11-25-notebooklm-raw.txt` (single `.txt`, renamed).

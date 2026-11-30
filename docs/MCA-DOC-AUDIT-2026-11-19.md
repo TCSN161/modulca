@@ -217,8 +217,8 @@ Each check has:
 ## 4. Legal & Human Audit (Owner: User, Claude documents)
 
 ### CHECK-C1: Arhitect semnatar formal
-- **Status**: Vlad Ioniță confirmed as named architect
-- **Needed**: formal contract Costin ↔ Vlad for Q1 2027 signing commitments
+- **Status**: Arhitectul Partener confirmed as named architect
+- **Needed**: formal contract Costin ↔ Arhitectul Partener for Q1 2027 signing commitments
 - **Deadline**: Before Dec 15 invite-only beta (to avoid legal exposure)
 
 ### CHECK-C2: Engineers (structuri + instalații)
@@ -326,7 +326,7 @@ End of audit (target: Nov 25) produces:
 | 6 | Check Perplexity Pro status | perplexity.ai → Settings | 2 min |
 | 7 | Reserve 8 social handles (Instagram, LinkedIn, etc.) | Each platform | 30-60 min |
 | 8 | Login Namecheap → domain renewal + autorenewal | namecheap.com | 10 min |
-| 9 | Finalize architect formal agreement outline w/ Vlad | Email + draft | 30 min |
+| 9 | Finalize architect formal agreement outline w/ Arhitectul Partener | Email + draft | 30 min |
 
 ---
 

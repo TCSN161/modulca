@@ -18,7 +18,7 @@ Key ones:
 - **D4** Invite-only beta: **2026-12-15**
 - **D5** Multi-AI delegation adopted
 - **D6** Marketing deferred to post-launch
-- **D9** Arh. Vlad Ioniță confirmed as signatary architect
+- **D9** Arhitectul Partener confirmed as signatary architect
 
 ---
 
@@ -55,7 +55,7 @@ Planned commit at end of session:
 chore(reboot): MCA-DOC-STATUS + MCA-DOC-AUDIT + 3 MCA-STRAT + MCA-LOG + CATUC reference folder
 
 Rebaseline after 7-month pause. Launch 2027-02-01 with CATUC 169/2026 integration.
-Architect: Vlad Ionita. Budget €50/mo cap. Multi-AI delegation adopted.
+Architect: Arhitectul Partener. Budget €50/mo cap. Multi-AI delegation adopted.
 ```
 
 ---
@@ -75,7 +75,7 @@ See `C:\Users\Costin\AppData\Local\Temp\claude\6130f382513777ab\04088aac-94ab-49
 | Keep CATUC Word/PDF? | Keep all 4 files, add provenance README |
 | Budget | MAX €50/mo total |
 | Time available | 4h/day (can increase) |
-| Architect | Vlad Ioniță (not public yet) |
+| Architect | Arhitectul Partener (not public yet) |
 | Engineers | In progress, not confirmed |
 | Module producer | Need to resume discussions |
 | Cornetu plot | Exists, access complicated, metro TBD |
@@ -110,7 +110,7 @@ See `C:\Users\Costin\AppData\Local\Temp\claude\6130f382513777ab\04088aac-94ab-49
 - Waiting on user A1-A7 verification (planned Thu/Fri evening)
 - Waiting on ops:check background (notification when done)
 - Pending user decision: Perplexity Pro renewal or stay free?
-- Pending: Dr. Vlad Ioniță formal engagement contract (user)
+- Pending: Arhitectul Partener formal engagement contract (user)
 - Pending: Cornetu metro-zone verification (together, via Primăria)
 
 ---

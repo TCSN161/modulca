@@ -41,7 +41,7 @@ Queued for Phase 2+ spawn.
 | Priority | Chat type | Template | Blocking condition | Why |
 |---|---|---|---|---|
 | 🔴 P0 | Captain 2026-11 | `captain.md` | Phase 2 kickoff (Nov 26) | Strategic coordination for CATUC rewrite week |
-| 🔴 P0 | Weekly Ops W48 | `weekly-ops.md` | Phase 2 start (Mon Nov 24) | Sprint execution: CATUC files + Vlad review orchestration |
+| 🔴 P0 | Weekly Ops W48 | `weekly-ops.md` | Phase 2 start (Mon Nov 24) | Sprint execution: CATUC files + Arhitectul Partener review orchestration |
 | 🔴 P0 | Content & SEO | `content-seo.md` | After NotebookLM synthesis complete | CATUC content rewrite 9 files via `.new.md` siblings |
 | 🟡 P1 | Specialist — DB migration audit | `ops.md` | Phase 1 audit | Verify migrations 001-010 state in restored Supabase, run migration 009 if pending |
 | 🟡 P1 | Testing | `testing.md` | Pre-Phase 4 | E2E tests for CATUC flows + PermitTracker v0 |
@@ -95,7 +95,7 @@ Tracking what's waiting on external / human-only actions.
 | A5 Sentry quota check | User (5 min login) | MCA-DOC-AUDIT CHECK-B5 | When user has 5 min |
 | A6 Perplexity Pro status | User (2 min login) | AI delegation strategy fine-tuning | When user has 2 min |
 | A7 Namecheap renewal check | User (5 min login) | Domain continuity | Before any renewal date passes |
-| Vlad Ioniță formal engagement | User (coordinate) | Phase 2 CATUC content Vlad review | Before Dec 1 (Vlad window Nov 28 - Dec 3) |
+| Arhitectul Partener formal engagement | User (coordinate) | Phase 2 CATUC content Arhitectul Partener review | Before Dec 1 (Arhitectul Partener window Nov 28 - Dec 3) |
 | Engineers (structuri + instalații) | User (contact) | Cornetu pilot + case study | Before Phase 6 (Jan 2027) |
 | Module producer resume talks | User (contact) | Supply chain for Phase 6 pipeline | Flexible |
 | Cornetu plot metro-zone verify | User + Claude together | Case study feasibility | Before Phase 6 |

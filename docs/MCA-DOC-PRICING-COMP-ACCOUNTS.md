@@ -67,7 +67,7 @@ update public.profiles
 | 2026-11-26 | Costin (personal account) | constructor | MAIN, then Chat 4 normalised it | Had an old TEST customer with status `canceled`; set to `free` |
 | 2026-11-26 | Costin (admin account in `src/app/admin/page.tsx`) | constructor | MAIN, then Chat 4 normalised it | Same |
 
-Add a row for Vlad and for each tester when they are granted.
+Add a row for Arhitectul Partener and for each tester when they are granted.
 
 ## 3. B1 trace: does `constructor` really get everything?
 

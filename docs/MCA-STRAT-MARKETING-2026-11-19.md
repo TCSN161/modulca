@@ -15,7 +15,7 @@
 De ce:
 - CATUC content invalid = reputație distrusă instant la primul expert care îți citește blogul.
 - Fără Cornetu case study → marketing message = vorbe goale pentru arhitecți.
-- Fără arhitect semnatar (Vlad Ioniță) → nu putem face promisiuni de "avizare proiect".
+- Fără arhitect semnatar (Arhitectul Partener) → nu putem face promisiuni de "avizare proiect".
 - Buget limitat — orice euro pe ads înainte de product-market fit = waste.
 
 **Timeline**:
@@ -302,7 +302,7 @@ User a cerut explicit: "sa pregatim si probele si tot ce e nevoie ca sa vedem ca
 |---|---|---|
 | Competitor copies our CATUC content advantage | High | Move fast; patent-able? Probably not but trademark ModulCA |
 | Cornetu plot falls through | High | Have 2 backup pilots in mind (even virtual demo) |
-| Arhitect semnatar unavailable at launch | Critical | Legal contract with Vlad Ioniță + 1 backup signatar pre-launch |
+| Arhitect semnatar unavailable at launch | Critical | Legal contract with Arhitectul Partener + 1 backup signatar pre-launch |
 | No budget for paid ads | Medium | Pure organic Feb-Apr; revisit after month 3 |
 | Social algorithm changes mid-launch | Low | Diversify channels; own-channel (email) priority |
 | AI-generated content flagged as low-quality by Google | Medium | Always human-edited; add E-E-A-T (Expert + Experience) via Costin's architecture bio |
@@ -323,7 +323,7 @@ User a cerut explicit: "sa pregatim si probele si tot ce e nevoie ca sa vedem ca
 
 Marketing nu poate porni până:
 - [ ] CATUC content 100% corect în prod (blocker #1)
-- [ ] Vlad Ioniță semnat formal ca arhitect semnatar (blocker #2 — legal)
+- [ ] Arhitectul Partener semnat formal ca arhitect semnatar (blocker #2 — legal)
 - [ ] Cornetu plot status confirmat (pilot case) (blocker #3 — pilot)
 - [ ] Beta închis funcționează 2 săpt fără bugs critice (blocker #4 — trust)
 - [ ] Press kit cu 3 visuals de calitate (blocker #5 — content)

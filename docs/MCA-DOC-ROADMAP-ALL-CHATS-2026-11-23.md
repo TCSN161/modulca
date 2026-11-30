@@ -13,7 +13,7 @@
 | Week | Dates | Phase | Headline |
 |---|---|---|---|
 | **W48** | Nov 23–29 | 2 CATUC (start Wed 25) | NotebookLM → F2, F3, F4, F6 drafts |
-| **W49** | Nov 30–Dec 6 | 2 CATUC (finish Dec 5) → 3 starts Sat Dec 6 | Vlad review, new CATUC chapter, deploy Phase 2 content |
+| **W49** | Nov 30–Dec 6 | 2 CATUC (finish Dec 5) → 3 starts Sat Dec 6 | Arhitectul Partener review, new CATUC chapter, deploy Phase 2 content |
 | **W50** | Dec 7–13 | 3 Platform | `/catuc-check`, Profile Engine, PermitTracker PDFs |
 | **W51** | Dec 14–20 | 3 → 4 Polish → **Beta Dec 15** | Deploy gate, invites out, monitor |
 | **W52** | Dec 21–27 | 4 / holiday pause from Dec 23 | Fix-only |
@@ -33,7 +33,7 @@ Legend: 🔴 gate for a phase · 🟡 should happen in that window · ⚪ later 
 | Tue 24 PM | 🔴 Phase 2 readiness gate + kickoff handoff to Chat 2 | W48 §2 |
 | Fri 27 | 🟡 W48 wrap + W49 schedule + update this roadmap | First real Friday ritual |
 | **Sun 29** | 🟡 `MCA-LOG-MONTH-2026-11-retrospective.md` | Ritual calendar: last Sunday of month |
-| W49 (Wed Dec 2, while Vlad reviews) | 🟡 **B15** 6 vulns: sharp 0.34→0.35 breaking upgrade, dedicated session, needs your OK | Root `package.json` = MAIN path with approval. Bundle `@react-three/postprocessing` 2→3 only if Chat 3 agrees |
+| W49 (Wed Dec 2, while Arhitectul Partener reviews) | 🟡 **B15** 6 vulns: sharp 0.34→0.35 breaking upgrade, dedicated session, needs your OK | Root `package.json` = MAIN path with approval. Bundle `@react-three/postprocessing` 2→3 only if Chat 3 agrees |
 | Dec 14 | 🔴 Phase 4 pre-flight: infrastructure gates (ops:check, CI 4/4, secrets, env vars, Sentry) | PHASE4 checklist §1.3 |
 | Dec 15 | 🔴 Beta launch-day runbook | PHASE4 checklist §2 |
 | ⚪ anytime | B6 npm 11.9 → 11.21 (you, one command) | |
@@ -44,11 +44,11 @@ Legend: 🔴 gate for a phase · 🟡 should happen in that window · ⚪ later 
 |---|---|---|
 | Wed 25 | 🔴 NotebookLM ingest (`catuc-ingest.mjs`) + DTAC→PAC (ITEM-6) | Session 2.02 (No-Go shift +1 day) |
 | Thu 26 | 🔴 F2 building-permit-process | 2.03 |
-| Fri 27 | 🔴 F3 modular-prefab-regulations (critical legal) + Vlad package note (F2+F3) | 2.04 |
+| Fri 27 | 🔴 F3 modular-prefab-regulations (critical legal) + Arhitectul Partener package note (F2+F3) | 2.04 |
 | Mon 30 | 🔴 F4 urban-planning-pug-puz + F6 building-permit-romania | 2.05 |
 | W49 Mon–Tue | 🔴 New chapter `catuc-169-2026` + Ministry clarifications (needs NotebookLM Q11–Q25) | Last 2 of the "11 .new.md" |
-| W49 Nov 28–Dec 3 | 🔴 Apply Vlad's review fixes | Vlad window |
-| W49 Thu–Fri Dec 4–5 | 🔴 Promote `.new.md` → live, F8 `_index.ts` regen, deploy | Only after Vlad sign-off (D11 rule) |
+| W49 Nov 28–Dec 3 | 🔴 Apply the partner architect's review fixes | Arhitectul Partener window |
+| W49 Thu–Fri Dec 4–5 | 🔴 Promote `.new.md` → live, F8 `_index.ts` regen, deploy | Only after Arhitectul Partener sign-off (D11 rule) |
 | W49 | 🟡 Consultant (NeufertAI) RAG: point answers at the new CATUC content; smoke test 10 CATUC questions | |
 | W50 Dec 6–10 | 🔴 Phase 3: `/catuc-check` checker logic + tests + route; Profile Engine | Owner decided 2026-11-23, see §3 Q1 |
 | W50 | 🟡 Privacy Policy + ToS beta clause ("preview product, no SLA") | Owner decided 2026-11-23, see §3 Q2 |
@@ -81,17 +81,17 @@ Not opened yet. First real work is Phase 3.
 |---|---|---|
 | W49 | 🟡 First session (5.01): read-only audit of existing export/PDF code (`src/features/output`, presentation) → write `MCA-SPEC-PERMITTRACKER-PDF.md` | ~1–2h, prepares Phase 3 |
 | W50 Dec 11–12 | 🔴 PermitTracker v0: 3 PDF templates (notification package, art. 294) + zip/download | Owner decided 2026-11-23, see §3 Q1 |
-| Dec 11 → 13 | 🔴 Send PDFs to Vlad Dec 11, sign-off by Dec 13 | Phase 3 risk table |
+| Dec 11 → 13 | 🔴 Send PDFs to Arhitectul Partener Dec 11, sign-off by Dec 13 | Phase 3 risk table |
 | Jan+ | ⚪ DWG export v0 | |
 
-### Chat 7 — Partners (Vlad, DPAs, cohort, press)
+### Chat 7 — Partners (Arhitectul Partener, DPAs, cohort, press)
 
 | When | Item | Notes |
 |---|---|---|
-| Mon 23 | 🔴 Vlad email (you) | B4 |
+| Mon 23 | 🔴 Arhitectul Partener email (you) | B4 |
 | On reply | 🔴 Engagement agreement: scope, fee, signing rules, review SLAs, whether his name goes on `/about` | Must be signed before Dec 15 (PHASE4 §1.4) |
 | W49 | 🔴 **DPA outreach** to Supabase, Resend, Sentry, Vercel (drafts exist since April, B8) | Moved earlier than "Phase 6": the Phase 4 checklist makes GDPR DPAs a **beta gate** |
-| by Dec 10 | 🔴 Beta cohort list 10–20 people (your network + Vlad's recommendations) + invite email template | PHASE4 §1.5 |
+| by Dec 10 | 🔴 Beta cohort list 10–20 people (your network + the partner architect's recommendations) + invite email template | PHASE4 §1.5 |
 | Jan | ⚪ 3 journalists, press kit, Cornetu story; startup program applications (optional) | Phase 6 |
 
 ---
@@ -100,19 +100,19 @@ Not opened yet. First real work is Phase 3.
 
 | When | Action | Time |
 |---|---|---|
-| Mon 23 | Send Vlad email | 30 min |
+| Mon 23 | Send Arhitectul Partener email | 30 min |
 | ~~Tue 24~~ Wed 25 | ✅ NotebookLM Q1–Q10 (done, `docs/research/2026-11-25-notebooklm-raw.txt`) | 1–1.5h |
 | Wed 25 | Open Chat 2 session 2.02 (ingest) | 5 min + answers |
 | by Thu 26 | DeepSeek $5 top-up (or tell MAIN "no") | 2 min |
 | Thu 26–Mon 30 | Read F2 / F3 / F4+F6 drafts (sense check, not legal review) | ~30 min/day |
-| on Vlad's reply | Call with Vlad (questions in Chat 7 handoff §2; say "PAC"; ask Q9 order + OAR fee rule) | 30–45 min |
+| on the partner architect's reply | Call with Arhitectul Partener (questions in Chat 7 handoff §2; say "PAC"; ask Q9 order + OAR fee rule) | 30–45 min |
 | any time | Open Chat 6 Marketing session 6.01 (not urgent) | — |
 | Sun 29 | Optional: 10 min input for the monthly retro | 10 min |
 | W49 Mon | NotebookLM Q11–Q25 (same notebook, already set up) | ~1h |
 | W49 | Send DPA emails (Chat 7 prepares them) | 20 min |
 | W49 Wed | Approve B15 breaking upgrade | 1 min |
 | by Dec 10 | Beta invite list (names + emails, in a private file, not committed) | 1h |
-| Dec 11–13 | Chase Vlad for PDF sign-off if needed | — |
+| Dec 11–13 | Chase Arhitectul Partener for PDF sign-off if needed | — |
 | Dec 15 | Send invites | 30 min |
 
 ---
@@ -120,7 +120,7 @@ Not opened yet. First real work is Phase 3.
 ## 3. Ownership decisions (accepted by Costin 2026-11-23)
 
 1. ✅ **Phase 3 code**: Chat 2 Neufert owns `/catuc-check` + Profile Engine (new path `src/features/catuc/**`, CATUC domain logic); Chat 5 Drawings owns PermitTracker PDFs (`src/features/permits/**`). Both paths added to WORKFLOW §10.
-2. ✅ **Privacy Policy / ToS text**: Chat 2 (it owns legal text), Chat 7 checks wording with Vlad if needed.
+2. ✅ **Privacy Policy / ToS text**: Chat 2 (it owns legal text), Chat 7 checks wording with Arhitectul Partener if needed.
 3. ✅ **Beta badge + feedback widget**: Chat 4 Billing (it already owns tiers and the beta promo). Paths: `src/features/beta/**`, `src/app/api/feedback/**`.
 4. ~~**Is Chat 6 needed before beta?** No.~~ → superseded by item 6.
 5. ✅ **Phase 3 = detachable module** (Costin, 2026-11-25): `features/catuc` + `features/permits` import nothing from the configurator; standalone input form; lives at modulca.eu `/autorizare`, spin-out only on data. Rules in [[MCA-STRAT-CATUC-SERVICE-CONTENT-2026-11-25]] §3.
@@ -131,7 +131,7 @@ Not opened yet. First real work is Phase 3.
 | When | Item | Notes |
 |---|---|---|
 | First session | 🟡 Read the strategy doc, answer its §10 open questions with Costin, draft brand voice v0 + content pillars | No posting yet |
-| Dec (after Vlad F2/F3) | 🟡 Pilot 3–5 Shorts via NotebookLM "Scurt" video, quality gate §7 | |
+| Dec (after Arhitectul Partener F2/F3) | 🟡 Pilot 3–5 Shorts via NotebookLM "Scurt" video, quality gate §7 | |
 | Jan (Phase 6) | 🔴 Channel live, posting rhythm, lead-magnet PDF, quiz | Pre-launch |
 
 ---

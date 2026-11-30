@@ -4,7 +4,7 @@
 **Phase**: 3 — Dec 6-14, 2026  
 **Prev**: [[MCA-SPEC-CATUC-PHASE2-PLAN]]  
 **Next**: MCA-DOC-PHASE4-BETA-PREP-CHECKLIST  
-**Dependencies**: Phase 2 CATUC content deployed (`.new.md` → `.md` after Vlad approval)
+**Dependencies**: Phase 2 CATUC content deployed (`.new.md` → `.md` after Arhitectul Partener approval)
 
 ---
 
@@ -106,7 +106,7 @@ ELSE → "full-authorization" (art. 285-293)
 
 ### 3.4 Legal review
 
-Each PDF template needs **Vlad sign-off** before deploy. Add watermark "DRAFT - pending signatory architect validation" until signed.
+Each PDF template needs **Arhitectul Partener sign-off** before deploy. Add watermark "DRAFT - pending signatory architect validation" until signed.
 
 ---
 
@@ -161,7 +161,7 @@ function getRequiredDocuments(project: ProjectProfile): Document[]
 | **Ma 10** | Profile engine service + integration with checker |
 | **Mi 11** | PermitTracker v0 PDF templates (3 files) |
 | **Jo 12** | Server action + zip generation + download flow |
-| **Vi 13** | E2E tests (Playwright) + Vlad review PDFs |
+| **Vi 13** | E2E tests (Playwright) + Arhitectul Partener review PDFs |
 | **Sa 14** | Deploy prep + verification |
 
 ---
@@ -171,7 +171,7 @@ function getRequiredDocuments(project: ProjectProfile): Document[]
 | Dep | Status | Notes |
 |---|---|---|
 | Phase 2 CATUC content deployed | ⏳ by Dec 5 | Checker needs article references |
-| Vlad Ioniță review PDFs | ⏳ by Dec 13 | Legal gate for notification package |
+| Arhitectul Partener review PDFs | ⏳ by Dec 13 | Legal gate for notification package |
 | `@react-pdf/renderer` 4.9.0 | ✅ in deps | Already installed |
 | Supabase projects table | ✅ live | Project data source |
 
@@ -183,7 +183,7 @@ Before Dec 15 beta start:
 - [ ] Checker tests 100% green (10+ cases)
 - [ ] PermitTracker v0 generates valid PDF (manual review)
 - [ ] Profile engine returns consistent output for all 14 preset configs
-- [ ] Vlad sign-off on PDF templates
+- [ ] Arhitectul Partener sign-off on PDF templates
 - [ ] E2E test: user goes from Step 1 → Step 14 → downloads notification package
 
 ---
@@ -202,8 +202,8 @@ Before Dec 15 beta start:
 | Risk | Mitigation |
 |---|---|
 | PDF rendering edge cases (Romanian diacritics, long names) | Test with 10+ real user scenarios |
-| Vlad takes >2 days for PDF review | Front-load: send draft Dec 11, ask review by Dec 13 |
-| Checker logic misses CATUC edge case | Peer-review with Vlad before deploy; add warning for borderline cases |
+| Arhitectul Partener takes >2 days for PDF review | Front-load: send draft Dec 11, ask review by Dec 13 |
+| Checker logic misses CATUC edge case | Peer-review with Arhitectul Partener before deploy; add warning for borderline cases |
 | Supabase query latency on profile fetch | Add 1h cache (same pattern as consultant route) |
 
 ---

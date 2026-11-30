@@ -32,7 +32,7 @@ Updated MAIN's `MCA-DOC-BLOCKERS-2026-11-19.md`:
 **🟥 Critical**: None  
 **🟨 Important**:
 - **B2** CATUC content rewrite (9 source files) — Phase 2 kickoff Nov 26 planned
-- **B4** Vlad Ioniță formal engagement — user action, needed before B2 deploy
+- **B4** Arhitectul Partener formal engagement — user action, needed before B2 deploy
 - **B13** `public_renders` table missing — user SQL (2 min), Chat 3-adjacent (gallery)
 - **B15** 53 vulnerabilities + 7 major-version drifts — multi-session work
 
@@ -43,8 +43,8 @@ Updated MAIN's `MCA-DOC-BLOCKERS-2026-11-19.md`:
 
 | Blocker | Can be unblocked cross-chat? | Needs Costin? | Defer post-Beta? | Chat 3 interest? |
 |---|---|---|---|---|
-| **B2 CATUC content** | No — single owner (MAIN + Vlad) | No code block | No — pre-Beta required | No — zero render touch |
-| **B4 Vlad engagement** | No | **YES** (coordinate w/ Vlad) | No — pre-Beta | No |
+| **B2 CATUC content** | No — single owner (MAIN + Arhitectul Partener) | No code block | No — pre-Beta required | No — zero render touch |
+| **B4 Arhitectul Partener engagement** | No | **YES** (coordinate w/ Arhitectul Partener) | No — pre-Beta | No |
 | **B13 public_renders** | Partially (see §3 below) | **YES** (2 min SQL) | Could defer to Phase 4 | ⚠️ **YES** — gallery stores renders |
 | **B15 vulnerabilities** | Partial (see §4 below) | User approval for breaking changes | Critical/High: Phase 1-2. Majors: Phase 2-3 | ⚠️ **YES** — `@react-three/postprocessing 2→3` is yours |
 | B6 npm version | No (user CLI) | Yes | Yes | No |

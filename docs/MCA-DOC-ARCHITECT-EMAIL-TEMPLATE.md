@@ -1,8 +1,8 @@
-# MCA-DOC-VLAD-EMAIL-TEMPLATE
+# MCA-DOC-ARCHITECT-EMAIL-TEMPLATE
 
-**Purpose**: Draft email pentru Costin către Arh. Vlad Ioniță pentru formalizare rol signatary architect  
+**Purpose**: Draft email pentru Costin către Arhitectul Partener pentru formalizare rol signatary architect  
 **Status**: Draft — copy, personalize, send Monday (Nov 23) or when ready  
-**Context**: Phase 2 CATUC content rewrite needs Vlad's review + sign-off before public deploy
+**Context**: Phase 2 CATUC content rewrite needs the partner architect's review + sign-off before public deploy
 
 ---
 
@@ -12,7 +12,7 @@
 
 ---
 
-Salut Vlad,
+Salut [PRENUME],
 
 Îți scriu să formalizăm colaborarea noastră pentru platforma **ModulCA** (modulca.eu) — platformă SaaS care ajută proprietari și dezvoltatori mici să configureze case modulare pre-fabricate cu respectarea reglementărilor românești.
 
@@ -69,21 +69,21 @@ costin.telefon@gmail.com
 - [ ] Replace `X / Y / Z / W` with actual EUR amounts you're willing to pay (suggest: €300-500/mo retainer OR €150/review bloc + €400/DTAC)
 - [ ] Add your phone number at bottom
 - [ ] If you have a preferred call day/time, specify (Monday morning? Tuesday afternoon?)
-- [ ] If Vlad has specific OAR specialization you know, mention it briefly in intro
+- [ ] If Arhitectul Partener has specific OAR specialization you know, mention it briefly in intro
 - [ ] Consider adding: "colegul arhitect X te-a recomandat" if there's a mutual connection
 - [ ] Optional: attach 1-page PDF with ModulCA overview (can prepare later)
 
 **Follow-up if no reply in 5 days**:
 
-> Salut Vlad, recap scurt — ai văzut emailul de săptămâna trecută despre colaborarea pentru ModulCA? Îmi spui când ai 10 min să vorbim?
+> Salut [PRENUME], recap scurt — ai văzut emailul de săptămâna trecută despre colaborarea pentru ModulCA? Îmi spui când ai 10 min să vorbim?
 
-**If Vlad hesitates / wants more info**:
+**If Arhitectul Partener hesitates / wants more info**:
 
 - Trimite-i link direct la [modulca.eu](https://modulca.eu) să vadă produsul live
 - Oferă-i demo 30 min via Zoom / Google Meet
 - Trimite-i copy la MCA-SPEC-CATUC-PHASE2-PLAN.md să vadă scope-ul exact
 
-**If Vlad declines**:
+**If Arhitectul Partener declines**:
 
 - Întreabă-l dacă cunoaște un coleg potrivit (referral)
 - Backup list (de creat): căutare OAR București → arhitecți cu experiență modular/prefab construction
@@ -97,12 +97,12 @@ Fără arhitect semnatar confirmat:
 - Nu putem semna DTAC pentru proiectele reale ale beta users
 - Marketing claim "verificat de arhitect cu drept de semnătură" devine fals
 
-Cu Vlad on board:
+Cu Arhitectul Partener on board:
 - Credibilitate instant pentru arhitecții care vizitează platforma
 - Legal cover pentru articolele CATUC
 - Scalabilitate: fiecare proiect user poate avea arhitect validat
-- Phase 7 marketing: "signed off by Arh. Vlad Ioniță, OAR member" = trust signal puternic
+- Phase 7 marketing: "signed off by Arhitectul Partener, OAR member" = trust signal puternic
 
 ---
 
-*Draft generat 2026-11-21 pentru folosire săptămâna 22-27 nov. Updates: după feedback de la Vlad, actualizează acest doc pentru template viitor.*
+*Draft generat 2026-11-21 pentru folosire săptămâna 22-27 nov. Updates: după feedback de la Arhitectul Partener, actualizează acest doc pentru template viitor.*

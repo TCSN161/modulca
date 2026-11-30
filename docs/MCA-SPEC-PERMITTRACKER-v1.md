@@ -43,7 +43,7 @@
 | 3 | Checklist of the avize named in the CU | profile engine + user input | ❌ |
 | 4 | Drawing set PDF: site plan, floor plans, elevations, sections, foundation | `technical/drawings/*` | 🟡 single sheets; needs a multi-page set |
 | 4 | Area table, consequence class CC1 note (art. 370, annex 6) | design stats | ❌ |
-| 5 | Notification package zip (Phase 3 §3.1) with a DRAFT watermark until Vlad signs | react-pdf templates | ❌ |
+| 5 | Notification package zip (Phase 3 §3.1) with a DRAFT watermark until Arhitectul Partener signs | react-pdf templates | ❌ |
 | all | Status export (what is done, what is missing) | tracker state | ❌ |
 
 ## 4. Data model (proposal, no migration yet)
@@ -92,6 +92,6 @@ Submitting online to the national single desk (Ghișeul unic, art. 139); generat
 | PT-4 | Multi-page drawing set PDF (reuse `drawings/*`, react-pdf or a jsPDF merge) | M (3–4 h) | Chat 5 | — |
 | PT-5 | Supabase `permit_trackers` + Storage bucket + RLS; tracker syncs | M (3 h) | Chat 5 + MAIN (migration) | Costin runs the SQL |
 | PT-6 | Profile engine + `catuc-articles-map.json` | M–L | Chat 2 (data) + Chat 5 (engine) | Chat 2 |
-| PT-7 | Notification package zip (Phase 3 §3) with a DRAFT watermark | L (1 day) | Chat 5 | PT-3, PT-4, PT-6, Vlad sign-off |
+| PT-7 | Notification package zip (Phase 3 §3) with a DRAFT watermark | L (1 day) | Chat 5 | PT-3, PT-4, PT-6, Arhitectul Partener sign-off |
 
 Recommendation: PT-1 and PT-3 before the beta (cheap, and they remove wrong guidance); PT-2 if Chat 2 has the texts; PT-4 to PT-7 in W50/W51.

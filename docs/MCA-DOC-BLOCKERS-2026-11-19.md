@@ -25,9 +25,9 @@ _No critical blockers as of 2026-11-19 ~20:00 EET._
 ### B2. 11 files reference repealed laws (Legea 50/1991, 350/2001)
 - **Files**: see [[MCA-DOC-STATUS-2026-11-19]] §5
 - **Impact**: Legal content incorrect → reputation/liability risk if public
-- **Fix**: Rewrite each referencing CATUC 169/2026, parallel in `.new.md` siblings, don't deploy until Vlad Ioniță reviews
+- **Fix**: Rewrite each referencing CATUC 169/2026, parallel in `.new.md` siblings, don't deploy until Arhitectul Partener reviews
 - **Est. time**: 2-3 days Claude work (bulk) + 2-3 days review+edit
-- **Owner**: Claude (writing) + Vlad Ioniță (legal review) + Costin (coordination)
+- **Owner**: Claude (writing) + Arhitectul Partener (legal review) + Costin (coordination)
 - **Phase**: 2 (Nov 26 - Dec 5)
 
 ### ✅ B3. NeufertAI model outdated — RESOLVED 2026-11-19 (by Chat 3)
@@ -35,9 +35,9 @@ _No critical blockers as of 2026-11-19 ~20:00 EET._
 - **Bonus fix**: Chat 3 also caught + fixed critical Groq bug — `llama-3.3-70b-versatile` returned 404 silently (broke NeufertAI fallback). Replaced with `openai/gpt-oss-120b`. Commit `b8a6c20`.
 - **Credit**: Chat 3 (AI Engines & Rendering) — handoff doc `MCA-HANDOFF-1-MAIN-2026-11-19.md`
 
-### B4. Vlad Ioniță formal engagement not documented
+### B4. Arhitectul Partener formal engagement not documented
 - **Impact**: Legal exposure if we claim signing architect without contract
-- **Fix**: User + Vlad draft engagement document (compensation, scope, term)
+- **Fix**: User + Arhitectul Partener draft engagement document (compensation, scope, term)
 - **Est. time**: 1-2 weeks (needs lawyer review ideally)
 - **Owner**: Costin
 - **Phase**: 1-2 (parallel to code work)
@@ -188,7 +188,7 @@ All 4 workflows now ACTIVE + GREEN.
 ## ✅ Resolved today (2026-11-19)
 
 - Legal law name clarified: CATUC = Legea 169/2026 (documented in [[../docs/references/catuc/README.md]])
-- Vlad Ioniță confirmed as signing architect (D9)
+- Arhitectul Partener confirmed as signing architect (D9)
 - Budget constraint clarified: €50/mo max (drives [[MCA-STRAT-AI-DELEGATION-2026-11-19]])
 - Multi-AI delegation strategy decided (D5)
 - Marketing roadmap drafted (D6, in [[MCA-STRAT-MARKETING-2026-11-19]])

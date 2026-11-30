@@ -14,10 +14,10 @@
 | Faza | Perioada | Ce înseamnă | Poarta (gata când…) | Stare |
 |---|---|---|---|---|
 | 1 Reboot | 19–24 nov | Reorganizare, chat-uri, reguli | Workflow + naming + roadmap | ✅ |
-| 2 Conținut CATUC | 25 nov – 5 dec | Bibliotecă juridică nouă (F1–F10) pe legea 169/2026 | Vlad semnează F2+F3 · toate `.new.md` publicate · consultantul răspunde cu CATUC | 🟢 F2 ✅ F3 ✅ capitol CATUC ✅ · F4+F6 Lun 30 · review partener |
+| 2 Conținut CATUC | 25 nov – 5 dec | Bibliotecă juridică nouă (F1–F10) pe legea 169/2026 | Arhitectul Partener semnează F2+F3 · toate `.new.md` publicate · consultantul răspunde cu CATUC | 🟢 F2 ✅ F3 ✅ capitol CATUC ✅ · F4+F6 Lun 30 · review partener |
 | **Sprint** platformă | 26–27 nov | Platformă funcțională + securitate | Test complet trecut, bug-uri cu responsabil | ✅ test 1 (35 BUG-ST, 26 reparate) · test 2 Vin 4 |
-| 3 Platformă CATUC | 6–13 dec | `/catuc-check` (`/autorizare`), Profile Engine, PermitTracker PDF, Express MVP | Checker + 3 PDF-uri semnate de Vlad · Express merge pe 3 briefuri | 🔵 |
-| 4 Pregătire beta | 14–15 dec | Verificări finale, invitații | ops:check verde · CI verde · GDPR (DPA) · acord Vlad semnat · listă 10–20 invitați | 🔵 |
+| 3 Platformă CATUC | 6–13 dec | `/catuc-check` (`/autorizare`), Profile Engine, PermitTracker PDF, Express MVP | Checker + 3 PDF-uri semnate de Arhitectul Partener · Express merge pe 3 briefuri | 🔵 |
+| 4 Pregătire beta | 14–15 dec | Verificări finale, invitații | ops:check verde · CI verde · GDPR (DPA) · acord Arhitectul Partener semnat · listă 10–20 invitați | 🔵 |
 | **5 Beta (doar cu invitație)** | **15 dec** – 15 ian | 10–20 utilizatori, feedback, reparații | Go/No-Go pe 15 ian | 🔵 |
 | 6 Pre-lansare | 16–31 ian | Stripe live, presă, canal YouTube, prețuri finale | Plăți reale testate · conținut de lansare gata | 🔵 |
 | **7 Lansare publică** | **1 feb 2027** | | | 🔵 |
@@ -74,7 +74,7 @@ Pauză de sărbători: 23 dec – 5 ian, doar reparații urgente.
 | Triaj feedback beta, săptămânal | 1 MAIN |
 | Go/No-Go 15 ian | 1 MAIN + Costin |
 | Stripe TEST → LIVE, CUI, bancă | 4 Billing |
-| Canal YouTube + Shorts (după review Vlad), lead magnet, quiz | 6 Marketing |
+| Canal YouTube + Shorts (după review Arhitectul Partener), lead magnet, quiz | 6 Marketing |
 | Presă (3 jurnaliști), povestea Cornetu | 7 Partners |
 | Blender pipeline extins la toate modulele (început în W49–W50, decis de Costin 27 nov), postprocessing 3, video AI (dacă avem venit) | 3 Engines |
 | **Mobilier real, etapa B1**: 10–20 produse reale din 1–2 surse cu permisiune scrisă; model 3D + dimensiuni + preț + link de afiliere (R5); „înlocuiește cu…” la click pe obiect în 3D | 3 Engines + 5 Design + 7 Partners + 4 Billing (afiliere) |
@@ -101,8 +101,8 @@ Pauză de sărbători: 23 dec – 5 ian, doar reparații urgente.
 | **3 Engines** | Motoare de randare, video, 3D, prezentare/slide-uri | 3.08 PDF în RO (ST32, ST30, ST31, ST29) · 3.09 capacitate gratuită + GLB · walkthrough v0 · Blender (ian) | Consultant, prețuri |
 | **4 Billing** | Planuri, Stripe, cote, conturi comp, insignă beta + feedback | 4.05 invitație + promo + plafon lunar de cost (30% din preț) · insignă/feedback (W50) · Stripe live (ian) | Cod de motoare |
 | **5 Design + Drawings** | Wizard, design, teren, produse, salvare proiect, desene tehnice, PermitTracker | 5.04 img2img automat (🟢) · 5.05 audit export + ST20 · PermitTracker (W50) | Prezentarea (Chat 3) |
-| **6 Marketing** | Brand, conținut, YouTube, social, NotebookLM | ⏸ pauză până după review-ul lui Vlad · pilot Shorts (dec) · canal (ian) | Cod, text juridic |
-| **7 Partners** | Vlad, DPA, utilizatori, presă, parteneri | 7.02 acord arhitect partener + DPA · 7.03 email utilizatori · invitații beta · programe de afiliere (R5) · presă (ian) | Cod |
+| **6 Marketing** | Brand, conținut, YouTube, social, NotebookLM | ⏸ pauză până după review-ul arhitectului partener · pilot Shorts (dec) · canal (ian) | Cod, text juridic |
+| **7 Partners** | Arhitectul Partener, DPA, utilizatori, presă, parteneri | 7.02 acord arhitect partener + DPA · 7.03 email utilizatori · invitații beta · programe de afiliere (R5) · presă (ian) | Cod |
 | **8 Express** | Wizard automat + teste automate | 8.02 MVP · teste Playwright (W50) · prompt liber (ian) | Interioarele altor module |
 | **10 Business** | Venituri, plan de afaceri, benchmark-uri, prețuri | 10.02 benchmark-uri + prețuri (Sâm 5) · revizuirea planului după beta | Cod |
 | **9 Radar** | Noutăți AI și unelte, ziua de upgrade lunară | 9.02 raport Vin 4 · sweep 7 dec | Cod, decizii |
@@ -135,4 +135,4 @@ Pauză de sărbători: 23 dec – 5 ian, doar reparații urgente.
 6. **Verificare TypeScript înainte de push** (instalată) + CI pe GitHub: un commit stricat nu mai blochează site-ul ore întregi.
 7. **Vinerea**: închidere în 3 părți (ce s-a făcut / ce a alunecat / ce urmează), sesiunile terminate mutate în grupuri, harta și planul actualizate, **spațiul din baza Supabase notat în [[MCA-DOC-BUDGET-2026]]** (Free = 500 MB; la ~400 MB → Pro).
 8. **Bugetul**: [[MCA-DOC-BUDGET-2026]] se actualizează la fiecare sfârșit de lună; costurile fixe cunoscute sunt €38 (Supabase e pe Free, confirmat de Costin 27 nov); Vercel Pro din ianuarie le duce peste €50 → decizie Costin până la lansare.
-9. **Riscuri urmărite** (top 5): arhitectul partener nu răspunde la timp (planul B: alt arhitect din rețeaua OAR) · limita de utilizare (max 2 sesiuni) · un singur motor gratuit stabil (avem acum 3) · conținut juridic greșit (poarta Vlad + citări) · PC-ul rămâne fără memorie (Nahimic).
+9. **Riscuri urmărite** (top 5): arhitectul partener nu răspunde la timp (planul B: alt arhitect din rețeaua OAR) · limita de utilizare (max 2 sesiuni) · un singur motor gratuit stabil (avem acum 3) · conținut juridic greșit (poarta Arhitectul Partener + citări) · PC-ul rămâne fără memorie (Nahimic).

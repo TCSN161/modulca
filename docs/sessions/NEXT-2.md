@@ -10,7 +10,7 @@ You are Chat 2 Neufert, session `2.06.Neufert_Phase2-ArchitectEdits-F7_20261130`
 Read first:
 - The §9 read-first files in `docs/MCA-DOC-CHAT-WORKFLOW-2026-11-22.md`. Write only in Chat 2 paths (§10).
 - `docs/MCA-SPEC-CATUC-PHASE2-PLAN.md` §3 (F5, F7) and §4 (mapping table + F4/F6 review status).
-- The partner review list `docs/research/2026-11-26-catuc-partner-review-list.md` (§2 questions, §5 the 2.07 addendum) and the architect's answers, if they are in (Chat 7 packages them; check `docs/` for `MCA-DOC-VLAD-REVIEW-PACKAGE-2026-11-28.md` and any answers file). Never write the partner architect's name in content.
+- The partner review list `docs/research/2026-11-26-catuc-partner-review-list.md` (§2 questions, §5 the 2.07 addendum) and the architect's answers, if they are in (Chat 7 packages them; check `docs/` for `MCA-DOC-ARCHITECT-REVIEW-PACKAGE-2026-11-28.md` and any answers file). Never write the partner architect's name in content.
 - Source of truth: `docs/references/catuc/catuc-169-2026-text.md` and `catuc-169-2026-articole.json`; Clarificări: `docs/references/catuc/catuc-clarificari-ocr.md`.
 
 Task A — only if the architect's answers are in: integrate them into F2 `building-permit-process.new.md` and F3 `modular-prefab-regulations.new.md`.

@@ -117,7 +117,7 @@ docs/
 |---|---|---|---|
 | Founder / CEO (public) | Costin Muraru | ✅ Active | Email costin.telefon@gmail.com (identify only, private) |
 | Administrator (paper) | Muraru Petria | ✅ On paper only | For SRL formalities; never public-facing |
-| Arhitect semnatar | **Arh. Vlad Ioniță** | ✅ Confirmed today 2026-11-19 | Needs: formal contract + specialization details |
+| Arhitect semnatar | **Arhitectul Partener** | ✅ Confirmed today 2026-11-19 | Needs: formal contract + specialization details |
 | Inginer structuri | ❌ NOT YET CONFIRMED | In progress | User working on it |
 | Inginer instalații | ❌ NOT YET CONFIRMED | In progress | User working on it |
 | Module producer | Discussions to resume | In pause | User: "am mai discutat dar trebuie reluate discutiile" |
@@ -267,7 +267,7 @@ Per memory file `project_status_april2026.md` (snapshot 2026-04-16):
 6. What was the actual state when pause began — does `ops:check` still pass 28/28?
 
 **Legal**:
-7. Is architectural signing contract with Vlad Ioniță formalized?
+7. Is architectural signing contract with Arhitectul Partener formalized?
 8. GDPR DPAs with vendors — any pending DPA responses from April 2026?
 9. Cornetu plot legal status (metro zone or not)?
 
