@@ -89,6 +89,30 @@ Penalties (art. 357 (4) a)–b)): without notification RON 5,000–50,000; witho
 14. Price announcements: a "launch price" versus a "reduced price" under the EU Omnibus rules as applied in Romania (lowest price of the previous 30 days as the reference).
 15. Private home gym (household members only): does it count as an annex "of this kind" under art. 299 (2) c) / 294 (2) a) (i)?
 
+### 6b. Status after a NotebookLM pass (30 Nov, checked by MAIN against the code text)
+
+NotebookLM is a reading aid, not a legal opinion. ✅ = matches the article text · 🟡 = plausible reading, the text does not say it · ❌ = not in the source.
+
+| # | NotebookLM answer | Status |
+|---|---|---|
+| 1 | Sauna, workshop, private gym/office fit "and the like" if light and private; commercial use loses annex status | 🟡 interpretation. Its claim that Annex 1 lists *foișoare* is ❌ (the word is not in the code) |
+| 2 | Metro exclusion applies to the whole N1 item; F1 has none, but local rules (RLU) still apply | ✅ exclusion closes art. 294 (2) a) (i); art. 299 (2) c) has none |
+| 3 | 20 m² with foundation → N1; "cumulative" counts existing annexes on the plot | ✅ first part ("inclusiv cele sub 20 mp construite cu fundație"); 🟡 second part |
+| 4 | Use total height (to the ridge) to be safe; flat roof ≤ 2.5 m total complies | 🟡 same as the safe reading above |
+| 5 | Attached module = extension → AC, except bathroom/technical ≤ 25 m² by notification | 🟡 |
+| 6 | N2 also applies in towns; a small attached module counts | 🟡 (art. 294 (2) b) has no rural condition ✅; "new module" ❓) |
+| 7 | Terraces/pergolas: 20 m² F1, 50 m² N1; closed permanent gazebo → N1 or AC | 🟡 F2 limits still open |
+| 8 | F1: no filing; producer's technical sheet kept in the technical book; no architect | 🟡 does not address art. 264 (8) |
+| 9 | No urbanism certificate before notification | ✅ art. 295 (4) lists form + simplified project + fee; (7) allows extra documents "where the law provides" |
+| 10 | 60 cm from the boundary, rainwater not onto the neighbour (Civil Code 611), fire rules P118 for sauna/stove | 🟡 Civil Code and P118 not read |
+| 11 | Certified anchored safe at the permit address; police likely refuse a light detached shed | 🟡 not checked; keep arms storage off the list |
+| 12 | Living use or tourist rental loses annex status; living rooms need ~2.55 m clear height; tourism classification needed | 🟡 2.55 m is not in the code (Law 114/1996 ❓) |
+| 13 | Commercial: town hall operating approval, DSP, DSVSA for food, ISU above thresholds, neighbours' consent | 🟡 neighbours' consent in the code is limited to art. 261 cases |
+| 14 | Reduction must refer to the lowest price of the last 30 days; launch price allowed without a fictitious crossed-out price | 🟡 rule matches the Omnibus directive; the Romanian act number it gives is ❓ |
+| 15 | Private gym = annex (F1 or N1); public gym = AC + DSP + ISU + zoning | 🟡 |
+
+Still for Chat 2 / the partner architect: 1, 3 (cumulative), 5–8, 10–15.
+
 ## 7. For PermitTracker (Chat 5, after Chat 2 confirms)
 
 `src/features/design/permits/route.ts` today: (a) returns AC for every non-rural annex, so it misses F2 and N2; (b) has no annex type, attached/detached or "exterior to a single-family house" input; (c) offers F1 to any light annex ≤ 20 m², regardless of use (commercial, office).
