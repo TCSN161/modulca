@@ -1,23 +1,36 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
-**Session:** `5.07.DesignDrawings_PermitTracker-PT1-PT3_2026XXXX` (date = day MAIN starts it)
-**Written by:** 5.05 (2026-11-28), renumbered + handover added by 5.06 (2026-11-28; 5.06 was spent on the furniture layouts) · **Model:** Sonnet is enough for PT-1/PT-2; Opus for PT-3
+**Session:** `5.09.DesignDrawings_PermitTracker-PT2-PT4_2026XXXX` (date = day MAIN starts it; 5.08 = A0 layout rules, run in parallel)
+**Written by:** 5.07 (2026-11-30) · **Model:** Sonnet for PT-2 / route-aware steps; Opus for PT-4
 
 ## Prompt
 
-You are Chat 5 Design + Drawings, session `5.07.DesignDrawings_PermitTracker-PT1-PT3`. Talk to Costin in Romanian.
+You are Chat 5 Design + Drawings, session `5.09.DesignDrawings_PermitTracker-PT2-PT4`. Talk to Costin in Romanian.
 
 Read first:
 - The §9 read-first files in `docs/MCA-DOC-CHAT-WORKFLOW-2026-11-22.md`. Write only in Chat 5 paths.
-- `docs/MCA-SPEC-PERMITTRACKER-v1.md` (5.05 audit + spec + build list PT-1…PT-7).
-- KB `src/knowledge/06-regulations/RO/catuc-169-2026.new.md` §3–§4 and `building-permit-process.new.md`.
+- `docs/MCA-SPEC-PERMITTRACKER-v1.md` §2, §3, §8 and the 5.07 handover below.
+- Code: `src/features/design/permits/` (steps, cityContacts, storage, route) and `components/technical/Permit*.tsx`.
 
 Do, each step its own commit + push:
-1. **PT-1**: per-project storage key for `PermitTracker.tsx` (`modulca-permit-tracker-{projectId}`), migrate the old global key into the active project once; mark the 10 city contacts "unverified, check with the city hall" (or hide them) until Chat 2 verifies. Test.
-2. **PT-3**: route check as a pure function (`features/design/permits/route.ts` or similar): inputs = house type, floors, basement, area, rural/urban intravilan, protected zone → `ac | notification | none | unknown` + article list (art. 294, 299, 259). Tests for the edges (150 m², metropolitan-zone note in KB §3.1). Show the probable route at the top of the tracker.
-3. **PT-2** only if Chat 2 has delivered the CATUC step texts: RO/EN/NL for the tracker.
+1. **Route-aware step list**: use `checkPermitRoute()` (already in the tracker) to adapt `PERMIT_STEPS`: notification route → no AC step, show "notification documentation" + "submission, tacit approval after 15 working days (art. 296)", geo + topo stay required (art. 298 (3)); "none" → only the reception step + a note (art. 299 (5)); "unknown"/"ac" → current list. Keep the saved step states (ids stay stable). Tests.
+2. **PT-2**: move every remaining hard-coded English string of `PermitTracker.tsx` (header, labels, step labels/descriptions, footer) into next-intl (`permits` namespace, RO/EN/NL). Step descriptions for ISU / mediu / start notice / reception: use Chat 2's CATUC texts **only if delivered** (ask MAIN); otherwise keep today's text and leave a `TODO(Chat 2)` marker, do not invent law.
+3. **PT-4** (if time): multi-page drawing set PDF from `technical/drawings/*` (reuse `exportDrawing.ts`), one "Download drawing set" button in the tracker's PAC step.
 
 Finish: tsc + vitest, one §6 row in the current week's schedule doc, next prompt into this file. Do not start other sessions.
+
+## Handover from 5.07 PermitTracker PT-1 + PT-3 (cf32d76, ae705d0)
+Done:
+- **PT-1** storage per project: `permits/storage.ts` key `modulca-permit-tracker-{id}`; id = `getActiveProject().id`, else the URL id (not `demo`), else `-draft` (the tracker then says "save the project"). The old global key moves once into the first tracker opened, then is deleted. Draft data does **not** follow the project when it is saved later (small gap; fix in PT-5 or on save).
+- City contacts moved to `permits/cityContacts.ts`, all `verified: false`; `PermitCityContact.tsx` shows only the office name + a "check the official city-hall site" note while unverified. Chat 2 sets `verified: true` row by row (the details branch is kept).
+- **PT-3** `permits/route.ts` `checkPermitRoute(Partial<RouteInputs>)` → `{ route, articles, reasons, notes, missing }` with reason/note **codes** (texts in `permitRoute` namespace, RO/EN/NL). A known disqualifier gives AC even when other answers are missing. `PermitRouteCard.tsx` is the first item of the step list; area defaults to `useDesignStats().totalArea` (modules × 9 m²; P+1 projects do not exist in the configurator yet, so `levels` is asked, not derived). Answers saved with the tracker (`routeInputs`).
+- Tests: `permits/storage.test.ts` 6, `permits/route.test.ts` 22, `technical/PermitTracker.test.tsx` 5. Full vitest 674/674.
+
+Not done / open:
+- Nothing checked in a browser (no dev server, RAM) and nothing on prod: look at the card on mobile width (the question grid is 2 columns).
+- Route rules come from the KB draft (`catuc-169-2026.new.md`, `building-permit-process.new.md`), not yet reviewed by the partner architect. Open legal points: annexes in protected zones under art. 299 (law text does not exclude them; we show "none" + heritage note), rural **extravilan** (we answer AC), metropolitan-zone houses (notification + note, KB §3.1).
+- Article strings are in Romanian legal notation in all three languages (`art. 294 alin. (2) lit. a) pct. (ii)`).
+- Contacts: Chat 2 to verify or drop (spec §6).
 
 ## Context carried over from 5.05 (2266499, 5074ff1, ec96dcb, c307613 + docs)
 - **ST20 hydration**: root cause = the design store loads localStorage in a module-load microtask, before React hydrates; render-time `getStats()` / `useXStore.getState()` read the live store, so hydration differs from the server HTML. Rule for all new code: **in render use selectors or `useDesignStats()`, never `getState()` / `getStats()`**. Proof test `design/components/finalize/hydration.test.tsx` (renderToString → hydrateRoot); add pages to it when they show store-derived text. Not verified on prod: watch Sentry MODULCA-WEB-2 for 24–48 h after deploy. `/render` was fixed by the same change (stats + quota) but has no SSR test (Three.js).
@@ -43,7 +56,7 @@ Not done / open:
 
 # A1 — layout-rule warnings in the UI + presets fix list (written by 5.08, 2026-11-30)
 
-**Model:** Opus · Chat 5 paths only · does not replace the 5.07 PermitTracker prompt above.
+**Model:** Opus · Chat 5 paths only · does not replace the PermitTracker prompt (5.09) at the top.
 
 ## What 5.08 built (6e00956)
 
