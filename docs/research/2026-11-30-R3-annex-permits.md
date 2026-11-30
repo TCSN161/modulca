@@ -33,6 +33,12 @@ Also relevant (no formalities): photovoltaic / solar-thermal panels on annexes f
 | Laundry / service room, technical room | F1 ❓ | N1 ❓ | AC ❓ | AC |
 | Garden office, gym, room with fireplace/stove | F1 ❓❓ (habitable use may not be "an annex of this kind") | N1 ❓❓ | AC ❓ | AC |
 | Small commercial space | **AC** ❓ (not an annex of a dwelling; "kiosk" for trade may be a temporary construction) | AC ❓ | AC | AC |
+| Guest bedroom, guest house / rental studio | AC ❓ (living use) | AC ❓ | AC ❓ | AC |
+| Cold room / pantry, firewood store | F1 ❓ | N1 ❓ | AC ❓ | AC |
+| Carport, bike shelter, greenhouse | F1 ❓ (garages and greenhouses are named in the Annex 1 definition) | N1 ❓ | AC ❓ | AC ❓ |
+| Pool house, outdoor shower | F1 ❓ | N1 ❓ (pools are named in (i)) | AC ❓ | AC ❓ |
+| Playroom, pet house, meditation / prayer room, music or art studio, home cinema | F1 ❓❓ | N1 ❓❓ | AC ❓ | AC ❓ |
+| Cellar / wine room | not F1 if it has foundations or is below ground | N1 ❓ | AC ❓ | AC |
 
 Annex 1 of the code defines household annexes (*anexe gospodărești*) as permanent or temporary constructions in the yards of individual households serving activities complementary to dwelling, typically in rural areas: summer kitchens, large-animal stables, maize stores, sheds, storehouses, garages, greenhouses, pools "and other constructions complementary to dwelling". This supports reading "and the like" broadly, but does not settle it.
 
@@ -77,6 +83,8 @@ Penalties (art. 357 (4) a)–b)): without notification RON 5,000–50,000; witho
 8. Is a project needed in practice for F1 (art. 299 (5) mentions an execution project), and who signs it? Art. 264 (8) names the architect for art. 299 (2) a) 6, which looks like a cross-reference to check.
 9. Is an urbanism certificate needed before a notification?
 10. Civil Code art. 612/615 wording; fire distances and rules for sauna and stove rooms.
+11. Storage rooms intended for firearms: Law 295/2004 and its norms (GD 11/2018) require secure keeping at the home or residence on the permit. The exact safe or room requirement, and whether a detached annex qualifies, were **not** confirmed (secondary search only).
+12. Guest rooms and rental studios: dwelling requirements and tourism-rental rules (not researched).
 
 ## 7. For PermitTracker (Chat 5, after Chat 2 confirms)
 
