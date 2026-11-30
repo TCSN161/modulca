@@ -106,3 +106,40 @@ Read first: `src/features/design/rules/*` (A0), the snapshot in `rules/__snapsho
 4. Then the next rules from R1 §12 only if time is left.
 
 Gate: `npx tsc --noEmit` 0, design vitest green, check in the browser on one bedroom and one kitchen, screenshots. Do not touch the PermitTracker files.
+
+---
+
+# A2 — rooms of 2+ modules, presets vs. real walls, open decisions (written by 5.10, 2026-11-30)
+
+**Model:** Opus · Chat 5 paths only · does not replace the PermitTracker prompt (5.09) at the top.
+
+## What 5.10 built (A1: c1c53cb, c27a3a2, cc00023, de58dfb, ef89311 + UI commit)
+
+- `rules/adapt.ts`: `moduleRoom(type, wallConfigs)` (door 90 centred swinging in / window 20–230, sill 90, head 210 / shared + none = open / solid), `standaloneWalls()` = the A0 module, only when there is no house; `applyOverride()` = user move (x/z, rotation about the centre, non-quarter turns as bounding box); `moduleCheckInput(mod)`; `presetFitsWalls()` (south may be the door).
+- `check.ts` GEN-05: no door → entered from the open sides (one entry, any side is enough).
+- `layouts.ts`: `needsSolidWall` on 19 presets, guarded by `rules/needsSolidWall.test.ts` (derived from GEN-07 / GEN-13 with the side as window or open); `FurnitureItem.doorType` (wardrobes default sliding, Costin 30 Nov). Seats stay obstacles.
+- `ConfigPanel.tsx`: hides presets that do not fit the walls (active one stays), note RO/EN/NL; none fits → shows all + note.
+- `components/visualize/RuleWarningsPanel.tsx` in step 7 Visualize (desktop + mobile left panel): violations of the active module, one row per rule + items, severity colour, "draft" badge, hover highlights the items in 3D (`ModuleScene3D highlightIds`), recalculated on every move (`useDeferredValue`). Texts in `rules/uiText.ts`.
+- Geometry fixes: kitchen L (blind Corner Cabinet, stove on the north run, table 80×80), island (back counter 55 cm, 15 cm filler by the fridge), bathroom spa (toilet z 1.80), bedroom workspace (bookshelf z 1.65), office dual (shared shelf 1.10 m). Snapshot: only window findings + 1 warn left.
+- Screenshots: `docs/research/rules/5.10-bedroom-rest-hover-ro.jpg`, `5.10-bedroom-rest-wardrobe-moved-ro.jpg`, `5.10-kitchen-lshape-ro.jpg` (local, demo data).
+
+## Open (decide / do next)
+
+1. **bedroom/rest GEN-04 warn** (bed 10 cm into the 90–120 cm door corridor): a 140×200 bed cannot avoid it in 250 cm, any orientation. Options for Costin: keep the warn (recommended: it is W, 10 cm), or a 120×200 variant (none in `furnitureVariants.ts` yet; Chat 3 would model it).
+2. **Smart defaults vs presets**: `store.ts computeWallConfigs` puts a window on every exterior wall of bedroom / living / office / kitchen, so in a standalone or corner module **no kitchen preset fits** (all need north + west solid) and most bedroom / office presets are hidden. Options: (a) defaults leave one exterior wall solid (the one opposite the door) for kitchen / bedroom; (b) presets mirrored per wall config; (c) a "make this wall solid" button next to the GEN-07 / GEN-13 warning. Recommended (a) + (c). `store.ts` is not Chat 5-only: agree with MAIN first.
+3. **Door not on the south**: presets assume the centred south door (DOOR_ZONE). A module with its door east / west / north shows GEN-03 / GEN-04 warnings in the panel, but the picker does not hide those presets. Next: `presetFitsWalls` also checks the door side, or presets get rotated to the door.
+4. **Rooms of 2+ modules (R1 §10)**: adjacent modules with a shared (open) wall are one room; today each module is checked alone with the shared side open (so a fridge cannot back onto it, correct, but a path through the neighbour is not seen). Build the room polygon from the connected modules (same check input, bigger polygon, `modules: n` → `severityMultiModule`).
+5. Next rules from R1 §12 (`DEFERRED_RULE_IDS`) only after 2–4.
+
+## Prompt
+
+You are Chat 5 Design + Drawings, session `5.NN.Drawings_A2-Rooms_YYYYMMDD`. Talk to Costin in Romanian.
+
+Read first: `src/features/design/rules/*`, `components/visualize/RuleWarningsPanel.tsx`, R1 §10 (`docs/research/2026-11-30-R1-layout-rules.md`) and this section.
+
+1. Ask Costin points 1 and 2 above (in Romanian, short, with the recommendation). Point 2 touches `store.ts`: if he says (a), tell MAIN before editing.
+2. Door side: extend `presetFitsWalls` (or a rotated preset) so a preset whose door zone is not the module's door is hidden or rotated; test + snapshot.
+3. Multi-module rooms: build one `RoomInput` from connected modules of the same room (shared walls open), run the panel on the room, items from every module in it; test on 2 modules side by side and in L.
+4. UI: if he chose (c), the warning row gets "make this wall solid" (calls `updateWallConfig`), warn only, never automatic.
+
+Gate: `npx tsc --noEmit` 0, design vitest green, browser check on a 2-module room, screenshots in `docs/research/rules/`. Do not touch the PermitTracker files.
