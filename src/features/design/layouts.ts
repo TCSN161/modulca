@@ -201,7 +201,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
           { id: "shower", label: "Rain Shower", x: 1.95, z: 0.25, width: 0.8, depth: 0.9, height: 2.1, color: "#D4E6F1" },
           { id: "vanity", label: "Vanity", x: 0.25, z: 1.45, width: 0.5, depth: 1.0, height: 0.85, color: "#E8E0D0", facing: "east" },
           { id: "mirror", label: "Mirror", x: 0.25, z: 1.65, width: 0.03, depth: 0.6, height: 0.8, color: "#B8D4E3", facing: "east", mountY: 1.05 },
-          { id: "toilet", label: "Toilet", x: 2.15, z: 1.6, width: 0.6, depth: 0.4, height: 0.4, color: "#F5F5F5", facing: "west" },
+          { id: "toilet", label: "Toilet", x: 2.15, z: 1.8, width: 0.6, depth: 0.4, height: 0.4, color: "#F5F5F5", facing: "west" },
         ],
       },
       {

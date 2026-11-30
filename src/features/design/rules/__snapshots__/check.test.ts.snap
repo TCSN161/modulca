@@ -4,7 +4,6 @@ exports[`24 presets against the A0 rules > violation list (snapshot = open quest
 {
   "bathroom/accessible": [],
   "bathroom/spa": [
-    "GEN-05 block [shower] from the door on side 2 to shower: widest clear path 40 cm",
     "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
     "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
   ],
