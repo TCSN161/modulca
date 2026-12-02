@@ -1,0 +1,44 @@
+{
+  "id": "G2",
+  "name": "Cuplu Brașov tradițional",
+  "spec": "MCA-SPEC-EXPRESS-MODE-v1 §7",
+  "place": "BV / Bran, rural",
+  "tier": "premium",
+  "requestedRenders": 3,
+  "answers": {
+    "county": "BV",
+    "plotAreaSqm": 1500,
+    "ownLand": true,
+    "householdSize": 2,
+    "bedrooms": 2,
+    "wantsOffice": true,
+    "targetAreaSqm": null,
+    "budgetBand": "generous",
+    "styleId": "traditional-romanian",
+    "terrace": true,
+    "finishLevel": null
+  },
+  "expect": {
+    "minBedrooms": 2,
+    "roomTypes": [
+      "office",
+      "bathroom",
+      "kitchen",
+      "living",
+      "terrace"
+    ],
+    "styleDirection": "traditional-romanian",
+    "finishLevel": "premium",
+    "renders": 3,
+    "warnings": [],
+    "minProducts": 0,
+    "estimateEur": [
+      90000,
+      300000
+    ]
+  },
+  "knownGaps": [
+    "PRODUCT_CATALOG has no traditional-romanian products (only scandinavian, warm-contemporary, industrial): 0 products picked. Raise minProducts when the catalog grows.",
+    "Spec §7 expects an estimate > €100k; the 7-module house costs ~€95k with 0 products. Raise estimateEur[0] to 100000 once products exist."
+  ]
+}

@@ -7,6 +7,7 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./tests/e2e",
+  testIgnore: /express-.*\.spec\.ts/, // desktop Express E2E: playwright.express.config.ts
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,

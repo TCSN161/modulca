@@ -78,7 +78,7 @@ export default function ExpressPage() {
   }
 
   const yesNo = (k: "wantsOffice" | "terrace" | "ownLand") => (
-    <select className={field} value={a[k] === null ? "" : a[k] ? "yes" : "no"} onChange={(e) => set(k, triState(e.target.value))}>
+    <select className={field} data-testid={`x-${k}`} value={a[k] === null ? "" : a[k] ? "yes" : "no"} onChange={(e) => set(k, triState(e.target.value))}>
       <option value="">{t.youChoose}</option>
       <option value="yes">{t.yes}</option>
       <option value="no">{t.no}</option>

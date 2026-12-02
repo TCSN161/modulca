@@ -1,0 +1,46 @@
+{
+  "id": "G3",
+  "name": "Studio tight urban (edge)",
+  "spec": "MCA-SPEC-EXPRESS-MODE-v1 §7",
+  "place": "B / Sector 3, urban",
+  "tier": "free",
+  "requestedRenders": 10,
+  "answers": {
+    "county": "B",
+    "plotAreaSqm": 150,
+    "ownLand": true,
+    "householdSize": 1,
+    "bedrooms": 1,
+    "wantsOffice": false,
+    "targetAreaSqm": 40,
+    "budgetBand": "tight",
+    "styleId": "industrial",
+    "terrace": false,
+    "finishLevel": "basic"
+  },
+  "expect": {
+    "modules": 4,
+    "maxModules": 6,
+    "minBedrooms": 1,
+    "roomTypes": [
+      "bathroom",
+      "kitchen",
+      "living"
+    ],
+    "noRoomTypes": [
+      "terrace"
+    ],
+    "styleDirection": "industrial",
+    "finishLevel": "basic",
+    "renders": 3,
+    "warnings": [],
+    "minProducts": 1,
+    "estimateEur": [
+      20000,
+      50000
+    ]
+  },
+  "knownGaps": [
+    "Spec §7: \"10 renders requested by a free user → clamped to 3 + a warning\". The MVP form has no render count: it always plans the 3 MVP views, and the free tier allows 3/day, so no renders-clamped-tier warning (that warning fires for guest, 2/day)."
+  ]
+}

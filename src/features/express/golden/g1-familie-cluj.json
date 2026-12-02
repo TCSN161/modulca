@@ -1,0 +1,32 @@
+{
+  "id": "G1",
+  "name": "Familie Cluj",
+  "spec": "MCA-SPEC-EXPRESS-MODE-v1 §7",
+  "place": "CJ / Florești, periurban",
+  "tier": "premium",
+  "requestedRenders": 3,
+  "answers": {
+    "county": "CJ",
+    "plotAreaSqm": 600,
+    "ownLand": true,
+    "householdSize": 4,
+    "bedrooms": 3,
+    "wantsOffice": false,
+    "targetAreaSqm": 110,
+    "budgetBand": "moderate",
+    "styleId": "scandinavian",
+    "terrace": true,
+    "finishLevel": "standard"
+  },
+  "expect": {
+    "modules": 12,
+    "minBedrooms": 3,
+    "roomTypes": ["bathroom", "kitchen", "living", "terrace"],
+    "styleDirection": "scandinavian",
+    "finishLevel": "standard",
+    "renders": 3,
+    "warnings": [],
+    "minProducts": 1,
+    "estimateEur": [100000, 150000]
+  }
+}
