@@ -120,9 +120,9 @@ export function DragPlane({
   );
 }
 
-export function Ceiling() {
+export function Ceiling({ height = WALL_HEIGHT }: { height?: number }) {
   return (
-    <mesh position={[MODULE_SIZE / 2, WALL_HEIGHT, MODULE_SIZE / 2]} rotation={[Math.PI / 2, 0, 0]}>
+    <mesh position={[MODULE_SIZE / 2, height, MODULE_SIZE / 2]} rotation={[Math.PI / 2, 0, 0]}>
       <planeGeometry args={[MODULE_SIZE, MODULE_SIZE]} />
       <meshStandardMaterial color="#f5f5f0" transparent opacity={0.15} side={2} />
     </mesh>

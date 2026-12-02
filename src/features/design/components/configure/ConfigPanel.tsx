@@ -8,6 +8,7 @@ import { getPresetsForType, getPreset, FLOOR_MATERIALS, WALL_MATERIALS } from ".
 import { useLocale } from "next-intl";
 import { presetFitsWalls } from "../../rules/adapt";
 import { DIR_TEXT, RULE_UI, uiLocale } from "../../rules/uiText";
+import ModuleHeightPicker from "./ModuleHeightPicker";
 
 /** All available fixture options */
 const FIXTURE_OPTIONS = [
@@ -95,6 +96,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
       <div className="flex-1 overflow-y-auto p-5">
         {activeTab === "layouts" && (
           <div>
+            <ModuleHeightPicker mod={mod} />
             <h4 className="mb-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
               Preset Layouts
             </h4>

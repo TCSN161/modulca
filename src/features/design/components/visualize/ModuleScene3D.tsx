@@ -18,6 +18,7 @@ import {
   Ceiling,
 } from "./scene/SceneHelpers";
 import { Walls } from "./scene/WallBuilder";
+import { heightSpec, wallHeights } from "../../annex/moduleHeight";
 import { FurniturePiece } from "./scene/FurnitureRenderer";
 import { useWASD } from "./scene/useWASD";
 
@@ -200,8 +201,8 @@ function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }
       {/* Module structure */}
       <group position={[-MODULE_SIZE / 2, 0, -MODULE_SIZE / 2]}>
         <Floor color={floorColor} />
-        <Walls color={wallColor} wallConfigs={module.wallConfigs} wallThickness={getEffectiveThickness(module)} />
-        <Ceiling />
+        <Walls color={wallColor} wallConfigs={module.wallConfigs} wallThickness={getEffectiveThickness(module)} heights={wallHeights(module.heightVariant)} />
+        <Ceiling height={heightSpec(module.heightVariant).clearM} />
 
         {/* Invisible drag plane */}
         <DragPlane onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} />

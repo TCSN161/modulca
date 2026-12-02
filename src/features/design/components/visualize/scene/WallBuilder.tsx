@@ -6,12 +6,15 @@ import {
   MODULE_SIZE,
   WALL_HEIGHT,
   WALL_THICKNESS,
-  HALF_HEIGHT,
   DOOR_WIDTH,
   DOOR_HEIGHT,
   WINDOW_BOTTOM,
   WINDOW_TOP,
 } from "./constants";
+
+/** 5.12: per-module wall, door and window-head heights (m). */
+export interface WallHeights { wall: number; door: number; windowTop: number }
+export const STANDARD_HEIGHTS: WallHeights = { wall: WALL_HEIGHT, door: DOOR_HEIGHT, windowTop: WINDOW_TOP };
 
 /* ------------------------------------------------------------------ */
 /*  Wall segment                                                       */
@@ -60,7 +63,10 @@ function buildWall(
   wallType: string,
   wallColor: string,
   isHorizontal: boolean,
+  hs: WallHeights = STANDARD_HEIGHTS,
 ): ReactElement[] {
+  // 5.12: wall / door / window heights of this module (low variant = 1.90 m clear)
+  const WALL_HEIGHT = hs.wall, HALF_HEIGHT = hs.wall / 2, DOOR_HEIGHT = hs.door, WINDOW_TOP = hs.windowTop;
   const walls: ReactElement[] = [];
 
   if (wallType === "none") return walls;
@@ -126,8 +132,9 @@ function buildWall(
 /*  Walls using wallConfigs                                            */
 /* ------------------------------------------------------------------ */
 
-export function Walls({ color, wallConfigs, wallThickness }: { color: string; wallConfigs: WallConfigs; wallThickness?: WallThicknessConfigs }) {
+export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HEIGHTS }: { color: string; wallConfigs: WallConfigs; wallThickness?: WallThicknessConfigs; heights?: WallHeights }) {
   const walls: ReactElement[] = [];
+  const WALL_HEIGHT = heights.wall, HALF_HEIGHT = heights.wall / 2;
   const wc = wallConfigs;
 
   // Per-wall thickness in meters (default 25cm)
@@ -141,7 +148,7 @@ export function Walls({ color, wallConfigs, wallThickness }: { color: string; wa
     ...buildWall(
       "north", [MODULE_SIZE / 2, HALF_HEIGHT, tN / 2],
       [MODULE_SIZE, WALL_HEIGHT, tN],
-      wc.north, color, true,
+      wc.north, color, true, heights,
     ),
   );
 
@@ -150,7 +157,7 @@ export function Walls({ color, wallConfigs, wallThickness }: { color: string; wa
     ...buildWall(
       "south", [MODULE_SIZE / 2, HALF_HEIGHT, MODULE_SIZE - tS / 2],
       [MODULE_SIZE, WALL_HEIGHT, tS],
-      wc.south, color, true,
+      wc.south, color, true, heights,
     ),
   );
 
@@ -159,7 +166,7 @@ export function Walls({ color, wallConfigs, wallThickness }: { color: string; wa
     ...buildWall(
       "west", [tW / 2, HALF_HEIGHT, MODULE_SIZE / 2],
       [tW, WALL_HEIGHT, MODULE_SIZE],
-      wc.west, color, false,
+      wc.west, color, false, heights,
     ),
   );
 
@@ -168,7 +175,7 @@ export function Walls({ color, wallConfigs, wallThickness }: { color: string; wa
     ...buildWall(
       "east", [MODULE_SIZE - tE / 2, HALF_HEIGHT, MODULE_SIZE / 2],
       [tE, WALL_HEIGHT, MODULE_SIZE],
-      wc.east, color, false,
+      wc.east, color, false, heights,
     ),
   );
 

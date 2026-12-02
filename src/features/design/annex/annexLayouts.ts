@@ -106,12 +106,12 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
       {
         id: "cabin",
         label: "Sauna Cabin",
-        description: "Cabin 2.5 × 1.5 × 2.1 m (≈ 7.9 m³), two bench levels, 6 kW wall heater, changing bench",
+        description: "Cabin 2.5 × 1.5 × 2.1 m (≈ 7.9 m³), two-level bench set 180, 6 kW wall heater, changing bench",
         tier: "free",
         needsSolidWall: ["east", "north", "west"],
         furniture: [
-          { id: "bench-up", label: "Sauna Bench", x: 0.25, z: 0.25, width: 1.9, depth: 0.5, height: 1.0, color: "#E3C9A0" },
-          { id: "bench-low", label: "Sauna Bench", x: 0.25, z: 0.75, width: 1.9, depth: 0.4, height: 0.45, color: "#E3C9A0" },
+          // 3.15 real model sauna-bench-set-180 (1.80 × 1.10 × 1.35, upper seat ~0.95)
+          { id: "bench-set", label: "Sauna Bench", x: 0.25, z: 0.25, width: 1.8, depth: 1.1, height: 1.35, color: "#E3C9A0" },
           { id: "heater", label: "Sauna Heater", x: 2.44, z: 0.45, width: 0.31, depth: 0.48, height: 0.54, color: "#555555", facing: "west", mountY: 0.2 },
           { id: "partition", label: "Sauna Partition", x: 0.25, z: 1.75, width: 1.75, depth: 0.08, height: 2.1, color: "#D9B98C" },
           { id: "changing", label: "Changing Bench", x: 0.25, z: 1.95, width: 0.4, depth: 0.8, height: 0.45, color: "#D4A76A", facing: "east" },

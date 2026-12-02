@@ -63,3 +63,9 @@ export const HEIGHT_TEXT = {
     nl: "Niet aanbevolen voor dit kamertype (te laag).",
   },
 } satisfies Record<string, LocalText>;
+
+/** 3D walls (WallBuilder `heights`): wall = clear height, door leaf, window head. */
+export function wallHeights(v: HeightVariant | undefined): { wall: number; door: number; windowTop: number } {
+  const h = heightSpec(v);
+  return { wall: h.clearM, door: h.doorM, windowTop: h.windowTopM };
+}
