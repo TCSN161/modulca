@@ -75,7 +75,7 @@ const MATERIAL_TEXTURES: Record<string, string> = {
 
 export default function PresentationPage() {
   const projectId = useProjectId();
-  const { gridCells, gridRotation, polygon, mapCenter } = useLandStore();
+  const { gridRotation, polygon, mapCenter } = useLandStore();
   const { modules, styleDirection, finishLevel, moodboardPins, savedRenders } = useDesignStore();
 
   const userTier = useAuthStore((s) => s.userTier);
@@ -378,7 +378,7 @@ export default function PresentationPage() {
               />
             )}
             {isOn("floorplan") && (
-              <FloorplanSlide {...ctx} slideNumber={num("floorplan")} gridCells={gridCells} modules={modules} />
+              <FloorplanSlide {...ctx} slideNumber={num("floorplan")} modules={modules} />
             )}
             {isOn("vision") && (
               <VisionSlide
