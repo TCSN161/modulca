@@ -5,6 +5,9 @@ import { FURNITURE_VARIANTS, LABEL_DEFAULT, LABEL_TO_TYPE, variantById, variants
 import { realGlbPath } from "./realModels";
 import { ROOM_LAYOUTS, modelFrame } from "../../layouts";
 
+// 3.15: house module types only; annex rooms (5.12) are checked in furnitureVariants.annex.test.ts
+const HOUSE_TYPES = ["bathroom", "bedroom", "hallway", "kitchen", "living", "office", "storage", "terrace"];
+
 describe("3.12 furniture variant registry", () => {
   const all = Object.values(FURNITURE_VARIANTS).flat();
 
@@ -13,7 +16,7 @@ describe("3.12 furniture variant registry", () => {
     for (const v of all) {
       expect(existsSync(join(process.cwd(), "public", v.glb)), v.glb).toBe(true);
       expect(v.label.ro && v.label.en && v.label.nl, v.id).toBeTruthy();
-      for (const n of [v.w, v.d, v.h]) expect(n > 0.1 && n < 2.5, v.id).toBe(true);
+      for (const n of [v.w, v.d, v.h]) expect(n >= 0.03 && n < 2.5, v.id).toBe(true); // 3.15: pegboard 0.05, backrest 0.10 deep
       expect(variantById(v.id)).toBe(v);
     }
   });
@@ -42,7 +45,7 @@ describe("3.12 furniture variant registry", () => {
     localStorage.removeItem("mca-real3d");
     const hit: string[] = [];
     const miss: string[] = [];
-    for (const room of ROOM_LAYOUTS) for (const p of room.presets) for (const item of p.furniture) {
+    for (const room of ROOM_LAYOUTS.filter((r) => HOUSE_TYPES.includes(r.moduleType))) for (const p of room.presets) for (const item of p.furniture) {
       if (!(item.label.toLowerCase() in LABEL_TO_TYPE)) continue;
       const f = modelFrame(item);
       const key = `${room.moduleType}/${p.id}/${item.id}`;

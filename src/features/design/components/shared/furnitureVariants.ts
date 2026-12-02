@@ -8,7 +8,8 @@
  *
  * Today the renderer still picks by layout label + slot size (realModels.ts): the label
  * maps to a type below and the variant whose footprint fits the slot ±5 % wins.
- * Sources: docs/research/blender-3d/3.11/build_bedroom.py, 3.12/build_variants.py.
+ * Sources: docs/research/blender-3d/3.11/build_bedroom.py, 3.12/build_variants.py,
+ * 3.15/build_annex_kit.py (annex kit B0 P1: sauna, summer kitchen, workshop, garden office).
  */
 
 export type Locale = "ro" | "en" | "nl";
@@ -22,7 +23,33 @@ export type FurnitureType =
   | "bookshelf"
   | "dining-table"
   | "chair"
-  | "stool";
+  | "stool"
+  // 3.15 annex kit (tags shared with the 5.12 annex presets)
+  | "sauna-bench"
+  | "sauna-heater"
+  | "sauna-rail"
+  | "sauna-backrest"
+  | "sauna-door";
+
+/**
+ * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
+ * Optional and advisory: the renderer ignores them; rules / pickers may read them.
+ * Metres, model frame (front = +Z). An absent field means "no known rule", not zero.
+ */
+export interface Clearance {
+  /** free zone in front of the front face for use (aisle, drawer pull-out, door swing, sitting) */
+  use?: number;
+  /** distance to combustible material per side (product data: heater, grill) */
+  safety?: { front?: number; side?: number; back?: number; above?: number; floor?: number };
+  /** false = must stand outside any roof line (e.g. a gas grill not under a timber roof) */
+  underRoof?: boolean;
+  /** wall-mounted piece: typical height of the model's bottom above the floor */
+  mountY?: number;
+  /** must hang on / be anchored to a solid wall */
+  needsSolidWall?: boolean;
+  /** where the numbers come from (B0 row, manual, estimate) */
+  src: string;
+}
 
 export interface FurnitureVariant {
   id: string;
@@ -33,6 +60,8 @@ export interface FurnitureVariant {
   d: number;
   h: number;
   glb: string;
+  /** 3.15, optional: B0 placement hints */
+  clearance?: Clearance;
 }
 
 const R = "/models/real/";
@@ -45,7 +74,10 @@ const v = (
   w: number,
   d: number,
   h: number,
-): FurnitureVariant => ({ id, type, label: { ro, en, nl }, w, d, h, glb: `${R}${id}.glb` });
+  clearance?: Clearance,
+): FurnitureVariant => ({ id, type, label: { ro, en, nl }, w, d, h, glb: `${R}${id}.glb`, ...(clearance ? { clearance } : {}) });
+
+const B0 = "B0 2026-12-02";
 
 /** type → variants, smallest first */
 export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
@@ -74,6 +106,42 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
   ],
   chair: [v("chair-back-41", "chair", "Scaun cu spătar", "Chair with backrest", "Stoel met rugleuning", 0.41, 0.41, 0.82)],
   stool: [v("stool-bar-35", "stool", "Taburet de bar", "Bar stool", "Barkruk", 0.35, 0.35, 0.7)],
+  // ---- 3.15 sauna (aspen, generic shapes; bench seat 0.45 = lower bench, upper benches sit at 0.90–1.00)
+  "sauna-bench": [
+    v("sauna-bench-50-120", "sauna-bench", "Bancă saună 120×50", "Sauna bench 120×50", "Saunabank 120×50", 1.2, 0.5, 0.45),
+    v("sauna-bench-60-120", "sauna-bench", "Bancă saună 120×60", "Sauna bench 120×60", "Saunabank 120×60", 1.2, 0.6, 0.45),
+    v("sauna-bench-50-180", "sauna-bench", "Bancă saună 180×50", "Sauna bench 180×50", "Saunabank 180×50", 1.8, 0.5, 0.45),
+    v("sauna-bench-60-180", "sauna-bench", "Bancă saună 180×60", "Sauna bench 180×60", "Saunabank 180×60", 1.8, 0.6, 0.45),
+    v("sauna-bench-set-180", "sauna-bench", "Bănci saună pe 2 niveluri 180", "Two-level sauna benches 180", "Saunabanken 2 niveaus 180", 1.8, 1.1, 1.35, {
+      needsSolidWall: true,
+      src: `${B0} §1.3: upper seat 0.95 (90–100), lower 0.45, upper bench to ceiling 1.10–1.20`,
+    }),
+  ],
+  "sauna-heater": [
+    v("sauna-heater-48", "sauna-heater", "Sobă saună electrică de perete", "Wall-mounted electric sauna heater", "Elektrische wandsaunakachel", 0.48, 0.31, 0.54, {
+      safety: { front: 0.03, side: 0.05, floor: 0.1, above: 1.1 },
+      needsSolidWall: true,
+      src: `${B0} §1.3 (6 kW wall heater manual): room 5–8 m³, height ≥ 2.0 m; unknown heater → block placement (GEN-12)`,
+    }),
+  ],
+  "sauna-rail": [
+    v("sauna-rail-66", "sauna-rail", "Balustradă de protecție sobă", "Heater guard rail", "Kachelbeschermrek", 0.66, 0.42, 0.8, {
+      needsSolidWall: true,
+      src: `${B0} §1.3: around the heater, open to the wall, keeps the heater's own distances`,
+    }),
+  ],
+  "sauna-backrest": [
+    v("sauna-backrest-120", "sauna-backrest", "Spătar saună 120", "Sauna backrest 120", "Sauna-rugleuning 120", 1.2, 0.1, 0.3, {
+      needsSolidWall: true,
+      src: `${B0} §1.3 (est.): on the wall, bottom ~0.10 above the bench seat`,
+    }),
+  ],
+  "sauna-door": [
+    v("sauna-door-70", "sauna-door", "Ușă saună din sticlă 70×190", "Glass sauna door 70×190", "Glazen saunadeur 70×190", 0.7, 0.14, 1.9, {
+      use: 0.7,
+      src: `${B0} §1.3 (est.): opens outward, swing zone outside the cabin; frame 70×190, handle on the swing side (+Z)`,
+    }),
+  ],
 };
 
 /** layout label (lower case, exact) → furniture type. Other labels keep the old kit path. */
@@ -88,6 +156,14 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   "dining table": "dining-table",
   chair: "chair",
   "bar stool": "stool",
+  // 3.15 annex kit: 5.12 preset labels + the shared tags
+  "sauna bench": "sauna-bench",
+  "sauna-bench": "sauna-bench",
+  "sauna heater": "sauna-heater",
+  "sauna-heater": "sauna-heater",
+  "heater guard rail": "sauna-rail",
+  "sauna backrest": "sauna-backrest",
+  "sauna door": "sauna-door",
 };
 
 /** variant used when a label comes without a slot size */
@@ -96,6 +172,8 @@ export const LABEL_DEFAULT: Record<string, string> = {
   "double bed": "bed-double-140",
   nightstand: "nightstand-45",
   "dining table": "table-4-120",
+  "sauna bench": "sauna-bench-50-180",
+  "sauna-bench": "sauna-bench-50-180",
 };
 
 export function variantsForLabel(label: string): FurnitureVariant[] {

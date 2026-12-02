@@ -10,6 +10,9 @@ const REAL = {
   Wardrobe: new THREE.Vector3(0.8, 2.2, 0.51),
 };
 
+// 3.15: house module types only; annex rooms (5.12) are checked in furnitureVariants.annex.test.ts
+const HOUSE_TYPES = ["bathroom", "bedroom", "hallway", "kitchen", "living", "office", "storage", "terrace"];
+
 describe("3.11 realModels", () => {
   it("bedroom/rest slots take the real models at uniform scale 1", () => {
     const rest = ROOM_LAYOUTS.find((r) => r.moduleType === "bedroom")!.presets.find((p) => p.id === "rest")!;
@@ -38,7 +41,7 @@ describe("3.11 realModels", () => {
   it("3.11b: every fridge / washer / bookshelf slot gets a real model that fits", () => {
     localStorage.removeItem("mca-real3d");
     const hits: string[] = [];
-    for (const room of ROOM_LAYOUTS) for (const p of room.presets) for (const item of p.furniture) {
+    for (const room of ROOM_LAYOUTS.filter((r) => HOUSE_TYPES.includes(r.moduleType))) for (const p of room.presets) for (const item of p.furniture) {
       if (!["fridge", "washer", "bookshelf"].includes(item.label.toLowerCase())) continue;
       const f = modelFrame(item);
       const path = realGlbPath(item.label, f.modelW, f.modelD);

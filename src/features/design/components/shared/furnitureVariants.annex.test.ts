@@ -1,0 +1,68 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { FURNITURE_VARIANTS, LABEL_TO_TYPE, variantsForLabel, type FurnitureType } from "./furnitureVariants";
+import { realGlbPath } from "./realModels";
+
+/** world bbox of a GLB (meshopt + KHR_mesh_quantization: node TRS × normalised accessor min/max). */
+function glbBox(publicPath: string) {
+  const buf = readFileSync(join(process.cwd(), "public", publicPath));
+  const len = buf.readUInt32LE(12);
+  const gltf = JSON.parse(buf.subarray(20, 20 + len).toString("utf8"));
+  const norm = (a: { componentType: number; normalized?: boolean }, x: number) => {
+    if (!a.normalized) return x;
+    const div = { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 }[a.componentType] ?? 1;
+    return Math.max(x / div, -1);
+  };
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  for (const node of gltf.nodes ?? []) {
+    if (node.mesh == null) continue;
+    const s = node.scale ?? [1, 1, 1];
+    const t = node.translation ?? [0, 0, 0];
+    for (const prim of gltf.meshes[node.mesh].primitives) {
+      const a = gltf.accessors[prim.attributes.POSITION];
+      for (let i = 0; i < 3; i++) {
+        lo[i] = Math.min(lo[i], t[i] + s[i] * norm(a, a.min[i]));
+        hi[i] = Math.max(hi[i], t[i] + s[i] * norm(a, a.max[i]));
+      }
+    }
+  }
+  return { w: hi[0] - lo[0], h: hi[1] - lo[1], d: hi[2] - lo[2], minY: lo[1] };
+}
+
+const ANNEX_TYPES: FurnitureType[] = ["sauna-bench", "sauna-heater", "sauna-rail", "sauna-backrest", "sauna-door"];
+
+describe("3.15 annex kit (B0 P1) in the variant registry", () => {
+  const annex = ANNEX_TYPES.flatMap((t) => FURNITURE_VARIANTS[t]);
+
+  it("every annex GLB has the registered real size (±1 cm) and stands on the floor", () => {
+    expect(annex.length).toBeGreaterThan(0);
+    for (const v of annex) {
+      const b = glbBox(v.glb);
+      expect(Math.abs(b.w - v.w), `${v.id} w ${b.w}`).toBeLessThanOrEqual(0.01);
+      expect(Math.abs(b.d - v.d), `${v.id} d ${b.d}`).toBeLessThanOrEqual(0.01);
+      expect(Math.abs(b.h - v.h), `${v.id} h ${b.h}`).toBeLessThanOrEqual(0.01);
+      expect(Math.abs(b.minY), `${v.id} floor`).toBeLessThanOrEqual(0.005);
+    }
+  });
+
+  it("5.12 preset labels and the shared tags map to the annex types", () => {
+    for (const label of ["Sauna Bench", "sauna-bench", "Sauna Heater", "sauna-heater"]) {
+      expect(variantsForLabel(label).length, label).toBeGreaterThan(0);
+    }
+    for (const t of Object.values(LABEL_TO_TYPE)) expect(FURNITURE_VARIANTS[t].length).toBeGreaterThan(0);
+  });
+
+  it("size picks the annex model; clearance hints are optional and carry a source", () => {
+    localStorage.removeItem("mca-real3d");
+    expect(realGlbPath("Sauna Heater", 0.48, 0.31)).toBe("/models/real/sauna-heater-48.glb");
+    expect(realGlbPath("Sauna Bench", 1.8, 0.6)).toBe("/models/real/sauna-bench-60-180.glb");
+    expect(realGlbPath("Sauna Bench", 1.9, 0.5)).toBeNull(); // 1.90 bench: no model (5.12 uses 1.80 or keeps the kit)
+    const heater = FURNITURE_VARIANTS["sauna-heater"][0].clearance;
+    expect(heater?.safety?.above).toBe(1.1);
+    expect(heater?.needsSolidWall).toBe(true);
+    for (const v of annex) if (v.clearance) expect(v.clearance.src.length, v.id).toBeGreaterThan(5);
+    expect(FURNITURE_VARIANTS.bed[0].clearance).toBeUndefined(); // backward compatible: old entries untouched
+  });
+});
