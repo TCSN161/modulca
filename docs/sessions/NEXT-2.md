@@ -80,3 +80,13 @@ Code in this order (block level, fits one module):
 3. GEN-07, GEN-13 (need wall type per side).
 
 Run the checker on all 24 presets and report every violation. Do not silently loosen a rule or move furniture to make it pass: list the failures and ask Costin which to fix. Leave GEN-11, GEN-12, BTH-05, BTH-06, KIT-06, KIT-09 for later (data missing in the model). Design the room input as a polygon with doors per side, so 2+ modules (R1 §10) need no rewrite.
+
+---
+
+## Context carried over from 2.15 (annex permits: text check + PT-2 texts, 2026-12-02)
+
+- R3 note §6d: open points 1, 3, 5–8, 10–15 checked against the code text and the MDLPA clarifications (the clarifications say nothing about annexes). ✅ named uses, under-20 m² with foundation → N1, N2 in towns, no area limit in the F2 item, reception for F1; the rest 🟡 / ❓ for the partner architect (not before 15 Jan 2027) or a lawyer.
+- PT-2 texts: `src/features/design/permits/routeSteps/` (draft, RO/EN/NL, test). When a fact changes, update them together with R3 §6d.
+- Found: the state-control share is in art. 143 (4)–(6) (halved for notification); R3 §6c step 2 corrected in §6d. Payment moment for notification is unclear (no start notice).
+- Not checked: Civil Code art. 612/615, P118, firearms rules, dwelling / tourism rules, price-announcement law, operating approvals. NL texts are our own draft translation.
+- For the partner architect list: who signs the F1 / F2 execution project; is a site supervisor mandatory for a small permitted annex; covered terrace / roofed gazebo and F2; what "cumulat" adds up; art. 294 (2) b) (iv) for houses.

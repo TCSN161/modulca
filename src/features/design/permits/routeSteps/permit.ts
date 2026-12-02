@@ -1,0 +1,223 @@
+/** PT-2 — building permit route (AC): art. 257, 259–280, 309, 313. Draft. */
+
+import { t, type RouteStep } from "./types";
+
+export const AC_STEPS: RouteStep[] = [
+  {
+    id: "cu",
+    required: true,
+    title: t("Certificat de urbanism", "Urbanism certificate", "Stedenbouwkundig attest"),
+    text: t(
+      "Spune ce condiții și ce avize se aplică terenului. Este primul pas al autorizării.",
+      "It states the conditions and approvals that apply to your plot. It is the first step of the permit process.",
+      "Het vermeldt de voorwaarden en adviezen die voor uw perceel gelden. Het is de eerste stap van de vergunningsprocedure.",
+    ),
+    documents: [
+      t("Cererea-tip", "Standard request form", "Standaardaanvraagformulier"),
+      t("Extras de carte funciară la zi", "Up-to-date land-book extract", "Actueel uittreksel uit het grondboek"),
+      t("Plan de situație cu amprenta construcției", "Site plan with the building footprint", "Situatieplan met de voetafdruk"),
+      t("Descrierea succintă a investiției", "Short description of the project", "Korte beschrijving van het project"),
+    ],
+    who: t("Titularul unui drept real asupra imobilului cere; primăria sau județul emite.", "The holder of a real right asks; the town hall or county issues it.", "De houder van een zakelijk recht vraagt aan; gemeente of provincie geeft af."),
+    deadline: t(
+      "Se emite în cel mult 15 zile lucrătoare; valabil 12–36 de luni, cât stabilește emitentul.",
+      "Issued within 15 working days; valid 12–36 months, as the issuer sets.",
+      "Afgifte binnen 15 werkdagen; 12–36 maanden geldig, door de afgever bepaald.",
+    ),
+    articles: ["art. 249 alin. (1)", "art. 257 alin. (1), (4), (8), (15)"],
+  },
+  {
+    id: "topo",
+    required: false,
+    title: t("Studiu topografic", "Topographic survey", "Topografische opmeting"),
+    text: t(
+      "Dacă proiectantul sau certificatul de urbanism îl cer pentru proiect.",
+      "If the designer or the urbanism certificate asks for it for the project.",
+      "Als de ontwerper of het stedenbouwkundig attest dit voor het ontwerp vraagt.",
+    ),
+    documents: [t("Ridicare topografică", "Survey drawing", "Opmetingsplan")],
+    who: t("Topograf autorizat.", "A licensed surveyor.", "Een erkende landmeter."),
+    articles: ["art. 264 alin. (3)–(4)"],
+  },
+  {
+    id: "geo",
+    required: false,
+    title: t("Studiu geotehnic", "Soil study", "Geotechnisch onderzoek"),
+    text: t(
+      "De regulă, pentru fundații; proiectantul de structură stabilește dacă e necesar.",
+      "Usually needed for foundations; the structural engineer decides.",
+      "Meestal nodig voor funderingen; de constructeur beslist.",
+    ),
+    documents: [t("Studiu geotehnic", "Geotechnical report", "Geotechnisch rapport")],
+    who: t("Inginer geotehnician.", "A geotechnical engineer.", "Een geotechnisch ingenieur."),
+    articles: ["art. 264 alin. (2)"],
+  },
+  {
+    id: "avize",
+    required: false,
+    title: t("Avize și acorduri din certificat", "Approvals listed in the certificate", "Adviezen uit het attest"),
+    text: t(
+      "Doar cele cerute în certificatul de urbanism (de exemplu utilități). Se pot obține și prin Comisia de acord unic.",
+      "Only those named in the urbanism certificate (for example utilities). They can also be obtained through the single-agreement committee.",
+      "Alleen die uit het stedenbouwkundig attest (bijvoorbeeld nutsbedrijven). Ze kunnen ook via de commissie voor het gezamenlijke akkoord.",
+    ),
+    documents: [t("Avizele și acordurile obținute", "The approvals obtained", "De verkregen adviezen")],
+    who: t("Beneficiarul, cu proiectantul.", "The owner, with the designer.", "De opdrachtgever, met de ontwerper."),
+    articles: ["art. 257 alin. (3)", "art. 262 alin. (1) lit. e), g)"],
+  },
+  {
+    id: "mediu",
+    required: false,
+    title: t("Punct de vedere de mediu", "Environmental decision", "Milieubeslissing"),
+    text: t(
+      "Dacă s-a cerut evaluarea de mediu: punctul de vedere sau actul autorității de mediu și, dacă e cazul, acordul de mediu.",
+      "If an environmental assessment was requested: the environment authority's opinion or act and, where applicable, the environmental agreement.",
+      "Als een milieubeoordeling is gevraagd: het standpunt of besluit van de milieuautoriteit en eventueel het milieuakkoord.",
+    ),
+    documents: [t("Act al autorității de mediu", "Environment authority document", "Document van de milieuautoriteit")],
+    who: t("Autoritatea de mediu.", "The environment authority.", "De milieuautoriteit."),
+    articles: ["art. 262 alin. (1) lit. f)"],
+  },
+  {
+    id: "isu",
+    required: false,
+    title: t("Aviz de securitate la incendiu", "Fire safety approval", "Brandveiligheidsadvies"),
+    text: t(
+      "Doar dacă certificatul de urbanism îl cere. Nu presupuneți că o anexă mică este scutită sau obligată.",
+      "Only if the urbanism certificate asks for it. Do not assume a small annex is either exempt or bound.",
+      "Alleen als het stedenbouwkundig attest dit vraagt. Ga er niet van uit dat een klein bijgebouw vrijgesteld of verplicht is.",
+    ),
+    documents: [t("Aviz ISU, dacă e cerut", "Fire inspectorate approval, if asked", "Brandweeradvies, indien gevraagd")],
+    who: t("Inspectoratul pentru situații de urgență.", "The emergency inspectorate (ISU).", "De inspectie voor noodsituaties (ISU)."),
+    articles: ["art. 257 alin. (3)", "art. 262 alin. (1) lit. g)"],
+  },
+  {
+    id: "dtac",
+    required: true,
+    title: t("Proiect pentru autorizarea construirii (PAC)", "Permit project (PAC)", "Vergunningsontwerp (PAC)"),
+    text: t(
+      "Conținut-cadru din anexa 2; pentru gospodării unifamiliale rurale, anexa 3. Include referate de verificare după caz. Cu dovada luării în evidență la Ordinul Arhitecților, pentru clădiri.",
+      "Content framework in annex 2; annex 3 for rural single-family homesteads. Includes checking reports where required, and proof of registration with the architects' order for buildings.",
+      "Inhoudskader in bijlage 2; bijlage 3 voor landelijke eengezinshoeves. Met toetsingsrapporten waar vereist en, voor gebouwen, bewijs van registratie bij de architectenorde.",
+    ),
+    documents: [
+      t("Proiect pentru autorizarea construirii", "Permit project", "Vergunningsontwerp"),
+      t("Dovada luării în evidență la OAR", "Architects' order registration proof", "Registratiebewijs van de architectenorde"),
+    ],
+    who: t(
+      "Echipă de specialiști; arhitect cu drept de semnătură obligatoriu. Verificatori atestați, după caz.",
+      "A team of specialists; a licensed architect is mandatory. Certified checkers where required.",
+      "Een team van specialisten; een bevoegde architect is verplicht. Erkende toetsers waar vereist.",
+    ),
+    articles: ["art. 262 alin. (1) lit. c), d), l)", "art. 264 alin. (1), (3), (4), (8)"],
+  },
+  {
+    id: "ac",
+    required: true,
+    title: t("Autorizația de construire", "Building permit", "Bouwvergunning"),
+    text: t(
+      "Se depune dosarul complet la autoritatea competentă. Acordul notarial al vecinilor se cere doar când expertiza impune măsuri de protejare a construcțiilor învecinate.",
+      "File the complete dossier with the competent authority. Notarised neighbours' consent is needed only when an expert report requires protective works on neighbouring buildings.",
+      "Dien het volledige dossier in bij de bevoegde overheid. Notariële toestemming van de buren is alleen nodig als een expertise beschermende maatregelen aan naburige gebouwen vereist.",
+    ),
+    documents: [
+      t("Cererea-tip (F_A_01)", "Standard request (F_A_01)", "Standaardaanvraag (F_A_01)"),
+      t("Extrase de plan cadastral și carte funciară de cel mult 30 de zile", "Cadastral plan and land-book extracts, at most 30 days old", "Kadastraal plan en grondboekuittreksel van hoogstens 30 dagen oud"),
+      t("PAC și avizele cerute", "Permit project and the required approvals", "Vergunningsontwerp en de vereiste adviezen"),
+      t("Deviz general, durata și valoarea lucrării", "General estimate, duration and value of works", "Algemene raming, duur en waarde van de werken"),
+    ],
+    who: t("Titularul dreptului asupra imobilului; primarul sau președintele consiliului județean semnează autorizația.", "The right holder files; the mayor or county council president signs the permit.", "De rechthebbende dient in; de burgemeester of voorzitter van de provincieraad ondertekent."),
+    deadline: t(
+      "30 de zile calendaristice de la documentația completă (regim de urgență: 7 zile lucrătoare, cu taxă specială). Valabilitate 3 ani, fără prelungire pentru începere.",
+      "30 calendar days from a complete file (urgent: 7 working days, with a special fee). Valid 3 years, with no extension for starting.",
+      "30 kalenderdagen na een volledig dossier (spoed: 7 werkdagen, met bijzondere toeslag). 3 jaar geldig, zonder verlenging om te starten.",
+    ),
+    fee: t(
+      "Taxă potrivit art. 474 din Legea nr. 227/2015 și taxa de timbru de arhitectură.",
+      "Fee under art. 474 of Law 227/2015 plus the architecture stamp fee.",
+      "Leges volgens art. 474 van wet 227/2015 plus de architectuurzegel.",
+    ),
+    articles: ["art. 261", "art. 262 alin. (1)", "art. 273 alin. (1)–(2)", "art. 309 alin. (1), (5)", "art. 313 alin. (1)"],
+  },
+  {
+    id: "pte",
+    required: true,
+    title: t("Proiect tehnic de execuție", "Execution project", "Uitvoeringsontwerp"),
+    text: t(
+      "Obligatoriu înainte de începerea lucrărilor, elaborat și verificat potrivit legii.",
+      "Mandatory before works start, prepared and checked as the law requires.",
+      "Verplicht vóór de start van de werken, opgesteld en getoetst volgens de wet.",
+    ),
+    documents: [t("Proiect tehnic și detalii de execuție", "Technical project and construction details", "Technisch ontwerp en uitvoeringsdetails")],
+    who: t("Proiectanții; verificatorii de proiecte.", "The designers; the project checkers.", "De ontwerpers; de projecttoetsers."),
+    articles: ["art. 264 alin. (5)–(6)", "art. 277 alin. (1)", "art. 278 alin. (1)"],
+  },
+  {
+    id: "diriginte",
+    required: false,
+    title: t("Diriginte de șantier", "Site supervisor", "Bouwtoezichter"),
+    text: t(
+      "Verifică execuția pentru beneficiar și este independent de proiectant și constructor. Întrebați arhitectul dacă este obligatoriu pentru lucrarea dumneavoastră.",
+      "Checks the works on the owner's behalf, independently of designer and builder. Ask the architect whether it is mandatory for your works.",
+      "Controleert de uitvoering namens de opdrachtgever, onafhankelijk van ontwerper en aannemer. Vraag de architect of dit voor uw werken verplicht is.",
+    ),
+    documents: [t("Contract cu dirigintele de șantier", "Site supervisor contract", "Contract met de bouwtoezichter")],
+    who: t("Diriginte autorizat de I.S.C., angajat sau contractat de beneficiar.", "A supervisor authorised by the ISC, hired by the owner.", "Een door de ISC erkende toezichter, ingehuurd door de opdrachtgever."),
+    articles: ["art. 454"],
+  },
+  {
+    id: "osb",
+    required: true,
+    title: t("Înștiințare de începere și panou", "Start notice and site panel", "Startkennisgeving en bouwbord"),
+    text: t(
+      "Înștiințați primăria emitentă și I.S.C. despre data începerii; proiectantul introduce documentele în Registrul Național al Construcțiilor; panoul se pune cel târziu la începere. Se pot executa în regie proprie doar anumite lucrări parter (garaje, terase, anexe gospodărești).",
+      "Notify the issuing authority and the ISC of the start date; the designer enters the documents in the National Construction Register; put up the panel by the start. Only some ground-floor works may be self-built (garages, terraces, household annexes).",
+      "Meld de startdatum aan de vergunningverlener en de ISC; de ontwerper voert de documenten in het Nationaal Bouwregister in; plaats het bord uiterlijk bij de start. Alleen bepaalde werken op de begane grond mogen in zelfbouw (garages, terrassen, bijgebouwen).",
+    ),
+    documents: [
+      t("Înștiințări F_A_08 și F_A_09", "Notices F_A_08 and F_A_09", "Kennisgevingen F_A_08 en F_A_09"),
+      t("Panou de identificare", "Site identification panel", "Bouwbord"),
+    ],
+    who: t("Titularul autorizației.", "The permit holder.", "De vergunninghouder."),
+    fee: t(
+      "La înștiințare: cota pentru controlul statului și prima tranșă a cotei către I.S.C., calculate din valoarea lucrărilor.",
+      "With the notice: the state-control share and the first part of the ISC share, both based on the works value.",
+      "Bij de kennisgeving: de bijdrage voor staatstoezicht en het eerste deel van de ISC-bijdrage, berekend op de waarde van de werken.",
+    ),
+    articles: ["art. 278 alin. (3)–(6)", "art. 279 alin. (1)", "art. 143 alin. (4), (6)", "art. 352 alin. (1)–(2)"],
+  },
+  {
+    id: "receptie",
+    required: true,
+    title: t("Recepția la terminarea lucrărilor", "Completion handover", "Oplevering"),
+    text: t(
+      "Obligatorie, cu participarea reprezentantului emitentului autorizației. Înainte se regularizează taxa și se anunță terminarea lucrărilor.",
+      "Mandatory, with a representative of the permit issuer. Settle the fee and give notice that the works are finished beforehand.",
+      "Verplicht, met een vertegenwoordiger van de vergunningverlener. Regel vooraf de eindafrekening van de leges en meld het einde van de werken.",
+    ),
+    documents: [
+      t("Înștiințări de terminare (F_A_10, F_A_11)", "End-of-works notices (F_A_10, F_A_11)", "Meldingen einde werken (F_A_10, F_A_11)"),
+      t("Proces-verbal de recepție", "Handover report", "Proces-verbaal van oplevering"),
+    ],
+    who: t("Beneficiarul, constructorul și reprezentantul primăriei.", "Owner, builder and a representative of the authority.", "Opdrachtgever, aannemer en een vertegenwoordiger van de overheid."),
+    fee: t(
+      "Restul cotei către I.S.C. până la semnarea procesului-verbal.",
+      "The rest of the ISC share before the report is signed.",
+      "Het resterende deel van de ISC-bijdrage vóór ondertekening van het proces-verbaal.",
+    ),
+    articles: ["art. 280 alin. (1)–(3), (9)", "art. 352 alin. (2) lit. b)"],
+  },
+  {
+    id: "intabulare",
+    required: true,
+    title: t("Intabulare", "Land registry", "Kadastrale inschrijving"),
+    text: t(
+      "Construcția se înscrie în cartea funciară, de regulă pe baza certificatului de atestare a edificării. Pașii exacți țin de legislația cadastrului.",
+      "Register the building in the land book, usually based on the certificate attesting its construction. The exact steps follow cadastre law.",
+      "Schrijf het gebouw in het grondboek in, meestal op basis van het attest van oprichting. De precieze stappen volgen de kadasterwetgeving.",
+    ),
+    documents: [t("Documentație cadastrală", "Cadastral file", "Kadastraal dossier")],
+    who: t("Proprietarul, cu un specialist în cadastru.", "The owner, with a cadastral surveyor.", "De eigenaar, met een landmeter."),
+    articles: ["Legea nr. 7/1996"],
+  },
+];

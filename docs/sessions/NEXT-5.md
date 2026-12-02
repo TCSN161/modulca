@@ -1,5 +1,19 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+# From 2.15 (Chat 2, 2026-12-02) — PT-2 texts delivered, route.ts to change
+
+PT-2 is unblocked. Texts: `src/features/design/permits/routeSteps/` (F1, F2, N1, N2, NH = house notification, AC), RO/EN/NL, status draft.
+
+**Card (PT-2):** `ROUTE_STEPS[stepRouteKey(result)]`; `null` = route unknown, keep the current list. Always show `ROUTE_STEPS_DISCLAIMER`. Step ids reuse `PERMIT_STEPS` ids where they match (cu, topo, geo, avize, mediu, isu, dtac, ac, diriginte, osb, receptie, intabulare; new: check, project, build, declaration, pte), so saved state survives. In N1 / N2 / NH the ids `dtac`, `avize`, `ac` mean project, filing, town hall decision: show the titles from the data, not from `PERMIT_STEPS`. This replaces the "TODO(Chat 2)" for ISU / mediu / start notice / reception (the old "28 m" and "10 days" claims are not in CATUC). `steps.ts` was not touched.
+
+**route.ts changes** (reasons: R3 §6d; none made here):
+
+1. **F2 too permissive (do first):** `terrace-pergola` + demountable gives F2 at any area, even with a fixed roof. Art. 299 (2) b) 4 names only demountable outdoor terraces and pergolas; covered terraces are named separately (art. 299 (2) c), 294 (2) a) (i)). Add a "fixed roof?" input; if yes, continue to F1 / N1 / AC.
+2. **Cumulative area:** only the new annex is compared with 20 / 50 m². Add "area of existing annexes on the plot" or a note asking to add them up (🟡).
+3. `annexUseUnclear`: drop it for `garage` on the notification route (garages are named in art. 294). A plain storage shed is named in art. 299; only the workshop use is unclear.
+4. Optional note for an attached bathroom > 25 m² or kitchen extension: art. 294 (2) b) (iv) may allow notification (🟡, partner architect). Keep AC.
+
+
 # 5.12 — first product "Anexă < 20 m²", lot 1 (written by 5.12, 2026-12-02)
 
 **Read this section first.** It does not replace the prompts below (PT-2 at the top, A1/A2 further down); it updates them.
