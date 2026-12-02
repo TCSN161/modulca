@@ -85,7 +85,7 @@ gh pr create                          # open PR for review
 - Supabase (auth + DB) | Mapbox GL (maps) | @react-pdf/renderer
 
 ## Key Conventions
-- **Module size:** 3x3m exterior, 2.4x2.4m interior, 0.3m walls
+- **Module size:** 3x3m exterior; in code 0.25 m walls → 2.5x2.5 m interior (`layouts.ts` INTERIOR_MIN/MAX 0.25–2.75). Costin's ArchiCAD thickest wall is 0.30 m (10+10+10 cm, timber frame in the middle; see `docs/research/2026-11-30-R7-module-build-ups.md`): wall thickness per tier, not yet in code. Low variant ≤ 2.5 m total height, flat roof (annex no-formalities route)
 - **Colors:** brand-teal-800 (primary), brand-amber-500 (accent)
 - **Stores:** useLandStore, useDesignStore, useMarketplaceStore, useAuthStore
 - **Auth:** Supabase client-side. Demo mode (localStorage) when env vars not set
