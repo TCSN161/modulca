@@ -52,6 +52,23 @@
 
 **Mutat în W50**: 10.02 benchmark-uri (loc pentru 3D; NEXT-10 zice oricum „după primele răspunsuri beta”) · 3.09 capacitate gratuită + compresie GLB (NEXT-3, task B) · 5.05 audit export → spec PermitTracker (dacă vineri nu e loc) · `/catuc-check` · insignă BETA.
 
+### 2c. Coada autonomă (Mie 2, 1.06 MAIN): sesiuni fără ajutorul lui Costin, în ordine
+
+Ritm: 2 sesiuni în paralel cât e Blender deschis (3 fără Blender); MAIN pornește următoarea când se eliberează un loc și verifică fiecare commit.
+
+| # | Sesiune | Ce | Costin |
+|---|---|---|---|
+| 1 | **2.15** | Chat 2 confirmă din textul CATUC punctele ❓ din R3 §6b (fără arhitect) → texte PT-2 pentru PermitTracker | — |
+| 2 | **8.03** | Teste automate Express: golden briefs + Playwright | — |
+| 3 | **4.06** | Plafon de cost per utilizator: migrația 014 + rute | aplic eu SQL-ul, cu OK-ul lui |
+| 4 | **2.16** | Neufert → reguli de amenajare cu pagina citată (PDF privat + Poppler), status draft | — |
+| 5 | **5.13** | A2 camere pe mai multe module + garaj pe 2 module | — |
+| 6 | **3.16** | Blender P2: baie, set foișor/terasă, sală de sport | Blender deschis |
+| 7 | **6.0x** | Articole în bibliotecă despre anexe (RO/EN/NL): „Am voie să construiesc o anexă?” (fără prețuri) | — |
+| 8 | **3.17** | Materiale perete/podea după stil (CC0) + capacitate gratuită + compresie GLB (3.09) | — |
+| 9 | **1.10** | Sentry 11 (5 vulnerabilități moderate), flash-ul din prezentare, AO dulap prea închis | — |
+| 10 | **5.14** | Insignă BETA + `/catuc-check` + audit export (5.05) | — |
+
 ---
 
 ## 3. Lista lui Costin (tot ce poți face doar tu)
