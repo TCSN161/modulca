@@ -1,5 +1,42 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+# 5.12 — first product "Anexă < 20 m²", lot 1 (written by 5.12, 2026-12-02)
+
+**Read this section first.** It does not replace the prompts below (PT-2 at the top, A1/A2 further down); it updates them.
+
+## Done (80452ec, 023d234, cfcba15 + docs)
+
+1. **Annex room types + presets** (`src/features/design/annex/`): `annexTypes.ts` = catalogue, RO/EN/NL labels, R7 tier, `lowModuleOk`, B0 notes; 5 active room types in `MODULE_TYPES` (`gazebo`, `summer-kitchen`, `sauna`, `workshop`, `garden-office`), stubs `bathroom` / `technical` / `garage` / `gym` = `status: "soon"` (hidden from the palette, shown only in the permit question). `annexLayouts.ts` = 11 presets (gazebo 3, others 2) with B0 sizes, spread into `ROOM_LAYOUTS`. Smart-default walls per type (`ANNEX_DEFAULT_WALLS`, used by `store.ts computeWallConfigs` and `rules/adapt.ts standaloneWalls`): gazebo open, summer kitchen open south, sauna / workshop door south, garden office door south + windows E/W.
+   - B0 findings: grill = `FurnitureItem.outside` (drawn 61 cm east of the module, not under the roof; excluded from the room checker and the interior test); sauna = cabin 2.5 × 1.5 × 2.1 m ≈ 7.9 m³ with a partition item (tag `partition`, skipped by GEN-13); garage = stub with the "2 modules" note.
+   - New draft rules (`rules.ts`): **ANX-01** grill not inside a roofed module (all types except the open terrace deck; B0 §0 #2), **ANX-02** sauna heater needs ≥ 200 cm room height (Harvia manual, B0 §1.3). All 11 annex presets clean (snapshot).
+   - 3.15's real GLBs are picked up when the footprint matches (sauna bench set 180, heater, grill, counters, workshop set seen in 3D). Labels without a matching size stay placeholders (`furniturePlaceholders.ts`).
+2. **Low module** (`annex/moduleHeight.ts`): `ModuleConfig.heightVariant?: "standard" | "low"` (missing = standard, old projects unchanged). Low = ≤ 2.5 m total, 1.90 m clear (R7 §5), door 1.80. `components/configure/ModuleHeightPicker.tsx` in the Layouts tab of ConfigPanel, annex types only, always with the RO/EN/NL note (comfort → standard; standard = notification or AC steps). Checker ceiling 190 cm on low; single-module 3D (`WallBuilder` `heights`, `Ceiling height`) draws the lower walls.
+3. **PermitTracker route** (`permits/route.ts`): `annexType`, `attached`, `commercialUse`; commercial → AC; **F2** art. 299 (2) b) 4 (demountable terrace / pergola, any setting, not in protected zones); attached → AC as extension (art. 259 (2) b), (3)) except **N2** art. 294 (2) b) (x) (bathroom / technical ≤ 25 m², any setting); metro exclusion on N1 only; notes `attachedAsk`, `annexUseUnclear`, `terracePergolaLimits`, `sanitaryTechnicalNewModule`, `lowModuleHeight`, `terracePergolaMaybeNone`. Card: annex type select (stubs "în curând"), attached, commercial; kind / type / height prefilled from an annex-only design (`designAnnexDefaults`, low = 2.5 m, standard ~3.0 m). Tests: 19 route + 6 card + 4 picker + 12 annex.
+- Screenshots (local, demo data, RO): `docs/research/rules/5.12-summer-kitchen-grill-outside-ro.jpg`, `5.12-sauna-low-module-warnings-ro.jpg`, `5.12-sauna-cabin-standard-top-ro.jpg`, `5.12-workshop-low-module-ro.jpg`, `5.12-permit-card-workshop-low-f1-ro.jpg`, `5.12-permit-card-attached-ac-ro.jpg`.
+- Gates: tsc 0, `npm run test:run` 853/853, `next build` ok.
+
+## Not done / not verified
+
+- Not checked on prod. Only the single-module 3D (Visualize) draws the low height; "All Modules", walkthrough, render and the drawings (Section / Elevation) still draw 2.70 m.
+- The standard module "~3.0 m total" is an estimate (R3 §6 #4, R7 §4–§5): replace with the ArchiCAD total height when it arrives.
+- Legal points still ❓ for **Chat 2** (all results say "probabil" + art. 257): R3 §6 #1 (sauna / workshop / office / gym / garage as "and the like"), #4 (2.5 m measured to the ridge — we use total height), #5 + #6 (attached modules; does a new module count for N2), #7 (F2 area / height limits; attached pergola), extravilan rural annexes (we answer AC), heritage in F1. Fire rules for sauna / grill (P118) not checked.
+- B0 items not modelled as presets: sauna glass door (a closed door blocks the GEN-05 path; drawn as a 75 cm opening), guard rail, gym, garage.
+- Terrace/dining keeps its BBQ inside: ANX-01 skips the open terrace deck. If terraces ever get a roof, move it out like the summer kitchen.
+- Annex labels in MODULE_TYPES are English like the other room types (RO/EN/NL live in `annexTypes.ts`); the palette in `features/land` was not touched.
+
+## Next (prompt)
+
+You are Chat 5 Design + Drawings, session `5.13.Drawings_A2-Garage-PT2_YYYYMMDD`. Talk to Costin in Romanian. Read this 5.12 section, then the A2 section below.
+
+1. **A2 multi-module rooms** (A2 section below, points 3–4): one `RoomInput` from connected modules of the same room; needed for the garage.
+2. **Garage on 2 modules**: two modules side by side as one room (shared wall open), car 182 × 440 (B0 §1.8), door 250 × 210 on the short side; turn the `garage` stub into an active type with 1–2 presets; GEN-05 to the driver door (60–75 cm). Same pattern for the gym (rower 274 × 122) if time.
+3. **PermitTracker PT-2** (prompt at the top): i18n of the rest of `PermitTracker.tsx`, then the route-aware step list (notification / none / AC), now with F2 and N2.
+4. Low height in the other 3D views and the Section / Elevation drawings (`heightSpec()` from `annex/moduleHeight.ts`).
+
+Gate: tsc 0, vitest green, browser check (demo), screenshots in `docs/research/rules/`.
+
+---
+
 **Session:** `5.09.DesignDrawings_PermitTracker-PT2-PT4_2026XXXX` (date = day MAIN starts it; 5.08 = A0 layout rules, run in parallel)
 **Written by:** 5.07 (2026-11-30) · **Model:** Sonnet for PT-2 / route-aware steps; Opus for PT-4
 
