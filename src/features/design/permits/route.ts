@@ -17,8 +17,23 @@
  *     zones, ≤ 50 m², NOT in a rural locality of a metropolitan zone;
  *   else AC.
  * Missing answers that the decision needs → "unknown" + `missing`.
+ *
+ * 5.12 (R3 `docs/research/2026-11-30-R3-annex-permits.md` §1–§3, §7; status
+ * draft, not reviewed by an architect, Chat 2 still to confirm the ❓ points):
+ *   commercial use → AC (not an annex of a dwelling, R3 §2 / §6b #1);
+ *   F2 none (art. 299 (2) b) 4): demountable exterior terrace / pergola, outside
+ *     protected built zones; no rural or area condition in the text ❓ (limits);
+ *   attached to the house = extension of an existing building → AC
+ *     (art. 259 (2) b), (3)), except N2 notification (art. 294 (2) b) (x)):
+ *     bathroom / technical room ≤ 25 m², outside protected zones, no rural
+ *     condition ❓ (does a new module count as an "extension of rooms");
+ *   detached: F1 / N1 as above; the metropolitan exclusion applies to N1 only.
+ *   Unknown attached → evaluated as detached + a note asking it.
  */
 
+import type { AnnexKind } from "../annex/annexTypes";
+
+export type { AnnexKind };
 export type BuildingKind = "house" | "annex";
 /** P = ground floor, D+P = semi-basement + ground floor, P+M = attic, P+1, P+2 or more */
 export type Levels = "P" | "D+P" | "P+M" | "P+1" | "P+2+";
@@ -41,6 +56,12 @@ export interface RouteInputs {
   annexHeightM: number;
   /** annex only: no foundation, provisional, demountable, wood or metal structure */
   annexLightweight: boolean;
+  /** 5.12 annex only: function (R3 §2 rows) */
+  annexType: AnnexKind;
+  /** 5.12 annex only: joined to the house (= extension of an existing building) */
+  attached: boolean;
+  /** 5.12 annex only: shop, barber, rental… (not complementary to the dwelling) */
+  commercialUse: boolean;
 }
 
 /** Why the route is what it is. Codes → i18n `permitRoute.reason.*`. */
@@ -54,7 +75,13 @@ export type RouteReason =
   | "annexNoFormalities"
   | "annexQualifies"
   | "annexOver50"
-  | "annexMetropolitan";
+  | "annexMetropolitan"
+  // 5.12
+  | "commercialUse"
+  | "terracePergolaNoFormalities"
+  | "attachedExtension"
+  | "attachedSanitaryTechnical"
+  | "sanitaryTechnicalOver25";
 
 /** Extra notes to show with the result. Codes → i18n `permitRoute.note.*`. */
 export type RouteNote =
@@ -64,7 +91,14 @@ export type RouteNote =
   | "notificationStudies"
   | "environmentalImpact"
   | "annexMaybeNoFormalities"
-  | "heritageRulesApply";
+  | "heritageRulesApply"
+  // 5.12
+  | "attachedAsk"
+  | "annexUseUnclear"
+  | "terracePergolaLimits"
+  | "sanitaryTechnicalNewModule"
+  | "lowModuleHeight"
+  | "terracePergolaMaybeNone";
 
 export interface RouteResult {
   route: PermitRoute;
@@ -87,6 +121,13 @@ const ART_NOTIF_HOUSE = "art. 294 alin. (2) lit. a) pct. (ii)";
 const ART_NOTIF_ANNEX = "art. 294 alin. (2) lit. a) pct. (i)";
 const ART_NOTIF_PROC = "art. 295–298";
 const ART_NONE = "art. 299 alin. (2) lit. c)";
+const ART_NONE_TERRACE = "art. 299 alin. (2) lit. b) pct. 4";
+const ART_NOTIF_SANITARY = "art. 294 alin. (2) lit. b) pct. (x)";
+const ART_EXTENSION = "art. 259 alin. (2) lit. b), alin. (3)";
+
+export const SANITARY_TECHNICAL_NOTIFICATION_MAX_M2 = 25;
+/** "and the like" in art. 299 (2) c) / 294 (2) a) (i) is ❓ for these (R3 §2, §6 #1, #15). */
+const USE_UNCLEAR: AnnexKind[] = ["gazebo", "sauna", "shed-workshop", "garden-office", "technical", "gym", "garage"];
 
 function isValidArea(a: unknown): a is number {
   return typeof a === "number" && Number.isFinite(a) && a > 0;
@@ -132,6 +173,64 @@ function houseRoute(inp: Partial<RouteInputs>): RouteResult {
 }
 
 function annexRoute(inp: Partial<RouteInputs>): RouteResult {
+  const type = inp.annexType;
+  const ac = (reasons: RouteReason[], articles: string[], notes: RouteNote[] = ["cuDecides"]): RouteResult =>
+    ({ route: "ac", articles: [...articles, ART_CU], reasons, notes, missing: [] });
+
+  // Commercial use is not an annex of a dwelling (R3 §2 "small commercial", §6b #1).
+  if (inp.commercialUse === true) return ac(["commercialUse"], [ART_AC]);
+
+  // F2: demountable exterior terrace / pergola, outside protected built zones (art. 299 (2) b) 4).
+  if (type === "terrace-pergola" && inp.annexLightweight === true && inp.protectedZone === false) {
+    return {
+      route: "none",
+      articles: [ART_NONE_TERRACE, ART_CU],
+      reasons: ["terracePergolaNoFormalities"],
+      notes: ["cuDecides", "terracePergolaLimits"],
+      missing: [],
+    };
+  }
+
+  // Attached to the house = extension of an existing building (R3 §3).
+  if (inp.attached === true) return attachedRoute(inp, ac);
+
+  const r = detachedRoute(inp);
+  const extra: RouteNote[] = [];
+  if (inp.attached === undefined) extra.push("attachedAsk");
+  if (type && USE_UNCLEAR.includes(type) && (r.route === "none" || r.route === "notification")) extra.push("annexUseUnclear");
+  if (
+    r.route !== "none" && isValidArea(inp.grossAreaM2) && inp.grossAreaM2 <= ANNEX_NO_FORMALITIES_MAX_M2 &&
+    typeof inp.annexHeightM === "number" && inp.annexHeightM > ANNEX_NO_FORMALITIES_MAX_HEIGHT_M &&
+    inp.setting === "rural-intravilan"
+  ) extra.push("lowModuleHeight");
+  if (type === "terrace-pergola" && r.route !== "none" && inp.annexLightweight !== false && inp.protectedZone !== true) {
+    extra.push("terracePergolaMaybeNone");
+  }
+  return extra.length ? { ...r, notes: [...r.notes, ...extra] } : r;
+}
+
+function attachedRoute(inp: Partial<RouteInputs>, ac: (r: RouteReason[], a: string[]) => RouteResult): RouteResult {
+  const type = inp.annexType;
+  if (type === undefined) return unknown(["annexType"]);
+  const sanitary = type === "bathroom" || type === "technical";
+  if (!sanitary) return ac(["attachedExtension"], [ART_EXTENSION, ART_NOTIF_SANITARY]);
+  if (!isValidArea(inp.grossAreaM2)) return unknown(["grossAreaM2"]);
+  if (inp.grossAreaM2 > SANITARY_TECHNICAL_NOTIFICATION_MAX_M2) {
+    return ac(["sanitaryTechnicalOver25"], [ART_EXTENSION, ART_NOTIF_SANITARY]);
+  }
+  if (inp.protectedZone === true) return ac(["protectedZone"], [ART_EXTENSION, ART_NOTIF_SANITARY]);
+  if (inp.protectedZone === undefined) return unknown(["protectedZone"]);
+  return {
+    route: "notification",
+    articles: [ART_NOTIF_SANITARY, ART_NOTIF_PROC, ART_CU],
+    reasons: ["attachedSanitaryTechnical"],
+    notes: ["cuDecides", "sanitaryTechnicalNewModule"],
+    missing: [],
+  };
+}
+
+/** Detached annex: F1 (art. 299 (2) c)) → N1 (art. 294 (2) a) (i)) → AC. */
+function detachedRoute(inp: Partial<RouteInputs>): RouteResult {
   const base = need(inp, ["grossAreaM2", "setting", "protectedZone"]);
   if (inp.setting !== undefined && inp.setting !== "rural-intravilan") {
     return { route: "ac", articles: [ART_AC, ART_CU], reasons: ["notRural"], notes: ["cuDecides"], missing: [] };
@@ -140,7 +239,8 @@ function annexRoute(inp: Partial<RouteInputs>): RouteResult {
   const area = inp.grossAreaM2 as number;
 
   // art. 299 (2) c): no formalities. Protected zones are not excluded by the
-  // article, but heritage rules still apply (art. 299 (3)).
+  // article, but heritage rules still apply (art. 299 (3)). No metropolitan
+  // exclusion here: it closes art. 294 (2) a) (i) only (R3 §6b #2).
   const smallEnough = area <= ANNEX_NO_FORMALITIES_MAX_M2;
   if (
     smallEnough &&

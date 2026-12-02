@@ -868,7 +868,10 @@
       "protectedZone": "Beschermd gebied of bij een historisch monument?",
       "metropolitanZone": "Landelijke gemeente binnen een metropoolgebied?",
       "annexHeightM": "Hoogte (m)",
-      "annexLightweight": "Zonder fundering, demonteerbaar, houten of metalen constructie?"
+      "annexLightweight": "Zonder fundering, demonteerbaar, houten of metalen constructie?",
+      "annexType": "Wat voor bijgebouw?",
+      "attached": "Vast aan het huis (uitbreiding)?",
+      "commercialUse": "Commercieel gebruik (winkel, kapper, verhuur…)?"
     },
     "options": {
       "house": "Eengezinswoning",
@@ -886,6 +889,11 @@
       "unset": "—"
     },
     "areaFromDesign": "Uit uw ontwerp: {area} m²",
+    "heightFromDesign": "Uit uw ontwerp: {variant} module, ~{height} m totale hoogte",
+    "variant": {
+      "standard": "standaard",
+      "low": "lage (≤ 2,5 m)"
+    },
     "missing": "Nog te beantwoorden: {fields}",
     "articles": "CATUC: {list}",
     "reason": {
@@ -898,7 +906,12 @@
       "annexNoFormalities": "Bijgebouw ≤ 20 m², ≤ 2,5 m, zonder fundering, demonteerbaar, hout of metaal.",
       "annexQualifies": "Bijgebouw ≤ 50 m² in het landelijk intravilan, buiten beschermde gebieden.",
       "annexOver50": "Bijgebouwen groter dan 50 m² hebben een bouwvergunning nodig.",
-      "annexMetropolitan": "In landelijke gemeenten binnen een metropoolgebied kunnen bijgebouwen de meldingsroute niet gebruiken."
+      "annexMetropolitan": "In landelijke gemeenten binnen een metropoolgebied kunnen bijgebouwen de meldingsroute niet gebruiken.",
+      "commercialUse": "Commercieel gebruik is geen bijgebouw van de woning: bouwvergunning.",
+      "terracePergolaNoFormalities": "Demonteerbaar buitenterras of pergola, op het perceel, buiten beschermde bebouwde zones.",
+      "attachedExtension": "Een module vast aan het huis is een uitbreiding van een bestaand gebouw.",
+      "attachedSanitaryTechnical": "Badkamer of technische ruimte ≤ 25 m² als uitbreiding van een bestaand gebouw, buiten beschermde zones.",
+      "sanitaryTechnicalOver25": "De badkamer of technische ruimte is groter dan 25 m²."
     },
     "note": {
       "cuDecides": "Alleen een waarschijnlijke route: het stedenbouwkundig certificaat (CU) voor uw perceel beslist (art. 257).",
@@ -907,7 +920,13 @@
       "notificationStudies": "Het geotechnisch en topografisch onderzoek blijven verplicht (art. 298 lid 3).",
       "environmentalImpact": "Een melding is niet toegestaan als de werken de regels voor milieueffecten schenden (art. 297 lid 6).",
       "annexMaybeNoFormalities": "Zonder fundering, ≤ 2,5 m hoog, demonteerbaar en van hout of metaal zijn mogelijk geen formaliteiten nodig (art. 299).",
-      "heritageRulesApply": "In het beschermde gebied blijven de erfgoed- en stedenbouwregels gelden (art. 299 lid 3)."
+      "heritageRulesApply": "In het beschermde gebied blijven de erfgoed- en stedenbouwregels gelden (art. 299 lid 3).",
+      "attachedAsk": "We gingen ervan uit dat het bijgebouw los van het huis staat. Vast aan het huis wordt het een uitbreiding en is meestal een bouwvergunning nodig.",
+      "annexUseUnclear": "De wet geeft voorbeelden (zomerkeukens, schuren, sanitaire ruimtes \"en dergelijke\"); of dit gebruik daaronder valt, moet het gemeentehuis bevestigen.",
+      "terracePergolaLimits": "De tekst geeft geen grens voor oppervlakte of hoogte van demonteerbare terrassen en pergola's; een gesloten, permanent prieel valt er waarschijnlijk niet onder.",
+      "sanitaryTechnicalNewModule": "Het is nog niet duidelijk of een nieuw toegevoegde module telt als \"uitbreiding van ruimtes\" van een bestaand gebouw.",
+      "lowModuleHeight": "Met de lage module (≤ 2,5 m, plat dak) kan het bijgebouw mogelijk zonder formaliteiten; de standaardmodule is ongeveer 3,0 m.",
+      "terracePergolaMaybeNone": "Als het terras of de pergola demonteerbaar is en het perceel niet in een beschermde zone ligt, zijn misschien geen formaliteiten nodig (art. 299 lid 2 b) 4)."
     }
   }
 }

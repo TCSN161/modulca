@@ -868,7 +868,10 @@
       "protectedZone": "Zonă protejată sau zonă de protecție a unui monument?",
       "metropolitanZone": "Localitate rurală dintr-o zonă metropolitană?",
       "annexHeightM": "Înălțime (m)",
-      "annexLightweight": "Fără fundație, demontabilă, pe structură de lemn sau metal?"
+      "annexLightweight": "Fără fundație, demontabilă, pe structură de lemn sau metal?",
+      "annexType": "Ce fel de anexă?",
+      "attached": "Lipită de casă (extindere)?",
+      "commercialUse": "Folosință comercială (magazin, frizerie, închiriere…)?"
     },
     "options": {
       "house": "Locuință unifamilială",
@@ -886,6 +889,11 @@
       "unset": "—"
     },
     "areaFromDesign": "Din proiectul dumneavoastră: {area} mp",
+    "heightFromDesign": "Din proiect: modul {variant}, ~{height} m înălțime totală",
+    "variant": {
+      "standard": "standard",
+      "low": "jos (≤ 2,5 m)"
+    },
     "missing": "Mai răspundeți la: {fields}",
     "articles": "CATUC: {list}",
     "reason": {
@@ -898,7 +906,12 @@
       "annexNoFormalities": "Anexă ≤ 20 mp, ≤ 2,5 m, fără fundație, demontabilă, din lemn sau metal.",
       "annexQualifies": "Anexă ≤ 50 mp în intravilanul rural, în afara zonelor protejate.",
       "annexOver50": "Anexele peste 50 mp au nevoie de autorizație de construire.",
-      "annexMetropolitan": "În localitățile rurale din zonele metropolitane, anexele nu pot folosi notificarea."
+      "annexMetropolitan": "În localitățile rurale din zonele metropolitane, anexele nu pot folosi notificarea.",
+      "commercialUse": "Folosința comercială nu este o anexă a locuinței: autorizație de construire.",
+      "terracePergolaNoFormalities": "Terasă exterioară sau pergolă demontabilă, în incintă, în afara zonelor construite protejate.",
+      "attachedExtension": "Un modul lipit de casă este o extindere a unei clădiri existente.",
+      "attachedSanitaryTechnical": "Grup sanitar sau cameră tehnică ≤ 25 mp, ca extindere a unei clădiri existente, în afara zonelor protejate.",
+      "sanitaryTechnicalOver25": "Grupul sanitar sau camera tehnică depășește 25 mp."
     },
     "note": {
       "cuDecides": "Doar traseu probabil: decide certificatul de urbanism (CU) pentru terenul dumneavoastră (art. 257).",
@@ -907,7 +920,13 @@
       "notificationStudies": "Studiul geotehnic și cel topografic rămân obligatorii (art. 298 alin. (3)).",
       "environmentalImpact": "Notificarea este interzisă dacă lucrarea încalcă regulile privind impactul asupra mediului (art. 297 alin. (6)).",
       "annexMaybeNoFormalities": "Dacă nu are fundație, are ≤ 2,5 m, este demontabilă și din lemn sau metal, s-ar putea să nu fie nevoie de nicio formalitate (art. 299).",
-      "heritageRulesApply": "În zona protejată se aplică în continuare regulile de patrimoniu și urbanism (art. 299 alin. (3))."
+      "heritageRulesApply": "În zona protejată se aplică în continuare regulile de patrimoniu și urbanism (art. 299 alin. (3)).",
+      "attachedAsk": "Am presupus că anexa stă separat de casă. Dacă se lipește de casă devine extindere și, de regulă, cere autorizație de construire.",
+      "annexUseUnclear": "Legea dă exemple („bucătării de vară, magazii, grupuri sanitare și altele asemenea”); dacă această folosință intră la „asemenea” trebuie confirmat de primărie.",
+      "terracePergolaLimits": "Textul nu dă o limită de suprafață sau înălțime pentru terase și pergole demontabile; un foișor închis, permanent, probabil nu intră aici.",
+      "sanitaryTechnicalNewModule": "Nu este încă clar dacă un modul nou adăugat contează drept „extindere a încăperilor” unei clădiri existente.",
+      "lowModuleHeight": "Cu modulul jos (≤ 2,5 m, acoperiș plat) anexa ar putea intra la „fără formalități”; modulul standard are ~3,0 m.",
+      "terracePergolaMaybeNone": "Dacă terasa sau pergola este demontabilă și terenul nu e în zonă protejată, s-ar putea să nu fie nevoie de nicio formalitate (art. 299 alin. (2) lit. b) pct. 4)."
     }
   }
 }

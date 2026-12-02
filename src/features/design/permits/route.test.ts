@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { checkPermitRoute, type RouteInputs } from "./route";
 
-const ruralHouse: RouteInputs = {
+const ruralHouse: Partial<RouteInputs> = {
   kind: "house",
   levels: "P",
   basement: false,
@@ -145,5 +145,116 @@ describe("checkPermitRoute — annex (art. 299 (2) c) / art. 294 (2) a) (i))", (
 
   it("urban annex → AC", () => {
     expect(annex({ setting: "urban" }).route).toBe("ac");
+  });
+});
+
+describe("5.12 annex route: type, attached / detached, F2, N2, commercial (R3 §7)", () => {
+  const base: Partial<RouteInputs> = {
+    kind: "annex", grossAreaM2: 9, setting: "rural-intravilan", protectedZone: false,
+    metropolitanZone: false, annexHeightM: 2.5, annexLightweight: true, attached: false,
+  };
+  const annex = (p: Partial<RouteInputs>) => checkPermitRoute({ ...base, ...p });
+
+  it("F2: demountable terrace / pergola → none by art. 299 (2) b) 4, also in town and above 20 m²", () => {
+    for (const setting of ["urban", "rural-intravilan", "extravilan"] as const) {
+      const r = annex({ annexType: "terrace-pergola", setting, grossAreaM2: 30, annexHeightM: 3 });
+      expect(r.route).toBe("none");
+      expect(r.articles[0]).toBe("art. 299 alin. (2) lit. b) pct. 4");
+      expect(r.reasons).toEqual(["terracePergolaNoFormalities"]);
+      expect(r.notes).toContain("terracePergolaLimits");
+    }
+  });
+
+  it("F2 is excluded in protected zones and needs 'demountable'", () => {
+    expect(annex({ annexType: "terrace-pergola", setting: "urban", protectedZone: true }).route).toBe("ac");
+    expect(annex({ annexType: "terrace-pergola", setting: "urban", annexLightweight: false }).route).toBe("ac");
+    const unsure = annex({ annexType: "terrace-pergola", setting: "urban", annexLightweight: undefined });
+    expect(unsure.route).toBe("ac");
+    expect(unsure.notes).toContain("terracePergolaMaybeNone");
+  });
+
+  it("F2 attached to the house (pergola on the wall) is still F2", () => {
+    expect(annex({ annexType: "terrace-pergola", attached: true }).route).toBe("none");
+  });
+
+  it("attached summer kitchen / sauna / office = extension → AC (art. 259 (2) b), (3))", () => {
+    for (const annexType of ["summer-kitchen", "sauna", "garden-office", "shed-workshop", "gazebo"] as const) {
+      const r = annex({ annexType, attached: true });
+      expect(r.route).toBe("ac");
+      expect(r.reasons).toEqual(["attachedExtension"]);
+      expect(r.articles[0]).toBe("art. 259 alin. (2) lit. b), alin. (3)");
+    }
+  });
+
+  it("N2: attached bathroom / technical ≤ 25 m² → notification by art. 294 (2) b) (x), also in town", () => {
+    for (const annexType of ["bathroom", "technical"] as const) {
+      const r = annex({ annexType, attached: true, setting: "urban", annexLightweight: false, annexHeightM: 3 });
+      expect(r.route).toBe("notification");
+      expect(r.articles[0]).toBe("art. 294 alin. (2) lit. b) pct. (x)");
+      expect(r.notes).toContain("sanitaryTechnicalNewModule");
+    }
+  });
+
+  it("N2 edges: exactly 25 m² ok, 25.5 → AC, protected zone → AC, unknown zone / area / type → unknown", () => {
+    expect(annex({ annexType: "bathroom", attached: true, grossAreaM2: 25 }).route).toBe("notification");
+    expect(annex({ annexType: "bathroom", attached: true, grossAreaM2: 25.5 }).reasons).toEqual(["sanitaryTechnicalOver25"]);
+    expect(annex({ annexType: "technical", attached: true, protectedZone: true }).reasons).toEqual(["protectedZone"]);
+    expect(annex({ annexType: "technical", attached: true, protectedZone: undefined }).missing).toEqual(["protectedZone"]);
+    expect(annex({ annexType: "technical", attached: true, grossAreaM2: undefined }).missing).toEqual(["grossAreaM2"]);
+    expect(annex({ annexType: undefined, attached: true }).missing).toEqual(["annexType"]);
+  });
+
+  it("detached bathroom follows F1 / N1 (N2 is only for existing buildings)", () => {
+    expect(annex({ annexType: "bathroom" }).route).toBe("none");
+    expect(annex({ annexType: "bathroom", annexLightweight: false }).route).toBe("notification");
+    expect(annex({ annexType: "bathroom", setting: "urban" }).route).toBe("ac");
+  });
+
+  it("commercial use → AC whatever else is true", () => {
+    const r = annex({ annexType: "summer-kitchen", commercialUse: true });
+    expect(r.route).toBe("ac");
+    expect(r.reasons).toEqual(["commercialUse"]);
+    expect(annex({ annexType: "terrace-pergola", commercialUse: true, setting: "urban" }).route).toBe("ac");
+  });
+
+  it("metropolitan zone excludes N1 only, not F1", () => {
+    expect(annex({ metropolitanZone: true }).route).toBe("none");
+    const n1 = annex({ metropolitanZone: true, annexLightweight: false });
+    expect(n1.route).toBe("ac");
+    expect(n1.reasons).toEqual(["annexMetropolitan"]);
+  });
+
+  it("standard module (~3.0 m) misses F1 → notification + 'use the low module' note; low module (2.5 m) → none", () => {
+    const std = annex({ annexHeightM: 3.0 });
+    expect(std.route).toBe("notification");
+    expect(std.notes).toContain("lowModuleHeight");
+    expect(annex({ annexHeightM: 2.5 }).route).toBe("none");
+    expect(annex({ annexHeightM: 3.0, grossAreaM2: 30 }).notes).not.toContain("lowModuleHeight");
+  });
+
+  it("sauna / workshop / office / gym: F1 or N1 with the 'and the like' ❓ note; summer kitchen without it", () => {
+    for (const annexType of ["sauna", "shed-workshop", "garden-office", "gym", "garage"] as const) {
+      expect(annex({ annexType }).notes).toContain("annexUseUnclear");
+    }
+    expect(annex({ annexType: "summer-kitchen" }).notes).not.toContain("annexUseUnclear");
+    expect(annex({ annexType: "sauna", setting: "urban" }).notes).not.toContain("annexUseUnclear");
+  });
+
+  it("attached not answered → evaluated as detached + a note asking it", () => {
+    const r = annex({ attached: undefined });
+    expect(r.route).toBe("none");
+    expect(r.notes).toContain("attachedAsk");
+    expect(annex({}).notes).not.toContain("attachedAsk");
+  });
+
+  it("every result keeps the urbanism-certificate caveat (art. 257)", () => {
+    const all = [
+      annex({}), annex({ attached: true, annexType: "sauna" }), annex({ attached: true, annexType: "bathroom" }),
+      annex({ annexType: "terrace-pergola", setting: "urban" }), annex({ commercialUse: true }),
+    ];
+    for (const r of all) {
+      expect(r.notes[0]).toBe("cuDecides");
+      expect(r.articles).toContain("art. 257");
+    }
   });
 });

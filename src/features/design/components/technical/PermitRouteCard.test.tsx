@@ -1,0 +1,75 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import ro from "@/i18n/messages/ro.json";
+import PermitRouteCard, { designAnnexDefaults } from "./PermitRouteCard";
+import { useDesignStore, type ModuleConfig } from "../../store";
+import type { RouteInputs } from "../../permits/route";
+
+const mod = (moduleType: string, heightVariant?: "low"): ModuleConfig => ({
+  row: 0, col: 0, moduleType, label: moduleType, layoutPreset: "", floorFinish: "oak", wallColor: "alabaster",
+  furnitureOverrides: {}, wallConfigs: { north: "solid", south: "door", east: "solid", west: "solid" },
+  ...(heightVariant ? { heightVariant } : {}),
+});
+
+const answers: Partial<RouteInputs> = {
+  setting: "rural-intravilan", protectedZone: false, metropolitanZone: false, annexLightweight: true, attached: false,
+};
+
+function renderCard(inputs: Partial<RouteInputs> = answers, onChange: (n: Partial<RouteInputs>) => void = () => {}) {
+  return render(
+    <NextIntlClientProvider locale="ro" messages={ro}>
+      <PermitRouteCard inputs={inputs} onChange={onChange} />
+    </NextIntlClientProvider>,
+  );
+}
+
+describe("5.12 designAnnexDefaults", () => {
+  it("annex-only design → annex, its type and the module height", () => {
+    expect(designAnnexDefaults([mod("workshop", "low")])).toEqual({ kind: "annex", annexType: "shed-workshop", annexHeightM: 2.5, variant: "low" });
+    expect(designAnnexDefaults([mod("sauna")])).toMatchObject({ annexType: "sauna", annexHeightM: 3.0, variant: "standard" });
+    expect(designAnnexDefaults([mod("sauna"), mod("gazebo")]).annexType).toBeUndefined();
+  });
+  it("a house design or an empty one gives nothing", () => {
+    expect(designAnnexDefaults([mod("bedroom"), mod("sauna")])).toEqual({});
+    expect(designAnnexDefaults([])).toEqual({});
+  });
+});
+
+describe("5.12 PermitRouteCard with an annex design", () => {
+  beforeEach(() => useDesignStore.setState({ modules: [mod("workshop", "low")] }));
+
+  it("low workshop module, 9 m², light, rural → probably no formalities (art. 299 (2) c))", () => {
+    renderCard();
+    expect(screen.getByTestId("permit-route").textContent).toBe("Fără formalități");
+    expect(screen.getByTestId("permit-route-card").textContent).toContain("art. 299 alin. (2) lit. c)");
+  });
+
+  it("standard module (~3.0 m) → notification + note pointing to the low module", () => {
+    useDesignStore.setState({ modules: [mod("workshop")] });
+    renderCard();
+    expect(screen.getByTestId("permit-route").textContent).toContain("Notificare");
+    expect(screen.getByTestId("permit-route-card").textContent).toContain("modulul jos");
+  });
+
+  it("questions show the annex type (with coming-soon stubs), attached and commercial use", () => {
+    let last: Partial<RouteInputs> = {};
+    renderCard(answers, (n) => { last = n; });
+    fireEvent.click(screen.getByRole("button", { name: /Răspundeți/ }));
+    const type = screen.getByLabelText("Ce fel de anexă?") as HTMLSelectElement;
+    expect(type.value).toBe("shed-workshop");
+    expect(type.textContent).toContain("Garaj (în curând)");
+    expect(screen.getByTestId("height-from-design").textContent).toContain("2.5");
+    fireEvent.change(screen.getByLabelText("Lipită de casă (extindere)?"), { target: { value: "yes" } });
+    expect(last.attached).toBe(true);
+    fireEvent.change(screen.getByLabelText(/Folosință comercială/), { target: { value: "yes" } });
+    expect(last.commercialUse).toBe(true);
+  });
+
+  it("attached sauna → AC as an extension", () => {
+    useDesignStore.setState({ modules: [mod("sauna")] });
+    renderCard({ ...answers, attached: true });
+    expect(screen.getByTestId("permit-route").textContent).toContain("Autorizație de construire");
+    expect(screen.getByTestId("permit-route-card").textContent).toContain("extindere");
+  });
+});

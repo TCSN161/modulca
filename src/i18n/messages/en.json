@@ -868,7 +868,10 @@
       "protectedZone": "Protected zone or near a historic monument?",
       "metropolitanZone": "Rural locality inside a metropolitan zone?",
       "annexHeightM": "Height (m)",
-      "annexLightweight": "No foundation, demountable, wood or metal structure?"
+      "annexLightweight": "No foundation, demountable, wood or metal structure?",
+      "annexType": "What kind of outbuilding?",
+      "attached": "Joined to the house (extension)?",
+      "commercialUse": "Commercial use (shop, barber, rental…)?"
     },
     "options": {
       "house": "Single-family house",
@@ -886,6 +889,11 @@
       "unset": "—"
     },
     "areaFromDesign": "From your design: {area} m²",
+    "heightFromDesign": "From your design: {variant} module, ~{height} m total height",
+    "variant": {
+      "standard": "standard",
+      "low": "low (≤ 2.5 m)"
+    },
     "missing": "Still to answer: {fields}",
     "articles": "CATUC: {list}",
     "reason": {
@@ -898,7 +906,12 @@
       "annexNoFormalities": "Outbuilding ≤ 20 m², ≤ 2.5 m, no foundation, demountable, wood or metal.",
       "annexQualifies": "Outbuilding ≤ 50 m² in the rural intravilan, outside protected zones.",
       "annexOver50": "Outbuildings over 50 m² need a building permit.",
-      "annexMetropolitan": "In rural localities of a metropolitan zone, outbuildings cannot use the notification route."
+      "annexMetropolitan": "In rural localities of a metropolitan zone, outbuildings cannot use the notification route.",
+      "commercialUse": "Commercial use is not an outbuilding of the home: building permit.",
+      "terracePergolaNoFormalities": "Demountable exterior terrace or pergola, on the plot, outside protected built zones.",
+      "attachedExtension": "A module joined to the house is an extension of an existing building.",
+      "attachedSanitaryTechnical": "Bathroom or technical room ≤ 25 m² as an extension of an existing building, outside protected zones.",
+      "sanitaryTechnicalOver25": "The bathroom or technical room is larger than 25 m²."
     },
     "note": {
       "cuDecides": "Probable route only: the certificate of urbanism (CU) for your plot decides (art. 257).",
@@ -907,7 +920,13 @@
       "notificationStudies": "The geotechnical and topographic studies are still required (art. 298 (3)).",
       "environmentalImpact": "Notification is not allowed if the works break the environmental impact rules (art. 297 (6)).",
       "annexMaybeNoFormalities": "If it has no foundation, is ≤ 2.5 m high, demountable and of wood or metal, no formalities may be needed (art. 299).",
-      "heritageRulesApply": "Heritage and urbanism rules still apply in the protected zone (art. 299 (3))."
+      "heritageRulesApply": "Heritage and urbanism rules still apply in the protected zone (art. 299 (3)).",
+      "attachedAsk": "We assumed the outbuilding stands apart from the house. If it is joined to the house it becomes an extension and usually needs a building permit.",
+      "annexUseUnclear": "The law gives examples (summer kitchens, sheds, sanitary rooms \"and the like\"); whether this use counts as \"the like\" must be confirmed by the town hall.",
+      "terracePergolaLimits": "The text sets no area or height limit for demountable terraces and pergolas; a closed, permanent gazebo probably does not qualify.",
+      "sanitaryTechnicalNewModule": "It is not yet clear whether a newly added module counts as an \"extension of rooms\" of an existing building.",
+      "lowModuleHeight": "With the low module (≤ 2.5 m, flat roof) the outbuilding could qualify for \"no formalities\"; the standard module is about 3.0 m.",
+      "terracePergolaMaybeNone": "If the terrace or pergola is demountable and the plot is not in a protected zone, no formalities may be needed (art. 299 (2) b) 4)."
     }
   }
 }

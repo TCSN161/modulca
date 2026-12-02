@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { useDesignStats } from "../../store";
+import { useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useDesignStats, useDesignStore } from "../../store";
+import { ANNEX_TYPES, SOON_TEXT, annexKindForRoomType } from "../../annex/annexTypes";
+import { heightSpec } from "../../annex/moduleHeight";
+import { uiLocale } from "../../rules/uiText";
 import {
   checkPermitRoute,
+  type AnnexKind,
   type Levels,
   type PermitRoute,
   type RouteInputs,
@@ -27,7 +31,28 @@ const ROUTE_STYLE: Record<PermitRoute, string> = {
 const LEVELS: Levels[] = ["P", "D+P", "P+M", "P+1", "P+2+"];
 const SETTINGS: Setting[] = ["rural-intravilan", "urban", "extravilan"];
 
-type BoolKey = "basement" | "protectedZone" | "metropolitanZone" | "annexLightweight";
+type BoolKey = "basement" | "protectedZone" | "metropolitanZone" | "annexLightweight" | "attached" | "commercialUse";
+
+/**
+ * 5.12: what the design already says about an annex project. A design made
+ * only of annex room types → kind "annex"; one annex function → its type;
+ * all modules low → 2.5 m, else the standard ~3.0 m (moduleHeight.ts).
+ */
+export function designAnnexDefaults(modules: { moduleType: string; heightVariant?: "standard" | "low" }[]): {
+  kind?: "annex"; annexType?: AnnexKind; annexHeightM?: number; variant?: "standard" | "low";
+} {
+  if (!modules.length) return {};
+  const kinds = modules.map((m) => annexKindForRoomType(m.moduleType));
+  if (kinds.some((k) => !k)) return {};
+  const unique = [...new Set(kinds)];
+  const variant = modules.every((m) => m.heightVariant === "low") ? "low" : "standard";
+  return {
+    kind: "annex",
+    ...(unique.length === 1 ? { annexType: unique[0] } : {}),
+    annexHeightM: heightSpec(variant).totalM,
+    variant,
+  };
+}
 
 export default function PermitRouteCard({
   inputs,
@@ -38,12 +63,17 @@ export default function PermitRouteCard({
 }) {
   const t = useTranslations("permitRoute");
   const { totalArea } = useDesignStats();
+  const modules = useDesignStore((s) => s.modules);
+  const lang = uiLocale(useLocale());
+  const fromDesign = useMemo(() => designAnnexDefaults(modules), [modules]);
   const [editing, setEditing] = useState(false);
 
-  // the design's area until the user types their own
+  // the design's values until the user types their own
+  const { variant: designVariant, ...designInputs } = fromDesign;
   const effective: Partial<RouteInputs> = {
     kind: "house",
     ...(totalArea > 0 ? { grossAreaM2: totalArea } : {}),
+    ...designInputs,
     ...inputs,
   };
   const result = checkPermitRoute(effective);
@@ -129,6 +159,24 @@ export default function PermitRouteCard({
               <option value="annex">{t("options.annex")}</option>
             </select>
           </label>
+          {effective.kind === "annex" && (
+            <label className="col-span-2 block">
+              {label("annexType")}
+              <select
+                aria-label={t("fields.annexType")}
+                className={selectCls}
+                value={effective.annexType ?? ""}
+                onChange={(e) => set({ annexType: (e.target.value || undefined) as AnnexKind | undefined })}
+              >
+                <option value="">{t("options.unset")}</option>
+                {ANNEX_TYPES.map((a) => (
+                  <option key={a.kind} value={a.kind}>
+                    {a.label[lang]}{a.status === "soon" ? ` (${SOON_TEXT[lang]})` : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="col-span-2 block">
             {label("setting")}
             <select
@@ -164,10 +212,25 @@ export default function PermitRouteCard({
               <span className="mt-0.5 block text-[9px] text-gray-500">{t("areaFromDesign", { area: totalArea })}</span>
             )}
           </div>
-          {effective.kind === "annex" && numberInput("annexHeightM", 0.1)}
+          {effective.kind === "annex" && (
+            <div className="block">
+              {numberInput("annexHeightM", 0.1)}
+              {designVariant && inputs.annexHeightM === undefined && (
+                <span className="mt-0.5 block text-[9px] text-gray-500" data-testid="height-from-design">
+                  {t("heightFromDesign", { variant: t(`variant.${designVariant}`), height: heightSpec(designVariant).totalM })}
+                </span>
+              )}
+            </div>
+          )}
           {boolSelect("protectedZone")}
           {boolSelect("metropolitanZone")}
           {effective.kind === "annex" && <div className="col-span-2">{boolSelect("annexLightweight")}</div>}
+          {effective.kind === "annex" && (
+            <>
+              {boolSelect("attached")}
+              {boolSelect("commercialUse")}
+            </>
+          )}
         </div>
       )}
     </div>
