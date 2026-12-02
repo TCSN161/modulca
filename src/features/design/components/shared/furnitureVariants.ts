@@ -36,7 +36,11 @@ export type FurnitureType =
   | "workbench"
   | "shelving"
   | "pegboard"
-  | "tool-cabinet";
+  | "tool-cabinet"
+  | "desk"
+  | "office-chair"
+  | "monitor"
+  | "drawer-unit";
 
 /**
  * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
@@ -209,6 +213,34 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
       src: `${B0} §1.4: drawer depth + 0.40 in front (GEN-15)`,
     }),
   ],
+  // ---- 3.15 garden office
+  desk: [
+    v("desk-120", "desk", "Birou 120×60", "Desk 120×60", "Bureau 120×60", 1.2, 0.6, 0.74, {
+      use: 0.8,
+      src: `${B0} §1.5: ≥ 0.80 free behind the desk edge for the chair, comfort 1.00 (OFF-02); 120×60 = minimum`,
+    }),
+    v("desk-160", "desk", "Birou 160×80", "Desk 160×80", "Bureau 160×80", 1.6, 0.8, 0.74, {
+      use: 0.8,
+      src: `${B0} §1.5: ≥ 0.80 free behind the desk edge for the chair, comfort 1.00 (OFF-02)`,
+    }),
+  ],
+  "office-chair": [
+    v("office-chair-65", "office-chair", "Scaun de birou", "Office chair", "Bureaustoel", 0.66, 0.63, 1.0, {
+      src: `${B0} §1.5 (est.): stays inside the desk zone; 5-star base Ø 0.69`,
+    }),
+  ],
+  monitor: [
+    v("monitor-27", "monitor", "Monitor 27″", "Monitor 27″", "Monitor 27″", 0.61, 0.2, 0.45, {
+      mountY: 0.74,
+      src: `${B0} §1.5 (est.): stands on the desk top (0.74); window at 90° to the screen (OFF-03)`,
+    }),
+  ],
+  "drawer-unit": [
+    v("drawer-unit-42", "drawer-unit", "Corp cu sertare pe roți", "Mobile drawer unit", "Ladeblok op wielen", 0.42, 0.55, 0.57, {
+      use: 0.9,
+      src: `${B0} §1.5: drawer depth + 0.40 in front (GEN-15)`,
+    }),
+  ],
   "sauna-door": [
     v("sauna-door-70", "sauna-door", "Ușă saună din sticlă 70×190", "Glass sauna door 70×190", "Glazen saunadeur 70×190", 0.7, 0.14, 1.9, {
       use: 0.7,
@@ -253,6 +285,12 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   "tool-wall": "pegboard",
   pegboard: "pegboard",
   "tool cabinet": "tool-cabinet",
+  desk: "desk",
+  "office desk": "desk",
+  "office chair": "office-chair",
+  "office-chair": "office-chair",
+  monitor: "monitor",
+  "drawer unit": "drawer-unit",
 };
 
 /** variant used when a label comes without a slot size */
@@ -267,6 +305,8 @@ export const LABEL_DEFAULT: Record<string, string> = {
   "kitchen-counter": "kitchen-counter-60",
   workbench: "workbench-120",
   shelving: "shelving-wood-89",
+  desk: "desk-120",
+  "office desk": "desk-120",
 };
 
 export function variantsForLabel(label: string): FurnitureVariant[] {

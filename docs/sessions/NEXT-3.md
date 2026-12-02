@@ -3,6 +3,31 @@
 **Session:** `3.09.Engines_Free-Capacity-GLB-Compression_2026MMDD` (W50; date = day MAIN starts it)
 **Written by:** 3.07 (2026-11-27), renumbered by 3.08 (MAIN moved this work to 3.09; 3.08 = PDF ST29–ST32) · **Model:** Opus (code) · Keep it lean.
 
+## ✅ 3.15 done (Wed 2 Dec): annex kit B0 P1 (sauna, summer kitchen, workshop, garden office)
+
+**Session:** `3.15` (started by MAIN). Commits 39d5674 (sauna), 023d234 (kitchen), 4e6b92d (workshop), + office/docs commit.
+- Source: `docs/research/blender-3d/3.15/build_annex_kit.py` (reuses 3.11 helpers; `ns["build_set"]("sauna"|"kitchen"|"workshop"|"office")`, `ns["preview"](names, png)`), `compress.sh` (meshopt + webp, textures ≤ 512 px, copies to `public/models/real/` only if the name is new, prints the GLB bbox), `annex-kit-3.15.blend` (new file; 3.11/3.12 blends untouched), sheets `3.15-{sauna,kitchen,workshop,office}.jpg`.
+- Generic shapes only (B0 §0 #6). New materials: aspen, pegboard (25 mm hole texture), bronze glass (alpha 0.35), steels, stone top, plastics.
+- **25 GLBs, 19.7k tris, 1.19 MB** (≤ 2 MB budget). Real size checked in each GLB (bbox vs registry, ±1 cm, floor at 0) by `furnitureVariants.annex.test.ts`.
+  | set | ids (w×d×h m) | tris | KB |
+  |---|---|---|---|
+  | sauna | bench 50/60 × 120/180 (h 0.45), `sauna-bench-set-180` 1.8×1.1×1.35 (upper 0.95 + lower 0.45 + backrest), `sauna-heater-48` 0.48×0.31×0.54, `sauna-rail-66` 0.66×0.42×0.80, `sauna-backrest-120` 1.2×0.10×0.30, `sauna-door-70` 0.70×0.14×1.90 | 6 976 | 420 |
+  | summer kitchen | `kitchen-counter-60/-80` ×0.6×0.9, `kitchen-sink-80` (h 1.16 with tap), `grill-gas-126` 1.26×0.61×1.16, `fridge-55-uc` 0.55×0.58×0.85 | 4 176 | 198 |
+  | workshop | `workbench-120/-170` ×0.6×0.84, `shelving-wood-89` 0.89×0.5×1.79, `shelving-steel-85` 0.85×0.55×1.9, `pegboard-120` 1.2×0.05×0.8, `tool-cabinet-70` 0.7×0.45×0.9 | 4 796 | 354 |
+  | garden office | `desk-120` 1.2×0.6, `desk-160` 1.6×0.8 (h 0.74), `office-chair-65` 0.66×0.63×1.0, `monitor-27` 0.61×0.2×0.45, `drawer-unit-42` 0.42×0.55×0.57 | 3 748 | 217 |
+- **Registry** `furnitureVariants.ts`: types = the 5.12 tags (`sauna-bench`, `sauna-heater`, `sauna-rail`, `sauna-backrest`, `sauna-door`, `kitchen-counter`, `kitchen-sink`, `grill`, `workbench`, `shelving`, `pegboard`, `tool-cabinet`, `desk`, `office-chair`, `monitor`, `drawer-unit`; under-counter fridge = `fridge`). 5.12 labels mapped (Sauna Bench, Sauna Heater, Kitchen Counter, Sink Cabinet, Under-counter Fridge, Gas/BBQ Grill, Workbench, Steel/Wood Shelving, Tool Wall, Tool Cabinet, Office Desk, Office Chair, Drawer Unit, Monitor) + the hyphen tags.
+- **Optional `clearance`** on a variant (backward compatible, old entries unchanged): `use` (front zone), `safety` {front, side, back, above, floor}, `underRoof`, `mountY`, `needsSolidWall`, `src`. Filled from B0: grill 0.61 all round + above, `underRoof: false`; heater front 0.03 / side 0.05 / floor 0.10 / above 1.10 + solid wall; counters/sink use 1.0 (KIT-01); workbench 0.9; shelving 0.6 + anchored; pegboard mountY 1.0; tool cabinet 0.85, drawer unit 0.9 (GEN-15); desk 0.8 (OFF-02); door swing 0.7; monitor mountY 0.74. The renderer ignores it; rules/pickers can read it.
+- Tests: the two "preset slot" tests (`furnitureVariants.test.ts`, `realModels.test.ts`) now cover house rooms only (annex rooms change under 5.12). Snapshot misfits added: `terrace/dining/bbq` (0.6×0.5), `storage/workshop/bench` (1.8×0.7) + `pegboard` (1.8), `office/single/chair` (0.55). House change: `bedroom/workspace` Desk 1.2×0.6 now renders `desk-120`.
+- **5.12 slots that fit no model yet** (they keep the kit/primitive): Sauna Bench 1.90/1.95 long (models are 1.20/1.80; depth 0.30/0.40 too), Office Desk 1.2×0.7, Kitchen Counter 0.35 filler, Prep Table, garden-office Bookshelf 0.8×0.35, summer-kitchen Chair 0.45 / Dining Table 1.2×0.8.
+- Not verified: FPS on Costin's phone; the new models seen in the app (no annex preset committed when 3.15 ran; GLB bbox + registry tests only); glass door transparency in three.js (alpha BLEND exported).
+
+### ▶ P2 next (W50): bathroom, gazebo set, gym (B0 §3)
+- **Bathroom**: wall-hung WC, basin 60×46 + vanity, shower 90×90 / 80×80 tray + glass, water heater, towel radiator, mirror cabinet (replace the half-size kit models).
+- **Gazebo / terrace**: picnic table 183 + benches (5.12 slots: Garden Bench 1.83×0.45, Picnic Table 1.83×0.76), sun lounger 0.7×1.95, outdoor sofa, coffee/side table, planter, deck box.
+- **Gym**: compact rack 135×86×214, bench, dumbbell rack, rower 244×61, treadmill 199×90 (B0 §0 #4–5: rower/barbell need 2 modules).
+- Also: sauna bench 190/195 lengths + depth 40 (5.12 uses them), office desk 120×70, office chair 0.55 (house `office/single`), workbench 180×70.
+- Same pipeline: `build_annex_kit.py` → new `build_p2.py` in `3.16/`, `compress.sh`, register + `clearance`, budget ≤ 2 MB per batch.
+
 ## ✅ 3.12 done (Mon 30 Nov): furniture variants, stage A batch 1
 
 **Session:** `3.12.Engines_Furniture-Variants-A_20261130` (started by MAIN 1.06).

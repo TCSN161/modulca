@@ -35,6 +35,7 @@ const ANNEX_TYPES: FurnitureType[] = [
   "sauna-bench", "sauna-heater", "sauna-rail", "sauna-backrest", "sauna-door",
   "kitchen-counter", "kitchen-sink", "grill",
   "workbench", "shelving", "pegboard", "tool-cabinet",
+  "desk", "office-chair", "monitor", "drawer-unit",
 ];
 /** 3.15 pieces filed under an older type */
 const ANNEX_EXTRA = ["fridge-55-uc"];
@@ -57,7 +58,7 @@ describe("3.15 annex kit (B0 P1) in the variant registry", () => {
   });
 
   it("5.12 preset labels and the shared tags map to the annex types", () => {
-    for (const label of ["Sauna Bench", "sauna-bench", "Sauna Heater", "sauna-heater", "Kitchen Counter", "kitchen-counter", "Sink Cabinet", "Under-counter Fridge", "Gas Grill", "grill", "BBQ Grill", "Workbench", "Steel Shelving", "Wood Shelving", "shelving", "Tool Wall", "Tool Cabinet"]) {
+    for (const label of ["Sauna Bench", "sauna-bench", "Sauna Heater", "sauna-heater", "Kitchen Counter", "kitchen-counter", "Sink Cabinet", "Under-counter Fridge", "Gas Grill", "grill", "BBQ Grill", "Workbench", "Steel Shelving", "Wood Shelving", "shelving", "Tool Wall", "Tool Cabinet", "Office Desk", "desk", "Office Chair", "office-chair", "Drawer Unit", "Monitor"]) {
       expect(variantsForLabel(label).length, label).toBeGreaterThan(0);
     }
     for (const t of Object.values(LABEL_TO_TYPE)) expect(FURNITURE_VARIANTS[t].length).toBeGreaterThan(0);
@@ -87,6 +88,12 @@ describe("3.15 annex kit (B0 P1) in the variant registry", () => {
     expect(realGlbPath("Workbench", 1.7, 0.6)).toBe("/models/real/workbench-170.glb");
     expect(realGlbPath("Tool Wall", 1.2, 0.05)).toBe("/models/real/pegboard-120.glb");
     expect(FURNITURE_VARIANTS.pegboard[0].clearance?.mountY).toBe(1.0);
+    // garden office: 5.12 slots (desk 1.20 × 0.60, chair 0.65 × 0.65, drawer unit 0.42 × 0.55)
+    expect(realGlbPath("Office Desk", 1.2, 0.6)).toBe("/models/real/desk-120.glb");
+    expect(realGlbPath("Office Desk", 1.6, 0.8)).toBe("/models/real/desk-160.glb");
+    expect(realGlbPath("Office Chair", 0.65, 0.65)).toBe("/models/real/office-chair-65.glb");
+    expect(realGlbPath("Drawer Unit", 0.42, 0.55)).toBe("/models/real/drawer-unit-42.glb");
+    expect(realGlbPath("Office Desk", 1.2, 0.7)).toBeNull(); // 120×70 slot: no model
     expect(FURNITURE_VARIANTS.bed[0].clearance).toBeUndefined(); // backward compatible: old entries untouched
   });
 });

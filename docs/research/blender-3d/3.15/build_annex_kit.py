@@ -742,6 +742,6 @@ def preview(names, path, res=(1600, 700)):
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = "AgX"
-    sc.render.filepath = path
+    sc.render.filepath = path  # PNG; the committed sheets are JPEG copies (3.15-*.jpg)
     bpy.ops.render.render(write_still=True)
     return path
