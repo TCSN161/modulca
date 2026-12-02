@@ -32,7 +32,11 @@ export type FurnitureType =
   | "sauna-door"
   | "kitchen-counter"
   | "kitchen-sink"
-  | "grill";
+  | "grill"
+  | "workbench"
+  | "shelving"
+  | "pegboard"
+  | "tool-cabinet";
 
 /**
  * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
@@ -169,6 +173,42 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
       src: `${B0} §0 #2, §1.2 (grill manuals): 61 cm from combustibles on all sides and above; never under a timber roof or overhang`,
     }),
   ],
+  // ---- 3.15 workshop / shed
+  workbench: [
+    v("workbench-120", "workbench", "Banc de lucru 120", "Workbench 120", "Werkbank 120", 1.2, 0.6, 0.84, {
+      use: 0.9,
+      src: `${B0} §1.4: 0.90 free in front (est.); 4 drawers`,
+    }),
+    v("workbench-170", "workbench", "Banc de lucru 170", "Workbench 170", "Werkbank 170", 1.7, 0.6, 0.84, {
+      use: 0.9,
+      src: `${B0} §1.4: 0.90 free in front (est.)`,
+    }),
+  ],
+  shelving: [
+    v("shelving-steel-85", "shelving", "Raft metalic 85", "Steel shelving 85", "Stalen stellingkast 85", 0.85, 0.55, 1.9, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.4: aisle ≥ 0.60, comfort 0.80 (STO-01); anchored to the wall (GEN-13)`,
+    }),
+    v("shelving-wood-89", "shelving", "Raft din lemn 89", "Wood shelving 89", "Houten stellingkast 89", 0.89, 0.5, 1.79, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.4: aisle ≥ 0.60, comfort 0.80 (STO-01); anchored to the wall (GEN-13)`,
+    }),
+  ],
+  pegboard: [
+    v("pegboard-120", "pegboard", "Panou perforat pentru scule", "Pegboard tool wall", "Gereedschapswand", 1.2, 0.05, 0.8, {
+      mountY: 1.0,
+      needsSolidWall: true,
+      src: `${B0} §1.4 (est.): hung at 1.00 above the floor, above the workbench, solid wall`,
+    }),
+  ],
+  "tool-cabinet": [
+    v("tool-cabinet-70", "tool-cabinet", "Dulap de scule pe roți", "Rolling tool cabinet", "Gereedschapswagen", 0.7, 0.45, 0.9, {
+      use: 0.85,
+      src: `${B0} §1.4: drawer depth + 0.40 in front (GEN-15)`,
+    }),
+  ],
   "sauna-door": [
     v("sauna-door-70", "sauna-door", "Ușă saună din sticlă 70×190", "Glass sauna door 70×190", "Glazen saunadeur 70×190", 0.7, 0.14, 1.9, {
       use: 0.7,
@@ -205,6 +245,14 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   "gas grill": "grill",
   "bbq grill": "grill",
   grill: "grill",
+  workbench: "workbench",
+  shelving: "shelving",
+  "steel shelving": "shelving",
+  "wood shelving": "shelving",
+  "tool wall": "pegboard",
+  "tool-wall": "pegboard",
+  pegboard: "pegboard",
+  "tool cabinet": "tool-cabinet",
 };
 
 /** variant used when a label comes without a slot size */
@@ -217,6 +265,8 @@ export const LABEL_DEFAULT: Record<string, string> = {
   "sauna-bench": "sauna-bench-50-180",
   "kitchen counter": "kitchen-counter-60",
   "kitchen-counter": "kitchen-counter-60",
+  workbench: "workbench-120",
+  shelving: "shelving-wood-89",
 };
 
 export function variantsForLabel(label: string): FurnitureVariant[] {

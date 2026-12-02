@@ -34,6 +34,7 @@ function glbBox(publicPath: string) {
 const ANNEX_TYPES: FurnitureType[] = [
   "sauna-bench", "sauna-heater", "sauna-rail", "sauna-backrest", "sauna-door",
   "kitchen-counter", "kitchen-sink", "grill",
+  "workbench", "shelving", "pegboard", "tool-cabinet",
 ];
 /** 3.15 pieces filed under an older type */
 const ANNEX_EXTRA = ["fridge-55-uc"];
@@ -56,7 +57,7 @@ describe("3.15 annex kit (B0 P1) in the variant registry", () => {
   });
 
   it("5.12 preset labels and the shared tags map to the annex types", () => {
-    for (const label of ["Sauna Bench", "sauna-bench", "Sauna Heater", "sauna-heater", "Kitchen Counter", "kitchen-counter", "Sink Cabinet", "Under-counter Fridge", "Gas Grill", "grill", "BBQ Grill"]) {
+    for (const label of ["Sauna Bench", "sauna-bench", "Sauna Heater", "sauna-heater", "Kitchen Counter", "kitchen-counter", "Sink Cabinet", "Under-counter Fridge", "Gas Grill", "grill", "BBQ Grill", "Workbench", "Steel Shelving", "Wood Shelving", "shelving", "Tool Wall", "Tool Cabinet"]) {
       expect(variantsForLabel(label).length, label).toBeGreaterThan(0);
     }
     for (const t of Object.values(LABEL_TO_TYPE)) expect(FURNITURE_VARIANTS[t].length).toBeGreaterThan(0);
@@ -80,6 +81,12 @@ describe("3.15 annex kit (B0 P1) in the variant registry", () => {
     expect(realGlbPath("Kitchen Counter", 0.8, 0.6)).toBe("/models/real/kitchen-counter-80.glb");
     expect(realGlbPath("Under-counter Fridge", 0.55, 0.58)).toBe("/models/real/fridge-55-uc.glb");
     expect(realGlbPath("Fridge")).toBe("/models/real/fridge-60.glb"); // default unchanged
+    // workshop: 5.12 shed slots (steel shelving 0.55 × 0.85 facing west → model 0.85 × 0.55)
+    expect(realGlbPath("Steel Shelving", 0.85, 0.55)).toBe("/models/real/shelving-steel-85.glb");
+    expect(realGlbPath("Wood Shelving", 0.89, 0.5)).toBe("/models/real/shelving-wood-89.glb");
+    expect(realGlbPath("Workbench", 1.7, 0.6)).toBe("/models/real/workbench-170.glb");
+    expect(realGlbPath("Tool Wall", 1.2, 0.05)).toBe("/models/real/pegboard-120.glb");
+    expect(FURNITURE_VARIANTS.pegboard[0].clearance?.mountY).toBe(1.0);
     expect(FURNITURE_VARIANTS.bed[0].clearance).toBeUndefined(); // backward compatible: old entries untouched
   });
 });
