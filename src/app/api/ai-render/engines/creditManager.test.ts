@@ -347,3 +347,18 @@ describe("getBudgetSummary — admin dashboard shape", () => {
     expect(premium?.utilization).toBeCloseTo(1.23 / 5);
   });
 });
+
+describe("per-user cost cap (4.06, overUserCap)", () => {
+  it("over cap → budget/mid/premium bands blocked, free band still passes", () => {
+    expect(canUseEngine("fireworks", { tier: "premium", overUserCap: true })).toBe(false);
+    expect(canUseEngine("openai", { tier: "architect", overUserCap: true })).toBe(false);
+    expect(canUseEngine("leonardo", { tier: "constructor", overUserCap: true })).toBe(false);
+    expect(canUseEngine("pollinations", { tier: "premium", overUserCap: true })).toBe(true);
+    expect(canUseEngine("cloudflare", { tier: "constructor", overUserCap: true })).toBe(true);
+  });
+
+  it("overUserCap false/omitted keeps today's behaviour", () => {
+    expect(canUseEngine("fireworks", { tier: "premium", overUserCap: false })).toBe(true);
+    expect(canUseEngine("leonardo", { tier: "constructor" })).toBe(true);
+  });
+});

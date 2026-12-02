@@ -13,6 +13,7 @@ import { expandQuery } from "./queryExpansion";
 import { CATUC_FACTS, CATUC_RANK_BOOST, PRE_CATUC_NOTE, isCatucAware, isCatucQuestion, isPreCatucContent } from "./catucFacts";
 import { consumeAiCallQuota, refundAiCall } from "./quotaGuard";
 import { getServerTier } from "@/shared/server/serverTier";
+import { isOverCostCap, recordUserCost, isPaidConsultantProvider, CONSULTANT_EST_COST_USD, COST_CAP_HEADER } from "@/shared/server/costCap";
 import { quotaExceededResponse } from "@/shared/server/quota";
 export const dynamic = "force-dynamic";
 
@@ -608,10 +609,14 @@ export async function POST(req: NextRequest) {
       ...messages.slice(-20),
     ];
 
+    // 4.06 per-user cost cap: past it, only the free LLM pool (no-op until migration 014 is applied).
+    const overUserCap = await isOverCostCap(ctx);
+
     // Try each provider in tier-specific order
     const providerChain = tierCfg.providerChain
       .map((id) => ALL_PROVIDERS[id])
-      .filter(Boolean);
+      .filter(Boolean)
+      .filter((p) => !overUserCap || !isPaidConsultantProvider(p.id));
 
     for (const provider of providerChain) {
       if (provider.isDisabled?.()) {
@@ -661,6 +666,7 @@ export async function POST(req: NextRequest) {
 
         if (reply && reply.trim()) {
           devLog(`[consultant] ${provider.id} success (${reply.length} chars)`);
+          if (isPaidConsultantProvider(provider.id)) await recordUserCost(ctx, CONSULTANT_EST_COST_USD[provider.id]);
           const trimmedReply = reply.trim();
 
           // Cache single-turn responses
@@ -679,7 +685,7 @@ export async function POST(req: NextRequest) {
             model: provider.model,
             tier,
             articlesUsed,
-          });
+          }, overUserCap ? { headers: { [COST_CAP_HEADER]: "reached" } } : undefined);
         }
         console.warn(`[consultant] ${provider.id} returned empty reply`);
       } catch (err) {

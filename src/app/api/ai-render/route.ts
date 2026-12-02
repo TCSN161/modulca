@@ -11,6 +11,8 @@ import { isEngineDisabled } from "./engines/killSwitch";
 import { getServerTier } from "@/shared/server/serverTier";
 import { engineTierFor, clampMaxCost } from "./engines/renderTier";
 import { checkAndConsumeQuota, refundQuota, quotaExceededResponse } from "@/shared/server/quota";
+import { isOverCostCap, recordUserCost, COST_CAP_HEADER } from "@/shared/server/costCap";
+import type { ServerTierContext } from "@/shared/server/serverTier";
 import { getTierConfig } from "@/features/auth/types";
 import { replicateEngine } from "./engines/replicate";
 import { huggingfaceEngine } from "./engines/huggingface";
@@ -221,11 +223,18 @@ async function tryEngines(
   engineParam: string | null,
   fallbackOrder: string[],
   maxCostUsd: number = 1.0,
+  /** 4.06 per-user cost cap: who pays + whether the cap is already reached (→ only free band). */
+  cap: { ctx: ServerTierContext; over: boolean } | null = null,
 ) {
   const mode: "text2img" | "img2img" = renderReq.baseImage ? "img2img" : "text2img";
   const tier = renderReq.tier || "free";
   // U9 — pass tier to creditManager so monthly cap + band gate engage.
-  const creditCtx = { tier: tier as Tier };
+  const creditCtx = { tier: tier as Tier, overUserCap: cap?.over === true };
+  const respond = (result: AiRenderResult) => {
+    const res = imageResponse(result, failedEngines);
+    if (cap?.over) res.headers.set(COST_CAP_HEADER, "reached");
+    return res;
+  };
 
   // ── Cache check (skip for img2img since base image varies) ──
   if (!renderReq.baseImage && engineParam) {
@@ -256,6 +265,7 @@ async function tryEngines(
   /** Helper: handle a successful engine result */
   async function onSuccess(engineId: string, result: AiRenderResult, creditId = engineId) {
     recordSuccess(creditId, result.costUsd ?? 0, result.latencyMs ?? 0, creditCtx);
+    if (cap && (result.costUsd ?? 0) > 0) await recordUserCost(cap.ctx, result.costUsd);
 
     // Cache the result (fire and forget, text2img only)
     if (!renderReq.baseImage) {
@@ -309,7 +319,7 @@ async function tryEngines(
         } else {
           devLog(`[ai-render] ✓ ${result.engine} cost=${result.costUsd ?? 0} latency=${result.latencyMs ?? 0}ms`);
           await onSuccess(engineParam, result, cid);
-          return imageResponse(result, failedEngines);
+          return respond(result);
         }
       } else {
         onFailure(engineParam, "no-result", cid);
@@ -350,7 +360,7 @@ async function tryEngines(
       }
       devLog(`[ai-render] ✓ ${result.engine} cost=${result.costUsd ?? 0} latency=${result.latencyMs ?? 0}ms`);
       await onSuccess(engineId, result, cid);
-      return imageResponse(result, failedEngines);
+      return respond(result);
     }
     onFailure(engineId, "no-result", cid);
     devLog(`[ai-render] Engine "${engineId}" failed, trying next...`);
@@ -376,9 +386,11 @@ async function tryEngines(
 async function startRender(req: NextRequest, clientMaxCost: unknown) {
   const ctx = await getServerTier(req);
   const quota = await checkAndConsumeQuota(ctx, "render");
+  // 4.06: per-user monthly cost cap (no-op until migration 014 is applied).
+  const overUserCap = quota.allowed ? await isOverCostCap(ctx) : false;
   const tier = engineTierFor(ctx);
   const maxCost = clampMaxCost(clientMaxCost, getTierConfig(tier).features.maxCostUsdPerImage);
-  return { ctx, quota, tier, maxCost };
+  return { ctx, quota, tier, maxCost, overUserCap };
 }
 
 /** No image produced → give the unit back. */
@@ -419,7 +431,7 @@ export async function GET(req: NextRequest) {
     );
 
     const order = getFallbackChain(tier, false);
-    return await finishRender(await tryEngines(renderReq, engineParam, order, maxCost), st);
+    return await finishRender(await tryEngines(renderReq, engineParam, order, maxCost, { ctx: st.ctx, over: st.overUserCap }), st);
   } catch (err) {
     console.error("[ai-render] GET unhandled error:", err);
     return NextResponse.json(
@@ -502,7 +514,7 @@ export async function POST(req: NextRequest) {
     const order = getFallbackChain(tier, !!baseImage, { allowPaidText2img: allowPaidText2img === true });
     // An explicit body.engine is tried first (tryEngines), then this chain.
     const requested = typeof engineParam === "string" && engineParam !== "auto" ? engineParam : null;
-    return await finishRender(await tryEngines(renderReq, requested, order, st.maxCost), st);
+    return await finishRender(await tryEngines(renderReq, requested, order, st.maxCost, { ctx: st.ctx, over: st.overUserCap }), st);
   } catch (err) {
     console.error("[ai-render] POST unhandled error:", err);
     return NextResponse.json(

@@ -337,6 +337,8 @@ export function getAllTierStates(): TierSpendState[] {
 
 export interface UseEngineContext {
   tier?: Tier;
+  /** 4.06 per-user monthly cost cap reached (src/shared/server/costCap.ts) → only band "free". */
+  overUserCap?: boolean;
 }
 
 /**
@@ -371,6 +373,9 @@ export function canUseEngine(
   // is either zero (Pollinations, AI Horde) or sub-$0.001 and quota-covered
   // (Cloudflare). This lets a demoted/free tier keep rendering.
   if (band === "free") return true;
+
+  // Layer 2b — per-user monthly cost cap (4.06): same path as `demoted`, only free band.
+  if (context.overUserCap) return false;
 
   // Layer 3 — monthly cap for paid bands
   if (state.capUsd === 0) {
