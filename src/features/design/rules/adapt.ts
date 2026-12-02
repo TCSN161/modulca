@@ -18,6 +18,8 @@ import {
   type Facing, type FurnitureItem, type LayoutPreset,
 } from "../layouts";
 import type { Dir, ItemTag, Opening, RoomInput, RoomType, RuleItem, Vec2 } from "./types";
+import { ANNEX_DEFAULT_WALLS } from "../annex/annexTypes";
+import { ceilingCm, type HeightVariant } from "../annex/moduleHeight";
 
 export const MODULE_INTERIOR = 250;
 export const CEILING = 270;
@@ -38,8 +40,8 @@ const TAG_RULES: [RegExp, ItemTag[]][] = [
   [/sofa/i, ["sofa"]],
   [/\b(tv|screen)\b/i, ["tv"]],
   [/fridge/i, ["fridge", "fixture"]],
-  [/kitchen sink/i, ["sink", "worktop", "fixture"]],
-  [/counter/i, ["counter", "worktop"]],
+  [/kitchen sink|sink cabinet/i, ["sink", "worktop", "fixture"]],
+  [/(?<!under-)counter/i, ["counter", "worktop"]],
   [/stove|\bhob\b/i, ["hob", "worktop", "fixture"]],
   [/island/i, ["island"]],
   [/shower/i, ["shower", "fixture"]],
@@ -50,6 +52,12 @@ const TAG_RULES: [RegExp, ItemTag[]][] = [
   [/dryer/i, ["dryer", "fixture"]],
   [/water heater|boiler/i, ["boiler"]],
   [/grill|bbq/i, ["grill"]],
+  // 5.12 annexes
+  [/sauna heater/i, ["sauna-heater"]],
+  [/sauna bench/i, ["sauna-bench"]],
+  [/sauna partition/i, ["partition"]],
+  [/workbench/i, ["workbench"]],
+  [/shelving/i, ["shelving"]],
 ];
 
 export function tagsForLabel(label: string): ItemTag[] {
@@ -117,12 +125,15 @@ export const DIRS: Dir[] = ["north", "east", "south", "west"];
 /** One standalone module (no house context), as A0 assumed. */
 export function standaloneWalls(type: RoomType): ModuleWalls {
   if (type === "terrace") return { north: "none", east: "none", south: "none", west: "none" };
+  const annex = ANNEX_DEFAULT_WALLS[type];
+  if (annex === "open") return { north: "none", east: "none", south: "none", west: "none" };
+  if (annex) return { north: "solid", east: "solid", south: "solid", west: "solid", ...annex };
   const win: WallKind = ["bedroom", "living", "office", "kitchen"].includes(type) ? "window" : "solid";
   return { north: type === "bathroom" ? "window" : win, east: win, south: "door", west: win };
 }
 
 /** Checker room for one module with the given walls. */
-export function moduleRoom(type: RoomType, walls: ModuleWalls): RoomInput {
+export function moduleRoom(type: RoomType, walls: ModuleWalls, ceiling: number = CEILING): RoomInput {
   const openings: Opening[] = [];
   const mid = MODULE_INTERIOR / 2;
   for (const dir of DIRS) {
@@ -132,15 +143,18 @@ export function moduleRoom(type: RoomType, walls: ModuleWalls): RoomInput {
     else if (kind === "window") openings.push({ kind: "window", side, ...WINDOW });
     else if (kind === "none" || kind === "shared") openings.push({ kind: "open", side, from: 0, to: MODULE_INTERIOR, sill: 0, head: CEILING });
   }
-  return { type, polygon: modulePolygon(), openings, ceiling: CEILING, modules: 1 };
+  return { type, polygon: modulePolygon(), openings, ceiling, modules: 1 };
 }
+
+/** 5.12: items drawn outside the module (summer-kitchen grill) are not in the room. */
+const indoor = (f: FurnitureItem) => !f.outside;
 
 export function defaultModuleRoom(type: RoomType): RoomInput {
   return moduleRoom(type, standaloneWalls(type));
 }
 
 export function presetToCheckInput(moduleType: string, furniture: FurnitureItem[]): { room: RoomInput; items: RuleItem[] } {
-  return { room: defaultModuleRoom(moduleType as RoomType), items: furniture.map(presetItemToRuleItem) };
+  return { room: defaultModuleRoom(moduleType as RoomType), items: furniture.filter(indoor).map(presetItemToRuleItem) };
 }
 
 /** What the checker needs from a store ModuleConfig (structural, no store import). */
@@ -149,6 +163,8 @@ export interface ModuleLike {
   layoutPreset: string;
   wallConfigs?: Partial<ModuleWalls>;
   furnitureOverrides?: Record<string, Record<string, ItemOverride>>;
+  /** 5.12: missing = standard module (2.70 m clear). */
+  heightVariant?: HeightVariant;
 }
 
 /** Real module → checker input: real walls, active preset, user moves applied. */
@@ -158,8 +174,8 @@ export function moduleCheckInput(mod: ModuleLike): { room: RoomInput; items: Rul
   const overrides = mod.furnitureOverrides?.[preset?.id ?? mod.layoutPreset] ?? {};
   const walls = mod.wallConfigs ? { ...standaloneWalls(type), ...mod.wallConfigs } : standaloneWalls(type);
   return {
-    room: moduleRoom(type, walls),
-    items: (preset?.furniture ?? []).map((f) => presetItemToRuleItem(applyOverride(f, overrides[f.id]))),
+    room: moduleRoom(type, walls, ceilingCm(mod.heightVariant)),
+    items: (preset?.furniture ?? []).filter(indoor).map((f) => presetItemToRuleItem(applyOverride(f, overrides[f.id]))),
   };
 }
 

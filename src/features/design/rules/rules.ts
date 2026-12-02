@@ -170,6 +170,36 @@ export const LAYOUT_RULES: LayoutRule[] = [
     },
     source: "CODE (mountY); MCA", status: "draft",
   },
+
+  // ── 4. Annexes (5.12, B0 2026-12-02) ────────────────────────────────
+  {
+    // every room type has a roof except the open terrace (deck); if a terrace gets a
+    // roof, its BBQ preset must move out (terrace/dining)
+    id: "ANX-01", severity: "block",
+    rooms: ["bedroom", "kitchen", "bathroom", "living", "office", "storage", "hallway",
+      "gazebo", "summer-kitchen", "sauna", "workshop", "garden-office"],
+    check: { type: "notIndoors" },
+    appliesTo: { itemTags: ["grill"] },
+    text: {
+      ro: "Grătarul stă în afara acoperișului, la cel puțin 61 cm de materiale combustibile (și deasupra).",
+      en: "The grill stands outside the roof line, at least 61 cm from combustibles (also above).",
+      nl: "De barbecue staat buiten de dakrand, minstens 61 cm van brandbare materialen (ook erboven).",
+    },
+    source: "B0 §0 #2 (Weber gas grill manuals: 61 cm all sides and above, not under overhead combustible construction); stricter than R1 TER-02",
+    status: "draft",
+  },
+  {
+    id: "ANX-02", rooms: "any", severity: "block",
+    check: { type: "minCeiling", height: 200 },
+    appliesTo: { itemTags: ["sauna-heater"] },
+    text: {
+      ro: "Încălzitorul de saună cere o cameră de cel puțin 2,0 m înălțime (nu în modulul jos).",
+      en: "The sauna heater needs a room at least 2.0 m high (not in the low module).",
+      nl: "De saunakachel vraagt een ruimte van minstens 2,0 m hoog (niet in de lage module).",
+    },
+    source: "B0 §1.3 S6 (Harvia Vega BC60 manual: room height ≥ 200 cm)",
+    status: "draft",
+  },
 ];
 
 /** Rules R1 §12 puts later: the model lacks the data they need. */

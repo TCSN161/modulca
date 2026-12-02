@@ -37,6 +37,13 @@ export const MODULE_TYPES: ModuleType[] = [
   { id: "storage",  label: "Storage",    color: "#8E99A4", icon: "📦" },
   { id: "hallway",  label: "Hallway",    color: "#D4A76A", icon: "🚪" },
   { id: "terrace",  label: "Terrace",    color: "#68B584", icon: "🌿" },
+  // 5.12 — first product "Anexă < 20 m²": annex room types (RO/EN/NL labels +
+  // coming-soon stubs in features/design/annex/annexTypes.ts)
+  { id: "gazebo",         label: "Gazebo",         color: "#9CB86B", icon: "⛱️" },
+  { id: "summer-kitchen", label: "Summer Kitchen", color: "#D9774B", icon: "🔥" },
+  { id: "sauna",          label: "Sauna",          color: "#B5835A", icon: "🧖" },
+  { id: "workshop",       label: "Workshop",       color: "#7D8B6A", icon: "🛠️" },
+  { id: "garden-office",  label: "Garden Office",  color: "#6D7FB5", icon: "🌳" },
 ];
 
 /** Pre-built building layouts that place multiple modules at once */

@@ -13,6 +13,8 @@
  * desks with their long side against a wall.
  */
 
+import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
+
 export type Facing = "south" | "north" | "east" | "west";
 
 export interface FurnitureItem {
@@ -31,6 +33,12 @@ export interface FurnitureItem {
   mountY?: number;
   /** Wardrobes: door type for BED-05. Default "sliding" (Costin, 30 Nov 2026). */
   doorType?: "swing" | "sliding";
+  /**
+   * 5.12: drawn OUTSIDE the module footprint (x/z beyond 0–3 m), e.g. the
+   * summer-kitchen grill kept 61 cm from the timber wall and outside the roof
+   * line (B0 §0 #2). Exempt from the interior checks; the room checker skips it.
+   */
+  outside?: boolean;
 }
 
 export interface LayoutPreset {
@@ -58,7 +66,7 @@ export const INTERIOR_MAX = 2.75;
 /** Inward swing of the default 0.9 m south door (x 1.05–1.95, 0.9 m deep). */
 export const DOOR_ZONE = { x0: 1.05, x1: 1.95, z0: 1.85, z1: 2.75 };
 /** Room types without a door (open sides) — DOOR_ZONE does not apply. */
-export const NO_DOOR_TYPES = ["terrace"];
+export const NO_DOOR_TYPES = ["terrace", "gazebo", "summer-kitchen"];
 
 const ROT: Record<Facing, number> = { south: 0, east: Math.PI / 2, north: Math.PI, west: -Math.PI / 2 };
 
@@ -80,6 +88,8 @@ export function modelFrame(item: FurnitureItem): { rotationY: number; modelW: nu
 }
 
 export const ROOM_LAYOUTS: RoomLayouts[] = [
+  // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office
+  ...ANNEX_ROOM_LAYOUTS,
   {
     moduleType: "bedroom",
     presets: [

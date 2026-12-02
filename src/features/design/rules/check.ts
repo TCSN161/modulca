@@ -166,6 +166,7 @@ const CHECKS: { [K in CheckSpec["type"]]: (c: Ctx, s: Extract<CheckSpec, { type:
       const mounted = it.base > 0;
       const tall = !mounted && it.top >= s.tallHeight;
       if (!mounted && !tall && !it.tags.some((t) => t === "wardrobe" || t === "tv")) continue;
+      if (it.tags.includes("partition")) continue; // free-standing divider (5.12 sauna cabin)
       const back = opposite[it.front];
       const face = faceOf(it, back);
       const walls = c.sides.filter((w) => w.axis === face.axis && w.inward === it.front &&
@@ -182,6 +183,17 @@ const CHECKS: { [K in CheckSpec["type"]]: (c: Ctx, s: Extract<CheckSpec, { type:
           }
         }
       }
+    }
+  },
+
+  // 5.12 — every module has a roof; an item placed `outside` is not passed to the checker.
+  notIndoors(c) {
+    for (const it of c.targets) push(c, "block", [it.id], "stands inside the module, under the roof");
+  },
+
+  minCeiling(c, s) {
+    if (c.room.ceiling + 1e-6 < s.height) {
+      push(c, "block", c.targets.map((it) => it.id), `room clear height ${c.room.ceiling} cm`, c.room.ceiling, s.height);
     }
   },
 };

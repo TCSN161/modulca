@@ -16,14 +16,20 @@ export type Dir = "north" | "south" | "east" | "west";
 
 export type RoomType =
   | "bedroom" | "kitchen" | "bathroom" | "living" | "office"
-  | "storage" | "hallway" | "terrace";
+  | "storage" | "hallway" | "terrace"
+  // 5.12 annex room types
+  | "gazebo" | "summer-kitchen" | "sauna" | "workshop" | "garden-office";
 
 /** Tags drive which items a rule looks at (labels are not a contract). */
 export type ItemTag =
   | "bed" | "wardrobe" | "desk" | "seat" | "table" | "sofa" | "tv"
   | "fridge" | "sink" | "counter" | "hob" | "island" | "worktop"
   | "shower" | "basin" | "toilet" | "tub" | "washer" | "dryer" | "boiler"
-  | "grill" | "fixture";
+  | "grill" | "fixture"
+  // 5.12 annexes (B0 / 3.15 model types)
+  | "sauna-heater" | "sauna-bench" | "workbench" | "shelving"
+  /** free-standing room divider (sauna cabin wall): not wall-backed (GEN-13) */
+  | "partition";
 
 export interface Vec2 { x: number; z: number }
 
@@ -88,7 +94,11 @@ export type CheckSpec =
   /** GEN-07: items within `zone` of a window wall, over the window width. */
   | { type: "windowHeight"; zone: number; okTop: number; blockAbove: number }
   /** GEN-13: wall-backed items must have their back on a solid wall segment. */
-  | { type: "wallType"; touch: number; tallHeight: number };
+  | { type: "wallType"; touch: number; tallHeight: number }
+  /** 5.12 ANX-01: the tagged item must not stand inside (= under the roof of) the module. */
+  | { type: "notIndoors" }
+  /** 5.12 ANX-02: the room's clear height must be at least `height` where the tagged item is. */
+  | { type: "minCeiling"; height: number };
 
 export interface LocalText { ro: string; en: string; nl: string }
 

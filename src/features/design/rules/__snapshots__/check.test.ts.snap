@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`24 presets against the A0 rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`35 presets (24 rooms + 11 annex, 5.12) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "bathroom/accessible": [],
   "bathroom/spa": [
@@ -22,6 +22,11 @@ exports[`24 presets against the A0 rules > violation list (snapshot = open quest
     "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
   ],
+  "garden-office/desk-shelf": [],
+  "garden-office/desk-sofa": [],
+  "gazebo/lounge": [],
+  "gazebo/loungers": [],
+  "gazebo/picnic": [],
   "hallway/corridor": [],
   "hallway/entry": [],
   "hallway/gallery": [],
@@ -63,11 +68,17 @@ exports[`24 presets against the A0 rules > violation list (snapshot = open quest
     "GEN-07 block [shelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [shelf] backed onto a window on side 1, not a solid wall",
   ],
+  "sauna/cabin": [],
+  "sauna/lying": [],
   "storage/shelves": [],
   "storage/utility": [],
   "storage/workshop": [],
+  "summer-kitchen/galley": [],
+  "summer-kitchen/line": [],
   "terrace/dining": [],
   "terrace/garden": [],
   "terrace/lounge": [],
+  "workshop/garden-shed": [],
+  "workshop/workbench": [],
 }
 `;

@@ -44,8 +44,8 @@ const cases = ROOM_LAYOUTS.flatMap((r) =>
 );
 
 describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () => {
-  it("has all 24 presets", () => {
-    expect(cases.length).toBe(24);
+  it("has all 35 presets (24 rooms + 11 annex, 5.12)", () => {
+    expect(cases.length).toBe(35);
   });
 
   it.each(cases)("$name: rendered footprint equals the authored footprint", ({ furniture }) => {
@@ -58,7 +58,7 @@ describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () =
 
   it.each(cases)("$name: nothing inside the walls (interior 0.25–2.75 m)", ({ furniture }) => {
     const e = 1e-9;
-    const intrusions = furniture.map(renderedBox)
+    const intrusions = furniture.filter((f) => !f.outside).map(renderedBox)
       .filter((b) => b.x0 < INTERIOR_MIN - e || b.z0 < INTERIOR_MIN - e || b.x1 > INTERIOR_MAX + e || b.z1 > INTERIOR_MAX + e || b.y1 > WALL_HEIGHT)
       .map((b) => `${b.id} (x ${b.x0.toFixed(2)}–${b.x1.toFixed(2)}, z ${b.z0.toFixed(2)}–${b.z1.toFixed(2)})`);
     expect(intrusions).toEqual([]);

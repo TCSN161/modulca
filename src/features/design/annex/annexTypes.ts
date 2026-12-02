@@ -1,0 +1,167 @@
+/**
+ * 5.12 — first product "Anexă / extindere < 20 m²" (Costin, 30 Nov 2026).
+ *
+ * The annex catalogue: the five functions that ship now (room types with
+ * presets in `annexLayouts.ts`, listed in MODULE_TYPES so the palette offers
+ * them) and the stubs that are "coming soon" (hidden from the palette, shown
+ * only as options of the permit-route question).
+ *
+ * Sources: B0 `docs/research/2026-12-02-B0-real-furniture-sources.md` §0–§1
+ * (sizes, sauna cabin, grill outside the roof, garage 2 modules),
+ * R3 `docs/research/2026-11-30-R3-annex-permits.md` §2 (permit matrix),
+ * R7 `docs/research/2026-11-30-R7-module-build-ups.md` §4/§11 (tiers, low module).
+ * No prices here: they are decided privately (repo is public).
+ */
+import type { LocalText } from "../rules/types";
+
+/** Annex function as the permit route sees it (R3 §2 rows). */
+export type AnnexKind =
+  | "terrace-pergola"
+  | "gazebo"
+  | "summer-kitchen"
+  | "sauna"
+  | "shed-workshop"
+  | "garden-office"
+  | "bathroom"
+  | "technical"
+  | "garage"
+  | "gym"
+  | "other";
+
+export interface AnnexType {
+  /** Annex function id (permit question value). */
+  kind: AnnexKind;
+  /** Room type id used by the configurator (MODULE_TYPES / layouts), when it has one. */
+  roomType?: string;
+  label: LocalText;
+  /** active = presets ship now; soon = stub, hidden from the palette. */
+  status: "active" | "soon";
+  /** R7 §11 thermal tier(s). */
+  tier: string;
+  /** Can it use the low ≤ 2.5 m module (about 1.90 m clear inside)? */
+  lowModuleOk: boolean;
+  /** Why it is a stub / what limits it (B0 findings). */
+  note?: LocalText;
+}
+
+export const ANNEX_TYPES: AnnexType[] = [
+  {
+    kind: "gazebo", roomType: "gazebo", status: "active", tier: "T1", lowModuleOk: true,
+    label: { ro: "Foișor / terasă acoperită", en: "Gazebo / covered terrace", nl: "Prieel / overdekt terras" },
+  },
+  {
+    kind: "summer-kitchen", roomType: "summer-kitchen", status: "active", tier: "T1–T2", lowModuleOk: true,
+    label: { ro: "Bucătărie de vară", en: "Summer kitchen", nl: "Zomerkeuken" },
+    note: {
+      ro: "Grătarul stă în afara acoperișului, la cel puțin 61 cm de materiale combustibile (B0).",
+      en: "The grill stands outside the roof line, at least 61 cm from combustibles (B0).",
+      nl: "De barbecue staat buiten de dakrand, minstens 61 cm van brandbare materialen (B0).",
+    },
+  },
+  {
+    kind: "sauna", roomType: "sauna", status: "active", tier: "T3", lowModuleOk: false,
+    label: { ro: "Saună", en: "Sauna", nl: "Sauna" },
+    note: {
+      ro: "Cabină compartimentată în modul (~7–8 m³) pentru un încălzitor de 6 kW; camera ≥ 2,0 m înălțime, deci nu în modulul jos.",
+      en: "A partitioned cabin inside the module (~7–8 m³) for a 6 kW heater; room ≥ 2.0 m high, so not in the low module.",
+      nl: "Een afgescheiden cabine in de module (~7–8 m³) voor een kachel van 6 kW; ruimte ≥ 2,0 m hoog, dus niet in de lage module.",
+    },
+  },
+  {
+    kind: "shed-workshop", roomType: "workshop", status: "active", tier: "T1–T2", lowModuleOk: true,
+    label: { ro: "Magazie / atelier", en: "Shed / workshop", nl: "Schuur / werkplaats" },
+  },
+  {
+    kind: "garden-office", roomType: "garden-office", status: "active", tier: "T3–T4", lowModuleOk: false,
+    label: { ro: "Birou de grădină", en: "Garden office", nl: "Tuinkantoor" },
+    note: {
+      ro: "Pentru lucru zilnic recomandăm modulul standard (înălțime confortabilă).",
+      en: "For daily work we recommend the standard module (comfortable height).",
+      nl: "Voor dagelijks werk raden we de standaardmodule aan (comfortabele hoogte).",
+    },
+  },
+  // Coming soon (stubs). The terrace/pergola and "other" rows exist only for the permit question.
+  {
+    kind: "bathroom", status: "soon", tier: "T3", lowModuleOk: false,
+    label: { ro: "Baie", en: "Bathroom", nl: "Badkamer" },
+  },
+  {
+    kind: "technical", status: "soon", tier: "T2–T3", lowModuleOk: true,
+    label: { ro: "Spațiu tehnic", en: "Technical room", nl: "Technische ruimte" },
+  },
+  {
+    kind: "garage", status: "soon", tier: "T1–T2", lowModuleOk: false,
+    label: { ro: "Garaj", en: "Garage", nl: "Garage" },
+    note: {
+      ro: "O mașină are nevoie de 2 module în lățime (interior 2,4 m nu ajunge pentru deschiderea ușii).",
+      en: "A car needs 2 modules in width (a 2.4 m interior leaves no room to open the door).",
+      nl: "Een auto heeft 2 modules in de breedte nodig (2,4 m binnen laat geen ruimte om de deur te openen).",
+    },
+  },
+  {
+    kind: "gym", status: "soon", tier: "T3", lowModuleOk: false,
+    label: { ro: "Sală de sport privată", en: "Private gym", nl: "Privé-fitnessruimte" },
+    note: {
+      ro: "Aparatul de vâslit (274 cm în uz) și haltera nu încap drept într-un modul: 2 module.",
+      en: "A rowing machine (274 cm in use) and a barbell do not fit straight in one module: 2 modules.",
+      nl: "Een roeimachine (274 cm in gebruik) en een halter passen niet recht in één module: 2 modules.",
+    },
+  },
+  {
+    kind: "terrace-pergola", status: "active", tier: "T1", lowModuleOk: true,
+    label: { ro: "Terasă / pergolă demontabilă", en: "Demountable terrace / pergola", nl: "Demonteerbaar terras / pergola" },
+  },
+  {
+    kind: "other", status: "active", tier: "—", lowModuleOk: true,
+    label: { ro: "Altă anexă", en: "Other annex", nl: "Ander bijgebouw" },
+  },
+];
+
+export const SOON_TEXT: LocalText = { ro: "în curând", en: "coming soon", nl: "binnenkort" };
+
+/** Room types (configurator) that are annexes. */
+export const ANNEX_ROOM_TYPES = ANNEX_TYPES.filter((a) => a.roomType).map((a) => a.roomType as string);
+
+export function annexKindForRoomType(roomType: string): AnnexKind | undefined {
+  return ANNEX_TYPES.find((a) => a.roomType === roomType)?.kind;
+}
+
+export function annexType(kind: AnnexKind): AnnexType | undefined {
+  return ANNEX_TYPES.find((a) => a.kind === kind);
+}
+
+/**
+ * Smart-default exterior walls for annex room types (store.ts
+ * computeWallConfigs). Sides not listed keep "solid". Chosen so the presets
+ * in annexLayouts.ts fit (needsSolidWall) and B0 holds:
+ * gazebo = open on every exterior side (like the terrace);
+ * summer kitchen = open front (south), counters on solid N/E/W walls;
+ * sauna, workshop = door south, solid elsewhere (no window by default);
+ * garden office = door south, windows east + west, desk on the solid north wall.
+ */
+export type ExteriorWall = "door" | "window" | "none";
+export const ANNEX_DEFAULT_WALLS: Record<string, "open" | Partial<Record<"north" | "south" | "east" | "west", ExteriorWall>>> = {
+  gazebo: "open",
+  "summer-kitchen": { south: "none" },
+  sauna: { south: "door" },
+  workshop: { south: "door" },
+  "garden-office": { south: "door", east: "window", west: "window" },
+};
+
+/**
+ * Furniture labels → the B0 / 3.15 model type that will replace the
+ * placeholder (session 3.15 owns furnitureVariants.ts and public/models/real/).
+ * Until a GLB lands, furniturePlaceholders.ts draws a sized primitive.
+ */
+export const ANNEX_LABEL_TAGS: Record<string, string> = {
+  "sauna bench": "sauna-bench",
+  "sauna heater": "sauna-heater",
+  "kitchen counter": "kitchen-counter",
+  "sink cabinet": "kitchen-counter",
+  "gas grill": "grill",
+  workbench: "workbench",
+  "steel shelving": "shelving",
+  "wood shelving": "shelving",
+  "office desk": "desk",
+  "office chair": "office-chair",
+};

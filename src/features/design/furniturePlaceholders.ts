@@ -45,6 +45,23 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "shoe bench": "shoe bench with shelf",
   "sun lounger": "sun lounger",
   "bbq grill": "BBQ grill",
+  // 5.12 annexes (B0 §1 sizes; 3.15 models them → tags in annex/annexTypes.ts ANNEX_LABEL_TAGS)
+  "kitchen counter": "outdoor counter base unit 80 × 60 × 90 (kitchen-counter)",
+  "sink cabinet": "sink base unit 80 × 60 × 90 (kitchen-counter)",
+  "under-counter fridge": "under-counter fridge 55 × 58 × 85",
+  "prep table": "prep table 120 × 60 × 90",
+  "gas grill": "3-burner gas grill 126 × 61 × 116, outside the roof line (grill)",
+  "sauna bench": "sauna bench module, 40 / 50 / 60 deep (sauna-bench)",
+  "sauna heater": "electric sauna heater 6 kW, 48 × 31 × 54, wall-hung (sauna-heater)",
+  "sauna partition": "sauna cabin wall, timber lining, 210 high",
+  "changing bench": "changing-room bench 40 deep",
+  workbench: "workbench with drawers 120 × 60 × 84 (workbench; was table.glb)",
+  "steel shelving": "steel shelving unit 85 × 55 × 190 (shelving)",
+  "wood shelving": "wood shelving unit 89 × 50 × 179 (shelving)",
+  "tool cabinet": "tool cabinet on wheels 70 × 45 × 90",
+  "lawn mower": "lawn mower storage bay 60 × 160 × 110",
+  "drawer unit": "drawer unit 42 × 55 × 57",
+  "garden bench": "garden bench, seat 45",
 };
 
 export function isPlaceholderLabel(label: string): boolean {

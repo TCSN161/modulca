@@ -7,6 +7,8 @@ import type { GridCell } from "@/features/land/store";
 import { getPresetsForType } from "./layouts";
 import { useQuizStore } from "@/features/quiz/store";
 import { toPersistedRender } from "./renderStorage";
+import { ANNEX_DEFAULT_WALLS } from "./annex/annexTypes";
+import type { HeightVariant } from "./annex/moduleHeight";
 
 /**
  * Bump this when the localStorage schema changes.
@@ -148,6 +150,11 @@ export interface ModuleConfig {
   wallConfigs: WallConfigs;
   /** Per-side wall thickness (cm). Auto-populated from wall types if missing. */
   wallThicknessConfigs?: WallThicknessConfigs;
+  /**
+   * 5.12: "low" = ≤ 2.5 m total, flat roof (annex no-formalities route,
+   * CATUC art. 299 (2) c)). Missing = "standard" (saved projects unchanged).
+   */
+  heightVariant?: HeightVariant;
 }
 
 /** Get the furniture overrides for the module's current layout preset. */
@@ -368,9 +375,22 @@ function computeWallConfigs(
   // Terrace: open walls (none)
   const isOpenType = moduleType === "terrace";
 
-  if (isOpenType) {
-    // Terrace: exterior walls become "none" (open)
+  // 5.12 annex room types: fixed defaults (annex/annexTypes.ts ANNEX_DEFAULT_WALLS)
+  const annex = ANNEX_DEFAULT_WALLS[moduleType || ""];
+
+  if (isOpenType || annex === "open") {
+    // Terrace / gazebo: exterior walls become "none" (open)
     for (const s of exteriorSides) cfg[s] = "none";
+    return cfg;
+  }
+  if (annex) {
+    for (const s of exteriorSides) cfg[s] = annex[s] ?? "solid";
+    // the default door side is shared with a neighbour → door on another exterior wall
+    const wantsDoor = Object.values(annex).includes("door");
+    if (wantsDoor && !sides.some((s) => cfg[s] === "door")) {
+      const s = (["south", "east", "west", "north"] as WallSide[]).find((d) => cfg[d] === "solid");
+      if (s) cfg[s] = "door";
+    }
     return cfg;
   }
 
