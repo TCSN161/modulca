@@ -1,6 +1,8 @@
 "use client";
 
 import { getSupabase, isDemoMode } from "@/shared/lib/supabase";
+// Store-free module (no design-store import): Storage helpers for project renders
+import { removeProjectRenderFolder } from "@/features/design/renderStorage";
 
 /**
  * Project persistence service.
@@ -373,7 +375,11 @@ export async function deleteProject(userId: string, projectId: string): Promise<
       .delete()
       .eq("id", projectId)
       .eq("user_id", userId);
-    if (!hardResult.error) return { ok: true, value: true };
+    if (!hardResult.error) {
+      // 5.11: the row is gone for good, so its renders in Storage go too (best effort)
+      await removeProjectRenderFolder(sb, userId, projectId);
+      return { ok: true, value: true };
+    }
     console.warn("[projectService] hard-delete error:", hardResult.error.message);
     return { ok: false, error: { code: "SUPABASE_ERROR", message: hardResult.error.message } };
   }

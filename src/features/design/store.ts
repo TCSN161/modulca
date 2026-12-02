@@ -6,6 +6,7 @@ import { MODULE_TYPES, FINISH_LEVELS, SHARED_WALL_DISCOUNT, DESIGN_FEE_PERCENTAG
 import type { GridCell } from "@/features/land/store";
 import { getPresetsForType } from "./layouts";
 import { useQuizStore } from "@/features/quiz/store";
+import { toPersistedRender } from "./renderStorage";
 
 /**
  * Bump this when the localStorage schema changes.
@@ -35,8 +36,15 @@ export interface MoodboardPin {
 
 export interface SavedRender {
   id: string;
-  /** JPEG data URI (≤1024 px, see renderPersistence.ts) or an http(s) URL */
+  /**
+   * JPEG data URI (≤1024 px, see renderPersistence.ts), an http(s) URL, or ""
+   * when the image is in Storage and not signed yet (renderStorage.ts).
+   */
   imageUrl: string;
+  /** Object path in the private `project-renders` bucket (migration 015) */
+  storagePath?: string;
+  /** In memory only: expiry (ms epoch) of a signed `imageUrl` */
+  urlExpiresAt?: number;
   label: string;
   /** Engine that produced the image (server `X-AI-Engine`) */
   engine: string;
@@ -583,7 +591,8 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
 
   saveToLocalStorage: () => {
     const { modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders, moduleFixtures } = get();
-    const data = { _v: STORE_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders, moduleFixtures };
+    // Renders kept in Storage are written as paths only (session 5.11)
+    const data = { _v: STORE_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders: savedRenders.map(toPersistedRender), moduleFixtures };
     try {
       localStorage.setItem("modulca-design", JSON.stringify(data));
     } catch {

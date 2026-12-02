@@ -15,10 +15,10 @@
  * stored renders is capped by the tier's `savedRenders` limit (unlimited → 40)
  * so the project row stays small.
  *
- * Why data URIs and not Storage URLs: client uploads to a Storage bucket need a
- * new bucket + RLS migration (shared infra, Chat 3 / MAIN). JPEG keeps the PDF
- * and the presentation working offline and in demo mode. Moving the bytes to
- * Storage later only changes `imageUrl`; readers already accept http URLs.
+ * Session 5.11: for signed-in cloud projects the JPEG now goes to the private
+ * Storage bucket `project-renders` (migration 015) and the row keeps only
+ * `storagePath` (see renderStorage.ts / renderSync.ts). Demo mode, or Storage
+ * not set up yet, keeps the inline JPEG data URI as before.
  */
 
 import { useDesignStore, type SavedRender } from "./store";
@@ -26,6 +26,9 @@ import { saveActiveProject, getActiveProject } from "./projectSnapshot";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
 import { toJpegDataUrl } from "./components/render/renderImage";
+import { uploadRenderImage } from "./renderSync";
+
+export { deleteSavedRender } from "./renderSync";
 
 /** Hard cap for "unlimited" tiers: 40 × ~150 KB ≈ 6 MB of JSONB at most. */
 export const UNLIMITED_RENDER_CAP = 40;
@@ -59,12 +62,19 @@ export async function persistSavedRender(
     return { ok: false, reason: "error", message: err instanceof Error ? err.message : String(err) };
   }
 
+  const { isAuthenticated, userId } = useAuthStore.getState();
+  const cloud = isAuthenticated && !!userId && !!projectId && projectId !== "demo";
+
+  // 5.11: signed-in projects keep the bytes in Storage, the row keeps the path.
+  // Falls back to the inline data URI when Storage can't be used.
+  let stored: SavedRender = { ...render, imageUrl };
+  if (cloud) stored = await uploadRenderImage(stored, userId as string, projectId);
+
   const design = useDesignStore.getState();
-  design.addSavedRender({ ...render, imageUrl });
+  design.addSavedRender(stored);
   design.saveToLocalStorage();
 
-  const { isAuthenticated, userId } = useAuthStore.getState();
-  if (!isAuthenticated || !userId || !projectId || projectId === "demo") {
+  if (!cloud || !userId) {
     return { ok: true, cloud: false };
   }
   const result = await saveActiveProject(userId, getActiveProject().name ?? "Untitled Project", projectId);

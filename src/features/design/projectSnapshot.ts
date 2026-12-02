@@ -19,6 +19,8 @@ import {
   hasPendingSelectedProducts,
   clearPendingSelectedProducts,
 } from "./productSelection";
+import { toPersistedRender } from "./renderStorage";
+import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
 import { landToProjectData, landFromProjectData } from "@/features/land/persistence";
 import {
@@ -40,7 +42,8 @@ export function getProjectSnapshot(): ProjectDesignData {
     styleDescription: d.styleDescription,
     stylePhoto: d.stylePhoto,
     moodboardPins: d.moodboardPins,
-    savedRenders: d.savedRenders,
+    // Stored renders go out as { storagePath, meta } with no image bytes (5.11)
+    savedRenders: d.savedRenders.map(toPersistedRender),
     moduleFixtures: d.moduleFixtures as Record<string, unknown>,
     ...landToProjectData(useLandStore.getState().getSnapshot()),
     selectedProducts: getSelectedProducts(),
@@ -104,8 +107,17 @@ export async function saveActiveProject(
   id?: string,
 ): Promise<ProjectResult<ProjectRecord>> {
   const startedAt = Date.now();
+  const targetId = id ?? getActiveProject().id;
+  // Lazy migration (5.11): old inline renders move to Storage before the row is written.
+  if (isCloudProjectId(targetId)) {
+    try {
+      await migrateInlineRenders(userId, targetId);
+    } catch {
+      /* best effort: the row keeps the inline image */
+    }
+  }
   const result = await saveProject(userId, {
-    id: id ?? getActiveProject().id,
+    id: targetId,
     name,
     data: getProjectSnapshot(),
   });
