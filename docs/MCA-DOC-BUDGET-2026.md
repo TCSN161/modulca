@@ -32,7 +32,7 @@ Legendă: ✅ cifră din documente · 🟡 estimare · ❓ **necunoscut, de conf
 | AI Horde, Pollinations | €0 | ✅ | |
 | OpenAI (randări de test + consultant Premium) | **$0,02** (org „Personal”, 7 cereri) | ✅ console 27 nov | ✅ limita lunară coborâtă de la $100 la **$5, hard limit** (Costin OK, 27 nov; alerte la $4 / $5). Auto-reload activ: sub $5 reîncarcă la $10, max $10/lună. Cheia de pe prod poate fi în alt cont (0 imagini în org „Personal”, deși bake-off-ul a randat cu OpenAI) → de verificat |
 | Anthropic API (consultant Architect/Constructor) | **$0,46 în ultimele 30 de zile** (Sonnet 5.5), sold preplătit $4,55 | ✅ console 27 nov | Cu prompt caching; puțini utilizatori până la beta. Reîncărcarea automată: neverificată |
-| Leonardo | prepaid (3.114 tokeni pe 26 nov; ~160 pierduți prin ST34, 60 în bake-off) | ✅ sold, ❓ cât s-a plătit inițial | €0 nou; ≈ 240 randări Depth rămase |
+| Leonardo | prepaid (3.114 tokeni pe 26 nov; ~160 pierduți prin ST34, 60 în bake-off; **2.676 pe 2 dec** după testul live 3.14) | ✅ sold, ❓ cât s-a plătit inițial | €0 nou; ≈ 214 randări Depth până la pragul de 100 tokeni |
 | Stability | prepaid, 25 credite | ✅ sold | €0 nou; ≈ 8 randări Structure |
 | WaveSpeed | prepaid $1 | ✅ sold | |
 | DeepSeek | $0 sold (nu s-a reîncărcat, decizia 26 nov) | ✅ | traducerile le face Claude |
@@ -43,7 +43,7 @@ Legendă: ✅ cifră din documente · 🟡 estimare · ❓ **necunoscut, de conf
 | Lună | Fix | Variabil | Total | Față de €50 |
 |---|---|---|---|---|
 | **Nov 2026** (real, parțial) | €40 | < €1 + API consultant ❓ | **≈ €41** | 🟢 sub |
-| **Dec 2026** (prognoză, beta 15 dec) | €40 | €1–5 consultant + **€0–10 decizia motoare** | €41–55 | 🟡 la limită dacă luăm €10 pe motoare |
+| **Dec 2026** (prognoză, beta 15 dec) | €40 | €1–5 consultant + **€0 motoare** (decis 2 dec: (e)+(a)) | €41–45 | 🟢 sub |
 | **Ian 2027** (prognoză, pre-lansare) | €40 + Vercel Pro €18,5 = €58,5 | €5–15 | €64–74 | 🔴 peste — Vercel Pro din primele abonamente, sau renunțăm la ChatGPT Plus |
 
 ## 4. Ce propune MAIN (decide Costin)
@@ -51,7 +51,7 @@ Legendă: ✅ cifră din documente · 🟡 estimare · ❓ **necunoscut, de conf
 1. **Renunți la ChatGPT Plus** (€20) → fix €18, loc în plafon pentru motoare și Vercel Pro. Claude face tot ce făcea „a doua opinie”.
 1b. **Supabase rămâne Free** (✅ aprobat de Costin, 27 nov) până la ~400 utilizatori **sau ~400 MB în bază**; spațiul se notează în fiecare închidere de vineri (tabelul §6). Riscuri de urmărit: pauza după 7 zile fără trafic (în beta nu ar trebui să apară) și lipsa backup-ului zilnic → MAIN face un export manual al bazei înainte de 15 dec (pre-flight).
 2. **Verifici Sentry**: dacă e „Team” plătit, treci pe Developer (free) până la lansare.
-3. **Decizia €10 pe motoare** (termen 10 dec): întâi Leonardo Depth din creditul deja plătit (€0 nou), apoi Replicate doar dacă testul 2 arată randări nefidele. Cu (1) făcut, €10 încap în plafon.
+3. ✅ **Decizia €10 pe motoare: DECIS 2 dec = (e) + (a), €0 nou.** (e) Leonardo + Depth ControlNet din tokenii deja plătiți, legat ca rezervă 2 la randarea 3D (`cloudflare-klein` → `ai-horde` depth → `leonardo-depth`, sesiunea 3.14); prag: se oprește singur sub 100 de tokeni rămași + max 60 randări/lună. (a) Rămânem pe motoarele gratuite. Fără Replicate/Stability noi, fără reîncărcare Leonardo. Upscale: doar cotă, fără gate de plan, în beta.
 4. **Vercel Pro** intră în bugetul din ianuarie, plătit din primele abonamente (plan de afaceri v0: plafonul rămâne €50 în dec–ian).
 5. **Planul Claude**: dacă rămâne Pro, păstrăm max 2 sesiuni deodată; Max nu încape în plafon fără venit.
 

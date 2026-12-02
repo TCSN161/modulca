@@ -73,8 +73,9 @@ export const FALLBACK_ORDER = [
  *   1. structure-preserving engines: klein (free), then the structure-control
  *      engines replicate-depth/-canny + stability-structure, then fal/wavespeed
  *      — the paid ones only when funded (route + creditManager skip the rest),
- *   2. ai-horde img2img (free, keeps geometry),
- *   3. FREE text2img last resort (cloudflare, pollinations).
+ *   2. ai-horde img2img (free, ControlNet depth, keeps geometry),
+ *   3. leonardo-depth (3.14): prepaid Leonardo tokens, Depth ControlNet,
+ *   4. FREE text2img last resort (cloudflare, pollinations).
  * Paid text2img engines (leonardo, openai, …) ignore the 3D capture, so they
  * are NOT here: before this fix a klein outage sent Costin's 3D render to
  * Leonardo, which spent paid credit and threw away the 3D view. They are only
@@ -88,7 +89,8 @@ export const IMG2IMG_FALLBACK = [
   "replicate-canny",     // ≈$0.025, FLUX canny: outlines + openings
   "stability-structure", // ≈$0.05, Control Structure (constructor band today)
   "fal", "wavespeed",    // reference-image edit, paid (funded only)
-  "ai-horde",         // free img2img (weak, but keeps geometry)
+  "ai-horde",         // fallback 1: free img2img, ControlNet depth (keeps the camera)
+  "leonardo-depth",   // fallback 2: prepaid tokens only, Depth ControlNet (3.14)
   "cloudflare",       // free text2img — loses the 3D view, last resort
   "pollinations",     // free text2img — loses the 3D view, last resort
 ] as const;
@@ -102,7 +104,11 @@ export const IMG2IMG_PAID_TEXT2IMG = [
 /** img2img for guest_free / free (beta) — €0 only, geometry-preserving first. */
 export const IMG2IMG_FREE = [
   "cloudflare-klein", // FLUX.2 klein reference-image edit (keeps the 3D view)
-  "ai-horde",         // SD img2img, weak but keeps geometry
+  "ai-horde",         // fallback 1: SD + ControlNet depth, keeps geometry
+  // fallback 2 (3.14, Costin 2 Dec "(e)+(a)"): Leonardo Vision XL + Depth
+  // ControlNet. Not €0 per call but NO new money: it only spends tokens already
+  // prepaid, behind a balance floor + monthly cap (engines/leonardoBudget.ts).
+  "leonardo-depth",
   "cloudflare",       // text2img fallback
   "pollinations",     // text2img fallback
 ] as const;

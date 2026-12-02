@@ -1,7 +1,7 @@
 # ModulCA AI Provider Accounts
 
 > Living document. Update whenever adding/testing a new provider.
-> Last updated: 2026-04-11
+> Last updated: 2026-12-02 (3.14: Leonardo Depth = fallback 2 of the 3D render chain, prepaid tokens only)
 
 ## Active Providers (integrated in codebase)
 
@@ -11,7 +11,7 @@
 | 2 | **AI Horde** | https://stablehorde.net/register | Unlimited (community GPUs) | _Anonymous key: 0000000000_ | Active | $0.00 |
 | 3 | **Stability AI** | https://platform.stability.ai | 25 free credits (~5-12 images) | `STABILITY_API_KEY` | Active | $0.04-0.065 |
 | 4 | **Together.ai** | https://api.together.xyz/signin | Free unlimited 3 months (FLUX schnell) | `TOGETHER_API_KEY` | Active | $0.00 (schnell) / $0.04 (kontext) |
-| 5 | **Leonardo.ai** | https://app.leonardo.ai/api-access | 150 tokens/day web, $5 API credits | `LEONARDO_API_KEY` | Configured, key empty | $0.03 |
+| 5 | **Leonardo.ai** | https://app.leonardo.ai/api-access | 150 tokens/day web, $5 API credits | `LEONARDO_API_KEY` | Active, **prepaid tokens only** (2,676 on 2 Dec; no top-up). `leonardo-depth` = 3D fallback 2 | 12 tokens/3D render (Depth); text2img ≈ $0.03 |
 
 ## Priority Accounts to Create (for testing & production)
 
@@ -57,6 +57,29 @@
 ## Provider Comparison by Use Case
 
 ### img2img (3D screenshot -> photorealistic render)
+
+**Production chain (decision 2 Dec 2026, "(e) + (a)": no new money):**
+
+| Order | Engine id | Cost | Notes |
+|---|---|---|---|
+| default | `cloudflare-klein` (FLUX.2 klein 4B) | €0 (CF 10k neurons/day) | keeps the 3D view, 4–7 s |
+| paid tiers only, funded only | `replicate-depth` / `replicate-canny` / `stability-structure` / `fal` / `wavespeed` | paid | OFF today (no balance): skipped silently |
+| fallback 1 | `ai-horde` + ControlNet depth | €0 | slow (min), 576 px; censored outputs rejected |
+| **fallback 2** | **`leonardo-depth`** (Vision XL + Depth ControlNet, preprocessor 20) | **12 prepaid tokens** | all tiers incl. free/guest; costUsd logged as 0 (no new money) |
+| last resort | `cloudflare`, `pollinations` (text2img) | €0 | loses the 3D view |
+
+Leonardo guard (`engines/leonardoBudget.ts`), shared by `leonardo` and `leonardo-depth`:
+- balance from `GET /me` (`apiPaidTokens + apiSubscriptionTokens`), cached 10 min; unknown balance = not used (fail closed);
+- stops when fewer than `LEONARDO_MIN_TOKENS` (default **100**) would remain after the render;
+- `leonardo-depth`: max `LEONARDO_DEPTH_MONTHLY_CAP` (default **60**) renders / UTC month / server instance, plus a daily limit of 40 in creditManager;
+- 401/402/403 parks Leonardo for 30 min; every call logs `[leonardo-tokens] engine=… tokens=… left≈…` (Vercel logs);
+- the code never calls a billing/top-up/plan endpoint; the init image and the generation are deleted on Leonardo after each 3D render.
+- kill switch: `ENGINE_LEONARDO_DEPTH_DISABLED=1` (or `AI_ENGINES_DISABLED=leonardo-depth`).
+
+Upscale (`/api/ai-render/upscale`, Prodia): **quota only** (1 render unit), no plan gate, in beta (decision 2 Dec).
+
+Older price comparison:
+
 | Provider | Model | Cost | Quality | Speed |
 |----------|-------|------|---------|-------|
 | Stability AI | Control/Structure | $0.065 | High | Medium |

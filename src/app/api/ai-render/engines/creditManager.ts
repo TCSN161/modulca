@@ -174,6 +174,9 @@ const ENGINE_LIMITS: Record<string, EngineLimitConfig> = {
   deepinfra: { totalBudgetUsd: 1.0, dailyLimit: -1 },
   replicate: { totalBudgetUsd: 1.0, dailyLimit: -1 },
   leonardo: { totalBudgetUsd: 1.0, dailyLimit: -1 },
+  // 3.14: prepaid tokens only (costUsd 0). Real limits = balance floor +
+  // monthly cap in leonardoBudget.ts; this daily cap is per instance.
+  "leonardo-depth": { totalBudgetUsd: -1, dailyLimit: 40 },
   blackforest: { totalBudgetUsd: 1.0, dailyLimit: -1 },
   stability: { totalBudgetUsd: 1.0, dailyLimit: -1 },
   openai: { totalBudgetUsd: 5.0, dailyLimit: -1 },

@@ -84,6 +84,14 @@ describe("BUG-ST34 — img2img chain order", () => {
       for (const id of PAID_T2I) expect(c).not.toContain(id);
     });
   }
+  it("3.14: leonardo-depth is fallback 2 (after ai-horde, before text2img) on every tier", () => {
+    for (const tier of [...LADDER, "unknown"]) {
+      const c = getFallbackChain(tier, true);
+      expect(c.indexOf("leonardo-depth"), tier).toBe(c.indexOf("ai-horde") + 1);
+      expect(c.indexOf("leonardo-depth")).toBeLessThan(c.indexOf("cloudflare"));
+    }
+    expect(getFallbackChain("free", false)).not.toContain("leonardo-depth"); // img2img only
+  });
   it("allowPaidText2img appends paid text2img AFTER the free engines", () => {
     const c = getFallbackChain("architect", true, { allowPaidText2img: true });
     expect(c).toContain("leonardo");

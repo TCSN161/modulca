@@ -1,6 +1,7 @@
 import type { AiRenderEngine, AiRenderResult, AiRenderRequest } from "./types";
 
 import { devLog } from "@/shared/lib/devLog";
+import { recordLeonardoSpend, isUnfundedStatus, parkLeonardo } from "./leonardoBudget";
 /**
  * Leonardo.ai — Creative Engine API
  *
@@ -64,6 +65,7 @@ async function generateImage(
   });
 
   if (!genResponse.ok) {
+    if (isUnfundedStatus(genResponse.status)) parkLeonardo();
     const errText = await genResponse.text().catch(() => "");
     console.error(
       `[leonardo] Generation submit error: ${genResponse.status}`,
@@ -79,6 +81,8 @@ async function generateImage(
     console.error("[leonardo] No generationId in response");
     return null;
   }
+  // Prepaid token guard (3.14): count the tokens this job costs.
+  recordLeonardoSpend("leonardo", genData?.sdGenerationJob?.apiCreditCost);
 
   devLog(`[leonardo] Job submitted: ${generationId}, polling...`);
 

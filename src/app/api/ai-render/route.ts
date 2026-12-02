@@ -32,6 +32,8 @@ import { logRender } from "./engines/renderLogger";
 import { makeCacheKey, getCachedRender, cacheResult } from "./engines/renderCache";
 import { getFallbackChain } from "./engines/chains";
 import { STRUCTURE_ENGINE_ENTRIES, type EngineEntry } from "./engines/structureRegistry";
+import { LEONARDO_DEPTH_ENTRY } from "./engines/leonardoDepth";
+import { isLeonardoBalanceOk } from "./engines/leonardoBudget";
 
 /**
  * Must be force-dynamic so Vercel runs this as a serverless function
@@ -60,6 +62,8 @@ export const dynamic = "force-dynamic";
 const ENGINES: Record<string, EngineEntry> = {
   /* ── Structure control (paid, OFF until funded — engines/structureFunding.ts) ── */
   ...STRUCTURE_ENGINE_ENTRIES,
+  /* ── 3D fallback 2: prepaid Leonardo tokens only (3.14, engines/leonardoBudget.ts) ── */
+  "leonardo-depth": LEONARDO_DEPTH_ENTRY,
 
   /* ── Free engines (guest_free + free tier) ── */
   pollinations: {
@@ -122,6 +126,8 @@ const ENGINES: Record<string, EngineEntry> = {
     fn: leonardoEngine,
     info: { id: "leonardo", label: "Leonardo.ai", description: "Photorealistic with alchemy. 150 free/day.", speed: "medium" },
     estimatedCostUsd: 0.03,
+    // Same prepaid balance as leonardo-depth: keep ≥ LEONARDO_MIN_TOKENS (3.14).
+    available: () => isLeonardoBalanceOk("leonardo"),
   },
   replicate: {
     fn: replicateEngine,
