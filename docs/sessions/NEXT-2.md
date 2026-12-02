@@ -34,6 +34,10 @@ Finish:
 - Write the next prompt into `docs/sessions/NEXT-2.md`. Candidates: separate `catuc-clarificari-2026.new.md` chapter (spec §1); F8–F10; RO blog `casa-modulara-romania` rewrite (after review).
 - Do not start any other session.
 
+## Context carried over from 2.16 (Neufert page refs, 2026-12-03)
+- `docs/research/2026-12-02-R1b-neufert-page-refs.md`: R1's 60 rules and rules.ts mapped to Neufert 4th ed. printed pages (19 found, 20 close, 21 not found), annex figures, and "For Chat 5" rule updates (KIT-01 120, BTH-01 75, OFF-02 100, new SAU/GAR/SHP rules). rules.ts not edited.
+- Private TOC of the book (chapter -> pages) is in the private folder's Neufert `_INDEX.md`. Printed page = PDF page - 13.
+
 ## Context carried over from 2.05 (F4 + F6, 2026-11-27)
 - F4 `06-regulations/RO/urban-planning-pug-puz.new.md` (id `ro-urban-planning`, proOnly kept `true` like the live file) and F6 `17-guides/building-permit-romania.new.md` (id `building-permit-romania`) are written and self-checked. F4 cites 30 CATUC articles, F6 29 (+ Cod fiscal 474/476); 0 missing.
 - No fact changed vs F2/F3; `catucFacts.ts` not touched. New verified facts in F6: art. 143(4)–(6) (0.1% state control contribution, half for notification, paid at the start notice) and art. 352(1)–(3) (0.5% ISC contribution, 50% at start, balance by acceptance). The old guide's "CSC 0.5%" is dropped (not in CATUC).
