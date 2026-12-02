@@ -34,6 +34,7 @@ import { getFallbackChain } from "./engines/chains";
 import { STRUCTURE_ENGINE_ENTRIES, type EngineEntry } from "./engines/structureRegistry";
 import { LEONARDO_DEPTH_ENTRY } from "./engines/leonardoDepth";
 import { isLeonardoBalanceOk } from "./engines/leonardoBudget";
+import { isE2EMockRenders, e2eMockResponse } from "./engines/e2eMock";
 
 /**
  * Must be force-dynamic so Vercel runs this as a serverless function
@@ -391,6 +392,8 @@ async function finishRender(res: Response, st: Awaited<ReturnType<typeof startRe
 /* ------------------------------------------------------------------ */
 
 export async function GET(req: NextRequest) {
+  // 8.03: E2E mock (no engine, no quota) — off unless E2E_MOCK_RENDERS=1, never on Vercel prod by default.
+  if (isE2EMockRenders()) return e2eMockResponse("text2img");
   try {
     const { searchParams } = req.nextUrl;
     const prompt = searchParams.get("prompt") || "modern interior design";
@@ -441,6 +444,9 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    // 8.03: E2E mock (no engine, no quota) — off unless E2E_MOCK_RENDERS=1, never on Vercel prod by default.
+    if (isE2EMockRenders()) return e2eMockResponse(body.baseImage ? "img2img" : "text2img");
 
     const {
       prompt = "modern interior design",
