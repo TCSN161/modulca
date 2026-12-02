@@ -17,6 +17,7 @@ vi.mock("@/features/auth/projectService", () => ({
   listProjectsSettled: vi.fn().mockResolvedValue([]),
   saveProject: vi.fn(),
 }));
+vi.mock("next-intl", () => ({ useLocale: () => "en" }));
 vi.mock("@/shared/hooks/useProjectId", () => ({ useProjectId: () => "p1" }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),

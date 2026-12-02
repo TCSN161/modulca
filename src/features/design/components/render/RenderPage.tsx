@@ -21,6 +21,7 @@ import { authHeaders } from "@/shared/lib/authHeaders";
 import RenderGallery from "./RenderGallery";
 import RenderInputModeSelector from "./RenderInputModeSelector";
 import RenderEngineBadge from "./RenderEngineBadge";
+import RenderStatusBar from "./RenderStatusBar";
 import CameraControls from "./CameraControls";
 import { PRESET_FOCAL_MM, type CameraPreset } from "./cameraPresets";
 import { buildViewPrompt, type RenderView } from "./viewPrompt";
@@ -783,59 +784,24 @@ export default function RenderPage() {
                       <img src={aiImageUrl} alt="AI generated render" className="h-full w-full object-cover rounded-2xl" />
                     </div>
                   )}
-                  {/* AI overlay: loading spinner, error, or initial prompt */}
-                  {renderMode === "ai" && (aiLoading || aiError || (!aiImageUrl && !shownSaved)) && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 backdrop-blur-sm rounded-2xl">
-                      {aiLoading ? (
-                        <div className="flex flex-col items-center gap-3 rounded-2xl bg-white/95 px-8 py-6 shadow-xl">
-                          <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-amber-500 border-t-transparent" />
-                          <p className="text-sm font-medium text-brand-teal-800">
-                            Generating with {aiEngine === "auto" ? "AI" : AI_ENGINES[aiEngine].label}...
-                          </p>
-                          <p className="text-xs text-gray-400">{aiElapsed}s elapsed — typically takes 30-90 seconds</p>
-                          <p className="text-[10px] text-gray-300">Please wait — the AI is creating your image</p>
-                        </div>
-                      ) : aiError ? (
-                        <div className="flex flex-col items-center gap-3 rounded-2xl bg-white/95 px-8 py-6 shadow-xl max-w-sm">
-                          <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700 uppercase tracking-wider">Error</span>
-                          <p className="text-center text-sm text-gray-600">{aiError}</p>
-                          {quotaError ? (
-                            <Link href="/pricing" className="rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600">
-                              Upgrade
-                            </Link>
-                          ) : (
-                            <button onClick={handleGenerateAiRender} disabled={retryWait > 0} className="rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600 disabled:opacity-50 disabled:cursor-wait">
-                              {retryWait > 0 ? `Try Again (${retryWait}s)` : "Try Again"}
-                            </button>
-                          )}
-                          {!quotaError && <p className="text-[10px] text-gray-400 text-center">Tip: try &quot;Draft&quot; resolution for faster results</p>}
-                        </div>
-                      ) : (
-                        <div className="flex flex-col items-center gap-3 rounded-2xl bg-white/95 px-8 py-6 shadow-xl">
-                          <span className="rounded-full bg-brand-amber-100 px-3 py-1 text-xs font-bold text-brand-amber-700 uppercase tracking-wider">
-                            {aiEngine === "auto" ? "AI Render" : AI_ENGINES[aiEngine].label}
-                          </span>
-                          <p className="text-center text-sm text-gray-600 max-w-xs">Click the generate button to create a photorealistic render</p>
-                          <p className="text-xs text-gray-400">Free AI image generation — no account needed</p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
                   {/* Camera badge */}
                   <div className="absolute top-3 right-3 rounded-full bg-black/30 px-3 py-1 text-[10px] font-medium text-white uppercase backdrop-blur-sm">
                     {camera} · {lighting}
                   </div>
-
-                  {!renderedImage && !(renderMode === "ai" && (aiImageUrl || shownSaved)) && (
-                    <div className="absolute bottom-3 left-3 right-3">
-                      <div className="rounded-lg bg-black/40 px-4 py-2 text-xs text-white backdrop-blur-sm">
-                        Live 3D Preview — Click &quot;Generate Render&quot; to capture high-quality image
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
+
+              <RenderStatusBar
+                aiMode={renderMode === "ai"}
+                loading={aiLoading}
+                error={aiError}
+                showPreviewHint={!renderedImage && !(renderMode === "ai" && (aiImageUrl || shownSaved))}
+                engineLabel={aiEngine === "auto" ? "AI" : AI_ENGINES[aiEngine].label}
+                elapsed={aiElapsed}
+                quotaError={quotaError}
+                retryWait={retryWait}
+                onRetry={handleGenerateAiRender}
+              />
 
               {renderMode === "ai" && aiImageUrl && !aiLoading && aiEngineMeta && (
                 <RenderEngineBadge className="-mt-4 text-center text-xs text-gray-500" engine={aiEngineMeta.engine} fallbackFrom={aiEngineMeta.fallbackFrom} baseNotKept={aiEngineMeta.baseNotKept} />
