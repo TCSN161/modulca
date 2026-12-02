@@ -25,6 +25,9 @@ export interface ProjectDesignData {
   moodboardPins?: unknown[];
   savedRenders?: unknown[];
   moduleFixtures?: Record<string, unknown>;
+  /** Land cells at the last land → design sync, and row orientation (2 = north up) */
+  landBaseline?: Record<string, string> | null;
+  orientation?: number;
   /** Step 11 selection, shape {productId, quantity}[] (BUG-X03) */
   selectedProducts?: { productId: string; quantity: number }[];
   /** Land state beyond gridCells/gridRotation (BUG-X02) */

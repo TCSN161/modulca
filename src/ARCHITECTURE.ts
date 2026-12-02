@@ -69,15 +69,10 @@ export const SHARED = {
   config:     "shared/config/index.ts — SUPABASE_URL (maps use Leaflet, no Mapbox)",
 } as const;
 
-/* ── Hydration Pattern (all step pages use this) ──────────── */
-// useEffect(() => {
-//   if (modules.length > 0) return;
-//   loadFromLocalStorage();
-//   const loaded = useDesignStore.getState().modules;
-//   if (loaded.length === 0 && gridCells.some(c => c.moduleType !== null)) {
-//     setModulesFromGrid(gridCells, gridRotation);
-//   }
-// }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+/* ── Hydration Pattern (all step pages that show the design) ── */
+// useLandDesignSync();   // features/design/hooks — restore + land → design sync (landSync.ts)
+// Grid rows grow SOUTH (row 0 = north); only features/land/utils/grid.ts maps rows to geography.
+// Local data is per project: modulca-design:<id>, modulca-land:<id> (shared/lib/projectScope.ts).
 
 /* ── Account Tiers ─────────────────────────────────────────── */
 // free:        Explorer    — 6 modules, 5 renders/mo, 2 projects, basic features (3-month beta → Premium)

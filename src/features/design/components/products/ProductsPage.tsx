@@ -7,7 +7,6 @@ import { formatNumber } from "@/shared/lib/format";
 import Link from "next/link";
 import Image from "next/image";
 import { useDesignStore, useDesignStats } from "../../store";
-import { useLandStore } from "@/features/land/store";
 import { PRODUCT_CATALOG, getProductsByCategory } from "@/assets";
 import type { ProductEntry } from "@/assets";
 import DesignHeader from "../shared/DesignHeader";
@@ -35,6 +34,7 @@ import {
   Tag,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 // ─── Types ───────────────────────────────────────────────────
 
@@ -245,9 +245,8 @@ function ProductDetailModal({
 
 export default function ProductsPage() {
   const projectId = useProjectId();
-  const { modules, setModulesFromGrid, loadFromLocalStorage } = useDesignStore();
+  const { modules } = useDesignStore();
   const finishLevel = useDesignStore((s) => s.finishLevel);
-  const { gridCells, gridRotation } = useLandStore();
 
   const [activeCategory, setActiveCategory] = useState<CategoryId>("finishing");
   const [selectedProducts, setSelectedProducts] = useState<SelectedProduct[]>([]);
@@ -256,14 +255,7 @@ export default function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
 
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   // Load from localStorage on mount
   useEffect(() => {

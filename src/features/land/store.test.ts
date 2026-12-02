@@ -12,14 +12,14 @@ describe("useLandStore persistence (BUG-X02)", () => {
 
   it("writes modulca-land when the polygon changes", () => {
     useLandStore.getState().addPolygonPoint({ lat: 44, lng: 26 });
-    const stored = JSON.parse(localStorage.getItem(LAND_STORAGE_KEY)!);
+    const stored = JSON.parse(localStorage.getItem(`${LAND_STORAGE_KEY}:demo`)!);
     expect(stored.polygon).toEqual([{ lat: 44, lng: 26 }]);
     expect(stored.mapCenter).toEqual(initial.mapCenter);
   });
 
   it("does not persist UI-only flags", () => {
     useLandStore.getState().setIsDrawing(true);
-    expect(localStorage.getItem(LAND_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(`${LAND_STORAGE_KEY}:demo`)).toBeNull();
   });
 
   it("getSnapshot / hydrate round-trip", () => {

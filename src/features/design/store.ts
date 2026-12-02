@@ -2,12 +2,18 @@
 
 import { useMemo } from "react";
 import { create } from "zustand";
-import { MODULE_TYPES, FINISH_LEVELS, SHARED_WALL_DISCOUNT, DESIGN_FEE_PERCENTAGE } from "@/shared/types";
+import { FINISH_LEVELS, SHARED_WALL_DISCOUNT, DESIGN_FEE_PERCENTAGE } from "@/shared/types";
 import type { GridCell } from "@/features/land/store";
-import { getPresetsForType } from "./layouts";
 import { useQuizStore } from "@/features/quiz/store";
 import { toPersistedRender } from "./renderStorage";
-import { ANNEX_DEFAULT_WALLS } from "./annex/annexTypes";
+import {
+  STYLE_DEFAULTS,
+  defaultThicknessForWallType,
+  computeWallThicknessDefaults,
+  computeWallConfigs,
+} from "./moduleDefaults";
+import { syncDesignWithLand, buildModules, landMap, type LandBaseline } from "./landSync";
+import { readScoped, writeScoped, removeScoped } from "@/shared/lib/projectScope";
 import type { HeightVariant } from "./annex/moduleHeight";
 
 /**
@@ -167,6 +173,12 @@ interface DesignStore {
   modules: ModuleConfig[];
   finishLevel: FinishLevelId;
   gridRotation: number;
+  /** Land cells (type per "row,col") at the last sync; null = never synced */
+  landBaseline: LandBaseline | null;
+  /** 2 = row 0 is north, same as the land grid; 1 = saved before that fix */
+  orientation: number;
+  /** Bring modules in line with the land grid; edits on unchanged cells stay */
+  syncWithLand: (cells: GridCell[], rotation: number, northPivot: number | null) => void;
 
   // Style (Step 4 - Design Vision)
   styleDirection: StyleDirectionId;
@@ -272,12 +284,6 @@ export function computeDesignStats(modules: ModuleConfig[], finishLevel: string)
   };
 }
 
-function generateLabel(moduleType: string, index: number): string {
-  const mt = MODULE_TYPES.find((m) => m.id === moduleType);
-  const base = mt ? mt.label.toUpperCase().replace(/\s+/g, "") : moduleType.toUpperCase();
-  return index > 0 ? `${base}${String(index + 1).padStart(2, "0")}` : base;
-}
-
 function countSharedWalls(modules: ModuleConfig[]): number {
   let count = 0;
   for (let i = 0; i < modules.length; i++) {
@@ -292,27 +298,7 @@ function countSharedWalls(modules: ModuleConfig[]): number {
   return count;
 }
 
-/** Compute default wall thickness from wall type */
-export function defaultThicknessForWallType(wallType: WallType): WallThickness {
-  switch (wallType) {
-    case "shared":  return 15; // interior shared wall — thinnest
-    case "none":    return 15; // placeholder, no physical wall
-    case "solid":   return 25; // standard exterior
-    case "window":  return 25; // exterior with window
-    case "door":    return 25; // exterior with door
-    default:        return 25;
-  }
-}
-
-/** Auto-compute thickness configs from wall types */
-export function computeWallThicknessDefaults(wallConfigs: WallConfigs): WallThicknessConfigs {
-  return {
-    north: defaultThicknessForWallType(wallConfigs.north),
-    south: defaultThicknessForWallType(wallConfigs.south),
-    east: defaultThicknessForWallType(wallConfigs.east),
-    west: defaultThicknessForWallType(wallConfigs.west),
-  };
-}
+export { defaultThicknessForWallType, computeWallThicknessDefaults };
 
 /** Get the effective thickness configs (user-set or auto-default) */
 export function getEffectiveThickness(mod: ModuleConfig): WallThicknessConfigs {
@@ -342,86 +328,6 @@ const WALL_UPGRADE_PRICES: Record<WallType, number> = {
   shared: 0,   // handled by shared wall discount
 };
 
-function computeWallConfigs(
-  row: number,
-  col: number,
-  occupiedSet: Set<string>,
-  moduleType?: string
-): WallConfigs {
-  const sides: WallSide[] = ["north", "south", "east", "west"];
-  const deltas: Record<WallSide, string> = {
-    north: `${row - 1},${col}`,
-    south: `${row + 1},${col}`,
-    west: `${row},${col - 1}`,
-    east: `${row},${col + 1}`,
-  };
-
-  // Base: shared if neighbor, solid if exterior
-  const cfg: WallConfigs = {
-    north: occupiedSet.has(deltas.north) ? "shared" : "solid",
-    south: occupiedSet.has(deltas.south) ? "shared" : "solid",
-    west: occupiedSet.has(deltas.west) ? "shared" : "solid",
-    east: occupiedSet.has(deltas.east) ? "shared" : "solid",
-  };
-
-  // Smart defaults: assign door + windows on exterior walls
-  const exteriorSides = sides.filter((s) => cfg[s] === "solid");
-  if (exteriorSides.length === 0) return cfg; // fully interior module
-
-  // Rooms that don't get an exterior door (accessed via hallway/interior)
-  const noExteriorDoor = ["bathroom", "storage"];
-  // Rooms that prefer windows on all exterior walls
-  const prefersWindows = ["bedroom", "living", "office", "kitchen"];
-  // Terrace: open walls (none)
-  const isOpenType = moduleType === "terrace";
-
-  // 5.12 annex room types: fixed defaults (annex/annexTypes.ts ANNEX_DEFAULT_WALLS)
-  const annex = ANNEX_DEFAULT_WALLS[moduleType || ""];
-
-  if (isOpenType || annex === "open") {
-    // Terrace / gazebo: exterior walls become "none" (open)
-    for (const s of exteriorSides) cfg[s] = "none";
-    return cfg;
-  }
-  if (annex) {
-    for (const s of exteriorSides) cfg[s] = annex[s] ?? "solid";
-    // the default door side is shared with a neighbour → door on another exterior wall
-    const wantsDoor = Object.values(annex).includes("door");
-    if (wantsDoor && !sides.some((s) => cfg[s] === "door")) {
-      const s = (["south", "east", "west", "north"] as WallSide[]).find((d) => cfg[d] === "solid");
-      if (s) cfg[s] = "door";
-    }
-    return cfg;
-  }
-
-  // Pick one exterior wall for the door (prefer south > east > west > north)
-  const doorPriority: WallSide[] = ["south", "east", "west", "north"];
-  if (!noExteriorDoor.includes(moduleType || "")) {
-    for (const s of doorPriority) {
-      if (cfg[s] === "solid") {
-        cfg[s] = "door";
-        break;
-      }
-    }
-  }
-
-  // Assign windows on remaining solid exterior walls for room types that want them
-  if (prefersWindows.includes(moduleType || "")) {
-    for (const s of exteriorSides) {
-      if (cfg[s] === "solid") cfg[s] = "window";
-    }
-  }
-
-  // Bathroom: one small window if it has an exterior wall (not the door one)
-  if (moduleType === "bathroom") {
-    for (const s of exteriorSides) {
-      if (cfg[s] === "solid") { cfg[s] = "window"; break; }
-    }
-  }
-
-  return cfg;
-}
-
 function computeWallUpgradeCost(modules: ModuleConfig[]): number {
   let cost = 0;
   for (const mod of modules) {
@@ -433,22 +339,24 @@ function computeWallUpgradeCost(modules: ModuleConfig[]): number {
   return cost;
 }
 
-/** Maps style direction → default floor/wall materials */
-const STYLE_DEFAULTS: Record<string, { floor: string; wall: string }> = {
-  scandinavian: { floor: "oak", wall: "alabaster" },
-  industrial: { floor: "concrete", wall: "slate" },
-  "warm-contemporary": { floor: "walnut", wall: "sage" },
-  mediterranean: { floor: "terracotta", wall: "cream" },
-  "japanese-wabi-sabi": { floor: "bamboo", wall: "parchment" },
-  "traditional-romanian": { floor: "oak", wall: "ivory" },
-  "biophilic-organic": { floor: "oak", wall: "moss" },
-  "eclectic-mixed": { floor: "walnut", wall: "sand" },
-};
+const STORAGE_KEY = "modulca-design";
+const BACKUP_KEY = "modulca-design-backup";
+
+/** Floor / wall materials and quiz picks used for new modules */
+function quizDefaults() {
+  const quiz = useQuizStore.getState();
+  const quizStyle = quiz.getDesignStyleDirection();
+  const quizFinish = quiz.getDesignFinishLevel();
+  const picked = quizStyle ? STYLE_DEFAULTS[quizStyle] : null;
+  return { quizStyle, quizFinish, styleDefaults: picked ?? { floor: "oak", wall: "alabaster" } };
+}
 
 export const useDesignStore = create<DesignStore>((set, get) => ({
   modules: [],
   finishLevel: "standard",
   gridRotation: 0,
+  landBaseline: null,
+  orientation: 2,
   selectedModule: null,
   selectedFurniture: null,
   styleDirection: null,
@@ -487,42 +395,37 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
   },
 
   setModulesFromGrid: (cells, rotation) => {
-    // Check for quiz profile to auto-apply style defaults
-    const quizStore = useQuizStore.getState();
-    const quizStyle = quizStore.getDesignStyleDirection();
-    const quizFinish = quizStore.getDesignFinishLevel();
-    const styleDefaults = quizStyle ? STYLE_DEFAULTS[quizStyle] : null;
-    const defaultFloor = styleDefaults?.floor ?? "oak";
-    const defaultWall = styleDefaults?.wall ?? "alabaster";
-
-    const typeCounts: Record<string, number> = {};
-    const activeCells = cells.filter((c) => c.moduleType !== null);
-    const occupiedSet = new Set(activeCells.map((c) => `${c.row},${c.col}`));
-    const modules: ModuleConfig[] = activeCells.map((c) => {
-      const type = c.moduleType!;
-      typeCounts[type] = (typeCounts[type] || 0);
-      const label = generateLabel(type, typeCounts[type]);
-      typeCounts[type]++;
-      const presets = getPresetsForType(type);
-      const wc = computeWallConfigs(c.row, c.col, occupiedSet, type);
-      return {
-        row: c.row,
-        col: c.col,
-        moduleType: type,
-        label,
-        layoutPreset: presets[0]?.id || "default",
-        floorFinish: defaultFloor,
-        wallColor: defaultWall,
-        furnitureOverrides: {},
-        wallConfigs: wc,
-        wallThicknessConfigs: computeWallThicknessDefaults(wc),
-      };
-    });
+    const { styleDefaults, quizStyle, quizFinish } = quizDefaults();
     set({
-      modules,
+      modules: buildModules(cells, styleDefaults),
       gridRotation: rotation,
+      landBaseline: landMap(cells),
+      orientation: 2,
       ...(quizStyle ? { styleDirection: quizStyle as StyleDirectionId } : {}),
       ...(quizFinish ? { finishLevel: quizFinish } : {}),
+    });
+  },
+
+  syncWithLand: (cells, rotation, northPivot) => {
+    const s = get();
+    // Nothing designed yet: same path as a first visit (quiz style / finish apply)
+    if (s.modules.length === 0) {
+      if (cells.some((c) => c.moduleType !== null)) s.setModulesFromGrid(cells, rotation);
+      return;
+    }
+    const result = syncDesignWithLand(s, cells, northPivot, quizDefaults().styleDefaults);
+    if (!result) return;
+    // Keep one copy of the pre-orientation-fix design before rewriting it
+    if (result.flipped) writeScoped(BACKUP_KEY, readScoped(STORAGE_KEY));
+    const sel = s.selectedModule;
+    const keepSel = !!sel && !result.flipped && result.modules.some((m) => m.row === sel.row && m.col === sel.col);
+    set({
+      modules: result.modules,
+      moduleFixtures: result.moduleFixtures,
+      landBaseline: result.landBaseline,
+      orientation: result.orientation,
+      gridRotation: rotation,
+      ...(keepSel ? {} : { selectedModule: null, selectedFurniture: null }),
     });
   },
 
@@ -610,18 +513,18 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
     }),
 
   saveToLocalStorage: () => {
-    const { modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders, moduleFixtures } = get();
+    const { modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders, moduleFixtures, landBaseline, orientation } = get();
     // Renders kept in Storage are written as paths only (session 5.11)
-    const data = { _v: STORE_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders: savedRenders.map(toPersistedRender), moduleFixtures };
+    const data = { _v: STORE_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders: savedRenders.map(toPersistedRender), moduleFixtures, landBaseline, orientation };
     try {
-      localStorage.setItem("modulca-design", JSON.stringify(data));
+      if (!writeScoped(STORAGE_KEY, JSON.stringify(data))) throw new Error("storage full");
     } catch {
       // Storage full (BUG-ST27): renders are the big part. Keep the design
       // saved without them; the cloud project still holds the renders.
       try {
         const { savedRenders: _omit, ...rest } = data;
         void _omit;
-        localStorage.setItem("modulca-design", JSON.stringify(rest));
+        writeScoped(STORAGE_KEY, JSON.stringify(rest));
       } catch {
         // storage unavailable
       }
@@ -630,12 +533,12 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
 
   loadFromLocalStorage: () => {
     try {
-      const raw = localStorage.getItem("modulca-design");
+      const raw = readScoped(STORAGE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
       // Version check — discard stale data from incompatible versions
       if (data._v !== STORE_VERSION) {
-        localStorage.removeItem("modulca-design");
+        removeScoped(STORAGE_KEY);
         return;
       }
       // Migrate modules missing wallConfigs (backward compatibility)
@@ -706,6 +609,8 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
         // Missing key = written without renders (quota): keep what we have
         savedRenders: Array.isArray(data.savedRenders) ? data.savedRenders : get().savedRenders,
         moduleFixtures: data.moduleFixtures ?? {},
+        landBaseline: data.landBaseline ?? null,
+        orientation: data.orientation ?? 1,
       });
     } catch {
       // corrupted or unavailable
@@ -726,14 +631,14 @@ if (typeof window !== "undefined") {
   // Auto-save whenever modules change
   useDesignStore.subscribe(
     (state, prev) => {
-      if (state.modules !== prev.modules && state.modules.length > 0) {
+      if ((state.modules !== prev.modules || state.landBaseline !== prev.landBaseline) && state.modules.length > 0) {
         state.saveToLocalStorage();
       }
     },
   );
 
   // Auto-hydrate from localStorage on first load (client-only)
-  const stored = localStorage.getItem("modulca-design");
+  const stored = readScoped(STORAGE_KEY);
   if (stored) {
     // Defer to avoid hydration mismatch with SSR
     queueMicrotask(() => {

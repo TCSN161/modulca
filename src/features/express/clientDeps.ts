@@ -9,6 +9,7 @@
 import { useWizardStore } from "@/features/wizard/store";
 import { useDesignStore } from "@/features/design/store";
 import { useLandStore } from "@/features/land/store";
+import { startDraftProject } from "@/features/design/switchProject";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
 import { setSelectedProducts, getSelectedProducts } from "@/features/design/productSelection";
@@ -66,6 +67,7 @@ export function createClientDeps(): ExpressDeps {
   const auth = useAuthStore.getState();
   return {
     applyDesign(input) {
+      startDraftProject(); // never overwrite the project that was open
       const w = useWizardStore.getState();
       w.setInput(input);
       useWizardStore.getState().generate();

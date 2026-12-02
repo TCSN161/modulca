@@ -1,31 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import FloorPlan from "./FloorPlan";
 import ProjectStats from "./ProjectStats";
 import ProjectLayers, { DEFAULT_LAYERS, type LayerVisibility } from "./ProjectLayers";
-import { useDesignStore } from "../store";
-import { useLandStore } from "@/features/land/store";
 import StepNav from "./shared/StepNav";
 import MobileStepFooter from "./shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 export default function LayoutDesigner() {
   const projectId = useProjectId();
-  const { gridCells, gridRotation } = useLandStore();
-  const { setModulesFromGrid, modules, loadFromLocalStorage } = useDesignStore();
   const [layers, setLayers] = useState<LayerVisibility>(DEFAULT_LAYERS);
   const [mobilePanel, setMobilePanel] = useState<"none" | "layers" | "stats">("none");
 
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   return (
     <div className="flex h-screen flex-col bg-gray-50">

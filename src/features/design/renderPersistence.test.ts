@@ -62,7 +62,7 @@ describe("persistSavedRender (BUG-ST27)", () => {
     const res = await persistSavedRender(render("r1"), "demo");
     expect(res).toEqual({ ok: true, cloud: false });
     expect(mockSaveProject).not.toHaveBeenCalled();
-    expect(JSON.parse(localStorage.getItem("modulca-design")!).savedRenders).toHaveLength(1);
+    expect(JSON.parse(localStorage.getItem("modulca-design:demo")!).savedRenders).toHaveLength(1);
   });
 
   it("enforces the tier's savedRenders limit", async () => {
@@ -86,13 +86,13 @@ describe("saveToLocalStorage quota fallback", () => {
     const real = localStorage.setItem.bind(localStorage);
     let calls = 0;
     const spy = vi.spyOn(localStorage, "setItem").mockImplementation((k: string, v: string) => {
-      calls++;
-      if (calls === 1) throw new DOMException("full", "QuotaExceededError");
+      if (k.startsWith("modulca-design")) calls++;
+      if (calls === 1 && k.startsWith("modulca-design")) throw new DOMException("full", "QuotaExceededError");
       return real(k, v);
     });
     useDesignStore.getState().saveToLocalStorage();
     spy.mockRestore();
-    const stored = JSON.parse(localStorage.getItem("modulca-design")!);
+    const stored = JSON.parse(localStorage.getItem("modulca-design:demo")!);
     expect(stored).not.toHaveProperty("savedRenders");
     useDesignStore.getState().loadFromLocalStorage();
     expect(useDesignStore.getState().savedRenders.map((r) => r.id)).toEqual(["r1"]);

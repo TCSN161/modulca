@@ -35,6 +35,8 @@ interface LandStore {
   gridCells: GridCell[];
   gridOrigin: LatLng | null;
   gridRotation: number; // degrees
+  /** See LandSnapshot.northPivot */
+  northPivot: number | null;
   setGridCells: (cells: GridCell[]) => void;
   setGridOrigin: (origin: LatLng) => void;
   setGridRotation: (angle: number) => void;
@@ -80,12 +82,13 @@ export const useLandStore = create<LandStore>((set, get) => ({
   removeLastPoint: () =>
     set((state) => ({ polygon: state.polygon.slice(0, -1) })),
   clearPolygon: () =>
-    set({ polygon: [], gridCells: [], gridOrigin: null, gridRotation: 0 }),
+    set({ polygon: [], gridCells: [], gridOrigin: null, gridRotation: 0, northPivot: null }),
   setIsDrawing: (drawing) => set({ isDrawing: drawing }),
 
   gridCells: [],
   gridOrigin: null,
   gridRotation: 0,
+  northPivot: null,
   setGridCells: (cells) => set({ gridCells: cells }),
   setGridOrigin: (origin) => set({ gridOrigin: origin }),
   setGridRotation: (angle) => set({ gridRotation: angle }),
@@ -141,10 +144,13 @@ export const useLandStore = create<LandStore>((set, get) => ({
       mapZoom: s.mapZoom,
       mapLayer: s.mapLayer,
       phase: s.phase,
+      ...(s.northPivot !== null ? { northPivot: s.northPivot } : {}),
     };
   },
 
-  hydrate: (snapshot) => set({ ...snapshot }),
+  hydrate: (snapshot) =>
+    // a new set of cells brings its own pivot (or none)
+    set({ ...snapshot, ...(snapshot.gridCells ? { northPivot: snapshot.northPivot ?? null } : {}) }),
 }));
 
 /* ------------------------------------------------------------------ */

@@ -5,7 +5,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useDesignStore } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
-import { useLandStore } from "@/features/land/store";
 import { MODULE_TYPES } from "@/shared/types";
 import { getPreset, getPresetsForType, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { getStyleDirection } from "../../styles";
@@ -15,6 +14,7 @@ import FeatureGate from "@/shared/components/FeatureGate";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useAuthStore } from "@/features/auth/store";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 const WalkthroughScene = dynamic(() => import("./WalkthroughScene"), {
   ssr: false,
@@ -165,15 +165,7 @@ function Minimap({
 
 export default function WalkthroughPage() {
   const projectId = useProjectId();
-  const { gridCells, gridRotation } = useLandStore();
-  const {
-    modules,
-    setModulesFromGrid,
-    selectedModule,
-    setSelectedModule,
-    styleDirection,
-    loadFromLocalStorage,
-  } = useDesignStore();
+  const { modules, selectedModule, setSelectedModule, styleDirection } = useDesignStore();
 
   const { saved, handleSave } = useSaveDesign();
   const canUseCinematic = useAuthStore((s) => s.canAccess("pdfPresentation")); // Premium+
@@ -194,16 +186,7 @@ export default function WalkthroughPage() {
   const [autoTour, setAutoTour] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"none" | "controls" | "room">("none");
 
-  useEffect(() => {
-    if (modules.length > 0) return;
-    // Try localStorage first (preserves furnitureOverrides, materials, etc.)
-    loadFromLocalStorage();
-    // After load, check if we got modules — if not, fall back to grid
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   // Default select first module
   useEffect(() => {
