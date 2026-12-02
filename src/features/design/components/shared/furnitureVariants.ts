@@ -29,7 +29,10 @@ export type FurnitureType =
   | "sauna-heater"
   | "sauna-rail"
   | "sauna-backrest"
-  | "sauna-door";
+  | "sauna-door"
+  | "kitchen-counter"
+  | "kitchen-sink"
+  | "grill";
 
 /**
  * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
@@ -93,7 +96,12 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
     v("nightstand-55", "nightstand", "Noptieră mare", "Large nightstand", "Groot nachtkastje", 0.55, 0.4, 0.55),
   ],
   wardrobe: [v("wardrobe-80", "wardrobe", "Dulap 2 uși 80", "Wardrobe 2-door 80", "Kledingkast 2-deurs 80", 0.8, 0.51, 2.2)],
-  fridge: [v("fridge-60", "fridge", "Frigider 60", "Fridge 60", "Koelkast 60", 0.6, 0.625, 1.85)],
+  fridge: [
+    v("fridge-60", "fridge", "Frigider 60", "Fridge 60", "Koelkast 60", 0.6, 0.625, 1.85), // first = default for a label without size
+    v("fridge-55-uc", "fridge", "Frigider sub blat 55", "Under-counter fridge 55", "Onderbouwkoelkast 55", 0.55, 0.58, 0.85, {
+      src: `${B0} §1.2 (est.): vent gap as per the product manual`,
+    }),
+  ],
   washer: [v("washer-60", "washer", "Mașină de spălat 60", "Washing machine 60", "Wasmachine 60", 0.6, 0.615, 0.85)],
   bookshelf: [
     v("bookshelf-100", "bookshelf", "Bibliotecă 100", "Bookshelf 100", "Boekenkast 100", 1.0, 0.35, 1.8),
@@ -136,6 +144,31 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
       src: `${B0} §1.3 (est.): on the wall, bottom ~0.10 above the bench seat`,
     }),
   ],
+  // ---- 3.15 summer kitchen (oak fronts, stone top 30 mm, generic grill)
+  "kitchen-counter": [
+    v("kitchen-counter-60", "kitchen-counter", "Corp bucătărie 60", "Kitchen base unit 60", "Keukenonderkast 60", 0.6, 0.6, 0.9, {
+      use: 1.0,
+      src: `${B0} §1.2: aisle ≥ 1.00 in front (KIT-01)`,
+    }),
+    v("kitchen-counter-80", "kitchen-counter", "Corp bucătărie 80", "Kitchen base unit 80", "Keukenonderkast 80", 0.8, 0.6, 0.9, {
+      use: 1.0,
+      src: `${B0} §1.2: aisle ≥ 1.00 in front (KIT-01)`,
+    }),
+  ],
+  "kitchen-sink": [
+    v("kitchen-sink-80", "kitchen-sink", "Corp chiuvetă 80", "Sink unit 80", "Spoelkast 80", 0.8, 0.6, 1.16, {
+      use: 1.0,
+      src: `${B0} §1.2: aisle ≥ 1.00 (KIT-01), counter ≥ 0.60 beside it (KIT-04); h 1.16 = tap, counter top 0.90`,
+    }),
+  ],
+  grill: [
+    v("grill-gas-126", "grill", "Grătar pe gaz 3 arzătoare", "Gas grill, 3 burners", "Gasbarbecue, 3 branders", 1.26, 0.61, 1.16, {
+      safety: { front: 0.61, side: 0.61, back: 0.61, above: 0.61 },
+      underRoof: false,
+      use: 1.0,
+      src: `${B0} §0 #2, §1.2 (grill manuals): 61 cm from combustibles on all sides and above; never under a timber roof or overhang`,
+    }),
+  ],
   "sauna-door": [
     v("sauna-door-70", "sauna-door", "Ușă saună din sticlă 70×190", "Glass sauna door 70×190", "Glazen saunadeur 70×190", 0.7, 0.14, 1.9, {
       use: 0.7,
@@ -164,6 +197,14 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   "heater guard rail": "sauna-rail",
   "sauna backrest": "sauna-backrest",
   "sauna door": "sauna-door",
+  "kitchen counter": "kitchen-counter",
+  "kitchen-counter": "kitchen-counter",
+  "sink cabinet": "kitchen-sink",
+  "sink unit": "kitchen-sink",
+  "under-counter fridge": "fridge",
+  "gas grill": "grill",
+  "bbq grill": "grill",
+  grill: "grill",
 };
 
 /** variant used when a label comes without a slot size */
@@ -174,6 +215,8 @@ export const LABEL_DEFAULT: Record<string, string> = {
   "dining table": "table-4-120",
   "sauna bench": "sauna-bench-50-180",
   "sauna-bench": "sauna-bench-50-180",
+  "kitchen counter": "kitchen-counter-60",
+  "kitchen-counter": "kitchen-counter-60",
 };
 
 export function variantsForLabel(label: string): FurnitureVariant[] {

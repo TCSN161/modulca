@@ -340,10 +340,16 @@ def kitchen_unit(w, piece, sink=False):
     """base unit w × 0.60 × 0.90: plinth, carcass, oak fronts, 30 mm stone top; sink unit = basin + tap."""
     c, ao, M = piece_setup(piece, 512)
     hw, top0 = w / 2, 0.87
-    P = [
-        box("plinth", -(hw - 0.01), hw - 0.01, -0.22, 0.28, 0.0, 0.10, M["wood_dark"], 0.002, 1, c),
-        box("carcass", -hw, hw, -0.265, 0.30, 0.10, top0, M["wood"], 0.004, 1, c),
-    ]
+    P = [box("plinth", -(hw - 0.01), hw - 0.01, -0.22, 0.28, 0.0, 0.10, M["wood_dark"], 0.002, 1, c)]
+    if not sink:
+        P.append(box("carcass", -hw, hw, -0.265, 0.30, 0.10, top0, M["wood"], 0.004, 1, c))
+    else:  # open above 0.71 so the basin is not filled: sides + back + front rail only
+        P += [
+            box("carcass", -hw, hw, -0.265, 0.30, 0.10, 0.71, M["wood"], 0.004, 1, c),
+            box("side_l", -hw, -hw + 0.018, -0.265, 0.30, 0.71, top0, M["wood"], 0.0, 1, c),
+            box("side_r", hw - 0.018, hw, -0.265, 0.30, 0.71, top0, M["wood"], 0.0, 1, c),
+            box("back", -hw + 0.018, hw - 0.018, 0.282, 0.30, 0.71, top0, M["wood"], 0.0, 1, c),
+        ]
     yf0, yf1 = -0.285, -0.265
     doors_top = top0 - 0.005
     if not sink:  # drawer above the door(s)
@@ -375,7 +381,7 @@ def kitchen_unit(w, piece, sink=False):
             box("spout", -0.012, 0.012, 0.03, 0.23, 1.13, 1.155, M["metal"], 0.004, 1, c),
             box("lever", 0.018, 0.07, 0.22, 0.24, 1.08, 1.095, M["metal"], 0.002, 1, c),
         ]
-    return finish(piece, P, c, ao)
+    return finish(piece, P, c, ao, swap_uv=True)  # vertical grain on the fronts
 
 
 def gas_grill(piece="grill-gas-126"):
@@ -413,7 +419,7 @@ def fridge_undercounter(piece="fridge-55-uc"):
     c, ao, M = piece_setup(piece, 512)
     P = [
         box("feet", -0.25, 0.25, -0.24, 0.26, 0.0, 0.02, M["plastic"], 0.0, 1, c),
-        box("body", -0.275, 0.275, -0.27, 0.31, 0.02, 0.85, M["appliance"], 0.01, 2, c),
+        box("body", -0.275, 0.275, -0.27, 0.29, 0.02, 0.85, M["appliance"], 0.01, 2, c),
         box("door", -0.272, 0.272, -0.29, -0.27, 0.03, 0.84, M["appliance"], 0.008, 2, c),
         box("grip", -0.20, 0.20, -0.291, -0.285, 0.78, 0.80, M["plastic"], 0.0, 1, c),
         box("vent", -0.20, 0.20, -0.282, -0.27, 0.022, 0.028, M["plastic"], 0.0, 1, c),
@@ -573,7 +579,7 @@ def office_chair(piece="office-chair-65"):
     """swivel office chair: 5-star base Ø 0.65 on casters, gas lift, padded seat, mesh back, arms; seat 0.47, back 1.00."""
     c, ao, M = piece_setup(piece, 512)
     P = [box("seat", -0.25, 0.25, -0.25, 0.22, 0.42, 0.49, M["mesh_fab"], 0.03, 3, c)]  # parts[0]: unrotated
-    R = 0.30
+    R = 0.32  # base Ø ≈ 0.69 over the casters → bbox ≈ 0.66 × 0.62, fits a 0.65 slot ±5 %
     for k in range(5):
         a = math.radians(90 + 72 * k)
         arm = box("arm", 0.03, R, -0.02, 0.02, 0.07, 0.10, M["plastic"], 0.006, 1, c)
