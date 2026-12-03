@@ -14,7 +14,13 @@ export type P2Type =
   | "planter"
   | "deck-box"
   | "outdoor-table"
-  | "outdoor-chair";
+  | "outdoor-chair"
+  | "gym-rack"
+  | "gym-bench"
+  | "dumbbell-rack"
+  | "rower"
+  | "treadmill"
+  | "floor-mat";
 
 const R = "/models/real/";
 const v = (
@@ -99,6 +105,48 @@ export const P2_VARIANTS: Record<P2Type, FurnitureVariant[]> = {
       src: `${B0} §1.1 (est.): 0.75 to pull out`,
     }),
   ],
+  // ---- private gym (B0 §1.9). Impact floor layer (R7 §4, §8); loads on a timber floor need an engineer.
+  "gym-rack": [
+    v("gym-rack-135", "gym-rack", "Rack compact pentru haltere (scurt)", "Compact power rack (short)", "Compact powerrek (laag)", 1.35, 0.86, 2.14, {
+      use: 1.0,
+      inUse: { w: 2.2, d: 1.86 },
+      src: `${B0} §1.9 + §0 #5: bolted to the floor; a full bar is ~2.20 (est.), so barbell work does not fit one module straight; no bar in the model`,
+    }),
+  ],
+  "gym-bench": [
+    v("gym-bench-130", "gym-bench", "Bancă reglabilă pentru exerciții", "Adjustable weight bench", "Verstelbare fitnessbank", 0.6, 1.3, 0.45, {
+      inUse: { w: 1.8, d: 2.5 },
+      src: `${B0} §1.9 (est.): 0.60 free all round; flat position modelled, pad top 0.45`,
+    }),
+  ],
+  "dumbbell-rack": [
+    v("dumbbell-rack-100", "dumbbell-rack", "Suport gantere cu 12 gantere", "Dumbbell rack with 12 dumbbells", "Dumbbellrek met 12 dumbbells", 1.0, 0.5, 0.8, {
+      use: 0.8,
+      src: `${B0} §1.9 (est.): 0.80 free in front`,
+    }),
+  ],
+  rower: [
+    v("rower-244", "rower", "Aparat de vâslit", "Rowing machine", "Roeitrainer", 0.61, 2.44, 1.08, {
+      inUse: { w: 1.22, d: 2.74 },
+      src: `${B0} §0 #4 + §1.9 (RowErg manual): 61 × 244, in use 122 × 274 → not straight in one 2.5 module (diagonal or 2 modules); front (+Z) = seat end`,
+    }),
+  ],
+  treadmill: [
+    v("treadmill-199", "treadmill", "Bandă de alergare", "Treadmill", "Loopband", 0.9, 1.99, 1.5, {
+      use: 0.6,
+      inUse: { w: 1.5, d: 2.59 },
+      src: `${B0} §1.9: 0.60 free behind the deck end (front, +Z), 0.15–0.30 each side → 2.59 deep, more than one 2.5 module`,
+    }),
+  ],
+  "floor-mat": [
+    v("yoga-mat-61", "floor-mat", "Saltea de yoga", "Yoga mat", "Yogamat", 0.61, 1.83, 0.1, {
+      inUse: { w: 1.0, d: 2.0 },
+      src: `${B0} §1.9 (est.): mat zone 100 × 200 kept empty; head end half rolled (h 0.10)`,
+    }),
+    v("floor-mat-100", "floor-mat", "Pardoseală de cauciuc 100×200", "Rubber floor mat 100×200", "Rubberen vloermat 100×200", 1.0, 2.0, 0.02, {
+      src: `${B0} §1.9 (est.): mat zone 100 × 200, 20 mm impact rubber`,
+    }),
+  ],
 };
 
 /** layout labels (lower case) and tags → type */
@@ -120,6 +168,25 @@ export const P2_LABELS: Record<string, P2Type> = {
   "outdoor table": "outdoor-table",
   "garden table": "outdoor-table",
   "outdoor chair": "outdoor-chair",
+  // gym
+  "power rack": "gym-rack",
+  "squat rack": "gym-rack",
+  "gym rack": "gym-rack",
+  "gym-rack": "gym-rack",
+  "weight bench": "gym-bench",
+  "adjustable bench": "gym-bench",
+  "gym bench": "gym-bench",
+  "gym-bench": "gym-bench",
+  "dumbbell rack": "dumbbell-rack",
+  "dumbbell-rack": "dumbbell-rack",
+  "rowing machine": "rower",
+  rower: "rower",
+  treadmill: "treadmill",
+  "floor mat": "floor-mat",
+  "floor-mat": "floor-mat",
+  "gym mat": "floor-mat",
+  "yoga mat": "floor-mat",
+  "mat zone": "floor-mat",
 };
 
 /** variant used when a label comes without a slot size */
@@ -130,4 +197,8 @@ export const P2_DEFAULTS: Record<string, string> = {
   "sun lounger": "lounger-195",
   planter: "planter-50",
   "large planter": "planter-80-sq",
+  "floor mat": "floor-mat-100",
+  "gym mat": "floor-mat-100",
+  "mat zone": "floor-mat-100",
+  "yoga mat": "yoga-mat-61",
 };

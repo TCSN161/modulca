@@ -67,4 +67,24 @@ describe("3.17 B0 P2 (terrace + gym) in the variant registry", () => {
       expect(variantsForLabel(label).length, label).toBeGreaterThan(0);
     expect(realGlbPath("Hall Bench", 1.0, 0.45)).toBeNull(); // other benches keep their own path
   });
+
+  it("gym: B0 §0 #4–5 in-use footprints flag what does not fit one module straight", () => {
+    localStorage.removeItem("mca-real3d");
+    const INTERIOR = 2.5;
+    const tooBig = (id: string) => {
+      const u = all.find((x) => x.id === id)?.clearance?.inUse;
+      return !!u && (u.d > INTERIOR || u.w > INTERIOR);
+    };
+    expect(FURNITURE_VARIANTS.rower[0].clearance?.inUse).toEqual({ w: 1.22, d: 2.74 });
+    expect(tooBig("rower-244")).toBe(true);
+    expect(tooBig("treadmill-199")).toBe(true);
+    expect(FURNITURE_VARIANTS["gym-rack"][0].clearance?.inUse?.w).toBe(2.2); // barbell, not the 1.35 rack
+    expect(tooBig("gym-bench-130")).toBe(false);
+    expect(tooBig("dumbbell-rack-100")).toBe(false);
+    for (const label of ["Power Rack", "gym-rack", "Weight Bench", "gym-bench", "Dumbbell Rack", "Rowing Machine", "rower", "Treadmill", "Floor Mat", "floor-mat", "Yoga Mat"])
+      expect(variantsForLabel(label).length, label).toBeGreaterThan(0);
+    expect(realGlbPath("Rowing Machine", 0.61, 2.44)).toBe("/models/real/rower-244.glb");
+    expect(realGlbPath("Treadmill", 0.9, 1.99)).toBe("/models/real/treadmill-199.glb");
+    expect(realGlbPath("Mat Zone")).toBe("/models/real/floor-mat-100.glb");
+  });
 });

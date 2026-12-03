@@ -289,7 +289,7 @@ def gym_rack(piece="gym-rack-135", W=1.35, D=0.86, H=2.14):
         for y in (-yu, yu):
             P.append(box("upright", x - u / 2, x + u / 2, y - u / 2, y + u / 2, 0.075, H, M["steel_black"], 0.004, 1, c))
         P.append(box("top_side", x - u / 2, x + u / 2, -yu, yu, H - u, H, M["steel_black"], 0.004, 1, c))
-        P.append(box("jhook", x - 0.03 * s - 0.03, x - 0.03 * s + 0.03, -yu - u / 2 - 0.09, -yu - u / 2, 1.40, 1.48, M["vinyl"], 0.006, 1, c))
+        P.append(box("jhook", x - 0.03 * s - 0.03, x - 0.03 * s + 0.03, -yu - u / 2 - 0.08, -yu - u / 2, 1.40, 1.48, M["vinyl"], 0.006, 1, c))
         P.append(box("safety", x - 0.025, x + 0.025, -yu - 0.11, yu + 0.05, 0.72, 0.78, M["metal"], 0.004, 1, c))
     P.append(box("base_back", -xu, xu, yu - u / 2, yu + u / 2, 0.0, 0.075, M["steel_black"], 0.004, 1, c))
     P.append(box("top_back", -xu, xu, yu - u / 2, yu + u / 2, H - u, H, M["steel_black"], 0.004, 1, c))
