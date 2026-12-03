@@ -1,6 +1,39 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
-# From 2.15 (Chat 2, 2026-12-02) — PT-2 texts delivered, route.ts to change
+# 5.13 — PT-2 card, route.ts fixes, R1b annex rules (written by 5.13, 2026-12-03)
+
+**Read this first.** "From 2.15" below is done (PT-2 + the 4 route.ts points).
+
+## Done (13779a2, fb044e9, e13da5d + docs)
+
+1. **PT-2** (`components/technical/PermitTracker.tsx`): once the route card knows the route, the list is `ROUTE_STEPS[stepRouteKey(result)]` (F1 / F2 / N1 / N2 / NH / AC); while the route is unknown it is the generic `PERMIT_STEPS`. `ROUTE_STEPS_DISCLAIMER` is always shown, with "Pașii pentru ruta X" or "lista generală". Titles, text, documents, who, deadline, fee and articles come from the route data (so in N1 / N2 / NH `dtac` / `avize` / `ac` read "Proiect tehnic…", "Depunerea notificării", "Răspunsul primăriei"). Ticks, notes and DOC refs are saved per id, so they survive a route change. Progress counts the shown list. The card and the tracker share `useRouteResult()` (exported from `PermitRouteCard.tsx`). The rest of the tracker UI is RO / EN / NL in `permits/trackerText.ts` (kept out of the locale JSONs, like `rules/uiText.ts`). `steps.ts`: the old-law claims are gone (ISU "over 28 m", start notice "10 days", "occupancy permit"), replaced with the 2.15 AC wording. There were no literal `TODO(Chat 2)` markers left in code.
+2. **route.ts** (R3 §6d), each with a test: (1) F2 only with `fixedRoof === false`; a covered terrace (any area) or an unanswered roof question goes F1 / N1 / AC; new card question "Acoperiș fix?" for terrace / pergola only; (2) note `cumulativeArea` on detached F1 / N1; (3) no `annexUseUnclear` for a garage on N1 (still on F1); (4) note `kitchenBathExtension` (art. 294 (2) b) (iv) 🟡) on attached bathroom > 25 m² or attached summer kitchen, route stays AC. New texts in `permitRoute` (RO / EN / NL JSONs, 3 keys + 1 reworded note).
+3. **R1b §4.2 rules**, all `status: "draft"`, source = Neufert 4th page: SAU-02 (clear height 200 / 180), SAU-03 (bench depth < 50 warns), SAU-05 (door swings out; skipped when a partition splits the module, because then the module door opens into the changing area and the cabin door is not modelled), SUM-01 (≥ 30 counter beside the hob), SUM-02 (≥ 60 hob–sink), WSH-01 (90 / 70 in front of a workbench, work stool ignored like the OFF-02 chair), OFF-05 (≥ 1.5 m² = desk front width × free depth, recommend), BTH-10 (55 in front of a tub), BTH-11 (room ≥ 160 × 200, recommend), GAR-01 (≥ 250 × 500), GAR-02 (car needs ≥ 220 clear), SHP-01 (≥ 400 wide), SHP-02 (passage 120 / 90), SHP-03 (door ≥ 100). New checks in `check.ts`: `roomMinSize`, `ceilingGrade`, `doorSwingOut`, `adjacentRun`, `itemGap`, `freeArea`, `doorWidth`; rule-only room types `garage` / `gym` / `shop` (no module type yet); tag `car`. Unit tests `rules/check.r1b.test.ts`.
+   - **Not coded** (`R1B_DEFERRED_RULE_IDS`): SAU-01 cabin footprint and SAU-04 headroom above the upper bench (need the cabin as its own room and the seat height of a bench set with a backrest; the bench-set item top 135 is the backrest), WSH-02 (no machine tag), OFF-04 (desk-side passage; GEN-05 covers the path to the desk), GYM-01/02 (item data), SUM-03 (= KIT-01).
+   - **Presets run** (35 standard + annex low variants): SUM-01/02 never fire today (no hob in the summer-kitchen presets; the grill is outside). **Fixed** (clearly wrong): 5.12 `workshop/workbench` tool cabinet stood 35 cm in front of the bench → moved to z 1.75 (90 free). Low sauna module: SAU-02 warn (190) next to ANX-02 block, as expected.
+   - **Flagged, not changed** (snapshot): `bathroom/spa` BTH-10 warn, 40 cm in front of the tub (layouts.ts is a hotspot, padureata session open); `sauna/lying` SAU-03 warn on `bench-low` 30 cm, which is the foot step (fix = relabel "Sauna Step", but the label drives the 3D model lookup owned by 3.x).
+- Gates: tsc 0; `npm run test:run` 1009 passed, 3 failed, all in 3.17's uncommitted P2 furniture files at that moment (`furnitureVariants*.test.ts`), none in 5.13 files; after 3.17 committed (5255f80, 3b34c16) `components/shared` is 21/21 green; `next build` ok.
+- Browser (demo, RO, local dev, data restored after): `docs/research/rules/5.13-permit-f1-sauna-ro.jpg` (F1 steps, saved tick on reception kept, cumulative note), `5.13-permit-n1-workshop-project-ro.jpg` + `-steps-ro.jpg` (N1 titles from the data), `5.13-permit-ac-house-ro.jpg` (13 AC steps, CU tick + DOC kept). No console errors. Not checked on prod or mobile width.
+
+## For Costin: value changes (R1b §4.1) — NOT applied, need your OK
+
+| Rule | Now | Proposed (Neufert p.) | Presets that would flag |
+|---|---|---|---|
+| KIT-01 work aisle | pass 100, block 90 | pass **120**, block 90 (p. 149) | 4 new warnings: `summer-kitchen/line` (counter-l, sink: 100), `summer-kitchen/galley` (counter-n, sink: 100), `kitchen/l-shape` (sink: 110), `kitchen/island` (counter-back: 100). In one 2.5 m module two 60-deep runs + 120 do not fit |
+| BTH-01 in front of WC | pass 60, block 55 | pass **75**, block 55 (p. 161) | none |
+| OFF-02 behind the desk | pass 80, block 70 | pass **100**, block **80** (p. 235) | 2 new warnings: `bedroom/workspace` (desk: 80), `office/dual` (desk1: 80) |
+| BTH-04 shower | shortest side ≥ 80 | also accept a 90 × 75 tray (p. 160) | none (no 90 × 75 tray in the presets; showers are 90 × 90, 80 × 90, 120 × 120) |
+| all | `source` | add "Neufert 4th p. N" to GEN-03 (113), BED-05 (159 🟡), KIT-01 (149), BTH-01 (161), BTH-04 (160), OFF-02 (235) | none (text only; left for the same OK) |
+
+## Open / next
+
+- SAU-03 on `sauna/lying`: relabel the step (needs the 3.x model owner) or exempt items ≤ 30 deep under a bench.
+- BTH-10 on `bathroom/spa`: move the item in front of the tub when layouts.ts is free.
+- Still to do from 5.12 "Next": A2 multi-module rooms, garage on 2 modules (GAR-01/02 are ready for it), low height in the other 3D views and drawings, PermitTracker on mobile width.
+- The "Permit Tracker" button on the Technical page is still English (TechnicalPage.tsx, not touched).
+
+
+# From 2.15 (Chat 2, 2026-12-02) — PT-2 texts delivered, route.ts to change (DONE in 5.13)
 
 PT-2 is unblocked. Texts: `src/features/design/permits/routeSteps/` (F1, F2, N1, N2, NH = house notification, AC), RO/EN/NL, status draft.
 
