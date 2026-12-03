@@ -15,6 +15,8 @@ import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useAuthStore } from "@/features/auth/store";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import { useProjectReady } from "../../hooks/useProjectReady";
+import StepSkeleton from "../shared/StepSkeleton";
 
 const WalkthroughScene = dynamic(() => import("./WalkthroughScene"), {
   ssr: false,
@@ -187,6 +189,7 @@ export default function WalkthroughPage() {
   const [mobilePanel, setMobilePanel] = useState<"none" | "controls" | "room">("none");
 
   useLandDesignSync();
+  const projectReady = useProjectReady(); // 1.10: no "No modules" flash
 
   // Default select first module
   useEffect(() => {
@@ -263,6 +266,8 @@ export default function WalkthroughPage() {
   const handleStartTour = useCallback(() => {
     controlsRef.current?.lock();
   }, []);
+
+  if (!projectReady) return <StepSkeleton />;
 
   if (modules.length === 0) {
     return (

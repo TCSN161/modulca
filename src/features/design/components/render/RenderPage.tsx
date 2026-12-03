@@ -30,6 +30,8 @@ import PublishButton from "@/features/gallery/components/PublishButton";
 import { getTierConfig } from "@/features/auth/types";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import { useProjectReady } from "../../hooks/useProjectReady";
+import StepSkeleton from "../shared/StepSkeleton";
 
 const RenderScene3D = dynamic(() => import("./RenderScene3D"), { ssr: false });
 const CombinedScene3D = dynamic(() => import("../visualize/CombinedScene3D"), { ssr: false });
@@ -153,6 +155,7 @@ export default function RenderPage() {
   // Hydrate from localStorage first (preserves furnitureOverrides from Step 6),
   // then fall back to land store if localStorage had nothing.
   useLandDesignSync();
+  const projectReady = useProjectReady(); // 1.10: no "No modules" flash
 
   useEffect(() => {
     if (modules.length > 0 && !selectedModule) {
@@ -357,6 +360,8 @@ export default function RenderPage() {
       return next;
     });
   }, []);
+
+  if (!projectReady) return <StepSkeleton />;
 
   if (modules.length === 0) {
     return (

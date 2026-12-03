@@ -15,6 +15,8 @@ import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import { useProjectReady } from "../../hooks/useProjectReady";
+import StepSkeleton from "../shared/StepSkeleton";
 
 type ViewMode = "single" | "all";
 
@@ -31,6 +33,7 @@ export default function VisualizePage() {
   const { saved, handleSave } = useSaveDesign();
 
   useLandDesignSync();
+  const projectReady = useProjectReady(); // 1.10: no "No modules" flash
 
   useEffect(() => {
     if (modules.length > 0 && !selectedModule) {
@@ -51,6 +54,8 @@ export default function VisualizePage() {
   const colorPalette = styleDirection
     ? FURNITURE_COLORS[styleDirection] || FURNITURE_COLORS.scandinavian
     : FURNITURE_COLORS.scandinavian;
+
+  if (!projectReady) return <StepSkeleton />;
 
   if (modules.length === 0) {
     return (
