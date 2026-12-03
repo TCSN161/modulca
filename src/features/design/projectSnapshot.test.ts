@@ -8,6 +8,7 @@ vi.mock("@/features/auth/projectService", () => ({
 import { useDesignStore } from "./store";
 import { useLandStore } from "@/features/land/store";
 import { setSelectedProducts, getSelectedProducts } from "./productSelection";
+import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
 import {
   ACTIVE_PROJECT_KEY,
   getProjectSnapshot,
@@ -92,5 +93,28 @@ describe("saveActiveProject", () => {
     mockSaveProject.mockResolvedValue({ ok: false, error: { code: "SUPABASE_ERROR", message: "x" } });
     await saveActiveProject("u1", "X");
     expect(localStorage.getItem(ACTIVE_PROJECT_KEY)).toBeNull();
+  });
+});
+
+describe("saveActiveProject plan refusals (5.15)", () => {
+  beforeEach(() => usePlanBlockStore.getState().clear());
+
+  it("reports a locked project and clears it after a successful save", async () => {
+    mockSaveProject.mockResolvedValueOnce({
+      ok: false,
+      error: { code: "SUPABASE_ERROR", message: "project_locked: read-only", hint: "project_locked" },
+    });
+    await saveActiveProject("u1", "House", "p1");
+    expect(usePlanBlockStore.getState()).toMatchObject({ block: "saveBlocked", projectId: "p1" });
+
+    mockSaveProject.mockResolvedValueOnce({ ok: true, value: { id: "p1", name: "House" } });
+    await saveActiveProject("u1", "House", "p1");
+    expect(usePlanBlockStore.getState().block).toBeNull();
+  });
+
+  it("stays silent on other errors (enforcement off)", async () => {
+    mockSaveProject.mockResolvedValueOnce({ ok: false, error: { code: "SUPABASE_ERROR", message: "network" } });
+    await saveActiveProject("u1", "House", "p1");
+    expect(usePlanBlockStore.getState().block).toBeNull();
   });
 });

@@ -1,5 +1,21 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+# 5.15 — plan-limit messages in the editor, /terms referral draft (written by 5.15, 2026-12-04)
+
+**Done**
+- `features/plan-limits/errors.ts` maps the 017 hints (`project_locked`, `project_limit`) and ai-render 423 to `saveBlocked` / `createBlocked` / `renderBlocked`; `ProjectServiceError` now carries `hint`.
+- Every editor save reports through `saveActiveProject` (autosave, Save buttons, Finalize, Express); `PlanBlockedNotice` (message + `/dashboard/active-projects` + `/pricing`) is mounted in `CloudSyncProvider` and `ExpressPage`; `/project/new` shows it inline.
+- Render: POST body sends `projectId`; 423 shows the translated text in the status bar and the notice.
+- Client-only limit checks (`/project/new`, Finalize) use the new text only when `/api/plan/projects` says enforced; otherwise unchanged. Under enforcement Finalize lets an existing project save (the database decides).
+- Draft only: `docs/drafts/terms-referral-section-2026-12-04.md` (RO/EN/NL). `/terms` not edited.
+- Checked in the browser: render 423 (simulated response, RO). Save and create refusals: unit tests only; nothing checked against a database with 017 enforcing.
+
+**Open**
+- `GET /api/ai-render` (Text → Image) has no `projectId` check, so a locked project can still render in that mode, and upscale is not checked either (Chat 3/4, server).
+- Off enforcement (existing behaviour): Finalize "Save Project" at the plan limit shows the upgrade box even when updating an existing project.
+- No UI calls `duplicateProject` today; its error would carry the hint.
+- Before publishing the terms: see "De hotărât înainte de publicare" in the draft (Stripe credit only with a test key, month expiry, burst wording, beta wording).
+
 # 5.14 — referral + downgrade UI (written by 5.14, 2026-12-04)
 
 **Done** (d56ebe1, 193f1fc, 5388c30, a778425, 14b53ab). Everything hides itself unless `/api/plan/projects` says `enforced && schemaReady` (locks, banners, choose screen) or `/api/referral` says `enabled` (referral link + page).

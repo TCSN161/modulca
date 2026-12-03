@@ -13,6 +13,7 @@ import { getTierConfig } from "@/features/auth/types";
 import { STYLE_DIRECTIONS } from "@/features/design/styles";
 import { COUNTY_CENTROIDS } from "./countyCentroids";
 import { EMPTY_ANSWERS, normalizeBrief } from "./normalize";
+import { PlanBlockedNotice } from "@/features/plan-limits/components/PlanBlockedNotice";
 import { runExpress, retryFailedRenders, presentationUrl } from "./orchestrator";
 import { createClientDeps, loadExpressJob, markSceneCapturePending } from "./clientDeps";
 import { expressT, toExpressLocale } from "./i18n";
@@ -90,6 +91,7 @@ export default function ExpressPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       {busy && <ExpressCaptureScene />}
+      <PlanBlockedNotice />
       <h1 className="text-2xl font-bold text-brand-teal-800">{t.title}</h1>
       <p className="mt-2 text-sm text-gray-600">{t.subtitle}</p>
 

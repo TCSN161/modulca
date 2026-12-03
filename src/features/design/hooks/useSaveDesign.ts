@@ -5,6 +5,7 @@ import { useDesignStore } from "../store";
 import { useAuthStore } from "@/features/auth/store";
 import { loadProject } from "@/features/auth/projectService";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { planBlockFromSaveError } from "@/features/plan-limits/errors";
 import { applyProjectSnapshot, saveActiveProject, getActiveProject } from "../projectSnapshot";
 
 /**
@@ -47,6 +48,8 @@ export function useSaveDesign() {
         if (result.ok) {
           cloudProjectIdRef.current = result.value.id;
           setCloudSynced(true);
+        } else if (planBlockFromSaveError(result.error)) {
+          return; // refused by the plan: the notice explains, no "Saved" flash
         }
       } catch (err) {
         console.warn("[useSaveDesign] cloud save failed:", err);

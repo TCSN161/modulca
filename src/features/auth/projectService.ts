@@ -55,6 +55,8 @@ export interface ProjectSavePayload {
 export type ProjectServiceError = {
   code: "SUPABASE_ERROR" | "NOT_FOUND" | "STORAGE_ERROR";
   message: string;
+  /** Postgres hint, e.g. `project_locked` / `project_limit` (migration 017). */
+  hint?: string;
 };
 
 export type ProjectResult<T> =
@@ -264,7 +266,7 @@ export async function saveProject(
     }
 
     console.warn("[projectService] update error:", updateResult.error.message);
-    return { ok: false, error: { code: "SUPABASE_ERROR", message: updateResult.error.message } };
+    return { ok: false, error: { code: "SUPABASE_ERROR", message: updateResult.error.message, hint: updateResult.error.hint } };
   }
 
   // INSERT: try with extended columns, fall back if needed
@@ -298,12 +300,12 @@ export async function saveProject(
     }
     if (fbResult.error) {
       console.warn("[projectService] insert fallback error:", fbResult.error.message);
-      return { ok: false, error: { code: "SUPABASE_ERROR", message: fbResult.error.message } };
+      return { ok: false, error: { code: "SUPABASE_ERROR", message: fbResult.error.message, hint: fbResult.error.hint } };
     }
   }
 
   console.warn("[projectService] insert error:", insertResult.error.message);
-  return { ok: false, error: { code: "SUPABASE_ERROR", message: insertResult.error.message } };
+  return { ok: false, error: { code: "SUPABASE_ERROR", message: insertResult.error.message, hint: insertResult.error.hint } };
 }
 
 /** Load a single project by ID */

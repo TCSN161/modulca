@@ -8,6 +8,7 @@ import { switchProjectScope } from "../../switchProject";
 import { useLandStore } from "@/features/land/store";
 import { hasPendingSelectedProducts, subscribeSelectedProducts } from "../../productSelection";
 import { loadProject, saveProject, listProjects } from "@/features/auth/projectService";
+import { PlanBlockedNotice } from "@/features/plan-limits/components/PlanBlockedNotice";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { ProjectLoadingContext } from "../../hooks/useProjectReady";
 
@@ -185,6 +186,9 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
   }, [isAuthenticated, userId, projectId, hydrated, modules, finishLevel, styleDirection, savedRenders, productsVersion, gridCells]);
 
   return (
-    <ProjectLoadingContext.Provider value={cloudLoading}>{children}</ProjectLoadingContext.Provider>
+    <ProjectLoadingContext.Provider value={cloudLoading}>
+      {children}
+      <PlanBlockedNotice />
+    </ProjectLoadingContext.Provider>
   );
 }

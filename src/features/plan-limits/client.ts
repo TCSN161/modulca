@@ -44,6 +44,11 @@ export async function fetchPlanProjects(): Promise<PlanProjectsResponse | null> 
   }
 }
 
+/** Asks the server whether limits are enforced; false in demo, signed out or on error. */
+export async function isPlanUiActive(): Promise<boolean> {
+  return planUiActive(await fetchPlanProjects());
+}
+
 export type SaveActiveResult =
   | { ok: true; data: PlanProjectsResponse }
   | { ok: false; error: "cooldown"; nextSwapAt: string | null }

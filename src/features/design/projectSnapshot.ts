@@ -23,6 +23,8 @@ import { toPersistedRender } from "./renderStorage";
 import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
+import { planBlockFromSaveError } from "@/features/plan-limits/errors";
+import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
 import { landToProjectData, landFromProjectData } from "@/features/land/persistence";
 import {
   saveProject,
@@ -129,6 +131,10 @@ export async function saveActiveProject(
     name,
     data: getProjectSnapshot(),
   });
+  // 5.15: every editor save passes here, so a plan refusal is reported once for all of them
+  const planBlock = result.ok ? null : planBlockFromSaveError(result.error);
+  if (planBlock) usePlanBlockStore.getState().report(planBlock, targetId || undefined);
+  else if (result.ok && usePlanBlockStore.getState().block !== "renderBlocked") usePlanBlockStore.getState().clear();
   if (result.ok && typeof window !== "undefined") {
     // A newly created project gets its own local copy before we navigate to it
     if (result.value.id !== targetId) copyStoresToProject(result.value.id);
