@@ -22,8 +22,8 @@ Tests: `locks.test.ts`, `inactivity.test.ts`, `referral/rules.test.ts`, `billing
 Not verified live: no SQL applied, no Stripe test-mode event run, no signed-in browser run, cron never executed on Vercel.
 
 ## Costin / MAIN
-1. SQL Editor → `docs/MCA-SQL-017-APPLY.sql`: PASUL 0 (all true), PASUL 1 (paste migration 017), PASUL 2 (all true).
-2. Stripe **test** dashboard → webhook endpoint: add events `invoice.paid` and `charge.refunded` (others already there).
+1. ✅ Done 2026-12-03: 017 is on prod; PASUL 0 + PASUL 2 (14 checks) all true; trigger test (self-rolled-back) passed: locked edit refused, unlock refused, soft-delete allowed, insert over limit refused, updated_at kept. 0 locked projects after.
+2. ✅ Done 2026-12-03: Stripe TEST destination `engaging-bliss` now listens to 6 events (+ `invoice.paid`, `charge.refunded`). Sandbox `stripe trigger` for customer.subscription.updated, invoice.paid, charge.refunded → all delivered to www.modulca.eu, 200 OK (fixtures have no ModulCA user, so no DB change). Cron `billing-daily` run once from the Vercel dashboard → 200, no warnings.
 3. Leave flags unset until Chat 5 ships the UI. Then, in this order: `REFERRAL_ENABLED=1` → `PLAN_LIMITS_ENFORCE=1` → (after a test-mode run) `REFERRAL_REWARDS_ENABLED=1`.
 4. Dry run any time: `curl -H "Authorization: Bearer $CRON_SECRET" "https://www.modulca.eu/api/cron/billing-daily?dry=1"`.
 
