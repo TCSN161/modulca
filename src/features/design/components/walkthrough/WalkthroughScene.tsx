@@ -28,6 +28,9 @@ import {
 import * as THREE from "three";
 import { freeSpotWorld, lookTargetWorld } from "./spawn";
 
+/** Element (in WalkthroughPage) whose clicks lock the pointer. Kept as a literal attribute there so the page does not import this 3D module. */
+const WALKTHROUGH_LOCK_SELECTOR = "[data-walkthrough-lock-area]";
+
 const MOVE_SPEED = 3; // m/s
 const EYE_HEIGHT = 1.6;
 const AUTO_TOUR_SPEED = 1.2; // m/s — slower for guided tour
@@ -459,7 +462,9 @@ function SceneContent({
         );
       })}
 
-      <PointerLockControls ref={controlsRef} />
+      {/* Lock only on clicks inside the 3D area. Without a selector drei listens on the whole document, so a click on a
+          step link asked for pointer lock right before navigation removed the canvas (Sentry MODULCA-WEB-7). */}
+      <PointerLockControls ref={controlsRef} selector={WALKTHROUGH_LOCK_SELECTOR} />
       {!autoTour && <MovementController cameraPositionRef={cameraPositionRef} wallBoxes={wallBoxes} />}
       <AutoTourController
         modules={modules}

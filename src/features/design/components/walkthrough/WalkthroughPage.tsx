@@ -553,7 +553,7 @@ export default function WalkthroughPage() {
         </aside>
 
         {/* ── Center — 3D Scene ── */}
-        <main className="flex-1 overflow-hidden relative">
+        <main className="flex-1 overflow-hidden relative" data-walkthrough-lock-area="">
           <SceneErrorBoundary>
             <WalkthroughScene
               teleportTarget={teleportTarget}
