@@ -13,6 +13,7 @@ import { BUILDING_PRESETS } from "@/shared/types";
 import { useTranslations } from "next-intl";
 import { usePlanProjects } from "@/features/plan-limits/usePlanProjects";
 import { LockedProjectCard } from "@/features/plan-limits/components/LockedProjectCard";
+import { useReferral } from "@/features/referral/useReferral";
 
 /**
  * Curated showcase templates for the dashboard — mapped to real BUILDING_PRESETS
@@ -50,6 +51,8 @@ export default function DashboardPage() {
   // 5.14: locked projects (PLAN_LIMITS_ENFORCE on + migration 017); none while enforcement is off.
   const tPlan = useTranslations("plan");
   const { plan: planRaw, active: planActive, reload: reloadPlan } = usePlanProjects(authReady && !!userId);
+  const tRef = useTranslations("referral");
+  const { data: referral } = useReferral(authReady && !!userId);
   const plan = planActive ? planRaw : null;
   const lockedById = new Map((plan?.projects ?? []).filter((p) => p.locked).map((p) => [p.id, p]));
   const atLimit = plan ? !plan.canCreate : maxProjects !== -1 && projects.length >= maxProjects;
@@ -258,6 +261,18 @@ export default function DashboardPage() {
               )}
             </div>
           </div>
+
+          {/* 5.14: referral (only when REFERRAL_ENABLED) */}
+          {referral && (
+            <Link
+              href="/dashboard/referral"
+              className="mb-8 flex items-center justify-between rounded-[12px] bg-white border border-brand-bone-300/60 p-4 shadow-card hover:shadow-subtle transition-all"
+              data-testid="dashboard-referral-link"
+            >
+              <span className="text-sm font-semibold text-brand-charcoal">{tRef("navLink")}</span>
+              <span className="text-xs font-bold text-brand-olive-700">→</span>
+            </Link>
+          )}
 
           {/* Start from Template */}
           <div className="mb-8">

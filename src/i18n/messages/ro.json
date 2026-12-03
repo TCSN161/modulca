@@ -1844,5 +1844,46 @@
       "updatePayment": "Actualizează plata",
       "planEnded": "Planul tău s-a încheiat. Proiectele peste limita planului {tier} sunt blocate (doar citire), nu șterse."
     }
+  },
+  "referral": {
+    "back": "← Panou de control",
+    "navLink": "Invită un prieten",
+    "title": "Invită un prieten care visează la o casă",
+    "intro": "Trimite linkul tău personal cui vrei tu. Noi nu trimitem invitații în numele tău.",
+    "yourLink": "Linkul tău personal",
+    "copyLink": "Copiază",
+    "copied": "Copiat!",
+    "share": "WhatsApp",
+    "email": "Email",
+    "shareText": "Îmi proiectez casa modulară pe ModulCA. Încearcă și tu: {link}",
+    "emailSubject": "Încearcă ModulCA",
+    "betaNote": "Cât timp suntem în beta, linkul tău funcționează și ca invitație beta.",
+    "rewardsOff": "Recompensele nu sunt active încă. Linkul funcționează deja ca invitație.",
+    "bonusUntil": "Ai Premium din recomandări până pe {date}.",
+    "progressTitle": "Progresul tău",
+    "monthsThisYear": "{n} / {cap} luni câștigate anul acesta",
+    "stats": {
+      "pending": "În așteptare",
+      "activated": "Activi",
+      "paid": "Au ales un plan"
+    },
+    "friend": "Prieten {n}",
+    "status": {
+      "pending": "în așteptare",
+      "activated": "activ",
+      "paid": "plătit"
+    },
+    "noFriends": "Încă nu s-a înscris nimeni cu linkul tău.",
+    "rulesTitle": "Regulile pe scurt",
+    "rules": {
+      "friend": "Prietenul tău primește {days, plural, one {# zi} few {# zile} other {# de zile}} de Premium gratuit, fără card și fără reînnoire automată.",
+      "activation": "Tu primești o lună Premium când prietenul își salvează primul proiect cu cel puțin un modul în {window, plural, one {# zi} few {# zile} other {# de zile}} de la înscriere (doar dacă ești pe planul Explorer), după o verificare de {hold, plural, one {# zi} few {# zile} other {# de zile}}.",
+      "paid": "Încă o lună când prietenul plătește prima factură și trec {hold, plural, one {# zi} few {# zile} other {# de zile}} fără rambursare. Dacă ai deja un plan plătit, primești credit în cont egal cu o lună Premium.",
+      "cap": "Cel mult {cap} luni câștigate pe an calendaristic și cel mult {pending} invitații în așteptare în același timp.",
+      "noCash": "Lunile câștigate nu au valoare în bani și nu pot fi transferate. Conturile cu adrese de unică folosință, același card ca al tău sau înscrierile în serie nu primesc recompense."
+    },
+    "termsLink": "Termeni și condiții",
+    "unavailable": "Programul de recomandări nu este disponibil acum.",
+    "loading": "Se încarcă…"
   }
 }

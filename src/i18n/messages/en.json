@@ -1452,5 +1452,46 @@
       "updatePayment": "Update payment",
       "planEnded": "Your plan has ended. Projects over the {tier} limit are locked (read-only), not deleted."
     }
+  },
+  "referral": {
+    "back": "← Dashboard",
+    "navLink": "Invite a friend",
+    "title": "Invite a friend who dreams of a home",
+    "intro": "Send your personal link to anyone you like. We never send invitations on your behalf.",
+    "yourLink": "Your personal link",
+    "copyLink": "Copy",
+    "copied": "Copied!",
+    "share": "WhatsApp",
+    "email": "Email",
+    "shareText": "I'm designing my modular home on ModulCA. Try it too: {link}",
+    "emailSubject": "Try ModulCA",
+    "betaNote": "While we are in beta, your link also works as a beta invite.",
+    "rewardsOff": "Rewards are not active yet. The link already works as an invite.",
+    "bonusUntil": "You have Premium from referrals until {date}.",
+    "progressTitle": "Your progress",
+    "monthsThisYear": "{n} / {cap} months earned this year",
+    "stats": {
+      "pending": "Pending",
+      "activated": "Active",
+      "paid": "Chose a plan"
+    },
+    "friend": "Friend {n}",
+    "status": {
+      "pending": "pending",
+      "activated": "active",
+      "paid": "paid"
+    },
+    "noFriends": "Nobody has signed up with your link yet.",
+    "rulesTitle": "The rules in short",
+    "rules": {
+      "friend": "Your friend gets {days, plural, one {# day} other {# days}} of Premium for free, no card and no automatic renewal.",
+      "activation": "You get one Premium month when your friend saves a first project with at least one module within {window, plural, one {# day} other {# days}} of signing up (only if you are on the Explorer plan), after a {hold, plural, one {#-day} other {#-day}} check.",
+      "paid": "One more month when your friend pays a first invoice and {hold, plural, one {# day passes} other {# days pass}} without a refund. If you already have a paid plan, you get account credit equal to one Premium month.",
+      "cap": "At most {cap} months earned per calendar year and at most {pending} pending invitations at a time.",
+      "noCash": "Earned months have no cash value and cannot be transferred. Disposable email addresses, the same card as yours, or bulk sign-ups get no rewards."
+    },
+    "termsLink": "Terms and conditions",
+    "unavailable": "The referral programme is not available right now.",
+    "loading": "Loading…"
   }
 }
