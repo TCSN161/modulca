@@ -1,5 +1,24 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+# 5.14 — referral + downgrade UI (written by 5.14, 2026-12-04)
+
+**Done** (d56ebe1, 193f1fc, 5388c30, a778425, 14b53ab). Everything hides itself unless `/api/plan/projects` says `enforced && schemaReady` (locks, banners, choose screen) or `/api/referral` says `enabled` (referral link + page).
+
+1. **Dashboard** (`app/(app)/dashboard/page.tsx`): locked projects = `LockedProjectCard` (thumbnail with lock, name, date, "Blocat" badge, View + Delete; no editor link). With locks on, the project counter and "New project" count active projects only; at the limit `plan.limit.createBlocked` + links. Read-only view `/dashboard/locked?id=` (`LockedProjectView`): why it is locked + CTA (choose active / plans), modules, area (modules × 9 m²), saved renders (signed URLs), plan; export = JSON summary (summary + full project data), print-to-PDF, render download; delete (soft, to trash).
+2. **Choose active projects** `/dashboard/active-projects` (`ChooseActiveProjects`): checkboxes up to `maxProjects`, default = current active set (most recent first), counter, POST `/api/plan/active` in recency order, 429 → next date, cooldown date shown after a save. `?before=1` = choose before a promo / bonus ends (Explorer limit, `lockedOnExplorer` preview) → **use this link in the 4.06 promo 7-day email** (decision 8).
+3. **Referral** `/dashboard/referral` (`features/referral/components/ReferralPage`): link (copy, WhatsApp `wa.me/?text=`, `mailto:` — sent by the user), anonymous "Prieten N — status" rows from counts, months this year / cap, rules with numbers from the API, beta-invite note, Premium-until date, rewards-off note. Dashboard card "Invită un prieten" only when enabled.
+4. **Banners** (`PlanBanners`): red while `paymentGraceUntil` runs (button = Stripe portal when the user has a customer id); amber when `lockedCount > 0` (+ "Planul tău s-a încheiat" on Explorer). `/api/plan/projects` now also returns `paymentGraceUntil` (additive).
+- Copy: `plan.*` and `referral.*` in ro/en/nl.json (RO wording from the R10 §4 draft). **Costin must read the RO text before enforcement goes on.**
+- Dev-only test hooks (never read in production builds): `localStorage.mca_plan_mock` (PlanProjectsResponse JSON, POST simulated), `mca_referral_mock`.
+- Tests: 53 in plan-limits / referral / dashboard; full suite 1089/1089; tsc 0; `next build` ok. Screenshots (demo mode, local server with Supabase env empty, mocks; data removed after): `docs/research/billing/5.14-*.jpg`.
+
+**Not done / open**
+- In the editor: saving a locked project (`project_locked` hint) and rendering (423) still show the generic error; keys `plan.locked.saveBlocked` / `plan.locked.renderBlocked` exist but are not wired (design store / RenderPage are other folders). Opening `/project/<locked id>/…` directly still opens the editor (writes fail in the DB).
+- `plan.limit.createBlocked` not wired into `canCreateProject()` reason / `/project/new` (auth store = hotspot).
+- Referral "Termeni și condiții" links to `/terms`, which has no referral section yet (UCPD art. 7: terms must be published) → Chat 4 / legal.
+- Choose screen: thumbnails show a placeholder when the project has no saved thumbnail; module counts are not in the plan response.
+- Not checked on prod, NL/EN only via tests, no mobile-width screenshot.
+
 ## For Chat 5 (UI) — referral + non-destructive downgrade (from 4.07, 2026-12-03)
 
 Server side is on master (spec `docs/research/2026-12-03-referral-downgrade-spec.md`, decisions §8). All of it is a no-op until MAIN applies migration 017 and turns the flags on, so the UI must handle `enabled:false` / `schemaReady:false` / `enforced:false` by hiding itself.
