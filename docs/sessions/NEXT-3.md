@@ -23,7 +23,7 @@
 
 ### ✅ 3.16 bathroom (Thu 3 Dec): wall-hung WC (+ raised), vanity 60/80/100, accessible basin, mirror, showers 80/90/mirrored/roll-in
 
-`docs/research/blender-3d/3.16/build_bathroom.py` (headless: `blender -b --factory-startup -P build_bathroom.py`), 11 GLBs, 508 KB. Not yet seen in the app. Still open from the bathroom list: water heater, towel radiator, mirror cabinet.
+`docs/research/blender-3d/3.16/build_bathroom.py` (headless: `blender -b --factory-startup -P build_bathroom.py`), 11 GLBs, 508 KB. Checked in Visualize (standard, spa, accessible; standard turned 90°); not checked in Walkthrough or Render. Still open from the bathroom list: water heater, towel radiator, mirror cabinet.
 
 ### ▶ P2 next (W50): bathroom, gazebo set, gym (B0 §3)
 - **Bathroom**: wall-hung WC, basin 60×46 + vanity, shower 90×90 / 80×80 tray + glass, water heater, towel radiator, mirror cabinet (replace the half-size kit models).

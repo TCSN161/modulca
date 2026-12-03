@@ -19,8 +19,8 @@ OUT = BATH  # export() reads the module-level OUT
 
 SPEC.update({  # base colour (linear), roughness, metallic, texture key, [alpha]
     "ceramic": ((0.83, 0.83, 0.81), 0.12, 0.0, False),
-    "chrome": ((0.66, 0.68, 0.70), 0.16, 0.85, False),
-    "mirror_glass": ((0.62, 0.70, 0.74), 0.04, 0.9, False),
+    "chrome": ((0.68, 0.70, 0.72), 0.22, 0.45, False),
+    "mirror_glass": ((0.66, 0.76, 0.80), 0.06, 0.1, False),  # no env map in the app: metal reads black
     "glass_clear": ((0.55, 0.72, 0.74), 0.04, 0.0, False, 0.22),
     "plaster": ((0.66, 0.65, 0.62), 0.7, 0.0, False),
     "shadow": ((0.05, 0.05, 0.05), 0.9, 0.0, False),
