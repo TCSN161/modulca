@@ -40,7 +40,16 @@ export type FurnitureType =
   | "desk"
   | "office-chair"
   | "monitor"
-  | "drawer-unit";
+  | "drawer-unit"
+  // 3.16 bathroom set (separate types where two pieces share a footprint)
+  | "toilet"
+  | "toilet-raised"
+  | "vanity"
+  | "basin-low"
+  | "mirror"
+  | "shower"
+  | "shower-left"
+  | "shower-rollin";
 
 /**
  * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
@@ -241,6 +250,75 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
       src: `${B0} §1.5: drawer depth + 0.40 in front (GEN-15)`,
     }),
   ],
+  // ---- 3.16 bathroom (B0 §1.6, Neufert p. 160–161): generic shapes
+  toilet: [
+    v("wc-wall-40", "toilet", "Vas WC suspendat cu rezervor încastrat", "Wall-hung WC with concealed cistern", "Hangtoilet met inbouwreservoir", 0.4, 0.6, 1.14, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: free ≥ 0.60 in front (BTH-01); R1b §3.5: WC with cistern in the wall 40×60`,
+    }),
+  ],
+  "toilet-raised": [
+    v("wc-wall-raised-40", "toilet-raised", "Vas WC suspendat înălțat (șezut 48)", "Raised wall-hung WC (seat 48)", "Verhoogd hangtoilet (zit 48)", 0.4, 0.6, 1.14, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `R1b BTH-09: WC seat 48 cm; ${B0} §1.6`,
+    }),
+  ],
+  vanity: [
+    v("vanity-60", "vanity", "Lavoar cu mobilier 60", "Washbasin with cabinet 60", "Wastafelmeubel 60", 0.6, 0.46, 1.02, {
+      use: 0.6,
+      src: `${B0} §1.6: rim 0.85, free ≥ 0.60 in front (BTH-03)`,
+    }),
+    v("vanity-80", "vanity", "Lavoar cu mobilier 80", "Washbasin with cabinet 80", "Wastafelmeubel 80", 0.8, 0.5, 1.02, {
+      use: 0.6,
+      src: `${B0} §1.6: rim 0.85, free ≥ 0.60 in front (BTH-03)`,
+    }),
+    v("vanity-100", "vanity", "Lavoar cu mobilier 100", "Washbasin with cabinet 100", "Wastafelmeubel 100", 1.0, 0.5, 1.02, {
+      use: 0.6,
+      src: `${B0} §1.6: rim 0.85, free ≥ 0.60 in front (BTH-03)`,
+    }),
+  ],
+  "basin-low": [
+    v("basin-low-100", "basin-low", "Lavoar accesibil, liber dedesubt", "Accessible washbasin, open below", "Aangepaste wastafel, onderrijdbaar", 1.0, 0.5, 0.87, {
+      use: 0.75,
+      needsSolidWall: true,
+      src: "R1b BTH-03/BTH-09 (est.): rim 0.70 as in the 5.06 layout, knees free",
+    }),
+  ],
+  mirror: [
+    v("mirror-60", "mirror", "Oglindă 60×80", "Mirror 60×80", "Spiegel 60×80", 0.6, 0.03, 0.8, {
+      mountY: 1.05,
+      needsSolidWall: true,
+      src: `${B0} §1.6 (est.): above the basin`,
+    }),
+  ],
+  shower: [
+    v("shower-80x80", "shower", "Duș 80×80 cu paravan", "Shower 80×80 with screen", "Douche 80×80 met wand", 0.8, 0.8, 2.1, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: tray ≥ 80×80 (BTH-04), entry ≥ 0.60; screen on the right`,
+    }),
+    v("shower-90x90", "shower", "Duș 90×90 cu paravan", "Shower 90×90 with screen", "Douche 90×90 met wand", 0.9, 0.9, 2.1, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: tray 90×90, entry ≥ 0.60; screen on the right`,
+    }),
+  ],
+  "shower-left": [
+    v("shower-80x90-left", "shower-left", "Duș 80×90, paravan stânga", "Shower 80×90, screen left", "Douche 80×90, wand links", 0.8, 0.9, 2.1, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: mirrored version for a right-hand corner`,
+    }),
+  ],
+  "shower-rollin": [
+    v("shower-120-rollin", "shower-rollin", "Duș accesibil 120×120", "Roll-in shower 120×120", "Inrijdouche 120×120", 1.2, 1.2, 2.1, {
+      use: 0.75,
+      needsSolidWall: true,
+      src: "R1b BTH-09 (est.): flush floor, fold-down seat, grab bar",
+    }),
+  ],
   "sauna-door": [
     v("sauna-door-70", "sauna-door", "Ușă saună din sticlă 70×190", "Glass sauna door 70×190", "Glazen saunadeur 70×190", 0.7, 0.14, 1.9, {
       use: 0.7,
@@ -291,6 +369,17 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   "office-chair": "office-chair",
   monitor: "monitor",
   "drawer unit": "drawer-unit",
+  // 3.16 bathroom
+  toilet: "toilet",
+  wc: "toilet",
+  "raised toilet": "toilet-raised",
+  vanity: "vanity",
+  washbasin: "vanity",
+  "low vanity": "basin-low",
+  mirror: "mirror",
+  shower: "shower",
+  "rain shower": "shower-left",
+  "roll-in shower": "shower-rollin",
 };
 
 /** variant used when a label comes without a slot size */
@@ -307,6 +396,9 @@ export const LABEL_DEFAULT: Record<string, string> = {
   shelving: "shelving-wood-89",
   desk: "desk-120",
   "office desk": "desk-120",
+  vanity: "vanity-80",
+  washbasin: "vanity-60",
+  shower: "shower-90x90",
 };
 
 export function variantsForLabel(label: string): FurnitureVariant[] {

@@ -21,6 +21,10 @@
 - **5.12 slots that fit no model yet** (they keep the kit/primitive): Sauna Bench 1.90/1.95 long (models are 1.20/1.80; depth 0.30/0.40 too), Office Desk 1.2×0.7, Kitchen Counter 0.35 filler, Prep Table, garden-office Bookshelf 0.8×0.35, summer-kitchen Chair 0.45 / Dining Table 1.2×0.8.
 - Not verified: FPS on Costin's phone; the new models seen in the app (no annex preset committed when 3.15 ran; GLB bbox + registry tests only); glass door transparency in three.js (alpha BLEND exported).
 
+### ✅ 3.16 bathroom (Thu 3 Dec): wall-hung WC (+ raised), vanity 60/80/100, accessible basin, mirror, showers 80/90/mirrored/roll-in
+
+`docs/research/blender-3d/3.16/build_bathroom.py` (headless: `blender -b --factory-startup -P build_bathroom.py`), 11 GLBs, 508 KB. Not yet seen in the app. Still open from the bathroom list: water heater, towel radiator, mirror cabinet.
+
 ### ▶ P2 next (W50): bathroom, gazebo set, gym (B0 §3)
 - **Bathroom**: wall-hung WC, basin 60×46 + vanity, shower 90×90 / 80×80 tray + glass, water heater, towel radiator, mirror cabinet (replace the half-size kit models).
 - **Gazebo / terrace**: picnic table 183 + benches (5.12 slots: Garden Bench 1.83×0.45, Picnic Table 1.83×0.76), sun lounger 0.7×1.95, outdoor sofa, coffee/side table, planter, deck box.
