@@ -92,10 +92,18 @@ function parseYamlValue(val) {
 }
 
 /**
+ * Read a text input with LF line endings. Git on Windows (core.autocrlf)
+ * checks files out with CRLF, which the parsers below don't expect.
+ */
+function readText(filePath) {
+  return readFileSync(filePath, "utf-8").replace(/\r\n/g, "\n");
+}
+
+/**
  * Parse Markdown file with YAML frontmatter (--- delimited).
  */
 function parseFrontmatter(filePath) {
-  const raw = readFileSync(filePath, "utf-8");
+  const raw = readText(filePath);
   const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!fmMatch) {
     console.warn(`  ⚠ No frontmatter in ${filePath}`);
@@ -153,7 +161,7 @@ function scanRegionMetas() {
       continue;
     }
 
-    const yaml = parseSimpleYaml(readFileSync(metaPath, "utf-8"));
+    const yaml = parseSimpleYaml(readText(metaPath));
 
     // Count articles in this region
     const articleCount = readdirSync(dirPath).filter(
