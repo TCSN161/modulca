@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import { usePlanProjects } from "@/features/plan-limits/usePlanProjects";
 import { LockedProjectCard } from "@/features/plan-limits/components/LockedProjectCard";
 import { useReferral } from "@/features/referral/useReferral";
+import { PlanBanners } from "@/features/plan-limits/components/PlanBanners";
 
 /**
  * Curated showcase templates for the dashboard — mapped to real BUILDING_PRESETS
@@ -190,6 +191,20 @@ export default function DashboardPage() {
               <p className="text-sm text-green-800 font-medium">{upgradeMsg}</p>
             </div>
           )}
+
+          {/* 5.14: payment grace / locked projects (only with enforcement on) */}
+          <PlanBanners
+            plan={plan}
+            onManagePayment={
+              stripeCustomerId
+                ? async () => {
+                    setPortalMsg(null);
+                    const r = await openCustomerPortal(stripeCustomerId, { notify: false });
+                    if (r !== "redirected") setPortalMsg(portalFallbackMessage(r));
+                  }
+                : undefined
+            }
+          />
 
           {/* Welcome Section */}
           <div className="mb-8">
