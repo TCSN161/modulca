@@ -5,13 +5,14 @@ import {
   setSelectedProducts,
   parseSelectedProducts,
 } from "./productSelection";
+import { scopedKey } from "@/shared/lib/projectScope";
 
 describe("productSelection (BUG-X03)", () => {
   beforeEach(() => localStorage.clear());
 
   it("round-trips the {productId, quantity} shape", () => {
     setSelectedProducts([{ productId: "oak-floor", quantity: 3 }]);
-    expect(JSON.parse(localStorage.getItem(SELECTED_PRODUCTS_KEY)!)).toEqual([
+    expect(JSON.parse(localStorage.getItem(scopedKey(SELECTED_PRODUCTS_KEY))!)).toEqual([
       { productId: "oak-floor", quantity: 3 },
     ]);
     expect(getSelectedProducts()).toEqual([{ productId: "oak-floor", quantity: 3 }]);
