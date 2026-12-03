@@ -4,6 +4,7 @@ import { getAuthenticatedUser } from "@/shared/lib/api-auth";
 import { getSupabaseServer } from "@/shared/lib/supabase-server";
 import { decideClaim, normalizeEmail } from "@/features/beta/claim";
 import { computeBillingStatus, type BillingProfile } from "../../stripe/billing";
+import { handleReferralAtClaim, type ClaimReferralResult } from "@/features/referral/server";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,11 @@ export const dynamic = "force-dynamic";
  * Looks the verified email up in `beta_invites` (service role), and if the user is invited
  * stores the invite date in `profiles.beta_invited_at` (the promo anchor, BUG-B2-02).
  * Returns the server BillingStatus plus { invited, source, codeRejected }.
+ *
+ * 4.07 (migration 017, all no-ops before it): body.ref = referral code from /register?ref=CODE. With
+ * REFERRAL_ENABLED=1 the friend is attached to the referrer; once the email is verified the friend gets a beta
+ * invite (beta period) or 30 days Premium (bonus_premium_until). Response adds { referral: { reason, consumed,
+ * friendGrant }, lockedProjectCount }. Also stamps profiles.last_active_at (inactivity rule, 24 months).
  * Before migration 013 is applied the table/column are missing: the route then answers
  * "not invited" (no promo) instead of failing.
  */
@@ -30,9 +36,11 @@ export async function POST(req: NextRequest) {
   }
 
   let code: string | null = null;
+  let ref: string | null = null;
   try {
-    const body = (await req.json()) as { code?: unknown };
+    const body = (await req.json()) as { code?: unknown; ref?: unknown };
     if (typeof body?.code === "string") code = body.code.slice(0, 64);
+    if (typeof body?.ref === "string") ref = body.ref.slice(0, 32);
   } catch {
     /* empty body is fine */
   }
@@ -90,9 +98,51 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const status = computeBillingStatus(profile ? { ...profile, beta_invited_at: invitedAt } : null);
+  // 4.07: referral + activity stamp (one service-role update; columns from migration 017).
+  let referral: ClaimReferralResult = { refConsumed: false, reason: null, friendGrant: "none", profilePatch: {} };
+  let bonusUntil = (profile as { bonus_premium_until?: string | null } | null)?.bonus_premium_until ?? null;
+  let lockedProjectCount = 0;
+  if (profile && "last_active_at" in (profile as object)) {
+    try {
+      referral = await handleReferralAtClaim(sb, {
+        userId: user.id,
+        email: user.email,
+        emailVerified: !!user.emailConfirmedAt,
+        profile: { ...(profile as BillingProfile & { id: string }), beta_invited_at: invitedAt, id: user.id },
+        ref,
+        ip: req.headers.get("x-forwarded-for"),
+      });
+    } catch (e) {
+      Sentry.captureException(e, { tags: { source: "beta-claim", action: "referral" } });
+    }
+    const patch: Record<string, string | null> = { ...referral.profilePatch, last_active_at: new Date().toISOString() };
+    if (patch.beta_invited_at && invitedAt) delete patch.beta_invited_at; // never move an existing promo anchor
+    const { error } = await sb.from("profiles").update(patch as never).eq("id", user.id);
+    if (error) {
+      Sentry.captureException(error, { tags: { source: "beta-claim", action: "referral-patch" } });
+    } else {
+      if (patch.beta_invited_at) invitedAt = patch.beta_invited_at;
+      if (patch.bonus_premium_until) bonusUntil = patch.bonus_premium_until;
+    }
+    const { count } = await sb
+      .from("projects")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .is("deleted_at", null)
+      .not("locked_at", "is", null);
+    lockedProjectCount = count ?? 0;
+  }
+
+  const status = computeBillingStatus(profile ? { ...profile, beta_invited_at: invitedAt, bonus_premium_until: bonusUntil } : null);
   return NextResponse.json(
-    { ...status, invited: !!invitedAt, source: invitedAt ? decision.source : "none", codeRejected: decision.codeRejected },
+    {
+      ...status,
+      invited: !!invitedAt,
+      source: invitedAt ? (referral.friendGrant === "beta_invite" && !decision.invitedAt ? "referral" : decision.source) : "none",
+      codeRejected: decision.codeRejected,
+      referral: { reason: referral.reason, consumed: referral.refConsumed, friendGrant: referral.friendGrant },
+      lockedProjectCount,
+    },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

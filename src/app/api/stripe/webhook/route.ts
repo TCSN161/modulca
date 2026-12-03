@@ -7,7 +7,9 @@ import {
   sendPaymentFailedEmail,
   sendSubscriptionCancelledEmail,
 } from "@/shared/lib/email";
-import { resolveCheckoutTier, tierForPriceId, toDbSubscriptionStatus, type PaidTier } from "../billing";
+import { decideSubscriptionUpdate, resolveCheckoutTier, tierForPriceId, toDbSubscriptionStatus, type PaidTier } from "../billing";
+import { syncPlanLimits } from "@/features/plan-limits/server";
+import { markReferralPaid, markReferralRefunded } from "@/features/referral/server";
 
 export const dynamic = "force-dynamic";
 
@@ -75,9 +77,35 @@ export async function POST(req: NextRequest) {
         break;
       }
 
+      case "invoice.paid": {
+        // 4.07: the referred friend's first paid invoice starts the 14-day hold of the referrer's paid reward.
+        const invoice = event.data.object as Stripe.Invoice;
+        if (invoice.billing_reason === "subscription_create" && (invoice.amount_paid ?? 0) > 0 && supabase && invoice.id) {
+          await markReferralPaid(supabase, customerIdOf(invoice.customer), invoice.id);
+        }
+        break;
+      }
+
+      case "charge.refunded": {
+        // 4.07: a refund during the hold cancels the referrer's paid reward.
+        const charge = event.data.object as Stripe.Charge;
+        if (supabase) await markReferralRefunded(supabase, customerIdOf(charge.customer));
+        break;
+      }
+
       case "invoice.payment_failed": {
         const invoice = event.data.object as Stripe.Invoice;
         console.warn("[Stripe Webhook] Payment failed for customer:", invoice.customer);
+        // 4.07: start the 14-day grace (first failure of the cycle only; cleared when the sub is active again).
+        const cust = customerIdOf(invoice.customer);
+        if (cust && supabase) {
+          const { error } = await supabase
+            .from("profiles")
+            .update({ payment_failed_at: new Date().toISOString() })
+            .eq("stripe_customer_id", cust)
+            .is("payment_failed_at", null);
+          if (error && error.code !== "42703") console.warn("[Stripe Webhook] grace stamp failed:", error.message);
+        }
         const failedEmail = invoice.customer_email;
         if (failedEmail) {
           await sendPaymentFailedEmail(failedEmail);
@@ -144,6 +172,7 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
     subscription_status: toDbSubscriptionStatus(subscription.status),
   }).eq("id", userId);
   if (updErr) throw updErr; // → 500, Stripe retries (BUG-DB-01: no silent failure)
+  await clearGraceAndSync(userId);
 
   // Send upgrade confirmation email
   const email = session.customer_email || session.customer_details?.email;
@@ -162,15 +191,29 @@ async function handleSubscriptionUpdate(sub: Stripe.Subscription) {
 
   if (!(await isCurrentSubscription(userId, sub.id))) return;
 
-  console.log("[Stripe Webhook] Subscription updated:", { userId, tier, status });
+  // 4.07: past_due / unpaid keep the paid tier for 14 days from the first failure (decision 6).
+  const { data: graceRow, error: graceErr } = await supabase
+    .from("profiles")
+    .select("payment_failed_at")
+    .eq("id", userId)
+    .maybeSingle();
+  const has017 = !graceErr;
+  const prevFailedAt = (graceRow as { payment_failed_at?: string | null } | null)?.payment_failed_at ?? null;
+  const decided = has017
+    ? decideSubscriptionUpdate(status, tier, prevFailedAt)
+    : { tier: PAID_STATUSES.has(status) ? tier : ("free" as const), paymentFailedAt: null };
+
+  console.log("[Stripe Webhook] Subscription updated:", { userId, tier: decided.tier, status });
 
   // BUG-DB-01: map statuses the CHECK rejects, and surface a failed update
   // (it used to fail silently and leave the tier unchanged).
   const { error: updErr } = await supabase.from("profiles").update({
-    tier: PAID_STATUSES.has(status) ? tier : "free",
+    tier: decided.tier,
     subscription_status: toDbSubscriptionStatus(status),
+    ...(has017 ? { payment_failed_at: decided.paymentFailedAt } : {}),
   }).eq("id", userId);
   if (updErr) throw updErr; // → 500, Stripe retries
+  await safeSync(userId);
 }
 
 async function handleSubscriptionCancel(sub: Stripe.Subscription) {
@@ -193,6 +236,7 @@ async function handleSubscriptionCancel(sub: Stripe.Subscription) {
     subscription_status: "canceled",
     stripe_subscription_id: null,
   }).eq("id", userId);
+  await clearGraceAndSync(userId);
 
   // Get email from Stripe customer
   try {
@@ -244,4 +288,26 @@ async function isCurrentSubscription(userId: string, subscriptionId: string): Pr
 
 function mapPriceToTier(priceId: string | undefined): PaidTier | "free" {
   return tierForPriceId(priceId) ?? "free";
+}
+
+function customerIdOf(c: string | { id: string } | null | undefined): string | null {
+  if (!c) return null;
+  return typeof c === "string" ? c : c.id;
+}
+
+/** 4.07: lock/unlock projects for the new plan (no-op unless PLAN_LIMITS_ENFORCE=1). Never fails the webhook. */
+async function safeSync(userId: string) {
+  if (!supabase) return;
+  try {
+    await syncPlanLimits(supabase, userId);
+  } catch (e) {
+    Sentry.captureException(e, { tags: { source: "stripe-webhook", action: "plan-limits" } });
+  }
+}
+
+async function clearGraceAndSync(userId: string) {
+  if (!supabase) return;
+  const { error } = await supabase.from("profiles").update({ payment_failed_at: null }).eq("id", userId);
+  if (error && error.code !== "42703") console.warn("[Stripe Webhook] grace clear failed:", error.message);
+  await safeSync(userId);
 }

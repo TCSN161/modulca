@@ -17,6 +17,8 @@ const ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 export interface AuthenticatedUser {
   id: string;
   email: string | null;
+  /** ISO date the email was confirmed (OAuth users are confirmed), null = not verified. */
+  emailConfirmedAt?: string | null;
 }
 
 /**
@@ -64,7 +66,7 @@ export async function getAuthenticatedUser(req: NextRequest): Promise<Authentica
   const { data, error } = await sb.auth.getUser(token);
   if (error || !data.user) return null;
 
-  return { id: data.user.id, email: data.user.email ?? null };
+  return { id: data.user.id, email: data.user.email ?? null, emailConfirmedAt: data.user.email_confirmed_at ?? null };
 }
 
 /**
