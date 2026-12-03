@@ -1,17 +1,18 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 interface Layer {
   id: string;
-  label: string;
   icon: string;
   locked?: boolean;
 }
 
 const LAYERS: Layer[] = [
-  { id: "walls", label: "Structural Walls", icon: "◉", locked: true },
-  { id: "annotations", label: "Module Annotations", icon: "◉" },
-  { id: "plumbing", label: "Service Plumbing", icon: "◉" },
-  { id: "grids", label: "Drafting Grids", icon: "◎" },
+  { id: "walls", icon: "◉", locked: true },
+  { id: "annotations", icon: "◉" },
+  { id: "plumbing", icon: "◉" },
+  { id: "grids", icon: "◎" },
 ];
 
 export type LayerVisibility = Record<string, boolean>;
@@ -26,11 +27,12 @@ interface ProjectLayersProps {
 }
 
 export default function ProjectLayers({ visible, onChange }: ProjectLayersProps) {
+  const t = useTranslations("design");
 
   return (
     <div className="p-4">
       <h3 className="mb-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
-        Project Layers
+        {t("layersTitle")}
       </h3>
       <div className="space-y-1">
         {LAYERS.map((layer) => (
@@ -53,7 +55,7 @@ export default function ProjectLayers({ visible, onChange }: ProjectLayersProps)
             >
               {layer.icon}
             </span>
-            <span className="flex-1">{layer.label}</span>
+            <span className="flex-1">{t(`layer_${layer.id}`)}</span>
             {layer.locked && (
               <span className="text-xs text-gray-300">🔒</span>
             )}

@@ -1,25 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 
-/** Step slugs — used to build dynamic hrefs */
+/** Step slugs — used to build dynamic hrefs; names come from messages `steps.<slug>` */
 const STEP_SLUGS = [
-  { label: "Choose", slug: "choose" },
-  { label: "Land", slug: "land" },
-  { label: "Design", slug: "design" },
-  { label: "Preview", slug: "output" },
-  { label: "Style", slug: "style" },
-  { label: "Configure", slug: "configure" },
-  { label: "Visualize", slug: "visualize" },
-  { label: "Render", slug: "render" },
-  { label: "Technical", slug: "technical" },
-  { label: "Walkthrough", slug: "walkthrough" },
-  { label: "Products", slug: "products" },
-  { label: "Finalize", slug: "finalize" },
-  { label: "Present", slug: "presentation" },
-  { label: "Architect", slug: "architect" },
+  { slug: "choose" },
+  { slug: "land" },
+  { slug: "design" },
+  { slug: "output" },
+  { slug: "style" },
+  { slug: "configure" },
+  { slug: "visualize" },
+  { slug: "render" },
+  { slug: "technical" },
+  { slug: "walkthrough" },
+  { slug: "products" },
+  { slug: "finalize" },
+  { slug: "presentation" },
+  { slug: "architect" },
 ];
 
 interface StepNavProps {
@@ -29,13 +30,14 @@ interface StepNavProps {
 
 export default function StepNav({ activeStep }: StepNavProps) {
   const projectId = useProjectId();
+  const t = useTranslations("steps");
 
   return (
     <nav className="flex-1 overflow-x-auto mx-1 md:mx-4 scrollbar-none">
       <div className="flex items-center gap-1 md:gap-1 min-w-max md:justify-center">
         {STEP_SLUGS.map((step, i) => (
           <Link
-            key={step.label}
+            key={step.slug}
             href={`/project/${projectId}/${step.slug}`}
             className={cn(
               "font-semibold uppercase transition-colors whitespace-nowrap rounded-md inline-flex items-center",
@@ -54,11 +56,11 @@ export default function StepNav({ activeStep }: StepNavProps) {
             <span className="md:hidden flex items-center gap-0.5">
               <span>{i + 1}</span>
               {i === activeStep && (
-                <span className="text-[9px] ml-0.5">{step.label}</span>
+                <span className="text-[9px] ml-0.5">{t(step.slug)}</span>
               )}
             </span>
             {/* Desktop: full label */}
-            <span className="hidden md:inline">{i + 1}. {step.label}</span>
+            <span className="hidden md:inline">{i + 1}. {t(step.slug)}</span>
           </Link>
         ))}
       </div>
