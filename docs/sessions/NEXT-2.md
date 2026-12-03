@@ -34,6 +34,10 @@ Finish:
 - Write the next prompt into `docs/sessions/NEXT-2.md`. Candidates: separate `catuc-clarificari-2026.new.md` chapter (spec §1); F8–F10; RO blog `casa-modulara-romania` rewrite (after review).
 - Do not start any other session.
 
+## Context carried over from 2.18 (tiny houses research, 2026-12-03)
+- `docs/research/2026-12-03-R8-tiny-houses.md`: library candidates, 30 example links, 25 layout patterns, presets P1–P12 with coordinates (§4: for Chat 5; §4.1: new models for Chat 3). Preset geometry was checked by a throwaway script, not by `rules/`.
+- Open: clear height differs between docs (code 2.70 / 1.90, B0 and R7 about 2.40–2.50); R8 designs for 2.40. Books and several study figures not opened; no RO / EU tiny-house rule found.
+
 ## Context carried over from 2.17 (annex library articles, 2026-12-03)
 - 4 articles x RO/EN/NL in `src/knowledge/17-guides/`: `annex-permit-routes`, `annex-notification-steps`, `annex-which-one`, `annex-distances-safety` (EN = no suffix, `.ro`, `.nl`). All end in `.new.md`: **not indexed, not visible on the site** until the partner architect reviews them (January).
 - To publish: rename `*.new.md` -> `*.md`, remove the "draft, not reviewed" sentence in the top banner and the `status` line, run `npm run build:kb`. Tried on 2.17: 12 indexed, no broken `relatedArticles`, 1013 tests green. Screenshots: `docs/research/kb/2.17-*`.
