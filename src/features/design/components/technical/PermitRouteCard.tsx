@@ -32,7 +32,7 @@ const ROUTE_STYLE: Record<PermitRoute, string> = {
 const LEVELS: Levels[] = ["P", "D+P", "P+M", "P+1", "P+2+"];
 const SETTINGS: Setting[] = ["rural-intravilan", "urban", "extravilan"];
 
-type BoolKey = "basement" | "protectedZone" | "metropolitanZone" | "annexLightweight" | "attached" | "commercialUse";
+type BoolKey = "basement" | "protectedZone" | "metropolitanZone" | "annexLightweight" | "attached" | "commercialUse" | "fixedRoof";
 
 /**
  * 5.12: what the design already says about an annex project. A design made
@@ -238,6 +238,10 @@ export default function PermitRouteCard({
           {boolSelect("protectedZone")}
           {boolSelect("metropolitanZone")}
           {effective.kind === "annex" && <div className="col-span-2">{boolSelect("annexLightweight")}</div>}
+          {/* 5.13: a covered terrace is not F2 (R3 §6d #7) */}
+          {effective.kind === "annex" && effective.annexType === "terrace-pergola" && (
+            <div className="col-span-2">{boolSelect("fixedRoof")}</div>
+          )}
           {effective.kind === "annex" && (
             <>
               {boolSelect("attached")}

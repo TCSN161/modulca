@@ -73,3 +73,24 @@ describe("5.12 PermitRouteCard with an annex design", () => {
     expect(screen.getByTestId("permit-route-card").textContent).toContain("extindere");
   });
 });
+
+describe("5.13 PermitRouteCard fixed-roof question", () => {
+  beforeEach(() => useDesignStore.setState({ modules: [mod("gazebo")] }));
+
+  it("is asked only for a terrace / pergola, and a fixed roof drops F2", () => {
+    let last: Partial<RouteInputs> = {};
+    const { rerender } = renderCard({ ...answers, annexType: "sauna" });
+    fireEvent.click(screen.getByRole("button", { name: /Răspundeți/ }));
+    expect(screen.queryByLabelText(/Acoperiș fix/)).toBeNull();
+    const pergola = { ...answers, annexType: "terrace-pergola" as const, setting: "urban" as const, fixedRoof: false };
+    rerender(
+      <NextIntlClientProvider locale="ro" messages={ro}>
+        <PermitRouteCard inputs={pergola} onChange={(n) => { last = n; }} />
+      </NextIntlClientProvider>,
+    );
+    expect(screen.getByTestId("permit-route").textContent).toBe("Fără formalități");
+    fireEvent.change(screen.getByLabelText(/Acoperiș fix/), { target: { value: "yes" } });
+    expect(last.fixedRoof).toBe(true);
+  });
+});
+

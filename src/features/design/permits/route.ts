@@ -29,6 +29,19 @@
  *     condition ❓ (does a new module count as an "extension of rooms");
  *   detached: F1 / N1 as above; the metropolitan exclusion applies to N1 only.
  *   Unknown attached → evaluated as detached + a note asking it.
+ *
+ * 5.13 (R3 §6d, Chat 2 session 2.15; draft):
+ *   F2 needs `fixedRoof === false`: art. 299 (2) b) 4 names demountable outdoor
+ *     terraces and pergolas; covered terraces are named separately (art. 299
+ *     (2) c), 294 (2) a) (i)), so a fixed roof or an unanswered roof question
+ *     continues to F1 / N1 / AC (§6d #7);
+ *   detached F1 / N1: note `cumulativeArea` — the 20 / 50 m² limits are
+ *     "cumulat"; until confirmed, add up the annexes on the plot (§6d #3 🟡);
+ *   `annexUseUnclear` is not shown for a garage on N1: garages are named in
+ *     art. 294 (2) a) (i) (§6d #1); still shown on F1;
+ *   attached bathroom over 25 m² or attached summer kitchen (AC): note
+ *     `kitchenBathExtension` — art. 294 (2) b) (iv) may allow notification
+ *     (§6d #5 🟡, partner architect). The route stays AC.
  */
 
 import type { AnnexKind } from "../annex/annexTypes";
@@ -62,6 +75,8 @@ export interface RouteInputs {
   attached: boolean;
   /** 5.12 annex only: shop, barber, rental… (not complementary to the dwelling) */
   commercialUse: boolean;
+  /** 5.13 terrace / pergola only: fixed (permanent) roof = covered terrace, not F2 */
+  fixedRoof: boolean;
 }
 
 /** Why the route is what it is. Codes → i18n `permitRoute.reason.*`. */
@@ -98,7 +113,10 @@ export type RouteNote =
   | "terracePergolaLimits"
   | "sanitaryTechnicalNewModule"
   | "lowModuleHeight"
-  | "terracePergolaMaybeNone";
+  | "terracePergolaMaybeNone"
+  // 5.13
+  | "cumulativeArea"
+  | "kitchenBathExtension";
 
 export interface RouteResult {
   route: PermitRoute;
@@ -181,7 +199,7 @@ function annexRoute(inp: Partial<RouteInputs>): RouteResult {
   if (inp.commercialUse === true) return ac(["commercialUse"], [ART_AC]);
 
   // F2: demountable exterior terrace / pergola, outside protected built zones (art. 299 (2) b) 4).
-  if (type === "terrace-pergola" && inp.annexLightweight === true && inp.protectedZone === false) {
+  if (type === "terrace-pergola" && inp.annexLightweight === true && inp.protectedZone === false && inp.fixedRoof === false) {
     return {
       route: "none",
       articles: [ART_NONE_TERRACE, ART_CU],
@@ -197,26 +215,38 @@ function annexRoute(inp: Partial<RouteInputs>): RouteResult {
   const r = detachedRoute(inp);
   const extra: RouteNote[] = [];
   if (inp.attached === undefined) extra.push("attachedAsk");
-  if (type && USE_UNCLEAR.includes(type) && (r.route === "none" || r.route === "notification")) extra.push("annexUseUnclear");
+  const named = type === "garage" && r.route === "notification"; // art. 294 (2) a) (i) names garages
+  if (type && USE_UNCLEAR.includes(type) && !named && (r.route === "none" || r.route === "notification")) extra.push("annexUseUnclear");
+  if (r.route === "none" || r.route === "notification") extra.push("cumulativeArea");
   if (
     r.route !== "none" && isValidArea(inp.grossAreaM2) && inp.grossAreaM2 <= ANNEX_NO_FORMALITIES_MAX_M2 &&
     typeof inp.annexHeightM === "number" && inp.annexHeightM > ANNEX_NO_FORMALITIES_MAX_HEIGHT_M &&
     inp.setting === "rural-intravilan"
   ) extra.push("lowModuleHeight");
-  if (type === "terrace-pergola" && r.route !== "none" && inp.annexLightweight !== false && inp.protectedZone !== true) {
+  if (
+    type === "terrace-pergola" && r.route !== "none" && inp.annexLightweight !== false &&
+    inp.protectedZone !== true && inp.fixedRoof !== true
+  ) {
     extra.push("terracePergolaMaybeNone");
   }
   return extra.length ? { ...r, notes: [...r.notes, ...extra] } : r;
 }
 
-function attachedRoute(inp: Partial<RouteInputs>, ac: (r: RouteReason[], a: string[]) => RouteResult): RouteResult {
+function attachedRoute(
+  inp: Partial<RouteInputs>,
+  ac: (r: RouteReason[], a: string[], n?: RouteNote[]) => RouteResult,
+): RouteResult {
   const type = inp.annexType;
   if (type === undefined) return unknown(["annexType"]);
   const sanitary = type === "bathroom" || type === "technical";
-  if (!sanitary) return ac(["attachedExtension"], [ART_EXTENSION, ART_NOTIF_SANITARY]);
+  // art. 294 (2) b) (iv) "renovarea și extinderea bucătăriei / băii" may cover houses 🟡 (R3 §6d #5)
+  const kitchenBath: RouteNote[] = ["cuDecides", "kitchenBathExtension"];
+  if (!sanitary) {
+    return ac(["attachedExtension"], [ART_EXTENSION, ART_NOTIF_SANITARY], type === "summer-kitchen" ? kitchenBath : undefined);
+  }
   if (!isValidArea(inp.grossAreaM2)) return unknown(["grossAreaM2"]);
   if (inp.grossAreaM2 > SANITARY_TECHNICAL_NOTIFICATION_MAX_M2) {
-    return ac(["sanitaryTechnicalOver25"], [ART_EXTENSION, ART_NOTIF_SANITARY]);
+    return ac(["sanitaryTechnicalOver25"], [ART_EXTENSION, ART_NOTIF_SANITARY], type === "bathroom" ? kitchenBath : undefined);
   }
   if (inp.protectedZone === true) return ac(["protectedZone"], [ART_EXTENSION, ART_NOTIF_SANITARY]);
   if (inp.protectedZone === undefined) return unknown(["protectedZone"]);

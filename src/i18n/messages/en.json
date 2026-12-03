@@ -871,7 +871,8 @@
       "annexLightweight": "No foundation, demountable, wood or metal structure?",
       "annexType": "What kind of outbuilding?",
       "attached": "Joined to the house (extension)?",
-      "commercialUse": "Commercial use (shop, barber, rental…)?"
+      "commercialUse": "Commercial use (shop, barber, rental…)?",
+      "fixedRoof": "Fixed roof (covered, permanent terrace)?"
     },
     "options": {
       "house": "Single-family house",
@@ -926,7 +927,9 @@
       "terracePergolaLimits": "The text sets no area or height limit for demountable terraces and pergolas; a closed, permanent gazebo probably does not qualify.",
       "sanitaryTechnicalNewModule": "It is not yet clear whether a newly added module counts as an \"extension of rooms\" of an existing building.",
       "lowModuleHeight": "With the low module (≤ 2.5 m, flat roof) the outbuilding could qualify for \"no formalities\"; the standard module is about 3.0 m.",
-      "terracePergolaMaybeNone": "If the terrace or pergola is demountable and the plot is not in a protected zone, no formalities may be needed (art. 299 (2) b) 4)."
+      "terracePergolaMaybeNone": "If the terrace or pergola is demountable, has no fixed roof and the plot is not in a protected zone, no formalities may be needed (art. 299 (2) b) 4). A covered terrace is named separately (art. 299 (2) c)).",
+      "cumulativeArea": "The 20 and 50 m² limits are \"cumulative\": add the annexes already on the plot until the town hall confirms what is added up.",
+      "kitchenBathExtension": "Art. 294 (2) b) (iv) allows notification for extending a kitchen or a bathroom; it is unclear whether this covers houses. Ask the town hall or an architect."
     }
   },
   "steps": {

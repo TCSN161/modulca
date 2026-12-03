@@ -45,7 +45,7 @@ describe("route step texts", () => {
 
   it.each<[StepRouteKey, Partial<RouteInputs>]>([
     ["F1", annex],
-    ["F2", { ...annex, annexType: "terrace-pergola" }],
+    ["F2", { ...annex, annexType: "terrace-pergola", fixedRoof: false }],
     ["N1", { ...annex, annexLightweight: false }],
     ["N2", { ...annex, annexType: "bathroom", attached: true }],
     ["NH", { kind: "house", levels: "P", basement: false, grossAreaM2: 90, setting: "rural-intravilan", protectedZone: false }],

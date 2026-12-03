@@ -871,7 +871,8 @@
       "annexLightweight": "Zonder fundering, demonteerbaar, houten of metalen constructie?",
       "annexType": "Wat voor bijgebouw?",
       "attached": "Vast aan het huis (uitbreiding)?",
-      "commercialUse": "Commercieel gebruik (winkel, kapper, verhuur…)?"
+      "commercialUse": "Commercieel gebruik (winkel, kapper, verhuur…)?",
+      "fixedRoof": "Vast dak (overdekt, permanent terras)?"
     },
     "options": {
       "house": "Eengezinswoning",
@@ -926,7 +927,9 @@
       "terracePergolaLimits": "De tekst geeft geen grens voor oppervlakte of hoogte van demonteerbare terrassen en pergola's; een gesloten, permanent prieel valt er waarschijnlijk niet onder.",
       "sanitaryTechnicalNewModule": "Het is nog niet duidelijk of een nieuw toegevoegde module telt als \"uitbreiding van ruimtes\" van een bestaand gebouw.",
       "lowModuleHeight": "Met de lage module (≤ 2,5 m, plat dak) kan het bijgebouw mogelijk zonder formaliteiten; de standaardmodule is ongeveer 3,0 m.",
-      "terracePergolaMaybeNone": "Als het terras of de pergola demonteerbaar is en het perceel niet in een beschermde zone ligt, zijn misschien geen formaliteiten nodig (art. 299 lid 2 b) 4)."
+      "terracePergolaMaybeNone": "Als het terras of de pergola demonteerbaar is, geen vast dak heeft en het perceel niet in een beschermde zone ligt, zijn misschien geen formaliteiten nodig (art. 299 lid 2 b) 4). Een overdekt terras wordt apart genoemd (art. 299 lid 2 c)).",
+      "cumulativeArea": "De grenzen van 20 en 50 m² zijn \"cumulatief\": tel de bijgebouwen die al op het perceel staan mee, tot het gemeentehuis bevestigt wat wordt opgeteld.",
+      "kitchenBathExtension": "Art. 294 lid 2 b) (iv) staat een melding toe voor het uitbreiden van een keuken of badkamer; onduidelijk is of dit ook voor huizen geldt. Vraag het gemeentehuis of een architect."
     }
   },
   "steps": {

@@ -871,7 +871,8 @@
       "annexLightweight": "Fără fundație, demontabilă, pe structură de lemn sau metal?",
       "annexType": "Ce fel de anexă?",
       "attached": "Lipită de casă (extindere)?",
-      "commercialUse": "Folosință comercială (magazin, frizerie, închiriere…)?"
+      "commercialUse": "Folosință comercială (magazin, frizerie, închiriere…)?",
+      "fixedRoof": "Acoperiș fix (terasă acoperită, permanentă)?"
     },
     "options": {
       "house": "Locuință unifamilială",
@@ -926,7 +927,9 @@
       "terracePergolaLimits": "Textul nu dă o limită de suprafață sau înălțime pentru terase și pergole demontabile; un foișor închis, permanent, probabil nu intră aici.",
       "sanitaryTechnicalNewModule": "Nu este încă clar dacă un modul nou adăugat contează drept „extindere a încăperilor” unei clădiri existente.",
       "lowModuleHeight": "Cu modulul jos (≤ 2,5 m, acoperiș plat) anexa ar putea intra la „fără formalități”; modulul standard are ~3,0 m.",
-      "terracePergolaMaybeNone": "Dacă terasa sau pergola este demontabilă și terenul nu e în zonă protejată, s-ar putea să nu fie nevoie de nicio formalitate (art. 299 alin. (2) lit. b) pct. 4)."
+      "terracePergolaMaybeNone": "Dacă terasa sau pergola este demontabilă, fără acoperiș fix, și terenul nu e în zonă protejată, s-ar putea să nu fie nevoie de nicio formalitate (art. 299 alin. (2) lit. b) pct. 4). O terasă acoperită este numită separat (art. 299 alin. (2) lit. c)).",
+      "cumulativeArea": "Limitele de 20 și 50 mp sunt „cumulat”: adunați și anexele care există deja pe teren, până confirmă primăria ce se adună.",
+      "kitchenBathExtension": "Art. 294 alin. (2) lit. b) pct. (iv) permite notificare pentru „extinderea bucătăriei” sau „a băii”; nu e clar dacă se aplică și caselor. Întrebați primăria sau un arhitect."
     }
   },
   "steps": {
