@@ -92,8 +92,8 @@ describe("decideMode — sending is OFF unless every gate is open", () => {
     expect(decideMode({ ...open, emailConfigured: false }).mode).toBe("dry-run");
     expect(decideMode({ ...open, markersAvailable: false }).mode).toBe("dry-run");
   });
-  it("templates are still a draft (Costin has not approved)", () => {
-    expect(PROMO_EXPIRY_TEMPLATES_APPROVED).toBe(false);
+  it("templates approved by Costin (2026-12-03); sending still needs the env gates", () => {
+    expect(PROMO_EXPIRY_TEMPLATES_APPROVED).toBe(true);
   });
 });
 

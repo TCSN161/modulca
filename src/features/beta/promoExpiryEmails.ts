@@ -1,7 +1,7 @@
 /**
  * BUG-B2-04 — beta promo expiry email texts, RO / EN / NL.
  *
- * ⚠ DRAFT — NOT APPROVED BY COSTIN. Nothing is sent while PROMO_EXPIRY_TEMPLATES_APPROVED is false,
+ * ✅ APPROVED by Costin on 2026-12-03 (with the "projects stay saved" sentence). Nothing is sent while PROMO_EXPIRY_TEMPLATES_APPROVED is false,
  * even with PROMO_EXPIRY_EMAILS=1 (see decideMode in promoExpiry.ts). After Costin approves (or edits)
  * the texts below, set the constant to true in the same commit as the final texts.
  */
@@ -9,7 +9,7 @@
 import type { PromoEmailCandidate, PromoEmailKind, PromoLocale } from "./promoExpiry";
 
 /** Flip to true ONLY after Costin approves the texts below (commit message must say so). */
-export const PROMO_EXPIRY_TEMPLATES_APPROVED = false;
+export const PROMO_EXPIRY_TEMPLATES_APPROVED = true; // approved by Costin 2026-12-03
 
 const BRAND_TEAL = "#115e59";
 const BRAND_AMBER = "#f59e0b";
@@ -32,7 +32,7 @@ export const PROMO_EXPIRY_TEXTS: Record<PromoEmailKind, Record<PromoLocale, Text
       greeting: (n) => (n ? `Bună, ${n},` : "Bună,"),
       body: (d, end) =>
         `Mai ai ${d} ${d === 1 ? "zi" : "zile"} de acces Premium gratuit în beta ModulCA (până pe ${end}). ` +
-        "După această dată contul tău rămâne activ pe planul gratuit Explorer. Dacă vrei să păstrezi funcțiile Premium, poți alege un plan oricând.",
+        "După această dată contul tău rămâne activ pe planul gratuit Explorer, iar proiectele tale rămân salvate în cont. Dacă vrei să păstrezi funcțiile Premium, poți alege un plan oricând.",
       cta: "Vezi planurile",
       footer: "Îți mulțumim că testezi ModulCA în beta.",
     },
@@ -41,7 +41,7 @@ export const PROMO_EXPIRY_TEXTS: Record<PromoEmailKind, Record<PromoLocale, Text
       greeting: (n) => (n ? `Hi ${n},` : "Hi,"),
       body: (d, end) =>
         `You have ${d} ${d === 1 ? "day" : "days"} of free Premium access left in the ModulCA beta (until ${end}). ` +
-        "After that your account stays active on the free Explorer plan. To keep the Premium features, you can pick a plan at any time.",
+        "After that your account stays active on the free Explorer plan and your projects stay saved in your account. To keep the Premium features, you can pick a plan at any time.",
       cta: "See the plans",
       footer: "Thank you for testing ModulCA in beta.",
     },
@@ -50,7 +50,7 @@ export const PROMO_EXPIRY_TEXTS: Record<PromoEmailKind, Record<PromoLocale, Text
       greeting: (n) => (n ? `Hallo ${n},` : "Hallo,"),
       body: (d, end) =>
         `Je hebt nog ${d} ${d === 1 ? "dag" : "dagen"} gratis Premium-toegang in de ModulCA-bèta (tot ${end}). ` +
-        "Daarna blijft je account actief op het gratis Explorer-abonnement. Wil je de Premium-functies houden, dan kun je op elk moment een abonnement kiezen.",
+        "Daarna blijft je account actief op het gratis Explorer-abonnement en blijven je projecten bewaard in je account. Wil je de Premium-functies houden, dan kun je op elk moment een abonnement kiezen.",
       cta: "Bekijk de abonnementen",
       footer: "Bedankt dat je ModulCA in de bèta test.",
     },
@@ -60,7 +60,7 @@ export const PROMO_EXPIRY_TEXTS: Record<PromoEmailKind, Record<PromoLocale, Text
       subject: "Perioada Premium din beta ModulCA s-a încheiat",
       greeting: (n) => (n ? `Bună, ${n},` : "Bună,"),
       body: (_d, end) =>
-        `Accesul Premium gratuit din beta ModulCA s-a încheiat pe ${end}. Contul tău este acum pe planul gratuit Explorer. ` +
+        `Accesul Premium gratuit din beta ModulCA s-a încheiat pe ${end}. Contul tău este acum pe planul gratuit Explorer, iar proiectele tale rămân salvate în cont. ` +
         "Poți trece la un plan plătit oricând, din pagina de planuri.",
       cta: "Vezi planurile",
       footer: "Îți mulțumim că ai testat ModulCA în beta.",
@@ -69,7 +69,7 @@ export const PROMO_EXPIRY_TEXTS: Record<PromoEmailKind, Record<PromoLocale, Text
       subject: "Your ModulCA beta Premium period has ended",
       greeting: (n) => (n ? `Hi ${n},` : "Hi,"),
       body: (_d, end) =>
-        `Your free Premium access in the ModulCA beta ended on ${end}. Your account is now on the free Explorer plan. ` +
+        `Your free Premium access in the ModulCA beta ended on ${end}. Your account is now on the free Explorer plan and your projects stay saved in your account. ` +
         "You can move to a paid plan at any time from the plans page.",
       cta: "See the plans",
       footer: "Thank you for testing ModulCA in beta.",
@@ -78,7 +78,7 @@ export const PROMO_EXPIRY_TEXTS: Record<PromoEmailKind, Record<PromoLocale, Text
       subject: "Je Premium-periode in de ModulCA-bèta is afgelopen",
       greeting: (n) => (n ? `Hallo ${n},` : "Hallo,"),
       body: (_d, end) =>
-        `Je gratis Premium-toegang in de ModulCA-bèta is op ${end} afgelopen. Je account staat nu op het gratis Explorer-abonnement. ` +
+        `Je gratis Premium-toegang in de ModulCA-bèta is op ${end} afgelopen. Je account staat nu op het gratis Explorer-abonnement en je projecten blijven bewaard in je account. ` +
         "Je kunt op elk moment overstappen naar een betaald abonnement via de abonnementenpagina.",
       cta: "Bekijk de abonnementen",
       footer: "Bedankt dat je ModulCA in de bèta hebt getest.",
