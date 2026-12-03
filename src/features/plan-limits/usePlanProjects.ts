@@ -12,6 +12,7 @@ import { fetchPlanProjects, planUiActive } from "./client";
 export function usePlanProjects(enabled: boolean) {
   const [plan, setPlan] = useState<PlanProjectsResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const seq = useRef(0);
 
   const reload = useCallback(async () => {
@@ -22,13 +23,14 @@ export function usePlanProjects(enabled: boolean) {
     if (n !== seq.current) return;
     setPlan(data);
     setLoading(false);
+    setLoaded(true);
   }, [enabled]);
 
   useEffect(() => {
     void reload();
   }, [reload]);
 
-  return { plan, setPlan, loading, reload, active: planUiActive(plan) };
+  return { plan, setPlan, loading, loaded, reload, active: planUiActive(plan) };
 }
 
 /** Locale date (day month year) for an ISO string; "" when missing. */
