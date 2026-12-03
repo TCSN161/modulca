@@ -36,6 +36,7 @@ import type { SlideContext, SlideId } from "./slides/types";
 import { useProjectName, presentationFileName } from "../hooks/projectName";
 import { presentationT, PRESENTATION_LOCALES, toPresentationLocale, defaultNextSteps } from "../i18n";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import { useProjectReady } from "@/features/design/hooks/useProjectReady";
 
 type PresentationTemplate = "minimal" | "bold" | "classic" | "luxury" | "architect";
 
@@ -98,6 +99,7 @@ export default function PresentationPage() {
   const nextSteps = defaultNextSteps(t).map((d, i) => editedSteps[i] ?? d);
 
   useLandDesignSync();
+  const projectReady = useProjectReady();
 
   // BUG-ST31: the one cost function (same total as Finalize + dashboard)
   const [selectedProducts, setSelectedProductsState] = useState<SelectedProduct[]>([]);
@@ -143,6 +145,23 @@ export default function PresentationPage() {
     navigator.clipboard.writeText(window.location.href);
     alert(t("ui.linkCopied"));
   }, [t]);
+
+  // 1.10: neutral skeleton until the project is loaded (no "No modules" flash)
+  if (!projectReady) {
+    return (
+      <div className="flex h-screen" aria-busy="true" data-testid="presentation-skeleton">
+        <div className="hidden w-72 shrink-0 space-y-3 border-r border-gray-100 p-4 md:block">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="h-8 rounded bg-gray-100 animate-pulse" />
+          ))}
+        </div>
+        <div className="flex flex-1 items-center justify-center bg-gray-50 p-8">
+          <div className="aspect-[16/9] w-full max-w-4xl rounded-lg bg-gray-200 animate-pulse" />
+        </div>
+        <span className="sr-only">{t("ui.loading")}</span>
+      </div>
+    );
+  }
 
   if (modules.length === 0) {
     return (
