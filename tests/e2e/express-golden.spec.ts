@@ -104,7 +104,7 @@ test.describe("Express golden briefs", () => {
     for (const t of g1.expect.roomTypes) expect(types).toContain(t);
 
     // 3 saved renders in the design store
-    const design = await readLs<{ savedRenders?: { id: string; engine?: string; imageUrl: string }[]; styleDirection?: string; finishLevel?: string }>(page, "modulca-design");
+    const design = await readLs<{ savedRenders?: { id: string; engine?: string; imageUrl: string }[]; styleDirection?: string; finishLevel?: string }>(page, `modulca-design:${job!.projectId}`);
     const expressRenders = (design?.savedRenders ?? []).filter((r) => r.id.startsWith("express-"));
     expect(expressRenders).toHaveLength(g1.expect.renders);
     for (const r of expressRenders) expect(r.imageUrl).toMatch(/^data:image\//);

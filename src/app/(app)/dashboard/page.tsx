@@ -108,7 +108,6 @@ export default function DashboardPage() {
 
   const handleLoad = (project: ProjectRecord) => {
     try {
-      localStorage.setItem("modulca-design", JSON.stringify(project.data));
       localStorage.setItem("modulca-active-project", JSON.stringify({ id: project.id, name: project.name }));
     } catch { /* */ }
     router.push(`/project/${project.id}/land`);

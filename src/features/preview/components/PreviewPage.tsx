@@ -1,15 +1,14 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import ToolsSidebar from "./ToolsSidebar";
 import Inspector from "./Inspector";
-import { useDesignStore } from "@/features/design/store";
-import { useLandStore } from "@/features/land/store";
 import StepNav from "@/features/design/components/shared/StepNav";
 import MobileStepFooter from "@/features/design/components/shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 const Scene3D = dynamic(() => import("./Scene3D"), {
   ssr: false,
@@ -22,18 +21,9 @@ const Scene3D = dynamic(() => import("./Scene3D"), {
 
 export default function PreviewPage() {
   const projectId = useProjectId();
-  const { gridCells, gridRotation } = useLandStore();
-  const { setModulesFromGrid, modules, loadFromLocalStorage } = useDesignStore();
   // Ensure design store is hydrated from localStorage before rendering 3D,
   // then fall back to grid if nothing was persisted.
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   const dispatchZoom = useCallback((delta: number) => {
     window.dispatchEvent(new CustomEvent("modulca-zoom", { detail: { delta } }));

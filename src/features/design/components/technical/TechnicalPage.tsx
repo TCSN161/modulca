@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useDesignStore, WALL_THICKNESS_SPECS } from "../../store";
 import type { WallThickness } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
-import { useLandStore } from "@/features/land/store";
 import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import StepNav from "../shared/StepNav";
@@ -23,6 +22,7 @@ import FeatureGate from "@/shared/components/FeatureGate";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import "./print.css";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 
 const DRAWING_TYPES = [
@@ -48,15 +48,8 @@ const WALL_THICKNESS_OPTIONS: WallThickness[] = [15, 25, 30];
 
 export default function TechnicalPage() {
   const projectId = useProjectId();
-  const {
-    modules,
-    selectedModule,
-    setSelectedModule,
-    setModulesFromGrid,
-    loadFromLocalStorage,
-  } = useDesignStore();
+  const { modules, selectedModule, setSelectedModule } = useDesignStore();
 
-  const { gridCells, gridRotation } = useLandStore();
 
   const { saved, handleSave } = useSaveDesign();
   const [activeDrawing, setActiveDrawing] = useState("combined-plan");
@@ -68,14 +61,7 @@ export default function TechnicalPage() {
   const [wallDetailType, setWallDetailType] = useState<WallThickness>(25);
   const drawingRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   // Default to first module if none selected
   useEffect(() => {

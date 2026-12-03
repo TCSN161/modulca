@@ -6,7 +6,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useDesignStore, useDesignStats, type SavedRender } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
-import { useLandStore } from "@/features/land/store";
 import { getStyleDirection } from "../../styles";
 import { getPreset, getPresetsForType, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { MODULE_TYPES } from "@/shared/types";
@@ -30,22 +29,19 @@ import { useAuthStore } from "@/features/auth/store";
 import PublishButton from "@/features/gallery/components/PublishButton";
 import { getTierConfig } from "@/features/auth/types";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 const RenderScene3D = dynamic(() => import("./RenderScene3D"), { ssr: false });
 const CombinedScene3D = dynamic(() => import("../visualize/CombinedScene3D"), { ssr: false });
 
 export default function RenderPage() {
   const projectId = useProjectId();
-  const gridCells = useLandStore((s) => s.gridCells);
-  const gridRotation = useLandStore((s) => s.gridRotation);
   // Granular selectors — each subscribes to one slice, avoiding whole-store re-renders
   const modules = useDesignStore((s) => s.modules);
   const selectedModule = useDesignStore((s) => s.selectedModule);
   const setSelectedModule = useDesignStore((s) => s.setSelectedModule);
-  const setModulesFromGrid = useDesignStore((s) => s.setModulesFromGrid);
   const styleDirection = useDesignStore((s) => s.styleDirection);
   const finishLevel = useDesignStore((s) => s.finishLevel);
-  const loadFromLocalStorage = useDesignStore((s) => s.loadFromLocalStorage);
 
   const { saved, handleSave } = useSaveDesign();
   const [viewMode, setViewMode] = useState<ViewMode>("single");
@@ -156,14 +152,7 @@ export default function RenderPage() {
 
   // Hydrate from localStorage first (preserves furnitureOverrides from Step 6),
   // then fall back to land store if localStorage had nothing.
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   useEffect(() => {
     if (modules.length > 0 && !selectedModule) {

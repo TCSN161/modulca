@@ -35,6 +35,7 @@ import NextStepsEditSlide, { type NextStep } from "./slides/NextStepsEditSlide";
 import type { SlideContext, SlideId } from "./slides/types";
 import { useProjectName, presentationFileName } from "../hooks/projectName";
 import { presentationT, PRESENTATION_LOCALES, toPresentationLocale, defaultNextSteps } from "../i18n";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 type PresentationTemplate = "minimal" | "bold" | "classic" | "luxury" | "architect";
 
@@ -74,11 +75,8 @@ const MATERIAL_TEXTURES: Record<string, string> = {
 
 export default function PresentationPage() {
   const projectId = useProjectId();
-  const { gridCells, gridRotation, polygon, mapCenter } = useLandStore();
-  const {
-    modules, setModulesFromGrid, styleDirection, finishLevel,
-    moodboardPins, savedRenders, loadFromLocalStorage,
-  } = useDesignStore();
+  const { gridRotation, polygon, mapCenter } = useLandStore();
+  const { modules, styleDirection, finishLevel, moodboardPins, savedRenders } = useDesignStore();
 
   const userTier = useAuthStore((s) => s.userTier);
   const [template, setTemplate] = useState<PresentationTemplate>("minimal");
@@ -99,14 +97,7 @@ export default function PresentationPage() {
   const [editedSteps, setEditedSteps] = useState<Record<number, NextStep>>({});
   const nextSteps = defaultNextSteps(t).map((d, i) => editedSteps[i] ?? d);
 
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   // BUG-ST31: the one cost function (same total as Finalize + dashboard)
   const [selectedProducts, setSelectedProductsState] = useState<SelectedProduct[]>([]);
@@ -387,7 +378,7 @@ export default function PresentationPage() {
               />
             )}
             {isOn("floorplan") && (
-              <FloorplanSlide {...ctx} slideNumber={num("floorplan")} gridCells={gridCells} modules={modules} />
+              <FloorplanSlide {...ctx} slideNumber={num("floorplan")} modules={modules} />
             )}
             {isOn("vision") && (
               <VisionSlide

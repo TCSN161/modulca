@@ -33,7 +33,7 @@ describe("land persistence (BUG-X02)", () => {
 
   it("round-trips through localStorage", () => {
     writeLandToStorage(SNAP);
-    expect(JSON.parse(localStorage.getItem(LAND_STORAGE_KEY)!)._v).toBe(1);
+    expect(JSON.parse(localStorage.getItem(`${LAND_STORAGE_KEY}:demo`)!)._v).toBe(1);
     expect(readLandFromStorage()).toEqual(SNAP);
   });
 

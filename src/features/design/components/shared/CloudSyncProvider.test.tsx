@@ -16,11 +16,13 @@ vi.mock("@/shared/hooks/useProjectId", () => ({ useProjectId: () => "p1" }));
 import CloudSyncProvider from "./CloudSyncProvider";
 import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "../../store";
+import { setProjectScope } from "@/shared/lib/projectScope";
 import { getSelectedProducts, setSelectedProducts } from "../../productSelection";
 
 describe("CloudSyncProvider products (BUG-ST06)", () => {
   beforeEach(() => {
     localStorage.clear();
+    setProjectScope("p1"); // the stores already hold the mocked project
     localStorage.setItem("modulca-cloud-migrated", "1");
     mockLoad.mockReset();
     mockSave.mockReset().mockResolvedValue({ ok: true, value: { id: "p1", name: "P" } });

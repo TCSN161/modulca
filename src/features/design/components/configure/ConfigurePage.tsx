@@ -10,13 +10,13 @@ import { useDesignStore } from "../../store";
 import type { WallSide, WallType, WallThickness, WallConfigs, ModuleConfig } from "../../store";
 import { getEffectiveThickness, WALL_THICKNESS_SPECS } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
-import { useLandStore } from "@/features/land/store";
 import { MODULE_TYPES, FINISH_LEVELS } from "@/shared/types";
 import { getPreset, getPresetsForType, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import FeatureGate from "@/shared/components/FeatureGate";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 type ViewMode = "single" | "all";
 
@@ -217,21 +217,12 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
 
 export default function ConfigurePage() {
   const projectId = useProjectId();
-  const { gridCells, gridRotation } = useLandStore();
-  const { setModulesFromGrid, modules, selectedModule, setSelectedModule, loadFromLocalStorage } =
-    useDesignStore();
+  const { modules, selectedModule, setSelectedModule } = useDesignStore();
   const [viewMode, setViewMode] = useState<ViewMode>("single");
   const [mobileSidebar, setMobileSidebar] = useState<"left" | "right" | null>(null);
   const { saved, handleSave } = useSaveDesign();
 
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   // Default to first module if none selected
   useEffect(() => {
