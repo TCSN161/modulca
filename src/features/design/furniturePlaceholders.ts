@@ -62,6 +62,9 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "lawn mower": "lawn mower storage bay 60 × 160 × 110",
   "drawer unit": "drawer unit 42 × 55 × 57",
   "garden bench": "garden bench, seat 45",
+  // module-render presets
+  "bathroom partition": "dressing / bathroom partition, 8 cm, 210 high",
+  "partition door": "sliding door leaf on the partition, 80 cm",
 };
 
 export function isPlaceholderLabel(label: string): boolean {

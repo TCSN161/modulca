@@ -53,7 +53,7 @@ const TAG_RULES: [RegExp, ItemTag[]][] = [
   // 5.12 annexes
   [/sauna heater/i, ["sauna-heater"]],
   [/sauna bench/i, ["sauna-bench"]],
-  [/sauna partition/i, ["partition"]],
+  [/partition/i, ["partition"]],
   [/workbench/i, ["workbench"]],
   [/shelving/i, ["shelving"]],
 ];

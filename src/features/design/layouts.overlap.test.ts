@@ -44,8 +44,8 @@ const cases = ROOM_LAYOUTS.flatMap((r) =>
 );
 
 describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () => {
-  it("has all 35 presets (24 rooms + 11 annex, 5.12)", () => {
-    expect(cases.length).toBe(35);
+  it("has all 40 presets (24 rooms + 11 annex, 5.12 + 5 module renders)", () => {
+    expect(cases.length).toBe(40);
   });
 
   it.each(cases)("$name: rendered footprint equals the authored footprint", ({ furniture }) => {

@@ -128,8 +128,8 @@ describe("A1: real walls, user moves, defaults (5.10)", () => {
 
 const cases = ROOM_LAYOUTS.flatMap((r) => r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture })));
 
-describe("35 presets (24 rooms + 11 annex, 5.12) against the rules", () => {
-  it("has 35 presets", () => expect(cases.length).toBe(35));
+describe("40 presets (24 rooms + 11 annex + 5 module renders) against the rules", () => {
+  it("has 40 presets", () => expect(cases.length).toBe(40));
 
   it.each(cases)("$name: GEN-01/02/03 clean", ({ type, furniture }) => {
     const { room, items } = presetToCheckInput(type, furniture);
