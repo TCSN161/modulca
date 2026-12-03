@@ -9,7 +9,7 @@
  *  - a webhook never lowers a comp account (paid tier, no subscription id).
  */
 
-import { getBetaPromoDaysLeft, getEffectiveTier, type AccountTier } from "@/features/auth/types";
+import { getBetaPromoDaysLeft, getEffectiveTier, getTierConfig, isBonusPremiumActive, type AccountTier } from "@/features/auth/types";
 
 export const TIER_RANK: Record<AccountTier, number> = {
   guest_free: 0,
@@ -53,6 +53,10 @@ export interface BillingProfile {
   beta_invited_at?: string | null;
   stripe_subscription_id: string | null;
   subscription_status: string | null;
+  /** 017: referral trial / earned Premium months (lifts free → premium while in the future). */
+  bonus_premium_until?: string | null;
+  /** 017: first failed payment of the current dunning cycle (14-day grace). */
+  payment_failed_at?: string | null;
 }
 
 /** The one place that picks the beta promo anchor from a profile row (BUG-B2-02). */
@@ -142,6 +146,13 @@ export function toDbSubscriptionStatus(status: string): string {
 export interface BillingStatus {
   tier: AccountTier;
   effectiveTier: AccountTier;
+  /** 017: referral Premium end (ISO) or null. */
+  bonusPremiumUntil: string | null;
+  bonusPremiumActive: boolean;
+  /** 017: end of the 14-day payment-failure grace (ISO) while it runs, else null. */
+  paymentGraceUntil: string | null;
+  /** Project limit of the effective plan (-1 = unlimited). */
+  maxProjects: number;
   betaPromoActive: boolean;
   betaPromoDaysLeft: number;
   /** Invite date (promo anchor), null = not invited. */
@@ -152,14 +163,20 @@ export interface BillingStatus {
 }
 
 /** Server-computed billing status (beta promo from the DB `beta_invited_at`, not the browser). */
-export function computeBillingStatus(profile: BillingProfile | null): BillingStatus {
+export function computeBillingStatus(profile: BillingProfile | null, now: Date = new Date()): BillingStatus {
   const tier = normalizeAccountTier(profile?.tier ?? "free");
   const anchor = promoAnchorOf(profile);
-  const effectiveTier = getEffectiveTier(tier, anchor);
-  const promo = tier === "free" && effectiveTier !== "free";
+  const effectiveTier = effectiveTierOf(profile, now);
+  const promo = tier === "free" && getEffectiveTier(tier, anchor) !== "free";
+  const bonus = profile?.bonus_premium_until ?? null;
+  const grace = paymentGraceUntil(profile, now);
   return {
     tier,
     effectiveTier,
+    bonusPremiumUntil: bonus,
+    bonusPremiumActive: isBonusPremiumActive(tier, bonus),
+    paymentGraceUntil: grace ? grace.toISOString() : null,
+    maxProjects: getTierConfig(effectiveTier).features.maxProjects,
     betaPromoActive: promo,
     betaPromoDaysLeft: promo ? getBetaPromoDaysLeft(tier, anchor) : 0,
     betaInvitedAt: anchor,
@@ -167,4 +184,65 @@ export function computeBillingStatus(profile: BillingProfile | null): BillingSta
     hasSubscription: hasLiveSubscription(profile),
     subscriptionStatus: profile?.subscription_status ?? null,
   };
+}
+
+/* ── 4.07: payment-failure grace + effective plan (spec 2026-12-03 §4, decision 6) ── */
+
+/** Days a paying user keeps the paid plan after the first failed payment (Costin, decision 6). */
+export const PAYMENT_GRACE_DAYS = 14;
+const DAY_MS = 86_400_000;
+const DUNNING_STATUSES = new Set(["past_due", "unpaid"]);
+
+/** End of the grace window while the subscription is in dunning, else null. */
+export function paymentGraceUntil(
+  p: Pick<BillingProfile, "subscription_status" | "payment_failed_at"> | null | undefined,
+  now: Date = new Date(),
+): Date | null {
+  if (!p || !DUNNING_STATUSES.has(p.subscription_status ?? "") || !p.payment_failed_at) return null;
+  const end = new Date(new Date(p.payment_failed_at).getTime() + PAYMENT_GRACE_DAYS * DAY_MS);
+  return end.getTime() > now.getTime() ? end : null;
+}
+
+/**
+ * Effective plan on the server: stored tier, minus a paid tier whose grace ran out, plus beta promo / referral
+ * Premium. A dunning subscription with no failure date yet keeps its tier (the webhook stamps the date).
+ */
+export function effectiveTierOf(profile: BillingProfile | null, now: Date = new Date()): AccountTier {
+  let tier = normalizeAccountTier(profile?.tier ?? "free");
+  if (
+    profile &&
+    TIER_RANK[tier] >= TIER_RANK.premium &&
+    DUNNING_STATUSES.has(profile.subscription_status ?? "") &&
+    profile.payment_failed_at &&
+    !paymentGraceUntil(profile, now)
+  ) {
+    tier = "free";
+  }
+  return getEffectiveTier(tier, promoAnchorOf(profile), profile?.bonus_premium_until ?? null);
+}
+
+/** Project limit of the effective plan (-1 = unlimited). */
+export function maxProjectsOf(profile: BillingProfile | null, now: Date = new Date()): number {
+  return getTierConfig(effectiveTierOf(profile, now)).features.maxProjects;
+}
+
+/**
+ * Webhook `customer.subscription.updated`: tier + grace stamp to write.
+ *  - active / trialing → paid tier, grace cleared;
+ *  - past_due / unpaid → paid tier kept for PAYMENT_GRACE_DAYS from the first failure, then free;
+ *  - anything else (canceled, incomplete_expired, paused) → free, grace cleared.
+ */
+export function decideSubscriptionUpdate(
+  status: string,
+  priceTier: PaidTier | "free",
+  paymentFailedAt: string | null | undefined,
+  now: Date = new Date(),
+): { tier: AccountTier; paymentFailedAt: string | null } {
+  if (status === "active" || status === "trialing") return { tier: priceTier, paymentFailedAt: null };
+  if (DUNNING_STATUSES.has(status)) {
+    const failedAt = paymentFailedAt ?? now.toISOString();
+    const inGrace = new Date(failedAt).getTime() + PAYMENT_GRACE_DAYS * DAY_MS > now.getTime();
+    return { tier: inGrace ? priceTier : "free", paymentFailedAt: failedAt };
+  }
+  return { tier: "free", paymentFailedAt: null };
 }
