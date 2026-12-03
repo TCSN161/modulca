@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useModuleText } from "@/i18n/useModuleText";
 import { useLandStore } from "../store";
 import type { GridCell } from "../store";
 import { MODULE_TYPES, BUILDING_PRESETS } from "@/shared/types";
@@ -13,6 +15,9 @@ type Tab = "modules" | "presets";
 export default function ModulePalette() {
   const { selectedModuleType, setSelectedModuleType, gridCells, placePreset, clearAllModules } = useLandStore();
   const [tab, setTab] = useState<Tab>("modules");
+  const t = useTranslations("land");
+  const tPreset = useTranslations("buildingPresets");
+  const { typeName } = useModuleText();
   const [presetCategory, setPresetCategory] = useState<string>("house");
 
   const userTier = useAuthStore((s) => s.userTier);
@@ -31,7 +36,7 @@ export default function ModulePalette() {
   const handlePlacePreset = (preset: BuildingPreset) => {
     // Check module limit
     if (maxModules !== -1 && preset.cells.length > maxModules) {
-      alert(`This preset requires ${preset.cells.length} modules, but your plan allows ${maxModules}. Upgrade for more.`);
+      alert(t("presetTooBig", { needed: preset.cells.length, max: maxModules }));
       return;
     }
 
@@ -88,7 +93,7 @@ export default function ModulePalette() {
             tab === "modules" ? "bg-brand-teal-800 text-white" : "bg-white text-gray-600 hover:bg-gray-50"
           }`}
         >
-          Modules
+          {t("tabModules")}
         </button>
         <button
           onClick={() => setTab("presets")}
@@ -96,27 +101,27 @@ export default function ModulePalette() {
             tab === "presets" ? "bg-brand-teal-800 text-white" : "bg-white text-gray-600 hover:bg-gray-50"
           }`}
         >
-          Building Presets
+          {t("tabPresets")}
         </button>
       </div>
 
       {tab === "modules" ? (
         <>
           <h3 className="text-sm font-semibold text-brand-teal-800 uppercase tracking-wider">
-            Modules
+            {t("tabModules")}
           </h3>
           <p className="text-xs text-gray-500">
-            Select a module type, then click grid cells to place it. Click a placed module to remove it.
+            {t("modulesHelp")}
           </p>
           {maxModules !== -1 && (
             <div className={`text-xs font-medium rounded-lg px-3 py-1.5 ${
               atLimit ? "bg-red-50 text-red-600 border border-red-200" : "bg-gray-50 text-gray-500"
             }`}>
-              {placedModules.length}/{maxModules} modules
-              {atLimit && " — limit reached"}
+              {t("usage", { placed: placedModules.length, max: maxModules })}
+              {atLimit && ` ${t("limitReached")}`}
               {atLimit && (
                 <a href="/pricing" className="ml-1 underline text-brand-amber-600 hover:text-brand-amber-700">
-                  Upgrade
+                  {t("upgradeLink")}
                 </a>
               )}
             </div>
@@ -142,9 +147,9 @@ export default function ModulePalette() {
                     style={{ backgroundColor: mod.color }}
                   />
                   <div className="flex-1 min-w-0">
-                    <div className="font-medium text-gray-800 truncate">{mod.label}</div>
+                    <div className="font-medium text-gray-800 truncate">{typeName(mod.id)}</div>
                     {count > 0 && (
-                      <div className="text-xs text-gray-500">{count} placed</div>
+                      <div className="text-xs text-gray-500">{t("placed", { count })}</div>
                     )}
                   </div>
                 </button>
@@ -155,10 +160,10 @@ export default function ModulePalette() {
       ) : (
         <>
           <h3 className="text-sm font-semibold text-brand-teal-800 uppercase tracking-wider">
-            Building Presets
+            {t("tabPresets")}
           </h3>
           <p className="text-xs text-gray-500">
-            Place a complete building layout on your grid with one click.
+            {t("presetsHelp")}
           </p>
 
           {/* Category filter */}
@@ -173,7 +178,7 @@ export default function ModulePalette() {
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
-                {cat}
+                {t(`cat_${cat}`)}
               </button>
             ))}
           </div>
@@ -188,11 +193,11 @@ export default function ModulePalette() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-sm font-semibold text-brand-teal-800">{preset.label}</div>
-                    <div className="text-[10px] text-gray-500 mt-0.5">{preset.description}</div>
+                    <div className="text-sm font-semibold text-brand-teal-800">{tPreset(`${preset.id}.label`)}</div>
+                    <div className="text-[10px] text-gray-500 mt-0.5">{tPreset(`${preset.id}.description`)}</div>
                   </div>
                   <div className="text-[10px] text-gray-400 whitespace-nowrap">
-                    {preset.cells.length} modules
+                    {t("presetModules", { count: preset.cells.length })}
                   </div>
                 </div>
                 {/* Mini grid preview */}
@@ -204,7 +209,7 @@ export default function ModulePalette() {
                         key={i}
                         className="w-4 h-4 rounded-sm"
                         style={{ backgroundColor: mt?.color || "#888" }}
-                        title={`${mt?.label || type} (${r},${c})`}
+                        title={`${typeName(type)} (${r},${c})`}
                       />
                     );
                   })}
@@ -220,17 +225,17 @@ export default function ModulePalette() {
         <div className="mt-2 rounded-lg bg-brand-teal-50 p-3">
           <div className="flex items-center justify-between">
             <div className="text-sm font-semibold text-brand-teal-800">
-              {placedModules.length} module{placedModules.length !== 1 ? "s" : ""} placed
+              {t("modulesPlaced", { count: placedModules.length })}
             </div>
             <button
               onClick={clearAllModules}
               className="text-[10px] text-red-500 hover:underline"
             >
-              Clear all
+              {t("clearAll")}
             </button>
           </div>
           <div className="text-xs text-brand-teal-600 mt-1">
-            Total area: {placedModules.length * 9}m&sup2; exterior / {placedModules.length * 7}m&sup2; usable
+            {t("totalArea", { total: String(placedModules.length * 9), usable: String(placedModules.length * 7) })}
           </div>
         </div>
       )}

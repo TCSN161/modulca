@@ -1,16 +1,15 @@
 "use client";
 
 import { useCallback } from "react";
+import { useTranslations } from "next-intl";
 import { useLandStore, type MapLayer } from "../store";
 import { generateGrid } from "../utils/grid";
 
-const MAP_LAYERS: { id: MapLayer; label: string }[] = [
-  { id: "satellite", label: "Satellite" },
-  { id: "hybrid", label: "Hybrid" },
-  { id: "streets", label: "Streets" },
-];
+// Names: messages `land.layer_<id>`
+const MAP_LAYERS: MapLayer[] = ["satellite", "hybrid", "streets"];
 
 export default function Toolbar() {
+  const t = useTranslations("land");
   const {
     phase,
     setPhase,
@@ -71,20 +70,20 @@ export default function Toolbar() {
       {/* Map layer toggle */}
       <div>
         <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-          Map Layer
+          {t("mapLayer")}
         </label>
         <div className="mt-1 flex rounded-lg border border-gray-200 overflow-hidden">
           {MAP_LAYERS.map((layer) => (
             <button
-              key={layer.id}
-              onClick={() => setMapLayer(layer.id)}
+              key={layer}
+              onClick={() => setMapLayer(layer)}
               className={`flex-1 px-2 py-1.5 text-xs font-medium transition-colors ${
-                mapLayer === layer.id
+                mapLayer === layer
                   ? "bg-brand-teal-800 text-white"
                   : "bg-white text-gray-600 hover:bg-gray-50"
               }`}
             >
-              {layer.label}
+              {t(`layer_${layer}`)}
             </button>
           ))}
         </div>
@@ -93,9 +92,9 @@ export default function Toolbar() {
       {/* Step indicator */}
       <div className="flex items-center gap-1.5 text-xs font-medium">
         {[
-          { key: "draw", label: "1. Draw Area", active: phase === "map" || phase === "draw" },
-          { key: "grid", label: "2. Grid", active: phase === "grid" },
-          { key: "modules", label: "3. Modules", active: phase === "modules" },
+          { key: "draw", label: t("phaseDraw"), active: phase === "map" || phase === "draw" },
+          { key: "grid", label: t("phaseGrid"), active: phase === "grid" },
+          { key: "modules", label: t("phaseModules"), active: phase === "modules" },
         ].map((step, i) => (
           <span key={step.key} className="flex items-center gap-1.5">
             {i > 0 && <span className="text-gray-300">→</span>}
@@ -116,10 +115,10 @@ export default function Toolbar() {
       {phase === "map" && (
         <div className="flex flex-col gap-2">
           <p className="text-sm text-gray-500">
-            Navigate the map to find your plot. Zoom in for better precision.
+            {t("navigateHelp")}
           </p>
           <button onClick={startDrawing} className="btn-accent w-full">
-            Draw Building Area
+            {t("drawArea")}
           </button>
         </div>
       )}
@@ -127,11 +126,11 @@ export default function Toolbar() {
       {phase === "draw" && (
         <div className="flex flex-col gap-2">
           <div className="rounded-lg bg-brand-amber-50 border border-brand-amber-200 p-3 text-sm text-brand-amber-700">
-            <strong>Click on the map</strong> to place corners of your building area.
+            {t.rich("drawHelp", { strong: (chunks) => <strong>{chunks}</strong> })}
             {polygon.length > 0 && (
               <span className="block mt-1 font-medium">
-                {polygon.length} point{polygon.length !== 1 ? "s" : ""} placed
-                {polygon.length < 3 && ` (need ${3 - polygon.length} more)`}
+                {t("points", { count: polygon.length })}
+                {polygon.length < 3 && ` ${t("needMore", { count: 3 - polygon.length })}`}
               </span>
             )}
           </div>
@@ -140,7 +139,7 @@ export default function Toolbar() {
               onClick={removeLastPoint}
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-600 hover:bg-gray-50"
             >
-              Undo Last Point
+              {t("undoPoint")}
             </button>
           )}
           <button
@@ -148,10 +147,10 @@ export default function Toolbar() {
             disabled={polygon.length < 3}
             className="btn-accent w-full disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            Finish Drawing
+            {t("finishDrawing")}
           </button>
           <button onClick={resetAll} className="btn-outline w-full text-sm">
-            Cancel
+            {t("cancel")}
           </button>
         </div>
       )}
@@ -160,17 +159,19 @@ export default function Toolbar() {
         <div className="flex flex-col gap-3">
           {/* Grid info */}
           <div className="rounded-lg bg-brand-teal-50 border border-brand-teal-200 p-3 text-sm text-brand-teal-700">
-            <span className="font-semibold">{gridCells.length}</span> cells
-            (3×3m) fit your area.
+            {t.rich("cellsFit", {
+              b: (chunks) => <span className="font-semibold">{chunks}</span>,
+              count: gridCells.length,
+            })}
             <span className="block mt-0.5 text-xs">
-              Buildable: {gridCells.length * 9}m²
+              {t("buildable", { area: String(gridCells.length * 9) })}
             </span>
           </div>
 
           {/* Rotation control */}
           <div>
             <label className="flex items-center justify-between text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              <span>Grid Rotation</span>
+              <span>{t("rotation")}</span>
               <span className="text-brand-teal-700 normal-case font-bold">
                 {gridRotation}°
               </span>
@@ -190,7 +191,7 @@ export default function Toolbar() {
                 onClick={() => handleRotation(0)}
                 className="text-brand-amber-500 hover:underline font-medium"
               >
-                Reset to 0°
+                {t("resetZero")}
               </button>
               <span>90°</span>
             </div>
@@ -198,12 +199,12 @@ export default function Toolbar() {
 
           {phase === "grid" && (
             <button onClick={goToModules} className="btn-accent w-full">
-              Place Modules
+              {t("placeModules")}
             </button>
           )}
 
           <button onClick={startDrawing} className="btn-outline w-full text-sm">
-            Redraw Area
+            {t("redraw")}
           </button>
         </div>
       )}

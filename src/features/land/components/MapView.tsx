@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import {
   MapContainer,
   TileLayer,
@@ -68,6 +69,7 @@ function DrawHandler() {
 
 /** Render the grid cells on the map as properly-squared polygons */
 function GridOverlay() {
+  const t = useTranslations("land");
   const {
     gridCells,
     polygon,
@@ -117,7 +119,7 @@ function GridOverlay() {
                   removeModule(cell.row, cell.col);
                 } else if (selectedModuleType) {
                   if (atLimit) {
-                    alert(`Module limit reached (${maxModules}). Upgrade your plan for more modules.`);
+                    alert(t("limitReachedAlert", { max: maxModules }));
                     return;
                   }
                   placeModule(cell.row, cell.col);

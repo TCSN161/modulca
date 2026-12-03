@@ -1,4 +1,7 @@
+import { useTranslations } from "next-intl";
+
 export default function StepLoading() {
+  const t = useTranslations("steps");
   return (
     <div className="flex h-screen flex-col bg-gray-50">
       {/* Header skeleton */}
@@ -30,7 +33,7 @@ export default function StepLoading() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2">
               <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-teal-800 border-t-transparent" />
-              <span className="text-sm font-medium text-gray-400">Loading step...</span>
+              <span className="text-sm font-medium text-gray-400">{t("loading")}</span>
             </div>
           </div>
         </main>

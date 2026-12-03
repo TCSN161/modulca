@@ -3,6 +3,8 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useDataText } from "@/i18n/useDataText";
 import StepNav from "@/features/design/components/shared/StepNav";
 import { useMarketplaceStore, filterTerrains } from "../store";
 import FeatureGate from "@/shared/components/FeatureGate";
@@ -38,6 +40,8 @@ export default function MarketplacePage() {
     useMarketplaceStore();
 
   const router = useRouter();
+  const tx = useTranslations("choose");
+  const d = useDataText();
   const [mode, setMode] = useState<LandMode>("choose");
   const [detailId, setDetailId] = useState<string | null>(null);
 
@@ -63,7 +67,7 @@ export default function MarketplacePage() {
         </Link>
         <StepNav activeStep={0} />
         <Link href={`/project/${projectId}/land`} className="shrink-0 rounded-lg bg-brand-olive-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-olive-800 transition-colors">
-          Next: Draw Land →
+          {tx("nextDrawLand")}
         </Link>
       </header>
 
@@ -79,27 +83,27 @@ export default function MarketplacePage() {
             {/* Filters Sidebar */}
             <aside className="w-72 flex-shrink-0 border-r border-gray-200 bg-white overflow-y-auto p-4">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Filters</h3>
+                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">{tx("filters")}</h3>
                 <div className="flex items-center gap-3">
                   <button onClick={() => setMode("choose")} className="text-[10px] text-brand-teal-800 hover:underline">
-                    Back
+                    {tx("back")}
                   </button>
                   <button onClick={clearFilters} className="text-[10px] text-brand-amber-500 hover:underline">
-                    Clear all
+                    {tx("clearAll")}
                   </button>
                 </div>
               </div>
 
               {/* Area range */}
-              <FilterSection label="Area (m²)">
+              <FilterSection label={tx("areaM2")}>
                 <div className="flex gap-2">
                   <NumberInput
-                    placeholder="Min"
+                    placeholder={tx("min")}
                     value={filters.minArea}
                     onChange={(v) => setFilter("minArea", v)}
                   />
                   <NumberInput
-                    placeholder="Max"
+                    placeholder={tx("max")}
                     value={filters.maxArea}
                     onChange={(v) => setFilter("maxArea", v)}
                   />
@@ -107,15 +111,15 @@ export default function MarketplacePage() {
               </FilterSection>
 
               {/* Price range */}
-              <FilterSection label="Price (EUR)">
+              <FilterSection label={tx("priceEur")}>
                 <div className="flex gap-2">
                   <NumberInput
-                    placeholder="Min"
+                    placeholder={tx("min")}
                     value={filters.minPrice}
                     onChange={(v) => setFilter("minPrice", v)}
                   />
                   <NumberInput
-                    placeholder="Max"
+                    placeholder={tx("max")}
                     value={filters.maxPrice}
                     onChange={(v) => setFilter("maxPrice", v)}
                   />
@@ -123,35 +127,35 @@ export default function MarketplacePage() {
               </FilterSection>
 
               {/* Zoning */}
-              <FilterSection label="Zoning">
+              <FilterSection label={tx("zoning")}>
                 <select
                   value={filters.zoning || ""}
                   onChange={(e) => setFilter("zoning", e.target.value || null)}
                   className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm"
                 >
-                  <option value="">All types</option>
-                  <option value="residential">Residential</option>
-                  <option value="mixed">Mixed</option>
-                  <option value="commercial">Commercial</option>
+                  <option value="">{tx("allTypes")}</option>
+                  <option value="residential">{tx("zone_residential")}</option>
+                  <option value="mixed">{tx("zone_mixed")}</option>
+                  <option value="commercial">{tx("zone_commercial")}</option>
                 </select>
               </FilterSection>
 
               {/* City */}
-              <FilterSection label="City">
+              <FilterSection label={tx("city")}>
                 <select
                   value={filters.city || ""}
                   onChange={(e) => setFilter("city", e.target.value || null)}
                   className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm"
                 >
-                  <option value="">All cities</option>
+                  <option value="">{tx("allCities")}</option>
                   {cities.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                    <option key={c} value={c}>{d(c)}</option>
                   ))}
                 </select>
               </FilterSection>
 
               {/* Suitability score */}
-              <FilterSection label="Min Suitability Score">
+              <FilterSection label={tx("minScore")}>
                 <input
                   type="range"
                   min={0}
@@ -175,7 +179,7 @@ export default function MarketplacePage() {
               <div className="mt-6 rounded-lg bg-brand-teal-800 p-3 text-center">
                 <span className="text-2xl font-bold text-white">{filtered.length}</span>
                 <span className="block text-[10px] text-brand-teal-200 uppercase tracking-wider">
-                  {filtered.length === 1 ? "terrain found" : "terrains found"}
+                  {tx("terrainsFound", { count: filtered.length })}
                 </span>
               </div>
             </aside>
@@ -183,16 +187,16 @@ export default function MarketplacePage() {
             {/* Main Grid */}
             <main className="flex-1 overflow-y-auto p-6">
               <div className="mb-6">
-                <h1 className="text-2xl font-bold text-brand-teal-800">Land Marketplace</h1>
-                <p className="text-sm text-gray-500 mt-1">Browse available terrains for your modular project</p>
+                <h1 className="text-2xl font-bold text-brand-teal-800">{tx("marketTitle")}</h1>
+                <p className="text-sm text-gray-500 mt-1">{tx("marketSubtitle")}</p>
               </div>
 
               {filtered.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-20 text-center">
                   <div className="text-4xl mb-4">🏗️</div>
-                  <p className="text-gray-500">No terrains match your filters.</p>
+                  <p className="text-gray-500">{tx("noMatch")}</p>
                   <button onClick={clearFilters} className="mt-3 text-sm text-brand-amber-500 hover:underline">
-                    Clear filters
+                    {tx("clearFilters")}
                   </button>
                 </div>
               ) : (
@@ -232,16 +236,17 @@ export default function MarketplacePage() {
 /* ------------------------------------------------------------------ */
 
 function LandModeChooser({ onSelect }: { onSelect: (mode: LandMode) => void }) {
+  const tx = useTranslations("choose");
   return (
     <div className="flex-1 flex items-center justify-center p-8 bg-brand-bone-100">
       <div className="max-w-4xl w-full">
         <div className="text-center mb-10">
-          <p className="label-caps mb-3">Step 1</p>
+          <p className="label-caps mb-3">{tx("stepOne")}</p>
           <h1 className="text-3xl font-bold tracking-heading text-brand-charcoal mb-2">
-            Where is your land?
+            {tx("whereTitle")}
           </h1>
           <p className="text-brand-gray">
-            Choose how you want to start designing your modular home.
+            {tx("whereSubtitle")}
           </p>
         </div>
 
@@ -255,14 +260,13 @@ function LandModeChooser({ onSelect }: { onSelect: (mode: LandMode) => void }) {
               🏡
             </div>
             <h2 className="text-base font-bold text-brand-charcoal mb-2">
-              I have land
+              {tx("haveTitle")}
             </h2>
             <p className="text-xs text-brand-gray leading-relaxed mb-4">
-              I already own a terrain. Enter your address and land details,
-              then draw your building area on the map.
+              {tx("haveText")}
             </p>
             <div className="flex items-center gap-1 text-sm font-semibold text-brand-olive-700 group-hover:text-brand-olive-500 transition-colors">
-              Enter land info
+              {tx("haveCta")}
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
@@ -278,14 +282,13 @@ function LandModeChooser({ onSelect }: { onSelect: (mode: LandMode) => void }) {
               🔍
             </div>
             <h2 className="text-base font-bold text-brand-charcoal mb-2">
-              Browse marketplace
+              {tx("browseTitle")}
             </h2>
             <p className="text-xs text-brand-gray leading-relaxed mb-4">
-              Looking for the right plot? Browse available terrains across
-              Romania with suitability scores and pricing.
+              {tx("browseText")}
             </p>
             <div className="flex items-center gap-1 text-sm font-semibold text-brand-olive-700 group-hover:text-brand-olive-500 transition-colors">
-              See terrains
+              {tx("browseCta")}
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
@@ -301,14 +304,13 @@ function LandModeChooser({ onSelect }: { onSelect: (mode: LandMode) => void }) {
               🎮
             </div>
             <h2 className="text-base font-bold text-brand-charcoal mb-2">
-              Let me play
+              {tx("playTitle")}
             </h2>
             <p className="text-xs text-brand-gray leading-relaxed mb-4">
-              Just explore the platform. Jump straight into the design
-              flow with a free canvas and presets.
+              {tx("playText")}
             </p>
             <div className="flex items-center gap-1 text-sm font-semibold text-brand-olive-700 group-hover:text-brand-olive-500 transition-colors">
-              Start exploring
+              {tx("playCta")}
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
@@ -319,15 +321,15 @@ function LandModeChooser({ onSelect }: { onSelect: (mode: LandMode) => void }) {
         {/* Sell your land CTA */}
         <div className="mt-8 rounded-[12px] border border-dashed border-brand-bone-400 bg-brand-bone-200 p-6 text-center">
           <p className="text-sm text-brand-gray">
-            <span className="font-semibold text-brand-charcoal">Own land you&apos;d like to sell?</span>{" "}
-            List your terrain on the ModulCA marketplace and reach buyers who are ready to build.
+            <span className="font-semibold text-brand-charcoal">{tx("sellQuestion")}</span>{" "}
+            {tx("sellText")}
           </p>
           <FeatureGate requires="marketplaceList">
             <button
               onClick={() => onSelect("have-land")}
               className="mt-3 rounded-[12px] border border-brand-olive-700 px-4 py-2 text-sm font-semibold text-brand-olive-700 hover:bg-brand-olive-100 transition-colors"
             >
-              List My Land
+              {tx("listLand")}
             </button>
           </FeatureGate>
         </div>
@@ -342,6 +344,7 @@ function LandModeChooser({ onSelect }: { onSelect: (mode: LandMode) => void }) {
 
 function HaveLandFlow({ onBack }: { onBack: () => void }) {
   const projectId = useProjectId();
+  const tx = useTranslations("choose");
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
   const [county, setCounty] = useState("");
@@ -376,47 +379,47 @@ function HaveLandFlow({ onBack }: { onBack: () => void }) {
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
-          Back
+          {tx("back")}
         </button>
 
-        <h1 className="text-2xl font-bold text-brand-teal-800 mb-1">Your Land Details</h1>
+        <h1 className="text-2xl font-bold text-brand-teal-800 mb-1">{tx("detailsTitle")}</h1>
         <p className="text-sm text-gray-500 mb-8">
-          Tell us about your terrain so we can help you plan the optimal modular layout.
+          {tx("detailsSubtitle")}
         </p>
 
         <div className="space-y-6">
           {/* Location */}
           <div className="rounded-xl border border-gray-200 bg-white p-5">
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Location</h3>
+            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">{tx("location")}</h3>
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1">Street Address *</label>
+                <label className="block text-xs font-medium text-gray-600 mb-1">{tx("street")}</label>
                 <input
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="e.g., Str. Principala 42"
+                  placeholder={tx("streetPh")}
                   className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">City / Town *</label>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">{tx("cityTown")}</label>
                   <input
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    placeholder="e.g., Cluj-Napoca"
+                    placeholder={tx("cityPh")}
                     className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">County</label>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">{tx("county")}</label>
                   <input
                     type="text"
                     value={county}
                     onChange={(e) => setCounty(e.target.value)}
-                    placeholder="e.g., Cluj"
+                    placeholder={tx("countyPh")}
                     className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500"
                   />
                 </div>
@@ -426,39 +429,39 @@ function HaveLandFlow({ onBack }: { onBack: () => void }) {
 
           {/* Terrain Details */}
           <div className="rounded-xl border border-gray-200 bg-white p-5">
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Terrain Details</h3>
+            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">{tx("terrainDetails")}</h3>
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Area (m²) *</label>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">{tx("areaRequired")}</label>
                   <input
                     type="number"
                     value={area}
                     onChange={(e) => setArea(e.target.value)}
-                    placeholder="e.g., 500"
+                    placeholder={tx("areaPh")}
                     className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Zoning</label>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">{tx("zoning")}</label>
                   <select
                     value={zoning}
                     onChange={(e) => setZoning(e.target.value)}
                     className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-brand-amber-500 focus:outline-none"
                   >
-                    <option value="residential">Residential</option>
-                    <option value="mixed">Mixed Use</option>
-                    <option value="commercial">Commercial</option>
+                    <option value="residential">{tx("zone_residential")}</option>
+                    <option value="mixed">{tx("mixedUse")}</option>
+                    <option value="commercial">{tx("zone_commercial")}</option>
                   </select>
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-2">Available Utilities</label>
+                <label className="block text-xs font-medium text-gray-600 mb-2">{tx("utilitiesAvailable")}</label>
                 <div className="flex flex-wrap gap-3">
-                  <ToggleChip label="Water" active={hasWater} onToggle={() => setHasWater(!hasWater)} />
-                  <ToggleChip label="Electricity" active={hasElectricity} onToggle={() => setHasElectricity(!hasElectricity)} />
-                  <ToggleChip label="Gas" active={hasGas} onToggle={() => setHasGas(!hasGas)} />
-                  <ToggleChip label="Sewer" active={hasSewer} onToggle={() => setHasSewer(!hasSewer)} />
+                  <ToggleChip label={tx("water")} active={hasWater} onToggle={() => setHasWater(!hasWater)} />
+                  <ToggleChip label={tx("electricity")} active={hasElectricity} onToggle={() => setHasElectricity(!hasElectricity)} />
+                  <ToggleChip label={tx("gas")} active={hasGas} onToggle={() => setHasGas(!hasGas)} />
+                  <ToggleChip label={tx("sewer")} active={hasSewer} onToggle={() => setHasSewer(!hasSewer)} />
                 </div>
               </div>
             </div>
@@ -466,7 +469,7 @@ function HaveLandFlow({ onBack }: { onBack: () => void }) {
 
           {/* Permits */}
           <div className="rounded-xl border border-gray-200 bg-white p-5">
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Documentation</h3>
+            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">{tx("documentation")}</h3>
             <label className="flex items-center gap-3 cursor-pointer">
               <input
                 type="checkbox"
@@ -475,17 +478,17 @@ function HaveLandFlow({ onBack }: { onBack: () => void }) {
                 className="h-4 w-4 rounded border-gray-300 text-brand-amber-500 accent-brand-amber-500"
               />
               <div>
-                <span className="text-sm font-medium text-gray-700">I have a Certificat de Urbanism (CU)</span>
-                <p className="text-[11px] text-gray-400 mt-0.5">The urban planning certificate from your local city hall</p>
+                <span className="text-sm font-medium text-gray-700">{tx("haveCu")}</span>
+                <p className="text-[11px] text-gray-400 mt-0.5">{tx("cuHint")}</p>
               </div>
             </label>
             <div className="mt-4">
-              <label className="block text-xs font-medium text-gray-600 mb-1">Additional Notes</label>
+              <label className="block text-xs font-medium text-gray-600 mb-1">{tx("notes")}</label>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={3}
-                placeholder="e.g., Slope direction, access road width, existing structures..."
+                placeholder={tx("notesPh")}
                 className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500 resize-none"
               />
             </div>
@@ -494,20 +497,20 @@ function HaveLandFlow({ onBack }: { onBack: () => void }) {
           {/* Summary + CTA */}
           {canProceed && (
             <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-              <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">Quick Estimate</h3>
+              <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">{tx("quickEstimate")}</h3>
               <div className="space-y-1 text-sm text-gray-600">
                 <div className="flex justify-between">
-                  <span>Terrain area</span>
+                  <span>{tx("terrainArea")}</span>
                   <span className="font-medium">{Number(area).toLocaleString()} m²</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Estimated max modules</span>
+                  <span>{tx("maxModules")}</span>
                   <span className="font-medium">{Math.max(2, Math.floor(Number(area) / 40))}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Recommended layout</span>
+                  <span>{tx("recommendedLayout")}</span>
                   <span className="font-medium">
-                    {Number(area) >= 600 ? "Villa (12 modules)" : Number(area) >= 300 ? "Family Home (9 modules)" : "Compact House (4 modules)"}
+                    {Number(area) >= 600 ? tx("layoutVilla") : Number(area) >= 300 ? tx("layoutFamily") : tx("layoutCompact")}
                   </span>
                 </div>
               </div>
@@ -523,7 +526,7 @@ function HaveLandFlow({ onBack }: { onBack: () => void }) {
                   : "bg-gray-300 pointer-events-none"
               }`}
             >
-              Start Designing on My Land
+              {tx("startDesigning")}
             </Link>
           </div>
         </div>
@@ -548,6 +551,8 @@ function TerrainCard({
   onViewDetails: () => void;
 }) {
   const projectId = useProjectId();
+  const tx = useTranslations("choose");
+  const d = useDataText();
   const zc = ZONING_COLORS[t.zoning] || ZONING_COLORS.residential;
   const scoreColor = t.suitabilityScore > 70 ? "bg-emerald-500" : t.suitabilityScore > 40 ? "bg-amber-500" : "bg-red-500";
 
@@ -563,7 +568,7 @@ function TerrainCard({
       >
         {/* Status badge */}
         <span className={`absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${STATUS_STYLES[t.status]}`}>
-          {t.status}
+          {tx(`status_${t.status}`)}
         </span>
 
         {/* Score badge */}
@@ -587,8 +592,8 @@ function TerrainCard({
 
       {/* Content */}
       <div className="p-4">
-        <h3 className="font-semibold text-sm text-brand-teal-800 mb-1 line-clamp-1">{t.title}</h3>
-        <p className="text-[10px] text-gray-400 mb-2">{t.location.address}, {t.location.city}</p>
+        <h3 className="font-semibold text-sm text-brand-teal-800 mb-1 line-clamp-1">{d(t.title)}</h3>
+        <p className="text-[10px] text-gray-400 mb-2">{t.location.address}, {d(t.location.city)}</p>
 
         <div className="flex items-baseline gap-1 mb-3">
           <span className="text-lg font-bold text-brand-amber-600">&euro;{t.price.toLocaleString()}</span>
@@ -597,16 +602,16 @@ function TerrainCard({
 
         {/* Utilities */}
         <div className="flex gap-3 mb-3 text-[10px]">
-          <UtilityBadge label="Water" on={t.utilities.water} />
-          <UtilityBadge label="Electric" on={t.utilities.electricity} />
-          <UtilityBadge label="Gas" on={t.utilities.gas} />
-          <UtilityBadge label="Sewer" on={t.utilities.sewer} />
+          <UtilityBadge label={tx("water")} on={t.utilities.water} />
+          <UtilityBadge label={tx("electric")} on={t.utilities.electricity} />
+          <UtilityBadge label={tx("gas")} on={t.utilities.gas} />
+          <UtilityBadge label={tx("sewer")} on={t.utilities.sewer} />
         </div>
 
         {/* Zoning tag */}
         <div className="flex items-center gap-2 mb-4">
-          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600 capitalize">{t.zoning}</span>
-          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600">{t.location.county}</span>
+          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600 capitalize">{tx(`zone_${t.zoning}`)}</span>
+          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600">{d(t.location.county)}</span>
         </div>
 
         {/* Actions */}
@@ -615,14 +620,14 @@ function TerrainCard({
             onClick={onViewDetails}
             className="flex-1 rounded-lg border border-gray-200 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 transition-colors"
           >
-            View Details
+            {tx("viewDetails")}
           </button>
           {t.status === "available" && (
             <Link
               href={`/project/${projectId}/land?lat=${t.location.lat}&lng=${t.location.lng}&address=${encodeURIComponent(t.location.address + ", " + t.location.city)}`}
               className="flex-1 rounded-lg bg-brand-amber-500 py-2 text-xs font-semibold text-white text-center hover:bg-brand-amber-600 transition-colors"
             >
-              Use Terrain
+              {tx("useTerrain")}
             </Link>
           )}
         </div>
@@ -647,6 +652,8 @@ function TerrainDetailModal({
   onClose: () => void;
 }) {
   const projectId = useProjectId();
+  const tx = useTranslations("choose");
+  const d = useDataText();
   const zc = ZONING_COLORS[t.zoning] || ZONING_COLORS.residential;
   const scoreColor = t.suitabilityScore > 70 ? "text-emerald-600" : t.suitabilityScore > 40 ? "text-amber-600" : "text-red-600";
 
@@ -672,57 +679,57 @@ function TerrainDetailModal({
             ×
           </button>
           <div className="absolute bottom-4 left-6">
-            <h2 className="text-xl font-bold text-white">{t.title}</h2>
-            <p className="text-sm text-white/80">{t.location.address}, {t.location.city}, {t.location.county}</p>
+            <h2 className="text-xl font-bold text-white">{d(t.title)}</h2>
+            <p className="text-sm text-white/80">{t.location.address}, {d(t.location.city)}, {d(t.location.county)}</p>
           </div>
         </div>
 
         <div className="p-6">
           {/* Key metrics */}
           <div className="grid grid-cols-4 gap-3 mb-6">
-            <MetricCard label="Area" value={`${t.area.toLocaleString()} m²`} />
-            <MetricCard label="Price" value={`€${t.price.toLocaleString()}`} />
-            <MetricCard label="EUR/m²" value={`€${t.pricePerM2}`} />
-            <MetricCard label="Score" value={`${t.suitabilityScore}/100`} valueClass={scoreColor} />
+            <MetricCard label={tx("area")} value={`${t.area.toLocaleString()} m²`} />
+            <MetricCard label={tx("price")} value={`€${t.price.toLocaleString()}`} />
+            <MetricCard label={tx("perM2")} value={`€${t.pricePerM2}`} />
+            <MetricCard label={tx("score")} value={`${t.suitabilityScore}/100`} valueClass={scoreColor} />
           </div>
 
           {/* Description */}
-          <p className="text-sm text-gray-600 mb-6 leading-relaxed">{t.description}</p>
+          <p className="text-sm text-gray-600 mb-6 leading-relaxed">{d(t.description)}</p>
 
           {/* Details grid */}
           <div className="grid grid-cols-2 gap-4 mb-6">
             <div className="rounded-lg bg-gray-50 p-4">
-              <h4 className="text-[10px] font-bold text-gray-400 uppercase mb-2">Zoning & Status</h4>
-              <p className="text-sm font-medium text-brand-teal-800 capitalize">{t.zoning}</p>
+              <h4 className="text-[10px] font-bold text-gray-400 uppercase mb-2">{tx("zoningStatus")}</h4>
+              <p className="text-sm font-medium text-brand-teal-800 capitalize">{tx(`zone_${t.zoning}`)}</p>
               <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${STATUS_STYLES[t.status]}`}>
-                {t.status}
+                {tx(`status_${t.status}`)}
               </span>
             </div>
             <div className="rounded-lg bg-gray-50 p-4">
-              <h4 className="text-[10px] font-bold text-gray-400 uppercase mb-2">Utilities</h4>
+              <h4 className="text-[10px] font-bold text-gray-400 uppercase mb-2">{tx("utilities")}</h4>
               <div className="grid grid-cols-2 gap-1 text-xs">
-                <UtilityLine label="Water" on={t.utilities.water} />
-                <UtilityLine label="Electricity" on={t.utilities.electricity} />
-                <UtilityLine label="Gas" on={t.utilities.gas} />
-                <UtilityLine label="Sewer" on={t.utilities.sewer} />
+                <UtilityLine label={tx("water")} on={t.utilities.water} />
+                <UtilityLine label={tx("electricity")} on={t.utilities.electricity} />
+                <UtilityLine label={tx("gas")} on={t.utilities.gas} />
+                <UtilityLine label={tx("sewer")} on={t.utilities.sewer} />
               </div>
             </div>
           </div>
 
           {/* Cost calculator preview */}
           <div className="rounded-lg border border-brand-amber-200 bg-brand-amber-50 p-4 mb-6">
-            <h4 className="text-xs font-bold text-brand-amber-700 uppercase mb-3">Estimated Project Cost</h4>
+            <h4 className="text-xs font-bold text-brand-amber-700 uppercase mb-3">{tx("projectCost")}</h4>
             <div className="space-y-1 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-600">Terrain</span>
+                <span className="text-gray-600">{tx("terrain")}</span>
                 <span className="font-medium">&euro;{t.price.toLocaleString()}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">~{estModules} modules (Standard)</span>
+                <span className="text-gray-600">{tx("estModules", { count: estModules })}</span>
                 <span className="font-medium">&euro;{estModuleCost.toLocaleString()}</span>
               </div>
               <div className="flex justify-between pt-2 border-t border-brand-amber-200">
-                <span className="font-bold text-brand-teal-800">Est. Total</span>
+                <span className="font-bold text-brand-teal-800">{tx("estTotal")}</span>
                 <span className="font-bold text-brand-amber-600">&euro;{(t.price + estModuleCost).toLocaleString()}</span>
               </div>
             </div>
@@ -730,7 +737,7 @@ function TerrainDetailModal({
 
           {/* Seller info */}
           <div className="rounded-lg bg-gray-50 p-4 mb-6">
-            <h4 className="text-[10px] font-bold text-gray-400 uppercase mb-2">Seller Contact</h4>
+            <h4 className="text-[10px] font-bold text-gray-400 uppercase mb-2">{tx("seller")}</h4>
             <p className="text-sm font-medium text-brand-teal-800">{t.seller.name}</p>
             <p className="text-xs text-gray-500">{t.seller.phone}</p>
             <p className="text-xs text-gray-500">{t.seller.email}</p>
@@ -743,20 +750,20 @@ function TerrainDetailModal({
                 href={`/project/${projectId}/land?lat=${t.location.lat}&lng=${t.location.lng}&address=${encodeURIComponent(t.location.address + ", " + t.location.city)}`}
                 className="flex-1 rounded-lg bg-brand-amber-500 py-3 text-sm font-semibold text-white text-center hover:bg-brand-amber-600 transition-colors"
               >
-                Use This Terrain
+                {tx("useThisTerrain")}
               </Link>
             )}
             <button
               onClick={onToggleFavorite}
               className="rounded-lg border border-gray-200 px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors"
             >
-              {isFavorite ? "❤️ Saved" : "🤍 Save"}
+              {isFavorite ? tx("savedFav") : tx("saveFav")}
             </button>
             <a
-              href={`mailto:${t.seller.email}?subject=Inquiry about ${t.title}`}
+              href={`mailto:${t.seller.email}?subject=${tx("mailSubject", { title: d(t.title) })}`}
               className="rounded-lg border border-brand-teal-800 px-4 py-3 text-sm font-medium text-brand-teal-800 hover:bg-brand-teal-50 transition-colors"
             >
-              Contact Seller
+              {tx("contactSeller")}
             </a>
           </div>
         </div>

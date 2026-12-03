@@ -9,7 +9,9 @@ import Image from "next/image";
 import { useDesignStore, useDesignStats } from "../../store";
 import { PRODUCT_CATALOG, getProductsByCategory } from "@/assets";
 import type { ProductEntry } from "@/assets";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useDataText } from "@/i18n/useDataText";
+import { getStyleDirection } from "../../styles";
 import { uiLocale } from "../../rules/uiText";
 import { EXAMPLE_TEXT } from "./exampleText";
 import DesignHeader from "../shared/DesignHeader";
@@ -47,10 +49,11 @@ type CategoryId = "finishing" | "furniture" | "plumbing";
 
 // ─── Category Definitions ────────────────────────────────────
 
-const CATEGORIES: { id: CategoryId; label: string; icon: LucideIcon; count: number }[] = [
-  { id: "finishing", label: "Finishing Materials", icon: Layers, count: getProductsByCategory("finishing").length },
-  { id: "furniture", label: "Furniture & Decor", icon: Sofa, count: getProductsByCategory("furniture").length },
-  { id: "plumbing", label: "Plumbing & Electrical", icon: Wrench, count: getProductsByCategory("plumbing").length },
+// Names: messages `products.cat_<id>`
+const CATEGORIES: { id: CategoryId; icon: LucideIcon; count: number }[] = [
+  { id: "finishing", icon: Layers, count: getProductsByCategory("finishing").length },
+  { id: "furniture", icon: Sofa, count: getProductsByCategory("furniture").length },
+  { id: "plumbing", icon: Wrench, count: getProductsByCategory("plumbing").length },
 ];
 
 // ─── Icon mapping for subcategories ──────────────────────────
@@ -91,6 +94,9 @@ function ProductDetailModal({
   onUpdateQuantity: (productId: string, delta: number) => void;
 }) {
   const lang = uiLocale(useLocale());
+  const t = useTranslations("products");
+  const d = useDataText();
+  const name = d(product.name);
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
@@ -105,7 +111,7 @@ function ProductDetailModal({
           <div className="relative w-full h-48 md:h-64">
             <Image
               src={product.image.url}
-              alt={product.name}
+              alt={name}
               fill
               className="object-cover"
               sizes="(max-width: 512px) 100vw, 512px"
@@ -130,7 +136,7 @@ function ProductDetailModal({
           {product.model3d && (
             <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#1B3A4B]/90 backdrop-blur-sm rounded-lg text-xs font-medium text-white shadow-sm flex items-center gap-1">
               <Box size={12} />
-              3D Model
+              {t("model3d")}
             </div>
           )}
         </div>
@@ -139,32 +145,32 @@ function ProductDetailModal({
         <div className="p-4 md:p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-[#1B3A4B]">{product.name}</h2>
+              <h2 className="text-lg font-bold text-[#1B3A4B]">{name}</h2>
               {product.brand && (
-                <p className="text-xs text-gray-400 mt-0.5">by {product.brand}</p>
+                <p className="text-xs text-gray-400 mt-0.5">{t("byBrand", { brand: product.brand })}</p>
               )}
             </div>
             {product.subcategory && (
               <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md shrink-0">
-                {SUBCATEGORY_ICONS[product.subcategory] || ""} {product.subcategory}
+                {SUBCATEGORY_ICONS[product.subcategory] || ""} {t.has(`sub_${product.subcategory}`) ? t(`sub_${product.subcategory}`) : product.subcategory}
               </span>
             )}
           </div>
 
           <p className="text-sm text-gray-500 mt-2 leading-relaxed">
-            {product.description}
+            {d(product.description)}
           </p>
 
           {/* Variants */}
           {product.variants && product.variants.length > 0 && (
             <div className="mt-3 flex items-center gap-2">
-              <span className="text-xs text-gray-500">Options:</span>
+              <span className="text-xs text-gray-500">{t("options")}</span>
               {product.variants.map((v) => (
                 <div
                   key={v.label}
                   className="w-6 h-6 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform"
                   style={{ backgroundColor: v.color }}
-                  title={v.label}
+                  title={d(v.label)}
                 />
               ))}
             </div>
@@ -178,7 +184,7 @@ function ProductDetailModal({
                   key={s}
                   className="text-[10px] font-medium text-gray-500 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-full"
                 >
-                  {s}
+                  {lang === "en" ? s : d(getStyleDirection(s)?.label ?? s)}
                 </span>
               ))}
             </div>
@@ -193,12 +199,12 @@ function ProductDetailModal({
             <span className="text-2xl font-bold text-[#E8913A]">
               &euro;{formatNumber(product.price)}
             </span>
-            <span className="text-sm text-gray-400">{product.unit}</span>
+            <span className="text-sm text-gray-400">{d(product.unit)}</span>
           </div>
 
           {/* Quantity Selector */}
           <div className="flex items-center gap-4 mt-5">
-            <span className="text-sm font-medium text-gray-700">Quantity:</span>
+            <span className="text-sm font-medium text-gray-700">{t("quantity")}</span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => {
@@ -227,7 +233,7 @@ function ProductDetailModal({
             </div>
             {quantity > 0 && (
               <span className="text-sm text-gray-400">
-                Subtotal: &euro;{formatNumber(product.price * quantity)}
+                {t("subtotal", { amount: formatNumber(product.price * quantity) })}
               </span>
             )}
           </div>
@@ -241,7 +247,7 @@ function ProductDetailModal({
             className="mt-6 w-full py-3 rounded-xl bg-[#1B3A4B] text-white text-sm font-semibold hover:bg-[#24516b] transition-colors flex items-center justify-center gap-2"
           >
             <Plus size={16} />
-            {quantity > 0 ? "Add Another to Project" : "Add to Project"}
+            {quantity > 0 ? t("addAnotherToProject") : t("addToProject")}
           </button>
         </div>
       </div>
@@ -256,6 +262,8 @@ export default function ProductsPage() {
   const { modules } = useDesignStore();
   const finishLevel = useDesignStore((s) => s.finishLevel);
   const lang = uiLocale(useLocale());
+  const t = useTranslations("products");
+  const d = useDataText();
 
   const [activeCategory, setActiveCategory] = useState<CategoryId>("finishing");
   const [selectedProducts, setSelectedProducts] = useState<SelectedProduct[]>([]);
@@ -291,8 +299,10 @@ export default function ProductsPage() {
   const filteredProducts = searchQuery
     ? PRODUCT_CATALOG.filter(
         (p) =>
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          // match what is on screen as well as the English source text
+          [p.name, p.description, d(p.name), d(p.description)].some((text) =>
+            text.toLowerCase().includes(searchQuery.toLowerCase())
+          ) ||
           p.brand?.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.image.tags.some((t) => t.includes(searchQuery.toLowerCase()))
       )
@@ -354,13 +364,13 @@ export default function ProductsPage() {
           href={`/project/${projectId}/walkthrough`}
           className="text-sm text-[#1B3A4B] hover:text-[#E8913A] transition-colors flex items-center gap-1"
         >
-          <span>&larr;</span> Back to Walkthrough
+          <span>&larr;</span> {t("back")}
         </Link>
         <Link
           href={`/project/${projectId}/finalize`}
           className="text-sm font-medium text-[#E8913A] hover:text-[#d07e2e] transition-colors flex items-center gap-1"
         >
-          Finalize Project <span>&rarr;</span>
+          {t("finalize")} <span>&rarr;</span>
         </Link>
       </div>
 
@@ -372,11 +382,10 @@ export default function ProductsPage() {
           <div className="mb-6 flex items-start justify-between">
             <div>
               <h1 className="text-xl font-bold text-[#1B3A4B]">
-                Product Selection
+                {t("title")}
               </h1>
               <p className="text-sm text-gray-500 mt-1">
-                Choose finishing materials, furniture, and installations for your
-                modular home. Products are saved automatically.
+                {t("intro")}
               </p>
             </div>
 
@@ -393,7 +402,7 @@ export default function ProductsPage() {
               }`}
             >
               <Search size={14} />
-              Search
+              {t("search")}
             </button>
           </div>
 
@@ -412,13 +421,13 @@ export default function ProductsPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by name, brand, or material type..."
+                placeholder={t("searchPh")}
                 className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A4B]/20 focus:border-[#1B3A4B]"
                 autoFocus
               />
               {searchQuery && (
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">
-                  {filteredProducts.length} result{filteredProducts.length !== 1 ? "s" : ""}
+                  {t("results", { count: filteredProducts.length })}
                 </span>
               )}
             </div>
@@ -441,7 +450,7 @@ export default function ProductsPage() {
                     }`}
                   >
                     <Icon size={16} />
-                    {cat.label}
+                    {t(`cat_${cat.id}`)}
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                         isActive ? "bg-white/20" : "bg-gray-100 text-gray-500"
@@ -469,7 +478,7 @@ export default function ProductsPage() {
                   <div className="relative w-full h-36 overflow-hidden">
                     <Image
                       src={product.image.url}
-                      alt={product.name}
+                      alt={d(product.name)}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -501,10 +510,10 @@ export default function ProductsPage() {
                   {/* Info */}
                   <div className="p-4 flex flex-col flex-1">
                     <h3 className="font-bold text-sm text-gray-900 leading-tight">
-                      {product.name}
+                      {d(product.name)}
                     </h3>
                     <p className="text-xs text-gray-500 mt-1 leading-relaxed flex-1 line-clamp-2">
-                      {product.description}
+                      {d(product.description)}
                     </p>
 
                     {/* Variants preview */}
@@ -515,25 +524,25 @@ export default function ProductsPage() {
                             key={v.label}
                             className="w-4 h-4 rounded-full border border-gray-200"
                             style={{ backgroundColor: v.color }}
-                            title={v.label}
+                            title={d(v.label)}
                           />
                         ))}
                         <span className="text-[10px] text-gray-400 ml-1">
-                          {product.variants.length} options
+                          {t("optionCount", { count: product.variants.length })}
                         </span>
                       </div>
                     )}
 
                     {/* Price (partner pricing gated) */}
                     <FeatureGate requires="partnerPricing" hideIfLocked fallback={
-                      <div className="mt-3 text-xs text-gray-400 italic">Pricing available for Premium+</div>
+                      <div className="mt-3 text-xs text-gray-400 italic">{t("pricingLocked")}</div>
                     }>
                       <div className="flex items-baseline justify-between mt-3">
                         <div className="flex items-baseline gap-1">
                           <span className="text-[#E8913A] font-bold text-base">
                             &euro;{formatNumber(product.price)}
                           </span>
-                          <span className="text-[10px] text-gray-400">{product.unit}</span>
+                          <span className="text-[10px] text-gray-400">{d(product.unit)}</span>
                         </div>
                       </div>
                     </FeatureGate>
@@ -541,7 +550,7 @@ export default function ProductsPage() {
                     {/* Add Button (direct purchase gated) */}
                     <FeatureGate requires="directPurchase" hideIfLocked fallback={
                       <div className="mt-3 w-full py-2 rounded-lg text-xs text-center text-gray-400 border border-dashed border-gray-200">
-                        Upgrade to add products
+                        {t("upgradeToAdd")}
                       </div>
                     }>
                       <button
@@ -556,7 +565,7 @@ export default function ProductsPage() {
                         }`}
                       >
                         <Plus size={14} />
-                        {qty > 0 ? "Add Another" : "Add to Project"}
+                        {qty > 0 ? t("addAnother") : t("addToProject")}
                       </button>
                     </FeatureGate>
                   </div>
@@ -570,13 +579,13 @@ export default function ProductsPage() {
             <div className="text-center py-16">
               <Filter size={32} className="mx-auto text-gray-300 mb-3" />
               <p className="text-sm text-gray-500">
-                No products match &ldquo;{searchQuery}&rdquo;
+                {t("noMatch", { query: searchQuery })}
               </p>
               <button
                 onClick={() => setSearchQuery("")}
                 className="mt-2 text-sm text-[#E8913A] hover:underline"
               >
-                Clear search
+                {t("clearSearch")}
               </button>
             </div>
           )}
@@ -587,7 +596,7 @@ export default function ProductsPage() {
           <div className="flex items-center gap-2 mb-4">
             <ShoppingCart size={16} className="text-[#1B3A4B]" />
             <h3 className="text-sm font-bold text-[#1B3A4B]">
-              Selected Products
+              {t("selected")}
             </h3>
             {selectedProducts.length > 0 && (
               <span className="ml-auto text-xs font-semibold text-white bg-[#E8913A] rounded-full w-5 h-5 flex items-center justify-center">
@@ -600,9 +609,9 @@ export default function ProductsPage() {
           {selectedProducts.length === 0 ? (
             <div className="flex-1 flex items-center justify-center">
               <p className="text-xs text-gray-400 text-center leading-relaxed">
-                No products selected yet.
+                {t("noneSelected")}
                 <br />
-                Browse categories and add items to your project.
+                {t("browseHint")}
               </p>
             </div>
           ) : (
@@ -621,7 +630,7 @@ export default function ProductsPage() {
                     <div className="w-9 h-9 rounded overflow-hidden shrink-0 relative">
                       <Image
                         src={product.image.url}
-                        alt={product.name}
+                        alt={d(product.name)}
                         fill
                         className="object-cover"
                         sizes="36px"
@@ -632,7 +641,7 @@ export default function ProductsPage() {
                     {/* Details */}
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-medium text-gray-900 truncate">
-                        {product.name}
+                        {d(product.name)}
                       </p>
                       {product.brand && (
                         <p className="text-[9px] text-gray-400">{product.brand}</p>
@@ -688,12 +697,12 @@ export default function ProductsPage() {
           {/* Cost Summary */}
           <div className="border-t border-gray-200 pt-4 mt-auto">
             <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-              Cost Summary
+              {t("costSummary")}
             </h4>
             <div className="space-y-2">
               <div className="flex justify-between" suppressHydrationWarning>
                 <span className="text-xs text-gray-600">
-                  Module Costs ({stats.totalModules} modules)
+                  {t("moduleCosts", { count: stats.totalModules })}
                 </span>
                 <span className="text-xs font-medium text-gray-900">
                   &euro;{formatNumber(stats.moduleCost)}
@@ -702,7 +711,7 @@ export default function ProductsPage() {
               {stats.sharedWallDiscount > 0 && (
                 <div className="flex justify-between">
                   <span className="text-xs text-gray-600">
-                    Shared Wall Discount
+                    {t("sharedDiscount")}
                   </span>
                   <span className="text-xs font-medium text-emerald-600">
                     -&euro;{formatNumber(stats.sharedWallDiscount)}
@@ -710,14 +719,14 @@ export default function ProductsPage() {
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-xs text-gray-600">Design Fee (8%)</span>
+                <span className="text-xs text-gray-600">{t("designFee")}</span>
                 <span className="text-xs font-medium text-gray-900">
                   &euro;{formatNumber(stats.designFee)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-xs text-gray-600">
-                  Products ({selectedProducts.length} items)
+                  {t("productsLine", { count: selectedProducts.length })}
                 </span>
                 <span className="text-xs font-medium text-gray-900">
                   &euro;{formatNumber(productTotal)}
@@ -725,7 +734,7 @@ export default function ProductsPage() {
               </div>
               <div className="flex justify-between pt-2 border-t border-gray-200">
                 <span className="text-sm font-bold text-[#1B3A4B]">
-                  Grand Total
+                  {t("grandTotal")}
                 </span>
                 <span className="text-sm font-bold text-[#1B3A4B]" suppressHydrationWarning>
                   &euro;{formatNumber(grandTotal)}
@@ -740,7 +749,7 @@ export default function ProductsPage() {
               href={`/project/${projectId}/finalize`}
               className="block w-full py-3 rounded-lg bg-[#E8913A] text-white text-sm font-semibold text-center hover:bg-[#d07e2e] transition-colors"
             >
-              Proceed to Finalize
+              {t("proceed")}
             </Link>
           </div>
         </aside>

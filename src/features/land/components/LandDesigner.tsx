@@ -3,6 +3,9 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useDataText } from "@/i18n/useDataText";
+import { useModuleText } from "@/i18n/useModuleText";
 import { useSearchParams } from "next/navigation";
 import Toolbar from "./Toolbar";
 import ModulePalette from "./ModulePalette";
@@ -22,10 +25,9 @@ import { useQuizStore } from "@/features/quiz/store";
 /*  Predefined building layouts                                        */
 /* ------------------------------------------------------------------ */
 
+// Names and descriptions: messages `quickPresets.<id>`
 interface PresetLayout {
   id: string;
-  label: string;
-  description: string;
   icon: string;
   modules: number;
   area: string;
@@ -35,8 +37,6 @@ interface PresetLayout {
 const PRESET_LAYOUTS: PresetLayout[] = [
   {
     id: "studio",
-    label: "Studio",
-    description: "Open-plan living + kitchenette",
     icon: "🏠",
     modules: 2,
     area: "18m²",
@@ -47,8 +47,6 @@ const PRESET_LAYOUTS: PresetLayout[] = [
   },
   {
     id: "small-house",
-    label: "Small House",
-    description: "1 bedroom, kitchen, bathroom",
     icon: "🏡",
     modules: 4,
     area: "36m²",
@@ -61,8 +59,6 @@ const PRESET_LAYOUTS: PresetLayout[] = [
   },
   {
     id: "family-home",
-    label: "Family Home",
-    description: "2 bedrooms, living, kitchen, bath",
     icon: "🏘️",
     modules: 6,
     area: "54m²",
@@ -77,8 +73,6 @@ const PRESET_LAYOUTS: PresetLayout[] = [
   },
   {
     id: "large-home",
-    label: "Large Home",
-    description: "3 bed, office, 2 bath, living, kitchen",
     icon: "🏛️",
     modules: 9,
     area: "81m²",
@@ -96,8 +90,6 @@ const PRESET_LAYOUTS: PresetLayout[] = [
   },
   {
     id: "villa",
-    label: "Villa",
-    description: "4 bed, office, 2 bath, living, dining, kitchen, storage",
     icon: "🏰",
     modules: 12,
     area: "108m²",
@@ -118,17 +110,26 @@ const PRESET_LAYOUTS: PresetLayout[] = [
   },
 ];
 
+function MapLoading() {
+  const t = useTranslations("land");
+  return (
+    <div className="flex h-full items-center justify-center bg-gray-100">
+      <div className="text-gray-500">{t("loadingMap")}</div>
+    </div>
+  );
+}
+
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center bg-gray-100">
-      <div className="text-gray-500">Loading map...</div>
-    </div>
-  ),
+  loading: () => <MapLoading />,
 });
 
 export default function LandDesigner() {
   const projectId = useProjectId();
+  const t = useTranslations("land");
+  const tPreset = useTranslations("quickPresets");
+  const d = useDataText();
+  const { typeName } = useModuleText();
   const { phase, gridCells, setGridCells, setPhase } = useLandStore();
   const userTier = useAuthStore((s) => s.userTier);
   const maxModules = getTierConfig(userTier).features.maxModules;
@@ -223,7 +224,7 @@ export default function LandDesigner() {
                 </>
             }
           </svg>
-          {sidebarOpen ? "Close" : "Tools"}
+          {sidebarOpen ? t("close") : t("tools")}
         </button>
 
         {/* Sidebar — hidden on mobile, slides in as overlay */}
@@ -246,12 +247,12 @@ export default function LandDesigner() {
           style={{ zIndex: 1300 }}
         >
           <h2 className="mb-1 text-xl font-bold text-brand-teal-800">
-            Step 2: Locate Your Land
+            {t("title")}
           </h2>
           <p className="mb-5 text-sm text-gray-500">
             {terrainAddr
-              ? `Selected terrain: ${terrainAddr}${terrainCity ? `, ${terrainCity}` : ""}`
-              : "Search for your location, then click and drag on the map to draw your building area."}
+              ? t("selectedTerrain", { address: `${terrainAddr}${terrainCity ? `, ${terrainCity}` : ""}` })
+              : t("intro")}
           </p>
 
           {/* Quiz recommendation banner */}
@@ -259,16 +260,26 @@ export default function LandDesigner() {
             <div className="mb-3 rounded-lg border border-brand-teal-200 bg-brand-teal-50 p-3">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-sm">🎯</span>
-                <span className="text-[10px] font-bold text-brand-teal-700 uppercase tracking-wider">Based on Your Quiz Profile</span>
+                <span className="text-[10px] font-bold text-brand-teal-700 uppercase tracking-wider">{t("quizTitle")}</span>
               </div>
               <p className="text-[11px] text-brand-teal-600 mb-2">
-                Your profile suggests <strong>{quizProfile.totalModules} modules</strong> ({quizProfile.grossArea}m²) in a <strong>{quizProfile.layout}</strong> layout for {quizProfile.householdSize} people.
+                {t.rich("quizText", {
+                  strong: (chunks) => <strong>{chunks}</strong>,
+                  modules: quizProfile.totalModules,
+                  area: String(quizProfile.grossArea),
+                  layout: d(quizProfile.layout),
+                  people: quizProfile.householdSize,
+                })}
               </p>
               <button
                 onClick={() => applyPreset(quizRecommendedPreset)}
                 className="w-full rounded-lg bg-brand-teal-700 px-3 py-2 text-xs font-bold text-white hover:bg-brand-teal-800 transition-colors"
               >
-                Apply: {quizRecommendedPreset.label} ({quizRecommendedPreset.modules} modules, {quizRecommendedPreset.area})
+                {t("quizApply", {
+                  label: tPreset(`${quizRecommendedPreset.id}.label`),
+                  modules: quizRecommendedPreset.modules,
+                  area: quizRecommendedPreset.area,
+                })}
               </button>
             </div>
           )}
@@ -277,10 +288,10 @@ export default function LandDesigner() {
           {showPresets && phase === "map" && gridCells.length === 0 && (
             <div className="mb-5 rounded-lg border border-brand-amber-200 bg-brand-amber-50 p-4">
               <h4 className="mb-1 text-xs font-bold text-brand-amber-700 uppercase tracking-wider flex items-center gap-1.5">
-                ⚡ Quick Start
+                {t("quickStart")}
               </h4>
               <p className="mb-3 text-[11px] text-brand-amber-600">
-                Choose a preset layout to get started quickly, or draw your own area on the map.
+                {t("quickStartText")}
               </p>
               <div className="space-y-2">
                 {PRESET_LAYOUTS.map((preset) => {
@@ -300,14 +311,14 @@ export default function LandDesigner() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <span className="text-sm font-semibold text-brand-teal-800 group-hover:text-brand-teal-600">
-                            {preset.label}
+                            {tPreset(`${preset.id}.label`)}
                           </span>
                           <span className="text-[10px] font-bold text-gray-400">
-                            {preset.modules} mod · {preset.area}
-                            {exceedsLimit && " · ⬆ Upgrade"}
+                            {preset.modules} {t("modShort")} · {preset.area}
+                            {exceedsLimit && ` · ⬆ ${t("upgrade")}`}
                           </span>
                         </div>
-                        <span className="text-[10px] text-gray-500">{preset.description}</span>
+                        <span className="text-[10px] text-gray-500">{tPreset(`${preset.id}.description`)}</span>
                       </div>
                     </button>
                   );
@@ -317,7 +328,7 @@ export default function LandDesigner() {
                 onClick={() => setShowPresets(false)}
                 className="mt-2 w-full text-center text-[10px] text-gray-400 hover:text-gray-600 transition-colors"
               >
-                Skip — I&apos;ll draw my own area
+                {t("skip")}
               </button>
             </div>
           )}
@@ -341,7 +352,7 @@ export default function LandDesigner() {
           {(phase === "grid" || phase === "modules") && (
             <div className="mt-5 rounded-lg border border-gray-100 bg-gray-50 p-4">
               <h4 className="mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Module Types
+                {t("moduleTypes")}
               </h4>
               <div className="grid grid-cols-2 gap-y-1.5 gap-x-4">
                 {MODULE_TYPES.map((m) => (
@@ -350,7 +361,7 @@ export default function LandDesigner() {
                       className="h-3 w-3 rounded-sm flex-shrink-0"
                       style={{ backgroundColor: m.color }}
                     />
-                    {m.label}
+                    {typeName(m.id)}
                   </div>
                 ))}
               </div>
@@ -362,17 +373,17 @@ export default function LandDesigner() {
             <div className="mt-5 rounded-lg border border-brand-teal-100 bg-brand-teal-50 p-4">
               <div className="flex items-center justify-between mb-2">
                 <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  Selected Area
+                  {t("selectedArea")}
                 </h4>
                 <span className="rounded-full bg-brand-amber-100 px-2 py-0.5 text-[10px] font-bold text-brand-amber-700 uppercase">
-                  Live Preview
+                  {t("livePreview")}
                 </span>
               </div>
               <div className="text-lg font-bold text-brand-teal-800">
-                {placedModules.length}{maxModules !== -1 ? `/${maxModules}` : ""} Module{placedModules.length !== 1 ? "s" : ""}
+                {placedModules.length}{maxModules !== -1 ? `/${maxModules}` : ""} {t("moduleCount", { count: placedModules.length })}
               </div>
               <div className="mt-1 text-sm text-brand-teal-600">
-                {placedModules.length * 9}m&sup2; total / {placedModules.length * 7}m&sup2; usable
+                {t("totalUsable", { total: String(placedModules.length * 9), usable: String(placedModules.length * 7) })}
               </div>
               {/* Mini breakdown */}
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -388,7 +399,7 @@ export default function LandDesigner() {
                       className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-white"
                       style={{ backgroundColor: mt.color }}
                     >
-                      {mt.label.slice(0, 3).toUpperCase()} {count}
+                      {typeName(mt.id).slice(0, 3).toLocaleUpperCase()} {count}
                     </span>
                   );
                 })}
@@ -401,7 +412,7 @@ export default function LandDesigner() {
             <div className="mt-4 flex gap-2 rounded-lg border border-blue-100 bg-blue-50 p-3">
               <span className="text-blue-500 text-sm flex-shrink-0">&#9432;</span>
               <p className="text-xs text-blue-700">
-                Click on the grid to add modules. Each square represents a 3x3m prefabricated unit.
+                {t("gridTip")}
               </p>
             </div>
           )}
@@ -414,7 +425,7 @@ export default function LandDesigner() {
                          px-6 py-3.5 text-sm font-semibold text-white transition-colors
                          hover:bg-brand-amber-600"
             >
-              Next: Design →
+              {t("nextDesign")}
             </Link>
           )}
           {/* Back to Choose page */}
@@ -422,7 +433,7 @@ export default function LandDesigner() {
             href={`/project/${projectId}/choose`}
             className="mt-3 w-full block text-center text-[11px] text-gray-400 hover:text-gray-600 transition-colors"
           >
-            ← Back to Choose
+            {t("backToChoose")}
           </Link>
         </aside>
 
@@ -434,7 +445,7 @@ export default function LandDesigner() {
 
       <MobileStepFooter
         activeStep={1}
-        info={placedModules.length > 0 ? `${placedModules.length} mod · ${placedModules.length * 9}m²` : undefined}
+        info={placedModules.length > 0 ? `${placedModules.length} ${t("modShort")} · ${placedModules.length * 9}m²` : undefined}
       />
     </div>
   );
