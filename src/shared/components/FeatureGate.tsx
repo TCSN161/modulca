@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import type { FeatureAccess } from "@/features/auth/types";
 import { getTierConfig } from "@/features/auth/types";
@@ -34,6 +35,7 @@ export default function FeatureGate({
   fallback,
 }: FeatureGateProps) {
   const canAccess = useAuthStore((s) => s.canAccess);
+  const t = useTranslations("featureGate");
   if (canAccess(requires)) {
     return <>{children}</>;
   }
@@ -70,14 +72,14 @@ export default function FeatureGate({
         </svg>
       </div>
       <p className="text-sm font-semibold text-gray-700">
-        {tierConfig ? `${tierConfig.label} Feature` : "Premium Feature"}
+        {tierConfig ? t("tierFeature", { tier: tierConfig.label }) : t("premiumFeature")}
       </p>
       <p className="mt-1 text-xs text-gray-500">
-        Upgrade to {tierConfig?.label || "Premium"} to unlock this feature.
+        {t("upgrade", { tier: tierConfig?.label || "Premium" })}
       </p>
       {tierConfig?.priceMonthly && (
         <p className="mt-2 text-xs font-bold text-brand-amber-600">
-          Starting at €{tierConfig.priceMonthly}/month
+          {t("startingAt", { price: String(tierConfig.priceMonthly) })}
         </p>
       )}
     </div>

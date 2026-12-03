@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import FloorPlan from "./FloorPlan";
 import ProjectStats from "./ProjectStats";
 import ProjectLayers, { DEFAULT_LAYERS, type LayerVisibility } from "./ProjectLayers";
@@ -12,6 +13,7 @@ import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 export default function LayoutDesigner() {
   const projectId = useProjectId();
+  const t = useTranslations("design");
   const [layers, setLayers] = useState<LayerVisibility>(DEFAULT_LAYERS);
   const [mobilePanel, setMobilePanel] = useState<"none" | "layers" | "stats">("none");
 
@@ -32,13 +34,13 @@ export default function LayoutDesigner() {
             href={`/project/${projectId}/land`}
             className="text-sm text-gray-500 hover:text-brand-teal-800 hidden md:inline"
           >
-            &larr; Back to Land
+            {t("backToLand")}
           </Link>
           <Link
             href={`/project/${projectId}/output`}
             className="rounded-lg bg-brand-amber-500 px-3 md:px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-brand-amber-600"
           >
-            Preview &rarr;
+            {t("preview")}
           </Link>
         </div>
       </header>
@@ -65,6 +67,7 @@ export default function LayoutDesigner() {
       <div className="fixed bottom-4 right-4 flex flex-col gap-2 md:hidden z-40">
         <button
           onClick={() => setMobilePanel(mobilePanel === "layers" ? "none" : "layers")}
+          aria-label={t("showLayers")}
           className="h-12 w-12 rounded-full bg-brand-teal-800 text-white shadow-lg flex items-center justify-center"
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -73,6 +76,7 @@ export default function LayoutDesigner() {
         </button>
         <button
           onClick={() => setMobilePanel(mobilePanel === "stats" ? "none" : "stats")}
+          aria-label={t("showStats")}
           className="h-12 w-12 rounded-full bg-brand-amber-500 text-white shadow-lg flex items-center justify-center"
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

@@ -54,6 +54,8 @@ export interface LayoutPreset {
    * rules/needsSolidWall.test.ts (derived from GEN-07 + GEN-13).
    */
   needsSolidWall?: Facing[];
+  /** Side whose centred door the preset leaves free. Default south; turns with the layout. */
+  doorSide?: Facing;
 }
 
 export interface RoomLayouts {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { useLandStore } from "../store";
 
 interface SearchResult {
@@ -13,6 +14,8 @@ interface SearchResult {
  * Address search using Nominatim (OpenStreetMap geocoding, free, no API key).
  */
 export default function AddressSearch() {
+  const t = useTranslations("land");
+  const locale = useLocale();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -24,7 +27,7 @@ export default function AddressSearch() {
     try {
       const res = await fetch(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5`,
-        { headers: { "Accept-Language": "en" } }
+        { headers: { "Accept-Language": locale } }
       );
       const data: SearchResult[] = await res.json();
       setResults(data);
@@ -32,7 +35,7 @@ export default function AddressSearch() {
       setResults([]);
     }
     setLoading(false);
-  }, [query]);
+  }, [query, locale]);
 
   const selectResult = (r: SearchResult) => {
     setMapCenter({ lat: parseFloat(r.lat), lng: parseFloat(r.lon) });
@@ -44,7 +47,7 @@ export default function AddressSearch() {
   return (
     <div className="relative">
       <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-        Search Address
+        {t("searchAddress")}
       </label>
       <div className="mt-1 flex gap-1">
         <div className="relative flex-1">
@@ -56,7 +59,7 @@ export default function AddressSearch() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && search()}
-            placeholder="Search for an address or place..."
+            placeholder={t("searchPh")}
             className="w-full rounded-lg border border-gray-200 py-2 pl-9 pr-3 text-sm
                        placeholder:text-gray-400 focus:border-brand-amber-400
                        focus:outline-none focus:ring-1 focus:ring-brand-amber-400"
@@ -68,7 +71,7 @@ export default function AddressSearch() {
           className="rounded-lg bg-brand-teal-800 px-3 text-xs font-medium text-white
                      hover:bg-brand-teal-700 disabled:opacity-50"
         >
-          {loading ? "..." : "Go"}
+          {loading ? "..." : t("go")}
         </button>
       </div>
 

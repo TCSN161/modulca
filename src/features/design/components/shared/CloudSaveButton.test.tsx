@@ -1,7 +1,13 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render as baseRender, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import type { ReactElement } from "react";
+import en from "@/i18n/messages/en.json";
 import CloudSaveButton from "./CloudSaveButton";
 import { useAuthStore } from "@/features/auth/store";
+
+const render = (ui: ReactElement) =>
+  baseRender(<NextIntlClientProvider locale="en" messages={en}>{ui}</NextIntlClientProvider>);
 
 describe("CloudSaveButton (BUG-ST11)", () => {
   beforeEach(() => localStorage.clear());

@@ -12,12 +12,13 @@ import { act } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { hydrateRoot } from "react-dom/client";
 import type { ReactElement } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import en from "@/i18n/messages/en.json";
 
 vi.mock("@/features/auth/projectService", () => ({
   listProjectsSettled: vi.fn().mockResolvedValue([]),
   saveProject: vi.fn(),
 }));
-vi.mock("next-intl", () => ({ useLocale: () => "en" }));
 vi.mock("@/shared/hooks/useProjectId", () => ({ useProjectId: () => "p1" }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
@@ -36,7 +37,12 @@ const FILLED = [
   { row: 1, col: 0, moduleType: "kitchen" },
 ] as never;
 
-async function hydrationErrors(element: ReactElement): Promise<unknown[]> {
+async function hydrationErrors(page: ReactElement): Promise<unknown[]> {
+  const element = (
+    <NextIntlClientProvider locale="en" messages={en} timeZone="Europe/Bucharest">
+      {page}
+    </NextIntlClientProvider>
+  );
   // 1. "Server": empty project
   useDesignStore.setState({ modules: [] });
   const html = renderToString(element);

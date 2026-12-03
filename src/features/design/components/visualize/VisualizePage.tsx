@@ -6,10 +6,11 @@ import dynamic from "next/dynamic";
 import { useDesignStore } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
 import { MODULE_TYPES } from "@/shared/types";
-import { getPreset, getPresetsForType } from "../../layouts";
 import { FURNITURE_COLORS } from "../../styles";
 import ConfigPanel from "../configure/ConfigPanel";
 import RuleWarningsPanel from "./RuleWarningsPanel";
+import RotateLayoutControl from "../shared/RotateLayoutControl";
+import { getModuleLayout } from "../../layoutRotation";
 import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -41,11 +42,8 @@ export default function VisualizePage() {
     ? modules.find((m) => m.row === selectedModule.row && m.col === selectedModule.col) ?? null
     : modules.length > 0 ? modules[0] : null;
 
-  const preset = currentMod
-    ? getPreset(currentMod.moduleType, currentMod.layoutPreset)
-      || getPresetsForType(currentMod.moduleType)[0]
-    : null;
-  const furnitureList = preset?.furniture || [];
+  const layout = currentMod ? getModuleLayout(currentMod) : null;
+  const furnitureList = layout?.furniture ?? [];
   const selectedItem = furnitureList.find((f) => f.id === selectedFurniture);
   const furnitureLabels = Object.fromEntries(furnitureList.map((f) => [f.id, f.label]));
 
@@ -317,6 +315,11 @@ export default function VisualizePage() {
           >
             {currentMod && <ModuleScene3D module={currentMod} highlightIds={ruleHover ?? undefined} />}
           </div>
+          {currentMod && (
+            <div className="absolute top-3 left-1/2 z-10 w-max max-w-[95%] -translate-x-1/2">
+              <RotateLayoutControl module={currentMod} />
+            </div>
+          )}
         </main>
 
         {/* Right — config panel (only in single mode) */}

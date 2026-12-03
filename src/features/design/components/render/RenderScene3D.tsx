@@ -5,7 +5,8 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, ContactShadows } from "@react-three/drei";
 import type { ModuleConfig } from "../../store";
 import { getEffectiveThickness } from "../../store";
-import { getPreset, getPresetsForType, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { getModuleLayout } from "../../layoutRotation";
 import {
   MODULE_SIZE, WALL_HEIGHT,
   ModuleWalls, ModuleFloor, ModuleCeiling,
@@ -43,12 +44,7 @@ const SceneContent = memo(function SceneContent({ module, lighting, showPlants, 
   const orbitRef = useRef<any>(null);
   useWASD(orbitRef);
   const lc = useMemo(() => LIGHTING_CONFIGS[lighting], [lighting]);
-  const preset = useMemo(
-    () => getPreset(module.moduleType, module.layoutPreset)
-      || getPresetsForType(module.moduleType)[0],
-    [module.moduleType, module.layoutPreset],
-  );
-  const furniture = preset?.furniture || [];
+  const { furniture, overrides } = useMemo(() => getModuleLayout(module), [module]);
   const floorColor = useMemo(
     () => FLOOR_MATERIALS.find((f) => f.id === module.floorFinish)?.color || "#D4A76A",
     [module.floorFinish],
@@ -58,7 +54,6 @@ const SceneContent = memo(function SceneContent({ module, lighting, showPlants, 
     [module.wallColor],
   );
   const effectiveThickness = useMemo(() => getEffectiveThickness(module), [module]);
-  const overrides = module.furnitureOverrides?.[module.layoutPreset] ?? {};
   const pointLightIntensity = lighting === "night" ? 0.8 : 0.3;
   const pointLightColor = lighting === "night" ? "#ffcc88" : "#fff";
 

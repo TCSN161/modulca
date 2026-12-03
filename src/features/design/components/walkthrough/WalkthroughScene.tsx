@@ -17,7 +17,8 @@ import { BlendFunction, ToneMappingMode } from "postprocessing";
 import { XR, createXRStore } from "@react-three/xr";
 import { useDesignStore, getEffectiveThickness } from "../../store";
 import type { ModuleConfig } from "../../store";
-import { getPreset, getPresetsForType, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { getModuleLayout } from "../../layoutRotation";
 import {
   MODULE_SIZE, WALL_HEIGHT, wallThickM,
   ModuleWalls, ModuleFloor, ModuleCeiling,
@@ -437,11 +438,7 @@ function SceneContent({
         const oz = mod.row * MODULE_SIZE;
         const floorColor = FLOOR_MATERIALS.find((f) => f.id === mod.floorFinish)?.color || "#D4A76A";
         const wallColor = WALL_MATERIALS.find((w) => w.id === mod.wallColor)?.color || "#F0EDE5";
-        // If preset not found (e.g. old data with "default" ID), fall back to first available preset
-        const preset = getPreset(mod.moduleType, mod.layoutPreset)
-          || getPresetsForType(mod.moduleType)[0];
-        const furniture = preset?.furniture || [];
-        const overrides = mod.furnitureOverrides[mod.layoutPreset] ?? {};
+        const { furniture, overrides } = getModuleLayout(mod);
 
         return (
           <group key={`mod-${mod.row}-${mod.col}`}>

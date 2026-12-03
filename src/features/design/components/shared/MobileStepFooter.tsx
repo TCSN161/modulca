@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { STEP_SLUGS } from "./StepNav";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 
@@ -19,6 +20,7 @@ interface MobileStepFooterProps {
  */
 export default function MobileStepFooter({ activeStep, info }: MobileStepFooterProps) {
   const projectId = useProjectId();
+  const t = useTranslations("steps");
   const prevStep = activeStep > 0 ? STEP_SLUGS[activeStep - 1] : null;
   const nextStep = activeStep < STEP_SLUGS.length - 1 ? STEP_SLUGS[activeStep + 1] : null;
 
@@ -32,7 +34,7 @@ export default function MobileStepFooter({ activeStep, info }: MobileStepFooterP
           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
-          {prevStep.label}
+          {t(prevStep.slug)}
         </Link>
       ) : (
         <span className="w-16" />
@@ -54,13 +56,13 @@ export default function MobileStepFooter({ activeStep, info }: MobileStepFooterP
           href={`/project/${projectId}/${nextStep.slug}`}
           className="flex items-center gap-1 rounded-lg bg-brand-amber-500 px-3 py-2 text-xs font-bold text-white active:scale-95 transition-transform whitespace-nowrap shadow-sm"
         >
-          {nextStep.label}
+          {t(nextStep.slug)}
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </Link>
       ) : (
-        <span className="text-xs font-bold text-green-600 px-2">Done!</span>
+        <span className="text-xs font-bold text-green-600 px-2">{t("done")}</span>
       )}
     </div>
   );

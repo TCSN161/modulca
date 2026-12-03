@@ -26,6 +26,21 @@ export const RULE_UI = {
   },
 } satisfies Record<string, LocalText>;
 
+export const ROTATE_UI = {
+  button: { ro: "Rotește 90°", en: "Rotate 90°", nl: "Draai 90°" },
+  hint: {
+    ro: "Rotește tot mobilierul camerei; pereții, ușile și ferestrele rămân pe loc.",
+    en: "Turns all the furniture in the room; walls, doors and windows stay put.",
+    nl: "Draait alle meubels in de kamer; muren, deuren en ramen blijven staan.",
+  },
+  suggestion: {
+    ro: "La {angle} se potrivește mai bine cu pereții.",
+    en: "At {angle} it fits the walls better.",
+    nl: "Op {angle} past het beter bij de muren.",
+  },
+  apply: { ro: "Aplică", en: "Apply", nl: "Toepassen" },
+} satisfies Record<string, LocalText>;
+
 export const SEVERITY_TEXT: Record<Severity, LocalText> = {
   block: { ro: "Problemă", en: "Problem", nl: "Probleem" },
   warn: { ro: "Atenție", en: "Warning", nl: "Let op" },

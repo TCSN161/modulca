@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useDataText } from "@/i18n/useDataText";
 import { useDesignStore } from "../../store";
 import type { MoodboardPin } from "../../store";
 import { STYLE_DIRECTIONS } from "../../styles";
@@ -17,6 +19,12 @@ export default function Moodboard() {
   const addMoodboardPin = useDesignStore((s) => s.addMoodboardPin);
   const removeMoodboardPin = useDesignStore((s) => s.removeMoodboardPin);
   const styleDirection = useDesignStore((s) => s.styleDirection);
+  const t = useTranslations("style");
+  const d = useDataText();
+
+  // Pin labels are stored in English ("Style — Photo"); translate for display only
+  const shownLabel = (label: string) =>
+    label === "Web image" ? t("webImage") : label.split(" — ").map(d).join(" — ");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [urlInput, setUrlInput] = useState("");
@@ -167,11 +175,10 @@ export default function Moodboard() {
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-brand-teal-800">
-            Your Moodboard
+            {t("boardTitle")}
           </h2>
           <p className="text-sm text-gray-500">
-            Collect inspiration — upload photos, paste URLs, or pick from our library.
-            Drag to reorder.
+            {t("boardText")}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -183,28 +190,28 @@ export default function Moodboard() {
                 : "border-gray-300 text-gray-600 hover:bg-gray-100"
             }`}
           >
-            {showCurated ? "Hide Library" : "Browse Library"}
+            {showCurated ? t("hideLibrary") : t("browseLibrary")}
           </button>
           {styleDirection && (
             <button
               onClick={handleAutoPopulate}
               className="rounded-lg border border-brand-teal-300 bg-brand-teal-50 px-3 py-1.5 text-xs font-medium text-brand-teal-700 hover:bg-brand-teal-100 transition-colors"
-              title="Add all curated images for this style"
+              title={t("autoFillTitle")}
             >
-              Auto-fill Style
+              {t("autoFill")}
             </button>
           )}
           <button
             onClick={() => setShowUrlInput(!showUrlInput)}
             className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-100 transition-colors"
           >
-            Paste URL
+            {t("pasteUrl")}
           </button>
           <button
             onClick={() => fileInputRef.current?.click()}
             className="rounded-lg bg-brand-teal-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-teal-700 transition-colors"
           >
-            Upload Photos
+            {t("uploadPhotos")}
           </button>
           <input
             ref={fileInputRef}
@@ -232,7 +239,7 @@ export default function Moodboard() {
             onClick={handleAddUrl}
             className="rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600"
           >
-            Add
+            {t("add")}
           </button>
         </div>
       )}
@@ -241,7 +248,7 @@ export default function Moodboard() {
       {showCurated && (
         <div className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4">
           <h3 className="mb-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
-            Curated Library — click to add
+            {t("curatedTitle")}
           </h3>
           <div className="grid grid-cols-4 gap-2">
             {sortedCurated.map((img) => {
@@ -262,7 +269,7 @@ export default function Moodboard() {
                   <div className="aspect-[4/3] w-full">
                     <img
                       src={img.url}
-                      alt={img.label}
+                      alt={shownLabel(img.label)}
                       className="h-full w-full object-cover"
                       onError={(e) => {
                         (e.target as HTMLImageElement).style.display = "none";
@@ -270,7 +277,7 @@ export default function Moodboard() {
                     />
                   </div>
                   <div className="absolute inset-x-0 bottom-0 bg-black/50 px-2 py-1 text-[9px] text-white backdrop-blur-sm">
-                    {alreadyAdded ? "Added" : img.label}
+                    {alreadyAdded ? t("added") : shownLabel(img.label)}
                   </div>
                 </button>
               );
@@ -299,10 +306,10 @@ export default function Moodboard() {
             />
           </svg>
           <p className="text-sm font-medium text-gray-500">
-            Start your moodboard
+            {t("startBoard")}
           </p>
           <p className="mt-1 text-xs text-gray-400">
-            Upload photos, browse library, or paste image URLs
+            {t("startBoardText")}
           </p>
         </div>
       ) : (
@@ -332,7 +339,7 @@ export default function Moodboard() {
               >
                 <img
                   src={pin.imageUrl}
-                  alt={pin.label}
+                  alt={shownLabel(pin.label)}
                   className="h-full w-full object-cover"
                   onError={(e) => {
                     const el = e.target as HTMLImageElement;
@@ -343,10 +350,10 @@ export default function Moodboard() {
               </div>
               <div className="flex items-center justify-between px-3 py-2">
                 <span className="text-xs font-medium text-gray-700 truncate">
-                  {pin.label}
+                  {shownLabel(pin.label)}
                 </span>
                 <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-medium text-gray-400">
-                  {pin.source}
+                  {t(`source_${pin.source}`)}
                 </span>
               </div>
               {/* Remove button */}
@@ -364,7 +371,7 @@ export default function Moodboard() {
       )}
 
       <div className="mt-4 text-center text-xs text-gray-400">
-        {moodboardPins.length} pin{moodboardPins.length !== 1 ? "s" : ""} on your board
+        {t("pins", { count: moodboardPins.length })}
       </div>
     </div>
   );

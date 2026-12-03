@@ -1,6 +1,9 @@
 /** BUG-ST39: the architect header shows the project name, never the raw id. */
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, act } from "@testing-library/react";
+import { render as baseRender, screen, act } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import type { ReactElement } from "react";
+import en from "@/i18n/messages/en.json";
 
 const ID = "5895a485-1111-2222-3333-444455556666";
 const { mockLoad } = vi.hoisted(() => ({ mockLoad: vi.fn() }));
@@ -17,6 +20,9 @@ vi.mock("@/features/auth/components/AuthNav", () => ({ AuthNav: () => null }));
 import ArchitectPage from "./page";
 import { useArchitectStore } from "@/features/architect/store";
 import { useAuthStore } from "@/features/auth/store";
+
+const render = (ui: ReactElement) =>
+  baseRender(<NextIntlClientProvider locale="en" messages={en}>{ui}</NextIntlClientProvider>);
 
 describe("Architect header project name (BUG-ST39)", () => {
   beforeEach(() => {

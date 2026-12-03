@@ -1,4 +1,5 @@
-import { getPreset, getPresetsForType, INTERIOR_MIN, INTERIOR_MAX } from "../../layouts";
+import { INTERIOR_MIN, INTERIOR_MAX } from "../../layouts";
+import { getModuleLayout, type LayoutModule } from "../../layoutRotation";
 import type { ModuleConfig } from "../../store";
 
 const MODULE_SIZE = 3;
@@ -13,10 +14,9 @@ const HEAD = 1.7;
  * bedroom/rest is inside the bed. Picks the free grid point closest to the centre;
  * falls back to the centre if the room is full.
  */
-export function freeSpot(mod: Pick<ModuleConfig, "moduleType" | "layoutPreset" | "furnitureOverrides">): [number, number] {
-  const preset = getPreset(mod.moduleType, mod.layoutPreset) || getPresetsForType(mod.moduleType)[0];
-  const overrides = mod.furnitureOverrides?.[mod.layoutPreset] ?? {};
-  const boxes = (preset?.furniture ?? [])
+export function freeSpot(mod: LayoutModule): [number, number] {
+  const { furniture, overrides } = getModuleLayout(mod);
+  const boxes = furniture
     .filter((f) => (f.mountY ?? 0) < HEAD && f.height >= 0.05) // rugs/runners do not block
     .map((f) => {
       const o = overrides[f.id] ?? {};
@@ -50,10 +50,9 @@ export function freeSpotWorld(mod: ModuleConfig): [number, number] {
  * World XZ; falls back to the module centre when the room is empty.
  */
 export function lookTargetWorld(mod: ModuleConfig): [number, number] {
-  const preset = getPreset(mod.moduleType, mod.layoutPreset) || getPresetsForType(mod.moduleType)[0];
-  const overrides = mod.furnitureOverrides?.[mod.layoutPreset] ?? {};
+  const { furniture, overrides } = getModuleLayout(mod);
   let ax = 0, az = 0, a = 0;
-  for (const f of preset?.furniture ?? []) {
+  for (const f of furniture) {
     if ((f.mountY ?? 0) >= HEAD || f.height < 0.05) continue;
     const o = overrides[f.id] ?? {};
     const x = Number.isFinite(o.x) ? o.x! : f.x;

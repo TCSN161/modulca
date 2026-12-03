@@ -2,6 +2,8 @@
 
 import { useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useModuleText } from "@/i18n/useModuleText";
 import { useDesignStore, type WallType, type WallSide } from "../store";
 import { MODULE_TYPES } from "@/shared/types";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -31,23 +33,13 @@ const WALL_COLORS: Record<WallType, string> = {
   shared: "#94a3b8",
 };
 
-const WALL_LABELS: Record<WallType, string> = {
-  solid: "S",
-  window: "W",
-  door: "D",
-  none: "",
-  shared: "",
-};
-
-const LABEL_ABBREV: Record<string, string> = {
-  bedroom: "BED",
-  kitchen: "KIT",
-  bathroom: "BATH",
-  living: "LIV",
-  office: "OFC",
-  storage: "STR",
-  hallway: "HAL",
-  terrace: "TER",
+/** Wall types that get a letter on the selected module (messages `design.wallLetter_<type>`) */
+const HAS_LETTER: Record<WallType, boolean> = {
+  solid: true,
+  window: true,
+  door: true,
+  none: false,
+  shared: false,
 };
 
 interface FloorPlanProps {
@@ -62,6 +54,8 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
   const showGrids = layers?.grids ?? true;
   const { modules, selectedModule, setSelectedModule, updateWallConfig, moduleFixtures } = useDesignStore();
   const router = useRouter();
+  const t = useTranslations("design");
+  const { typeShort, roomLabel } = useModuleText();
 
   // Track which walls are interior (between adjacent modules)
   const interiorWalls = useMemo(() => {
@@ -110,7 +104,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
   if (modules.length === 0) {
     return (
       <div className="flex h-full items-center justify-center text-gray-400">
-        No modules placed. Go back to Step 1 to place modules.
+        {t("noModules")}
       </div>
     );
   }
@@ -121,7 +115,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
         {/* North arrow */}
         <div className="absolute -top-2 left-4 flex flex-col items-center text-gray-400">
           <span className="text-lg">↑</span>
-          <span className="text-[10px] font-bold tracking-wider">NORTH</span>
+          <span className="text-[10px] font-bold tracking-wider">{t("north")}</span>
         </div>
 
         {/* Grid */}
@@ -162,7 +156,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
             const color = mt?.color || "#ccc";
             const isSelected =
               selectedModule?.row === mod.row && selectedModule?.col === mod.col;
-            const abbrev = LABEL_ABBREV[mod.moduleType] || mod.moduleType.slice(0, 3).toUpperCase();
+            const abbrev = typeShort(mod.moduleType);
 
             const wc = mod.wallConfigs;
 
@@ -245,7 +239,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
                       className="cursor-pointer"
                       onClick={(e) => handleWallClick(mod.row, mod.col, "north", wc.north, interiorWalls.has(`${mod.row},${mod.col},north`), e)}
                     >
-                      <title>{`North: ${wc.north} (click to change)`}</title>
+                      <title>{t("wallTitle", { side: t("side_north"), type: t(`wall_${wc.north}`) })}</title>
                     </rect>
                     {/* South hit zone */}
                     <rect
@@ -255,7 +249,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
                       className="cursor-pointer"
                       onClick={(e) => handleWallClick(mod.row, mod.col, "south", wc.south, interiorWalls.has(`${mod.row},${mod.col},south`), e)}
                     >
-                      <title>{`South: ${wc.south} (click to change)`}</title>
+                      <title>{t("wallTitle", { side: t("side_south"), type: t(`wall_${wc.south}`) })}</title>
                     </rect>
                     {/* West hit zone */}
                     <rect
@@ -265,7 +259,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
                       className="cursor-pointer"
                       onClick={(e) => handleWallClick(mod.row, mod.col, "west", wc.west, interiorWalls.has(`${mod.row},${mod.col},west`), e)}
                     >
-                      <title>{`West: ${wc.west} (click to change)`}</title>
+                      <title>{t("wallTitle", { side: t("side_west"), type: t(`wall_${wc.west}`) })}</title>
                     </rect>
                     {/* East hit zone */}
                     <rect
@@ -275,28 +269,28 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
                       className="cursor-pointer"
                       onClick={(e) => handleWallClick(mod.row, mod.col, "east", wc.east, interiorWalls.has(`${mod.row},${mod.col},east`), e)}
                     >
-                      <title>{`East: ${wc.east} (click to change)`}</title>
+                      <title>{t("wallTitle", { side: t("side_east"), type: t(`wall_${wc.east}`) })}</title>
                     </rect>
 
                     {/* Wall type indicators (small labels on each edge) */}
-                    {WALL_LABELS[wc.north] && (
+                    {HAS_LETTER[wc.north] && (
                       <text x={x + CELL_PX / 2} y={y + 12} textAnchor="middle" className="text-[9px] font-bold" fill={WALL_COLORS[wc.north]}>
-                        {WALL_LABELS[wc.north]}
+                        {t(`wallLetter_${wc.north}`)}
                       </text>
                     )}
-                    {WALL_LABELS[wc.south] && (
+                    {HAS_LETTER[wc.south] && (
                       <text x={x + CELL_PX / 2} y={y + CELL_PX - 5} textAnchor="middle" className="text-[9px] font-bold" fill={WALL_COLORS[wc.south]}>
-                        {WALL_LABELS[wc.south]}
+                        {t(`wallLetter_${wc.south}`)}
                       </text>
                     )}
-                    {WALL_LABELS[wc.west] && (
+                    {HAS_LETTER[wc.west] && (
                       <text x={x + 10} y={y + CELL_PX / 2 + 3} textAnchor="middle" className="text-[9px] font-bold" fill={WALL_COLORS[wc.west]}>
-                        {WALL_LABELS[wc.west]}
+                        {t(`wallLetter_${wc.west}`)}
                       </text>
                     )}
-                    {WALL_LABELS[wc.east] && (
+                    {HAS_LETTER[wc.east] && (
                       <text x={x + CELL_PX - 10} y={y + CELL_PX / 2 + 3} textAnchor="middle" className="text-[9px] font-bold" fill={WALL_COLORS[wc.east]}>
-                        {WALL_LABELS[wc.east]}
+                        {t(`wallLetter_${wc.east}`)}
                       </text>
                     )}
                   </>
@@ -312,7 +306,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
                       className="text-xs font-bold"
                       fill="#1B3A4B"
                     >
-                      {mod.label}
+                      {roomLabel(mod.moduleType, mod.label)}
                     </text>
                     <text
                       x={x + CELL_PX / 2}
@@ -382,7 +376,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
             <line x1={0} y1={-4} x2={0} y2={4} stroke="#666" strokeWidth={1.5} />
             <line x1={CELL_PX} y1={-4} x2={CELL_PX} y2={4} stroke="#666" strokeWidth={1.5} />
             <text x={CELL_PX / 2} y={-6} textAnchor="middle" className="text-[10px] font-medium" fill="#666">
-              SCALE 1:50
+              {t("scale")}
             </text>
           </g>
         </svg>

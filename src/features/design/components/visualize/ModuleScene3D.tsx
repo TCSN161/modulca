@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState, useCallback, useEffect, Suspense } from "react";
+import { useRef, useState, useCallback, useEffect, useMemo, Suspense } from "react";
 import { Canvas, ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, ContactShadows } from "@react-three/drei";
-import type { ModuleConfig } from "../../store";
+import type { FurnitureOverride, ModuleConfig } from "../../store";
 import { useDesignStore, getEffectiveThickness } from "../../store";
-import { getPreset, getPresetsForType, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { getModuleLayout } from "../../layoutRotation";
 import type { FurnitureItem } from "../../layouts";
 
 import { MODULE_SIZE } from "./scene/constants";
@@ -29,12 +30,14 @@ import { useWASD } from "./scene/useWASD";
 interface SceneContentProps {
   module: ModuleConfig;
   furniture: FurnitureItem[];
+  /** User moves as seen in the room (rotated with the layout). */
+  overrides: Record<string, FurnitureOverride>;
   floorColor: string;
   wallColor: string;
   highlightIds?: string[];
 }
 
-function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }: SceneContentProps) {
+function SceneContent({ module, furniture, overrides, floorColor, wallColor, highlightIds }: SceneContentProps) {
   const orbitRef = useRef<any>(null);
   useWASD(orbitRef);
 
@@ -77,8 +80,7 @@ function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }
       if (e.key === "r" || e.key === "R") {
         e.preventDefault();
         const rotStep = e.shiftKey ? Math.PI / 4 : Math.PI / 2; // 45 or 90 degrees
-        const presetOvrRot = module.furnitureOverrides[module.layoutPreset] ?? {};
-        const overrideRot = presetOvrRot[selectedFurniture];
+        const overrideRot = overrides[selectedFurniture];
         const curRot = overrideRot?.rotation ?? 0;
         updateFurnitureOverride(module.row, module.col, selectedFurniture, {
           rotation: curRot + rotStep,
@@ -112,8 +114,7 @@ function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }
       if (!item) return;
 
       const step = e.shiftKey ? STEP_SHIFT : STEP_NORMAL;
-      const presetOvr = module.furnitureOverrides[module.layoutPreset] ?? {};
-      const override = presetOvr[selectedFurniture];
+      const override = overrides[selectedFurniture];
       const curX = override?.x ?? item.x;
       const curZ = override?.z ?? item.z;
 
@@ -126,7 +127,7 @@ function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedFurniture, furniture, module.furnitureOverrides, module.layoutPreset, module.row, module.col, clampPos, updateFurnitureOverride]);
+  }, [selectedFurniture, furniture, overrides, module.row, module.col, clampPos, updateFurnitureOverride]);
 
   /* ---- drag handlers ---- */
 
@@ -136,8 +137,7 @@ function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }
       (e as any).nativeEvent?.target?.setPointerCapture?.((e as any).nativeEvent?.pointerId);
 
       const roomPt = toRoomCoords(e);
-      const presetOvrDrag = module.furnitureOverrides[module.layoutPreset] ?? {};
-      const overridePos = presetOvrDrag[item.id];
+      const overridePos = overrides[item.id];
       const curX = overridePos?.x ?? item.x;
       const curZ = overridePos?.z ?? item.z;
 
@@ -150,7 +150,7 @@ function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }
       setSelectedFurniture(item.id);
       if (orbitRef.current) orbitRef.current.enabled = false;
     },
-    [module.furnitureOverrides, setSelectedFurniture, toRoomCoords],
+    [overrides, setSelectedFurniture, toRoomCoords],
   );
 
   const handlePointerMove = useCallback(
@@ -212,7 +212,7 @@ function SceneContent({ module, furniture, floorColor, wallColor, highlightIds }
           <FurniturePiece
             key={item.id}
             item={item}
-            override={(module.furnitureOverrides[module.layoutPreset] ?? {})[item.id]}
+            override={overrides[item.id]}
             isSelected={selectedFurniture === item.id || !!highlightIds?.includes(item.id)}
             isDragging={dragging?.id === item.id}
             onSelect={() => setSelectedFurniture(item.id)}
@@ -265,9 +265,7 @@ interface ModuleScene3DProps {
 }
 
 export default function ModuleScene3D({ module, highlightIds }: ModuleScene3DProps) {
-  const preset = getPreset(module.moduleType, module.layoutPreset)
-    || getPresetsForType(module.moduleType)[0];
-  const furniture = preset?.furniture || [];
+  const { furniture, overrides } = useMemo(() => getModuleLayout(module), [module]);
   const floorColor = FLOOR_MATERIALS.find((f) => f.id === module.floorFinish)?.color || "#D4A76A";
   const wallColor = WALL_MATERIALS.find((w) => w.id === module.wallColor)?.color || "#F0EDE5";
 
@@ -288,6 +286,7 @@ export default function ModuleScene3D({ module, highlightIds }: ModuleScene3DPro
             <SceneContent
               module={module}
               furniture={furniture}
+              overrides={overrides}
               floorColor={floorColor}
               wallColor={wallColor}
               highlightIds={highlightIds}

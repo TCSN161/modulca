@@ -1,11 +1,15 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import { saveActiveProject } from "../../projectSnapshot";
 import { useDesignStore } from "../../store";
 import { Cloud, CloudOff, Check, Loader2 } from "lucide-react";
 import { useAuthReady } from "../../hooks/useAuthReady";
+
+/** Stored as the project name, so it stays English; translated on screen only. */
+const DEFAULT_NAME = "Untitled Project";
 
 /**
  * Cloud Save Button — shows in the design flow header.
@@ -18,11 +22,12 @@ type SaveStatus = "idle" | "saving" | "saved" | "error" | "offline";
 export default function CloudSaveButton() {
   const { isAuthenticated, userId } = useAuthStore();
   const designStore = useDesignStore();
+  const t = useTranslations("cloudSave");
   const authReady = useAuthReady();
 
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [projectId, setProjectId] = useState<string | null>(null);
-  const [projectName, setProjectName] = useState("Untitled Project");
+  const [projectName, setProjectName] = useState(DEFAULT_NAME);
   const [showNameInput, setShowNameInput] = useState(false);
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
 
@@ -82,10 +87,10 @@ export default function CloudSaveButton() {
       <a
         href="/login"
         className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors"
-        title="Sign in to save your project to the cloud"
+        title={t("signInTitle")}
       >
         <CloudOff size={14} />
-        <span className="hidden sm:inline">Sign in to save</span>
+        <span className="hidden sm:inline">{t("signIn")}</span>
       </a>
     );
   }
@@ -112,9 +117,9 @@ export default function CloudSaveButton() {
         <button
           onClick={() => setShowNameInput(true)}
           className="text-xs text-gray-500 hover:text-gray-700 transition-colors truncate max-w-[120px]"
-          title="Click to rename project"
+          title={t("rename")}
         >
-          {projectName}
+          {projectName === DEFAULT_NAME ? t("untitled") : projectName}
         </button>
       )}
 
@@ -131,7 +136,7 @@ export default function CloudSaveButton() {
             ? "bg-red-50 text-red-500 border border-red-200"
             : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
         }`}
-        title={lastSaved ? `Last saved: ${lastSaved.toLocaleTimeString()}` : "Save to cloud"}
+        title={lastSaved ? t("lastSaved", { time: lastSaved.toLocaleTimeString() }) : t("saveToCloud")}
       >
         {status === "saving" ? (
           <Loader2 size={13} className="animate-spin" />
@@ -142,12 +147,12 @@ export default function CloudSaveButton() {
         )}
         <span className="hidden sm:inline">
           {status === "saving"
-            ? "Saving..."
+            ? t("saving")
             : status === "saved"
-            ? "Saved"
+            ? t("saved")
             : status === "error"
-            ? "Error"
-            : "Save"}
+            ? t("error")
+            : t("save")}
         </span>
       </button>
     </div>

@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, act } from "@testing-library/react";
+import { render as baseRender, screen, act } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import type { ReactElement } from "react";
+import en from "@/i18n/messages/en.json";
 
 const { mockList } = vi.hoisted(() => ({ mockList: vi.fn() }));
 vi.mock("@/features/auth/projectService", () => ({
@@ -18,6 +21,9 @@ import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "../../store";
 import { setSelectedProducts } from "../../productSelection";
 import { computeProjectCost } from "../../projectCost";
+
+const render = (ui: ReactElement) =>
+  baseRender(<NextIntlClientProvider locale="en" messages={en}>{ui}</NextIntlClientProvider>);
 
 describe("FinalizePage (BUG-ST08 + ST12)", () => {
   beforeEach(() => {

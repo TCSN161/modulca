@@ -6,6 +6,7 @@ import Link from "next/link";
 import ModuleFloorPlan from "./ModuleFloorPlan";
 import CombinedFloorPlan from "./CombinedFloorPlan";
 import ConfigPanel from "./ConfigPanel";
+import RotateLayoutControl from "../shared/RotateLayoutControl";
 import { useDesignStore } from "../../store";
 import type { WallSide, WallType, WallThickness, WallConfigs, ModuleConfig } from "../../store";
 import { getEffectiveThickness, WALL_THICKNESS_SPECS } from "../../store";
@@ -349,16 +350,19 @@ export default function ConfigurePage() {
         </aside>
 
         {/* Center — floor plan */}
-        <main className="flex-1 flex items-center justify-center overflow-auto bg-gray-100 p-4 md:p-8">
-          {viewMode === "single" ? (
-            currentMod && <ModuleFloorPlan module={currentMod} />
-          ) : (
-            <CombinedFloorPlan
-              modules={modules}
-              selectedModule={selectedModule}
-              onSelectModule={setSelectedModule}
-            />
-          )}
+        <main className="relative flex-1 flex overflow-auto bg-gray-100 p-4 md:p-8">
+          <div className="m-auto flex flex-col items-center gap-4">
+            {currentMod && <RotateLayoutControl module={currentMod} />}
+            {viewMode === "single" ? (
+              currentMod && <ModuleFloorPlan module={currentMod} />
+            ) : (
+              <CombinedFloorPlan
+                modules={modules}
+                selectedModule={selectedModule}
+                onSelectModule={setSelectedModule}
+              />
+            )}
+          </div>
         </main>
 
         {/* Right — config panel (furniture overrides gated) */}
