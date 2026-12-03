@@ -11,8 +11,9 @@ import {
   ChromaticAberration,
   N8AO,
   SMAA,
+  ToneMapping,
 } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
+import { BlendFunction, ToneMappingMode } from "postprocessing";
 import { XR, createXRStore } from "@react-three/xr";
 import { useDesignStore, getEffectiveThickness } from "../../store";
 import type { ModuleConfig } from "../../store";
@@ -547,9 +548,11 @@ function PostFX({ enhanced, cinematic }: { enhanced: boolean; cinematic: boolean
             modulationOffset={0}
             blendFunction={BlendFunction.NORMAL}
           />
-          <Vignette eskil={false} offset={0.15} darkness={0.6} />
         </>
       )}
+      {/* The composer switches renderer tone mapping off; without this, highlights clip to white */}
+      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      {cinematic && <Vignette eskil={false} offset={0.15} darkness={0.6} />}
       <SMAA />
     </EffectComposer>
   );
@@ -584,12 +587,12 @@ export default function WalkthroughScene({
       gl={{
         antialias: true,
         toneMapping: useEnhanced ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping,
-        toneMappingExposure: cinematic ? 1.35 : useEnhanced ? 1.2 : 1,
+        toneMappingExposure: cinematic ? 0.85 : useEnhanced ? 1.2 : 1,
       }}
     >
       <XR store={xrStore}>
         {/* Cinematic mode uses HDRI environment for reflections + realistic lighting */}
-        {cinematic && <Environment preset="apartment" background={false} />}
+        {cinematic && <Environment preset="apartment" background={false} environmentIntensity={0.35} />}
         <StaticShadows modules={modules} />
         <SceneContent
           modules={modules}
