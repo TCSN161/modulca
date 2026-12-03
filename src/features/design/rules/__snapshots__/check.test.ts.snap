@@ -6,6 +6,7 @@ exports[`35 presets (24 rooms + 11 annex, 5.12) against the rules > violation li
   "bathroom/spa": [
     "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
     "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
+    "BTH-10 warn [tub] free depth in front (south) 40 cm",
   ],
   "bathroom/standard": [
     "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
@@ -69,7 +70,9 @@ exports[`35 presets (24 rooms + 11 annex, 5.12) against the rules > violation li
     "GEN-13 block [shelf] backed onto a window on side 1, not a solid wall",
   ],
   "sauna/cabin": [],
-  "sauna/lying": [],
+  "sauna/lying": [
+    "SAU-03 warn [bench-low] shortest side 30 cm",
+  ],
   "storage/shelves": [],
   "storage/utility": [],
   "storage/workshop": [],

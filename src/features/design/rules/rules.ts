@@ -200,7 +200,169 @@ export const LAYOUT_RULES: LayoutRule[] = [
     source: "B0 §1.3 S6 (Harvia Vega BC60 manual: room height ≥ 200 cm)",
     status: "draft",
   },
+
+  // ── 5. Annex functions from Neufert (5.13, R1b §4.2) ──────────────────
+  // Page refs = Neufert 4th ed. (R1b). A planning handbook, not law: all draft.
+  {
+    id: "SAU-02", rooms: ["sauna"], severity: "block",
+    check: { type: "ceilingGrade", height: { pass: 200, block: 180 } },
+    text: {
+      ro: "Sauna are cel puțin 2,0 m înălțime liberă (sub 1,80 m nu se poate).",
+      en: "The sauna has at least 2.0 m clear height (below 1.80 m it does not work).",
+      nl: "De sauna heeft minstens 2,0 m vrije hoogte (onder 1,80 m gaat het niet).",
+    },
+    source: "Neufert 4th p. 373, 372 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "SAU-03", rooms: ["sauna"], severity: "warn",
+    check: { type: "minSize", side: { pass: 50, block: 50 } },
+    appliesTo: { itemTags: ["sauna-bench"] },
+    text: {
+      ro: "Banca de saună are 50–60 cm adâncime.",
+      en: "A sauna bench is 50–60 cm deep.",
+      nl: "Een saunabank is 50–60 cm diep.",
+    },
+    source: "Neufert 4th p. 372 (R1b §4.2)", status: "draft",
+  },
+  {
+    // the module door of a sauna module opens into the changing area when the
+    // cabin is split off by a partition; the cabin door itself is not modelled yet
+    id: "SAU-05", rooms: ["sauna"], severity: "block",
+    check: { type: "doorSwingOut", unlessTag: "partition" },
+    text: {
+      ro: "Ușa cabinei de saună se deschide spre exterior.",
+      en: "The sauna cabin door opens outwards.",
+      nl: "De deur van de saunacabine draait naar buiten open.",
+    },
+    source: "Neufert 4th p. 372 (drawings) (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "SUM-01", rooms: ["summer-kitchen"], severity: "warn",
+    check: { type: "adjacentRun", runTags: ["counter"], min: 30, touch: 2 },
+    appliesTo: { itemTags: ["hob"] },
+    text: {
+      ro: "Lângă plită rămân cel puțin 30 cm de blat.",
+      en: "At least 30 cm of worktop next to the hob.",
+      nl: "Minstens 30 cm werkblad naast de kookplaat.",
+    },
+    source: "Neufert 4th p. 149 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "SUM-02", rooms: ["summer-kitchen"], severity: "warn",
+    check: { type: "itemGap", otherTags: ["sink"], min: 60 },
+    appliesTo: { itemTags: ["hob"] },
+    text: {
+      ro: "Între plită și chiuvetă rămân cel puțin 60 cm de blat.",
+      en: "At least 60 cm of worktop between hob and sink.",
+      nl: "Minstens 60 cm werkblad tussen kookplaat en spoelbak.",
+    },
+    source: "Neufert 4th p. 149 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "WSH-01", rooms: "any", severity: "warn",
+    // the work stool belongs at the bench (same as OFF-02 and the desk chair)
+    check: { type: "clearFront", depth: { pass: 90, block: 70 }, ignoreTags: ["seat"] },
+    appliesTo: { itemTags: ["workbench"] },
+    text: {
+      ro: "Spațiu liber de lucru în fața bancului de lucru.",
+      en: "Free working space in front of the workbench.",
+      nl: "Vrije werkruimte voor de werkbank.",
+    },
+    source: "MCA value; Neufert 4th p. 28 gives 66–71 body depth (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "OFF-05", rooms: ["office", "garden-office"], severity: "recommend",
+    check: { type: "freeArea", min: 15000, ignoreTags: ["seat"] },
+    appliesTo: { itemTags: ["desk"] },
+    text: {
+      ro: "La biroul de lucru rămân cel puțin 1,5 m² liberi pentru mișcare.",
+      en: "At least 1.5 m² of free movement area at the workstation.",
+      nl: "Minstens 1,5 m² vrije bewegingsruimte bij de werkplek.",
+    },
+    source: "Neufert 4th p. 236 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "BTH-10", rooms: "any", severity: "warn",
+    check: { type: "clearFront", depth: { pass: 55, block: 55 } },
+    appliesTo: { itemTags: ["tub"] },
+    text: {
+      ro: "Spațiu liber de cel puțin 55 cm lângă cadă.",
+      en: "At least 55 cm free beside the bathtub.",
+      nl: "Minstens 55 cm vrij naast het bad.",
+    },
+    source: "Neufert 4th p. 161 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "BTH-11", rooms: ["bathroom"], severity: "recommend",
+    check: { type: "roomMinSize", short: { pass: 160, block: 160 }, long: { pass: 200, block: 200 } },
+    text: {
+      ro: "Cea mai mică baie cu duș are 1,60 × 2,00 m.",
+      en: "The smallest shower room is 1.60 × 2.00 m.",
+      nl: "De kleinste doucheruimte is 1,60 × 2,00 m.",
+    },
+    source: "Neufert 4th p. 161 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "GAR-01", rooms: ["garage"], severity: "block",
+    check: { type: "roomMinSize", short: { pass: 250, block: 250 }, long: { pass: 500, block: 500 } },
+    text: {
+      ro: "Garajul are cel puțin 2,50 × 5,00 m liber (comod: 2,90 m lățime).",
+      en: "The garage is at least 2.50 × 5.00 m clear (comfortable: 2.90 m wide).",
+      nl: "De garage is minstens 2,50 × 5,00 m vrij (comfortabel: 2,90 m breed).",
+    },
+    source: "Neufert 4th p. 166, 391 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "GAR-02", rooms: "any", severity: "block",
+    check: { type: "minCeiling", height: 220 },
+    appliesTo: { itemTags: ["car"] },
+    text: {
+      ro: "Garajul are cel puțin 2,20 m înălțime liberă.",
+      en: "The garage has at least 2.20 m clear height.",
+      nl: "De garage heeft minstens 2,20 m vrije hoogte.",
+    },
+    source: "Neufert 4th p. 166 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "SHP-01", rooms: ["shop"], severity: "block",
+    check: { type: "roomMinSize", short: { pass: 400, block: 400 }, long: { pass: 400, block: 400 } },
+    text: {
+      ro: "Magazinul are cel puțin 4,0 m lățime liberă (comod: 5,0 m).",
+      en: "The shop is at least 4.0 m wide clear (comfortable: 5.0 m).",
+      nl: "De winkel is minstens 4,0 m vrij breed (comfortabel: 5,0 m).",
+    },
+    source: "Neufert 4th p. 260 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "SHP-02", rooms: ["shop"], severity: "warn",
+    check: { type: "path", width: { pass: 120, block: 90 }, grid: 5 },
+    text: {
+      ro: "Clienții au un culoar de cel puțin 1,20 m.",
+      en: "Customers have a passage at least 1.20 m wide.",
+      nl: "Klanten hebben een doorgang van minstens 1,20 m.",
+    },
+    source: "Neufert 4th p. 260, 22 (R1b §4.2)", status: "draft",
+  },
+  {
+    id: "SHP-03", rooms: ["shop"], severity: "warn",
+    check: { type: "doorWidth", min: 100 },
+    text: {
+      ro: "Ușa de ieșire are cel puțin 1,00 m lățime liberă.",
+      en: "The exit door is at least 1.00 m wide clear.",
+      nl: "De uitgangsdeur is minstens 1,00 m vrij breed.",
+    },
+    source: "Neufert 4th p. 255 (R1b §4.2)", status: "draft",
+  },
 ];
+
+/**
+ * 5.13: R1b §4.2 rules not coded — the model lacks the data. SAU-01 cabin
+ * footprint and SAU-04 headroom above the upper bench need the cabin as its own
+ * room (partition) and the seat height of a bench set with a backrest; WSH-02
+ * needs a machine tag; OFF-04 a desk-side passage check (GEN-05 covers the path
+ * to the desk); GYM-01/02 are item data, not rules; SUM-03 = KIT-01.
+ */
+export const R1B_DEFERRED_RULE_IDS = ["SAU-01", "SAU-04", "WSH-02", "OFF-04", "GYM-01", "GYM-02", "SUM-03"];
 
 /** Rules R1 §12 puts later: the model lacks the data they need. */
 export const DEFERRED_RULE_IDS = ["GEN-11", "GEN-12", "BTH-05", "BTH-06", "KIT-06", "KIT-09"];

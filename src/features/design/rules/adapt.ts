@@ -56,6 +56,8 @@ const TAG_RULES: [RegExp, ItemTag[]][] = [
   [/sauna partition/i, ["partition"]],
   [/workbench/i, ["workbench"]],
   [/shelving/i, ["shelving"]],
+  // 5.13 (GAR-02)
+  [/\bcar\b/i, ["car"]],
 ];
 
 export function tagsForLabel(label: string): ItemTag[] {

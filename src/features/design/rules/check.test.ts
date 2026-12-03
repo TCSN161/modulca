@@ -28,6 +28,9 @@ describe("rules data", () => {
     expect(LAYOUT_RULES.map((r) => r.id)).toEqual([
       "GEN-01", "GEN-02", "GEN-03", "GEN-04", "GEN-05", "BED-02", "BED-05",
       "KIT-01", "BTH-01", "BTH-04", "OFF-02", "GEN-07", "GEN-13", "ANX-01", "ANX-02",
+      // 5.13, R1b §4.2
+      "SAU-02", "SAU-03", "SAU-05", "SUM-01", "SUM-02", "WSH-01", "OFF-05", "BTH-10", "BTH-11",
+      "GAR-01", "GAR-02", "SHP-01", "SHP-02", "SHP-03",
     ]);
   });
   it("gradeMin", () => {

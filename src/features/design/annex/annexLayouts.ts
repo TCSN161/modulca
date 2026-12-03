@@ -149,7 +149,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
           { id: "tool-wall", label: "Tool Wall", x: 0.25, z: 0.25, width: 1.2, depth: 0.05, height: 0.8, color: "#C8A165", mountY: 1.0 },
           { id: "shelf-1", label: "Steel Shelving", x: 2.2, z: 0.25, width: 0.55, depth: 0.85, height: 1.9, color: "#8E99A4", facing: "west" },
           { id: "shelf-2", label: "Steel Shelving", x: 2.2, z: 1.1, width: 0.55, depth: 0.85, height: 1.9, color: "#8E99A4", facing: "west" },
-          { id: "cabinet", label: "Tool Cabinet", x: 0.25, z: 1.2, width: 0.45, depth: 0.7, height: 0.9, color: "#B22222", facing: "east" },
+          // 5.13: was z 1.2 = 35 cm in front of the workbench (WSH-01 needs 90, R1b §4.2)
+          { id: "cabinet", label: "Tool Cabinet", x: 0.25, z: 1.75, width: 0.45, depth: 0.7, height: 0.9, color: "#B22222", facing: "east" },
         ],
       },
       {
