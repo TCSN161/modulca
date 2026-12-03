@@ -1,6 +1,6 @@
 # Referral rewards and non-destructive downgrade: spec (10.04, 2026-12-03)
 
-Status: **proposal, no code**. Decisions pending with Costin. Business numbers (prices, margins, cost model) live in the private plan, not here.
+Status: **rules approved by Costin on 2026-12-03 (all 8 decisions in §8 as recommended)**; implementation next (Chat 4 backend, then Chat 5 UI). Business numbers (prices, margins, cost model) live in the private plan, not here.
 Owners after approval: Chat 4 (DB, billing, entitlements), Chat 5 (UI). Migrations are applied by MAIN.
 
 ## 1. Principles
@@ -93,5 +93,5 @@ create index on projects(user_id) where locked_at is null and deleted_at is null
 - UI: locked card, "choose active projects" screen, read-only summary + export, referral page (link, copy/share, progress without friend data), banner.
 - Order: **downgrade first** (needed before the first beta promos expire), then referral. Estimate ~6 dev days total (Chat 4 ≈ 3.5–4, Chat 5 ≈ 2.5).
 
-## 8. Open decisions
-Reward ladder (activation + paid vs paid only), yearly cap, swap cooldown, export scope for locked projects, inactivity period and render pruning, payment-failure grace, referral link as beta invite, copy change in the promo 7-day email.
+## 8. Decisions (approved by Costin, 2026-12-03)
+1. Reward ladder as in §3 (friend: 30 days Premium, no card; referrer: 1 month on activation if on the free plan, 1 month for everyone when the friend pays and 14 days pass). 2. Cap: 6 earned months per calendar year. 3. Active-project swap: once every 30 days. 4. Locked projects: read-only view + export + delete, no editing. 5. Inactive accounts: deletion after 24 months without login, warnings at 90/30/7 days; HD renders of locked projects kept for now. 6. Payment failure: 14-day grace. 7. In beta the referral link counts as a beta invite. 8. Promo 7-day email gets a "choose your active projects" link (new copy shown to Costin before release).
