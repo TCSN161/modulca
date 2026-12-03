@@ -9,8 +9,11 @@
  * Today the renderer still picks by layout label + slot size (realModels.ts): the label
  * maps to a type below and the variant whose footprint fits the slot ±5 % wins.
  * Sources: docs/research/blender-3d/3.11/build_bedroom.py, 3.12/build_variants.py,
- * 3.15/build_annex_kit.py (annex kit B0 P1: sauna, summer kitchen, workshop, garden office).
+ * 3.15/build_annex_kit.py (annex kit B0 P1: sauna, summer kitchen, workshop, garden office),
+ * 3.16/build_bathroom.py, 3.17/build_p2_kit.py (terrace + gym, registered in furnitureVariantsP2.ts).
  */
+
+import { P2_DEFAULTS, P2_LABELS, P2_VARIANTS, type P2Type } from "./furnitureVariantsP2";
 
 export type Locale = "ro" | "en" | "nl";
 
@@ -49,7 +52,9 @@ export type FurnitureType =
   | "mirror"
   | "shower"
   | "shower-left"
-  | "shower-rollin";
+  | "shower-rollin"
+  // 3.17 B0 P2: gazebo / terrace + private gym (furnitureVariantsP2.ts)
+  | P2Type;
 
 /**
  * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
@@ -68,6 +73,9 @@ export interface Clearance {
   /** must hang on / be anchored to a solid wall */
   needsSolidWall?: boolean;
   /** where the numbers come from (B0 row, manual, estimate) */
+  /** 3.17: whole footprint while in use (piece included, centred on it). Wider or deeper than the
+   *  2.5 m module interior → diagonal or 2 modules (B0 §0 #4–5: rower 2.74, barbell 2.20). */
+  inUse?: { w: number; d: number };
   src: string;
 }
 
@@ -325,6 +333,7 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
       src: `${B0} §1.3 (est.): opens outward, swing zone outside the cabin; frame 70×190, handle on the swing side (+Z)`,
     }),
   ],
+  ...P2_VARIANTS,
 };
 
 /** layout label (lower case, exact) → furniture type. Other labels keep the old kit path. */
@@ -380,6 +389,7 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   shower: "shower",
   "rain shower": "shower-left",
   "roll-in shower": "shower-rollin",
+  ...P2_LABELS,
 };
 
 /** variant used when a label comes without a slot size */
@@ -399,6 +409,7 @@ export const LABEL_DEFAULT: Record<string, string> = {
   vanity: "vanity-80",
   washbasin: "vanity-60",
   shower: "shower-90x90",
+  ...P2_DEFAULTS,
 };
 
 export function variantsForLabel(label: string): FurnitureVariant[] {
