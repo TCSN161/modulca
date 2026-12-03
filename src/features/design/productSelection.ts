@@ -5,9 +5,19 @@
  * private to ProductsPage and never reached projects.data.
  *
  * Stored shape is FIXED: `{ productId, quantity }[]` in
- * localStorage["modulca-selected-products"] and projects.data.selectedProducts.
+ * localStorage["modulca-selected-products:<projectId>"] and projects.data.selectedProducts.
  * Presentation / PDF (Chat 3, BUG-X01) read this exact shape.
+ * Per-project keys and the old global keys: see shared/lib/projectScope.
  */
+
+import {
+  DEMO_SCOPE,
+  getProjectScope,
+  readScoped,
+  writeScoped,
+  removeScoped,
+  scopedKey,
+} from "@/shared/lib/projectScope";
 
 export interface SelectedProduct {
   productId: string;
@@ -36,7 +46,7 @@ export function parseSelectedProducts(raw: unknown): SelectedProduct[] {
 export function getSelectedProducts(): SelectedProduct[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = localStorage.getItem(SELECTED_PRODUCTS_KEY);
+    const raw = readStored(SELECTED_PRODUCTS_KEY);
     return raw ? parseSelectedProducts(JSON.parse(raw)) : [];
   } catch {
     return [];
@@ -58,15 +68,35 @@ interface PendingMarker {
   projectId?: string;
 }
 
-function readPending(): PendingMarker | null {
+function parseMarker(raw: string | null): PendingMarker | null {
   try {
-    const raw = localStorage.getItem(SELECTED_PRODUCTS_PENDING_KEY);
     const p = raw ? JSON.parse(raw) : null;
     if (!p || typeof p !== "object" || typeof p.at !== "number") return null;
     return { at: p.at, projectId: typeof p.projectId === "string" ? p.projectId : undefined };
   } catch {
     return null;
   }
+}
+
+/**
+ * Scoped read, with one exception to the legacy rule: if the old global marker
+ * names a project, the old global selection holds that project's unsaved edits,
+ * so it goes to that project and not to the legacy owner (BUG-ST06).
+ */
+function readStored(base: string, scope: string = getProjectScope()): string | null {
+  const value = readScoped(base, scope); // first: it also fixes the legacy owner
+  try {
+    if (scope === DEMO_SCOPE || localStorage.getItem(scopedKey(base, scope)) !== null) return value;
+    const editedBy = parseMarker(localStorage.getItem(SELECTED_PRODUCTS_PENDING_KEY))?.projectId;
+    if (!editedBy || editedBy === DEMO_SCOPE) return value;
+    return editedBy === scope ? localStorage.getItem(base) : null;
+  } catch {
+    return null;
+  }
+}
+
+function readPending(scope?: string): PendingMarker | null {
+  return parseMarker(readStored(SELECTED_PRODUCTS_PENDING_KEY, scope));
 }
 
 /** True when the local selection has user edits for this project not yet saved to the cloud. */
@@ -78,15 +108,27 @@ export function hasPendingSelectedProducts(projectId?: string): boolean {
 }
 
 /** Called after a successful cloud save that started at `savedAt`. A newer edit stays pending. */
-export function clearPendingSelectedProducts(savedAt: number = Date.now()): void {
+export function clearPendingSelectedProducts(savedAt: number = Date.now(), scope?: string): void {
   if (typeof window === "undefined") return;
-  const p = readPending();
+  const p = readPending(scope);
   if (!p || p.at > savedAt) return;
-  try {
-    localStorage.removeItem(SELECTED_PRODUCTS_PENDING_KEY);
-  } catch {
-    /* non-fatal */
-  }
+  // "null", not removal: a removed key would bring the old global marker back
+  writeScoped(SELECTED_PRODUCTS_PENDING_KEY, "null", scope);
+}
+
+/** Give project `to` a copy of `from`'s selection (new project, saved copy). */
+export function copySelectedProducts(from: string, to: string): void {
+  if (typeof window === "undefined") return;
+  const items = readStored(SELECTED_PRODUCTS_KEY, from);
+  if (items === null) return;
+  writeScoped(SELECTED_PRODUCTS_KEY, items, to);
+  const p = readPending(from);
+  if (p) writeScoped(SELECTED_PRODUCTS_PENDING_KEY, JSON.stringify({ at: p.at, projectId: to }), to);
+}
+
+export function removeSelectedProducts(scope: string): void {
+  removeScoped(SELECTED_PRODUCTS_KEY, scope);
+  removeScoped(SELECTED_PRODUCTS_PENDING_KEY, scope);
 }
 
 /**
@@ -102,20 +144,17 @@ export function setSelectedProducts(
   const next = JSON.stringify(parseSelectedProducts(items));
   let prev: string | null = null;
   try {
-    const raw = localStorage.getItem(SELECTED_PRODUCTS_KEY);
-    prev = raw === null ? null : JSON.stringify(parseSelectedProducts(JSON.parse(raw)));
+    // Nothing stored = empty selection: opening Products must not count as a user edit
+    const raw = readStored(SELECTED_PRODUCTS_KEY);
+    prev = JSON.stringify(parseSelectedProducts(raw === null ? [] : JSON.parse(raw)));
   } catch {
     prev = null;
   }
   if (prev === next) return false;
-  try {
-    localStorage.setItem(SELECTED_PRODUCTS_KEY, next);
-    if (source === "user") {
-      const marker: PendingMarker = { at: Date.now(), projectId: opts.projectId };
-      localStorage.setItem(SELECTED_PRODUCTS_PENDING_KEY, JSON.stringify(marker));
-    }
-  } catch {
-    /* quota / private mode — non-fatal */
+  // writeScoped returns false on quota / private mode — non-fatal
+  if (writeScoped(SELECTED_PRODUCTS_KEY, next) && source === "user") {
+    const marker: PendingMarker = { at: Date.now(), projectId: opts.projectId };
+    writeScoped(SELECTED_PRODUCTS_PENDING_KEY, JSON.stringify(marker));
   }
   try {
     window.dispatchEvent(new CustomEvent(SELECTED_PRODUCTS_EVENT, { detail: { source } }));

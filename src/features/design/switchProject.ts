@@ -13,10 +13,14 @@ import {
   scopedKey,
   removeScoped,
 } from "@/shared/lib/projectScope";
+import { copySelectedProducts, removeSelectedProducts } from "./productSelection";
 
 const KEYS = ["modulca-design", "modulca-land"] as const;
 
-const clearDraft = () => KEYS.forEach((k) => removeScoped(k, DRAFT_SCOPE));
+const clearDraft = () => {
+  KEYS.forEach((k) => removeScoped(k, DRAFT_SCOPE));
+  removeSelectedProducts(DRAFT_SCOPE);
+};
 
 /** Load `id`'s local data into the stores. No-op when already there. */
 export function switchProjectScope(id: string): void {
@@ -46,7 +50,8 @@ export function hasDraftProject(): boolean {
 }
 
 /**
- * Give a newly created project a local copy of what is in the stores now.
+ * Give a newly created project a local copy of what is in the stores now
+ * (and of the selected products, which live only in localStorage).
  * A draft *becomes* that project (later writes go there); saving a copy of an
  * existing one (e.g. "demo" → cloud) leaves the current scope alone.
  */
@@ -57,6 +62,7 @@ export function copyStoresToProject(id: string): void {
   setProjectScope(id);
   if (design.modules.length > 0) design.saveToLocalStorage();
   writeLandToStorage(useLandStore.getState().getSnapshot());
+  copySelectedProducts(from, id);
   if (from === DRAFT_SCOPE) clearDraft();
   else setProjectScope(from);
 }

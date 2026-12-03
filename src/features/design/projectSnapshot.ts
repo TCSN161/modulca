@@ -132,6 +132,8 @@ export async function saveActiveProject(
   if (result.ok && typeof window !== "undefined") {
     // A newly created project gets its own local copy before we navigate to it
     if (result.value.id !== targetId) copyStoresToProject(result.value.id);
+    // The saved project's marker, and the open one's when a copy was saved
+    clearPendingSelectedProducts(startedAt, result.value.id);
     clearPendingSelectedProducts(startedAt);
     try {
       localStorage.setItem(

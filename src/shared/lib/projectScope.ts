@@ -55,11 +55,10 @@ export function setProjectScope(id: string): void {
 
 export const scopedKey = (base: string, scope: string = getProjectScope()) => `${base}:${scope}`;
 
-export function readScoped(base: string): string | null {
+export function readScoped(base: string, scope: string = getProjectScope()): string | null {
   if (typeof window === "undefined") return null;
   try {
     const owner = legacyOwner();
-    const scope = getProjectScope();
     const own = localStorage.getItem(scopedKey(base, scope));
     if (own !== null) return own;
     return scope === owner || scope === DEMO_SCOPE ? localStorage.getItem(base) : null;
@@ -69,11 +68,11 @@ export function readScoped(base: string): string | null {
 }
 
 /** False when the write failed (quota, private mode) or there was nothing to write */
-export function writeScoped(base: string, value: string | null): boolean {
+export function writeScoped(base: string, value: string | null, scope?: string): boolean {
   if (typeof window === "undefined" || value === null) return false;
   try {
     legacyOwner(); // fix the owner before the first scoped write
-    localStorage.setItem(scopedKey(base), value);
+    localStorage.setItem(scopedKey(base, scope), value);
     return true;
   } catch {
     return false;
