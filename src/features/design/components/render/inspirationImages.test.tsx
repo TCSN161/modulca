@@ -5,32 +5,29 @@ import { STYLE_PINS } from "./renderConstants";
 import RenderGallery from "./RenderGallery";
 
 describe("Design Inspiration images (BUG-ST35)", () => {
-  it("matches pins to local product photos only", () => {
-    expect(pinImage({ label: "Light Wood Flooring", cat: "Flooring" })?.url).toBe(
-      "/images/products/fin-01-oak-flooring.jpg",
-    );
-    expect(pinImage({ label: "Fog Grey Sofa", cat: "Furniture" })?.url).toBe("/images/products/fur-01-sofa.jpg");
-    expect(pinImage({ label: "Ceramic Pendant", cat: "Lighting" })?.url).toBe("/images/products/fur-06-pendant.jpg");
-    expect(pinImage({ label: "Abstract Thing", cat: "Misc" })).toBeNull();
-    for (const pins of Object.values(STYLE_PINS)) {
-      for (const p of pins) {
-        const m = pinImage(p);
-        if (m) expect(m.url.startsWith("/images/")).toBe(true);
-      }
-    }
+  it("gives a photo only to pins whose file shows the thing", () => {
+    const matched = Object.values(STYLE_PINS)
+      .flat()
+      .map((p) => [p.label, pinImage(p)?.url])
+      .filter(([, url]) => url);
+    expect(Object.fromEntries(matched)).toEqual({
+      "Nordic Living Room": "/images/products/fur-01-sofa.jpg",
+      "Fog Grey Sofa": "/images/products/fur-01-sofa.jpg",
+      "Minimalist Kitchen": "/images/products/fin-12-countertop.jpg",
+    });
   });
 
-  it("most pins get a photo", () => {
-    const all = Object.values(STYLE_PINS).flat();
-    const withPhoto = all.filter((p) => pinImage(p)).length;
-    expect(withPhoto / all.length).toBeGreaterThan(0.4);
+  it("shows the placeholder where the product file shows something else", () => {
+    for (const label of ["Light Wood Flooring", "Ceramic Pendant", "Copper Faucet", "Concrete Countertop", "Wire Frame Mirror"]) {
+      expect(pinImage({ label, cat: "Misc" })).toBeNull();
+    }
   });
 
   it("renders a photo, or a placeholder with the pin name", () => {
     render(
       <RenderGallery
         pins={[
-          { label: "Light Wood Flooring", h: 100, color: "#ccc", cat: "Flooring" },
+          { label: "Fog Grey Sofa", h: 100, color: "#ccc", cat: "Furniture" },
           { label: "Abstract Thing", h: 100, color: "#ccc", cat: "Misc" },
         ]}
         styleLabel="Scandinavian"
@@ -39,7 +36,7 @@ describe("Design Inspiration images (BUG-ST35)", () => {
         onTogglePin={() => {}}
       />,
     );
-    expect(screen.getByAltText("Engineered Oak Flooring")).toBeTruthy();
+    expect(screen.getByAltText("Modular Sofa 3-Seat")).toBeTruthy();
     expect(screen.getByText("No photo yet")).toBeTruthy();
   });
 });

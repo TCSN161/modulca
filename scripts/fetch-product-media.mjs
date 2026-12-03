@@ -2,34 +2,21 @@
 /**
  * ModulCA — Product Media Fetcher
  *
- * Downloads product imagery from brand press/media kits (legally free-to-use
- * with attribution) and saves them to public/images/products/.
+ * Downloads placeholder photos for the example products and saves them to
+ * public/images/products/.
  *
  * Usage:
  *   node scripts/fetch-product-media.mjs
  *
- * Strategy comparison (why this over alternatives):
+ * These are NOT brand media kit images. Every URL below is a generic Pexels
+ * stock photo. The `brand` field only records which registry entry the file is
+ * stored under; the brand did not supply or approve the photo.
  *
- *   ┌─────────────────────────────┬─────────────┬──────────────┬─────────────┐
- *   │ Approach                    │ Cost        │ Legal risk   │ Image qual. │
- *   ├─────────────────────────────┼─────────────┼──────────────┼─────────────┤
- *   │ Manual scraping (BS4/Cheerio)│ Free       │ High (ToS)   │ Variable    │
- *   │ SerpApi Google Shopping     │ $75/mo      │ Zero         │ High        │
- *   │ Bing Image Search API       │ Free 1K/mo  │ Zero         │ Medium-High │
- *   │ Bright Data Products Feed   │ $500+/mo    │ Zero         │ High        │
- *   │ ScrapingBee managed scraper │ $49/mo      │ Low          │ Variable    │
- * ✓ │ Brand Media Kit (curated)   │ Free        │ Zero w/attr. │ High        │
- *   │ Pexels / Pixabay API        │ Free        │ Zero         │ Generic     │
- *   │ Unsplash API (current)      │ Free        │ Attribution  │ Generic     │
- *   └─────────────────────────────┴─────────────┴──────────────┴─────────────┘
+ * Many files do not show their product (checked 3 Dec 2026), e.g. the faucet
+ * file is a kitchen and the toilet file is a bar. Look at an image before using
+ * it anywhere (see src/features/design/components/render/inspirationImages.ts).
  *
- * We use Brand Media Kit URLs because:
- *   1. Legally bulletproof — brands WANT their products shown with attribution
- *   2. Zero cost, zero API keys needed
- *   3. Images are product-accurate (not generic stock photos)
- *   4. CDN-hosted by the brand → no bandwidth cost for ModulCA
- *
- * Post-Beta upgrade path:
+ * Real product photos need permission from the brand or supplier:
  *   - Phase 2 (partnerships): contact Dedeman/Leroy Merlin for product API feed
  *   - Phase 3 (user-uploaded): Architect tier users can upload own product images
  */
@@ -46,11 +33,8 @@ if (!existsSync(OUT_DIR)) {
 }
 
 /**
- * Curated product media URLs — verified free-to-use with attribution.
- * Each entry maps to the product ID in src/assets/registry.ts.
- *
- * To add: find a brand's /press or /media page, pick a product shot,
- * copy the direct image URL here. Prefer HD (>1000px wide).
+ * Generic Pexels photo URLs, one per product ID in src/assets/registry.ts.
+ * Their content was not matched to the product (see the header).
  */
 const PRODUCTS = [
   // ── Finishing ─────────────────────────────────────
