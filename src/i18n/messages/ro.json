@@ -1777,5 +1777,72 @@
     "maramures": "Maramureș",
     "rasnov": "Râșnov",
     "urlati": "Urlați"
+  },
+  "plan": {
+    "locked": {
+      "badge": "Blocat",
+      "cardHint": "Doar vizualizare: îl poți vedea, exporta sau șterge.",
+      "readOnlyNotice": "Acest proiect e blocat pentru că planul {tier} include {max, plural, one {# proiect activ} few {# proiecte active} other {# de proiecte active}}. Nu am șters nimic: îl poți vedea, exporta sau șterge. Ca să lucrezi din nou la el, alege-l ca proiect activ sau treci la un plan superior.",
+      "saveBlocked": "Proiectul e blocat (doar citire). Alege-l ca proiect activ sau treci la un plan superior ca să salvezi modificări.",
+      "renderBlocked": "Proiectul e blocat, așa că nu poți genera randări noi. Alege-l ca proiect activ sau treci la un plan superior.",
+      "chooseActive": "Alege proiectele active",
+      "seePlans": "Vezi planurile",
+      "view": "Vezi",
+      "noEdit": "Fără editare, randări noi sau duplicare cât timp e blocat."
+    },
+    "limit": {
+      "createBlocked": "Ai atins limita de proiecte active a planului tău. Proiectele blocate rămân salvate. Alege alte proiecte active, șterge unul sau treci la un plan superior."
+    },
+    "view": {
+      "back": "← Panou de control",
+      "title": "Proiect blocat",
+      "loading": "Se încarcă proiectul…",
+      "notFound": "Proiectul nu a fost găsit sau nu ai acces la el.",
+      "modules": "Module",
+      "area": "Suprafață construită",
+      "areaValue": "{m2} m²",
+      "renders": "Randări salvate",
+      "plan": "Planul tău",
+      "planValue": "{tier}, {max, plural, one {# proiect activ} few {# proiecte active} other {# de proiecte active}}",
+      "updated": "Ultima modificare",
+      "noRenders": "Nu există randări salvate în acest proiect.",
+      "exportTitle": "Export",
+      "exportJson": "Descarcă rezumatul (JSON)",
+      "exportPdf": "Salvează rezumatul ca PDF",
+      "exportRenders": "Descarcă randările",
+      "downloadRender": "Descarcă",
+      "delete": "Șterge proiectul",
+      "deleteConfirm": "Ștergi acest proiect? Va fi mutat în coș.",
+      "deleting": "Se șterge…",
+      "deleteFailed": "Ștergerea nu a reușit. Încearcă din nou."
+    },
+    "export": {
+      "locked": "Exportul și ștergerea rămân disponibile și pentru proiectele blocate."
+    },
+    "choose": {
+      "back": "← Panou de control",
+      "title": "Alege {max, plural, one {proiectul la care lucrezi acum} few {# proiecte la care lucrezi acum} other {# de proiecte la care lucrezi acum}}",
+      "intro": "Celelalte rămân salvate și le poți vedea oricând. Le deblochezi pe toate dacă treci la un plan superior.",
+      "preDowngradeIntro": "Planul tău actual se încheie în curând. Alege acum ce proiecte rămân active pe Explorer; celelalte vor fi blocate, nu șterse.",
+      "counter": "{n} din {max} alese",
+      "save": "Salvează alegerea",
+      "saving": "Se salvează…",
+      "saved": "Alegerea a fost salvată.",
+      "cooldown": "Poți schimba alegerea din nou pe {date}.",
+      "cooldownRule": "Poți schimba alegerea o dată la {days} zile. Ștergerea unui proiect îți eliberează imediat un loc.",
+      "tooMany": "Poți alege cel mult {max}.",
+      "empty": "Alege cel puțin un proiect.",
+      "error": "Nu am putut salva alegerea. Încearcă din nou.",
+      "unlimited": "Planul tău nu are limită de proiecte: toate sunt active.",
+      "nothingToChoose": "Nu ai proiecte peste limita planului. Nu e nimic de ales acum.",
+      "updated": "Modificat {date}",
+      "lockedNow": "blocat acum"
+    },
+    "banner": {
+      "locked": "Ai {n, plural, one {un proiect blocat} few {# proiecte blocate} other {# de proiecte blocate}} pe planul {tier}. Nu am șters nimic.",
+      "grace": "Plata abonamentului nu a reușit. Îți păstrăm planul până pe {date}; actualizează metoda de plată ca să nu se blocheze proiectele peste limită.",
+      "updatePayment": "Actualizează plata",
+      "planEnded": "Planul tău s-a încheiat. Proiectele peste limita planului {tier} sunt blocate (doar citire), nu șterse."
+    }
   }
 }

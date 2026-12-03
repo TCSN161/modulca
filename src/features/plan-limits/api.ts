@@ -4,7 +4,7 @@
  */
 
 import { getTierConfig } from "@/features/auth/types";
-import { effectiveTierOf, type BillingProfile } from "@/app/api/stripe/billing";
+import { effectiveTierOf, paymentGraceUntil, type BillingProfile } from "@/app/api/stripe/billing";
 import { SWAP_COOLDOWN_DAYS, nextSwapAt, planLocks, type LockableProject } from "./locks";
 
 export interface PlanProjectItem {
@@ -32,6 +32,8 @@ export interface PlanProjectsResponse {
   lockedCount: number;
   canCreate: boolean;
   swap: { cooldownDays: number; lastSwapAt: string | null; nextSwapAt: string | null; available: boolean };
+  /** 5.14: end of the 14-day payment-failure grace (ISO) while it runs, else null (dashboard banner). Optional for older responses. */
+  paymentGraceUntil?: string | null;
   projects: PlanProjectItem[];
 }
 
@@ -61,6 +63,7 @@ export function buildPlanProjectsResponse(input: {
     lockedCount: live.length - active,
     canCreate: max === -1 || active < max,
     swap: { cooldownDays: SWAP_COOLDOWN_DAYS, lastSwapAt: lastSwap, nextSwapAt: next, available: !next },
+    paymentGraceUntil: paymentGraceUntil(input.profile, now)?.toISOString() ?? null,
     projects: live.map((r) => ({
       id: r.id,
       name: r.name,

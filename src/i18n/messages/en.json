@@ -1385,5 +1385,72 @@
     "grandTotal": "Grand Total",
     "proceed": "Proceed to Finalize"
   },
-  "data": {}
+  "data": {},
+  "plan": {
+    "locked": {
+      "badge": "Locked",
+      "cardHint": "View only: you can open, export or delete it.",
+      "readOnlyNotice": "This project is locked because the {tier} plan includes {max, plural, one {# active project} other {# active projects}}. Nothing was deleted: you can view, export or delete it. To work on it again, choose it as an active project or upgrade your plan.",
+      "saveBlocked": "This project is locked (read-only). Choose it as an active project or upgrade to save changes.",
+      "renderBlocked": "This project is locked, so new renders are not available. Choose it as an active project or upgrade.",
+      "chooseActive": "Choose active projects",
+      "seePlans": "See plans",
+      "view": "View",
+      "noEdit": "No editing, new renders or duplicating while it is locked."
+    },
+    "limit": {
+      "createBlocked": "You have reached your plan's limit of active projects. Locked projects stay saved. Choose other active projects, delete one, or upgrade."
+    },
+    "view": {
+      "back": "← Dashboard",
+      "title": "Locked project",
+      "loading": "Loading project…",
+      "notFound": "Project not found, or you do not have access to it.",
+      "modules": "Modules",
+      "area": "Built area",
+      "areaValue": "{m2} m²",
+      "renders": "Saved renders",
+      "plan": "Your plan",
+      "planValue": "{tier}, {max, plural, one {# active project} other {# active projects}}",
+      "updated": "Last changed",
+      "noRenders": "This project has no saved renders.",
+      "exportTitle": "Export",
+      "exportJson": "Download summary (JSON)",
+      "exportPdf": "Save summary as PDF",
+      "exportRenders": "Download renders",
+      "downloadRender": "Download",
+      "delete": "Delete project",
+      "deleteConfirm": "Delete this project? It will be moved to the trash.",
+      "deleting": "Deleting…",
+      "deleteFailed": "Could not delete. Please try again."
+    },
+    "export": {
+      "locked": "Export and delete stay available for locked projects."
+    },
+    "choose": {
+      "back": "← Dashboard",
+      "title": "Choose {max, plural, one {the project you are working on} other {the # projects you are working on}}",
+      "intro": "The others stay saved and you can view them any time. Upgrade to unlock all of them.",
+      "preDowngradeIntro": "Your current plan ends soon. Choose now which projects stay active on Explorer; the others will be locked, not deleted.",
+      "counter": "{n} of {max} chosen",
+      "save": "Save choice",
+      "saving": "Saving…",
+      "saved": "Your choice was saved.",
+      "cooldown": "You can change your choice again on {date}.",
+      "cooldownRule": "You can change your choice once every {days} days. Deleting a project frees a slot right away.",
+      "tooMany": "You can choose at most {max}.",
+      "empty": "Choose at least one project.",
+      "error": "Could not save your choice. Please try again.",
+      "unlimited": "Your plan has no project limit: all projects are active.",
+      "nothingToChoose": "You have no projects over your plan's limit. Nothing to choose right now.",
+      "updated": "Changed {date}",
+      "lockedNow": "locked now"
+    },
+    "banner": {
+      "locked": "You have {n, plural, one {# locked project} other {# locked projects}} on the {tier} plan. Nothing was deleted.",
+      "grace": "Your subscription payment failed. We keep your plan until {date}; update your payment method so projects over the limit are not locked.",
+      "updatePayment": "Update payment",
+      "planEnded": "Your plan has ended. Projects over the {tier} limit are locked (read-only), not deleted."
+    }
+  }
 }

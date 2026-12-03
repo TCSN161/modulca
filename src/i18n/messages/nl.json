@@ -1777,5 +1777,72 @@
     "maramures": "Maramureș",
     "rasnov": "Râșnov",
     "urlati": "Urlați"
+  },
+  "plan": {
+    "locked": {
+      "badge": "Vergrendeld",
+      "cardHint": "Alleen bekijken: je kunt het openen, exporteren of verwijderen.",
+      "readOnlyNotice": "Dit project is vergrendeld omdat het {tier}-abonnement {max, plural, one {# actief project} other {# actieve projecten}} bevat. Er is niets verwijderd: je kunt het bekijken, exporteren of verwijderen. Om er weer aan te werken, kies je het als actief project of stap je over op een hoger abonnement.",
+      "saveBlocked": "Dit project is vergrendeld (alleen lezen). Kies het als actief project of upgrade om wijzigingen op te slaan.",
+      "renderBlocked": "Dit project is vergrendeld, dus nieuwe renders zijn niet beschikbaar. Kies het als actief project of upgrade.",
+      "chooseActive": "Kies actieve projecten",
+      "seePlans": "Bekijk abonnementen",
+      "view": "Bekijken",
+      "noEdit": "Geen bewerken, nieuwe renders of dupliceren zolang het vergrendeld is."
+    },
+    "limit": {
+      "createBlocked": "Je hebt het maximum aantal actieve projecten van je abonnement bereikt. Vergrendelde projecten blijven bewaard. Kies andere actieve projecten, verwijder er een of upgrade."
+    },
+    "view": {
+      "back": "← Dashboard",
+      "title": "Vergrendeld project",
+      "loading": "Project laden…",
+      "notFound": "Project niet gevonden, of je hebt er geen toegang toe.",
+      "modules": "Modules",
+      "area": "Bebouwde oppervlakte",
+      "areaValue": "{m2} m²",
+      "renders": "Opgeslagen renders",
+      "plan": "Je abonnement",
+      "planValue": "{tier}, {max, plural, one {# actief project} other {# actieve projecten}}",
+      "updated": "Laatst gewijzigd",
+      "noRenders": "Dit project heeft geen opgeslagen renders.",
+      "exportTitle": "Exporteren",
+      "exportJson": "Samenvatting downloaden (JSON)",
+      "exportPdf": "Samenvatting opslaan als PDF",
+      "exportRenders": "Renders downloaden",
+      "downloadRender": "Downloaden",
+      "delete": "Project verwijderen",
+      "deleteConfirm": "Dit project verwijderen? Het wordt naar de prullenbak verplaatst.",
+      "deleting": "Verwijderen…",
+      "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
+    },
+    "export": {
+      "locked": "Exporteren en verwijderen blijven beschikbaar voor vergrendelde projecten."
+    },
+    "choose": {
+      "back": "← Dashboard",
+      "title": "Kies {max, plural, one {het project waaraan je nu werkt} other {de # projecten waaraan je nu werkt}}",
+      "intro": "De andere blijven bewaard en je kunt ze altijd bekijken. Upgrade om ze allemaal te ontgrendelen.",
+      "preDowngradeIntro": "Je huidige abonnement loopt binnenkort af. Kies nu welke projecten actief blijven op Explorer; de andere worden vergrendeld, niet verwijderd.",
+      "counter": "{n} van {max} gekozen",
+      "save": "Keuze opslaan",
+      "saving": "Opslaan…",
+      "saved": "Je keuze is opgeslagen.",
+      "cooldown": "Je kunt je keuze weer wijzigen op {date}.",
+      "cooldownRule": "Je kunt je keuze één keer per {days} dagen wijzigen. Een project verwijderen maakt meteen een plek vrij.",
+      "tooMany": "Je kunt er maximaal {max} kiezen.",
+      "empty": "Kies minstens één project.",
+      "error": "Je keuze kon niet worden opgeslagen. Probeer het opnieuw.",
+      "unlimited": "Je abonnement heeft geen projectlimiet: alle projecten zijn actief.",
+      "nothingToChoose": "Je hebt geen projecten boven de limiet van je abonnement. Er valt nu niets te kiezen.",
+      "updated": "Gewijzigd {date}",
+      "lockedNow": "nu vergrendeld"
+    },
+    "banner": {
+      "locked": "Je hebt {n, plural, one {# vergrendeld project} other {# vergrendelde projecten}} op het {tier}-abonnement. Er is niets verwijderd.",
+      "grace": "De betaling van je abonnement is mislukt. We houden je abonnement aan tot {date}; werk je betaalmethode bij zodat projecten boven de limiet niet worden vergrendeld.",
+      "updatePayment": "Betaling bijwerken",
+      "planEnded": "Je abonnement is afgelopen. Projecten boven de {tier}-limiet zijn vergrendeld (alleen lezen), niet verwijderd."
+    }
   }
 }

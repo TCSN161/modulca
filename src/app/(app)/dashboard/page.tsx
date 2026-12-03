@@ -10,6 +10,9 @@ import { computeProjectCostFromData } from "@/features/design/projectCost";
 import { getTierConfig } from "@/features/auth/types";
 import { openCustomerPortal, portalFallbackMessage } from "@/shared/lib/stripe";
 import { BUILDING_PRESETS } from "@/shared/types";
+import { useTranslations } from "next-intl";
+import { usePlanProjects } from "@/features/plan-limits/usePlanProjects";
+import { LockedProjectCard } from "@/features/plan-limits/components/LockedProjectCard";
 
 /**
  * Curated showcase templates for the dashboard — mapped to real BUILDING_PRESETS
@@ -44,7 +47,12 @@ export default function DashboardPage() {
   const tierConfig = getTierConfig(userTier);
   const maxProjects = tierConfig.features.maxProjects;
   const maxRenders = tierConfig.features.aiRendersPerMonth;
-  const atLimit = maxProjects !== -1 && projects.length >= maxProjects;
+  // 5.14: locked projects (PLAN_LIMITS_ENFORCE on + migration 017); none while enforcement is off.
+  const tPlan = useTranslations("plan");
+  const { plan: planRaw, active: planActive, reload: reloadPlan } = usePlanProjects(authReady && !!userId);
+  const plan = planActive ? planRaw : null;
+  const lockedById = new Map((plan?.projects ?? []).filter((p) => p.locked).map((p) => [p.id, p]));
+  const atLimit = plan ? !plan.canCreate : maxProjects !== -1 && projects.length >= maxProjects;
 
   // Handle Stripe redirect
   useEffect(() => {
@@ -98,6 +106,7 @@ export default function DashboardPage() {
       const result = await deleteProject(userId ?? "", id);
       if (result.ok) {
         setProjects((prev) => prev.filter((p) => p.id !== id));
+        void reloadPlan(); // deleting frees an active slot
       }
     } catch (err) {
       console.error("[Dashboard] Delete failed:", err);
@@ -315,6 +324,21 @@ export default function DashboardPage() {
                   const style = typeof data.styleDirection === "string" ? data.styleDirection : null;
                   // BUG-ST12: same cost function as Design / Finalize (incl. products)
                   const cost = Math.round(computeProjectCostFromData(data).grandTotal);
+                  const lockedItem = lockedById.get(project.id);
+                  if (lockedItem) {
+                    return (
+                      <LockedProjectCard
+                        key={project.id}
+                        id={project.id}
+                        name={project.name}
+                        thumbnail={lockedItem.thumbnail ?? project.thumbnail}
+                        modules={modules}
+                        updatedAt={lockedItem.updatedAt ?? project.updated_at}
+                        deleting={deletingId === project.id}
+                        onDelete={() => handleDelete(project.id)}
+                      />
+                    );
+                  }
 
                   return (
                     <div
@@ -397,6 +421,17 @@ export default function DashboardPage() {
                     </svg>
                     New Project
                   </Link>
+                )}
+
+                {/* 5.14: plan full (only active projects count) */}
+                {atLimit && planActive && (
+                  <div className="rounded-[12px] border border-dashed border-brand-bone-400 bg-white p-4 text-xs text-brand-gray" data-testid="plan-create-blocked">
+                    <p>{tPlan("limit.createBlocked")}</p>
+                    <div className="mt-2 flex flex-wrap gap-3">
+                      <Link href="/dashboard/active-projects" className="font-bold text-brand-olive-700 hover:text-brand-olive-900">{tPlan("locked.chooseActive")} →</Link>
+                      <Link href="/pricing" className="font-bold text-brand-olive-700 hover:text-brand-olive-900">{tPlan("locked.seePlans")} →</Link>
+                    </div>
+                  </div>
                 )}
 
                 {/* Delete is available via long-press/right-click — keeping it subtle */}
