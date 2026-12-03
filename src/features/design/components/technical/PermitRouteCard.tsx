@@ -12,6 +12,7 @@ import {
   type Levels,
   type PermitRoute,
   type RouteInputs,
+  type RouteResult,
   type Setting,
 } from "../../permits/route";
 
@@ -54,6 +55,30 @@ export function designAnnexDefaults(modules: { moduleType: string; heightVariant
   };
 }
 
+/**
+ * PT-2 (5.13): the route the card shows, shared with the tracker's step list.
+ * The design's values apply until the user types their own. Selectors only
+ * (ST20 hydration rule).
+ */
+export function useRouteResult(inputs: Partial<RouteInputs>): {
+  effective: Partial<RouteInputs>;
+  result: RouteResult;
+  designVariant?: "standard" | "low";
+  totalArea: number;
+} {
+  const { totalArea } = useDesignStats();
+  const modules = useDesignStore((s) => s.modules);
+  const fromDesign = useMemo(() => designAnnexDefaults(modules), [modules]);
+  const { variant: designVariant, ...designInputs } = fromDesign;
+  const effective: Partial<RouteInputs> = {
+    kind: "house",
+    ...(totalArea > 0 ? { grossAreaM2: totalArea } : {}),
+    ...designInputs,
+    ...inputs,
+  };
+  return { effective, result: checkPermitRoute(effective), designVariant, totalArea };
+}
+
 export default function PermitRouteCard({
   inputs,
   onChange,
@@ -62,21 +87,9 @@ export default function PermitRouteCard({
   onChange: (next: Partial<RouteInputs>) => void;
 }) {
   const t = useTranslations("permitRoute");
-  const { totalArea } = useDesignStats();
-  const modules = useDesignStore((s) => s.modules);
   const lang = uiLocale(useLocale());
-  const fromDesign = useMemo(() => designAnnexDefaults(modules), [modules]);
   const [editing, setEditing] = useState(false);
-
-  // the design's values until the user types their own
-  const { variant: designVariant, ...designInputs } = fromDesign;
-  const effective: Partial<RouteInputs> = {
-    kind: "house",
-    ...(totalArea > 0 ? { grossAreaM2: totalArea } : {}),
-    ...designInputs,
-    ...inputs,
-  };
-  const result = checkPermitRoute(effective);
+  const { effective, result, designVariant, totalArea } = useRouteResult(inputs);
   const set = (patch: Partial<RouteInputs>) => onChange({ ...inputs, ...patch });
 
   const selectCls =
