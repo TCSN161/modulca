@@ -1,5 +1,28 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+## For Chat 5 (UI) — referral + non-destructive downgrade (from 4.07, 2026-12-03)
+
+Server side is on master (spec `docs/research/2026-12-03-referral-downgrade-spec.md`, decisions §8). All of it is a no-op until MAIN applies migration 017 and turns the flags on, so the UI must handle `enabled:false` / `schemaReady:false` / `enforced:false` by hiding itself.
+
+**Routes (Bearer auth via `authHeaders()`)**
+| Route | Use | Shape |
+|---|---|---|
+| `GET /api/plan/projects` | dashboard locked cards, "choose active projects" screen, banner | `PlanProjectsResponse` in `src/features/plan-limits/api.ts`: `{ enforced, schemaReady, effectiveTier, maxProjects, explorerMaxProjects, activeCount, lockedCount, canCreate, swap: { cooldownDays, lastSwapAt, nextSwapAt, available }, projects: [{ id, name, thumbnail, createdAt, updatedAt, locked, lockedAt, chosen, lockedOnExplorer }] }` |
+| `POST /api/plan/active` `{ activeIds: uuid[] }` (priority order) | save the choice | 200 → `{ ok, swapped, ...PlanProjectsResponse }`; 400 `empty` / `too_many` / `bad_body`; 404 `unknown_project`; 409 `migration`; 429 `cooldown` + `nextSwapAt` |
+| `GET /api/referral` | referral page | `{ enabled:false }` or `{ enabled, rewardsEnabled, code, link, inBeta, rules: { friendTrialDays, activationWindowDays, activationHoldDays, paidHoldDays, maxMonthsPerYear, maxPending }, stats: { pending, activated, paid, rejected, monthsThisYear, monthsCap }, bonusPremiumUntil }` — counts only, never friends' data |
+| `POST /api/beta/claim` (existing, store calls it) | now also returns `bonusPremiumUntil`, `bonusPremiumActive`, `paymentGraceUntil`, `maxProjects`, `lockedProjectCount`, `referral: { reason, consumed, friendGrant }` | |
+| `POST /api/ai-render` | send `projectId` in the body so a locked project gets **423 `project_locked`** before quota is used | |
+
+**DB behaviour the UI must expect (after 017)**: saving a locked project fails with Postgres error hint `project_locked` (projectService `saveProject` returns the error → show "read-only, upgrade or choose it as active"); creating/duplicating when the plan is full fails with hint `project_limit`; restoring a project from the trash while full brings it back locked; uploading a render into a locked project's Storage folder is refused by policy.
+
+**Store** (`useAuthStore`): `bonusPremiumUntil`, `lockedProjectCount`; `canCreateProject()` counts active projects only and its reason now says locked projects stay saved (replace with an i18n key). `getEffectiveTier()` includes referral Premium. `?ref=CODE` on any page is kept 30 days (`REFERRAL_CODE_STORAGE_KEY`, `src/features/referral/client.ts`) and sent with the claim; the referral link is `/register?ref=CODE`.
+
+**Screens to build**: locked card (thumbnail, name, date, lock badge; actions: view summary, export, delete — no edit / render / duplicate); read-only summary view + export (renders + JSON/PDF summary; data is readable, only writes are blocked); "choose active projects" (checkbox up to `maxProjects`, or `explorerMaxProjects` before a promo / bonus ends using `lockedOnExplorer` as preview; show `nextSwapAt`); banner when `lockedCount > 0` or `paymentGraceUntil` set; referral page (link copy/share, progress counts, months this year / cap, terms link); promo 7-day email link "choose your active projects" (decision 8 — new copy shown to Costin first, then 4.06 templates).
+
+**Copy keys needed (RO / EN / NL, Costin approves the RO wording; private draft in modulca-private R10 file)**
+`plan.locked.badge`, `plan.locked.cardHint`, `plan.locked.readOnlyNotice`, `plan.locked.saveBlocked` (for `project_locked`), `plan.limit.createBlocked` (for `project_limit` + canCreateProject), `plan.locked.renderBlocked` (423), `plan.choose.title`, `plan.choose.intro`, `plan.choose.counter` ("{n} / {max} active"), `plan.choose.save`, `plan.choose.cooldown` ("next change on {date}"), `plan.choose.tooMany`, `plan.choose.preDowngradeIntro`, `plan.banner.locked` ("{n} projects locked — upgrade or choose"), `plan.banner.grace` ("payment failed, plan kept until {date}"), `plan.export.locked`, `referral.title`, `referral.intro`, `referral.copyLink`, `referral.copied`, `referral.share`, `referral.stats.pending`, `referral.stats.activated`, `referral.stats.paid`, `referral.monthsThisYear` ("{n} / {cap} months this year"), `referral.rules.friend`, `referral.rules.activation`, `referral.rules.paid`, `referral.rules.cap`, `referral.rules.noCash`, `referral.betaNote` (link counts as beta invite), `referral.bonusUntil` ("Premium until {date}"), `referral.termsLink`.
+
+
 # 5.13 — PT-2 card, route.ts fixes, R1b annex rules (written by 5.13, 2026-12-03)
 
 **Read this first.** "From 2.15" below is done (PT-2 + the 4 route.ts points).
