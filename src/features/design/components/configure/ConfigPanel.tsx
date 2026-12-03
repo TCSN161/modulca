@@ -7,6 +7,7 @@ import { FINISH_LEVELS } from "@/shared/types";
 import { getPresetsForType, getPreset, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { useLocale } from "next-intl";
 import { presetFitsWalls } from "../../rules/adapt";
+import { normalizeRotation, rotatePreset } from "../../layoutRotation";
 import { DIR_TEXT, RULE_UI, uiLocale } from "../../rules/uiText";
 import ModuleHeightPicker from "./ModuleHeightPicker";
 
@@ -42,8 +43,10 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
   // A1 (5.10): rules warn, they never block. Every preset stays listed; one that
   // needs a solid wall where this module has a window / opening is marked.
   const presets = getPresetsForType(mod.moduleType);
-  const missingSides = (p: (typeof presets)[number]) =>
-    (p.needsSolidWall ?? []).filter((d) => !presetFitsWalls({ ...p, needsSolidWall: [d] }, mod.wallConfigs));
+  const missingSides = (preset: (typeof presets)[number]) => {
+    const p = rotatePreset(preset, normalizeRotation(mod.layoutRotation));
+    return (p.needsSolidWall ?? []).filter((d) => !presetFitsWalls({ ...p, needsSolidWall: [d] }, mod.wallConfigs));
+  };
   const finish = FINISH_LEVELS.find((f) => f.id === finishLevel)!;
   const modulePrice = finish.pricePerModule;
 

@@ -17,7 +17,8 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
 import { PerspectiveCamera, type Group } from "three";
 import { useDesignStore, getEffectiveThickness, type ModuleConfig } from "@/features/design/store";
-import { getPreset, getPresetsForType, FLOOR_MATERIALS, WALL_MATERIALS } from "@/features/design/layouts";
+import { FLOOR_MATERIALS, WALL_MATERIALS } from "@/features/design/layouts";
+import { getModuleLayout } from "@/features/design/layoutRotation";
 import {
   MODULE_SIZE, WALL_HEIGHT, ModuleWalls, ModuleFloor, ModuleCeiling, StaticFurniturePiece,
 } from "@/features/design/components/shared/module3d";
@@ -65,13 +66,12 @@ function House({ modules, ceilingRef }: { modules: ModuleConfig[]; ceilingRef: R
         const oz = mod.row * MODULE_SIZE;
         const floorColor = FLOOR_MATERIALS.find((f) => f.id === mod.floorFinish)?.color || "#D4A76A";
         const wallColor = WALL_MATERIALS.find((w) => w.id === mod.wallColor)?.color || "#F0EDE5";
-        const preset = getPreset(mod.moduleType, mod.layoutPreset) || getPresetsForType(mod.moduleType)[0];
-        const overrides = mod.furnitureOverrides?.[mod.layoutPreset] ?? {};
+        const { furniture, overrides } = getModuleLayout(mod);
         return (
           <group key={`m-${mod.row}-${mod.col}`}>
             <ModuleFloor offsetX={ox} offsetZ={oz} color={floorColor} />
             <ModuleWalls wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
-            {(preset?.furniture ?? []).map((item) => (
+            {furniture.map((item) => (
               <StaticFurniturePiece key={item.id} item={item} override={overrides[item.id]} offsetX={ox} offsetZ={oz} />
             ))}
           </group>

@@ -3,7 +3,8 @@
 import { MODULE_TYPES } from "@/shared/types";
 import type { ModuleConfig, WallType, WallSide, WallConfigs } from "../../store";
 import { useDesignStore } from "../../store";
-import { getPreset, getPresetsForType, FLOOR_MATERIALS } from "../../layouts";
+import { FLOOR_MATERIALS } from "../../layouts";
+import { getModuleLayout } from "../../layoutRotation";
 
 const SIZE = 300; // px for 3000mm
 const WALL = 12;
@@ -229,9 +230,7 @@ export default function ModuleFloorPlan({ module }: Props) {
     (m) => m.row === module.row && m.col === module.col
   ) ?? module;
 
-  const preset = getPreset(liveModule.moduleType, liveModule.layoutPreset)
-    || getPresetsForType(liveModule.moduleType)[0];
-  const furniture = preset?.furniture || [];
+  const { furniture } = getModuleLayout(liveModule);
 
   const floorColor = FLOOR_MATERIALS.find((f) => f.id === liveModule.floorFinish)?.color || "#FFFFFF";
   const wc: WallConfigs = liveModule.wallConfigs ?? { north: "solid", south: "solid", east: "solid", west: "solid" };
