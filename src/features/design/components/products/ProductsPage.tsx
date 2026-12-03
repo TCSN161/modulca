@@ -9,6 +9,9 @@ import Image from "next/image";
 import { useDesignStore, useDesignStats } from "../../store";
 import { PRODUCT_CATALOG, getProductsByCategory } from "@/assets";
 import type { ProductEntry } from "@/assets";
+import { useLocale } from "next-intl";
+import { uiLocale } from "../../rules/uiText";
+import { EXAMPLE_TEXT } from "./exampleText";
 import DesignHeader from "../shared/DesignHeader";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -87,6 +90,7 @@ function ProductDetailModal({
   onAdd: (productId: string) => void;
   onUpdateQuantity: (productId: string, delta: number) => void;
 }) {
+  const lang = uiLocale(useLocale());
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
@@ -180,6 +184,10 @@ function ProductDetailModal({
             </div>
           )}
 
+          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-snug text-amber-800">
+            {EXAMPLE_TEXT.note[lang]}
+          </p>
+
           {/* Price */}
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-[#E8913A]">
@@ -247,6 +255,7 @@ export default function ProductsPage() {
   const projectId = useProjectId();
   const { modules } = useDesignStore();
   const finishLevel = useDesignStore((s) => s.finishLevel);
+  const lang = uiLocale(useLocale());
 
   const [activeCategory, setActiveCategory] = useState<CategoryId>("finishing");
   const [selectedProducts, setSelectedProducts] = useState<SelectedProduct[]>([]);
@@ -388,6 +397,10 @@ export default function ProductsPage() {
             </button>
           </div>
 
+          <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-snug text-amber-800" data-testid="example-products-note">
+            {EXAMPLE_TEXT.note[lang]}
+          </p>
+
           {/* Search bar */}
           {showSearch && (
             <div className="mb-4 relative">
@@ -475,6 +488,9 @@ export default function ProductsPage() {
                         </span>
                       )}
                     </div>
+                    <span className="absolute bottom-2 right-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800">
+                      {EXAMPLE_TEXT.badge[lang]}
+                    </span>
                     {qty > 0 && (
                       <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shadow-sm">
                         {qty}

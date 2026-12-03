@@ -39,14 +39,11 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
 
   if (!mod) return null;
 
-  // A1 (5.10): hide presets that need a solid wall where this module has a
-  // window / open side; keep the active one; show all if none fits.
-  const allPresets = getPresetsForType(mod.moduleType);
-  const fitting = allPresets.filter((p) => presetFitsWalls(p, mod.wallConfigs) || p.id === mod.layoutPreset);
-  const noneFit = !allPresets.some((p) => presetFitsWalls(p, mod.wallConfigs));
-  const presets = noneFit ? allPresets : fitting;
-  const hidden = noneFit ? [] : allPresets.filter((p) => !fitting.includes(p));
-  const hiddenSides = [...new Set(hidden.flatMap((p) => (p.needsSolidWall ?? []).filter((d) => !presetFitsWalls({ ...p, needsSolidWall: [d] }, mod.wallConfigs))))];
+  // A1 (5.10): rules warn, they never block. Every preset stays listed; one that
+  // needs a solid wall where this module has a window / opening is marked.
+  const presets = getPresetsForType(mod.moduleType);
+  const missingSides = (p: (typeof presets)[number]) =>
+    (p.needsSolidWall ?? []).filter((d) => !presetFitsWalls({ ...p, needsSolidWall: [d] }, mod.wallConfigs));
   const finish = FINISH_LEVELS.find((f) => f.id === finishLevel)!;
   const modulePrice = finish.pricePerModule;
 
@@ -101,48 +98,49 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
               Preset Layouts
             </h4>
             <div className="space-y-2">
-              {presets.map((preset) => (
-                <button
-                  key={preset.id}
-                  onClick={() =>
-                    updateModuleConfig(moduleRow, moduleCol, {
-                      layoutPreset: preset.id,
-                    })
-                  }
-                  className={`flex w-full items-center justify-between rounded-lg border-2 p-3 text-left transition-all ${
-                    mod.layoutPreset === preset.id
-                      ? "border-brand-amber-500 bg-brand-amber-50"
-                      : "border-gray-100 bg-white hover:border-gray-200"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-brand-teal-800">
-                        {preset.label}
-                      </span>
-                      {preset.tier === "premium" && (
-                        <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-brand-amber-700 uppercase">
-                          Premium
+              {presets.map((preset) => {
+                const missing = missingSides(preset);
+                return (
+                  <button
+                    key={preset.id}
+                    onClick={() =>
+                      updateModuleConfig(moduleRow, moduleCol, {
+                        layoutPreset: preset.id,
+                      })
+                    }
+                    className={`flex w-full items-center justify-between rounded-lg border-2 p-3 text-left transition-all ${
+                      mod.layoutPreset === preset.id
+                        ? "border-brand-amber-500 bg-brand-amber-50"
+                        : `bg-white hover:border-gray-200 ${missing.length ? "border-dashed border-gray-200" : "border-gray-100"}`
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-semibold text-brand-teal-800">
+                          {preset.label}
                         </span>
+                        {preset.tier === "premium" && (
+                          <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-brand-amber-700 uppercase">
+                            Premium
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        {preset.description}
+                      </div>
+                      {missing.length > 0 && (
+                        <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-fit-note">
+                          ⚠ {RULE_UI.needsSolidWall[lang]} {missing.map((d) => DIR_TEXT[d][lang]).join(", ")}.
+                        </div>
                       )}
                     </div>
-                    <div className="text-xs text-gray-500">
-                      {preset.description}
-                    </div>
-                  </div>
-                  {mod.layoutPreset === preset.id && (
-                    <span className="text-brand-amber-500 text-lg">✓</span>
-                  )}
-                </button>
-              ))}
+                    {mod.layoutPreset === preset.id && (
+                      <span className="text-brand-amber-500 text-lg">✓</span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-            {(noneFit || hidden.length > 0) && (
-              <p className="mt-2 text-[11px] leading-snug text-gray-500" data-testid="preset-fit-note">
-                {noneFit
-                  ? RULE_UI.noneFit[lang]
-                  : `${hidden.length} ${RULE_UI.hiddenPresets[lang]} ${hiddenSides.map((d) => DIR_TEXT[d][lang]).join(", ")}.`}
-              </p>
-            )}
           </div>
         )}
 

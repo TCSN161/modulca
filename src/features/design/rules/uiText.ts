@@ -19,15 +19,10 @@ export const RULE_UI = {
   clean: { ro: "Nicio problemă găsită.", en: "No issues found.", nl: "Geen problemen gevonden." },
   measured: { ro: "măsurat", en: "measured", nl: "gemeten" },
   needed: { ro: "necesar", en: "needed", nl: "nodig" },
-  hiddenPresets: {
-    ro: "ascunse: au nevoie de perete plin pe",
-    en: "hidden: they need a solid wall on",
-    nl: "verborgen: ze hebben een dichte muur nodig aan",
-  },
-  noneFit: {
-    ro: "Niciun aranjament nu se potrivește cu pereții acestui modul (ferestre / laturi deschise). Le arătăm pe toate; vezi avertismentele.",
-    en: "No layout fits this module's walls (windows / open sides). All are shown; see the warnings.",
-    nl: "Geen indeling past bij de muren van deze module (ramen / open zijden). Alle worden getoond; zie de waarschuwingen.",
+  needsSolidWall: {
+    ro: "Nu se potrivește: are nevoie de perete plin (fără fereastră sau deschidere) la",
+    en: "Does not fit: needs a solid wall (no window or opening) on the",
+    nl: "Past niet: heeft een dichte muur nodig (zonder raam of opening) aan",
   },
 } satisfies Record<string, LocalText>;
 
