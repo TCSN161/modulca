@@ -34,6 +34,15 @@ Finish:
 - Write the next prompt into `docs/sessions/NEXT-2.md`. Candidates: separate `catuc-clarificari-2026.new.md` chapter (spec §1); F8–F10; RO blog `casa-modulara-romania` rewrite (after review).
 - Do not start any other session.
 
+## Context carried over from 2.17 (annex library articles, 2026-12-03)
+- 4 articles x RO/EN/NL in `src/knowledge/17-guides/`: `annex-permit-routes`, `annex-notification-steps`, `annex-which-one`, `annex-distances-safety` (EN = no suffix, `.ro`, `.nl`). All end in `.new.md`: **not indexed, not visible on the site** until the partner architect reviews them (January).
+- To publish: rename `*.new.md` -> `*.md`, remove the "draft, not reviewed" sentence in the top banner and the `status` line, run `npm run build:kb`. Tried on 2.17: 12 indexed, no broken `relatedArticles`, 1013 tests green. Screenshots: `docs/research/kb/2.17-*`.
+- Architect / lawyer to confirm (marked in the texts): uses "and the like" (art. 299 (2) c)), what "cumulat" adds up, how 2.5 m is measured, who signs the F1 execution project, attached bathroom / kitchen (art. 294 (2) b) (iv)), Civil Code art. 612 / 615, P118, start-date wording of F-NOT_02.
+- Garage: B0 says "2 modules in width", but an average car (about 4.4 m) needs 2 modules for **length** first, and one module of width is still tight for the car door. The article says so. Chat 5 should check this before a garage layout.
+- UI (not changed): `/library/[articleId]` shows only the first 30% to visitors, so most safety notes sit behind the gate; page labels (Sources, Related Articles) are English in all languages. Decide before publishing.
+
+---
+
 ## Context carried over from 2.16 (Neufert page refs, 2026-12-03)
 - `docs/research/2026-12-02-R1b-neufert-page-refs.md`: R1's 60 rules and rules.ts mapped to Neufert 4th ed. printed pages (19 found, 20 close, 21 not found), annex figures, and "For Chat 5" rule updates (KIT-01 120, BTH-01 75, OFF-02 100, new SAU/GAR/SHP rules). rules.ts not edited.
 - Private TOC of the book (chapter -> pages) is in the private folder's Neufert `_INDEX.md`. Printed page = PDF page - 13.
