@@ -13,10 +13,8 @@
  * Costin, 30 Nov: wardrobes default to sliding doors (BED-05 60 cm); movable
  * seats stay obstacles.
  */
-import {
-  INTERIOR_MIN, getPreset, getPresetsForType,
-  type Facing, type FurnitureItem, type LayoutPreset,
-} from "../layouts";
+import { INTERIOR_MIN, type Facing, type FurnitureItem, type LayoutPreset } from "../layouts";
+import { getModuleLayout, type LayoutRotation } from "../layoutRotation";
 import type { Dir, ItemTag, Opening, RoomInput, RoomType, RuleItem, Vec2 } from "./types";
 import { ANNEX_DEFAULT_WALLS } from "../annex/annexTypes";
 import { ceilingCm, type HeightVariant } from "../annex/moduleHeight";
@@ -163,6 +161,8 @@ export interface ModuleLike {
   layoutPreset: string;
   wallConfigs?: Partial<ModuleWalls>;
   furnitureOverrides?: Record<string, Record<string, ItemOverride>>;
+  /** Quarter turns of the whole layout; missing = 0. */
+  layoutRotation?: LayoutRotation;
   /** 5.12: missing = standard module (2.70 m clear). */
   heightVariant?: HeightVariant;
 }
@@ -170,12 +170,11 @@ export interface ModuleLike {
 /** Real module → checker input: real walls, active preset, user moves applied. */
 export function moduleCheckInput(mod: ModuleLike): { room: RoomInput; items: RuleItem[] } {
   const type = mod.moduleType as RoomType;
-  const preset = getPreset(mod.moduleType, mod.layoutPreset) ?? getPresetsForType(mod.moduleType)[0];
-  const overrides = mod.furnitureOverrides?.[preset?.id ?? mod.layoutPreset] ?? {};
+  const { furniture, overrides } = getModuleLayout(mod);
   const walls = mod.wallConfigs ? { ...standaloneWalls(type), ...mod.wallConfigs } : standaloneWalls(type);
   return {
     room: moduleRoom(type, walls, ceilingCm(mod.heightVariant)),
-    items: (preset?.furniture ?? []).filter(indoor).map((f) => presetItemToRuleItem(applyOverride(f, overrides[f.id]))),
+    items: furniture.filter(indoor).map((f) => presetItemToRuleItem(applyOverride(f, overrides[f.id]))),
   };
 }
 
@@ -183,11 +182,12 @@ export function moduleCheckInput(mod: ModuleLike): { room: RoomInput; items: Rul
 
 /**
  * A preset fits when every side it backs tall / wall-mounted items onto is a
- * solid wall. South may also be the door: presets keep the centred south door
- * zone free (layouts DOOR_ZONE), so items beside it stay on solid wall.
+ * solid wall. Its door side (south until the layout is rotated) may also be the
+ * door: presets keep that centred door zone free (layouts DOOR_ZONE), so items
+ * beside it stay on solid wall.
  */
 export function presetFitsWalls(preset: LayoutPreset, walls: Partial<ModuleWalls> | undefined): boolean {
   if (!walls) return true;
   return (preset.needsSolidWall ?? []).every((dir) =>
-    walls[dir] === undefined || walls[dir] === "solid" || (dir === "south" && walls[dir] === "door"));
+    walls[dir] === undefined || walls[dir] === "solid" || (dir === (preset.doorSide ?? "south") && walls[dir] === "door"));
 }

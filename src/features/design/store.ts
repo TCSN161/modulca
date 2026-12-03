@@ -15,6 +15,8 @@ import {
 import { syncDesignWithLand, buildModules, landMap, type LandBaseline } from "./landSync";
 import { readScoped, writeScoped, removeScoped } from "@/shared/lib/projectScope";
 import type { HeightVariant } from "./annex/moduleHeight";
+import { normalizeRotation, toPresetFrame, type LayoutRotation } from "./layoutRotation";
+import { getPreset, getPresetsForType } from "./layouts";
 
 /**
  * Bump this when the localStorage schema changes.
@@ -161,6 +163,11 @@ export interface ModuleConfig {
    * CATUC art. 299 (2) c)). Missing = "standard" (saved projects unchanged).
    */
   heightVariant?: HeightVariant;
+  /**
+   * Whole layout turned clockwise (layoutRotation.ts). Missing = 0. Overrides
+   * above stay in the preset's own frame.
+   */
+  layoutRotation?: LayoutRotation;
 }
 
 /** Get the furniture overrides for the module's current layout preset. */
@@ -469,13 +476,19 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
         if (m.row !== row || m.col !== col) return m;
         const presetKey = m.layoutPreset;
         const existingPreset = m.furnitureOverrides[presetKey] ?? {};
+        // Callers pass what the user sees; store it in the preset's own frame
+        const presetItem = (getPreset(m.moduleType, presetKey) ?? getPresetsForType(m.moduleType)[0])
+          ?.furniture.find((f) => f.id === furnitureId);
+        const move = presetItem
+          ? toPresetFrame(override, presetItem, normalizeRotation(m.layoutRotation), existingPreset[furnitureId])
+          : override;
         return {
           ...m,
           furnitureOverrides: {
             ...m.furnitureOverrides,
             [presetKey]: {
               ...existingPreset,
-              [furnitureId]: { ...existingPreset[furnitureId], ...override },
+              [furnitureId]: { ...existingPreset[furnitureId], ...move },
             },
           },
         };
@@ -502,10 +515,10 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
         modules: state.modules.map((m) => {
           if (m.row === a.row && m.col === a.col) {
             // Swap content (type, layout, materials, overrides) but keep position
-            return { ...m, moduleType: modB.moduleType, label: modB.label, layoutPreset: modB.layoutPreset, floorFinish: modB.floorFinish, wallColor: modB.wallColor, furnitureOverrides: modB.furnitureOverrides };
+            return { ...m, moduleType: modB.moduleType, label: modB.label, layoutPreset: modB.layoutPreset, floorFinish: modB.floorFinish, wallColor: modB.wallColor, furnitureOverrides: modB.furnitureOverrides, layoutRotation: modB.layoutRotation };
           }
           if (m.row === b.row && m.col === b.col) {
-            return { ...m, moduleType: modA.moduleType, label: modA.label, layoutPreset: modA.layoutPreset, floorFinish: modA.floorFinish, wallColor: modA.wallColor, furnitureOverrides: modA.furnitureOverrides };
+            return { ...m, moduleType: modA.moduleType, label: modA.label, layoutPreset: modA.layoutPreset, floorFinish: modA.floorFinish, wallColor: modA.wallColor, furnitureOverrides: modA.furnitureOverrides, layoutRotation: modA.layoutRotation };
           }
           return m;
         }),
@@ -596,6 +609,7 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
           wallConfigs: enforcedConfigs,
           furnitureOverrides: cleanedOverrides,
           wallThicknessConfigs: migratedThickness,
+          layoutRotation: normalizeRotation(m.layoutRotation),
         };
       });
       set({

@@ -1,5 +1,6 @@
 import { MODULE_TYPES } from "@/shared/types";
-import { getPreset, getPresetsForType, FLOOR_MATERIALS } from "../../../layouts";
+import { FLOOR_MATERIALS } from "../../../layouts";
+import { getModuleLayout } from "../../../layoutRotation";
 import type { ModuleConfig, WallType } from "../../../store";
 import { WALL_THICKNESS } from "../drawingConstants";
 
@@ -190,9 +191,7 @@ export default function CombinedFloorPlanDrawing({ modules }: CombinedFloorPlanP
         const moduleType = MODULE_TYPES.find((mt) => mt.id === mod.moduleType);
         const mtColor = moduleType?.color || "#888";
 
-        const preset = getPreset(mod.moduleType, mod.layoutPreset)
-          || getPresetsForType(mod.moduleType)[0];
-        const furniture = preset?.furniture || [];
+        const { furniture } = getModuleLayout(mod);
 
         // Check neighbors for shared walls
         const hasNorth = modMap.has(`${mod.row - 1},${mod.col}`);
