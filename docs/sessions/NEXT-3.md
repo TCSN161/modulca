@@ -25,12 +25,26 @@
 
 `docs/research/blender-3d/3.16/build_bathroom.py` (headless: `blender -b --factory-startup -P build_bathroom.py`), 11 GLBs, 508 KB. Checked in Visualize (standard, spa, accessible; standard turned 90°); not checked in Walkthrough or Render. Still open from the bathroom list: water heater, towel radiator, mirror cabinet.
 
-### ▶ P2 next (W50): bathroom, gazebo set, gym (B0 §3)
-- **Bathroom**: wall-hung WC, basin 60×46 + vanity, shower 90×90 / 80×80 tray + glass, water heater, towel radiator, mirror cabinet (replace the half-size kit models).
-- **Gazebo / terrace**: picnic table 183 + benches (5.12 slots: Garden Bench 1.83×0.45, Picnic Table 1.83×0.76), sun lounger 0.7×1.95, outdoor sofa, coffee/side table, planter, deck box.
-- **Gym**: compact rack 135×86×214, bench, dumbbell rack, rower 244×61, treadmill 199×90 (B0 §0 #4–5: rower/barbell need 2 modules).
-- Also: sauna bench 190/195 lengths + depth 40 (5.12 uses them), office desk 120×70, office chair 0.55 (house `office/single`), workbench 180×70.
-- Same pipeline: `build_annex_kit.py` → new `build_p2.py` in `3.16/`, `compress.sh`, register + `clearance`, budget ≤ 2 MB per batch.
+### ✅ 3.17 P2 (Thu 3 Dec): gazebo / terrace set + private gym set
+
+`docs/research/blender-3d/3.17/build_p2_kit.py` (headless, reuses 3.15: `blender -b --factory-startup -P build_p2_kit.py -- terrace sheet.png p2-kit-3.17.blend`, then `-b p2-kit-3.17.blend ... -- gym ...`; one piece: `-- outdoor-chair-55`), `compress.sh`, `p2-kit-3.17.blend`, sheets `3.17-terrace.jpg`, `3.17-gym.jpg`. Generic shapes; new materials teak (tinted wood), cushion, fibrestone, soil/leaf, resin, vinyl, teal mat.
+- **20 GLBs, 13.7k tris, 786 KB** (≤ 1.5 MB). Bbox of every GLB = registry ±1 cm, floor at 0: `furnitureVariants.p2.test.ts`.
+  | set | ids (w×d×h m) | tris | KB |
+  |---|---|---|---|
+  | terrace | `picnic-table-183` 1.83×0.76×0.74, `picnic-set-183` 1.83×1.52×0.74 (benches fixed), `garden-bench-183` 1.83×0.45×0.45, `outdoor-bench-120` 1.2×0.4×0.45, `garden-bench-back-130` 1.3×0.58×0.85, `lounger-180` 0.7×1.8×0.40, `lounger-195` 0.7×1.95×0.35, `planter-50` 0.5×0.5 (box 0.60, h 0.97 with shrub), `planter-80` 0.8×0.3 (box 0.40, h 0.62), `planter-80-sq` 0.8×0.8 (box 0.50, h 0.99), `deck-box-120` 1.2×0.55×0.6, `outdoor-table-120` 1.2×0.8×0.74, `outdoor-chair-55` 0.55×0.6×0.85 | 8 940 | 542 |
+  | gym | `gym-rack-135` 1.35×0.86×2.14 (no bar), `gym-bench-130` 0.6×1.3×0.45 (flat), `dumbbell-rack-100` 1.0×0.5×0.8 (12 hex dumbbells), `rower-244` 0.61×2.44×1.08 (front +Z = seat end), `treadmill-199` 0.9×1.99×1.5 (front = deck end), `yoga-mat-61` 0.61×1.83×0.10 (half rolled), `floor-mat-100` 1.0×2.0×0.02 | 4 720 | 244 |
+- **Registry**: new `furnitureVariantsP2.ts` (merged into `FURNITURE_VARIANTS` / `LABEL_TO_TYPE` / `LABEL_DEFAULT`; keeps `furnitureVariants.ts` < 500 lines). Types = tags `picnic-table`, `outdoor-bench`, `lounger`, `planter`, `deck-box`, `outdoor-table`, `outdoor-chair`, `gym-rack`, `gym-bench`, `dumbbell-rack`, `rower`, `treadmill`, `floor-mat`. Labels: Picnic Table, Garden/Outdoor Bench, Bench, Sun Lounger, Planter, Large Planter, Deck Box, Outdoor Table/Chair, Power/Squat Rack, Weight/Adjustable Bench, Dumbbell Rack, Rowing Machine, Treadmill, Floor/Gym/Yoga Mat, Mat Zone.
+- **New optional `Clearance.inUse` {w, d}**: whole footprint while in use. B0 §0 #4–5: rower 1.22×2.74 and treadmill 1.50×2.59 exceed the 2.5 interior (diagonal or 2 modules); rack 2.20 wide with a barbell; bench 1.8×2.5; picnic set 1.83×3.02 (KIT-11). Rules (Chat 5) can flag `inUse.d > 2.5 || inUse.w > 2.5`.
+- **Now real in presets**: house terrace Planter 0.5, Large Planter 0.8, Bench 1.2×0.4, Sun Lounger 0.7×1.8; 5.12 gazebo Picnic Table, Garden Bench ×2, Sun Lounger 0.7×1.95, Outdoor Chair 0.55×0.6 (facing). Misfit snapshot unchanged.
+- Still kit: Outdoor Sofa 1.8×0.8, Coffee Table, Side Table, terrace Dining Table 1.2×1.2, BBQ 0.6×0.5. No gym preset exists yet (annex `gym` is "soon"): for 5.x, the 2.5 interior fits rack + bench + dumbbell rack + mat; rower/treadmill need a diagonal or a 2-module gym.
+- Not verified: models seen in the app (unit test + GLB bbox only; no dev server run); FPS on Costin's phone; the shrub look at app scale.
+
+### ▶ P3 next (W51): technical room, garage, small commercial (B0 §1.7, §1.8, §1.10, §3)
+- **Technical room**: heat pump indoor tower 60×69×188, hot-water cylinder (200/300 L), electrical panel, PV inverter, battery stack, expansion vessel; `needsSolidWall` + service clearance (front 0.6–1.0) per manual.
+- **Garage**: generic car 182×440×153 (B0 §0 #1: 2 modules wide, mirrors 200–214), city car, bicycle + wall hook, wall box charger; search CC0 cars/bikes first (B0 §2.2).
+- **Small commercial**: sales counter, display shelving, mirror station, bike repair stand 67×71, waiting bench (barber chair: Poly Haven CC0).
+- Left-overs: outdoor sofa 1.8×0.8 + coffee/side table (5.12 Gazebo Lounge), bathroom water heater / towel radiator / mirror cabinet, sauna bench 190/195 + depth 40, office desk 120×70, office chair 0.55, workbench 180×70.
+- Same pipeline: copy `3.17/build_p2_kit.py` → `3.18/build_p3_kit.py`, `compress.sh`, register in a new `furnitureVariantsP3.ts` (same merge pattern) + `clearance`/`inUse`, budget ≤ 1.5 MB.
 
 ## ✅ 3.12 done (Mon 30 Nov): furniture variants, stage A batch 1
 
