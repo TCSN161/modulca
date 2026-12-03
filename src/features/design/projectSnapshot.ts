@@ -20,6 +20,7 @@ import {
   clearPendingSelectedProducts,
 } from "./productSelection";
 import { toPersistedRender } from "./renderStorage";
+import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
 import { landToProjectData, landFromProjectData } from "@/features/land/persistence";
@@ -45,6 +46,8 @@ export function getProjectSnapshot(): ProjectDesignData {
     // Stored renders go out as { storagePath, meta } with no image bytes (5.11)
     savedRenders: d.savedRenders.map(toPersistedRender),
     moduleFixtures: d.moduleFixtures as Record<string, unknown>,
+    landBaseline: d.landBaseline,
+    orientation: d.orientation,
     ...landToProjectData(useLandStore.getState().getSnapshot()),
     selectedProducts: getSelectedProducts(),
   };
@@ -60,7 +63,12 @@ export function applyProjectSnapshot(
   opts: { projectId?: string } = {},
 ): void {
   const patch: Record<string, unknown> = {};
-  if (Array.isArray(data.modules) && data.modules.length > 0) patch.modules = data.modules;
+  if (Array.isArray(data.modules) && data.modules.length > 0) {
+    patch.modules = data.modules;
+    // Missing on projects saved before the land sync / orientation fix
+    patch.landBaseline = data.landBaseline && typeof data.landBaseline === "object" ? data.landBaseline : null;
+    patch.orientation = typeof data.orientation === "number" ? data.orientation : 1;
+  }
   if (typeof data.finishLevel === "string") patch.finishLevel = data.finishLevel;
   if (typeof data.gridRotation === "number") patch.gridRotation = data.gridRotation;
   if (typeof data.styleDirection === "string") patch.styleDirection = data.styleDirection;
@@ -122,6 +130,8 @@ export async function saveActiveProject(
     data: getProjectSnapshot(),
   });
   if (result.ok && typeof window !== "undefined") {
+    // A newly created project gets its own local copy before we navigate to it
+    if (result.value.id !== targetId) copyStoresToProject(result.value.id);
     clearPendingSelectedProducts(startedAt);
     try {
       localStorage.setItem(

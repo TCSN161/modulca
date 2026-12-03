@@ -9,6 +9,7 @@ import { AuthNav } from "@/features/auth/components/AuthNav";
 import { STYLE_DIRECTIONS } from "@/features/design/styles";
 import type { WizardInput } from "@/features/wizard/types";
 import type { StyleDirectionId } from "@/features/design/store";
+import { startDraftProject } from "@/features/design/switchProject";
 
 /* ------------------------------------------------------------------ */
 /*  Step definitions                                                    */
@@ -83,7 +84,9 @@ export default function WizardPage() {
   // Apply design and navigate to project
   const handleApply = () => {
     setApplying(true);
-    applyToProject();
+    startDraftProject();
+    // land and design must agree, or the land → design sync would undo the wizard
+    applyToProject({ syncLand: true });
     setTimeout(() => {
       router.push("/project/new");
     }, 400);

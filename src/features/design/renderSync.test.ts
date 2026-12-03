@@ -81,7 +81,7 @@ describe("new render (signed in)", () => {
     expect(row[0]).toMatchObject({ id: "r1", imageUrl: "", storagePath: `${UID}/${PID}/r1.jpg`, engine: "cloudflare-klein" });
     expect(JSON.stringify(mockSaveProject.mock.calls[0][1].data)).not.toContain("base64");
     // localStorage has no image bytes either; the in-memory copy still shows the image
-    expect(localStorage.getItem("modulca-design")).not.toContain("base64");
+    expect(localStorage.getItem("modulca-design:demo")).not.toContain("base64");
     expect(useDesignStore.getState().savedRenders[0].imageUrl).toBe(DATA);
   });
 
@@ -100,7 +100,7 @@ describe("new render (signed in)", () => {
     expect(res).toEqual({ ok: true, cloud: false });
     expect(storageApi.upload).not.toHaveBeenCalled();
     expect(useDesignStore.getState().savedRenders[0].imageUrl).toBe(DATA);
-    expect(localStorage.getItem("modulca-design")).toContain("base64");
+    expect(localStorage.getItem("modulca-design:demo")).toContain("base64");
   });
 });
 

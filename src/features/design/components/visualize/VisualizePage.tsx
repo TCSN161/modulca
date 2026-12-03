@@ -5,7 +5,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useDesignStore } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
-import { useLandStore } from "@/features/land/store";
 import { MODULE_TYPES } from "@/shared/types";
 import { getPreset, getPresetsForType } from "../../layouts";
 import { FURNITURE_COLORS } from "../../styles";
@@ -14,6 +13,7 @@ import RuleWarningsPanel from "./RuleWarningsPanel";
 import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
 type ViewMode = "single" | "all";
 
@@ -22,26 +22,14 @@ const CombinedScene3D = dynamic(() => import("./CombinedScene3D"), { ssr: false 
 
 export default function VisualizePage() {
   const projectId = useProjectId();
-  const { gridCells, gridRotation } = useLandStore();
-  const {
-    setModulesFromGrid, modules, selectedModule, setSelectedModule,
-    selectedFurniture, setSelectedFurniture, updateFurnitureOverride,
-    resetAllFurnitureOverrides, styleDirection, loadFromLocalStorage,
-  } = useDesignStore();
+  const { modules, selectedModule, setSelectedModule, selectedFurniture, setSelectedFurniture, updateFurnitureOverride, resetAllFurnitureOverrides, styleDirection } = useDesignStore();
   const [viewMode, setViewMode] = useState<ViewMode>("single");
   const [mobileSidebar, setMobileSidebar] = useState<"left" | "right" | null>(null);
   // A1 (5.10): items of the rule warning under the pointer, highlighted in 3D
   const [ruleHover, setRuleHover] = useState<string[] | null>(null);
   const { saved, handleSave } = useSaveDesign();
 
-  useEffect(() => {
-    if (modules.length > 0) return;
-    loadFromLocalStorage();
-    const loaded = useDesignStore.getState().modules;
-    if (loaded.length === 0 && gridCells.some((c) => c.moduleType !== null)) {
-      setModulesFromGrid(gridCells, gridRotation);
-    }
-  }, [modules.length, loadFromLocalStorage, gridCells, gridRotation, setModulesFromGrid]);
+  useLandDesignSync();
 
   useEffect(() => {
     if (modules.length > 0 && !selectedModule) {

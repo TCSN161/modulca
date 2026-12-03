@@ -7,6 +7,8 @@ import { useAuthStore } from "@/features/auth/store";
 import { saveProject } from "@/features/auth/projectService";
 import { BUILDING_PRESETS } from "@/shared/types";
 import { applyTemplate } from "@/features/design/projectTemplate";
+import { startDraftProject, hasDraftProject, switchProjectScope, copyStoresToProject } from "@/features/design/switchProject";
+import { DRAFT_SCOPE } from "@/shared/lib/projectScope";
 
 /**
  * New Project page — wrapped in Suspense because useSearchParams() needs it.
@@ -57,10 +59,14 @@ function NewProjectForm() {
 
     try {
       // BUG-ST10: the template's modules + grid are saved (and applied) with the project
+      // A template or blank project starts empty; without a template, keep the wizard's draft
+      if (preset || !hasDraftProject()) startDraftProject();
+      else switchProjectScope(DRAFT_SCOPE);
       const data: Record<string, unknown> = { preset: preset ?? undefined, ...applyTemplate(preset) };
       const result = await saveProject(userId ?? "demo", { name: name.trim(), data });
 
       if (result.ok) {
+        copyStoresToProject(result.value.id);
         try {
           localStorage.setItem(
             "modulca-active-project",

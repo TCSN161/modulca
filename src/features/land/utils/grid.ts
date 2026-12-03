@@ -67,8 +67,23 @@ export function getPolygonCenter(polygon: LatLng[]): LatLng {
   return { lat, lng };
 }
 
+/** Rows of the grid-aligned bounding box (rotated meter space). */
+function rowCount(rotatedPolyM: { x: number; y: number }[]): number {
+  const ys = rotatedPolyM.map((p) => p.y);
+  return Math.ceil((Math.max(...ys) - Math.min(...ys)) / MODULE_SIZE_METERS);
+}
+
+export function gridRowCount(polygon: LatLng[], rotationDeg: number): number {
+  const center = getPolygonCenter(polygon);
+  return rowCount(polygon.map((p) => rotateM(toMeters(p, center), -rotationDeg)));
+}
+
 /**
  * Generate a rotated 3x3m grid inside a polygon.
+ *
+ * Row 0 is the NORTHERNMOST row (rows grow southwards, columns eastwards), the
+ * same way plans, 3D views and presets draw it. This file is the only place
+ * that maps rows to geography.
  *
  * All rotation is done in a local meter-based coordinate system
  * so that squares maintain perfect 90-degree corners regardless
@@ -97,18 +112,19 @@ export function generateGrid(
   const minX = Math.min(...rotatedPolyM.map((p) => p.x));
   const maxX = Math.max(...rotatedPolyM.map((p) => p.x));
   const minY = Math.min(...rotatedPolyM.map((p) => p.y));
-  const maxY = Math.max(...rotatedPolyM.map((p) => p.y));
 
   const cols = Math.ceil((maxX - minX) / MODULE_SIZE_METERS);
-  const rows = Math.ceil((maxY - minY) / MODULE_SIZE_METERS);
+  const rows = rowCount(rotatedPolyM);
 
   const cells: GridCell[] = [];
 
   for (let r = 0; r < rows; r++) {
+    // grid lines stay anchored at the south edge; only the numbering starts north
+    const fromSouth = rows - 1 - r;
     for (let c = 0; c < cols; c++) {
       // Cell center in rotated meter space
       const cx = minX + (c + 0.5) * MODULE_SIZE_METERS;
-      const cy = minY + (r + 0.5) * MODULE_SIZE_METERS;
+      const cy = minY + (fromSouth + 0.5) * MODULE_SIZE_METERS;
       if (pointInPolygonM({ x: cx, y: cy }, rotatedPolyM)) {
         cells.push({ row: r, col: c, moduleType: null });
       }
@@ -141,12 +157,14 @@ export function getCellCorners(
   const minX = Math.min(...rotatedPolyM.map((p) => p.x));
   const minY = Math.min(...rotatedPolyM.map((p) => p.y));
 
+  const fromSouth = rowCount(rotatedPolyM) - 1 - row;
+
   // 4 corners of this cell in rotated (grid-aligned) meter space
   const corners = [
-    { x: minX + col * MODULE_SIZE_METERS, y: minY + row * MODULE_SIZE_METERS },
-    { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + row * MODULE_SIZE_METERS },
-    { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + (row + 1) * MODULE_SIZE_METERS },
-    { x: minX + col * MODULE_SIZE_METERS, y: minY + (row + 1) * MODULE_SIZE_METERS },
+    { x: minX + col * MODULE_SIZE_METERS, y: minY + fromSouth * MODULE_SIZE_METERS },
+    { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + fromSouth * MODULE_SIZE_METERS },
+    { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + (fromSouth + 1) * MODULE_SIZE_METERS },
+    { x: minX + col * MODULE_SIZE_METERS, y: minY + (fromSouth + 1) * MODULE_SIZE_METERS },
   ];
 
   // Rotate back to world meter coords, then convert to LatLng
@@ -171,12 +189,15 @@ export function createCellCornersFn(
   const minX = Math.min(...rotatedPolyM.map((p) => p.x));
   const minY = Math.min(...rotatedPolyM.map((p) => p.y));
 
+  const rows = rowCount(rotatedPolyM);
+
   return (row: number, col: number) => {
+    const fromSouth = rows - 1 - row;
     const corners = [
-      { x: minX + col * MODULE_SIZE_METERS, y: minY + row * MODULE_SIZE_METERS },
-      { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + row * MODULE_SIZE_METERS },
-      { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + (row + 1) * MODULE_SIZE_METERS },
-      { x: minX + col * MODULE_SIZE_METERS, y: minY + (row + 1) * MODULE_SIZE_METERS },
+      { x: minX + col * MODULE_SIZE_METERS, y: minY + fromSouth * MODULE_SIZE_METERS },
+      { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + fromSouth * MODULE_SIZE_METERS },
+      { x: minX + (col + 1) * MODULE_SIZE_METERS, y: minY + (fromSouth + 1) * MODULE_SIZE_METERS },
+      { x: minX + col * MODULE_SIZE_METERS, y: minY + (fromSouth + 1) * MODULE_SIZE_METERS },
     ];
 
     return corners.map((c) => {

@@ -9,9 +9,13 @@
  */
 
 import type { LatLng, GridCell, MapLayer, LandPhase } from "./types";
+import { gridRowCount } from "./utils/grid";
+import { readScoped, writeScoped } from "@/shared/lib/projectScope";
 
 export const LAND_STORAGE_KEY = "modulca-land";
 export const LAND_STORAGE_VERSION = 1;
+/** Saved with the land data: 2 = row 0 is north (see utils/grid.ts) */
+export const LAND_ORIENTATION = 2;
 
 /** The persisted subset of the land store (UI flags like isDrawing are not saved). */
 export interface LandSnapshot {
@@ -23,6 +27,11 @@ export interface LandSnapshot {
   mapZoom: number;
   mapLayer: MapLayer;
   phase: LandPhase;
+  /**
+   * Set only on grids saved before the orientation fix: rows were renumbered
+   * `row → northPivot - row`, and the design store must follow once.
+   */
+  northPivot?: number | null;
 }
 
 const PHASES: readonly LandPhase[] = ["map", "draw", "grid", "modules"];
@@ -63,6 +72,15 @@ export function parseLandSnapshot(raw: unknown): Partial<LandSnapshot> {
   if (typeof d.mapZoom === "number" && Number.isFinite(d.mapZoom)) out.mapZoom = d.mapZoom;
   if (typeof d.mapLayer === "string" && LAYERS.includes(d.mapLayer as MapLayer)) out.mapLayer = d.mapLayer as MapLayer;
   if (typeof d.phase === "string" && PHASES.includes(d.phase as LandPhase)) out.phase = d.phase as LandPhase;
+  if (out.gridCells?.length) {
+    if (Number.isInteger(d.northPivot)) out.northPivot = d.northPivot as number;
+    // Old grids numbered rows from the south: renumber, cells stay where they were on the map
+    if (!(Number(d.orientation) >= LAND_ORIENTATION) && out.polygon && out.polygon.length >= 3) {
+      const pivot = gridRowCount(out.polygon, out.gridRotation ?? 0) - 1;
+      out.gridCells = out.gridCells.map((c) => ({ ...c, row: pivot - c.row }));
+      out.northPivot = pivot;
+    }
+  }
   return out;
 }
 
@@ -80,12 +98,12 @@ export function isLandEmpty(s: Pick<LandSnapshot, "polygon" | "gridCells">): boo
 export interface LandProjectData {
   gridCells: GridCell[];
   gridRotation: number;
-  land: Omit<LandSnapshot, "gridCells" | "gridRotation">;
+  land: Omit<LandSnapshot, "gridCells" | "gridRotation"> & { orientation: number };
 }
 
 export function landToProjectData(s: LandSnapshot): LandProjectData {
   const { gridCells, gridRotation, ...rest } = s;
-  return { gridCells, gridRotation, land: rest };
+  return { gridCells, gridRotation, land: { ...rest, orientation: LAND_ORIENTATION } };
 }
 
 /** Inverse of landToProjectData. Accepts any projects.data blob (old projects have no `land`). */
@@ -103,7 +121,7 @@ export function landFromProjectData(data: Record<string, unknown>): Partial<Land
 export function writeLandToStorage(s: LandSnapshot): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(LAND_STORAGE_KEY, JSON.stringify({ _v: LAND_STORAGE_VERSION, ...s }));
+    writeScoped(LAND_STORAGE_KEY, JSON.stringify({ _v: LAND_STORAGE_VERSION, orientation: LAND_ORIENTATION, ...s }));
   } catch {
     /* quota / private mode — non-fatal */
   }
@@ -112,7 +130,7 @@ export function writeLandToStorage(s: LandSnapshot): void {
 export function readLandFromStorage(): Partial<LandSnapshot> {
   if (typeof window === "undefined") return {};
   try {
-    const raw = localStorage.getItem(LAND_STORAGE_KEY);
+    const raw = readScoped(LAND_STORAGE_KEY);
     if (!raw) return {};
     return parseLandSnapshot(JSON.parse(raw));
   } catch {

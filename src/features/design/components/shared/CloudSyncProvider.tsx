@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "../../store";
 import { applyProjectSnapshot, saveActiveProject } from "../../projectSnapshot";
+import { switchProjectScope } from "../../switchProject";
+import { useLandStore } from "@/features/land/store";
 import { hasPendingSelectedProducts, subscribeSelectedProducts } from "../../productSelection";
 import { loadProject, saveProject, listProjects } from "@/features/auth/projectService";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -25,6 +27,11 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
   const { isAuthenticated, userId } = useAuthStore();
   const loadedRef = useRef(false);
   const [hydrated, setHydrated] = useState(false);
+
+  // ── 0. Stores hold this project's local data, before any page effect runs ──
+  useLayoutEffect(() => {
+    switchProjectScope(projectId);
+  }, [projectId]);
 
   // ── 1. Cloud Load: Hydrate design store from Supabase on mount ──
   useEffect(() => {
@@ -116,6 +123,8 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
   const styleDirection = useDesignStore((s) => s.styleDirection);
   // BUG-ST27: a new or removed render must reach the project row too
   const savedRenders = useDesignStore((s) => s.savedRenders);
+  // Rooms changed on Land must reach the row too, or a reload brings the old ones back
+  const gridCells = useLandStore((s) => s.gridCells);
   // BUG-ST06: products live outside the design store; a user change bumps this
   const [productsVersion, setProductsVersion] = useState(0);
   useEffect(
@@ -156,7 +165,7 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
-  }, [isAuthenticated, userId, projectId, hydrated, modules, finishLevel, styleDirection, savedRenders, productsVersion]);
+  }, [isAuthenticated, userId, projectId, hydrated, modules, finishLevel, styleDirection, savedRenders, productsVersion, gridCells]);
 
   return <>{children}</>;
 }

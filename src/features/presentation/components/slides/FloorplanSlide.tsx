@@ -1,6 +1,7 @@
 /**
  * FloorplanSlide — grid-based floor plan showing placed modules + empties.
- * Includes legend of module types with counts and total area.
+ * Includes legend of module types with counts and total area. Cells, labels and
+ * legend all come from the design modules (the land grid is synced into them).
  */
 
 import { SlideCard, SlideHeader } from "./shared";
@@ -22,22 +23,14 @@ export interface FloorplanModule {
 
 export interface FloorplanSlideProps extends SlideContext {
   slideNumber: number;
-  /** All grid cells (including empty ones so bounding box is shown) */
-  gridCells: FloorplanGridCell[];
   /** Placed modules with user labels */
   modules: FloorplanModule[];
 }
 
 export default function FloorplanSlide(props: FloorplanSlideProps) {
-  const { template: tmpl, slideNumber, gridCells, modules, t } = props;
+  const { template: tmpl, slideNumber, modules, t } = props;
 
-  const activeCells = gridCells.filter((c) => c.moduleType !== null);
-  const cellsToRender =
-    activeCells.length > 0
-      ? activeCells
-      : modules.map((m) => ({ row: m.row, col: m.col, moduleType: m.moduleType }));
-
-  if (cellsToRender.length === 0) {
+  if (modules.length === 0) {
     return (
       <SlideCard bg={tmpl.bg} text={tmpl.text}>
         <SlideHeader
@@ -55,8 +48,8 @@ export default function FloorplanSlide(props: FloorplanSlideProps) {
     );
   }
 
-  const allRows = cellsToRender.map((c) => c.row);
-  const allCols = cellsToRender.map((c) => c.col);
+  const allRows = modules.map((m) => m.row);
+  const allCols = modules.map((m) => m.col);
   const minRow = Math.min(...allRows);
   const maxRow = Math.max(...allRows);
   const minCol = Math.min(...allCols);
@@ -64,7 +57,7 @@ export default function FloorplanSlide(props: FloorplanSlideProps) {
   const numCols = maxCol - minCol + 1;
   const numRows = maxRow - minRow + 1;
 
-  const cellLookup = new Map(cellsToRender.map((c) => [`${c.row},${c.col}`, c.moduleType]));
+  const cellLookup = new Map(modules.map((c) => [`${c.row},${c.col}`, c.moduleType]));
   const labelLookup = new Map(modules.map((m) => [`${m.row},${m.col}`, m.label]));
 
   const gridPositions: FloorplanGridCell[] = [];
