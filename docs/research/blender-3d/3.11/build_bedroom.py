@@ -147,7 +147,22 @@ def bake_piece(piece, parts, coll, ao_img, samples=96):
         sc.cycles.device = "CPU"
     sc.cycles.samples = samples
     sc.render.bake.margin = 8
-    bpy.ops.object.bake(type="AO")
+    # 1.10: bake ALONE. Every piece is built at the origin, so the other pieces
+    # (and preview floors) used to occlude this one: pure-black AO patches.
+    others = [o for o in sc.objects if o is not ob and not o.hide_render]
+    for o in others:
+        o.hide_render = True
+    old_dist = sc.world.light_settings.distance if sc.world else None
+    if sc.world:
+        sc.world.light_settings.distance = 0.5  # local contact AO, same as 1.10-rebake_ao.py
+    me.uv_layers.active = me.uv_layers["UV2"]  # Cycles bakes into the ACTIVE UV layer
+    try:
+        bpy.ops.object.bake(type="AO")
+    finally:
+        for o in others:
+            o.hide_render = False
+        if sc.world and old_dist is not None:
+            sc.world.light_settings.distance = old_dist
     ao_img.pack()
     me.uv_layers.active = me.uv_layers["UVMap"]
     return ob
