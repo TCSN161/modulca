@@ -7,6 +7,7 @@ import { getSupabase } from "@/shared/lib/supabase";
 import { setUser as setSentryUser } from "@/shared/lib/monitoring";
 import { authHeaders } from "@/shared/lib/authHeaders";
 import { INVITE_CODE_STORAGE_KEY } from "@/features/beta/claim";
+import { REFERRAL_CODE_STORAGE_KEY, readStoredReferralCode, encodeStoredReferralCode } from "@/features/referral/client";
 
 /**
  * Auth store — Supabase-backed with localStorage demo fallback.
@@ -43,6 +44,10 @@ interface AuthStore {
   betaInvitedAt: string | null;
   betaPromoActive: boolean;
   betaPromoDaysLeft: number;
+  /** 4.07: referral Premium end (friend trial / earned months), from POST /api/beta/claim. */
+  bonusPremiumUntil: string | null;
+  /** 4.07: projects locked by the plan limit (non-destructive downgrade), from POST /api/beta/claim. */
+  lockedProjectCount: number;
 
   // Auth actions
   signUp: (email: string, password: string, name: string) => Promise<boolean>;
@@ -118,6 +123,8 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   betaInvitedAt: null,
   betaPromoActive: false,
   betaPromoDaysLeft: 0,
+  bonusPremiumUntil: null,
+  lockedProjectCount: 0,
 
   /* ── Sign Up ── */
   signUp: async (email, password, name) => {
@@ -285,6 +292,8 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       betaInvitedAt: null,
       betaPromoActive: false,
       betaPromoDaysLeft: 0,
+      bonusPremiumUntil: null,
+      lockedProjectCount: 0,
     });
     // Clear Sentry user context
     setSentryUser(null);
@@ -307,14 +316,14 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
   /* ── Effective Tier (considers beta promo) ── */
   getEffectiveTier: () => {
-    const { userTier, betaInvitedAt } = get();
-    return getEffectiveTier(userTier, betaInvitedAt);
+    const { userTier, betaInvitedAt, bonusPremiumUntil } = get();
+    return getEffectiveTier(userTier, betaInvitedAt, bonusPremiumUntil);
   },
 
   /* ── Feature Access (uses effective tier for beta promo) ── */
   canAccess: (feature) => {
-    const { userTier, betaInvitedAt } = get();
-    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt);
+    const { userTier, betaInvitedAt, bonusPremiumUntil } = get();
+    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt, bonusPremiumUntil);
     const config = getTierConfig(effectiveTier);
     const val = (config.features as unknown as Record<string, unknown>)[feature];
     if (typeof val === "boolean") return val;
@@ -323,20 +332,22 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   },
 
   canCreateProject: () => {
-    const { userTier, betaInvitedAt, projectCount } = get();
-    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt);
+    const { userTier, betaInvitedAt, bonusPremiumUntil, projectCount, lockedProjectCount } = get();
+    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt, bonusPremiumUntil);
     const config = getTierConfig(effectiveTier);
     const max = config.features.maxProjects;
     if (max === -1) return { allowed: true };
-    if (projectCount >= max) {
-      return { allowed: false, reason: `You've reached the limit of ${max} projects on the ${config.label} plan. Upgrade for more.` };
+    // 4.07: only ACTIVE projects count; locked ones (over the plan limit) stay saved but read-only.
+    const active = Math.max(0, projectCount - lockedProjectCount);
+    if (active >= max) {
+      return { allowed: false, reason: `You have ${max} active projects, the limit of the ${config.label} plan. Delete one or upgrade to add more; locked projects stay saved.` };
     }
     return { allowed: true };
   },
 
   canUseAiCall: () => {
-    const { userTier, betaInvitedAt, aiCallsToday } = get();
-    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt);
+    const { userTier, betaInvitedAt, bonusPremiumUntil, aiCallsToday } = get();
+    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt, bonusPremiumUntil);
     const config = getTierConfig(effectiveTier);
     const max = config.features.aiRendersPerMonth;
     if (max === -1) return { allowed: true };
@@ -362,8 +373,8 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   },
 
   canUseMonthlyRender: () => {
-    const { userTier, betaInvitedAt, monthlyRenderCount } = get();
-    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt);
+    const { userTier, betaInvitedAt, bonusPremiumUntil, monthlyRenderCount } = get();
+    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt, bonusPremiumUntil);
     const config = getTierConfig(effectiveTier);
     const max = config.features.aiRendersPerMonth;
     if (max === -1) return { allowed: true };
@@ -397,8 +408,8 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   },
 
   getTierLabel: () => {
-    const { userTier, betaInvitedAt } = get();
-    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt);
+    const { userTier, betaInvitedAt, bonusPremiumUntil } = get();
+    const effectiveTier = getEffectiveTier(userTier, betaInvitedAt, bonusPremiumUntil);
     const config = getTierConfig(effectiveTier);
     if (userTier === "free" && effectiveTier === "premium") {
       const daysLeft = getBetaPromoDaysLeft(userTier, betaInvitedAt);
@@ -506,10 +517,13 @@ async function loadSessionInner(set: (partial: Partial<AuthStore>) => void): Pro
 
     // BUG-B2-03/B2-02: the server checks the beta allowlist / invite code and returns the
     // promo anchor (beta_invited_at). Runs after sign-up (SIGNED_IN) and at every login.
-    const invitedAt = await claimBetaInvite();
+    const claim = await claimBetaInvite();
+    const invitedAt = claim.invitedAt;
     const tierNow = ((profile?.tier as string) ?? "free") as AccountTier;
     set({
       betaInvitedAt: invitedAt,
+      bonusPremiumUntil: claim.bonusPremiumUntil,
+      lockedProjectCount: claim.lockedProjectCount,
       betaPromoActive: isBetaPromoActive(tierNow, invitedAt),
       betaPromoDaysLeft: getBetaPromoDaysLeft(tierNow, invitedAt),
     });
@@ -522,20 +536,30 @@ async function loadSessionInner(set: (partial: Partial<AuthStore>) => void): Pro
  * POST /api/beta/claim with the stored invite code (if any). Returns the invite date or null.
  * Never throws: on any failure the user is treated as not invited (no promo).
  */
-async function claimBetaInvite(): Promise<string | null> {
+async function claimBetaInvite(): Promise<{ invitedAt: string | null; bonusPremiumUntil: string | null; lockedProjectCount: number }> {
+  const none = { invitedAt: null, bonusPremiumUntil: null, lockedProjectCount: 0 };
   try {
     const code = typeof localStorage !== "undefined" ? localStorage.getItem(INVITE_CODE_STORAGE_KEY) : null;
+    const ref = typeof localStorage !== "undefined" ? readStoredReferralCode(localStorage.getItem(REFERRAL_CODE_STORAGE_KEY)) : null;
     const res = await fetch("/api/beta/claim", {
       method: "POST",
       headers: { "Content-Type": "application/json", ...(await authHeaders()) },
-      body: JSON.stringify(code ? { code } : {}),
+      body: JSON.stringify({ ...(code ? { code } : {}), ...(ref ? { ref } : {}) }),
     });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { betaInvitedAt?: string | null; invited?: boolean; codeRejected?: boolean };
+    if (!res.ok) return none;
+    const data = (await res.json()) as {
+      betaInvitedAt?: string | null; invited?: boolean; codeRejected?: boolean;
+      bonusPremiumUntil?: string | null; lockedProjectCount?: number; referral?: { consumed?: boolean };
+    };
     if (code && (data.invited || data.codeRejected)) localStorage.removeItem(INVITE_CODE_STORAGE_KEY);
-    return data.betaInvitedAt ?? null;
+    if (data.referral?.consumed) localStorage.removeItem(REFERRAL_CODE_STORAGE_KEY);
+    return {
+      invitedAt: data.betaInvitedAt ?? null,
+      bonusPremiumUntil: data.bonusPremiumUntil ?? null,
+      lockedProjectCount: Number(data.lockedProjectCount ?? 0) || 0,
+    };
   } catch {
-    return null;
+    return none;
   }
 }
 
@@ -544,6 +568,9 @@ function captureInviteCodeFromUrl() {
   try {
     const code = new URLSearchParams(window.location.search).get("invite");
     if (code && code.trim()) localStorage.setItem(INVITE_CODE_STORAGE_KEY, code.trim().slice(0, 64));
+    // 4.07: `?ref=CODE` (referral link /register?ref=CODE) → kept 30 days, sent with the next claim.
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (ref && ref.trim()) localStorage.setItem(REFERRAL_CODE_STORAGE_KEY, encodeStoredReferralCode(ref));
   } catch {
     /* ignore */
   }
