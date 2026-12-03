@@ -117,6 +117,14 @@ describe("templates", () => {
     expect(subject).toBe(PROMO_EXPIRY_TEXTS["0d"].en.subject);
     expect(html).not.toContain("Bună");
   });
+  it("7-day email links to choosing active projects (decision 8); the end-day email does not", () => {
+    const seven = selectPromoEmails([rowExpiring(3, { locale: "ro" })], new Set(), NOW)[0];
+    expect(seven.kind).toBe("7d");
+    expect(renderPromoExpiryEmail(seven).html).toContain("/dashboard/active-projects?before=1");
+    const end = selectPromoEmails([rowExpiring(-1, { locale: "ro" })], new Set(), NOW)[0];
+    expect(end.kind).toBe("0d");
+    expect(renderPromoExpiryEmail(end).html).not.toContain("active-projects");
+  });
 });
 
 describe("helpers", () => {
