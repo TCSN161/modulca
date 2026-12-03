@@ -56,6 +56,9 @@ export default function DashboardPage() {
   const { data: referral } = useReferral(authReady && !!userId);
   const plan = planActive ? planRaw : null;
   const lockedById = new Map((plan?.projects ?? []).filter((p) => p.locked).map((p) => [p.id, p]));
+  // With locks on, the counters show active projects against the plan limit (locked ones do not count).
+  const shownCount = plan ? projects.filter((p) => !lockedById.has(p.id)).length : projects.length;
+  const shownMax = plan ? plan.maxProjects : maxProjects;
   const atLimit = plan ? !plan.canCreate : maxProjects !== -1 && projects.length >= maxProjects;
 
   // Handle Stripe redirect
@@ -224,10 +227,10 @@ export default function DashboardPage() {
                 <span className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">Projects</span>
               </div>
               <span className="text-2xl font-bold text-brand-charcoal">
-                {loaded ? projects.length : "--"}
+                {loaded ? shownCount : "--"}
               </span>
-              {authReady && maxProjects !== -1 && (
-                <span className="text-[10px] text-brand-gray">/{maxProjects}</span>
+              {authReady && shownMax !== -1 && (
+                <span className="text-[10px] text-brand-gray">/{shownMax}</span>
               )}
             </div>
             <div className="rounded-[12px] bg-brand-bone-200 p-4">
@@ -467,7 +470,7 @@ export default function DashboardPage() {
                 {/* Delete is available via long-press/right-click — keeping it subtle */}
                 {projects.length > 0 && (
                   <p className="text-[10px] text-brand-gray/40 text-center pt-2">
-                    {projects.length}{maxProjects !== -1 ? `/${maxProjects}` : ""} project{projects.length !== 1 ? "s" : ""}
+                    {shownCount}{shownMax !== -1 ? `/${shownMax}` : ""} project{shownCount !== 1 ? "s" : ""}
                   </p>
                 )}
               </div>

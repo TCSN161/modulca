@@ -10,6 +10,7 @@ import { getTierConfig } from "@/features/auth/types";
 import { useAuthReady } from "@/features/design/hooks/useAuthReady";
 import { signRenderPaths } from "@/features/design/renderStorage";
 import { getSupabase } from "@/shared/lib/supabase";
+import { useModuleText } from "@/i18n/useModuleText";
 import { buildLockedSummary, buildProjectExport, exportFileStem } from "../lockedSummary";
 import { formatPlanDate, usePlanProjects } from "../usePlanProjects";
 import { LockIcon, ProjectThumb } from "./ProjectThumb";
@@ -44,6 +45,7 @@ export function LockedProjectView({ projectId }: { projectId: string }) {
   const t = useTranslations("plan");
   const locale = useLocale();
   const router = useRouter();
+  const { typeName } = useModuleText();
   const authReady = useAuthReady();
   const { userId, userTier } = useAuthStore();
   const { plan } = usePlanProjects(authReady && !!userId);
@@ -181,7 +183,7 @@ export function LockedProjectView({ projectId }: { projectId: string }) {
             </p>
             {summary.moduleTypes.length > 0 && (
               <p className="mt-1 text-xs text-brand-gray">
-                {summary.moduleTypes.map((m) => `${m.count} × ${m.type}`).join(" · ")}
+                {summary.moduleTypes.map((m) => `${m.count} × ${typeName(m.type)}`).join(" · ")}
               </p>
             )}
 
