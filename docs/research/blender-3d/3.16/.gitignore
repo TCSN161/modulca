@@ -1,0 +1,5 @@
+*.raw.glb
+*.blend1
+# compressed copies live in public/models/real/
+*.glb
+*.png

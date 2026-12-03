@@ -194,12 +194,12 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Standard",
         description: "Shower, vanity, mirror & toilet",
         tier: "free",
-        needsSolidWall: ["north", "west"],
+        needsSolidWall: ["east", "north", "west"],
         furniture: [
           { id: "shower", label: "Shower", x: 0.25, z: 0.25, width: 0.9, depth: 0.9, height: 2.1, color: "#D4E6F1" },
           { id: "vanity", label: "Vanity", x: 1.35, z: 0.25, width: 0.8, depth: 0.5, height: 0.85, color: "#E8E0D0" },
           { id: "mirror", label: "Mirror", x: 1.45, z: 0.25, width: 0.6, depth: 0.03, height: 0.8, color: "#B8D4E3", mountY: 1.05 },
-          { id: "toilet", label: "Toilet", x: 2.15, z: 1.0, width: 0.6, depth: 0.4, height: 0.4, color: "#F5F5F5", facing: "west" },
+          { id: "toilet", label: "Toilet", x: 2.15, z: 1.0, width: 0.6, depth: 0.4, height: 1.14, color: "#F5F5F5", facing: "west" },
         ],
       },
       {
@@ -213,7 +213,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
           { id: "shower", label: "Rain Shower", x: 1.95, z: 0.25, width: 0.8, depth: 0.9, height: 2.1, color: "#D4E6F1" },
           { id: "vanity", label: "Vanity", x: 0.25, z: 1.45, width: 0.5, depth: 1.0, height: 0.85, color: "#E8E0D0", facing: "east" },
           { id: "mirror", label: "Mirror", x: 0.25, z: 1.65, width: 0.03, depth: 0.6, height: 0.8, color: "#B8D4E3", facing: "east", mountY: 1.05 },
-          { id: "toilet", label: "Toilet", x: 2.15, z: 1.8, width: 0.6, depth: 0.4, height: 0.4, color: "#F5F5F5", facing: "west" },
+          { id: "toilet", label: "Toilet", x: 2.15, z: 1.8, width: 0.6, depth: 0.4, height: 1.14, color: "#F5F5F5", facing: "west" },
         ],
       },
       {
@@ -226,7 +226,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
           { id: "shower", label: "Roll-in Shower", x: 0.25, z: 0.25, width: 1.2, depth: 1.2, height: 0.05, color: "#D4E6F1" },
           { id: "vanity", label: "Low Vanity", x: 2.25, z: 0.25, width: 0.5, depth: 1.0, height: 0.7, color: "#E8E0D0", facing: "west" },
           { id: "mirror", label: "Mirror", x: 2.72, z: 0.45, width: 0.03, depth: 0.6, height: 0.8, color: "#B8D4E3", facing: "west", mountY: 0.95 },
-          { id: "toilet", label: "Raised Toilet", x: 2.15, z: 1.5, width: 0.6, depth: 0.4, height: 0.45, color: "#F5F5F5", facing: "west" },
+          { id: "toilet", label: "Raised Toilet", x: 2.15, z: 1.5, width: 0.6, depth: 0.4, height: 1.14, color: "#F5F5F5", facing: "west" },
           { id: "grab-bar", label: "Grab Bar", x: 2.7, z: 1.95, width: 0.05, depth: 0.6, height: 0.05, color: "#C0C0C0", facing: "west", mountY: 0.75 },
         ],
       },
@@ -394,7 +394,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
         needsSolidWall: ["east", "north", "west"],
         furniture: [
           { id: "wardrobe", label: "Hall Wardrobe", x: 0.25, z: 0.25, width: 0.6, depth: 1.4, height: 2.0, color: "#F0EDE5", facing: "east" },
-          { id: "mirror", label: "Mirror", x: 2.72, z: 0.85, width: 0.03, depth: 0.6, height: 1.2, color: "#C0C0C0", facing: "west", mountY: 0.75 },
+          { id: "mirror", label: "Hall Mirror", x: 2.72, z: 0.85, width: 0.03, depth: 0.6, height: 1.2, color: "#C0C0C0", facing: "west", mountY: 0.75 },
           { id: "bench", label: "Hall Bench", x: 2.3, z: 0.65, width: 0.45, depth: 1.0, height: 0.45, color: "#D4A76A", facing: "west" },
         ],
       },
