@@ -2,7 +2,7 @@
 
 **Ce e**: vederea de ansamblu asupra tuturor chat-urilor (1–10) și sesiunilor: ce face fiecare, în ce stare e, ce a livrat, ce urmează, de cine depinde.
 **Cine o ține la zi**: MAIN, după fiecare sesiune terminată și la închiderea de vineri.
-**Ultima actualizare**: 2026-11-30 (MAIN 1.06, W49)
+**Ultima actualizare**: 2026-12-05 (MAIN 1.06, închiderea W49)
 **Legat de**: [[MCA-DOC-CHAT-WORKFLOW-2026-11-22]] (cine ce deține) · [[MCA-DOC-CHAT-NAMING-2026-11-22]] (cum se numesc) · [[MCA-DOC-ROADMAP-ALL-CHATS-2026-11-23]] (ce urmează pe săptămâni) · [[MCA-DOC-ROADMAP-ALL-CHATS-2026-11-26]] (planul complet)
 
 Legendă: 🟢 lucrează acum · 🟡 așteaptă (pe cine scrie) · ✅ terminată (se poate arhiva) · 🔵 urmează (încă nepornită)
@@ -13,7 +13,7 @@ Legendă: 🟢 lucrează acum · 🟡 așteaptă (pe cine scrie) · ✅ terminat
 
 | Chat | Ultima sesiune | Stare | Următorul pas | Când |
 |---|---|---|---|---|
-| 1 MAIN | 1.06 (asta, W49) | 🟢 | retro noiembrie ✅ · test complet 2 · închiderea W49 · plan W50 | Vin 4 |
+| 1 MAIN | 1.07 (W50, de pornit luni 7 dec) | ⏳ | predare de la 1.06: `1.06-to-1.07-handover.md` · plan `MCA-DOC-WEEK-2026-W50-SCHEDULE.md` | Lun 7 |
 | 2 Neufert | 2.08 | ✅ F2, F3, capitol CATUC, consultant CATUC | 2.05 F4+F6 · 2.09 link-uri bibliotecă (ST28) | Lun 30 · Mar 1 |
 | 3 Engines | 3.07 | ✅ bake-off (klein implicit) + motoare de structură oprite până la credit | 3.08 PDF în RO (ST32, ST30, ST31, ST29) | Mar 1 |
 | 4 Billing | 4.04 | ✅ plăți sigure ST14–17, ST19 | 4.05 poartă de invitație + promo + plafon de cost | Joi 3 |
@@ -40,7 +40,8 @@ ModulCA
 │   ├── 1.03 Smoke-Test-Full-Platform (26 nov) ✅  test pe prod, 35 BUG-ST (89f4ac1)
 │   ├── 1.04 ST05-ST18-ST20-ST21 (27 nov) ✅  admin Bearer, /api/health pe module, hidratare, ghid login Google (5aed99c)
 │   ├── 1.05 Week-Wrap-W48-Plan-W49 (27–28 nov) ✅  închidere W48, plan W49, lot de noapte (W49 tras înainte)
-│   └── 1.06 MAIN_W49 (28 nov →) 🟢 ← AICI  verificare prod, /output WebGL (0312c47), viziune → privat, retro nov
+│   ├── 1.06 MAIN_W49 (28 nov → 5 dec) ✅  anexe în aplicație, Storage, recomandări + downgrade, Sentry server, test 2, închidere W49
+│   └── 1.07 MAIN_W50 (7 dec →) ⏳ ← URMĂTOAREA
 │
 ├── 2 Neufert — CATUC, consultant AI, text juridic
 │   ├── 2.01 (vechi) Expand Neufert AI KB (19 nov) ✅
