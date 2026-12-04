@@ -38,7 +38,7 @@ Not reused: `visualize/ModuleScene3D.tsx` stays as the single-room editor (drag 
 
 ## 3. Design
 
-**Place in the app (proposed):** in step Visualize, the viewer replaces the "All Modules" view. The toggle becomes "Edit room | 3D house". Rotate, layouts and furniture editing stay where they are.
+**Place in the app (decided by Costin, 4 Dec):** in step Visualize, the viewer replaces the "All Modules" view. The toggle becomes "Edit room | 3D house". Rotate, layouts and furniture editing stay where they are.
 
 **One `<Canvas>`.** Switching a view toggles groups and moves the camera; it does not remount WebGL (VisualizePage already notes that remounting or `display:none` loses the context).
 
@@ -155,7 +155,7 @@ Switcher buttons need `aria-pressed`; chips are keyboard reachable. NL wording s
 
 ## 9. Open questions for Costin
 
-1. **Place:** replace "All Modules" in Visualize (proposed), or a separate step/page? Should visitors of a shared project see it too?
+1. **Place:** ~~where?~~ decided 4 Dec: replaces "All Modules" in Visualize. Still open: should visitors of a shared project see it too?
 2. **Facade:** which default cladding (vertical timber, plaster, metal)? Should the user pick colour/material (needs a saved field, later phase)?
 3. **Frame:** are 45 × 100 mm at 625 mm, 200 mm floor and 160 mm roof joists fine for a schematic? Better numbers in your ArchiCAD models?
 4. **Shared sides:** two full module frames side by side (volumetric transport) or one open span with a beam?
