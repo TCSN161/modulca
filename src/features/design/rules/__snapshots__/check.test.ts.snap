@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`41 presets (24 rooms + 11 annex 5.12 + 6 small-space 5.16) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`43 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "bathroom/accessible": [],
   "bathroom/spa": [
@@ -61,6 +61,7 @@ exports[`41 presets (24 rooms + 11 annex 5.12 + 6 small-space 5.16) against the 
     "GEN-13 block [fridge] backed onto a window on side 0, not a solid wall",
   ],
   "living/dining": [],
+  "living/dining-nook": [],
   "living/lounge": [
     "GEN-07 block [tv] top 155 cm within 40 cm of the window on side 3",
     "GEN-13 block [tv] backed onto a window on side 3, not a solid wall",
@@ -68,6 +69,10 @@ exports[`41 presets (24 rooms + 11 annex 5.12 + 6 small-space 5.16) against the 
   "living/media": [
     "GEN-07 block [screen] top 180 cm within 40 cm of the window on side 3",
     "GEN-13 block [screen] backed onto a window on side 3, not a solid wall",
+  ],
+  "living/window-seat": [
+    "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
+    "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
   ],
   "office/dual": [
     "GEN-07 warn [chair2] top 100 cm within 40 cm of the window on side 1",

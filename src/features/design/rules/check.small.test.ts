@@ -21,8 +21,8 @@ const cases = SMALL_SPACE_LAYOUTS.flatMap((r) =>
 const near = (a: number, b: number) => Math.abs(a - b) <= 0.05 * b;
 
 describe("5.16 small-space presets (R8)", () => {
-  it("6 presets, all reachable through getPresetsForType", () => {
-    expect(cases).toHaveLength(6);
+  it("8 presets, all reachable through getPresetsForType", () => {
+    expect(cases).toHaveLength(8);
     for (const c of cases) expect(getPresetsForType(c.type).some((p) => p.id === c.preset.id)).toBe(true);
   });
 

@@ -170,4 +170,49 @@ export const SMALL_SPACE_LAYOUTS: RoomLayouts[] = [
       },
     ],
   },
+  {
+    moduleType: "living",
+    presets: [
+      {
+        // R8 P5 (PT-12 window seat, PT-18 shelf on the solid wall)
+        id: "window-seat",
+        label: "Reading Room",
+        description: "Window seat along the north window, armchair, side table, bookshelf",
+        name: { ro: "Cameră de lectură cu banchetă la fereastră", en: "Reading room with window seat", nl: "Leeskamer met vensterbank" },
+        about: {
+          ro: "Banchetă cu ladă sub fereastra de nord, fotoliu, măsuță, bibliotecă pe peretele plin",
+          en: "Storage window seat under the north window, armchair, side table, bookshelf on the solid wall",
+          nl: "Vensterbank met opbergruimte onder het noordraam, fauteuil, bijzettafel, boekenkast aan de dichte muur",
+        },
+        tier: "free",
+        needsSolidWall: ["east"],
+        furniture: [
+          { id: "seat", label: "Window Seat", x: 0.25, z: 0.25, width: 2.5, depth: 0.6, height: 0.45, color: "#C4A882" },
+          { id: "armchair", label: "Armchair", x: 0.25, z: 1.05, width: 0.75, depth: 0.75, height: 0.8, color: "#6B8E6B", facing: "east" },
+          { id: "side-table", label: "Side Table", x: 0.25, z: 1.85, width: 0.45, depth: 0.45, height: 0.5, color: "#C4A882" },
+          { id: "bookshelf", label: "Bookshelf", x: 2.4, z: 1.0, width: 0.35, depth: 1.0, height: 1.8, color: "#F0EDE5", facing: "west" },
+        ],
+      },
+      {
+        // PT-13 built-in dining booth (bench on the wall needs no pull-out space)
+        id: "dining-nook",
+        label: "Dining Nook",
+        description: "Storage bench along the west window, table for four, two chairs, low sideboard",
+        name: { ro: "Colț de masă cu banchetă", en: "Dining nook with bench", nl: "Eethoek met bank" },
+        about: {
+          ro: "Banchetă cu ladă de 180 pe perete, masă 120 × 75 pentru patru, două scaune, comodă joasă",
+          en: "180 storage bench on the wall, 120 × 75 table for four, two chairs, low sideboard",
+          nl: "Bergbank van 180 tegen de muur, tafel 120 × 75 voor vier, twee stoelen, laag dressoir",
+        },
+        tier: "free",
+        furniture: [
+          { id: "bench", label: "Storage Bench", x: 0.25, z: 0.35, width: 0.45, depth: 1.8, height: 0.45, color: "#C4A882", facing: "east" },
+          { id: "table", label: "Dining Table", x: 0.8, z: 0.65, width: 0.75, depth: 1.2, height: 0.75, color: "#8B7355", facing: "east" },
+          { id: "chair-1", label: "Chair", x: 1.65, z: 0.8, width: 0.41, depth: 0.41, height: 0.82, color: "#555555", facing: "west" },
+          { id: "chair-2", label: "Chair", x: 1.65, z: 1.29, width: 0.41, depth: 0.41, height: 0.82, color: "#555555", facing: "west" },
+          { id: "sideboard", label: "Sideboard", x: 1.75, z: 0.25, width: 0.8, depth: 0.4, height: 0.8, color: "#A0926B" },
+        ],
+      },
+    ],
+  },
 ];
