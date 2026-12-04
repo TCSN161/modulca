@@ -1,5 +1,40 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+# 5.16 — small-space presets from R8 (written by 5.16, 2026-12-04)
+
+**Done** (5749a37, 39c78e4, 8ba1a6a + docs). 8 new one-module presets in `features/design/smallSpaceLayouts.ts`, appended by `layouts.ts` to the room type of the same name (43 presets in total). Picker shows the new RO / EN / NL `name` / `about` (`presetText`, `ConfigPanel.tsx`); older presets stay English.
+
+| Room type | id | RO name | R8 | needsSolidWall |
+|---|---|---|---|---|
+| bedroom | `alcove-guest` | Cameră de oaspeți cu pat în nișă | P1, PT-02/03/09 | east, south |
+| bedroom | `bunk` | Cameră cu pat supraetajat | P4, PT-04/11 | east, north |
+| bedroom | `twin-guest` | Cameră de oaspeți cu două paturi | PT-21 (new) | south |
+| garden-office | `desk-daybed` | Birou de grădină cu pat de oaspeți | P2, PT-10/18 | north |
+| garden-office | `writer` | Colțul scriitorului | P3 | north |
+| garden-office | `yoga` | Studio de yoga / mișcare | P6 | north |
+| living | `window-seat` | Cameră de lectură cu banchetă la fereastră | P5, PT-12/18 | east |
+| living | `dining-nook` | Colț de masă cu banchetă | PT-13 (new) | — |
+
+- **Rules:** `rules/check.small.test.ts` runs every rule with the standalone walls + the preset's solid sides: 0 block, 0 warn, 0 tips. No rule changed. `needsSolidWall.test` agrees with the derived sides. Snapshot (all-window standalone walls) only adds the GEN-07/13 lines those sides explain.
+- **Changed against R8 to pass:** P1 single 90 instead of double 140 (a 140 bed facing a centred door in one module is always ≤ 110 cm from the door wall → GEN-04 warn, same as `bedroom/rest`). P2 desk 120 not 160 (160 left 65 cm for the chair, OFF-02) and desk/shelf moved 40 cm off the west window. P3 bookshelf → wall shelf over the desk (east/west are windows in a garden office, GEN-07). P4 bunk 40 cm off the west window, head on the solid east wall (a tall item needs a wall behind it, GEN-13). P6 mirror on the north solid wall; mats 24 cm apart.
+- **Safety (B0/R8):** no sleeping loft (PT-06 needs 294 cm). Bunk upper mattress ~150, guard to 175: ≥ 90 cm above even at 240 clear. Bedroom / living have no low variant; garden office is `lowModuleOk: false`.
+- **Left out:** R8 P7–P10 (sauna + rest room, guest studio with wet core, summer kitchen with big table, office suite with WC) need presets spanning 2 modules, internal walls and the 550 × 250 frame → **A2** (multi-module data model). P11 tiny house and P12 fold-away studio (two-state items) → after A2 / two-state data.
+- Gates: tsc 0; `npm run test:run` 1171/1171 (before the commit split; design folder 601/601 after); `next build` ok.
+- Browser (demo mode, local dev with Supabase env empty, data removed after, server stopped): `docs/research/rules/5.16-alcove-guest-ro.jpg`, `5.16-bunk-ro.jpg`, `5.16-writer-garden-office-ro.jpg`, `5.16-reading-room-living-ro.jpg` — "Nicio problemă găsită" with the real walls, RO names in the picker, no console errors. Not checked on prod or mobile width.
+
+**For Chat 3 — models still missing** (now placeholders in `furniturePlaceholders.ts`, sizes there; R8 §4.1 order):
+1. Storage bench, parametric 100–180 × 45 × 45 (bunk, writer, yoga, dining nook).
+2. Bunk bed 2 × 90 × 200, upper mattress ~150, ladder + guard to 175.
+3. Headboard shelf 30 × 90 × 90; fold-down table 70 × 60 open (two states later).
+4. Window seat with storage 250 × 60 × 45.
+5. Wall shelf 120 / 160 × 25 × 30 (hung at 140).
+6. Armchair 75 × 75 × 80; Side Table 45 × 45 × 50; Sideboard 80 × 40 × 80 (old kit path today).
+- Already real (no work): Single Bed 80/90, Wardrobe 80, Nightstand 40, Chair, Dining Table 120 × 75, desks 120/160, Office Chair, Drawer Unit, Bookshelf 100, Yoga Mat, Mirror 60, Coat Rack primitive.
+
+**Open**
+- Other screens still show `preset.label` (English): Review tab line in ConfigPanel uses the new name, but Render / Walkthrough / presentation slides do not.
+- Raised bed on drawers (PT-01) and a double alcove wait for an off-centre door option (`doorSide` only picks the wall today).
+
 # 5.15 — plan-limit messages in the editor, /terms referral draft (written by 5.15, 2026-12-04)
 
 **Done**
