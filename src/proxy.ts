@@ -31,6 +31,7 @@ const PUBLIC_PATHS = [
   "/faq",
   "/press",
   "/gallery",
+  "/cookies",
 ];
 
 const PUBLIC_PREFIXES = [
@@ -41,6 +42,7 @@ const PUBLIC_PREFIXES = [
   "/library/",       // Knowledge library articles are public
   "/portfolio/",     // Portfolio sub-pages are public
   "/gallery/",       // Gallery sub-pages (hall-of-fame, etc.)
+  "/uses/",          // Public use pages (/uses/[slug])
   "/g/",             // Individual render landing pages (QR watermark targets)
   "/_next/",         // Next.js internals
   "/models/",        // Static 3D models
