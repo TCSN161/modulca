@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 
 const NAV_ITEMS = [
   {
-    label: "Explore",
+    key: "home" as const,
     href: "/",
     icon: (active: boolean) => (
       <svg className={cn("w-5 h-5", active ? "text-brand-olive-700" : "text-brand-gray")} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2 : 1.5}>
@@ -16,7 +17,7 @@ const NAV_ITEMS = [
     matchPaths: ["/"],
   },
   {
-    label: "Dashboard",
+    key: "dashboard" as const,
     href: "/dashboard",
     icon: (active: boolean) => (
       <svg className={cn("w-5 h-5", active ? "text-brand-olive-700" : "text-brand-gray")} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2 : 1.5}>
@@ -26,7 +27,7 @@ const NAV_ITEMS = [
     matchPaths: ["/dashboard"],
   },
   {
-    label: "Design",
+    key: "design" as const,
     href: "/project/new",
     icon: (active: boolean) => (
       <svg className={cn("w-5 h-5", active ? "text-brand-olive-700" : "text-brand-gray")} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2 : 1.5}>
@@ -37,7 +38,7 @@ const NAV_ITEMS = [
     isMain: true,
   },
   {
-    label: "Library",
+    key: "library" as const,
     href: "/library",
     icon: (active: boolean) => (
       <svg className={cn("w-5 h-5", active ? "text-brand-olive-700" : "text-brand-gray")} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2 : 1.5}>
@@ -47,7 +48,7 @@ const NAV_ITEMS = [
     matchPaths: ["/library"],
   },
   {
-    label: "AI",
+    key: "ai" as const,
     href: "/project/demo/consultant",
     icon: (active: boolean) => (
       <svg className={cn("w-5 h-5", active ? "text-brand-olive-700" : "text-brand-gray")} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2 : 1.5}>
@@ -60,6 +61,7 @@ const NAV_ITEMS = [
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
+  const t = useTranslations("nav.bottom");
 
   const isActive = (item: typeof NAV_ITEMS[0]) => {
     if (item.href === "/" && pathname === "/") return true;
@@ -73,7 +75,7 @@ export default function MobileBottomNav() {
           const active = isActive(item);
           return (
             <Link
-              key={item.label}
+              key={item.key}
               href={item.href}
               className={cn(
                 "flex flex-col items-center justify-center gap-0.5 min-w-[60px] py-1 transition-colors",
@@ -100,7 +102,7 @@ export default function MobileBottomNav() {
                 !item.isMain && active ? "text-brand-olive-700" : "",
                 !item.isMain && !active ? "text-brand-gray" : "",
               )}>
-                {item.label}
+                {t(item.key)}
               </span>
             </Link>
           );

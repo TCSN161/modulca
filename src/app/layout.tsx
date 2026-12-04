@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | ModulCA",
   },
   description:
-    "AI-powered modular construction platform. Place 3×3m modules on your land, visualize in 3D, get AI renders, technical drawings, cost estimates, and connect with certified builders.",
+    "AI-powered modular construction platform. Place 3×3m modules on your land, visualize in 3D, get AI renders, indicative drawings and cost estimates.",
   keywords: [
     "modular construction",
     "modular home",

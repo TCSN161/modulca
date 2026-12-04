@@ -24,7 +24,7 @@
     "home": "Home",
     "pricing": "Pricing",
     "library": "Library",
-    "portfolio": "Portfolio",
+    "portfolio": "Concepts",
     "blog": "Blog",
     "faq": "FAQ",
     "dashboard": "Dashboard",
@@ -35,11 +35,18 @@
     "howItWorks": "How It Works",
     "forBuilders": "For Builders",
     "toggleMenu": "Toggle menu",
-    "startDesigning": "Start Designing — Free"
+    "startDesigning": "Start Designing — Free",
+    "bottom": {
+      "home": "Home",
+      "dashboard": "Dashboard",
+      "design": "Design",
+      "library": "Library",
+      "ai": "AI"
+    }
   },
   "footer": {
     "beta": "ModulCA Beta",
-    "tagline": "AI-powered modular home design",
+    "tagline": "Design tool for timber modules and homes",
     "companyInfo": "A product of MCA SRL, Romania",
     "legal": {
       "title": "Legal",
@@ -53,7 +60,7 @@
       "features": "Features",
       "pricing": "Pricing",
       "library": "Knowledge Library",
-      "portfolio": "Portfolio",
+      "portfolio": "Concepts",
       "blog": "Blog"
     },
     "company": {
@@ -66,113 +73,6 @@
     "network": "Part of the Archicore network",
     "allRights": "All rights reserved",
     "madeIn": "Made in Romania"
-  },
-  "home": {
-    "hero": {
-      "title": "Design Your Modular Home in Minutes",
-      "versionBadge": "Version 1.0 Live",
-      "titlePart1": "Design Your",
-      "titleAccent": "Modular Home",
-      "titlePart2": "in Minutes",
-      "subtitle": "The first end-to-end platform for modular wooden homes in Romania and the Netherlands. Design with our 3×3m module system, get AI renders, technical drawings, and cost estimates — then connect with certified builders.",
-      "ctaPrimary": "Start Designing — Free",
-      "ctaQuiz": "Take the Style Quiz",
-      "ctaHowItWorks": "See How It Works",
-      "ctaSecondary": "Watch 2-min demo"
-    },
-    "stats": {
-      "aiEngines": "AI ENGINES",
-      "articles": "KNOWLEDGE ARTICLES",
-      "gdpr": "EU-HOSTED • GDPR",
-      "days": "DAYS TO MOVE-IN"
-    },
-    "trust": {
-      "heading": "Built for the European market",
-      "romania": "Romanian permits (DTAC, C.U.)",
-      "netherlands": "Dutch Omgevingswet / BBL",
-      "eurocode": "Eurocode structural standards",
-      "euHosted": "EU-hosted infrastructure"
-    },
-    "features": {
-      "label": "Platform Core",
-      "title": "The Architect's Toolkit",
-      "subtitle": "Advanced simulation meets intuitive spatial planning for the modern builder.",
-      "land": {
-        "title": "Interactive Land Designer",
-        "description": "Import topographic data and simulate sun paths to optimize your home's placement."
-      },
-      "modular": {
-        "title": "Modular Layout System",
-        "description": "Drag and drop 3x3m modules. Smart-connect technology ensures structural feasibility."
-      },
-      "visualization": {
-        "title": "Real-time Visualization",
-        "description": "Experience your design in photorealistic 3D rendering as you build, in any lighting condition."
-      }
-    },
-    "howItWorks": {
-      "title": "From Blueprint to Reality",
-      "subtitle": "A streamlined three-step journey to your perfect modular dwelling.",
-      "step1": {
-        "title": "Choose Your Land",
-        "description": "Upload coordinates or select from our verified eco-partnerships globally."
-      },
-      "step2": {
-        "title": "Design & Visualize",
-        "description": "Utilize our module catalog to craft layouts that breathe with the environment."
-      },
-      "step3": {
-        "title": "Build & Connect",
-        "description": "We handle manufacturing and local assembly in under 90 days from approval."
-      },
-      "tryFlow": "Try the Full 13-Step Flow"
-    },
-    "pricingTeaser": {
-      "label": "Plans",
-      "title": "Simple, Transparent Pricing",
-      "subtitle": "Start free, upgrade when you need more. No hidden fees.",
-      "betaPromo": "Beta Promo — Sign up free and get",
-      "betaPromoBold": "3 months of Premium access",
-      "betaPromoEnd": "included."
-    },
-    "finalCta": {
-      "heading": "Ready to evolve your living space?",
-      "launch": "Launch Designer",
-      "schedule": "Schedule Consultation"
-    },
-    "forBuilders": {
-      "label": "Partners",
-      "title": "For Builders & Architects",
-      "description": "Join our network of certified modular builders. Receive qualified leads, manage client projects, and grow your business with our professional tools.",
-      "features": {
-        "dashboard": "Client project dashboard",
-        "whiteLabel": "White-label presentations",
-        "export": "Technical drawing export (DWG)",
-        "permits": "Building permit management",
-        "team": "Team collaboration tools",
-        "support": "Priority support channel"
-      },
-      "seeDemo": "See a Demo Project",
-      "applyBuilder": "Apply as Builder"
-    },
-    "benefits": {
-      "title": "Why ModulCA",
-      "fast": {
-        "title": "Fast",
-        "description": "From blank canvas to permit-ready design in under 1 hour."
-      },
-      "ai": {
-        "title": "AI-powered",
-        "description": "15 AI render engines, Neufert-based consultant, intelligent suggestions."
-      },
-      "compliant": {
-        "title": "EU-compliant",
-        "description": "Built-in regulatory checks for Romania, Netherlands, Germany, France, Belgium."
-      }
-    },
-    "cta": {
-      "final": "Start your modular home design today — 3 months Premium free during beta."
-    }
   },
   "legal": {
     "common": {
@@ -195,15 +95,33 @@
         "duration": "Duration"
       },
       "sections": {
-        "whatAre": { "title": "1. What Are Cookies?" },
-        "choices": { "title": "2. Your Choices" },
-        "essential": { "title": "3. Essential Cookies (Always Active)" },
-        "analytics": { "title": "4. Analytics Cookies (Opt-In)" },
-        "cookieless": { "title": "5. Cookieless Analytics (Always On, No PII)" },
-        "localStorage": { "title": "6. localStorage (Technical, Not Cookies)" },
-        "thirdParty": { "title": "7. Third-Party Processors" },
-        "dnt": { "title": "8. Do Not Track (DNT)" },
-        "questions": { "title": "9. Questions or Concerns" }
+        "whatAre": {
+          "title": "1. What Are Cookies?"
+        },
+        "choices": {
+          "title": "2. Your Choices"
+        },
+        "essential": {
+          "title": "3. Essential Cookies (Always Active)"
+        },
+        "analytics": {
+          "title": "4. Analytics Cookies (Opt-In)"
+        },
+        "cookieless": {
+          "title": "5. Cookieless Analytics (Always On, No PII)"
+        },
+        "localStorage": {
+          "title": "6. localStorage (Technical, Not Cookies)"
+        },
+        "thirdParty": {
+          "title": "7. Third-Party Processors"
+        },
+        "dnt": {
+          "title": "8. Do Not Track (DNT)"
+        },
+        "questions": {
+          "title": "9. Questions or Concerns"
+        }
       }
     },
     "privacy": {
@@ -211,17 +129,39 @@
       "metaDescription": "ModulCA privacy policy — how we collect, use, and protect your data.",
       "title": "Privacy Policy",
       "sections": {
-        "controller": { "title": "1. Who We Are (Data Controller)" },
-        "dataCollected": { "title": "2. Data We Collect" },
-        "dataUse": { "title": "3. How We Use Your Data" },
-        "legalBasis": { "title": "4. Legal Basis (GDPR)" },
-        "processors": { "title": "5. Third-Party Services (Processors)" },
-        "cookies": { "title": "6. Cookies" },
-        "retention": { "title": "7. Data Retention" },
-        "rights": { "title": "8. Your Rights (GDPR)" },
-        "security": { "title": "9. Data Security" },
-        "children": { "title": "10. Children" },
-        "changes": { "title": "11. Changes to This Policy" }
+        "controller": {
+          "title": "1. Who We Are (Data Controller)"
+        },
+        "dataCollected": {
+          "title": "2. Data We Collect"
+        },
+        "dataUse": {
+          "title": "3. How We Use Your Data"
+        },
+        "legalBasis": {
+          "title": "4. Legal Basis (GDPR)"
+        },
+        "processors": {
+          "title": "5. Third-Party Services (Processors)"
+        },
+        "cookies": {
+          "title": "6. Cookies"
+        },
+        "retention": {
+          "title": "7. Data Retention"
+        },
+        "rights": {
+          "title": "8. Your Rights (GDPR)"
+        },
+        "security": {
+          "title": "9. Data Security"
+        },
+        "children": {
+          "title": "10. Children"
+        },
+        "changes": {
+          "title": "11. Changes to This Policy"
+        }
       }
     },
     "terms": {
@@ -229,19 +169,45 @@
       "metaDescription": "ModulCA terms of service — rules and conditions for using the platform.",
       "title": "Terms of Service",
       "sections": {
-        "provider": { "title": "0. Provider Information" },
-        "acceptance": { "title": "1. Acceptance of Terms" },
-        "description": { "title": "2. Description of Service" },
-        "accounts": { "title": "3. User Accounts" },
-        "billing": { "title": "4. Subscription Plans & Billing" },
-        "betaBonus": { "title": "5. Beta Bonus" },
-        "content": { "title": "6. Your Content" },
-        "ai": { "title": "7. AI-Generated Content" },
-        "acceptableUse": { "title": "8. Acceptable Use" },
-        "liability": { "title": "9. Limitation of Liability" },
-        "termination": { "title": "10. Termination" },
-        "law": { "title": "11. Governing Law" },
-        "contact": { "title": "12. Contact" }
+        "provider": {
+          "title": "0. Provider Information"
+        },
+        "acceptance": {
+          "title": "1. Acceptance of Terms"
+        },
+        "description": {
+          "title": "2. Description of Service"
+        },
+        "accounts": {
+          "title": "3. User Accounts"
+        },
+        "billing": {
+          "title": "4. Subscription Plans & Billing"
+        },
+        "betaBonus": {
+          "title": "5. Beta Bonus"
+        },
+        "content": {
+          "title": "6. Your Content"
+        },
+        "ai": {
+          "title": "7. AI-Generated Content"
+        },
+        "acceptableUse": {
+          "title": "8. Acceptable Use"
+        },
+        "liability": {
+          "title": "9. Limitation of Liability"
+        },
+        "termination": {
+          "title": "10. Termination"
+        },
+        "law": {
+          "title": "11. Governing Law"
+        },
+        "contact": {
+          "title": "12. Contact"
+        }
       }
     }
   },
@@ -551,11 +517,11 @@
         "title": "Platform & How it works",
         "q1": {
           "question": "What is ModulCA?",
-          "answer": "ModulCA is an AI-powered platform for designing modular wooden homes. You place 3×3m modules on your land, configure rooms and finishes, and receive 3D visualizations, AI renders, technical drawings, cost estimates, and connections to certified builders."
+          "answer": "ModulCA is a design platform for modular timber buildings. You place 3×3 m modules on your land, configure rooms and finishes and get 3D views, AI renders, indicative drawings and a cost estimate."
         },
         "q2": {
           "question": "Who is ModulCA for?",
-          "answer": "Anyone considering a modular or prefabricated home — primarily homeowners in Romania and the Netherlands, architects evaluating modular for client projects, and builders looking for a pipeline of pre-designed projects."
+          "answer": "People considering an annex, an extension or a modular home, architects weighing it for clients, and builders who want projects that are already thought through."
         },
         "q3": {
           "question": "Do I need architectural training?",
@@ -578,7 +544,7 @@
         },
         "q3": {
           "question": "What's the structural system?",
-          "answer": "CLT (cross-laminated timber), timber frame, or SIP panels depending on the builder. Foundations use screw piles (76–114mm shaft, 1.5–3m depth) so the house is removable and leaves minimal ground disturbance."
+          "answer": "The system is meant for timber (timber frame or other wood-based solutions). The producer and an engineer decide the final structure and foundation for your site. We have not verified them yet."
         },
         "q4": {
           "question": "Can I have multiple floors?",
@@ -589,15 +555,15 @@
         "title": "Pricing & subscriptions",
         "q1": {
           "question": "How much does ModulCA cost?",
-          "answer": "Free tier (Explorer) is always free — design 1 project, 2 modules, basic visualization. Premium is €19.99/month (€199/year) for unlimited projects + AI renders. Architect is €49.99/month for pro tools (DWG/PDF export, white-label, vector knowledge base). Constructor is €149.90/month for builders (lead marketplace, team accounts)."
+          "answer": "The Explorer plan is free: up to 2 projects with at most 6 modules each. Premium is €19.99/month, Architect €49.99/month, Constructor €149.90/month. See the plans page for details."
         },
         "q2": {
-          "question": "What does the modular house itself cost?",
-          "answer": "Typical turnkey cost in Romania is €1,000–2,000/m² depending on finish level. A 4-module house (~28m² usable) lands around €35–60k turnkey, foundation + transport included. Your ModulCA estimate is itemized — modules, foundation, transport, MEP, finishes, permits."
+          "question": "What does the building itself cost?",
+          "answer": "The platform gives an indicative estimate from your configuration, not a quote. The final price depends on the producer, finishes, foundation, transport, connections, paperwork and VAT."
         },
         "q3": {
           "question": "Is there a free trial or beta discount?",
-          "answer": "During the Beta period (launching May 1, 2026), all registered users get 3 months of Premium features free. Beyond that, Explorer tier stays free forever with 1 project + 2 modules."
+          "answer": "During the beta, new free accounts get 3 months of Premium features. After that the Explorer plan stays free."
         },
         "q4": {
           "question": "Can I cancel anytime?",
@@ -608,7 +574,7 @@
         "title": "Building permits & regulations",
         "q1": {
           "question": "Can I actually build a house I design in ModulCA?",
-          "answer": "Yes. ModulCA generates the drawings your architect needs for a building permit application (DTAC in Romania, Omgevingsvergunning in Netherlands). A certified architect signs the project, and you submit to the local municipality. Our certified partner architects can handle the submission for you."
+          "answer": "Possibly, if your land and local rules allow it. The platform produces indicative material; the permit project must be drawn up and signed by an architect licensed in the country where you build, chosen by you."
         },
         "q2": {
           "question": "How does the Romanian building permit process work?",
@@ -620,22 +586,22 @@
         },
         "q4": {
           "question": "Does ModulCA handle the permit paperwork?",
-          "answer": "Not directly — permit submission must be signed by a licensed architect or engineer in the country of construction. We connect you with certified partner architects in Romania and the Netherlands (in Architect and Constructor tiers), and we generate the drawings they need."
+          "answer": "No. A licensed architect or engineer files it with you. The platform does not guarantee approval."
         }
       },
       "timeline": {
         "title": "Timeline & construction",
         "q1": {
           "question": "How long does the whole process take?",
-          "answer": "Design in ModulCA: a few hours to a few days (depending on revisions). Permit process: 4–12 weeks in Romania, 8–26 weeks in Netherlands. Factory build: 6–10 weeks. On-site assembly: 2–5 days. Total: 3–8 months from signup to moving in."
+          "answer": "Design takes as long as you like. Paperwork depends on the legal route and the municipality, production and assembly on the producer. We do not promise a total time."
         },
         "q2": {
           "question": "Can the house be moved later?",
-          "answer": "Yes — screw-pile foundations can be unscrewed and modules are bolted together (not glued or welded). Disassembly and relocation takes 2–4 days with a qualified team. This is a key reason for using ModulCA if you're on leased land or plan to move."
+          "answer": "A modular system can be designed to be dismantled, but that depends on foundation, joints and producer. Have it written in the quote and check the rules for the new location."
         },
         "q3": {
           "question": "How well-insulated are the modules?",
-          "answer": "ModulCA modules meet near-passive-house thermal performance — exterior wall U-value around 0.18 W/m²K (passive house is ≤0.15). Heating demand typically 15–25 kWh/m²·year. Builders can spec full passive standard on request."
+          "answer": "It depends on the wall, floor and roof build-up chosen with the producer. Ask for the U-value of each in writing. We have no verified values for a built product yet."
         }
       },
       "ai": {
@@ -1493,5 +1459,280 @@
     "termsLink": "Terms and conditions",
     "unavailable": "The referral programme is not available right now.",
     "loading": "Loading…"
+  },
+  "showcase": {
+    "meta": {
+      "title": "ModulCA — An extra room in your garden",
+      "description": "3×3 m timber modules: pick a use, see the plan, learn which Romanian legal route may apply and start designing on the platform."
+    },
+    "nav": {
+      "uses": "Uses",
+      "sizes": "Sizes",
+      "how": "How it works",
+      "faq": "Questions",
+      "plans": "Plans",
+      "start": "Start"
+    },
+    "hero": {
+      "title": "An extra room, in your garden",
+      "subtitle": "See what you may be allowed to build, how it can look and what goes into the price, before you call a producer.",
+      "ctaUses": "Choose a use",
+      "ctaLand": "Start from your land"
+    },
+    "concept": {
+      "badge": "Concept render",
+      "alt": "Concept render: {name}",
+      "caption": "Concept render, not a built project. It shows the standard height (about 3.0 m total); finishes, furniture and landscaping are indicative."
+    },
+    "plan": {
+      "alt": "Schematic plan: {name}",
+      "caption": "Schematic top view, entrance at the bottom. Not a construction drawing."
+    },
+    "size": {
+      "short": "{width} × {depth} m · {area} m²"
+    },
+    "usesSection": {
+      "title": "What do you want the space for?",
+      "subtitle": "Each option has dimensions, a plan and a note on permits. The images are concepts, not completed work.",
+      "more": "More uses"
+    },
+    "route": {
+      "possible": {
+        "chip": "May need no permit, with conditions",
+        "text": "In Romania, a light annex of this kind may count as work without formalities (CATUC art. 299 (2) c)) only if all conditions are met: rural area, next to a single-family house, at most 20 m² in total, 2.5 m high, no foundation, demountable, timber or metal structure, local rules respected. Otherwise it needs a notification or a permit."
+      },
+      "unclear": {
+        "chip": "Route unclear, check first",
+        "text": "The law does not clearly name this kind of annex. In rural areas it might fall under no formalities or a notification, but we cannot confirm it. In towns it usually needs a permit. Ask the town hall through the urbanism certificate."
+      },
+      "veryUnclear": {
+        "chip": "Very uncertain without a permit",
+        "text": "A space you spend long hours in (work, sport, hobby) may not count as an annex at all. Do not rely on the no-formalities route: you will most likely need a notification or a permit. The urbanism certificate decides."
+      },
+      "permit": {
+        "chip": "Usually needs a permit",
+        "text": "Sleeping space counts as living use. It usually needs a building permit, with an urbanism certificate, a project and approvals."
+      },
+      "height": "The no-formalities route requires a height of 2.5 m. The low module has only about 1.90 m clear inside.",
+      "disclaimer": "Indicative information for Romania, not yet reviewed by an architect. It is not legal advice and no approval is promised. Other countries have other rules."
+    },
+    "sizes": {
+      "title": "Models built from 3 × 3 m modules",
+      "subtitle": "Start with one module and combine. Dimensions are exterior; one module leaves about 2.5 × 2.5 m inside.",
+      "m1": "One-person office, sauna, storage.",
+      "m2": "A room with a terrace or a bathroom. Stays under 20 m².",
+      "m4": "Several functions under one roof. Over 20 m², so a different permit route.",
+      "note": "Standard height is about 3.0 m in total; a low variant of at most 2.5 m also exists. These are design dimensions, not yet checked by an engineer."
+    },
+    "steps": {
+      "title": "Choose, build, deliver, move in",
+      "subtitle": "ModulCA is the design platform. Production and assembly are done by a producer you choose; we have no announced partner producers yet.",
+      "choose": {
+        "title": "Choose",
+        "who": "On the platform",
+        "text": "Use, land, plan and finishes. See the space in 3D."
+      },
+      "produce": {
+        "title": "It gets built",
+        "who": "By a producer",
+        "text": "After you accept a quote and the paperwork is in order. The producer sets the lead time."
+      },
+      "deliver": {
+        "title": "It gets delivered",
+        "who": "Producer and transport",
+        "text": "Check access early: road width, gate, space for a crane."
+      },
+      "move": {
+        "title": "You move in",
+        "who": "You",
+        "text": "After assembly, utility connections and handover."
+      }
+    },
+    "price": {
+      "title": "What goes into the price",
+      "subtitle": "The module price is not the total price. Ask every quote to state each item below as included, excluded or paid separately.",
+      "modules": {
+        "title": "Modules and finishes",
+        "text": "Structure, insulation, windows, interior. Depends on the level chosen."
+      },
+      "foundation": {
+        "title": "Foundation",
+        "text": "Piles, slabs or another solution, depending on the soil."
+      },
+      "transport": {
+        "title": "Transport and assembly",
+        "text": "Distance, site access and the crane."
+      },
+      "utilities": {
+        "title": "Utility connections",
+        "text": "Electricity, water, sewage, heating."
+      },
+      "permits": {
+        "title": "Paperwork and design",
+        "text": "Urbanism certificate, architect, approvals and fees."
+      },
+      "vat": {
+        "title": "VAT",
+        "text": "Ask whether the amount includes it, and at what rate."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "all": "All questions →",
+      "permit": {
+        "q": "Do I need a permit?",
+        "a": "It depends on the land, size, height, foundation and use. In Romania some light rural annexes need no formalities, others need a notification or a permit. The platform helps you see the likely route; the urbanism certificate decides."
+      },
+      "foundation": {
+        "q": "What foundation do I need?",
+        "a": "It depends on soil, slope and weight and is decided by a specialist. Note: the no-formalities route requires an annex without a foundation that can be dismantled."
+      },
+      "time": {
+        "q": "How long does it take?",
+        "a": "We do not promise a date. You design at your own pace; paperwork depends on the legal route and the town hall; the producer states production and assembly time in the quote."
+      },
+      "price": {
+        "q": "What does it cost?",
+        "a": "The platform computes an indicative estimate from your configuration. It is not a quote. The producer gives the final price after the site and finishes are known. Platform plans are separate from construction cost."
+      },
+      "included": {
+        "q": "What is included?",
+        "a": "It differs between producers. Ask for a list of included, excluded and separately paid items: foundation, transport, crane, connections, paperwork, VAT."
+      },
+      "built": {
+        "q": "Have you built these models?",
+        "a": "No. ModulCA has no built projects yet. The images are concept renders made from our modules and plans."
+      }
+    },
+    "contact": {
+      "title": "Tell us what you want in your garden",
+      "text": "Send us the use, the town and the size you have in mind. A photo of the spot helps.",
+      "email": "Email us",
+      "subjectGeneral": "Question about a garden module",
+      "subjectUse": "Question: {name}"
+    },
+    "builders": {
+      "title": "Do you build or design modules?",
+      "text": "See a demo project and the platform plans for professionals.",
+      "demo": "View a demo project",
+      "plans": "Platform plans"
+    },
+    "detail": {
+      "back": "All uses",
+      "modules": "Modules",
+      "exterior": "Exterior",
+      "area": "Footprint",
+      "height": "Height",
+      "heightValue": "~3.0 m / ≤ 2.5 m",
+      "start": "Start a project with these modules",
+      "startNote": "The project starts with the same module types in the same order. You pick the furnishing on the platform; it may differ from the picture.",
+      "fits": "What fits",
+      "route": "Permits (Romania)",
+      "related": "Other uses"
+    },
+    "concepts": {
+      "metaTitle": "Concepts",
+      "label": "Concepts",
+      "title": "Starting ideas, not yet built",
+      "subtitle": "ModulCA has no completed projects yet. These are concepts made from our modules that you can open and change."
+    },
+    "uses": {
+      "garden-office": {
+        "name": "Garden office",
+        "tagline": "Work a few steps from home.",
+        "intro": "An enclosed module for work and a covered terrace for breaks.",
+        "fit1": "A 120 cm desk with chair and drawer unit",
+        "fit2": "A small sofa for guests or reading",
+        "fit3": "A terrace with two chairs"
+      },
+      "guest-room": {
+        "name": "Guest room",
+        "tagline": "Guests get a place of their own.",
+        "intro": "A compact bedroom and a bathroom in two adjoining modules.",
+        "fit1": "A single bed in an alcove with a headboard shelf",
+        "fit2": "A wardrobe and a fold-down table",
+        "fit3": "A bathroom with shower, basin and toilet"
+      },
+      "sauna": {
+        "name": "Sauna and wellness",
+        "tagline": "Heat at home, with a place to rest.",
+        "intro": "A sauna cabin in one module and covered loungers in the other.",
+        "fit1": "A cabin with a two-level bench",
+        "fit2": "A wall-mounted electric heater",
+        "fit3": "Two loungers under the roof"
+      },
+      "art-studio": {
+        "name": "Artist studio",
+        "tagline": "Light, a working wall, quiet.",
+        "intro": "One module for painting and one for a desk or sketching.",
+        "fit1": "An easel and a work table",
+        "fit2": "Shelves for materials",
+        "fit3": "A writing corner with a wide desk"
+      },
+      "home-gym": {
+        "name": "Home gym",
+        "tagline": "Train without the commute or opening hours.",
+        "intro": "One module for weights and one for mobility and yoga. Floor load and ventilation need a specialist.",
+        "fit1": "A rack, a bench and dumbbells",
+        "fit2": "Two yoga mats",
+        "fit3": "A mirror and a storage bench"
+      },
+      "lounge": {
+        "name": "Lounge and pool house",
+        "tagline": "Summer kitchen and an outdoor sitting area.",
+        "intro": "Two open modules under one roof: cooking and relaxing.",
+        "fit1": "A counter with sink and fridge",
+        "fit2": "A small table by the kitchen",
+        "fit3": "An outdoor sofa, chairs and a low table"
+      },
+      "music-room": {
+        "name": "Music room",
+        "tagline": "Practice away from the bedrooms.",
+        "intro": "A module for listening and practising. Sound insulation is designed separately; the standard build does not guarantee it.",
+        "fit1": "A sofa and low furniture",
+        "fit2": "A screen or panel on the wall",
+        "fit3": "Room for instruments"
+      },
+      "craft-workshop": {
+        "name": "Craft workshop",
+        "tagline": "A place where projects can stay on the table.",
+        "intro": "A workbench, tool wall and shelving in one module.",
+        "fit1": "A 120 cm workbench",
+        "fit2": "A tool board",
+        "fit3": "Shelving and a tool cabinet"
+      },
+      "library": {
+        "name": "Library",
+        "tagline": "Books, an armchair and a window seat.",
+        "intro": "A quiet module for reading.",
+        "fit1": "A wide window seat",
+        "fit2": "An armchair and side table",
+        "fit3": "A bookcase"
+      },
+      "playroom": {
+        "name": "Games room",
+        "tagline": "Board games without clearing the table.",
+        "intro": "A module with a table and bench for games and homework.",
+        "fit1": "A table for four",
+        "fit2": "A storage bench",
+        "fit3": "A sideboard for games"
+      },
+      "summer-kitchen": {
+        "name": "Summer kitchen",
+        "tagline": "Cook outside, under a roof.",
+        "intro": "An open module with counter, sink and table. The grill stays outside the roof line.",
+        "fit1": "A counter with sink and fridge",
+        "fit2": "A table for two to four",
+        "fit3": "A grill beside it, away from timber"
+      },
+      "garden-storage": {
+        "name": "Garden storage",
+        "tagline": "Tools and mower in their place.",
+        "intro": "A closed module with shelving on two walls.",
+        "fit1": "A bay for the lawn mower",
+        "fit2": "Steel shelving",
+        "fit3": "Wood shelving on the back wall"
+      }
+    }
   }
 }
