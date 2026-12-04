@@ -102,4 +102,72 @@ export const SMALL_SPACE_LAYOUTS: RoomLayouts[] = [
       },
     ],
   },
+  {
+    moduleType: "garden-office",
+    presets: [
+      {
+        // R8 P2: work by day, guest bed at night (PT-10 daybed, PT-18 wall shelf)
+        id: "desk-daybed",
+        label: "Office + Guest Bed",
+        description: "Desk with wall shelf on the solid north wall, drawer unit, single bed under the east window",
+        name: { ro: "Birou de grădină cu pat de oaspeți", en: "Garden office with guest bed", nl: "Tuinkantoor met logeerbed" },
+        about: {
+          ro: "Birou 120 cu raft pe perete, corp cu sertare, pat 80 × 200 sub fereastra de est",
+          en: "120 desk with a wall shelf, drawer unit, 80 × 200 bed under the east window",
+          nl: "Bureau 120 met wandplank, ladeblok, bed 80 × 200 onder het oostraam",
+        },
+        tier: "free",
+        needsSolidWall: ["north"],
+        furniture: [
+          { id: "desk", label: "Office Desk", x: 0.68, z: 0.25, width: 1.2, depth: 0.6, height: 0.74, color: "#C8A165" },
+          { id: "shelf", label: "Wall Shelf", x: 0.68, z: 0.25, width: 1.2, depth: 0.25, height: 0.3, color: "#F0EDE5", mountY: 1.4 },
+          { id: "drawers", label: "Drawer Unit", x: 0.25, z: 0.25, width: 0.42, depth: 0.55, height: 0.57, color: "#F0EDE5" },
+          { id: "chair", label: "Office Chair", x: 0.69, z: 0.95, width: 0.66, depth: 0.63, height: 1.0, color: "#333333", facing: "north" },
+          // 170–250 × 0–200, beside the door corridor
+          { id: "bed", label: "Single Bed", x: 1.95, z: 0.25, width: 0.8, depth: 2.0, height: 0.45, color: "#7A8088" },
+        ],
+      },
+      {
+        // R8 P3 (E12–E14 writer's sheds: big desk, shelf above, seat under a window)
+        id: "writer",
+        label: "Writer's Corner",
+        description: "Large desk with a wall shelf, drawer unit, storage bench under the east window",
+        name: { ro: "Colțul scriitorului", en: "Writer's corner", nl: "Schrijfhoek" },
+        about: {
+          ro: "Birou mare 160 × 80 cu raft deasupra, corp cu sertare, bancă cu ladă sub fereastra de est",
+          en: "Large 160 × 80 desk with a shelf above, drawer unit, storage bench under the east window",
+          nl: "Groot bureau 160 × 80 met plank erboven, ladeblok, bergbank onder het oostraam",
+        },
+        tier: "free",
+        needsSolidWall: ["north"],
+        furniture: [
+          { id: "desk", label: "Office Desk", x: 0.65, z: 0.25, width: 1.6, depth: 0.8, height: 0.74, color: "#C8A165" },
+          { id: "shelf", label: "Wall Shelf", x: 0.65, z: 0.25, width: 1.6, depth: 0.25, height: 0.3, color: "#F0EDE5", mountY: 1.4 },
+          { id: "drawers", label: "Drawer Unit", x: 2.27, z: 0.25, width: 0.42, depth: 0.55, height: 0.57, color: "#F0EDE5" },
+          { id: "chair", label: "Office Chair", x: 1.12, z: 1.17, width: 0.66, depth: 0.63, height: 1.0, color: "#333333", facing: "north" },
+          { id: "bench", label: "Storage Bench", x: 2.3, z: 1.25, width: 0.45, depth: 1.0, height: 0.45, color: "#C4A882", facing: "west" },
+        ],
+      },
+      {
+        // R8 P6 (wellness / studio annex)
+        id: "yoga",
+        label: "Yoga Studio",
+        description: "Two yoga mats, storage bench for blocks and straps, mirror on the solid wall",
+        name: { ro: "Studio de yoga / mișcare", en: "Yoga / movement studio", nl: "Yoga- / bewegingsstudio" },
+        about: {
+          ro: "Două saltele de yoga cu 24 cm între ele (confortabil pentru o persoană), bancă cu ladă, oglindă",
+          en: "Two yoga mats 24 cm apart (comfortable for one person), storage bench, mirror",
+          nl: "Twee yogamatten op 24 cm afstand (ruim voor één persoon), bergbank, spiegel",
+        },
+        tier: "free",
+        needsSolidWall: ["north"],
+        furniture: [
+          { id: "mat-1", label: "Yoga Mat", x: 0.35, z: 0.35, width: 1.83, depth: 0.61, height: 0.1, color: "#6B8E6B", facing: "east" },
+          { id: "mat-2", label: "Yoga Mat", x: 0.35, z: 1.2, width: 1.83, depth: 0.61, height: 0.1, color: "#6B8E6B", facing: "east" },
+          { id: "bench", label: "Storage Bench", x: 2.3, z: 0.25, width: 0.45, depth: 1.2, height: 0.45, color: "#C4A882", facing: "west" },
+          { id: "mirror", label: "Mirror", x: 1.35, z: 0.25, width: 0.6, depth: 0.03, height: 0.8, color: "#B8D4E3", mountY: 1.05 },
+        ],
+      },
+    ],
+  },
 ];
