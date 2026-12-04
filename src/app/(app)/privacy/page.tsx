@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function PrivacyPage() {
   const t = useTranslations("legal.privacy");
   const tCommon = useTranslations("legal.common");
-  const lastUpdated = tCommon("lastUpdatedDate");
+  const lastUpdated = t("lastUpdatedDate"); // privacy has its own date
 
   return (
     <div className="min-h-screen bg-brand-bone-100">
@@ -82,6 +82,7 @@ export default function PrivacyPage() {
             <p>We use the following sub-processors that may process your data on our behalf:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li><strong>Supabase</strong> (EU — Frankfurt) — authentication and database</li>
+              <li><strong>ImprovMX</strong> (US company; mail servers in France and the US) — forwards the e-mail you send to our @modulca.eu addresses to our mailbox at Google (Gmail)</li>
               <li><strong>Stripe</strong> (EU &amp; US) — payment processing (PCI DSS compliant)</li>
               <li><strong>Resend</strong> (EU — Ireland) — transactional emails</li>
               <li><strong>Sentry</strong> (EU — Frankfurt) — error monitoring; error logs may contain your email address, IP and the URL you visited</li>
@@ -92,7 +93,7 @@ export default function PrivacyPage() {
               <li><strong>OpenRouter / Pollinations / other AI providers</strong> (US &amp; EU) — anonymized prompts for AI consultant and render generation; we do not send your account email</li>
             </ul>
             <p className="mt-2">
-              <strong>International transfers:</strong> transfers to the United States (Google, Stripe, Microsoft, Vercel, AI providers) are
+              <strong>International transfers:</strong> transfers to the United States (Google, Stripe, Microsoft, Vercel, ImprovMX, AI providers) are
               protected by Standard Contractual Clauses (SCCs) under GDPR Article 46(2)(c), or by the
               EU–U.S. Data Privacy Framework where the provider is certified.
             </p>

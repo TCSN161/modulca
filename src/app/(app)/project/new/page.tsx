@@ -6,7 +6,8 @@ import Link from "next/link";
 import { useAuthStore } from "@/features/auth/store";
 import { saveProject } from "@/features/auth/projectService";
 import { BUILDING_PRESETS } from "@/shared/types";
-import { applyTemplate } from "@/features/design/projectTemplate";
+import { applyCells, applyTemplate } from "@/features/design/projectTemplate";
+import { findUse } from "@/features/showcase/uses";
 import { startDraftProject, hasDraftProject, switchProjectScope, copyStoresToProject } from "@/features/design/switchProject";
 import { DRAFT_SCOPE } from "@/shared/lib/projectScope";
 import { isPlanUiActive } from "@/features/plan-limits/client";
@@ -27,6 +28,8 @@ function NewProjectForm() {
   // Pre-fill from URL params (arriving from dashboard template)
   const initialName = searchParams.get("name") || "";
   const initialPreset = searchParams.get("preset");
+  // /uses/[slug] → same module types, in a row
+  const use = findUse(searchParams.get("use"));
 
   const [name, setName] = useState(initialName);
   const [preset, setPreset] = useState<string | null>(
@@ -70,9 +73,14 @@ function NewProjectForm() {
     try {
       // BUG-ST10: the template's modules + grid are saved (and applied) with the project
       // A template or blank project starts empty; without a template, keep the wizard's draft
-      if (preset || !hasDraftProject()) startDraftProject();
+      if (preset || use || !hasDraftProject()) startDraftProject();
       else switchProjectScope(DRAFT_SCOPE);
-      const data: Record<string, unknown> = { preset: preset ?? undefined, ...applyTemplate(preset) };
+      const data: Record<string, unknown> = {
+        preset: preset ?? undefined,
+        ...(use && !preset
+          ? applyCells(use.modules.map((m, col) => ({ row: 0, col, moduleType: m.type })))
+          : applyTemplate(preset)),
+      };
       const result = await saveProject(userId ?? "demo", { name: name.trim(), data });
 
       if (result.ok) {

@@ -24,7 +24,7 @@
     "home": "Acasă",
     "pricing": "Prețuri",
     "library": "Bibliotecă",
-    "portfolio": "Portofoliu",
+    "portfolio": "Concepte",
     "blog": "Blog",
     "faq": "Întrebări frecvente",
     "dashboard": "Panou de control",
@@ -35,11 +35,18 @@
     "howItWorks": "Cum funcționează",
     "forBuilders": "Pentru constructori",
     "toggleMenu": "Deschide meniul",
-    "startDesigning": "Începe designul — gratuit"
+    "startDesigning": "Începe designul — gratuit",
+    "bottom": {
+      "home": "Acasă",
+      "dashboard": "Panou",
+      "design": "Design",
+      "library": "Bibliotecă",
+      "ai": "AI"
+    }
   },
   "footer": {
     "beta": "ModulCA Beta",
-    "tagline": "Design pentru case modulare cu AI",
+    "tagline": "Design pentru module și case din lemn",
     "companyInfo": "Un produs al MCA SRL, România",
     "legal": {
       "title": "Legal",
@@ -53,7 +60,7 @@
       "features": "Funcționalități",
       "pricing": "Prețuri",
       "library": "Bibliotecă de cunoștințe",
-      "portfolio": "Portofoliu",
+      "portfolio": "Concepte",
       "blog": "Blog"
     },
     "company": {
@@ -66,113 +73,6 @@
     "network": "Parte din rețeaua Archicore",
     "allRights": "Toate drepturile rezervate",
     "madeIn": "Făcut în România"
-  },
-  "home": {
-    "hero": {
-      "title": "Designează-ți casa modulară în câteva minute",
-      "versionBadge": "Versiunea 1.0 Live",
-      "titlePart1": "Designează-ți",
-      "titleAccent": "casa modulară",
-      "titlePart2": "în câteva minute",
-      "subtitle": "Prima platformă end-to-end pentru case modulare din lemn în România și Olanda. Designează cu sistemul nostru de module 3×3m, obține randări AI, desene tehnice și estimări de cost — apoi conectează-te cu constructori certificați.",
-      "ctaPrimary": "Începe designul — gratuit",
-      "ctaQuiz": "Fă testul de stil",
-      "ctaHowItWorks": "Vezi cum funcționează",
-      "ctaSecondary": "Vezi demo 2 minute"
-    },
-    "stats": {
-      "aiEngines": "MOTOARE AI",
-      "articles": "ARTICOLE DE CUNOȘTINȚE",
-      "gdpr": "GĂZDUIT ÎN UE • GDPR",
-      "days": "ZILE PÂNĂ LA MUTARE"
-    },
-    "trust": {
-      "heading": "Construit pentru piața europeană",
-      "romania": "Autorizații românești (DTAC, C.U.)",
-      "netherlands": "Omgevingswet / BBL (Olanda)",
-      "eurocode": "Standarde structurale Eurocode",
-      "euHosted": "Infrastructură găzduită în UE"
-    },
-    "features": {
-      "label": "Nucleul platformei",
-      "title": "Kitul arhitectului",
-      "subtitle": "Simulare avansată combinată cu planificare spațială intuitivă pentru constructorul modern.",
-      "land": {
-        "title": "Designer interactiv de teren",
-        "description": "Importă date topografice și simulează traiectoria soarelui pentru a optimiza amplasarea casei tale."
-      },
-      "modular": {
-        "title": "Sistem modular de planificare",
-        "description": "Glisează și plasează module de 3×3m. Tehnologia de conectare inteligentă asigură fezabilitatea structurală."
-      },
-      "visualization": {
-        "title": "Vizualizare în timp real",
-        "description": "Experimentează designul în 3D fotorealist în timp ce construiești, în orice condiție de lumină."
-      }
-    },
-    "howItWorks": {
-      "title": "De la plan la realitate",
-      "subtitle": "O călătorie simplificată în trei pași către locuința modulară perfectă.",
-      "step1": {
-        "title": "Alege-ți terenul",
-        "description": "Încarcă coordonate sau selectează dintre parteneriatele noastre eco verificate la nivel global."
-      },
-      "step2": {
-        "title": "Designează și vizualizează",
-        "description": "Folosește catalogul nostru de module pentru a crea layout-uri care respiră în armonie cu mediul."
-      },
-      "step3": {
-        "title": "Construiește și conectează",
-        "description": "Ne ocupăm de producție și asamblarea locală în mai puțin de 90 de zile de la aprobare."
-      },
-      "tryFlow": "Încearcă fluxul complet în 13 pași"
-    },
-    "pricingTeaser": {
-      "label": "Planuri",
-      "title": "Prețuri simple și transparente",
-      "subtitle": "Începe gratuit, treci la un plan superior când ai nevoie de mai mult. Fără taxe ascunse.",
-      "betaPromo": "Promoție Beta — Creează cont gratuit și primești",
-      "betaPromoBold": "3 luni de acces Premium",
-      "betaPromoEnd": "incluse."
-    },
-    "finalCta": {
-      "heading": "Ești gata să-ți transformi spațiul de locuit?",
-      "launch": "Lansează designerul",
-      "schedule": "Programează consultanță"
-    },
-    "forBuilders": {
-      "label": "Parteneri",
-      "title": "Pentru constructori și arhitecți",
-      "description": "Alătură-te rețelei noastre de constructori modulari certificați. Primește lead-uri calificate, gestionează proiectele clienților și dezvoltă-ți afacerea cu instrumentele noastre profesionale.",
-      "features": {
-        "dashboard": "Panou pentru proiectele clienților",
-        "whiteLabel": "Prezentări white-label",
-        "export": "Export desene tehnice (DWG)",
-        "permits": "Gestionarea autorizațiilor de construcție",
-        "team": "Instrumente de colaborare în echipă",
-        "support": "Canal de suport prioritar"
-      },
-      "seeDemo": "Vezi un proiect demo",
-      "applyBuilder": "Aplică drept constructor"
-    },
-    "benefits": {
-      "title": "De ce ModulCA",
-      "fast": {
-        "title": "Rapid",
-        "description": "De la pagina albă la design gata pentru autorizație în sub 1 oră."
-      },
-      "ai": {
-        "title": "Putere AI",
-        "description": "15 motoare AI de randare, consultant bazat pe standardul Neufert, sugestii inteligente."
-      },
-      "compliant": {
-        "title": "Conform UE",
-        "description": "Verificări integrate pentru reglementările din România, Olanda, Germania, Franța, Belgia."
-      }
-    },
-    "cta": {
-      "final": "Începe designul casei tale modulare astăzi — 3 luni Premium gratuit în perioada beta."
-    }
   },
   "legal": {
     "common": {
@@ -195,15 +95,33 @@
         "duration": "Durată"
       },
       "sections": {
-        "whatAre": { "title": "1. Ce sunt cookie-urile?" },
-        "choices": { "title": "2. Opțiunile tale" },
-        "essential": { "title": "3. Cookie-uri esențiale (întotdeauna active)" },
-        "analytics": { "title": "4. Cookie-uri de analiză (opt-in)" },
-        "cookieless": { "title": "5. Analiză fără cookie-uri (fără date personale)" },
-        "localStorage": { "title": "6. localStorage (tehnic, nu cookie-uri)" },
-        "thirdParty": { "title": "7. Procesatori terți" },
-        "dnt": { "title": "8. Do Not Track (DNT)" },
-        "questions": { "title": "9. Întrebări sau preocupări" }
+        "whatAre": {
+          "title": "1. Ce sunt cookie-urile?"
+        },
+        "choices": {
+          "title": "2. Opțiunile tale"
+        },
+        "essential": {
+          "title": "3. Cookie-uri esențiale (întotdeauna active)"
+        },
+        "analytics": {
+          "title": "4. Cookie-uri de analiză (opt-in)"
+        },
+        "cookieless": {
+          "title": "5. Analiză fără cookie-uri (fără date personale)"
+        },
+        "localStorage": {
+          "title": "6. localStorage (tehnic, nu cookie-uri)"
+        },
+        "thirdParty": {
+          "title": "7. Procesatori terți"
+        },
+        "dnt": {
+          "title": "8. Do Not Track (DNT)"
+        },
+        "questions": {
+          "title": "9. Întrebări sau preocupări"
+        }
       }
     },
     "privacy": {
@@ -211,37 +129,86 @@
       "metaDescription": "Politica de confidențialitate ModulCA — cum colectăm, folosim și protejăm datele tale.",
       "title": "Politica de confidențialitate",
       "sections": {
-        "controller": { "title": "1. Cine suntem (operator de date)" },
-        "dataCollected": { "title": "2. Ce date colectăm" },
-        "dataUse": { "title": "3. Cum folosim datele tale" },
-        "legalBasis": { "title": "4. Temei legal (GDPR)" },
-        "processors": { "title": "5. Servicii terțe (procesatori)" },
-        "cookies": { "title": "6. Cookie-uri" },
-        "retention": { "title": "7. Păstrarea datelor" },
-        "rights": { "title": "8. Drepturile tale (GDPR)" },
-        "security": { "title": "9. Securitatea datelor" },
-        "children": { "title": "10. Copii" },
-        "changes": { "title": "11. Modificări ale acestei politici" }
-      }
+        "controller": {
+          "title": "1. Cine suntem (operator de date)"
+        },
+        "dataCollected": {
+          "title": "2. Ce date colectăm"
+        },
+        "dataUse": {
+          "title": "3. Cum folosim datele tale"
+        },
+        "legalBasis": {
+          "title": "4. Temei legal (GDPR)"
+        },
+        "processors": {
+          "title": "5. Servicii terțe (procesatori)"
+        },
+        "cookies": {
+          "title": "6. Cookie-uri"
+        },
+        "retention": {
+          "title": "7. Păstrarea datelor"
+        },
+        "rights": {
+          "title": "8. Drepturile tale (GDPR)"
+        },
+        "security": {
+          "title": "9. Securitatea datelor"
+        },
+        "children": {
+          "title": "10. Copii"
+        },
+        "changes": {
+          "title": "11. Modificări ale acestei politici"
+        }
+      },
+      "lastUpdatedDate": "4 decembrie 2026"
     },
     "terms": {
       "metaTitle": "Termeni și condiții",
       "metaDescription": "Termenii și condițiile ModulCA — regulile și condițiile de utilizare a platformei.",
       "title": "Termeni și condiții",
       "sections": {
-        "provider": { "title": "0. Informații despre furnizor" },
-        "acceptance": { "title": "1. Acceptarea termenilor" },
-        "description": { "title": "2. Descrierea serviciului" },
-        "accounts": { "title": "3. Conturile utilizatorilor" },
-        "billing": { "title": "4. Planuri de abonament și facturare" },
-        "betaBonus": { "title": "5. Bonus Beta" },
-        "content": { "title": "6. Conținutul tău" },
-        "ai": { "title": "7. Conținut generat de AI" },
-        "acceptableUse": { "title": "8. Utilizare acceptabilă" },
-        "liability": { "title": "9. Limitarea răspunderii" },
-        "termination": { "title": "10. Încetare" },
-        "law": { "title": "11. Legea aplicabilă" },
-        "contact": { "title": "12. Contact" }
+        "provider": {
+          "title": "0. Informații despre furnizor"
+        },
+        "acceptance": {
+          "title": "1. Acceptarea termenilor"
+        },
+        "description": {
+          "title": "2. Descrierea serviciului"
+        },
+        "accounts": {
+          "title": "3. Conturile utilizatorilor"
+        },
+        "billing": {
+          "title": "4. Planuri de abonament și facturare"
+        },
+        "betaBonus": {
+          "title": "5. Bonus Beta"
+        },
+        "content": {
+          "title": "6. Conținutul tău"
+        },
+        "ai": {
+          "title": "7. Conținut generat de AI"
+        },
+        "acceptableUse": {
+          "title": "8. Utilizare acceptabilă"
+        },
+        "liability": {
+          "title": "9. Limitarea răspunderii"
+        },
+        "termination": {
+          "title": "10. Încetare"
+        },
+        "law": {
+          "title": "11. Legea aplicabilă"
+        },
+        "contact": {
+          "title": "12. Contact"
+        }
       }
     }
   },
@@ -551,11 +518,11 @@
         "title": "Platforma și cum funcționează",
         "q1": {
           "question": "Ce este ModulCA?",
-          "answer": "ModulCA este o platformă cu AI pentru designul caselor modulare din lemn. Plasezi module de 3×3m pe terenul tău, configurezi camere și finisaje și primești vizualizări 3D, randări AI, desene tehnice, estimări de cost și conexiuni cu constructori certificați."
+          "answer": "ModulCA este o platformă de design pentru construcții modulare din lemn. Plasezi module de 3×3 m pe teren, configurezi camere și finisaje și primești vizualizări 3D, randări AI, desene orientative și o estimare de cost."
         },
         "q2": {
           "question": "Cui se adresează ModulCA?",
-          "answer": "Oricui își dorește o casă modulară sau prefabricată — în principal proprietari din România și Olanda, arhitecți care evaluează soluția modulară pentru proiectele clienților și constructori care caută un flux de proiecte pre-designate."
+          "answer": "Celor care se gândesc la o anexă, o extindere sau o casă modulară, arhitecților care evaluează soluția pentru clienți și constructorilor care vor să primească proiecte deja gândite."
         },
         "q3": {
           "question": "Am nevoie de pregătire în arhitectură?",
@@ -578,7 +545,7 @@
         },
         "q3": {
           "question": "Care este sistemul structural?",
-          "answer": "CLT (lemn laminat încrucișat), cadru de lemn sau panouri SIP, în funcție de constructor. Fundațiile folosesc piloți șurub (tijă 76–114mm, adâncime 1,5–3m), astfel încât casa este demontabilă și lasă perturbări minime ale solului."
+          "answer": "Sistemul este gândit pentru lemn (cadru de lemn sau alte soluții din lemn). Structura și fundația finale le stabilesc producătorul și un inginer, în funcție de teren. Nu sunt încă verificate de noi."
         },
         "q4": {
           "question": "Pot avea mai multe etaje?",
@@ -589,15 +556,15 @@
         "title": "Prețuri și abonamente",
         "q1": {
           "question": "Cât costă ModulCA?",
-          "answer": "Planul gratuit (Explorer) este întotdeauna gratuit — designezi 1 proiect, 2 module, vizualizare de bază. Premium este 19,99 €/lună (199 €/an) pentru proiecte nelimitate + randări AI. Arhitect este 49,99 €/lună pentru instrumente pro (export DWG/PDF, white-label, bază de cunoștințe vectorială). Constructor este 149,90 €/lună pentru constructori (marketplace de lead-uri, conturi de echipă)."
+          "answer": "Planul Explorer este gratuit: până la 2 proiecte, cu cel mult 6 module fiecare. Premium costă 19,99 €/lună, Arhitect 49,99 €/lună, Constructor 149,90 €/lună. Detaliile sunt pe pagina de abonamente."
         },
         "q2": {
-          "question": "Cât costă efectiv casa modulară?",
-          "answer": "Costul tipic la cheie în România este de 1.000–2.000 €/m², în funcție de nivelul finisajelor. O casă de 4 module (~28m² utili) se încadrează la aproximativ 35–60 mii € la cheie, fundație + transport incluse. Estimarea ta ModulCA este detaliată — module, fundație, transport, instalații, finisaje, autorizații."
+          "question": "Cât costă construcția în sine?",
+          "answer": "Platforma dă o estimare orientativă din configurația ta, nu o ofertă. Prețul final depinde de producător, finisaje, fundație, transport, racorduri, acte și TVA."
         },
         "q3": {
           "question": "Există o perioadă de probă sau reducere beta?",
-          "answer": "În perioada Beta (lansare 1 mai 2026), toți utilizatorii înregistrați primesc 3 luni de funcții Premium gratuit. Ulterior, planul Explorer rămâne gratuit pentru totdeauna, cu 1 proiect + 2 module."
+          "answer": "În perioada beta, conturile gratuite noi primesc 3 luni de funcții Premium. După aceea, planul Explorer rămâne gratuit."
         },
         "q4": {
           "question": "Pot anula oricând?",
@@ -608,7 +575,7 @@
         "title": "Autorizații de construcție și reglementări",
         "q1": {
           "question": "Pot construi efectiv o casă designată în ModulCA?",
-          "answer": "Da. ModulCA generează desenele de care are nevoie arhitectul tău pentru cererea de autorizație de construcție (DTAC în România, Omgevingsvergunning în Olanda). Un arhitect certificat semnează proiectul, iar tu îl depui la primăria locală. Arhitecții noștri parteneri certificați pot gestiona depunerea pentru tine."
+          "answer": "Posibil, dacă terenul și regulile locale permit. Platforma produce materiale orientative; proiectul pentru autorizare trebuie întocmit și semnat de un arhitect autorizat în țara în care construiești, pe care îl alegi tu."
         },
         "q2": {
           "question": "Cum funcționează procesul de autorizare în România?",
@@ -620,22 +587,22 @@
         },
         "q4": {
           "question": "Gestionează ModulCA documentația de autorizare?",
-          "answer": "Nu direct — depunerea autorizației trebuie semnată de un arhitect sau inginer licențiat în țara de construcție. Te conectăm cu arhitecți parteneri certificați din România și Olanda (în planurile Arhitect și Constructor) și generăm desenele de care au nevoie."
+          "answer": "Nu. Depunerea o face un arhitect sau inginer cu drept de semnătură, împreună cu tine. Platforma nu garantează aprobarea."
         }
       },
       "timeline": {
         "title": "Cronologie și construcție",
         "q1": {
           "question": "Cât durează întregul proces?",
-          "answer": "Design în ModulCA: câteva ore până la câteva zile (în funcție de revizuiri). Procesul de autorizare: 4–12 săptămâni în România, 8–26 săptămâni în Olanda. Construcția în fabrică: 6–10 săptămâni. Asamblarea pe șantier: 2–5 zile. Total: 3–8 luni de la înscriere până la mutare."
+          "answer": "Designul durează cât vrei tu. Actele depind de ruta legală și de primărie, iar producția și montajul de producător. Nu promitem un termen total."
         },
         "q2": {
           "question": "Casa poate fi mutată ulterior?",
-          "answer": "Da — fundațiile cu piloți șurub pot fi deșurubate, iar modulele sunt înșurubate între ele (nu lipite sau sudate). Dezasamblarea și relocarea durează 2–4 zile cu o echipă calificată. Acesta este un motiv important pentru a folosi ModulCA dacă ești pe teren închiriat sau planifici să te muți."
+          "answer": "Un sistem modular se poate proiecta ca să fie demontabil, dar asta depinde de fundație, îmbinări și producător. Cere să fie scris în ofertă și verifică regulile pentru noul amplasament."
         },
         "q3": {
           "question": "Cât de bine izolate sunt modulele?",
-          "answer": "Modulele ModulCA ating performanțe termice aproape de standardul passive-house — coeficient U pentru peretele exterior de aproximativ 0,18 W/m²K (passive house este ≤0,15). Necesarul de încălzire este tipic de 15–25 kWh/m²·an. Constructorii pot specifica standard passive complet la cerere."
+          "answer": "Depinde de alcătuirea pereților, pardoselii și acoperișului aleasă la producător. Cere coeficientul U pentru fiecare, în scris. Nu avem încă valori verificate pentru un produs construit."
         }
       },
       "ai": {
@@ -1885,5 +1852,280 @@
     "termsLink": "Termeni și condiții",
     "unavailable": "Programul de recomandări nu este disponibil acum.",
     "loading": "Se încarcă…"
+  },
+  "showcase": {
+    "meta": {
+      "title": "ModulCA — O cameră în plus în grădina ta",
+      "description": "Module din lemn de 3×3 m: alegi utilizarea, vezi planul, afli ce ruta legală se poate aplica în România și pornești designul în platformă."
+    },
+    "nav": {
+      "uses": "Utilizări",
+      "sizes": "Dimensiuni",
+      "how": "Cum merge",
+      "faq": "Întrebări",
+      "plans": "Abonamente",
+      "start": "Începe"
+    },
+    "hero": {
+      "title": "O cameră în plus, în grădina ta",
+      "subtitle": "Vezi ce ai voie să construiești, cum poate arăta și ce intră în preț, înainte să suni un producător.",
+      "ctaUses": "Alege utilizarea",
+      "ctaLand": "Pornește de la teren"
+    },
+    "concept": {
+      "badge": "Randare concept",
+      "alt": "Randare concept: {name}",
+      "caption": "Randare concept, nu o construcție realizată. Arată varianta standard (circa 3,0 m total); finisajele, mobilierul și peisajul sunt orientative."
+    },
+    "plan": {
+      "alt": "Plan schematic: {name}",
+      "caption": "Plan schematic, văzut de sus, cu intrarea jos. Nu este desen de execuție."
+    },
+    "size": {
+      "short": "{width} × {depth} m · {area} m²"
+    },
+    "usesSection": {
+      "title": "Pentru ce vrei spațiul?",
+      "subtitle": "Fiecare variantă are dimensiuni, plan și o indicație despre autorizare. Imaginile sunt concepte, nu lucrări realizate.",
+      "more": "Și alte utilizări"
+    },
+    "route": {
+      "possible": {
+        "chip": "Poate fără formalități, în condiții",
+        "text": "În România, o anexă ușoară de acest fel poate intra la lucrările fără formalități (CATUC, art. 299 alin. (2) lit. c)) numai dacă sunt îndeplinite toate condițiile: mediu rural, lângă o locuință unifamilială, cel mult 20 m² cumulat, înălțime 2,5 m, fără fundație, demontabilă, structură din lemn sau metal și respectarea regulilor locale. Altfel cere notificare sau autorizație."
+      },
+      "unclear": {
+        "chip": "Regim neclar, de confirmat",
+        "text": "Legea nu numește clar acest tip de anexă. În mediul rural ar putea intra la lucrările fără formalități sau la notificare, dar nu putem confirma. În oraș cere de regulă autorizație. Întreabă primăria prin certificatul de urbanism."
+      },
+      "veryUnclear": {
+        "chip": "Foarte nesigur fără autorizație",
+        "text": "Folosirea ca spațiu în care stai mai mult (lucru, sport, hobby) poate să nu fie socotită anexă. Nu te baza pe ruta fără formalități: cel mai probabil ai nevoie de notificare sau autorizație. Decide certificatul de urbanism."
+      },
+      "permit": {
+        "chip": "De regulă cu autorizație",
+        "text": "Un spațiu de dormit este folosire de locuit. De regulă cere autorizație de construire, cu certificat de urbanism, proiect și avize."
+      },
+      "height": "Ruta fără formalități cere înălțime de 2,5 m. Varianta joasă a modulului are doar circa 1,90 m liber în interior.",
+      "disclaimer": "Informații orientative pentru România, neverificate încă de un arhitect. Nu sunt consultanță juridică și nu promitem aprobare. Alte țări au alte reguli."
+    },
+    "sizes": {
+      "title": "Modele pe module de 3 × 3 m",
+      "subtitle": "Începi cu un modul și compui. Dimensiunile sunt la exterior; într-un modul rămân circa 2,5 × 2,5 m în interior.",
+      "m1": "Birou pentru o persoană, saună, magazie.",
+      "m2": "Camera cu terasă sau cu baie. Rămâne sub 20 m².",
+      "m4": "Mai multe funcțiuni sub același acoperiș. Peste 20 m², deci alt regim de avizare.",
+      "note": "Înălțimea standard este de circa 3,0 m total; există și o variantă joasă, de cel mult 2,5 m. Dimensiunile sunt de proiectare și nu au fost verificate de un inginer."
+    },
+    "steps": {
+      "title": "Alegi, se produce, se livrează, te muți",
+      "subtitle": "ModulCA este platforma de design. Producția și montajul le face un producător pe care îl alegi; nu avem încă producători parteneri anunțați.",
+      "choose": {
+        "title": "Alegi",
+        "who": "În platformă",
+        "text": "Utilizarea, terenul, planul și finisajele. Vezi spațiul în 3D."
+      },
+      "produce": {
+        "title": "Se produce",
+        "who": "La producător",
+        "text": "După oferta acceptată și actele necesare. Termenul îl dă producătorul."
+      },
+      "deliver": {
+        "title": "Se livrează",
+        "who": "Producător și transport",
+        "text": "Verifică din timp accesul: lățimea drumului, poarta, loc pentru macara."
+      },
+      "move": {
+        "title": "Te muți",
+        "who": "Tu",
+        "text": "După montaj, racorduri și recepție."
+      }
+    },
+    "price": {
+      "title": "Ce intră în preț",
+      "subtitle": "Prețul modulului nu e prețul total. Cere în orice ofertă să fie trecut fiecare rând de mai jos: inclus, neinclus sau plătit separat.",
+      "modules": {
+        "title": "Modulele și finisajele",
+        "text": "Structură, izolație, ferestre, interior. Depinde de nivelul ales."
+      },
+      "foundation": {
+        "title": "Fundația",
+        "text": "Piloți, dale sau altă soluție, în funcție de sol."
+      },
+      "transport": {
+        "title": "Transport și montaj",
+        "text": "Distanța, accesul pe teren și macaraua."
+      },
+      "utilities": {
+        "title": "Racorduri",
+        "text": "Electricitate, apă, canalizare, încălzire."
+      },
+      "permits": {
+        "title": "Acte și proiect",
+        "text": "Certificat de urbanism, arhitect, avize și taxe."
+      },
+      "vat": {
+        "title": "TVA",
+        "text": "Întreabă dacă suma o include și la ce cotă."
+      }
+    },
+    "faq": {
+      "title": "Întrebări frecvente",
+      "all": "Toate întrebările →",
+      "permit": {
+        "q": "Îmi trebuie autorizație?",
+        "a": "Depinde de teren, mărime, înălțime, fundație și utilizare. În România unele anexe ușoare din mediul rural nu cer formalități, altele cer notificare sau autorizație. Platforma te ajută să vezi ruta probabilă; decide certificatul de urbanism."
+      },
+      "foundation": {
+        "q": "Ce fundație trebuie?",
+        "a": "Soluția depinde de sol, pantă și greutate și se stabilește de un specialist. Atenție: ruta fără formalități cere o anexă fără fundație și demontabilă."
+      },
+      "time": {
+        "q": "Cât durează?",
+        "a": "Nu promitem un termen. Designul îl faci în ritmul tău; actele depind de ruta legală și de primărie; producția și montajul le stabilește producătorul în ofertă."
+      },
+      "price": {
+        "q": "Cât costă?",
+        "a": "Platforma calculează o estimare orientativă din configurația ta. Nu este ofertă. Prețul final îl dă producătorul, după teren și finisaje. Planurile platformei sunt separate de costul construcției."
+      },
+      "included": {
+        "q": "Ce include?",
+        "a": "Diferă de la un producător la altul. Cere o listă cu inclus, neinclus și plătit separat: fundație, transport, macara, racorduri, acte, TVA."
+      },
+      "built": {
+        "q": "Ați construit deja aceste modele?",
+        "a": "Nu. ModulCA nu are încă proiecte construite. Imaginile sunt randări concept din modulele și planurile noastre."
+      }
+    },
+    "contact": {
+      "title": "Spune-ne ce vrei în grădină",
+      "text": "Scrie-ne utilizarea, localitatea și mărimea dorită. Poți atașa și o poză cu locul.",
+      "email": "Scrie-ne pe e-mail",
+      "subjectGeneral": "Întrebare despre un modul de grădină",
+      "subjectUse": "Întrebare: {name}"
+    },
+    "builders": {
+      "title": "Produci sau proiectezi module?",
+      "text": "Vezi cum arată un proiect demo și ce planuri are platforma pentru profesioniști.",
+      "demo": "Vezi un proiect demo",
+      "plans": "Planurile platformei"
+    },
+    "detail": {
+      "back": "Toate utilizările",
+      "modules": "Module",
+      "exterior": "Exterior",
+      "area": "Suprafață la sol",
+      "height": "Înălțime",
+      "heightValue": "~3,0 m / ≤ 2,5 m",
+      "start": "Pornește un proiect cu aceste module",
+      "startNote": "Proiectul pornește cu aceleași tipuri de module, în aceeași ordine. Mobilarea o alegi în platformă și poate diferi de imagine.",
+      "fits": "Ce încape",
+      "route": "Autorizare (România)",
+      "related": "Alte utilizări"
+    },
+    "concepts": {
+      "metaTitle": "Concepte",
+      "label": "Concepte",
+      "title": "Idei de pornire, încă neconstruite",
+      "subtitle": "ModulCA nu are încă proiecte realizate. Acestea sunt concepte din modulele noastre, pe care le poți deschide și modifica."
+    },
+    "uses": {
+      "garden-office": {
+        "name": "Birou în grădină",
+        "tagline": "Lucrezi la câțiva pași de casă.",
+        "intro": "Un modul închis pentru lucru și o terasă acoperită pentru pauze.",
+        "fit1": "Birou de 120 cm cu scaun și corp cu sertare",
+        "fit2": "Canapea mică pentru oaspeți sau citit",
+        "fit3": "Terasă cu două scaune"
+      },
+      "guest-room": {
+        "name": "Casă de oaspeți",
+        "tagline": "Oaspeții au locul lor.",
+        "intro": "Un dormitor compact și o baie, în două module alăturate.",
+        "fit1": "Pat de o persoană în nișă, cu raft la cap",
+        "fit2": "Dulap și masă rabatabilă",
+        "fit3": "Baie cu duș, lavoar și WC"
+      },
+      "sauna": {
+        "name": "Saună și wellness",
+        "tagline": "Căldură acasă, cu loc de odihnă.",
+        "intro": "O cabină de saună într-un modul și șezlonguri acoperite în al doilea.",
+        "fit1": "Cabină cu bancă pe două niveluri",
+        "fit2": "Sobă electrică de perete",
+        "fit3": "Două șezlonguri sub acoperiș"
+      },
+      "art-studio": {
+        "name": "Atelier de artist",
+        "tagline": "Lumină, perete de lucru, liniște.",
+        "intro": "Un modul pentru pictat și unul pentru birou sau schițe.",
+        "fit1": "Șevalet și masă de lucru",
+        "fit2": "Rafturi pentru materiale",
+        "fit3": "Colț de scris cu birou lat"
+      },
+      "home-gym": {
+        "name": "Sală de sport",
+        "tagline": "Antrenament fără drum și fără program.",
+        "intro": "Un modul pentru greutăți și unul pentru mobilitate și yoga. Pardoseala și ventilația trebuie dimensionate de un specialist.",
+        "fit1": "Rack, bancă și gantere",
+        "fit2": "Două saltele de yoga",
+        "fit3": "Oglindă și bancă de depozitare"
+      },
+      "lounge": {
+        "name": "Lounge și pool house",
+        "tagline": "Bucătărie de vară și loc de stat afară.",
+        "intro": "Două module deschise sub același acoperiș: gătit și relaxare.",
+        "fit1": "Blat cu chiuvetă și frigider",
+        "fit2": "Masă mică lângă bucătărie",
+        "fit3": "Canapea de exterior, scaune și măsuță"
+      },
+      "music-room": {
+        "name": "Cameră de muzică",
+        "tagline": "Repetiții departe de dormitoare.",
+        "intro": "Un modul pentru ascultat și repetat. Izolația acustică se proiectează separat; nu o garantăm din varianta standard.",
+        "fit1": "Canapea și mobilă joasă",
+        "fit2": "Ecran sau panou pe perete",
+        "fit3": "Loc pentru instrumente"
+      },
+      "craft-workshop": {
+        "name": "Atelier creativ",
+        "tagline": "Un loc unde proiectele pot rămâne pe masă.",
+        "intro": "Banc de lucru, perete de scule și rafturi într-un singur modul.",
+        "fit1": "Banc de lucru de 120 cm",
+        "fit2": "Panou pentru scule",
+        "fit3": "Rafturi și dulap de scule"
+      },
+      "library": {
+        "name": "Bibliotecă",
+        "tagline": "Cărți, un fotoliu și o bancă la fereastră.",
+        "intro": "Un modul liniștit pentru citit.",
+        "fit1": "Bancă lată la fereastră",
+        "fit2": "Fotoliu și măsuță",
+        "fit3": "Bibliotecă pe perete"
+      },
+      "playroom": {
+        "name": "Sală de jocuri",
+        "tagline": "Jocuri de societate fără să strângi masa.",
+        "intro": "Un modul cu masă și bancă, pentru jocuri și teme.",
+        "fit1": "Masă pentru patru",
+        "fit2": "Bancă cu depozitare",
+        "fit3": "Bufet pentru jocuri"
+      },
+      "summer-kitchen": {
+        "name": "Bucătărie de vară",
+        "tagline": "Gătești afară, sub acoperiș.",
+        "intro": "Un modul deschis cu blat, chiuvetă și masă. Grătarul stă în afara acoperișului.",
+        "fit1": "Blat cu chiuvetă și frigider",
+        "fit2": "Masă pentru două până la patru persoane",
+        "fit3": "Grătar lângă, la distanță de lemn"
+      },
+      "garden-storage": {
+        "name": "Depozit de grădină",
+        "tagline": "Unelte și mașina de tuns, la locul lor.",
+        "intro": "Un modul închis cu rafturi pe doi pereți.",
+        "fit1": "Loc pentru mașina de tuns iarba",
+        "fit2": "Rafturi metalice",
+        "fit3": "Raft de lemn pe peretele din spate"
+      }
+    }
   }
 }

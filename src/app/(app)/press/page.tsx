@@ -3,8 +3,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import Footer from "@/features/shared/components/Footer";
-import { AuthNav } from "@/features/auth/components/AuthNav";
-import MobileNav from "@/app/MobileNav";
+import SiteHeader from "@/features/showcase/components/SiteHeader";
 import {
   breadcrumbListSchema,
   jsonLdScript,
@@ -80,25 +79,7 @@ export default function PressPage() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbs) }}
       />
 
-      {/* ---- Navigation ---- */}
-      <nav className="sticky top-0 z-50 border-b border-brand-bone-300/60 bg-brand-bone-100/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="text-xl font-bold tracking-heading text-brand-charcoal">
-            ModulCA
-          </Link>
-          <div className="hidden items-center gap-8 md:flex">
-            <Link href="/#features" className="text-sm font-medium text-brand-gray hover:text-brand-charcoal">{tNav("features")}</Link>
-            <Link href="/pricing" className="text-sm font-medium text-brand-gray hover:text-brand-charcoal">{tNav("pricing")}</Link>
-            <Link href="/portfolio" className="text-sm font-medium text-brand-gray hover:text-brand-charcoal">{tNav("portfolio")}</Link>
-            <Link href="/blog" className="text-sm font-medium text-brand-gray hover:text-brand-charcoal">{tNav("blog")}</Link>
-            <Link href="/faq" className="text-sm font-medium text-brand-gray hover:text-brand-charcoal">{tNav("faq")}</Link>
-          </div>
-          <div className="flex items-center gap-2">
-            <AuthNav />
-            <MobileNav />
-          </div>
-        </div>
-      </nav>
+      <SiteHeader />
 
       <main className="flex-1">
         {/* ---- Hero ---- */}

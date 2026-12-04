@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/features/blog/articles";
 import { ARTICLES } from "@/knowledge/_index";
+import { USE_CASES } from "@/features/showcase/uses";
 
 export const dynamic = "force-static";
 
@@ -43,5 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  return [...staticPages, ...blogPages, ...libraryPages];
+  const usePages: MetadataRoute.Sitemap = USE_CASES.map((u) => ({
+    url: `${SITE_URL}/uses/${u.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...usePages, ...blogPages, ...libraryPages];
 }
