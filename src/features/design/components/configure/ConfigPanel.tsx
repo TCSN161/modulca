@@ -4,7 +4,7 @@ import { useState } from "react";
 import { formatNumber } from "@/shared/lib/format";
 import { useDesignStore } from "../../store";
 import { FINISH_LEVELS } from "@/shared/types";
-import { getPresetsForType, getPreset, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
+import { getPresetsForType, getPreset, presetText, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { useLocale } from "next-intl";
 import { presetFitsWalls } from "../../rules/adapt";
 import { normalizeRotation, rotatePreset } from "../../layoutRotation";
@@ -103,6 +103,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
             <div className="space-y-2">
               {presets.map((preset) => {
                 const missing = missingSides(preset);
+                const text = presetText(preset, lang);
                 return (
                   <button
                     key={preset.id}
@@ -120,7 +121,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-brand-teal-800">
-                          {preset.label}
+                          {text.label}
                         </span>
                         {preset.tier === "premium" && (
                           <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-brand-amber-700 uppercase">
@@ -129,8 +130,13 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                         )}
                       </div>
                       <div className="text-xs text-gray-500">
-                        {preset.description}
+                        {text.description}
                       </div>
+                      {text.note && (
+                        <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-note">
+                          ⓘ {text.note}
+                        </div>
+                      )}
                       {missing.length > 0 && (
                         <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-fit-note">
                           ⚠ {RULE_UI.needsSolidWall[lang]} {missing.map((d) => DIR_TEXT[d][lang]).join(", ")}.
@@ -275,7 +281,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
               <div className="flex justify-between">
                 <span className="text-gray-500">Layout</span>
                 <span className="font-medium text-brand-teal-800">
-                  {(getPreset(mod.moduleType, mod.layoutPreset) || getPresetsForType(mod.moduleType)[0])?.label || "Default"}
+                  {presetText(getPreset(mod.moduleType, mod.layoutPreset) ?? presets[0], lang).label}
                 </span>
               </div>
               <div className="flex justify-between">

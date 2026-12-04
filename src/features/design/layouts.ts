@@ -14,6 +14,8 @@
  */
 
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
+import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
+import type { LocalText } from "./rules/types";
 
 export type Facing = "south" | "north" | "east" | "west";
 
@@ -41,7 +43,16 @@ export interface FurnitureItem {
   outside?: boolean;
 }
 
+/** Translated preset texts; `label` / `description` stay the English fallback. */
+export interface PresetText {
+  label: LocalText;
+  description: LocalText;
+  /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
+  note?: LocalText;
+}
+
 export interface LayoutPreset {
+  text?: PresetText;
   id: string;
   label: string;
   description: string;
@@ -89,7 +100,7 @@ export function modelFrame(item: FurnitureItem): { rotationY: number; modelW: nu
   };
 }
 
-export const ROOM_LAYOUTS: RoomLayouts[] = [
+const BASE_LAYOUTS: RoomLayouts[] = [
   // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office
   ...ANNEX_ROOM_LAYOUTS,
   {
@@ -454,6 +465,21 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
     ],
   },
 ];
+
+/** Presets from the module renders go after the existing ones (the first stays the default). */
+export const ROOM_LAYOUTS: RoomLayouts[] = BASE_LAYOUTS.map((r) => ({
+  ...r,
+  presets: [...r.presets, ...(MODULE_RENDER_PRESETS[r.moduleType] ?? [])],
+}));
+
+/** Name, description and note of a preset in the user's language. */
+export function presetText(preset: LayoutPreset, lang: keyof LocalText) {
+  return {
+    label: preset.text?.label[lang] ?? preset.label,
+    description: preset.text?.description[lang] ?? preset.description,
+    note: preset.text?.note?.[lang],
+  };
+}
 
 /** Get the presets for a given module type */
 export function getPresetsForType(moduleType: string): LayoutPreset[] {
