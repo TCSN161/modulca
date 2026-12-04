@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`35 presets (24 rooms + 11 annex, 5.12) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`38 presets (24 rooms + 11 annex 5.12 + 3 small-space 5.16) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "bathroom/accessible": [],
   "bathroom/spa": [
@@ -14,11 +14,22 @@ exports[`35 presets (24 rooms + 11 annex, 5.12) against the rules > violation li
     "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
     "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
   ],
+  "bedroom/alcove-guest": [
+    "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
+  ],
+  "bedroom/bunk": [
+    "GEN-07 block [bunk] top 175 cm within 40 cm of the window on side 0",
+    "GEN-07 block [bunk] top 175 cm within 40 cm of the window on side 1",
+    "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
+    "GEN-13 block [bunk] backed onto a window on side 1, not a solid wall",
+    "GEN-13 block [wardrobe] backed onto a window on side 1, not a solid wall",
+  ],
   "bedroom/rest": [
     "GEN-04 warn [bed] bed within 120 cm straight in from the door on side 2",
     "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
   ],
   "bedroom/social": [],
+  "bedroom/twin-guest": [],
   "bedroom/workspace": [
     "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",

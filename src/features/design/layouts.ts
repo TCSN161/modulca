@@ -14,6 +14,7 @@
  */
 
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
+import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 
 export type Facing = "south" | "north" | "east" | "west";
 
@@ -56,6 +57,17 @@ export interface LayoutPreset {
   needsSolidWall?: Facing[];
   /** Side whose centred door the preset leaves free. Default south; turns with the layout. */
   doorSide?: Facing;
+  /** 5.16: translated name / description for the picker (falls back to label / description). */
+  name?: PresetText;
+  about?: PresetText;
+}
+
+export interface PresetText { ro: string; en: string; nl: string }
+
+/** Picker text in the UI language (5.16); older presets are English only. */
+export function presetText(p: LayoutPreset, lang: string): { name: string; about: string } {
+  const l = lang === "ro" || lang === "nl" ? lang : "en";
+  return { name: p.name?.[l] ?? p.label, about: p.about?.[l] ?? p.description };
 }
 
 export interface RoomLayouts {
@@ -89,7 +101,7 @@ export function modelFrame(item: FurnitureItem): { rotationY: number; modelW: nu
   };
 }
 
-export const ROOM_LAYOUTS: RoomLayouts[] = [
+const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
   // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office
   ...ANNEX_ROOM_LAYOUTS,
   {
@@ -454,6 +466,12 @@ export const ROOM_LAYOUTS: RoomLayouts[] = [
     ],
   },
 ];
+
+/** 5.16: small-space presets (R8) appended to the room type of the same name. */
+export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
+  ...r,
+  presets: [...r.presets, ...SMALL_SPACE_LAYOUTS.filter((x) => x.moduleType === r.moduleType).flatMap((x) => x.presets)],
+}));
 
 /** Get the presets for a given module type */
 export function getPresetsForType(moduleType: string): LayoutPreset[] {

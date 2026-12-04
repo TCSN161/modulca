@@ -1,0 +1,105 @@
+/**
+ * 5.16 — small-space presets from R8 (`docs/research/2026-12-03-R8-tiny-houses.md`
+ * §3 patterns PT-xx, §4 proposals P1–P6), for ONE module (2.5 × 2.5 m interior).
+ *
+ * Same frame as layouts.ts: metres on the 3 × 3 m module, interior 0.25–2.75,
+ * X west → east, Z north → south, door centred south (DOOR_ZONE kept free).
+ * Comments give the room frame in cm (origin = north-west inner corner), as in R8.
+ * layouts.ts appends these presets to the room type of the same name.
+ *
+ * Every preset passes the rule checker with its `needsSolidWall` sides solid
+ * (rules/check.small.test.ts). Changes against R8, rules unchanged:
+ *  - P1 uses a single 90 bed: a 140 double facing a centred door in one module is
+ *    always ≤ 110 cm from the door wall (GEN-04 warn, like bedroom/rest).
+ *  - P2/P3: bookshelves would stand on the garden office's east/west windows
+ *    (GEN-07) → wall shelf above the desk on the solid north wall; P2 desk 120
+ *    (160 left 65 cm in front of the desk, OFF-02).
+ *  - P5/P6: bookshelf / mirror only on a solid wall (GEN-13).
+ * No sleeping loft (PT-06 needs 294 cm, B0/R8). Bunk upper mattress ~150 cm:
+ * ≥ 90 cm left above even at 240 cm clear; bedroom has no low variant.
+ *
+ * Labels with a real GLB (exact size, model frame ±5 %): Single Bed 0.9 / 0.8 × 2.0,
+ * Wardrobe 0.8 × 0.51, Nightstand 0.4 × 0.35, Chair 0.41, Dining Table 1.2 × 0.75,
+ * Office Desk 1.2 × 0.6 / 1.6 × 0.8, Office Chair 0.66 × 0.63, Drawer Unit 0.42 × 0.55,
+ * Bookshelf 1.0 × 0.35, Yoga Mat 0.61 × 1.83, Mirror 0.6 × 0.03.
+ * Placeholders for Chat 3 (furniturePlaceholders.ts): Headboard Shelf, Fold-down
+ * Table, Bunk Bed, Storage Bench, Window Seat, Wall Shelf, Armchair (+ the older
+ * Side Table, Sideboard, Coat Rack kit/primitive paths).
+ */
+import type { RoomLayouts } from "./layouts";
+
+export const SMALL_SPACE_LAYOUTS: RoomLayouts[] = [
+  {
+    moduleType: "bedroom",
+    presets: [
+      {
+        // R8 P1 (PT-02 alcove bed, PT-03 headboard storage, PT-09 fold-down table)
+        id: "alcove-guest",
+        label: "Alcove Guest Room",
+        description: "Bed from wall to wall with a headboard shelf, wardrobe, fold-down table",
+        name: { ro: "Cameră de oaspeți cu pat în nișă", en: "Alcove guest room", nl: "Logeerkamer met bedalkoof" },
+        about: {
+          ro: "Pat 90 × 200 de la perete la perete, raft la capul patului, dulap, masă rabatabilă",
+          en: "90 × 200 bed from wall to wall, headboard shelf, wardrobe, fold-down table",
+          nl: "Bed 90 × 200 van muur tot muur, plank aan het hoofdeinde, kast, klaptafel",
+        },
+        tier: "free",
+        needsSolidWall: ["east", "south"],
+        furniture: [
+          // shelf 0–30 × 0–90, bed 30–230 × 0–90 (long side south free)
+          { id: "headboard", label: "Headboard Shelf", x: 0.25, z: 0.25, width: 0.3, depth: 0.9, height: 0.9, color: "#C4A882", facing: "east" },
+          { id: "bed", label: "Single Bed", x: 0.55, z: 0.25, width: 2.0, depth: 0.9, height: 0.45, color: "#8B7355", facing: "east" },
+          // wardrobe 170–250 × 199–250, right of the door
+          { id: "wardrobe", label: "Wardrobe", x: 1.95, z: 2.24, width: 0.8, depth: 0.51, height: 2.2, color: "#A0926B", facing: "north" },
+          // open state 70 × 60 (worst case), left of the door
+          { id: "table", label: "Fold-down Table", x: 0.25, z: 2.15, width: 0.7, depth: 0.6, height: 0.75, color: "#C4A882", facing: "north" },
+          { id: "chair", label: "Chair", x: 0.4, z: 1.65, width: 0.41, depth: 0.41, height: 0.82, color: "#555555" },
+        ],
+      },
+      {
+        // R8 P4 (PT-04 bunk, PT-11 storage bench)
+        id: "bunk",
+        label: "Bunk Room",
+        description: "Bunk bed for two on the solid north wall, wardrobe, storage bench",
+        name: { ro: "Cameră cu pat supraetajat", en: "Bunk room", nl: "Kamer met stapelbed" },
+        about: {
+          ro: "Pat supraetajat 2 × 90 × 200 cu scară și balustradă, dulap, bancă cu ladă; nu în modulul jos",
+          en: "Bunk bed 2 × 90 × 200 with ladder and guard rail, wardrobe, storage bench; not for the low module",
+          nl: "Stapelbed 2 × 90 × 200 met ladder en valrand, kast, bergbank; niet in de lage module",
+        },
+        tier: "free",
+        needsSolidWall: ["east", "north"],
+        furniture: [
+          // 45–245 × 0–90 (40 off the west window, head on the solid east wall), upper mattress top ~150, guard to 175
+          { id: "bunk", label: "Bunk Bed", x: 0.7, z: 0.25, width: 2.0, depth: 0.9, height: 1.75, color: "#8B7355", facing: "west" },
+          { id: "nightstand", label: "Nightstand", x: 0.25, z: 0.25, width: 0.4, depth: 0.35, height: 0.45, color: "#8B7355" },
+          // 199–250 × 95–175, front 60 free to x 139
+          { id: "wardrobe", label: "Wardrobe", x: 2.24, z: 1.2, width: 0.51, depth: 0.8, height: 2.2, color: "#A0926B", facing: "west" },
+          // 0–45 × 100–220 under the west window
+          { id: "bench", label: "Storage Bench", x: 0.25, z: 1.25, width: 0.45, depth: 1.2, height: 0.45, color: "#C4A882", facing: "east" },
+        ],
+      },
+      {
+        // two single beds, PT-21 (free middle); all real models
+        id: "twin-guest",
+        label: "Twin Guest Room",
+        description: "Two single beds along the side walls, nightstand between, coat hooks by the door",
+        name: { ro: "Cameră de oaspeți cu două paturi", en: "Twin guest room", nl: "Logeerkamer met twee bedden" },
+        about: {
+          ro: "Două paturi 80 × 200 pe pereții laterali, noptieră între ele, cuier lângă ușă",
+          en: "Two 80 × 200 beds on the side walls, nightstand between them, coat hooks by the door",
+          nl: "Twee bedden 80 × 200 langs de zijmuren, nachtkastje ertussen, kapstok bij de deur",
+        },
+        tier: "free",
+        needsSolidWall: ["south"],
+        furniture: [
+          // 0–80 and 170–250 × 0–200: the 90 cm aisle is the door corridor
+          { id: "bed-w", label: "Single Bed", x: 0.25, z: 0.25, width: 0.8, depth: 2.0, height: 0.45, color: "#8B7355" },
+          { id: "nightstand", label: "Nightstand", x: 1.3, z: 0.25, width: 0.4, depth: 0.35, height: 0.45, color: "#8B7355" },
+          { id: "bed-e", label: "Single Bed", x: 1.95, z: 0.25, width: 0.8, depth: 2.0, height: 0.45, color: "#8B7355" },
+          { id: "coat-rack", label: "Coat Rack", x: 0.3, z: 2.67, width: 0.7, depth: 0.08, height: 0.25, color: "#8B7355", facing: "north", mountY: 1.6 },
+        ],
+      },
+    ],
+  },
+];

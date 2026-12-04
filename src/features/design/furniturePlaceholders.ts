@@ -62,6 +62,14 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "lawn mower": "lawn mower storage bay 60 × 160 × 110",
   "drawer unit": "drawer unit 42 × 55 × 57",
   "garden bench": "garden bench, seat 45",
+  // 5.16 small-space presets (R8 §4.1, smallSpaceLayouts.ts)
+  "headboard shelf": "headboard shelf 30 deep × 90 high, bed width 90 / 140 (R8 PT-03)",
+  "fold-down table": "wall fold-down table 70 × 60 open, ~15 folded, top 75 (R8 PT-09; open state drawn)",
+  "bunk bed": "bunk bed 2 × 90 × 200, upper mattress top ~150, ladder + guard rail to 175 (R8 PT-04)",
+  "storage bench": "storage bench with lid, seat 45 high, 45 deep, length 100–180 (R8 PT-11)",
+  "window seat": "window seat with storage, 60 deep, 45 high, up to 250 long, under the sill (R8 PT-12)",
+  "wall shelf": "wall shelf 25 deep × 30 high, 120 / 160 long, hung at 140 (R8 PT-18)",
+  armchair: "reading armchair 75 × 75 × 80 (R8 §4.1 #5)",
 };
 
 export function isPlaceholderLabel(label: string): boolean {
