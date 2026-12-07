@@ -1870,7 +1870,8 @@
       "title": "O cameră în plus, în grădina ta",
       "subtitle": "Vezi ce ai voie să construiești, cum poate arăta și ce intră în preț, înainte să suni un producător.",
       "ctaUses": "Alege utilizarea",
-      "ctaLand": "Pornește de la teren"
+      "ctaLand": "Pornește de la teren",
+      "demo": "Vezi un proiect demo, fără cont"
     },
     "concept": {
       "badge": "Randare concept",
@@ -2082,9 +2083,9 @@
         "name": "Cameră de muzică",
         "tagline": "Repetiții departe de dormitoare.",
         "intro": "Un modul pentru ascultat și repetat. Izolația acustică se proiectează separat; nu o garantăm din varianta standard.",
-        "fit1": "Canapea și mobilă joasă",
-        "fit2": "Ecran sau panou pe perete",
-        "fit3": "Loc pentru instrumente"
+        "fit1": "Clapă pe stativ și scaun înalt",
+        "fit2": "Chitară și două boxe",
+        "fit3": "Canapea pentru ascultat"
       },
       "craft-workshop": {
         "name": "Atelier creativ",
@@ -2126,6 +2127,32 @@
         "fit2": "Rafturi metalice",
         "fit3": "Raft de lemn pe peretele din spate"
       }
+    },
+    "platform": {
+      "title": "Ce faci pe platformă",
+      "subtitle": "Capturi reale dintr-un proiect demo. Unele ecrane sunt încă în engleză, iar desenele și ruta legală sunt orientative.",
+      "land": {
+        "title": "Teren",
+        "text": "Desenezi zona pe hartă și așezi modulele pe grilă.",
+        "alt": "Harta cu zona desenată și două module așezate"
+      },
+      "model": {
+        "title": "3D",
+        "text": "Vezi modulele în 3D și muți mobilierul.",
+        "alt": "Vedere 3D a două module mobilate"
+      },
+      "render": {
+        "title": "Randări",
+        "text": "Alegi unghiul și lumina, apoi generezi imaginea.",
+        "alt": "Previzualizare din interior cu lumină de zi"
+      },
+      "paperwork": {
+        "title": "Acte",
+        "text": "Desene orientative și pașii rutei de autorizare din România.",
+        "alt": "Lista de pași pentru autorizare"
+      },
+      "demo": "Încearcă în proiectul demo, fără cont →",
+      "credit": "Hartă © contribuitorii OpenStreetMap"
     }
   }
 }

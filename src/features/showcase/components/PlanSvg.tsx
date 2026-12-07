@@ -34,6 +34,12 @@ export default function PlanSvg({ use, label, className }: { use: UseCase; label
               ))}
             {m.front !== "open" && <rect x={ox} y={0} width={3} height={0.12} fill={WALL} />}
             {m.front === "solid" && <rect x={ox} y={2.88} width={3} height={0.12} fill={WALL} />}
+            {m.front === "doors" && (
+              <>
+                <rect x={ox} y={2.88} width={0.6} height={0.12} fill={WALL} />
+                <rect x={ox + 2.4} y={2.88} width={0.6} height={0.12} fill={WALL} />
+              </>
+            )}
             {m.front === "glass" && <rect x={ox} y={2.9} width={3} height={0.06} fill="#7FA6B5" />}
             {m.front === "open" && (
               <rect x={ox} y={0} width={3} height={3} fill="none" stroke="#8A9A5B" strokeWidth={0.025} strokeDasharray="0.14 0.1" />

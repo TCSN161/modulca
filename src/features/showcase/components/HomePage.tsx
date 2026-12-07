@@ -5,6 +5,7 @@ import { softwareAppSchema, jsonLdScript } from "@/shared/lib/schema";
 import { FEATURED_USES, OTHER_USES } from "../uses";
 import SiteHeader from "./SiteHeader";
 import Hero from "./Hero";
+import PlatformShots from "./PlatformShots";
 import UseCard from "./UseCard";
 import ContactSection from "./Contact";
 import Faq from "./Faq";
@@ -45,6 +46,8 @@ export default function HomePage() {
             <p className="mt-6 text-xs leading-relaxed text-brand-gray">{t("route.disclaimer")}</p>
           </div>
         </section>
+
+        <PlatformShots />
 
         <section id="sizes" className="scroll-mt-20 bg-brand-bone-200 px-4 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl">

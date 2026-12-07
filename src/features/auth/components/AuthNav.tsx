@@ -8,7 +8,8 @@ import { useAuthStore } from "../store";
  * Auth-aware nav buttons: shows "Log in" when logged out,
  * shows user avatar/name + Dashboard link when logged in.
  */
-export function AuthNav() {
+/** `demoAsLink`: quiet demo link (wide screens only) where the header has its own main button. */
+export function AuthNav({ demoAsLink = false }: { demoAsLink?: boolean } = {}) {
   const { isAuthenticated, userName, userAvatar, userEmail } = useAuthStore();
   const t = useTranslations("auth.nav");
 
@@ -23,7 +24,11 @@ export function AuthNav() {
         </Link>
         <Link
           href="/project/demo/choose"
-          className="rounded-[12px] bg-brand-olive-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-olive-800"
+          className={
+            demoAsLink
+              ? "hidden whitespace-nowrap text-sm font-medium text-brand-gray transition-colors hover:text-brand-charcoal xl:inline"
+              : "rounded-[12px] bg-brand-olive-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-olive-800"
+          }
         >
           {t("tryFreeDemo")}
         </Link>
