@@ -1,6 +1,6 @@
 # Ciornă: completări „Program de recomandări” pentru `/privacy`
 
-> **Ciornă, de aprobat de Costin; nu e aviz juridic.** Nu este publicată; `src/app/(app)/privacy/page.tsx` nu a fost modificat.
+> **✅ Aprobată de Costin pe 7 dec 2026, cu sarea secretă (PR #20).** Nu e aviz juridic. Se publică miercuri 9 dec împreună cu Termenii. Încă nepublicată; `src/app/(app)/privacy/page.tsx` nu a fost modificat.
 > Scrisă de 1.07 MAIN (7 dec 2026) ca pereche pentru `docs/drafts/terms-referral-section-2026-12-04.md` (punctul 5 de acolo).
 > Sursa: codul, nu specificația — `src/features/referral/rules.ts` (`normalizeEmailForAbuse`, `hashEmail`, `hashIp`), `src/features/referral/server.ts`, migrația `017_referrals_downgrade.sql`, cron `src/app/api/cron/billing-daily/route.ts` (apelează `purge_referral_ip_hashes` zilnic).
 > Pagina `/privacy` are azi textul doar în engleză (cheile de titlu sunt traduse, corpul nu). Ciorna dă RO + EN + NL ca să fie gata când se traduce pagina; la publicare intră cel puțin EN.
