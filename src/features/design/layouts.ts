@@ -14,6 +14,7 @@
  */
 
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
+import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 
 export type Facing = "south" | "north" | "east" | "west";
@@ -60,14 +61,16 @@ export interface LayoutPreset {
   /** 5.16: translated name / description for the picker (falls back to label / description). */
   name?: PresetText;
   about?: PresetText;
+  /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
+  note?: PresetText;
 }
 
 export interface PresetText { ro: string; en: string; nl: string }
 
 /** Picker text in the UI language (5.16); older presets are English only. */
-export function presetText(p: LayoutPreset, lang: string): { name: string; about: string } {
+export function presetText(p: LayoutPreset, lang: string): { name: string; about: string; note?: string } {
   const l = lang === "ro" || lang === "nl" ? lang : "en";
-  return { name: p.name?.[l] ?? p.label, about: p.about?.[l] ?? p.description };
+  return { name: p.name?.[l] ?? p.label, about: p.about?.[l] ?? p.description, note: p.note?.[l] };
 }
 
 export interface RoomLayouts {
@@ -467,10 +470,14 @@ const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
   },
 ];
 
-/** 5.16: small-space presets (R8) appended to the room type of the same name. */
+/** Small-space (5.16, R8) and module-render presets go after the existing ones (the first stays the default). */
 export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
   ...r,
-  presets: [...r.presets, ...SMALL_SPACE_LAYOUTS.filter((x) => x.moduleType === r.moduleType).flatMap((x) => x.presets)],
+  presets: [
+    ...r.presets,
+    ...SMALL_SPACE_LAYOUTS.filter((x) => x.moduleType === r.moduleType).flatMap((x) => x.presets),
+    ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
+  ],
 }));
 
 /** Get the presets for a given module type */

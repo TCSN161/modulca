@@ -1,8 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`43 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`48 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "bathroom/accessible": [],
+  "bathroom/dressing": [
+    "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
+    "GEN-07 block [mirror] top 185 cm within 40 cm of the window on side 0",
+    "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
+    "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
+  ],
   "bathroom/spa": [
     "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
     "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
@@ -30,6 +36,9 @@ exports[`43 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16) against the 
   ],
   "bedroom/social": [],
   "bedroom/twin-guest": [],
+  "bedroom/window-bed": [
+    "GEN-04 warn [bed] bed within 120 cm straight in from the door on side 2",
+  ],
   "bedroom/workspace": [
     "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
@@ -60,8 +69,10 @@ exports[`43 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16) against the 
     "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 3",
     "GEN-13 block [fridge] backed onto a window on side 0, not a solid wall",
   ],
+  "kitchen/u-shape": [],
   "living/dining": [],
   "living/dining-nook": [],
+  "living/dining-six": [],
   "living/lounge": [
     "GEN-07 block [tv] top 155 cm within 40 cm of the window on side 3",
     "GEN-13 block [tv] backed onto a window on side 3, not a solid wall",
@@ -79,6 +90,7 @@ exports[`43 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16) against the 
     "GEN-07 block [shelf] top 150 cm within 40 cm of the window on side 3",
     "GEN-13 block [shelf] backed onto a window on side 3, not a solid wall",
   ],
+  "office/long-worktop": [],
   "office/meeting": [
     "GEN-07 block [whiteboard] top 190 cm within 40 cm of the window on side 3",
     "GEN-13 block [whiteboard] backed onto a window on side 3, not a solid wall",

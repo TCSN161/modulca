@@ -62,6 +62,9 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "lawn mower": "lawn mower storage bay 60 × 160 × 110",
   "drawer unit": "drawer unit 42 × 55 × 57",
   "garden bench": "garden bench, seat 45",
+  // module-render presets
+  "bathroom partition": "dressing / bathroom partition, 8 cm, 210 high",
+  "partition door": "sliding door leaf on the partition, 80 cm",
   // 5.16 small-space presets (R8 §4.1, smallSpaceLayouts.ts)
   "headboard shelf": "headboard shelf 30 deep × 90 high, bed width 90 / 140 (R8 PT-03)",
   "fold-down table": "wall fold-down table 70 × 60 open, ~15 folded, top 75 (R8 PT-09; open state drawn)",

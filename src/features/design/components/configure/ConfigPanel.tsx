@@ -103,6 +103,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
             <div className="space-y-2">
               {presets.map((preset) => {
                 const missing = missingSides(preset);
+                const text = presetText(preset, lang);
                 return (
                   <button
                     key={preset.id}
@@ -120,7 +121,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-brand-teal-800">
-                          {presetText(preset, lang).name}
+                          {text.name}
                         </span>
                         {preset.tier === "premium" && (
                           <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-brand-amber-700 uppercase">
@@ -129,8 +130,13 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                         )}
                       </div>
                       <div className="text-xs text-gray-500">
-                        {presetText(preset, lang).about}
+                        {text.about}
                       </div>
+                      {text.note && (
+                        <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-note">
+                          ⓘ {text.note}
+                        </div>
+                      )}
                       {missing.length > 0 && (
                         <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-fit-note">
                           ⚠ {RULE_UI.needsSolidWall[lang]} {missing.map((d) => DIR_TEXT[d][lang]).join(", ")}.
