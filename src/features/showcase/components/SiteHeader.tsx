@@ -38,7 +38,13 @@ export default function SiteHeader() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
-          <AuthNav />
+          <AuthNav demoAsLink />
+          <Link
+            href="/project/new"
+            className="whitespace-nowrap rounded-[12px] bg-brand-olive-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-olive-800"
+          >
+            {t("start")}
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">

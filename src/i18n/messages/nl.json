@@ -1870,7 +1870,8 @@
       "title": "Een extra kamer, in je tuin",
       "subtitle": "Zie wat je mogelijk mag bouwen, hoe het eruit kan zien en wat in de prijs zit, voordat je een producent belt.",
       "ctaUses": "Kies een gebruik",
-      "ctaLand": "Begin bij je grond"
+      "ctaLand": "Begin bij je grond",
+      "demo": "Bekijk een demoproject, zonder account"
     },
     "concept": {
       "badge": "Conceptrender",
@@ -2082,9 +2083,9 @@
         "name": "Muziekkamer",
         "tagline": "Oefenen ver van de slaapkamers.",
         "intro": "Een module om te luisteren en oefenen. Geluidsisolatie wordt apart ontworpen; de standaardbouw garandeert die niet.",
-        "fit1": "Een bank en lage meubels",
-        "fit2": "Een scherm of paneel aan de wand",
-        "fit3": "Ruimte voor instrumenten"
+        "fit1": "Een stagepiano met hoge kruk",
+        "fit2": "Een gitaar en twee boxen",
+        "fit3": "Een bank om te luisteren"
       },
       "craft-workshop": {
         "name": "Hobbywerkplaats",
@@ -2126,6 +2127,32 @@
         "fit2": "Stalen rekken",
         "fit3": "Houten rek aan de achterwand"
       }
+    },
+    "platform": {
+      "title": "Wat je op het platform doet",
+      "subtitle": "Echte schermafbeeldingen uit een demoproject. Sommige schermen zijn nog Engelstalig; tekeningen en vergunningsroute zijn indicatief.",
+      "land": {
+        "title": "Grond",
+        "text": "Teken je zone op de kaart en plaats modules op het raster.",
+        "alt": "Kaart met getekende zone en twee geplaatste modules"
+      },
+      "model": {
+        "title": "3D",
+        "text": "Bekijk de modules in 3D en verplaats de meubels.",
+        "alt": "3D-weergave van twee ingerichte modules"
+      },
+      "render": {
+        "title": "Renders",
+        "text": "Kies standpunt en licht en genereer het beeld.",
+        "alt": "Interieurvoorbeeld bij daglicht"
+      },
+      "paperwork": {
+        "title": "Papieren",
+        "text": "Indicatieve tekeningen en de stappen van de Roemeense vergunningsroute.",
+        "alt": "Lijst met vergunningsstappen"
+      },
+      "demo": "Probeer het in het demoproject, zonder account →",
+      "credit": "Kaart © OpenStreetMap-bijdragers"
     }
   }
 }

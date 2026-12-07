@@ -1478,7 +1478,8 @@
       "title": "An extra room, in your garden",
       "subtitle": "See what you may be allowed to build, how it can look and what goes into the price, before you call a producer.",
       "ctaUses": "Choose a use",
-      "ctaLand": "Start from your land"
+      "ctaLand": "Start from your land",
+      "demo": "View a demo project, no account needed"
     },
     "concept": {
       "badge": "Concept render",
@@ -1690,9 +1691,9 @@
         "name": "Music room",
         "tagline": "Practice away from the bedrooms.",
         "intro": "A module for listening and practising. Sound insulation is designed separately; the standard build does not guarantee it.",
-        "fit1": "A sofa and low furniture",
-        "fit2": "A screen or panel on the wall",
-        "fit3": "Room for instruments"
+        "fit1": "A stage piano with a high stool",
+        "fit2": "A guitar and two speakers",
+        "fit3": "A sofa for listening"
       },
       "craft-workshop": {
         "name": "Craft workshop",
@@ -1734,6 +1735,32 @@
         "fit2": "Steel shelving",
         "fit3": "Wood shelving on the back wall"
       }
+    },
+    "platform": {
+      "title": "What you do on the platform",
+      "subtitle": "Real screenshots from a demo project. The drawings and the permit route are indicative.",
+      "land": {
+        "title": "Land",
+        "text": "Draw your area on the map and place modules on the grid.",
+        "alt": "Map with a drawn area and two placed modules"
+      },
+      "model": {
+        "title": "3D",
+        "text": "See the modules in 3D and move the furniture.",
+        "alt": "3D view of two furnished modules"
+      },
+      "render": {
+        "title": "Renders",
+        "text": "Pick the viewpoint and light, then generate the image.",
+        "alt": "Interior preview in daylight"
+      },
+      "paperwork": {
+        "title": "Paperwork",
+        "text": "Indicative drawings and the steps of the Romanian permit route.",
+        "alt": "List of permit steps"
+      },
+      "demo": "Try it in the demo project, no account needed →",
+      "credit": "Map © OpenStreetMap contributors"
     }
   }
 }

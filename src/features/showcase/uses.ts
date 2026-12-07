@@ -25,8 +25,10 @@ export interface ShowModule {
   preset?: string;
   /** … or a concept arrangement that the configurator does not have yet. */
   items?: ShowItem[];
-  /** South side of the module in the picture. */
-  front: "glass" | "open" | "solid";
+  /** Concept props added on top of the preset. */
+  extra?: ShowItem[];
+  /** South side of the module in the picture ("doors" = double doors, shown open). */
+  front: "glass" | "open" | "solid" | "doors";
 }
 
 export interface UseCase {
@@ -64,6 +66,15 @@ const ATELIER: ShowItem[] = [
   item("table", "Work Table", 0.25, 0.25, 1.2, 0.6, 0.75, { glb: real("desk-120"), color: "#C8A165" }),
   item("shelf", "Wood Shelving", 1.65, 0.25, 0.89, 0.5, 1.79, { glb: real("shelving-wood-89"), color: "#C8A165" }),
   item("stool", "Bar Stool", 1.25, 1.3, 0.35, 0.35, 0.7, { glb: real("stool-bar-35") }),
+];
+
+const MUSIC: ShowItem[] = [
+  item("speaker-w", "Speaker", 0.3, 0.27, 0.3, 0.3, 1.0, { color: "#262626" }),
+  item("piano", "Stage Piano", 0.75, 0.3, 1.35, 0.42, 0.82, { color: "#1C1C19" }),
+  item("speaker-e", "Speaker", 2.3, 0.27, 0.3, 0.3, 1.0, { color: "#262626" }),
+  item("stool", "Bar Stool", 1.25, 0.95, 0.35, 0.35, 0.7, { glb: real("stool-bar-35") }),
+  item("guitar", "Guitar", 0.35, 1.2, 0.4, 0.3, 1.05, { color: "#9A5A24" }),
+  item("sofa", "Sofa", 1.9, 1.15, 0.85, 1.4, 0.78, { color: "#6E7E5A", facing: "west" }),
 ];
 
 export const USE_CASES: UseCase[] = [
@@ -110,33 +121,44 @@ export const USE_CASES: UseCase[] = [
     ],
   },
   {
-    slug: "music-room", render: false, route: "veryUnclear",
-    modules: [{ type: "living", preset: "media", front: "glass" }],
+    slug: "music-room", render: true, route: "veryUnclear",
+    modules: [{ type: "living", items: MUSIC, front: "glass" }],
   },
   {
-    slug: "craft-workshop", render: false, route: "unclear",
+    slug: "craft-workshop", render: true, route: "unclear",
     modules: [{ type: "workshop", preset: "workbench", front: "glass" }],
   },
   {
-    slug: "library", render: false, route: "veryUnclear",
-    modules: [{ type: "living", preset: "window-seat", front: "glass" }],
+    slug: "library", render: true, route: "veryUnclear",
+    modules: [{
+      type: "living", preset: "window-seat", front: "glass",
+      extra: [
+        item("cushion-w", "Cushion", 0.35, 0.3, 0.45, 0.2, 0.34, { color: "#A8662F", mountY: 0.45 }),
+        item("cushion-m", "Cushion", 1.0, 0.3, 0.45, 0.2, 0.34, { color: "#56642B", mountY: 0.45 }),
+        item("cushion-e", "Cushion", 1.65, 0.3, 0.45, 0.2, 0.34, { color: "#D9CBB0", mountY: 0.45 }),
+      ],
+    }],
   },
   {
-    slug: "playroom", render: false, route: "veryUnclear",
-    modules: [{ type: "living", preset: "dining-nook", front: "glass" }],
+    slug: "playroom", render: true, route: "veryUnclear",
+    modules: [{
+      type: "living", preset: "dining-nook", front: "glass",
+      extra: [item("game", "Board Game", 0.93, 1.0, 0.5, 0.5, 0.03, { color: "#2F5D50", mountY: 0.75 })],
+    }],
   },
   {
-    slug: "summer-kitchen", render: false, route: "possible",
+    slug: "summer-kitchen", render: true, route: "possible",
     modules: [{ type: "summer-kitchen", preset: "line", front: "open" }],
   },
   {
-    slug: "garden-storage", render: false, route: "possible",
-    modules: [{ type: "workshop", preset: "garden-shed", front: "solid" }],
+    slug: "garden-storage", render: true, route: "possible",
+    modules: [{ type: "workshop", preset: "garden-shed", front: "doors" }],
   },
 ];
 
-export const FEATURED_USES = USE_CASES.filter((u) => u.render);
-export const OTHER_USES = USE_CASES.filter((u) => !u.render);
+/** The first six lead the home page; the rest follow under "more uses". */
+export const FEATURED_USES = USE_CASES.slice(0, 6);
+export const OTHER_USES = USE_CASES.slice(6);
 
 export function findUse(slug: string | null | undefined): UseCase | undefined {
   return USE_CASES.find((u) => u.slug === slug);
@@ -144,7 +166,8 @@ export function findUse(slug: string | null | undefined): UseCase | undefined {
 
 export function moduleItems(m: ShowModule): ShowItem[] {
   if (m.items) return m.items;
-  return m.preset ? getPreset(m.type, m.preset)?.furniture ?? [] : [];
+  const preset = m.preset ? getPreset(m.type, m.preset)?.furniture ?? [] : [];
+  return m.extra ? [...preset, ...m.extra] : preset;
 }
 
 /** Exterior size of the composition (modules are 3 × 3 m, side by side). */

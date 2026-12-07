@@ -43,6 +43,12 @@ export default function Hero() {
               {t("hero.ctaLand")}
             </Link>
           </div>
+          <Link
+            href="/project/demo/choose"
+            className="mt-4 inline-block py-1 text-sm font-medium text-brand-gray underline underline-offset-4 hover:text-brand-charcoal lg:text-white/85 lg:hover:text-white"
+          >
+            {t("hero.demo")}
+          </Link>
         </div>
       </div>
     </section>

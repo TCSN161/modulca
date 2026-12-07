@@ -159,7 +159,60 @@ def primitive_item(it, ox):
     z0 = BASE + it["baseY"]
     h = it["height"]
     label = it["label"].lower()
-    if "partition" in label:
+    if "cushion" in label:
+        box(x0, y0, z0, x1, y1, z0 + h, m, 0.07)
+    elif "board game" in label:
+        box(x0, y0, z0, x1, y1, z0 + h, m, 0.006)
+        box(x0 + 0.06, y0 + 0.06, z0 + h, x1 - 0.06, y1 - 0.06, z0 + h + 0.004, mat("boardfield", (0.72, 0.62, 0.42), 0.8), 0)
+        for k, rgb in enumerate(((0.55, 0.06, 0.03), (0.05, 0.14, 0.45), (0.75, 0.52, 0.04), (0.04, 0.30, 0.08))):
+            for j in range(2):
+                px, py = x0 + 0.09 + k * 0.095, y0 + 0.1 + j * 0.24 + (k % 2) * 0.03
+                box(px, py, z0 + h, px + 0.035, py + 0.035, z0 + h + 0.06, mat("pawn%d" % k, rgb, 0.4), 0.008)
+    elif "piano" in label:
+        black = mat("piano", (0.012, 0.012, 0.012), 0.35)
+        white = mat("keys", (0.80, 0.78, 0.72), 0.3)
+        top = z0 + h
+        box(x0, y0, top - 0.10, x1, y1, top - 0.02, black, 0.012)
+        box(x0 + 0.05, y0 + 0.02, top - 0.02, x1 - 0.05, y0 + 0.19, top - 0.004, white, 0)
+        n = int((x1 - x0 - 0.1) / 0.045)
+        for i in range(n):
+            if i % 7 not in (2, 6):
+                kx = x0 + 0.05 + i * 0.045 + 0.03
+                box(kx, y0 + 0.085, top - 0.004, kx + 0.024, y0 + 0.19, top + 0.012, black, 0)
+        box(x0 + 0.3, y1 - 0.09, top, x1 - 0.3, y1 - 0.07, top + 0.24, black)
+        for px in (x0 + 0.18, x1 - 0.22):
+            box(px, (y0 + y1) / 2 - 0.02, z0, px + 0.04, (y0 + y1) / 2 + 0.02, top - 0.1, black)
+            box(px - 0.02, y0, z0, px + 0.06, y1, z0 + 0.03, black)
+    elif "speaker" in label:
+        box(x0, y0, z0, x1, y1, z0 + h, m, 0.02)
+        for zc, r in ((h - 0.2, 0.065), (h - 0.45, 0.11)):
+            bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=0.02, location=((x0 + x1) / 2, y0 - 0.006, z0 + zc), rotation=(math.pi / 2, 0, 0))
+            bpy.context.object.data.materials.append(mat("cone", (0.09, 0.09, 0.09), 0.25, 0.5))
+    elif "guitar" in label:
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        dark = mat("fret", (0.05, 0.025, 0.012), 0.4)
+        for zc, r in ((0.28, 0.18), (0.50, 0.135)):
+            bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=0.09, location=(mx, my, z0 + zc), rotation=(math.pi / 2, 0, 0))
+            bpy.context.object.data.materials.append(m)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.055, depth=0.095, location=(mx, my - 0.002, z0 + 0.40), rotation=(math.pi / 2, 0, 0))
+        bpy.context.object.data.materials.append(dark)
+        box(mx - 0.028, my - 0.03, z0 + 0.58, mx + 0.028, my, z0 + 1.0, dark)
+        box(mx - 0.045, my - 0.035, z0 + 0.98, mx + 0.045, my, z0 + 1.1, m)
+        box(mx - 0.12, my - 0.06, z0, mx + 0.12, my + 0.1, z0 + 0.05, mat("stand", (0.012, 0.012, 0.012), 0.4))
+        box(mx - 0.015, my + 0.05, z0, mx + 0.015, my + 0.08, z0 + 0.55, mat("stand", (0.012, 0.012, 0.012), 0.4))
+    elif "mower" in label:
+        green = mat("mowerg", (0.08, 0.22, 0.04), 0.4)
+        black = mat("mowerk", (0.012, 0.012, 0.012), 0.5)
+        box(x0 + 0.06, y0 + 0.05, z0 + 0.12, x1 - 0.06, y0 + 0.85, z0 + 0.34, green, 0.07)
+        box(x0 + 0.17, y0 + 0.22, z0 + 0.34, x1 - 0.17, y0 + 0.6, z0 + 0.52, black, 0.05)
+        for px in (x0 + 0.02, x1 - 0.09):
+            for py in (y0 + 0.17, y0 + 0.72):
+                bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=0.07, location=(px + 0.035, py, z0 + 0.12), rotation=(0, math.pi / 2, 0))
+                bpy.context.object.data.materials.append(black)
+        for px in (x0 + 0.1, x1 - 0.13):
+            o = box(px, y0 + 0.8, z0 + 0.3, px + 0.03, y0 + 0.83, z0 + 1.05, black)
+        box(x0 + 0.1, y0 + 0.8, z0 + 1.02, x1 - 0.1, y0 + 0.84, z0 + 1.06, black)
+    elif "partition" in label:
         # drawn as a glazed cabin wall so the benches stay visible
         for fx in (x0, (x0 + x1) / 2, x1 - 0.05):
             box(fx, y0, z0, fx + 0.05, y1, z0 + h, M_wood())
@@ -174,7 +227,7 @@ def primitive_item(it, ox):
         box(mx - 0.31, my - 0.035, z0 + 0.77, mx + 0.31, my - 0.01, z0 + 1.55, mat("canvas", (0.82, 0.79, 0.72), 0.9))
         for i, rgb in enumerate(((0.45, 0.14, 0.05), (0.10, 0.18, 0.09), (0.60, 0.40, 0.08))):
             box(mx - 0.22 + i * 0.12, my - 0.04, z0 + 0.92 + i * 0.1, mx + 0.0 + i * 0.1, my - 0.036, z0 + 1.1 + i * 0.12, mat("paint%d" % i, rgb, 0.8), 0)
-    elif "chair" in label:
+    elif "chair" in label and "armchair" not in label:
         face = it.get("facing", "south")
         box(x0, y0, z0 + 0.42, x1, y1, z0 + 0.48, m, 0.015)
         k = 0.05
@@ -228,7 +281,8 @@ def building(mods, M):
         else:
             slats(ox + 0.1, ox + 2.9, 2.98, BASE, top, M["slat"], step=0.22)
         for it in mod["items"]:
-            if it.get("outside"):
+            # things outside the footprint (grill) only where nothing is built next to them
+            if it.get("outside") and i != n - 1:
                 continue
             if it.get("glb"):
                 import_item(os.path.join(REPO, "public", it["glb"].lstrip("/")), it, ox)
@@ -249,6 +303,15 @@ def building(mods, M):
             box(ox, 0.04, top - 0.07, ox + 3, 0.12, top, M["frame"])
             box(ox + 0.09, 0.075, BASE + 0.06, ox + 2.91, 0.082, top - 0.07, glass(), 0)
             box(ox + 1.90, 0.0, BASE + 0.95, ox + 1.93, 0.04, BASE + 1.25, M["frame"])
+        elif mod["front"] == "doors":
+            for a, b in ((0.0, 0.55), (2.45, 3.0)):
+                box(ox + a, 0, BASE, ox + b, T, top, M["dark"], 0)
+                slats(ox + a, ox + b, 0, BASE, top, M["dark"], step=0.12, w=0.07)
+            box(ox + 0.55, 0, BASE + 2.3, ox + 2.45, T, top, M["dark"], 0)
+            for hinge, sign in ((ox + 0.55, -1), (ox + 2.45, 1)):
+                leaf = box(-0.95 if sign > 0 else 0, -0.025, BASE, 0 if sign > 0 else 0.95, 0.025, BASE + 2.3, M["slat"])
+                leaf.location = (hinge, -0.03, 0)
+                leaf.rotation_euler.z = math.radians(112) * sign
         elif mod["front"] == "solid":
             box(ox, 0, BASE, ox + 3, T, top, M["dark"], 0)
             slats(ox + 0.05, ox + 2.95, 0, BASE, top, M["dark"], step=0.12, w=0.07)
@@ -353,7 +416,12 @@ def garden(W, M):
         put(tuft, (x, y, 0.02), (s, s, s * 0.55))
 
 
-def sky_and_camera(W):
+# camera angle per scene (degrees; negative = from the west side). A single module
+# seen from the left hides what stands on its west wall, so some look from the right.
+AZIMUTH = {"music-room": 8, "craft-workshop": 21, "library": -15, "playroom": 21, "garden-storage": 20}
+
+
+def sky_and_camera(W, slug):
     sc = bpy.context.scene
     world = bpy.data.worlds.new("w")
     sc.world = world
@@ -383,7 +451,7 @@ def sky_and_camera(W):
     co = bpy.data.objects.new("c", cam)
     target = Vector((W / 2, 1.0, 1.35))
     dist = 6.2 + W * 1.12
-    az = math.radians(-27)
+    az = math.radians(AZIMUTH.get(slug, -27))
     co.location = (target.x + dist * math.sin(az), target.y - dist * math.cos(az), 2.55)
     co.rotation_euler = (target - co.location).to_track_quat("-Z", "Y").to_euler()
     cam.dof.use_dof = True
@@ -434,5 +502,5 @@ for scene in json.load(open(SCENES, encoding="utf-8")):
     M = mats()
     W = building(scene["modules"], M)
     garden(W, M)
-    sky_and_camera(W)
+    sky_and_camera(W, scene["slug"])
     render(os.path.join(OUT, ("hero" if HERO else scene["slug"]) + ".jpg"))
