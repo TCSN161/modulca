@@ -18,7 +18,9 @@ export type RoomType =
   | "bedroom" | "kitchen" | "bathroom" | "living" | "office"
   | "storage" | "hallway" | "terrace"
   // 5.12 annex room types
-  | "gazebo" | "summer-kitchen" | "sauna" | "workshop" | "garden-office";
+  | "gazebo" | "summer-kitchen" | "sauna" | "workshop" | "garden-office"
+  // 5.13 rule-only room types (R1b §4.2): no module type uses them yet
+  | "garage" | "gym" | "shop";
 
 /** Tags drive which items a rule looks at (labels are not a contract). */
 export type ItemTag =
@@ -29,7 +31,9 @@ export type ItemTag =
   // 5.12 annexes (B0 / 3.15 model types)
   | "sauna-heater" | "sauna-bench" | "workbench" | "shelving"
   /** free-standing room divider (sauna cabin wall): not wall-backed (GEN-13) */
-  | "partition";
+  | "partition"
+  // 5.13 (R1b §4.2 GAR-02)
+  | "car";
 
 export interface Vec2 { x: number; z: number }
 
@@ -98,7 +102,22 @@ export type CheckSpec =
   /** 5.12 ANX-01: the tagged item must not stand inside (= under the roof of) the module. */
   | { type: "notIndoors" }
   /** 5.12 ANX-02: the room's clear height must be at least `height` where the tagged item is. */
-  | { type: "minCeiling"; height: number };
+  | { type: "minCeiling"; height: number }
+  // ── 5.13, R1b §4.2 (Neufert 4th ed.) ──
+  /** Room bounding box: shorter side ≥ short, longer side ≥ long. */
+  | { type: "roomMinSize"; short: MinGrade; long: MinGrade }
+  /** Graded room clear height (no tagged item needed). */
+  | { type: "ceilingGrade"; height: MinGrade }
+  /** Doors must not swing into the room; skipped when an item with `unlessTag` splits the room (sauna cabin partition). */
+  | { type: "doorSwingOut"; unlessTag?: ItemTag }
+  /** Tagged item (hob) needs a run of `runTags` items ≥ min long touching one of its sides along the front. */
+  | { type: "adjacentRun"; runTags: ItemTag[]; min: number; touch: number }
+  /** Edge-to-edge gap from the tagged item to every `otherTags` item ≥ min. */
+  | { type: "itemGap"; otherTags: ItemTag[]; min: number }
+  /** Free floor in front of the item (front width × free depth), cm². */
+  | { type: "freeArea"; min: number; ignoreTags?: ItemTag[] }
+  /** Every door at least `min` wide. */
+  | { type: "doorWidth"; min: number };
 
 export interface LocalText { ro: string; en: string; nl: string }
 

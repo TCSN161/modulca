@@ -18,6 +18,8 @@ import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import FeatureGate from "@/shared/components/FeatureGate";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import { useProjectReady } from "../../hooks/useProjectReady";
+import StepSkeleton from "../shared/StepSkeleton";
 
 type ViewMode = "single" | "all";
 
@@ -224,6 +226,7 @@ export default function ConfigurePage() {
   const { saved, handleSave } = useSaveDesign();
 
   useLandDesignSync();
+  const projectReady = useProjectReady(); // 1.10: no "No modules" flash
 
   // Default to first module if none selected
   useEffect(() => {
@@ -237,6 +240,8 @@ export default function ConfigurePage() {
         (m) => m.row === selectedModule.row && m.col === selectedModule.col
       )
     : null;
+
+  if (!projectReady) return <StepSkeleton />;
 
   if (modules.length === 0) {
     return (

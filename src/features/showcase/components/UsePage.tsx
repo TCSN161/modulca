@@ -1,0 +1,123 @@
+import Image from "next/image";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import Footer from "@/features/shared/components/Footer";
+import { FEATURED_USES, imagePath, sizeOf, type UseCase } from "../uses";
+import SiteHeader from "./SiteHeader";
+import PlanSvg from "./PlanSvg";
+import RouteChip from "./RouteChip";
+import UseCard from "./UseCard";
+import ContactSection, { ContactButtons } from "./Contact";
+import Faq from "./Faq";
+import { PriceIncludes, Steps } from "./Sections";
+
+/** Template of /uses/[slug]. */
+export default function UsePage({ use }: { use: UseCase }) {
+  const t = useTranslations("showcase");
+  const name = t(`uses.${use.slug}.name`);
+  const size = sizeOf(use);
+  const subject = t("contact.subjectUse", { name });
+  const startHref = `/project/new?use=${use.slug}`;
+  const related = FEATURED_USES.filter((u) => u.slug !== use.slug).slice(0, 3);
+
+  const facts = [
+    { label: t("detail.modules"), value: String(size.modules) },
+    { label: t("detail.exterior"), value: `${size.widthM} × ${size.depthM} m` },
+    { label: t("detail.area"), value: `${size.areaM2} m²` },
+    { label: t("detail.height"), value: t("detail.heightValue") },
+  ];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-brand-bone-100">
+      <SiteHeader />
+      <main className="flex-1">
+        <section className="px-4 pb-10 pt-6 sm:pt-10">
+          <div className="mx-auto max-w-6xl">
+            <Link href="/#uses" className="text-sm font-semibold text-brand-olive-700 hover:underline">
+              ← {t("detail.back")}
+            </Link>
+            <h1 className="mb-3 mt-4 text-3xl font-extrabold tracking-heading text-brand-charcoal sm:text-5xl">{name}</h1>
+            <p className="mb-6 max-w-2xl text-base leading-relaxed text-brand-gray sm:text-lg">{t(`uses.${use.slug}.intro`)}</p>
+
+            <figure className="overflow-hidden rounded-[16px] border border-brand-bone-300 bg-white">
+              {use.render ? (
+                <div className="relative aspect-[4/3] lg:aspect-[16/10]">
+                  <Image src={imagePath(use.slug)} alt={t("concept.alt", { name })} fill priority sizes="(max-width: 1152px) 100vw, 1152px" className="object-cover" />
+                </div>
+              ) : (
+                <div className="p-6 sm:p-10">
+                  <PlanSvg use={use} label={t("plan.alt", { name })} className="mx-auto max-h-[420px] w-full" />
+                </div>
+              )}
+              <figcaption className="px-5 py-3 text-xs leading-relaxed text-brand-gray">
+                {use.render ? t("concept.caption") : t("plan.caption")}
+              </figcaption>
+            </figure>
+
+            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {facts.map((f) => (
+                <div key={f.label} className="rounded-[12px] border border-brand-bone-300 bg-white p-4">
+                  <dt className="text-xs text-brand-gray">{f.label}</dt>
+                  <dd className="mt-1 text-lg font-bold text-brand-charcoal">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href={startHref} className="btn-primary min-h-[44px] justify-center px-7 py-3 text-center text-sm">
+                {t("detail.start")}
+              </Link>
+              <ContactButtons subject={subject} />
+            </div>
+            <p className="mt-3 text-xs text-brand-gray">{t("detail.startNote")}</p>
+          </div>
+        </section>
+
+        <section className="px-4 py-10">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+            <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
+              <h2 className="mb-4 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.fits")}</h2>
+              <ul className="mb-5 space-y-2 text-sm leading-relaxed text-brand-gray">
+                {(["fit1", "fit2", "fit3"] as const).map((k) => (
+                  <li key={k} className="flex gap-2">
+                    <span className="text-brand-olive-700">✓</span>
+                    {t(`uses.${use.slug}.${k}`)}
+                  </li>
+                ))}
+              </ul>
+              {use.render && (
+                <figure>
+                  <PlanSvg use={use} label={t("plan.alt", { name })} className="w-full" />
+                  <figcaption className="mt-2 text-xs text-brand-gray">{t("plan.caption")}</figcaption>
+                </figure>
+              )}
+            </div>
+            <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
+              <h2 className="mb-3 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.route")}</h2>
+              <RouteChip route={use.route} />
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t(`route.${use.route}.text`)}</p>
+              <p className="mt-3 text-sm leading-relaxed text-brand-gray">{t("route.height")}</p>
+              <p className="mt-3 text-xs leading-relaxed text-brand-gray">{t("route.disclaimer")}</p>
+            </div>
+          </div>
+        </section>
+
+        <Steps />
+        <PriceIncludes />
+        <Faq keys={["permit", "foundation", "time", "price", "included"]} />
+
+        <section className="px-4 py-16">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="mb-6 text-2xl font-bold tracking-heading text-brand-charcoal">{t("detail.related")}</h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((u) => (
+                <UseCard key={u.slug} use={u} />
+              ))}
+            </div>
+          </div>
+        </section>
+        <ContactSection subject={subject} />
+      </main>
+      <Footer />
+    </div>
+  );
+}

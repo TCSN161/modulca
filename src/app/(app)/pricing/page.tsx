@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import { ACCOUNT_TIERS, FEATURE_COMPARISON_ROWS, type AccountTier, type FeatureAccess } from "@/features/auth/types";
-import { AuthNav } from "@/features/auth/components/AuthNav";
+import SiteHeader from "@/features/showcase/components/SiteHeader";
 import { STRIPE_PRICES, redirectToCheckout, openCustomerPortal, isStripeConfigured } from "@/shared/lib/stripe";
 
 /** Tier order — a checkout is only offered for a tier above the effective one (BUG-ST16). */
@@ -85,15 +85,7 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link href="/" className="text-lg font-bold text-brand-teal-800">
-            Modul<span className="text-brand-amber-500">CA</span>
-          </Link>
-          <AuthNav />
-        </div>
-      </header>
+      <SiteHeader />
 
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="text-center mb-10">

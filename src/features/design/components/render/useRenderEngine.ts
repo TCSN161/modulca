@@ -7,8 +7,13 @@ import { authHeaders } from "@/shared/lib/authHeaders";
 import { engineMetaFromHeaders, type EngineMeta } from "./engineMeta";
 import { toJpegDataUrl, toPngDataUrl, BASE_IMAGE_QUALITY, STORED_RENDER_MAX_SIDE } from "./renderImage";
 import { buildImg2ImgBody, sanitizePrompt } from "./renderRequest";
+import { isCloudProjectId } from "../../renderSync";
+import { planBlockFromRender } from "@/features/plan-limits/errors";
+import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
 
 interface UseRenderEngineParams {
+  /** Sent with POST renders so a plan-locked project is refused (423) before quota is used */
+  projectId?: string;
   aiEngine: AiEngine;
   renderResolution: RenderResolution;
   /** text = GET text2img; scene / upload = POST img2img with a base image (BUG-ST03) */
@@ -65,6 +70,7 @@ export async function readApiError(response: Response): Promise<{ message: strin
 }
 
 export function useRenderEngine({
+  projectId,
   aiEngine,
   renderResolution,
   inputMode,
@@ -148,7 +154,7 @@ export function useRenderEngine({
           method: "POST",
           // Bearer token: the server resolves the tier itself (SEC-02); the session lives in localStorage
           headers: { "Content-Type": "application/json", ...(await authHeaders()) },
-          body: JSON.stringify(buildImg2ImgBody({
+          body: JSON.stringify({ ...buildImg2ImgBody({
             prompt: sanitized,
             width: res.width,
             height: res.height,
@@ -157,7 +163,7 @@ export function useRenderEngine({
             baseImage,
             controlImage,
             maxCostUsd,
-          })),
+          }), ...(isCloudProjectId(projectId) ? { projectId } : {}) }),
           signal: controller.signal,
         });
       } else {
@@ -175,6 +181,8 @@ export function useRenderEngine({
       // tier, returns 402, and hides the real cause.
       if (!response.ok) {
         const err = await readApiError(response);
+        const planBlock = planBlockFromRender(response.status, err.code);
+        if (planBlock) usePlanBlockStore.getState().report(planBlock, projectId);
         setAiError(err.message);
         setAiErrorInfo({ status: response.status, code: err.code, retryAfterSec: err.retryAfterSec });
         setAiLoading(false);
@@ -198,6 +206,7 @@ export function useRenderEngine({
         return false;
       }
 
+      if (usePlanBlockStore.getState().block === "renderBlocked") usePlanBlockStore.getState().clear();
       const meta = engineMetaFromHeaders(response.headers, {
         requestedEngine: aiEngine,
         hadBaseImage: !!baseImage,
@@ -222,7 +231,7 @@ export function useRenderEngine({
     } finally {
       clearTimeout(timeoutId);
     }
-  }, [renderResolution, aiEngine, inputMode, captureRef, depthCaptureRef, uploadImage]);
+  }, [projectId, renderResolution, aiEngine, inputMode, captureRef, depthCaptureRef, uploadImage]);
 
   return {
     aiImageUrl,

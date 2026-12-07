@@ -23,6 +23,8 @@ import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import "./print.css";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import { useProjectReady } from "../../hooks/useProjectReady";
+import StepSkeleton from "../shared/StepSkeleton";
 
 
 const DRAWING_TYPES = [
@@ -62,6 +64,7 @@ export default function TechnicalPage() {
   const drawingRef = useRef<HTMLDivElement>(null);
 
   useLandDesignSync();
+  const projectReady = useProjectReady(); // 1.10: no "No modules" flash
 
   // Default to first module if none selected
   useEffect(() => {
@@ -107,6 +110,8 @@ export default function TechnicalPage() {
   const isKitchenOrBathroom =
     currentMod?.moduleType === "kitchen" ||
     currentMod?.moduleType === "bathroom";
+
+  if (!projectReady) return <StepSkeleton />;
 
   if (modules.length === 0) {
     return (

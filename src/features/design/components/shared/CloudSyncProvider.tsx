@@ -8,7 +8,9 @@ import { switchProjectScope } from "../../switchProject";
 import { useLandStore } from "@/features/land/store";
 import { hasPendingSelectedProducts, subscribeSelectedProducts } from "../../productSelection";
 import { loadProject, saveProject, listProjects } from "@/features/auth/projectService";
+import { PlanBlockedNotice } from "@/features/plan-limits/components/PlanBlockedNotice";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { ProjectLoadingContext } from "../../hooks/useProjectReady";
 
 /**
  * CloudSyncProvider — wraps the project layout to handle:
@@ -26,7 +28,13 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
   const projectId = useProjectId();
   const { isAuthenticated, userId } = useAuthStore();
   const loadedRef = useRef(false);
+  const startedKeyRef = useRef<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  // 1.10: the user:project whose cloud load has settled; pages show a skeleton until then
+  const [cloudDoneKey, setCloudDoneKey] = useState<string | null>(null);
+  const cloudKey = `${userId ?? ""}:${projectId}`;
+  const cloudLoading =
+    isAuthenticated && !!userId && projectId !== "demo" && cloudDoneKey !== cloudKey;
 
   // ── 0. Stores hold this project's local data, before any page effect runs ──
   useLayoutEffect(() => {
@@ -35,7 +43,12 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
 
   // ── 1. Cloud Load: Hydrate design store from Supabase on mount ──
   useEffect(() => {
-    if (loadedRef.current) return;
+    if (loadedRef.current) {
+      // Only one cloud load per mount: a different user:project will not load, so don't wait on it
+      const k = `${userId ?? ""}:${projectId}`;
+      if (k !== startedKeyRef.current) setCloudDoneKey(k);
+      return;
+    }
     if (!isAuthenticated || !userId) {
       setHydrated(true);
       return;
@@ -46,11 +59,14 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
     }
 
     loadedRef.current = true;
+    const key = `${userId}:${projectId}`;
+    startedKeyRef.current = key;
 
     loadProject(userId, projectId)
       .then((result) => {
         if (!result.ok) {
           setHydrated(true);
+          setCloudDoneKey(key);
           return;
         }
 
@@ -62,9 +78,11 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
         if (hasPendingSelectedProducts(projectId)) setProductsVersion((v) => v + 1);
 
         setHydrated(true);
+        setCloudDoneKey(key);
       })
       .catch(() => {
         setHydrated(true);
+        setCloudDoneKey(key);
       });
   }, [isAuthenticated, userId, projectId]);
 
@@ -167,5 +185,10 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
     };
   }, [isAuthenticated, userId, projectId, hydrated, modules, finishLevel, styleDirection, savedRenders, productsVersion, gridCells]);
 
-  return <>{children}</>;
+  return (
+    <ProjectLoadingContext.Provider value={cloudLoading}>
+      {children}
+      <PlanBlockedNotice />
+    </ProjectLoadingContext.Provider>
+  );
 }

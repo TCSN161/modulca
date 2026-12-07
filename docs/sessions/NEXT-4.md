@@ -1,36 +1,42 @@
 # NEXT-4 — proposed next Chat 4 Billing session
 
-**Session:** `4.07.Billing_Invite-Field-Smoke-Approvals_2026MMDD` (date = day MAIN starts it)
-**Written by:** 4.06 (2026-12-03) · **Model:** Opus (code)
+**Session:** `4.08.Billing_Referral-Downgrade-Live_2026MMDD` (date = day MAIN starts it)
+**Written by:** 4.07 (2026-12-03) · **Model:** Opus (code)
 
-## What 4.06 shipped (master)
+## What 4.07 shipped (master) — server side of referral + non-destructive downgrade
+Spec: `docs/research/2026-12-03-referral-downgrade-spec.md` (§8 decisions approved by Costin).
+
 | Area | Change |
 |---|---|
-| Cost cap (spec `docs/MCA-SPEC-USER-COST-CAP.md`) | Migration `014_user_cost_month.sql` (table `user_cost_month` in micro-EUR, RPCs `cost_cap_state` / `add_cost` with advisory lock, service role only). `src/shared/server/costCap.ts`: cap = round(30% × `ACCOUNT_TIERS.priceMonthly`) → €6 / €15 / €45 (promo user = Premium = €6), `isOverCostCap`, `recordUserCost`, `USD_TO_EUR = 0.92` (kept in costCap.ts, not shared config, to avoid a hotspot file). **No-op before 014**: a missing RPC (PGRST202 / 42883) switches the cap off for the instance; other RPC errors → in-memory fallback. |
-| Wiring (done here, small) | `creditManager.UseEngineContext.overUserCap` → only band `free` passes (after the free-band early return). `/api/ai-render`: `startRender` reads the cap once; `tryEngines(..., { ctx, over })`; `recordUserCost` after a successful call with cost > 0; header `X-Cost-Cap: reached` on the image. `/api/consultant`: over cap → paid providers (anthropic, openai) dropped from the chain; after a paid answer `recordUserCost` with an estimate (`CONSULTANT_EST_COST_USD`: anthropic $0.02, openai $0.005 per answer — refine with real usage); header on the JSON. |
-| BUG-B2-04 promo expiry email | Migration `016_promo_expiry_emails.sql` (markers `(user_id, kind '7d'|'0d')`, RLS, no policies). Rules `src/features/beta/promoExpiry.ts` (7d = 1..7 days left; 0d = ended < 3 days ago, so old expiries are never mailed; max 80/run for Resend free). Draft texts RO/EN/NL `src/features/beta/promoExpiryEmails.ts`, **`PROMO_EXPIRY_TEMPLATES_APPROVED = false`**. Cron `GET /api/cron/promo-expiry` (Bearer `CRON_SECRET`), `vercel.json` cron `0 8 * * *`. Sends only if `PROMO_EXPIRY_EMAILS=1` AND templates approved AND `RESEND_API_KEY` AND table 016 exists; otherwise dry run (logs masked emails, JSON report, writes nothing). Send path: claim marker (insert-if-absent) → send → on failure delete marker (retry tomorrow). |
-| Paste-ready SQL | `docs/MCA-SQL-014-016-APPLY.sql` (PASUL 1 apply, PASUL 2 check, PASUL 3 optional add_cost test). **Not applied.** |
+| Migration `017_referrals_downgrade.sql` (**not applied**) | profiles: `referral_code`, `referred_by`, `bonus_premium_until`, `last_active_swap_at`, `email_normalized_hash`, `payment_failed_at`, `plan_max_projects`, `last_active_at` (all guarded by `protect_profile_billing_columns`). projects: `locked_at`, `active_pick_at`; trigger `protect_locked_projects` (browser cannot edit a locked project, cannot change lock columns, insert refused at `plan_max_projects`, restore-while-full comes back locked); trigger keeping `updated_at` on lock/delete; Storage insert policy refuses renders into a locked project. Tables `referrals` (RLS, no policies; view `my_referrals` without referee id), `reward_ledger` (select own; unique per referral+kind), `inactivity_notices` (markers, unused yet). RPCs (service role only): `apply_project_locks`, `grant_referral_reward` (atomic, cap 6/calendar year, stacks after promo), `purge_referral_ip_hashes`, `inactivity_candidates`. Apply + checks: `docs/MCA-SQL-017-APPLY.sql`. |
+| Deviation from spec §6 | `apply_plan_limits(user, max)` became `apply_project_locks(user, lock[], unlock[], max, pick[], swap)`: the ranking lives in tested TS (`src/features/plan-limits/locks.ts`), SQL only applies it atomically. Extra columns: `plan_max_projects` (lets the DB refuse inserts without tier logic in SQL), `payment_failed_at`, `last_active_at`, `projects.active_pick_at`. |
+| Effective plan | `getEffectiveTier(tier, promoAnchor, bonusUntil?)` (types.ts); server `effectiveTierOf` / `maxProjectsOf` / `paymentGraceUntil` / `decideSubscriptionUpdate` in `src/app/api/stripe/billing.ts`. Checkout guard still ignores the bonus, so a trial friend can buy Premium. |
+| Downgrade | Default active set = most recently updated, user choice first; fill only when the limit goes up; deleting an active project frees a slot (no auto-fill); swap once / 30 days; unlimited unlocks all. `syncPlanLimits` (webhook, cron, lazy on GET). Flag **`PLAN_LIMITS_ENFORCE=1`** (off). |
+| Grace | `invoice.payment_failed` stamps `payment_failed_at`; `subscription.updated` past_due/unpaid keeps the tier 14 days; cron downgrades after; active/cancel clears. |
+| Referral | `/register?ref=CODE` → localStorage 30 days → `POST /api/beta/claim` attaches (new account ≤ 7 days, new normalized email, not self, ≤ 10 pending, disposable → rejected, bursts → review). On verified email: beta period → `beta_invited_at` (3-month promo), after beta → `bonus_premium_until` +30 d. Rewards in cron: activation (≥1 module within 30 d, 7-d hold, referrer on free) and paid (`invoice.paid` subscription_create, 14-d hold, `charge.refunded` cancels, same card fingerprint → none; free → month, paying → Stripe balance credit −€19.99, **TEST keys only**). Flags **`REFERRAL_ENABLED=1`**, **`REFERRAL_REWARDS_ENABLED=1`**, optional `BETA_PERIOD_ENDS=YYYY-MM-DD` (unset = beta). |
+| Routes | `GET /api/plan/projects`, `POST /api/plan/active`, `GET /api/referral`, `GET /api/cron/billing-daily` (vercel.json 08:30, `?dry=1` = no writes), ai-render 423 `project_locked` when `projectId` sent. |
+| Inactivity | `src/features/plan-limits/inactivity.ts` (24 months, 90/30/7) + dry-run report in the cron. **No email, no deletion, no markers written.** |
+| Store (minimal) | `bonusPremiumUntil`, `lockedProjectCount`, `canCreateProject` counts active only, `?ref=` capture. |
 
-Tests: `costCap.test.ts`, `promoExpiry.test.ts`, 2 new cases in `creditManager.test.ts`.
-Not verified live: no RPC on prod yet, no cron run on Vercel, no signed-in browser run.
+Tests: `locks.test.ts`, `inactivity.test.ts`, `referral/rules.test.ts`, `billing.grace.test.ts`, `plan/plan.route.test.ts`, 2 store cases. Full suite + tsc + next build green at commit time.
+Not verified live: no SQL applied, no Stripe test-mode event run, no signed-in browser run, cron never executed on Vercel.
 
 ## Costin / MAIN
-1. SQL Editor → `docs/MCA-SQL-014-016-APPLY.sql` PASUL 1, Run; PASUL 2 must be all true.
-2. Vercel env (Production): `CRON_SECRET` (any long random string) — without it the cron answers 503 and does nothing. Leave `PROMO_EXPIRY_EMAILS` **unset** until step 3.
-3. Approve or edit the email texts in `src/features/beta/promoExpiryEmails.ts` (RO/EN/NL, 7d + 0d). Then a session flips `PROMO_EXPIRY_TEMPLATES_APPROVED` to true and MAIN sets `PROMO_EXPIRY_EMAILS=1`.
-4. Dry run any time: `curl -H "Authorization: Bearer $CRON_SECRET" https://www.modulca.eu/api/cron/promo-expiry` → JSON `mode: "dry-run"` + who would get what (masked).
-First real 7d emails would be due around 2027-03-08 for the 15 Dec wave (3 months − 7 days), so there is time.
+1. ✅ Done 2026-12-03: 017 is on prod; PASUL 0 + PASUL 2 (14 checks) all true; trigger test (self-rolled-back) passed: locked edit refused, unlock refused, soft-delete allowed, insert over limit refused, updated_at kept. 0 locked projects after.
+2. ✅ Done 2026-12-03: Stripe TEST destination `engaging-bliss` now listens to 6 events (+ `invoice.paid`, `charge.refunded`). Sandbox `stripe trigger` for customer.subscription.updated, invoice.paid, charge.refunded → all delivered to www.modulca.eu, 200 OK (fixtures have no ModulCA user, so no DB change). Cron `billing-daily` run once from the Vercel dashboard → 200, no warnings.
+3. Leave flags unset until Chat 5 ships the UI. Then, in this order: `REFERRAL_ENABLED=1` → `PLAN_LIMITS_ENFORCE=1` → (after a test-mode run) `REFERRAL_REWARDS_ENABLED=1`.
+4. Dry run any time: `curl -H "Authorization: Bearer $CRON_SECRET" "https://www.modulca.eu/api/cron/billing-daily?dry=1"`.
 
-## Prompt for 4.07
-You are Chat 4 Billing, session `4.07`. Read this file first.
-0. Check with MAIN: 014/016 applied (PASUL 2), `CRON_SECRET` set, one dry-run JSON from the cron.
-1. **Sign-up "Invite code" field** (skipped in 4.06): optional input on the register form writing `INVITE_CODE_STORAGE_KEY` (RO/EN/NL), if MAIN still wants it beyond `?invite=`.
-2. **Prod smoke test** (skipped in 4.06, no test account): not invited → Explorer; allowlisted → Premium (Beta, ~90d left); `/api/stripe/status` shows `betaInvitedAt`. With 014 applied: a paid render adds a row in `user_cost_month`.
-3. If Costin approved the email texts: put his final texts in, flip `PROMO_EXPIRY_TEMPLATES_APPROVED`, test with one allowlisted test address.
-4. Spec item 4 (UI): `/api/stripe/status` adds `costCapEur`, `costUsedEur` (use `getCostCapState`); dashboard shows it; UI reads `X-Cost-Cap: reached` to explain the quality drop (Chat 3/Chat 2 UI owners).
-Finish: vitest + tsc, commit with explicit paths, push, next NEXT-4.
+## Prompt for 4.08
+You are Chat 4 Billing, session `4.08`. Read this file first.
+0. Check with MAIN: 017 applied (PASUL 2 all true), webhook events added.
+1. ✅ Done 2026-12-03 (4.07, Costin approved test accounts on prod): `src/__e2e__/billing408.e2e.ts` (opt-in, `npx vitest run --config src/__e2e__/e2e.config.ts`; flags ON only in that process, no email, 2 test users + Stripe TEST objects deleted in afterAll). 9/9 passed twice: code+link; self-referral refused; friend → 30 days Premium + referral verified; activation (+1 module) → +1 month after the 7-day hold (time simulated by back-dating rows); friend's first invoice (signed `invoice.paid`) → 14 days → paying referrer gets a Stripe credit −€19.99 (`cbtxn_…`, balance −1999 EUR); counts-only stats (2 months this year); real Stripe refund + `charge.refunded` → no paid reward; payment failure → grace keeps Premium → after 14 days free, oldest project locked, swap ok then 429 cooldown, claim shows 1 locked, active again → all unlocked; cron dry run 200. DB after: 0 test users / referrals / ledger / locked. Not covered: `checkout.session.completed` path, beta-invite branch of the friend grant (unit-tested only), a real browser session (route auth was mocked).
+2. Account deletion must remove Storage objects (5.11 gap) before inactivity deletion is built; then inactivity emails (texts approved by Costin) + deletion behind their own flags.
+3. Programme terms page text (UCPD art. 7) with Chat 2/legal; privacy policy retention lines (24 months, IP hash 30 days).
+4. Still open from 4.06: invite-code field on register, prod smoke test, promo email texts approval.
+Finish: vitest + tsc + build, commit with explicit paths, push, next NEXT-4.
 
 ## Open, owned elsewhere
-- BUG-B2-01 (`useRenderEngine` raw tier): Chat 3, mostly moot (routes use `getServerTier`).
+- Chat 5: all UI (see `docs/sessions/NEXT-5.md` → "For Chat 5 (UI)").
+- BUG-B2-01 (`useRenderEngine` raw tier): Chat 3, mostly moot.
 - ST18 (Google consent shows supabase.co): MAIN.
-- Consultant cost estimates are flat per answer; real token-based cost would need `anthropic.ts` to return usage (Chat 2).

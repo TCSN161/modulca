@@ -19,7 +19,7 @@ describe("module-render presets", () => {
       for (const lang of ["ro", "en", "nl"] as const) {
         const text = presetText(rotatePreset(preset, rotation), lang);
         expect(text).toEqual(presetText(preset, lang));
-        expect(text.label && text.description).toBeTruthy();
+        expect(text.name && text.about).toBeTruthy();
       }
     }
   });
@@ -34,7 +34,7 @@ describe("module-render presets", () => {
 
   it("older presets keep their English texts", () => {
     expect(presetText(getPreset("bedroom", "rest")!, "ro")).toEqual({
-      label: "Rest (Default)", description: "Double bed, nightstand & wardrobe", note: undefined,
+      name: "Rest (Default)", about: "Double bed, nightstand & wardrobe", note: undefined,
     });
   });
 });

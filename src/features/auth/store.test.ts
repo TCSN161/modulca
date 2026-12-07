@@ -33,6 +33,8 @@ function resetStore(overrides: Record<string, unknown> = {}) {
     betaInvitedAt: null,
     betaPromoActive: false,
     betaPromoDaysLeft: 0,
+    bonusPremiumUntil: null,
+    lockedProjectCount: 0,
     ...overrides,
   });
 }
@@ -49,6 +51,22 @@ beforeEach(() => {
 /* ── canCreateProject ── */
 
 describe("canCreateProject", () => {
+  it("4.07: counts only ACTIVE projects (locked ones excluded)", () => {
+    resetStore({ userTier: "free", projectCount: 3, lockedProjectCount: 2 });
+    expect(useAuthStore.getState().canCreateProject()).toEqual({ allowed: true });
+    resetStore({ userTier: "free", projectCount: 4, lockedProjectCount: 2 });
+    const r = useAuthStore.getState().canCreateProject();
+    expect(r.allowed).toBe(false);
+    expect(r.reason).toContain("locked projects stay saved");
+  });
+
+  it("4.07: referral Premium (bonusPremiumUntil) lifts Explorer to 10 projects", () => {
+    const later = new Date(Date.now() + 5 * 86_400_000).toISOString();
+    resetStore({ userTier: "free", projectCount: 5, bonusPremiumUntil: later });
+    expect(useAuthStore.getState().canCreateProject()).toEqual({ allowed: true });
+    expect(useAuthStore.getState().getEffectiveTier()).toBe("premium");
+  });
+
   it("free tier (guest_free): allows up to 1 project", () => {
     resetStore({ userTier: "guest_free", projectCount: 0 });
     expect(useAuthStore.getState().canCreateProject()).toEqual({ allowed: true });

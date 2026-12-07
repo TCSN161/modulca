@@ -1,6 +1,132 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
-# From 2.15 (Chat 2, 2026-12-02) — PT-2 texts delivered, route.ts to change
+# 5.16 — small-space presets from R8 (written by 5.16, 2026-12-04)
+
+**Done** (5749a37, 39c78e4, 8ba1a6a + docs). 8 new one-module presets in `features/design/smallSpaceLayouts.ts`, appended by `layouts.ts` to the room type of the same name (43 presets in total). Picker shows the new RO / EN / NL `name` / `about` (`presetText`, `ConfigPanel.tsx`); older presets stay English.
+
+| Room type | id | RO name | R8 | needsSolidWall |
+|---|---|---|---|---|
+| bedroom | `alcove-guest` | Cameră de oaspeți cu pat în nișă | P1, PT-02/03/09 | east, south |
+| bedroom | `bunk` | Cameră cu pat supraetajat | P4, PT-04/11 | east, north |
+| bedroom | `twin-guest` | Cameră de oaspeți cu două paturi | PT-21 (new) | south |
+| garden-office | `desk-daybed` | Birou de grădină cu pat de oaspeți | P2, PT-10/18 | north |
+| garden-office | `writer` | Colțul scriitorului | P3 | north |
+| garden-office | `yoga` | Studio de yoga / mișcare | P6 | north |
+| living | `window-seat` | Cameră de lectură cu banchetă la fereastră | P5, PT-12/18 | east |
+| living | `dining-nook` | Colț de masă cu banchetă | PT-13 (new) | — |
+
+- **Rules:** `rules/check.small.test.ts` runs every rule with the standalone walls + the preset's solid sides: 0 block, 0 warn, 0 tips. No rule changed. `needsSolidWall.test` agrees with the derived sides. Snapshot (all-window standalone walls) only adds the GEN-07/13 lines those sides explain.
+- **Changed against R8 to pass:** P1 single 90 instead of double 140 (a 140 bed facing a centred door in one module is always ≤ 110 cm from the door wall → GEN-04 warn, same as `bedroom/rest`). P2 desk 120 not 160 (160 left 65 cm for the chair, OFF-02) and desk/shelf moved 40 cm off the west window. P3 bookshelf → wall shelf over the desk (east/west are windows in a garden office, GEN-07). P4 bunk 40 cm off the west window, head on the solid east wall (a tall item needs a wall behind it, GEN-13). P6 mirror on the north solid wall; mats 24 cm apart.
+- **Safety (B0/R8):** no sleeping loft (PT-06 needs 294 cm). Bunk upper mattress ~150, guard to 175: ≥ 90 cm above even at 240 clear. Bedroom / living have no low variant; garden office is `lowModuleOk: false`.
+- **Left out:** R8 P7–P10 (sauna + rest room, guest studio with wet core, summer kitchen with big table, office suite with WC) need presets spanning 2 modules, internal walls and the 550 × 250 frame → **A2** (multi-module data model). P11 tiny house and P12 fold-away studio (two-state items) → after A2 / two-state data.
+- Gates: tsc 0; `npm run test:run` 1171/1171 (before the commit split; design folder 601/601 after); `next build` ok.
+- Browser (demo mode, local dev with Supabase env empty, data removed after, server stopped): `docs/research/rules/5.16-alcove-guest-ro.jpg`, `5.16-bunk-ro.jpg`, `5.16-writer-garden-office-ro.jpg`, `5.16-reading-room-living-ro.jpg` — "Nicio problemă găsită" with the real walls, RO names in the picker, no console errors. Not checked on prod or mobile width.
+
+**For Chat 3 — models still missing** (now placeholders in `furniturePlaceholders.ts`, sizes there; R8 §4.1 order):
+1. Storage bench, parametric 100–180 × 45 × 45 (bunk, writer, yoga, dining nook).
+2. Bunk bed 2 × 90 × 200, upper mattress ~150, ladder + guard to 175.
+3. Headboard shelf 30 × 90 × 90; fold-down table 70 × 60 open (two states later).
+4. Window seat with storage 250 × 60 × 45.
+5. Wall shelf 120 / 160 × 25 × 30 (hung at 140).
+6. Armchair 75 × 75 × 80; Side Table 45 × 45 × 50; Sideboard 80 × 40 × 80 (old kit path today).
+- Already real (no work): Single Bed 80/90, Wardrobe 80, Nightstand 40, Chair, Dining Table 120 × 75, desks 120/160, Office Chair, Drawer Unit, Bookshelf 100, Yoga Mat, Mirror 60, Coat Rack primitive.
+
+**Open**
+- Other screens still show `preset.label` (English): Review tab line in ConfigPanel uses the new name, but Render / Walkthrough / presentation slides do not.
+- Raised bed on drawers (PT-01) and a double alcove wait for an off-centre door option (`doorSide` only picks the wall today).
+
+# 5.15 — plan-limit messages in the editor, /terms referral draft (written by 5.15, 2026-12-04)
+
+**Done**
+- `features/plan-limits/errors.ts` maps the 017 hints (`project_locked`, `project_limit`) and ai-render 423 to `saveBlocked` / `createBlocked` / `renderBlocked`; `ProjectServiceError` now carries `hint`.
+- Every editor save reports through `saveActiveProject` (autosave, Save buttons, Finalize, Express); `PlanBlockedNotice` (message + `/dashboard/active-projects` + `/pricing`) is mounted in `CloudSyncProvider` and `ExpressPage`; `/project/new` shows it inline.
+- Render: POST body sends `projectId`; 423 shows the translated text in the status bar and the notice.
+- Client-only limit checks (`/project/new`, Finalize) use the new text only when `/api/plan/projects` says enforced; otherwise unchanged. Under enforcement Finalize lets an existing project save (the database decides).
+- Draft only: `docs/drafts/terms-referral-section-2026-12-04.md` (RO/EN/NL). `/terms` not edited.
+- Checked in the browser: render 423 (simulated response, RO). Save and create refusals: unit tests only; nothing checked against a database with 017 enforcing.
+
+**Open**
+- `GET /api/ai-render` (Text → Image) has no `projectId` check, so a locked project can still render in that mode, and upscale is not checked either (Chat 3/4, server).
+- Off enforcement (existing behaviour): Finalize "Save Project" at the plan limit shows the upgrade box even when updating an existing project.
+- No UI calls `duplicateProject` today; its error would carry the hint.
+- Before publishing the terms: see "De hotărât înainte de publicare" in the draft (Stripe credit only with a test key, month expiry, burst wording, beta wording).
+
+# 5.14 — referral + downgrade UI (written by 5.14, 2026-12-04)
+
+**Done** (d56ebe1, 193f1fc, 5388c30, a778425, 14b53ab). Everything hides itself unless `/api/plan/projects` says `enforced && schemaReady` (locks, banners, choose screen) or `/api/referral` says `enabled` (referral link + page).
+
+1. **Dashboard** (`app/(app)/dashboard/page.tsx`): locked projects = `LockedProjectCard` (thumbnail with lock, name, date, "Blocat" badge, View + Delete; no editor link). With locks on, the project counter and "New project" count active projects only; at the limit `plan.limit.createBlocked` + links. Read-only view `/dashboard/locked?id=` (`LockedProjectView`): why it is locked + CTA (choose active / plans), modules, area (modules × 9 m²), saved renders (signed URLs), plan; export = JSON summary (summary + full project data), print-to-PDF, render download; delete (soft, to trash).
+2. **Choose active projects** `/dashboard/active-projects` (`ChooseActiveProjects`): checkboxes up to `maxProjects`, default = current active set (most recent first), counter, POST `/api/plan/active` in recency order, 429 → next date, cooldown date shown after a save. `?before=1` = choose before a promo / bonus ends (Explorer limit, `lockedOnExplorer` preview) → **use this link in the 4.06 promo 7-day email** (decision 8).
+3. **Referral** `/dashboard/referral` (`features/referral/components/ReferralPage`): link (copy, WhatsApp `wa.me/?text=`, `mailto:` — sent by the user), anonymous "Prieten N — status" rows from counts, months this year / cap, rules with numbers from the API, beta-invite note, Premium-until date, rewards-off note. Dashboard card "Invită un prieten" only when enabled.
+4. **Banners** (`PlanBanners`): red while `paymentGraceUntil` runs (button = Stripe portal when the user has a customer id); amber when `lockedCount > 0` (+ "Planul tău s-a încheiat" on Explorer). `/api/plan/projects` now also returns `paymentGraceUntil` (additive).
+- Copy: `plan.*` and `referral.*` in ro/en/nl.json (RO wording from the R10 §4 draft). **Costin must read the RO text before enforcement goes on.**
+- Dev-only test hooks (never read in production builds): `localStorage.mca_plan_mock` (PlanProjectsResponse JSON, POST simulated), `mca_referral_mock`.
+- Tests: 53 in plan-limits / referral / dashboard; full suite 1089/1089; tsc 0; `next build` ok. Screenshots (demo mode, local server with Supabase env empty, mocks; data removed after): `docs/research/billing/5.14-*.jpg`.
+
+**Not done / open**
+- In the editor: saving a locked project (`project_locked` hint) and rendering (423) still show the generic error; keys `plan.locked.saveBlocked` / `plan.locked.renderBlocked` exist but are not wired (design store / RenderPage are other folders). Opening `/project/<locked id>/…` directly still opens the editor (writes fail in the DB).
+- `plan.limit.createBlocked` not wired into `canCreateProject()` reason / `/project/new` (auth store = hotspot).
+- Referral "Termeni și condiții" links to `/terms`, which has no referral section yet (UCPD art. 7: terms must be published) → Chat 4 / legal.
+- Choose screen: thumbnails show a placeholder when the project has no saved thumbnail; module counts are not in the plan response.
+- Not checked on prod, NL/EN only via tests, no mobile-width screenshot.
+
+## For Chat 5 (UI) — referral + non-destructive downgrade (from 4.07, 2026-12-03)
+
+Server side is on master (spec `docs/research/2026-12-03-referral-downgrade-spec.md`, decisions §8). All of it is a no-op until MAIN applies migration 017 and turns the flags on, so the UI must handle `enabled:false` / `schemaReady:false` / `enforced:false` by hiding itself.
+
+**Routes (Bearer auth via `authHeaders()`)**
+| Route | Use | Shape |
+|---|---|---|
+| `GET /api/plan/projects` | dashboard locked cards, "choose active projects" screen, banner | `PlanProjectsResponse` in `src/features/plan-limits/api.ts`: `{ enforced, schemaReady, effectiveTier, maxProjects, explorerMaxProjects, activeCount, lockedCount, canCreate, swap: { cooldownDays, lastSwapAt, nextSwapAt, available }, projects: [{ id, name, thumbnail, createdAt, updatedAt, locked, lockedAt, chosen, lockedOnExplorer }] }` |
+| `POST /api/plan/active` `{ activeIds: uuid[] }` (priority order) | save the choice | 200 → `{ ok, swapped, ...PlanProjectsResponse }`; 400 `empty` / `too_many` / `bad_body`; 404 `unknown_project`; 409 `migration`; 429 `cooldown` + `nextSwapAt` |
+| `GET /api/referral` | referral page | `{ enabled:false }` or `{ enabled, rewardsEnabled, code, link, inBeta, rules: { friendTrialDays, activationWindowDays, activationHoldDays, paidHoldDays, maxMonthsPerYear, maxPending }, stats: { pending, activated, paid, rejected, monthsThisYear, monthsCap }, bonusPremiumUntil }` — counts only, never friends' data |
+| `POST /api/beta/claim` (existing, store calls it) | now also returns `bonusPremiumUntil`, `bonusPremiumActive`, `paymentGraceUntil`, `maxProjects`, `lockedProjectCount`, `referral: { reason, consumed, friendGrant }` | |
+| `POST /api/ai-render` | send `projectId` in the body so a locked project gets **423 `project_locked`** before quota is used | |
+
+**DB behaviour the UI must expect (after 017)**: saving a locked project fails with Postgres error hint `project_locked` (projectService `saveProject` returns the error → show "read-only, upgrade or choose it as active"); creating/duplicating when the plan is full fails with hint `project_limit`; restoring a project from the trash while full brings it back locked; uploading a render into a locked project's Storage folder is refused by policy.
+
+**Store** (`useAuthStore`): `bonusPremiumUntil`, `lockedProjectCount`; `canCreateProject()` counts active projects only and its reason now says locked projects stay saved (replace with an i18n key). `getEffectiveTier()` includes referral Premium. `?ref=CODE` on any page is kept 30 days (`REFERRAL_CODE_STORAGE_KEY`, `src/features/referral/client.ts`) and sent with the claim; the referral link is `/register?ref=CODE`.
+
+**Screens to build**: locked card (thumbnail, name, date, lock badge; actions: view summary, export, delete — no edit / render / duplicate); read-only summary view + export (renders + JSON/PDF summary; data is readable, only writes are blocked); "choose active projects" (checkbox up to `maxProjects`, or `explorerMaxProjects` before a promo / bonus ends using `lockedOnExplorer` as preview; show `nextSwapAt`); banner when `lockedCount > 0` or `paymentGraceUntil` set; referral page (link copy/share, progress counts, months this year / cap, terms link); promo 7-day email link "choose your active projects" (decision 8 — new copy shown to Costin first, then 4.06 templates).
+
+**Copy keys needed (RO / EN / NL, Costin approves the RO wording; private draft in modulca-private R10 file)**
+`plan.locked.badge`, `plan.locked.cardHint`, `plan.locked.readOnlyNotice`, `plan.locked.saveBlocked` (for `project_locked`), `plan.limit.createBlocked` (for `project_limit` + canCreateProject), `plan.locked.renderBlocked` (423), `plan.choose.title`, `plan.choose.intro`, `plan.choose.counter` ("{n} / {max} active"), `plan.choose.save`, `plan.choose.cooldown` ("next change on {date}"), `plan.choose.tooMany`, `plan.choose.preDowngradeIntro`, `plan.banner.locked` ("{n} projects locked — upgrade or choose"), `plan.banner.grace` ("payment failed, plan kept until {date}"), `plan.export.locked`, `referral.title`, `referral.intro`, `referral.copyLink`, `referral.copied`, `referral.share`, `referral.stats.pending`, `referral.stats.activated`, `referral.stats.paid`, `referral.monthsThisYear` ("{n} / {cap} months this year"), `referral.rules.friend`, `referral.rules.activation`, `referral.rules.paid`, `referral.rules.cap`, `referral.rules.noCash`, `referral.betaNote` (link counts as beta invite), `referral.bonusUntil` ("Premium until {date}"), `referral.termsLink`.
+
+
+# 5.13 — PT-2 card, route.ts fixes, R1b annex rules (written by 5.13, 2026-12-03)
+
+**Read this first.** "From 2.15" below is done (PT-2 + the 4 route.ts points).
+
+## Done (13779a2, fb044e9, e13da5d + docs)
+
+1. **PT-2** (`components/technical/PermitTracker.tsx`): once the route card knows the route, the list is `ROUTE_STEPS[stepRouteKey(result)]` (F1 / F2 / N1 / N2 / NH / AC); while the route is unknown it is the generic `PERMIT_STEPS`. `ROUTE_STEPS_DISCLAIMER` is always shown, with "Pașii pentru ruta X" or "lista generală". Titles, text, documents, who, deadline, fee and articles come from the route data (so in N1 / N2 / NH `dtac` / `avize` / `ac` read "Proiect tehnic…", "Depunerea notificării", "Răspunsul primăriei"). Ticks, notes and DOC refs are saved per id, so they survive a route change. Progress counts the shown list. The card and the tracker share `useRouteResult()` (exported from `PermitRouteCard.tsx`). The rest of the tracker UI is RO / EN / NL in `permits/trackerText.ts` (kept out of the locale JSONs, like `rules/uiText.ts`). `steps.ts`: the old-law claims are gone (ISU "over 28 m", start notice "10 days", "occupancy permit"), replaced with the 2.15 AC wording. There were no literal `TODO(Chat 2)` markers left in code.
+2. **route.ts** (R3 §6d), each with a test: (1) F2 only with `fixedRoof === false`; a covered terrace (any area) or an unanswered roof question goes F1 / N1 / AC; new card question "Acoperiș fix?" for terrace / pergola only; (2) note `cumulativeArea` on detached F1 / N1; (3) no `annexUseUnclear` for a garage on N1 (still on F1); (4) note `kitchenBathExtension` (art. 294 (2) b) (iv) 🟡) on attached bathroom > 25 m² or attached summer kitchen, route stays AC. New texts in `permitRoute` (RO / EN / NL JSONs, 3 keys + 1 reworded note).
+3. **R1b §4.2 rules**, all `status: "draft"`, source = Neufert 4th page: SAU-02 (clear height 200 / 180), SAU-03 (bench depth < 50 warns), SAU-05 (door swings out; skipped when a partition splits the module, because then the module door opens into the changing area and the cabin door is not modelled), SUM-01 (≥ 30 counter beside the hob), SUM-02 (≥ 60 hob–sink), WSH-01 (90 / 70 in front of a workbench, work stool ignored like the OFF-02 chair), OFF-05 (≥ 1.5 m² = desk front width × free depth, recommend), BTH-10 (55 in front of a tub), BTH-11 (room ≥ 160 × 200, recommend), GAR-01 (≥ 250 × 500), GAR-02 (car needs ≥ 220 clear), SHP-01 (≥ 400 wide), SHP-02 (passage 120 / 90), SHP-03 (door ≥ 100). New checks in `check.ts`: `roomMinSize`, `ceilingGrade`, `doorSwingOut`, `adjacentRun`, `itemGap`, `freeArea`, `doorWidth`; rule-only room types `garage` / `gym` / `shop` (no module type yet); tag `car`. Unit tests `rules/check.r1b.test.ts`.
+   - **Not coded** (`R1B_DEFERRED_RULE_IDS`): SAU-01 cabin footprint and SAU-04 headroom above the upper bench (need the cabin as its own room and the seat height of a bench set with a backrest; the bench-set item top 135 is the backrest), WSH-02 (no machine tag), OFF-04 (desk-side passage; GEN-05 covers the path to the desk), GYM-01/02 (item data), SUM-03 (= KIT-01).
+   - **Presets run** (35 standard + annex low variants): SUM-01/02 never fire today (no hob in the summer-kitchen presets; the grill is outside). **Fixed** (clearly wrong): 5.12 `workshop/workbench` tool cabinet stood 35 cm in front of the bench → moved to z 1.75 (90 free). Low sauna module: SAU-02 warn (190) next to ANX-02 block, as expected.
+   - **Flagged, not changed** (snapshot): `bathroom/spa` BTH-10 warn, 40 cm in front of the tub (layouts.ts is a hotspot, padureata session open); `sauna/lying` SAU-03 warn on `bench-low` 30 cm, which is the foot step (fix = relabel "Sauna Step", but the label drives the 3D model lookup owned by 3.x).
+- Gates: tsc 0; `npm run test:run` 1009 passed, 3 failed, all in 3.17's uncommitted P2 furniture files at that moment (`furnitureVariants*.test.ts`), none in 5.13 files; after 3.17 committed (5255f80, 3b34c16) `components/shared` is 21/21 green; `next build` ok.
+- Browser (demo, RO, local dev, data restored after): `docs/research/rules/5.13-permit-f1-sauna-ro.jpg` (F1 steps, saved tick on reception kept, cumulative note), `5.13-permit-n1-workshop-project-ro.jpg` + `-steps-ro.jpg` (N1 titles from the data), `5.13-permit-ac-house-ro.jpg` (13 AC steps, CU tick + DOC kept). No console errors. Not checked on prod or mobile width.
+
+## For Costin: value changes (R1b §4.1) — NOT applied, need your OK
+
+| Rule | Now | Proposed (Neufert p.) | Presets that would flag |
+|---|---|---|---|
+| KIT-01 work aisle | pass 100, block 90 | pass **120**, block 90 (p. 149) | 4 new warnings: `summer-kitchen/line` (counter-l, sink: 100), `summer-kitchen/galley` (counter-n, sink: 100), `kitchen/l-shape` (sink: 110), `kitchen/island` (counter-back: 100). In one 2.5 m module two 60-deep runs + 120 do not fit |
+| BTH-01 in front of WC | pass 60, block 55 | pass **75**, block 55 (p. 161) | none |
+| OFF-02 behind the desk | pass 80, block 70 | pass **100**, block **80** (p. 235) | 2 new warnings: `bedroom/workspace` (desk: 80), `office/dual` (desk1: 80) |
+| BTH-04 shower | shortest side ≥ 80 | also accept a 90 × 75 tray (p. 160) | none (no 90 × 75 tray in the presets; showers are 90 × 90, 80 × 90, 120 × 120) |
+| all | `source` | add "Neufert 4th p. N" to GEN-03 (113), BED-05 (159 🟡), KIT-01 (149), BTH-01 (161), BTH-04 (160), OFF-02 (235) | none (text only; left for the same OK) |
+
+## Open / next
+
+- SAU-03 on `sauna/lying`: relabel the step (needs the 3.x model owner) or exempt items ≤ 30 deep under a bench.
+- BTH-10 on `bathroom/spa`: move the item in front of the tub when layouts.ts is free.
+- Still to do from 5.12 "Next": A2 multi-module rooms, garage on 2 modules (GAR-01/02 are ready for it), low height in the other 3D views and drawings, PermitTracker on mobile width.
+- The "Permit Tracker" button on the Technical page is still English (TechnicalPage.tsx, not touched).
+
+
+# From 2.15 (Chat 2, 2026-12-02) — PT-2 texts delivered, route.ts to change (DONE in 5.13)
 
 PT-2 is unblocked. Texts: `src/features/design/permits/routeSteps/` (F1, F2, N1, N2, NH = house notification, AC), RO/EN/NL, status draft.
 

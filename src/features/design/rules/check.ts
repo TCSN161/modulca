@@ -196,6 +196,78 @@ const CHECKS: { [K in CheckSpec["type"]]: (c: Ctx, s: Extract<CheckSpec, { type:
       push(c, "block", c.targets.map((it) => it.id), `room clear height ${c.room.ceiling} cm`, c.room.ceiling, s.height);
     }
   },
+
+  // ── 5.13, R1b §4.2 ──
+  roomMinSize(c, s) {
+    const xs = c.room.polygon.map((p) => p.x), zs = c.room.polygon.map((p) => p.z);
+    const a = Math.max(...xs) - Math.min(...xs), b = Math.max(...zs) - Math.min(...zs);
+    const short = Math.min(a, b), long = Math.max(a, b);
+    const gs = gradeMin(short, s.short), gl = gradeMin(long, s.long);
+    const g = gs === "block" || gl === "block" ? "block" : gs ?? gl;
+    if (g) push(c, g, [], `room ${r1(short)}×${r1(long)} cm, needs ${s.short.pass}×${s.long.pass}`, gs ? short : long, gs ? s.short.pass : s.long.pass);
+  },
+
+  ceilingGrade(c, s) {
+    const g = gradeMin(c.room.ceiling, s.height);
+    if (g) push(c, g, [], `room clear height ${c.room.ceiling} cm`, c.room.ceiling, s.height.pass);
+  },
+
+  doorSwingOut(c, s) {
+    const unless = s.unlessTag;
+    if (unless && c.items.some((it) => it.tags.includes(unless))) return;
+    for (const d of doors(c)) {
+      if (d.o.swing === "in") push(c, "block", [], `door on side ${d.side.index} swings into the room`);
+    }
+  },
+
+  adjacentRun(c, s) {
+    const run = c.items.filter((o) => o.tags.some((t) => s.runTags.includes(t)));
+    for (const it of c.targets) {
+      const alongX = it.front === "north" || it.front === "south";
+      const lo = (r: Rect) => (alongX ? r.x0 : r.z0), hi = (r: Rect) => (alongX ? r.x1 : r.z1);
+      const same = run.filter((o) => o !== it && o.front === it.front &&
+        (alongX ? overlap1D(o.z0, o.z1, it.z0, it.z1) : overlap1D(o.x0, o.x1, it.x0, it.x1)) > 2);
+      // chain of touching run items on each side of the hob
+      const reach = (dir: -1 | 1): number => {
+        let edge = dir < 0 ? lo(it) : hi(it), total = 0;
+        for (;;) {
+          const next = same.find((o) => Math.abs((dir < 0 ? hi(o) : lo(o)) - edge) <= s.touch);
+          if (!next) return total;
+          total += hi(next) - lo(next);
+          edge = dir < 0 ? lo(next) : hi(next);
+          if (total > 1000) return total;
+        }
+      };
+      const best = Math.max(reach(-1), reach(1));
+      if (best < s.min) push(c, "block", [it.id], `worktop beside it ${r1(best)} cm`, best, s.min);
+    }
+  },
+
+  itemGap(c, s) {
+    const others = c.items.filter((o) => o.tags.some((t) => s.otherTags.includes(t)));
+    for (const it of c.targets) {
+      for (const o of others) {
+        if (o === it) continue;
+        const d = gap(it, o);
+        if (d < s.min) push(c, "block", [it.id, o.id], `gap ${r1(d)} cm`, d, s.min);
+      }
+    }
+  },
+
+  freeArea(c, s) {
+    for (const it of c.targets) {
+      const prof = depthProfile(c.sides, faceOf(it, it.front), it.front, obstacles(c.items, it, s.ignoreTags));
+      const area = prof.reduce((a, d) => a + d, 0);
+      if (area < s.min) push(c, "block", [it.id], `free area in front ${r1(area / 10000)} m²`, area, s.min);
+    }
+  },
+
+  doorWidth(c, s) {
+    for (const d of doors(c)) {
+      const w = d.hi - d.lo;
+      if (w + 1e-6 < s.min) push(c, "block", [], `door on side ${d.side.index} is ${r1(w)} cm wide`, w, s.min);
+    }
+  },
 };
 
 // ── GEN-05: grid flood fill ──────────────────────────────────────────

@@ -13,10 +13,11 @@
  */
 import type { LayoutPreset, PresetText } from "./layouts";
 
-type Rest = Omit<LayoutPreset, "label" | "description" | "tier" | "text">;
+type Texts = { label: PresetText; description: PresetText; note?: PresetText };
+type Rest = Omit<LayoutPreset, "label" | "description" | "tier" | "name" | "about" | "note">;
 
-const preset = (text: PresetText, rest: Rest): LayoutPreset => ({
-  ...rest, text, label: text.label.en, description: text.description.en, tier: "free",
+const preset = ({ label, description, note }: Texts, rest: Rest): LayoutPreset => ({
+  ...rest, label: label.en, description: description.en, name: label, about: description, note, tier: "free",
 });
 
 const WOOD = "#C4A882";

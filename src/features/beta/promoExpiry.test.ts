@@ -92,8 +92,8 @@ describe("decideMode — sending is OFF unless every gate is open", () => {
     expect(decideMode({ ...open, emailConfigured: false }).mode).toBe("dry-run");
     expect(decideMode({ ...open, markersAvailable: false }).mode).toBe("dry-run");
   });
-  it("templates are still a draft (Costin has not approved)", () => {
-    expect(PROMO_EXPIRY_TEMPLATES_APPROVED).toBe(false);
+  it("templates approved by Costin (2026-12-03); sending still needs the env gates", () => {
+    expect(PROMO_EXPIRY_TEMPLATES_APPROVED).toBe(true);
   });
 });
 
@@ -116,6 +116,14 @@ describe("templates", () => {
     const { subject, html } = renderPromoExpiryEmail(c);
     expect(subject).toBe(PROMO_EXPIRY_TEXTS["0d"].en.subject);
     expect(html).not.toContain("Bună");
+  });
+  it("7-day email links to choosing active projects (decision 8); the end-day email does not", () => {
+    const seven = selectPromoEmails([rowExpiring(3, { locale: "ro" })], new Set(), NOW)[0];
+    expect(seven.kind).toBe("7d");
+    expect(renderPromoExpiryEmail(seven).html).toContain("/dashboard/active-projects?before=1");
+    const end = selectPromoEmails([rowExpiring(-1, { locale: "ro" })], new Set(), NOW)[0];
+    expect(end.kind).toBe("0d");
+    expect(renderPromoExpiryEmail(end).html).not.toContain("active-projects");
   });
 });
 

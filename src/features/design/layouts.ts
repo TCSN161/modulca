@@ -15,7 +15,7 @@
 
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
-import type { LocalText } from "./rules/types";
+import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 
 export type Facing = "south" | "north" | "east" | "west";
 
@@ -43,16 +43,7 @@ export interface FurnitureItem {
   outside?: boolean;
 }
 
-/** Translated preset texts; `label` / `description` stay the English fallback. */
-export interface PresetText {
-  label: LocalText;
-  description: LocalText;
-  /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
-  note?: LocalText;
-}
-
 export interface LayoutPreset {
-  text?: PresetText;
   id: string;
   label: string;
   description: string;
@@ -67,6 +58,19 @@ export interface LayoutPreset {
   needsSolidWall?: Facing[];
   /** Side whose centred door the preset leaves free. Default south; turns with the layout. */
   doorSide?: Facing;
+  /** 5.16: translated name / description for the picker (falls back to label / description). */
+  name?: PresetText;
+  about?: PresetText;
+  /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
+  note?: PresetText;
+}
+
+export interface PresetText { ro: string; en: string; nl: string }
+
+/** Picker text in the UI language (5.16); older presets are English only. */
+export function presetText(p: LayoutPreset, lang: string): { name: string; about: string; note?: string } {
+  const l = lang === "ro" || lang === "nl" ? lang : "en";
+  return { name: p.name?.[l] ?? p.label, about: p.about?.[l] ?? p.description, note: p.note?.[l] };
 }
 
 export interface RoomLayouts {
@@ -100,7 +104,7 @@ export function modelFrame(item: FurnitureItem): { rotationY: number; modelW: nu
   };
 }
 
-const BASE_LAYOUTS: RoomLayouts[] = [
+const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
   // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office
   ...ANNEX_ROOM_LAYOUTS,
   {
@@ -466,20 +470,15 @@ const BASE_LAYOUTS: RoomLayouts[] = [
   },
 ];
 
-/** Presets from the module renders go after the existing ones (the first stays the default). */
-export const ROOM_LAYOUTS: RoomLayouts[] = BASE_LAYOUTS.map((r) => ({
+/** Small-space (5.16, R8) and module-render presets go after the existing ones (the first stays the default). */
+export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
   ...r,
-  presets: [...r.presets, ...(MODULE_RENDER_PRESETS[r.moduleType] ?? [])],
+  presets: [
+    ...r.presets,
+    ...SMALL_SPACE_LAYOUTS.filter((x) => x.moduleType === r.moduleType).flatMap((x) => x.presets),
+    ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
+  ],
 }));
-
-/** Name, description and note of a preset in the user's language. */
-export function presetText(preset: LayoutPreset, lang: keyof LocalText) {
-  return {
-    label: preset.text?.label[lang] ?? preset.label,
-    description: preset.text?.description[lang] ?? preset.description,
-    note: preset.text?.note?.[lang],
-  };
-}
 
 /** Get the presets for a given module type */
 export function getPresetsForType(moduleType: string): LayoutPreset[] {

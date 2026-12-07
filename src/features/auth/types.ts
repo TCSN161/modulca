@@ -453,9 +453,24 @@ export function isBetaPromoActive(tier: AccountTier, promoAnchor: string | Date 
  * Get the effective tier considering beta promo.
  * Free users within 3 months of their beta invite → Premium features.
  */
-export function getEffectiveTier(tier: AccountTier, promoAnchor: string | Date | null): AccountTier {
+export function getEffectiveTier(
+  tier: AccountTier,
+  promoAnchor: string | Date | null,
+  bonusPremiumUntil?: string | Date | null,
+): AccountTier {
   if (isBetaPromoActive(tier, promoAnchor)) return "premium";
+  if (isBonusPremiumActive(tier, bonusPremiumUntil)) return "premium";
   return tier;
+}
+
+/**
+ * Referral Premium (4.07, spec 2026-12-03): `profiles.bonus_premium_until` = end of the friend's 30-day trial
+ * or of the referrer's earned months. Lifts only an Explorer (free) account to Premium, never lowers a paid tier.
+ */
+export function isBonusPremiumActive(tier: AccountTier, bonusPremiumUntil?: string | Date | null): boolean {
+  if (tier !== "free" || !bonusPremiumUntil) return false;
+  const end = new Date(bonusPremiumUntil).getTime();
+  return Number.isFinite(end) && end > Date.now();
 }
 
 /**

@@ -10,6 +10,11 @@ import { computeProjectCostFromData } from "@/features/design/projectCost";
 import { getTierConfig } from "@/features/auth/types";
 import { openCustomerPortal, portalFallbackMessage } from "@/shared/lib/stripe";
 import { BUILDING_PRESETS } from "@/shared/types";
+import { useTranslations } from "next-intl";
+import { usePlanProjects } from "@/features/plan-limits/usePlanProjects";
+import { LockedProjectCard } from "@/features/plan-limits/components/LockedProjectCard";
+import { useReferral } from "@/features/referral/useReferral";
+import { PlanBanners } from "@/features/plan-limits/components/PlanBanners";
 
 /**
  * Curated showcase templates for the dashboard — mapped to real BUILDING_PRESETS
@@ -44,7 +49,17 @@ export default function DashboardPage() {
   const tierConfig = getTierConfig(userTier);
   const maxProjects = tierConfig.features.maxProjects;
   const maxRenders = tierConfig.features.aiRendersPerMonth;
-  const atLimit = maxProjects !== -1 && projects.length >= maxProjects;
+  // 5.14: locked projects (PLAN_LIMITS_ENFORCE on + migration 017); none while enforcement is off.
+  const tPlan = useTranslations("plan");
+  const { plan: planRaw, active: planActive, reload: reloadPlan } = usePlanProjects(authReady && !!userId);
+  const tRef = useTranslations("referral");
+  const { data: referral } = useReferral(authReady && !!userId);
+  const plan = planActive ? planRaw : null;
+  const lockedById = new Map((plan?.projects ?? []).filter((p) => p.locked).map((p) => [p.id, p]));
+  // With locks on, the counters show active projects against the plan limit (locked ones do not count).
+  const shownCount = plan ? projects.filter((p) => !lockedById.has(p.id)).length : projects.length;
+  const shownMax = plan ? plan.maxProjects : maxProjects;
+  const atLimit = plan ? !plan.canCreate : maxProjects !== -1 && projects.length >= maxProjects;
 
   // Handle Stripe redirect
   useEffect(() => {
@@ -98,6 +113,7 @@ export default function DashboardPage() {
       const result = await deleteProject(userId ?? "", id);
       if (result.ok) {
         setProjects((prev) => prev.filter((p) => p.id !== id));
+        void reloadPlan(); // deleting frees an active slot
       }
     } catch (err) {
       console.error("[Dashboard] Delete failed:", err);
@@ -179,6 +195,20 @@ export default function DashboardPage() {
             </div>
           )}
 
+          {/* 5.14: payment grace / locked projects (only with enforcement on) */}
+          <PlanBanners
+            plan={plan}
+            onManagePayment={
+              stripeCustomerId
+                ? async () => {
+                    setPortalMsg(null);
+                    const r = await openCustomerPortal(stripeCustomerId, { notify: false });
+                    if (r !== "redirected") setPortalMsg(portalFallbackMessage(r));
+                  }
+                : undefined
+            }
+          />
+
           {/* Welcome Section */}
           <div className="mb-8">
             <p className="label-caps mb-1">Beta</p>
@@ -197,10 +227,10 @@ export default function DashboardPage() {
                 <span className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">Projects</span>
               </div>
               <span className="text-2xl font-bold text-brand-charcoal">
-                {loaded ? projects.length : "--"}
+                {loaded ? shownCount : "--"}
               </span>
-              {authReady && maxProjects !== -1 && (
-                <span className="text-[10px] text-brand-gray">/{maxProjects}</span>
+              {authReady && shownMax !== -1 && (
+                <span className="text-[10px] text-brand-gray">/{shownMax}</span>
               )}
             </div>
             <div className="rounded-[12px] bg-brand-bone-200 p-4">
@@ -249,6 +279,18 @@ export default function DashboardPage() {
               )}
             </div>
           </div>
+
+          {/* 5.14: referral (only when REFERRAL_ENABLED) */}
+          {referral && (
+            <Link
+              href="/dashboard/referral"
+              className="mb-8 flex items-center justify-between rounded-[12px] bg-white border border-brand-bone-300/60 p-4 shadow-card hover:shadow-subtle transition-all"
+              data-testid="dashboard-referral-link"
+            >
+              <span className="text-sm font-semibold text-brand-charcoal">{tRef("navLink")}</span>
+              <span className="text-xs font-bold text-brand-olive-700">→</span>
+            </Link>
+          )}
 
           {/* Start from Template */}
           <div className="mb-8">
@@ -315,6 +357,21 @@ export default function DashboardPage() {
                   const style = typeof data.styleDirection === "string" ? data.styleDirection : null;
                   // BUG-ST12: same cost function as Design / Finalize (incl. products)
                   const cost = Math.round(computeProjectCostFromData(data).grandTotal);
+                  const lockedItem = lockedById.get(project.id);
+                  if (lockedItem) {
+                    return (
+                      <LockedProjectCard
+                        key={project.id}
+                        id={project.id}
+                        name={project.name}
+                        thumbnail={lockedItem.thumbnail ?? project.thumbnail}
+                        modules={modules}
+                        updatedAt={lockedItem.updatedAt ?? project.updated_at}
+                        deleting={deletingId === project.id}
+                        onDelete={() => handleDelete(project.id)}
+                      />
+                    );
+                  }
 
                   return (
                     <div
@@ -399,10 +456,21 @@ export default function DashboardPage() {
                   </Link>
                 )}
 
+                {/* 5.14: plan full (only active projects count) */}
+                {atLimit && planActive && (
+                  <div className="rounded-[12px] border border-dashed border-brand-bone-400 bg-white p-4 text-xs text-brand-gray" data-testid="plan-create-blocked">
+                    <p>{tPlan("limit.createBlocked")}</p>
+                    <div className="mt-2 flex flex-wrap gap-3">
+                      <Link href="/dashboard/active-projects" className="font-bold text-brand-olive-700 hover:text-brand-olive-900">{tPlan("locked.chooseActive")} →</Link>
+                      <Link href="/pricing" className="font-bold text-brand-olive-700 hover:text-brand-olive-900">{tPlan("locked.seePlans")} →</Link>
+                    </div>
+                  </div>
+                )}
+
                 {/* Delete is available via long-press/right-click — keeping it subtle */}
                 {projects.length > 0 && (
                   <p className="text-[10px] text-brand-gray/40 text-center pt-2">
-                    {projects.length}{maxProjects !== -1 ? `/${maxProjects}` : ""} project{projects.length !== 1 ? "s" : ""}
+                    {shownCount}{shownMax !== -1 ? `/${shownMax}` : ""} project{shownCount !== 1 ? "s" : ""}
                   </p>
                 )}
               </div>

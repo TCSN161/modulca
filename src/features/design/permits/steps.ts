@@ -1,7 +1,9 @@
 /**
- * Permit tracker step list. Texts follow 5.05 (CATUC art. 257, 264, 273, 309);
- * ISU / mediu / start notice still follow the old law and wait for Chat 2
- * wording (PT-2, MCA-SPEC-PERMITTRACKER-v1 §6).
+ * Generic permit tracker step list, shown only while the route is unknown.
+ * Once the route is known the tracker shows `routeSteps/` (Chat 2 2.15, RO/EN/NL).
+ * Texts follow 5.05 (CATUC art. 257, 264, 273, 309); 5.13 replaced the old-law
+ * ISU / mediu / start notice / reception claims ("28 m", "10 days") with the
+ * 2.15 AC wording (routeSteps/permit.ts).
  */
 
 export interface PermitStep {
@@ -52,14 +54,14 @@ export const PERMIT_STEPS: PermitStep[] = [
     id: "isu",
     label: "Fire Safety Approval",
     labelRo: "Aviz ISU (Pompieri)",
-    description: "Fire safety review — required for buildings over 28m height or certain categories. Contact local ISU office.",
+    description: "Only if the urbanism certificate asks for it (CATUC art. 257 (3), 262 (1) g)). Do not assume a small annex is either exempt or bound.",
     required: false,
   },
   {
     id: "mediu",
     label: "Environmental Approval",
     labelRo: "Acord de Mediu",
-    description: "Environmental impact assessment — required in protected areas or for buildings over certain size.",
+    description: "Only if the urbanism certificate asked for an environmental assessment: the environment authority's opinion or act and, where applicable, the environmental agreement (CATUC art. 262 (1) f)).",
     required: false,
   },
   {
@@ -80,14 +82,14 @@ export const PERMIT_STEPS: PermitStep[] = [
     id: "osb",
     label: "Start of Works Notice",
     labelRo: "Anunț Începere Lucrări",
-    description: "Notify ISC (Inspectoratul de Stat în Construcții) minimum 10 days before starting construction.",
+    description: "Notify the issuing town hall and the ISC of the start date and put up the site panel by the start (CATUC art. 278, 279).",
     required: true,
   },
   {
     id: "receptie",
     label: "Final Inspection",
     labelRo: "Recepție la Terminare",
-    description: "Inspection by the building commission at completion. Required for occupancy permit and utility connections.",
+    description: "Mandatory completion handover, with a representative of the permit issuer; give notice that the works are finished beforehand (CATUC art. 280).",
     required: true,
   },
   {

@@ -38,5 +38,23 @@ export function makeGlbLit(root: THREE.Object3D): void {
     child.material = Array.isArray(child.material)
       ? child.material.map(toLitMaterial)
       : toLitMaterial(child.material);
+    for (const mat of Array.isArray(child.material) ? child.material : [child.material]) {
+      softenBakedAo(mat);
+    }
   });
+}
+
+/**
+ * 1.10: strength of the AO baked on UV2 into the real-size GLBs (3.11+).
+ * The first bakes ran with the other pieces still at the origin (pure-black
+ * patches, e.g. the lower 0.6 m of wardrobe-80); all 73 were re-baked alone
+ * (docs/research/blender-3d/1.10-rebake_ao.py). 0.8 keeps contact shading
+ * soft next to the real-time shadows.
+ */
+export const GLB_AO_INTENSITY = 0.8;
+
+export function softenBakedAo(m: THREE.Material): void {
+  if (m instanceof THREE.MeshStandardMaterial && m.aoMap) {
+    m.aoMapIntensity = GLB_AO_INTENSITY;
+  }
 }

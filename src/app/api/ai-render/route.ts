@@ -37,6 +37,9 @@ import { STRUCTURE_ENGINE_ENTRIES, type EngineEntry } from "./engines/structureR
 import { LEONARDO_DEPTH_ENTRY } from "./engines/leonardoDepth";
 import { isLeonardoBalanceOk } from "./engines/leonardoBudget";
 import { isE2EMockRenders, e2eMockResponse } from "./engines/e2eMock";
+import { getAuthenticatedUserId } from "@/shared/lib/api-auth";
+import { getSupabaseServer } from "@/shared/lib/supabase-server";
+import { isProjectLocked } from "@/features/plan-limits/server";
 
 /**
  * Must be force-dynamic so Vercel runs this as a serverless function
@@ -486,6 +489,18 @@ export async function POST(req: NextRequest) {
       allowPaidText2img?: boolean;
     };
 
+    // 4.07: no new renders for a LOCKED project (plan over its limit). Only when the client sends projectId;
+    // checked before the quota is consumed. Fails open (unknown project / pre-017 → render allowed).
+    if (typeof body.projectId === "string" && body.projectId) {
+      const locked = await renderBlockedForLockedProject(req, body.projectId);
+      if (locked) {
+        return NextResponse.json(
+          { error: "This project is locked on your current plan. Upgrade or choose it as an active project.", code: "project_locked" },
+          { status: 423 },
+        );
+      }
+    }
+
     // NEVER trust body.tier (BUG-SEC-02) — the verified session decides.
     const st = await startRender(req, maxCostUsd);
     if (!st.quota.allowed) return quotaExceededResponse(st.quota);
@@ -522,4 +537,11 @@ export async function POST(req: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+async function renderBlockedForLockedProject(req: NextRequest, projectId: string): Promise<boolean> {
+  const userId = await getAuthenticatedUserId(req);
+  const sb = getSupabaseServer();
+  if (!userId || !sb) return false;
+  return isProjectLocked(sb, userId, projectId);
 }

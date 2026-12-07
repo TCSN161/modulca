@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`40 presets (24 rooms + 11 annex + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`48 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "bathroom/accessible": [],
   "bathroom/dressing": [
@@ -12,6 +12,7 @@ exports[`40 presets (24 rooms + 11 annex + 5 module renders) against the rules >
   "bathroom/spa": [
     "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
     "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
+    "BTH-10 warn [tub] free depth in front (south) 40 cm",
   ],
   "bathroom/standard": [
     "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
@@ -19,11 +20,22 @@ exports[`40 presets (24 rooms + 11 annex + 5 module renders) against the rules >
     "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
     "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
   ],
+  "bedroom/alcove-guest": [
+    "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
+  ],
+  "bedroom/bunk": [
+    "GEN-07 block [bunk] top 175 cm within 40 cm of the window on side 0",
+    "GEN-07 block [bunk] top 175 cm within 40 cm of the window on side 1",
+    "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
+    "GEN-13 block [bunk] backed onto a window on side 1, not a solid wall",
+    "GEN-13 block [wardrobe] backed onto a window on side 1, not a solid wall",
+  ],
   "bedroom/rest": [
     "GEN-04 warn [bed] bed within 120 cm straight in from the door on side 2",
     "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
   ],
   "bedroom/social": [],
+  "bedroom/twin-guest": [],
   "bedroom/window-bed": [
     "GEN-04 warn [bed] bed within 120 cm straight in from the door on side 2",
   ],
@@ -31,8 +43,11 @@ exports[`40 presets (24 rooms + 11 annex + 5 module renders) against the rules >
     "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
   ],
+  "garden-office/desk-daybed": [],
   "garden-office/desk-shelf": [],
   "garden-office/desk-sofa": [],
+  "garden-office/writer": [],
+  "garden-office/yoga": [],
   "gazebo/lounge": [],
   "gazebo/loungers": [],
   "gazebo/picnic": [],
@@ -56,6 +71,7 @@ exports[`40 presets (24 rooms + 11 annex + 5 module renders) against the rules >
   ],
   "kitchen/u-shape": [],
   "living/dining": [],
+  "living/dining-nook": [],
   "living/dining-six": [],
   "living/lounge": [
     "GEN-07 block [tv] top 155 cm within 40 cm of the window on side 3",
@@ -64,6 +80,10 @@ exports[`40 presets (24 rooms + 11 annex + 5 module renders) against the rules >
   "living/media": [
     "GEN-07 block [screen] top 180 cm within 40 cm of the window on side 3",
     "GEN-13 block [screen] backed onto a window on side 3, not a solid wall",
+  ],
+  "living/window-seat": [
+    "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
+    "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
   ],
   "office/dual": [
     "GEN-07 warn [chair2] top 100 cm within 40 cm of the window on side 1",
@@ -81,7 +101,9 @@ exports[`40 presets (24 rooms + 11 annex + 5 module renders) against the rules >
     "GEN-13 block [shelf] backed onto a window on side 1, not a solid wall",
   ],
   "sauna/cabin": [],
-  "sauna/lying": [],
+  "sauna/lying": [
+    "SAU-03 warn [bench-low] shortest side 30 cm",
+  ],
   "storage/shelves": [],
   "storage/utility": [],
   "storage/workshop": [],

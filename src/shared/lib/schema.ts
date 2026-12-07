@@ -8,7 +8,7 @@ export const SITE_URL = "https://www.modulca.eu";
 export const ORG_NAME = "ModulCA";
 export const ORG_LEGAL = "ModulCA";
 export const ORG_DESC =
-  "AI-powered modular construction platform. Design modular homes with a 3×3m grid, visualize in 3D, generate technical drawings, and connect with certified builders in Romania and the Netherlands.";
+  "AI-powered modular construction platform. Design modular homes with a 3×3m grid, visualize in 3D, generate technical drawings, and get an indicative cost estimate. Built for Romania and the Netherlands.";
 export const ORG_FOUNDING_DATE = "2026-04-01";
 export const ORG_LOGO = `${SITE_URL}/og?title=ModulCA&subtitle=Modular+Construction+Platform`;
 

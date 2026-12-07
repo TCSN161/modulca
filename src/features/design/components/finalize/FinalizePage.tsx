@@ -5,6 +5,9 @@ import { formatNumber } from "@/shared/lib/format";
 import Link from "next/link";
 import { useDesignStore, useDesignStats } from "../../store";
 import { useAuthStore } from "@/features/auth/store";
+import { isPlanUiActive } from "@/features/plan-limits/client";
+import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
+import { isCloudProjectId } from "@/features/design/renderSync";
 import { listProjectsSettled } from "@/features/auth/projectService";
 import { computeProjectCost } from "../../projectCost";
 import { getSelectedProducts, subscribeSelectedProducts, type SelectedProduct } from "../../productSelection";
@@ -71,8 +74,16 @@ export default function FinalizePage() {
     // Check tier limits
     const access = canCreateProject();
     if (!access.allowed) {
-      setShowUpgrade(true);
-      return;
+      // 5.15: with plan limits enforced, an existing project can still be saved (the database decides)
+      // and a new one gets the translated message instead of the upgrade box.
+      if (!(await isPlanUiActive())) {
+        setShowUpgrade(true);
+        return;
+      }
+      if (!isCloudProjectId(getActiveProject().id)) {
+        usePlanBlockStore.getState().report("createBlocked");
+        return;
+      }
     }
 
     setSaving(true);

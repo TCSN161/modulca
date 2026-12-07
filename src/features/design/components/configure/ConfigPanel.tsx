@@ -121,7 +121,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-brand-teal-800">
-                          {text.label}
+                          {text.name}
                         </span>
                         {preset.tier === "premium" && (
                           <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-brand-amber-700 uppercase">
@@ -130,7 +130,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                         )}
                       </div>
                       <div className="text-xs text-gray-500">
-                        {text.description}
+                        {text.about}
                       </div>
                       {text.note && (
                         <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-note">
@@ -281,7 +281,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
               <div className="flex justify-between">
                 <span className="text-gray-500">Layout</span>
                 <span className="font-medium text-brand-teal-800">
-                  {presetText(getPreset(mod.moduleType, mod.layoutPreset) ?? presets[0], lang).label}
+                  {(() => { const p = getPreset(mod.moduleType, mod.layoutPreset) || getPresetsForType(mod.moduleType)[0]; return p ? presetText(p, lang).name : "Default"; })()}
                 </span>
               </div>
               <div className="flex justify-between">

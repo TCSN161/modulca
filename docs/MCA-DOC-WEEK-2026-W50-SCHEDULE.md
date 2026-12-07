@@ -1,0 +1,59 @@
+# W50 (Lun 7 – Dum 13 dec 2026) — plan
+
+Scris de **1.06 MAIN** la închiderea W49 (Sâm 5 dec). MAIN pentru W50: **1.07** (pornește luni de la nota de predare `side-session-notes/…/1.06-to-1.07-handover.md`).
+Ritm: **max 2 sesiuni în paralel cât e Blender deschis, 3 fără**; MAIN verifică fiecare commit pe master. Sesiunile noi pe Sonnet unde e cercetare. Costin aprobă doar ce cere bani, texte juridice/preț, mesaje către utilizatori.
+
+## 1. Obiectivele săptămânii
+
+1. **Anexa < 20 m² se poate face cap-coadă de un om obișnuit**: buton „Vreau o anexă” → tip → modul (standard / jos) → amenajare → traseu de autorizare → randare → prezentare.
+2. **Recomandări + downgrade nedistructiv pornite** în ordinea sigură (după Termeni + Confidențialitate aprobate).
+3. **E1 din backlog-ul de utilizări** (Radar 4 dec, privat `2-noi\BACKLOG-ANEXE-UTILIZARI-ADDONURI-2026-12-04.md`).
+4. Datele tehnice afișate = realitatea (lemn, R7, 2,5 m), plus vizualizatorul cu 4 vederi după răspunsurile lui Costin.
+
+## 2. Zi cu zi (propunere)
+
+| Zi | Sesiuni | Costin |
+|---|---|---|
+| **Lun 7** | **5.17** intrarea „Vreau o anexă” (Land/Choose: tip → modul standard/jos → preset, fără pictat pe hartă) · **2.19** ce utilizări pot fi „anexă” pe fiecare traseu (backlog §5, Chat 2) | Răspunde la cele 8 întrebări despre vizualizatorul 3D (§4) |
+| **Mar 8** | **5.18** Technical → Specificații din date reale (lemn, R7 T1–T5, 2,5 m interior, înălțimi) · **3.18** modelele E1 lipsă + listă licențe | Aprobă Termenii (recomandări) + ciorna Confidențialitate |
+| **Mie 9** | MAIN publică Termeni + Confidențialitate, aliniază `referral.rules.noCash`, pornește `REFERRAL_ENABLED=1` · **5.19** E1 tipuri/preseturi/add-onuri | Un OK pentru pornire |
+| **Joi 10** | **5.20** vizualizatorul cu 4 vederi (după răspunsurile din §4) · **4.08** structura de preț pe add-on (fără sume) | Prețurile pe add-on (dacă vrei) |
+| **Vin 11** | **1.08** test complet 3 (anexă cap-coadă, recomandare în modul test) · **9.04** Radar · **1.09** închidere W50 + plan W51 · `PLAN_LIMITS_ENFORCE=1` doar dacă testul 3 trece | Login pentru test |
+| **Sâm–Dum** | **6.0x** texte pe utilizare E1 (RO/EN/NL, „concept”) · **A2** camere pe 2+ module + garaj pe 2 module (Chat 5) | — |
+
+## 3. Lista lui Costin
+
+| # | Ce | Termen |
+|---|---|---|
+| 1 | Cele 8 întrebări despre vizualizatorul 3D (§4) | Lun 7 |
+| 2 | Termenii „Program de recomandări” (`docs/drafts/terms-referral-section-2026-12-04.md`) + ciorna Confidențialitate | Mar 8 |
+| 3 | PR #16 Next.js 16.5 (unire cu bypass din GitHub, după ce CI e verde) · PR #14 (preseturi „padureata”): unire sau închidere | Lun 7 |
+| 4 | Token Sentry (Settings → Auth Tokens) → Vercel Secret `SENTRY_AUTH_TOKEN` (source maps server) | W50 |
+| 5 | Modelele ArchiCAD 25 în `modulca-private\1-inputuri\06-archicad` (IFC + OBJ + PDF) | când poți |
+| 6 | Conturile Profitshare + 2Performant (rămas din W49) | W50 |
+| 7 | Export manual al bazei Supabase (gardă Free) | **înainte de 15 dec** |
+
+## 4. Întrebări deschise (vizualizatorul 3D, plan `docs/research/2026-12-04-3d-views-plan.md`, ramura `claude/sleepy-edison-5f62a5`)
+
+1. Vizitatorii unui proiect partajat văd și ei vizualizatorul?
+2. Fațada implicită: lemn vertical, tencuială sau metal? Utilizatorul alege culoarea?
+3. Structura schematică: montanți 45 × 100 mm la 62,5 cm, grinzi pardoseală 200 mm, acoperiș 160 mm — OK?
+4. Laturi deschise între module: două cadre alăturate sau o deschidere cu grindă?
+5. Pereții rămân 25 cm în cod sau trec la 30 cm (task separat, schimbă interioarele)?
+6. Înălțimea totală corectă a modulului standard (cod ~3,0 m; straturile R7 dau ~3,25–3,45 m)?
+7. Vederea interioară: pereți pe toată înălțimea sau tăiați la 1,2–1,5 m?
+8. Toate cele 4 vederi gratuite, sau „Structura” doar pe plătit?
+
+## 5. Poarta de luni 14 dec (început W51)
+
+- [ ] O anexă se face cap-coadă fără pictat pe hartă (test 3 pe prod)
+- [ ] Termeni + Confidențialitate publicate; `REFERRAL_ENABLED=1`; `PLAN_LIMITS_ENFORCE=1` (dacă test 3 trece)
+- [ ] Specificațiile tehnice spun lemn / R7 / 2,5 m
+- [ ] Export Supabase făcut; spațiul bazei notat
+- [ ] Bugetul lunar sub €50
+
+## 6. Jurnal
+
+| Când | Eveniment |
+|---|---|
+| Sâm 5 | Plan scris de 1.06 la închiderea W49. |

@@ -28,6 +28,9 @@ describe("rules data", () => {
     expect(LAYOUT_RULES.map((r) => r.id)).toEqual([
       "GEN-01", "GEN-02", "GEN-03", "GEN-04", "GEN-05", "BED-02", "BED-05",
       "KIT-01", "BTH-01", "BTH-04", "OFF-02", "GEN-07", "GEN-13", "ANX-01", "ANX-02",
+      // 5.13, R1b §4.2
+      "SAU-02", "SAU-03", "SAU-05", "SUM-01", "SUM-02", "WSH-01", "OFF-05", "BTH-10", "BTH-11",
+      "GAR-01", "GAR-02", "SHP-01", "SHP-02", "SHP-03",
     ]);
   });
   it("gradeMin", () => {
@@ -128,8 +131,8 @@ describe("A1: real walls, user moves, defaults (5.10)", () => {
 
 const cases = ROOM_LAYOUTS.flatMap((r) => r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture })));
 
-describe("40 presets (24 rooms + 11 annex + 5 module renders) against the rules", () => {
-  it("has 40 presets", () => expect(cases.length).toBe(40));
+describe("48 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules", () => {
+  it("has 48 presets", () => expect(cases.length).toBe(48));
 
   it.each(cases)("$name: GEN-01/02/03 clean", ({ type, furniture }) => {
     const { room, items } = presetToCheckInput(type, furniture);

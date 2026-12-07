@@ -29,11 +29,14 @@ export function presetCells(preset: BuildingPreset): GridCell[] {
 export function applyTemplate(presetId: string | null | undefined): Record<string, unknown> {
   const preset = findPreset(presetId);
   if (!preset) return {};
-  const cells = presetCells(preset);
+  return { preset: preset.id, ...applyCells(presetCells(preset)) };
+}
+
+/** Put these modules on the land + design stores and return the projects.data to save. */
+export function applyCells(cells: GridCell[]): Record<string, unknown> {
   useLandStore.getState().setGridCells(cells);
   useDesignStore.getState().setModulesFromGrid(cells, 0);
   return {
-    preset: preset.id,
     gridCells: cells,
     gridRotation: 0,
     modules: useDesignStore.getState().modules,

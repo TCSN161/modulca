@@ -24,7 +24,7 @@
     "home": "Home",
     "pricing": "Prijzen",
     "library": "Bibliotheek",
-    "portfolio": "Portfolio",
+    "portfolio": "Concepten",
     "blog": "Blog",
     "faq": "Veelgestelde vragen",
     "dashboard": "Dashboard",
@@ -35,11 +35,18 @@
     "howItWorks": "Hoe het werkt",
     "forBuilders": "Voor bouwers",
     "toggleMenu": "Menu openen",
-    "startDesigning": "Begin met ontwerpen — gratis"
+    "startDesigning": "Begin met ontwerpen — gratis",
+    "bottom": {
+      "home": "Home",
+      "dashboard": "Dashboard",
+      "design": "Ontwerp",
+      "library": "Bibliotheek",
+      "ai": "AI"
+    }
   },
   "footer": {
     "beta": "ModulCA Beta",
-    "tagline": "AI-gedreven modulair huisontwerp",
+    "tagline": "Ontwerptool voor houten modules en woningen",
     "companyInfo": "Een product van MCA SRL, Roemenië",
     "legal": {
       "title": "Juridisch",
@@ -53,7 +60,7 @@
       "features": "Functies",
       "pricing": "Prijzen",
       "library": "Kennisbibliotheek",
-      "portfolio": "Portfolio",
+      "portfolio": "Concepten",
       "blog": "Blog"
     },
     "company": {
@@ -66,113 +73,6 @@
     "network": "Onderdeel van het Archicore-netwerk",
     "allRights": "Alle rechten voorbehouden",
     "madeIn": "Gemaakt in Roemenië"
-  },
-  "home": {
-    "hero": {
-      "title": "Ontwerp je modulaire huis in enkele minuten",
-      "versionBadge": "Versie 1.0 Live",
-      "titlePart1": "Ontwerp je",
-      "titleAccent": "modulaire huis",
-      "titlePart2": "in enkele minuten",
-      "subtitle": "Het eerste end-to-end platform voor modulaire houten huizen in Roemenië en Nederland. Ontwerp met ons 3×3m-modulesysteem, krijg AI-renders, technische tekeningen en kostenramingen — en neem vervolgens contact op met gecertificeerde bouwers.",
-      "ctaPrimary": "Begin met ontwerpen — gratis",
-      "ctaQuiz": "Doe de stijlquiz",
-      "ctaHowItWorks": "Zie hoe het werkt",
-      "ctaSecondary": "Bekijk 2-min demo"
-    },
-    "stats": {
-      "aiEngines": "AI-ENGINES",
-      "articles": "KENNISARTIKELEN",
-      "gdpr": "EU-GEHOST • AVG",
-      "days": "DAGEN TOT VERHUIZING"
-    },
-    "trust": {
-      "heading": "Gebouwd voor de Europese markt",
-      "romania": "Roemeense vergunningen (DTAC, C.U.)",
-      "netherlands": "Nederlandse Omgevingswet / BBL",
-      "eurocode": "Eurocode constructienormen",
-      "euHosted": "EU-gehoste infrastructuur"
-    },
-    "features": {
-      "label": "Platformkern",
-      "title": "De toolkit van de architect",
-      "subtitle": "Geavanceerde simulatie ontmoet intuïtieve ruimtelijke planning voor de moderne bouwer.",
-      "land": {
-        "title": "Interactieve terreinontwerper",
-        "description": "Importeer topografische data en simuleer zonsbanen om de plaatsing van je huis te optimaliseren."
-      },
-      "modular": {
-        "title": "Modulair indelingssysteem",
-        "description": "Sleep en plaats modules van 3×3m. Slimme verbindingstechnologie garandeert constructieve haalbaarheid."
-      },
-      "visualization": {
-        "title": "Realtime visualisatie",
-        "description": "Ervaar je ontwerp in fotorealistische 3D-rendering terwijl je bouwt, in elke lichtconditie."
-      }
-    },
-    "howItWorks": {
-      "title": "Van blauwdruk naar realiteit",
-      "subtitle": "Een gestroomlijnde reis in drie stappen naar je perfecte modulaire woning.",
-      "step1": {
-        "title": "Kies je terrein",
-        "description": "Upload coördinaten of kies uit onze wereldwijd geverifieerde eco-partnerschappen."
-      },
-      "step2": {
-        "title": "Ontwerp en visualiseer",
-        "description": "Gebruik onze modulecatalogus om indelingen te maken die in harmonie ademen met de omgeving."
-      },
-      "step3": {
-        "title": "Bouw en verbind",
-        "description": "Wij regelen productie en lokale assemblage binnen 90 dagen na goedkeuring."
-      },
-      "tryFlow": "Probeer de volledige 13-stappen-flow"
-    },
-    "pricingTeaser": {
-      "label": "Abonnementen",
-      "title": "Eenvoudige, transparante prijzen",
-      "subtitle": "Start gratis, upgrade wanneer je meer nodig hebt. Geen verborgen kosten.",
-      "betaPromo": "Bèta-promo — Meld je gratis aan en ontvang",
-      "betaPromoBold": "3 maanden Premium-toegang",
-      "betaPromoEnd": "inbegrepen."
-    },
-    "finalCta": {
-      "heading": "Klaar om je leefruimte te laten evolueren?",
-      "launch": "Start de designer",
-      "schedule": "Plan een consultatie"
-    },
-    "forBuilders": {
-      "label": "Partners",
-      "title": "Voor bouwers en architecten",
-      "description": "Sluit je aan bij ons netwerk van gecertificeerde modulaire bouwers. Ontvang gekwalificeerde leads, beheer klantprojecten en groei je bedrijf met onze professionele tools.",
-      "features": {
-        "dashboard": "Klantprojectendashboard",
-        "whiteLabel": "White-label presentaties",
-        "export": "Export van technische tekeningen (DWG)",
-        "permits": "Beheer van bouwvergunningen",
-        "team": "Samenwerkingstools voor teams",
-        "support": "Prioriteit supportkanaal"
-      },
-      "seeDemo": "Bekijk een demoproject",
-      "applyBuilder": "Aanmelden als bouwer"
-    },
-    "benefits": {
-      "title": "Waarom ModulCA",
-      "fast": {
-        "title": "Snel",
-        "description": "Van leeg canvas naar vergunning-klaar ontwerp in minder dan 1 uur."
-      },
-      "ai": {
-        "title": "AI-kracht",
-        "description": "15 AI-render engines, Neufert-gebaseerde consultant, intelligente suggesties."
-      },
-      "compliant": {
-        "title": "EU-conform",
-        "description": "Ingebouwde regelgeving voor Roemenië, Nederland, Duitsland, Frankrijk, België."
-      }
-    },
-    "cta": {
-      "final": "Start vandaag met het ontwerpen van je modulaire huis — 3 maanden Premium gratis tijdens de bèta."
-    }
   },
   "legal": {
     "common": {
@@ -195,15 +95,33 @@
         "duration": "Duur"
       },
       "sections": {
-        "whatAre": { "title": "1. Wat zijn cookies?" },
-        "choices": { "title": "2. Jouw keuzes" },
-        "essential": { "title": "3. Essentiële cookies (altijd actief)" },
-        "analytics": { "title": "4. Analysecookies (opt-in)" },
-        "cookieless": { "title": "5. Cookieloze analyse (altijd aan, geen persoonsgegevens)" },
-        "localStorage": { "title": "6. localStorage (technisch, geen cookies)" },
-        "thirdParty": { "title": "7. Externe verwerkers" },
-        "dnt": { "title": "8. Do Not Track (DNT)" },
-        "questions": { "title": "9. Vragen of zorgen" }
+        "whatAre": {
+          "title": "1. Wat zijn cookies?"
+        },
+        "choices": {
+          "title": "2. Jouw keuzes"
+        },
+        "essential": {
+          "title": "3. Essentiële cookies (altijd actief)"
+        },
+        "analytics": {
+          "title": "4. Analysecookies (opt-in)"
+        },
+        "cookieless": {
+          "title": "5. Cookieloze analyse (altijd aan, geen persoonsgegevens)"
+        },
+        "localStorage": {
+          "title": "6. localStorage (technisch, geen cookies)"
+        },
+        "thirdParty": {
+          "title": "7. Externe verwerkers"
+        },
+        "dnt": {
+          "title": "8. Do Not Track (DNT)"
+        },
+        "questions": {
+          "title": "9. Vragen of zorgen"
+        }
       }
     },
     "privacy": {
@@ -211,37 +129,86 @@
       "metaDescription": "ModulCA-privacybeleid — hoe wij je gegevens verzamelen, gebruiken en beschermen.",
       "title": "Privacybeleid",
       "sections": {
-        "controller": { "title": "1. Wie wij zijn (verwerkingsverantwoordelijke)" },
-        "dataCollected": { "title": "2. Welke gegevens wij verzamelen" },
-        "dataUse": { "title": "3. Hoe wij je gegevens gebruiken" },
-        "legalBasis": { "title": "4. Rechtsgrond (AVG)" },
-        "processors": { "title": "5. Externe diensten (verwerkers)" },
-        "cookies": { "title": "6. Cookies" },
-        "retention": { "title": "7. Gegevensbewaring" },
-        "rights": { "title": "8. Jouw rechten (AVG)" },
-        "security": { "title": "9. Gegevensbeveiliging" },
-        "children": { "title": "10. Kinderen" },
-        "changes": { "title": "11. Wijzigingen in dit beleid" }
-      }
+        "controller": {
+          "title": "1. Wie wij zijn (verwerkingsverantwoordelijke)"
+        },
+        "dataCollected": {
+          "title": "2. Welke gegevens wij verzamelen"
+        },
+        "dataUse": {
+          "title": "3. Hoe wij je gegevens gebruiken"
+        },
+        "legalBasis": {
+          "title": "4. Rechtsgrond (AVG)"
+        },
+        "processors": {
+          "title": "5. Externe diensten (verwerkers)"
+        },
+        "cookies": {
+          "title": "6. Cookies"
+        },
+        "retention": {
+          "title": "7. Gegevensbewaring"
+        },
+        "rights": {
+          "title": "8. Jouw rechten (AVG)"
+        },
+        "security": {
+          "title": "9. Gegevensbeveiliging"
+        },
+        "children": {
+          "title": "10. Kinderen"
+        },
+        "changes": {
+          "title": "11. Wijzigingen in dit beleid"
+        }
+      },
+      "lastUpdatedDate": "4 december 2026"
     },
     "terms": {
       "metaTitle": "Algemene voorwaarden",
       "metaDescription": "ModulCA-voorwaarden — regels en voorwaarden voor het gebruik van het platform.",
       "title": "Algemene voorwaarden",
       "sections": {
-        "provider": { "title": "0. Informatie over de aanbieder" },
-        "acceptance": { "title": "1. Aanvaarding van de voorwaarden" },
-        "description": { "title": "2. Beschrijving van de dienst" },
-        "accounts": { "title": "3. Gebruikersaccounts" },
-        "billing": { "title": "4. Abonnementen en facturatie" },
-        "betaBonus": { "title": "5. Bètabonus" },
-        "content": { "title": "6. Jouw inhoud" },
-        "ai": { "title": "7. AI-gegenereerde inhoud" },
-        "acceptableUse": { "title": "8. Acceptabel gebruik" },
-        "liability": { "title": "9. Beperking van aansprakelijkheid" },
-        "termination": { "title": "10. Beëindiging" },
-        "law": { "title": "11. Toepasselijk recht" },
-        "contact": { "title": "12. Contact" }
+        "provider": {
+          "title": "0. Informatie over de aanbieder"
+        },
+        "acceptance": {
+          "title": "1. Aanvaarding van de voorwaarden"
+        },
+        "description": {
+          "title": "2. Beschrijving van de dienst"
+        },
+        "accounts": {
+          "title": "3. Gebruikersaccounts"
+        },
+        "billing": {
+          "title": "4. Abonnementen en facturatie"
+        },
+        "betaBonus": {
+          "title": "5. Bètabonus"
+        },
+        "content": {
+          "title": "6. Jouw inhoud"
+        },
+        "ai": {
+          "title": "7. AI-gegenereerde inhoud"
+        },
+        "acceptableUse": {
+          "title": "8. Acceptabel gebruik"
+        },
+        "liability": {
+          "title": "9. Beperking van aansprakelijkheid"
+        },
+        "termination": {
+          "title": "10. Beëindiging"
+        },
+        "law": {
+          "title": "11. Toepasselijk recht"
+        },
+        "contact": {
+          "title": "12. Contact"
+        }
       }
     }
   },
@@ -551,11 +518,11 @@
         "title": "Platform en hoe het werkt",
         "q1": {
           "question": "Wat is ModulCA?",
-          "answer": "ModulCA is een AI-gedreven platform voor het ontwerpen van modulaire houten woningen. Je plaatst 3×3m modules op je grond, configureert kamers en afwerkingen, en ontvangt 3D-visualisaties, AI-renders, technische tekeningen, kostenramingen en contacten met gecertificeerde bouwers."
+          "answer": "ModulCA is een ontwerpplatform voor modulaire houtbouw. Je plaatst modules van 3×3 m op je grond, stelt ruimtes en afwerking in en krijgt 3D-beelden, AI-renders, indicatieve tekeningen en een kostenschatting."
         },
         "q2": {
           "question": "Voor wie is ModulCA?",
-          "answer": "Iedereen die een modulaire of geprefabriceerde woning overweegt — vooral huiseigenaren in Roemenië en Nederland, architecten die modulair evalueren voor klantprojecten, en bouwers die op zoek zijn naar een stroom voorbereide projecten."
+          "answer": "Wie een bijgebouw, uitbouw of modulaire woning overweegt, architecten die het voor klanten bekijken en bouwers die doordachte projecten willen ontvangen."
         },
         "q3": {
           "question": "Heb ik een architectuuropleiding nodig?",
@@ -578,7 +545,7 @@
         },
         "q3": {
           "question": "Wat is het constructieve systeem?",
-          "answer": "CLT (kruislaaghout), houtskeletbouw of SIP-panelen afhankelijk van de bouwer. Funderingen gebruiken schroefpalen (76–114mm schacht, 1,5–3m diepte) zodat de woning verplaatsbaar is en minimale bodemverstoring achterlaat."
+          "answer": "Het systeem is bedoeld voor houtbouw (houtskelet of andere houtoplossingen). De producent en een constructeur bepalen de uiteindelijke constructie en fundering. Wij hebben die nog niet gecontroleerd."
         },
         "q4": {
           "question": "Kan ik meerdere verdiepingen hebben?",
@@ -589,15 +556,15 @@
         "title": "Prijzen en abonnementen",
         "q1": {
           "question": "Wat kost ModulCA?",
-          "answer": "Het gratis abonnement (Explorer) is altijd gratis — ontwerp 1 project, 2 modules, basisvisualisatie. Premium is € 19,99/maand (€ 199/jaar) voor onbeperkte projecten + AI-renders. Architect is € 49,99/maand voor pro-tools (DWG/PDF-export, white-label, vectorkennisbank). Constructor is € 149,90/maand voor bouwers (leadmarktplaats, teamaccounts)."
+          "answer": "Het Explorer-abonnement is gratis: tot 2 projecten met elk maximaal 6 modules. Premium kost €19,99 per maand, Architect €49,99, Constructor €149,90. Zie de abonnementenpagina."
         },
         "q2": {
-          "question": "Wat kost de modulaire woning zelf?",
-          "answer": "Typische turn-keykosten in Roemenië liggen op € 1.000–2.000/m² afhankelijk van afwerkingsniveau. Een woning met 4 modules (~28m² bruikbaar) komt neer op ongeveer € 35–60k turn-key, fundering + transport inbegrepen. Je ModulCA-raming is gespecificeerd — modules, fundering, transport, installaties, afwerkingen, vergunningen."
+          "question": "Wat kost het bouwwerk zelf?",
+          "answer": "Het platform geeft een indicatieve schatting uit je configuratie, geen offerte. De eindprijs hangt af van producent, afwerking, fundering, transport, aansluitingen, papieren en btw."
         },
         "q3": {
           "question": "Is er een gratis proefperiode of bètakorting?",
-          "answer": "Tijdens de bètaperiode (lancering 1 mei 2026) krijgen alle geregistreerde gebruikers 3 maanden Premium-functies gratis. Daarna blijft het Explorer-abonnement voor altijd gratis met 1 project + 2 modules."
+          "answer": "Tijdens de bèta krijgen nieuwe gratis accounts 3 maanden Premium-functies. Daarna blijft Explorer gratis."
         },
         "q4": {
           "question": "Kan ik op elk moment opzeggen?",
@@ -608,7 +575,7 @@
         "title": "Bouwvergunningen en regelgeving",
         "q1": {
           "question": "Kan ik daadwerkelijk een huis bouwen dat ik in ModulCA ontwerp?",
-          "answer": "Ja. ModulCA genereert de tekeningen die je architect nodig heeft voor een bouwvergunningaanvraag (DTAC in Roemenië, Omgevingsvergunning in Nederland). Een gecertificeerde architect tekent het project, en jij dient het in bij de lokale gemeente. Onze gecertificeerde partnerarchitecten kunnen de indiening voor je afhandelen."
+          "answer": "Mogelijk, als je grond en de lokale regels het toelaten. Het platform levert indicatief materiaal; het vergunningsdossier moet door een bevoegde architect in het bouwland worden opgesteld en ondertekend, door jou gekozen."
         },
         "q2": {
           "question": "Hoe verloopt het Roemeense vergunningsproces?",
@@ -620,22 +587,22 @@
         },
         "q4": {
           "question": "Regelt ModulCA de vergunningspapieren?",
-          "answer": "Niet direct — de vergunningsaanvraag moet worden ondertekend door een gediplomeerd architect of ingenieur in het land van bouw. Wij verbinden je met gecertificeerde partnerarchitecten in Roemenië en Nederland (in Architect- en Constructor-abonnementen) en wij genereren de tekeningen die ze nodig hebben."
+          "answer": "Nee. Een bevoegde architect of ingenieur dient het samen met jou in. Het platform garandeert geen goedkeuring."
         }
       },
       "timeline": {
         "title": "Tijdlijn en constructie",
         "q1": {
           "question": "Hoe lang duurt het hele proces?",
-          "answer": "Ontwerp in ModulCA: enkele uren tot enkele dagen (afhankelijk van revisies). Vergunningsproces: 4–12 weken in Roemenië, 8–26 weken in Nederland. Fabrieksbouw: 6–10 weken. Montage op locatie: 2–5 dagen. Totaal: 3–8 maanden van aanmelding tot verhuizen."
+          "answer": "Ontwerpen duurt zo lang als je wilt. De papieren hangen af van de route en de gemeente, productie en montage van de producent. We beloven geen totale doorlooptijd."
         },
         "q2": {
           "question": "Kan de woning later verplaatst worden?",
-          "answer": "Ja — schroefpaalfunderingen kunnen worden losgeschroefd en modules zijn aan elkaar gebout (niet gelijmd of gelast). Demontage en verplaatsing duurt 2–4 dagen met een gekwalificeerd team. Dit is een belangrijke reden om ModulCA te gebruiken als je op gepacht land staat of verhuizen overweegt."
+          "answer": "Een modulair systeem kan demontabel worden ontworpen, maar dat hangt af van fundering, verbindingen en producent. Laat het in de offerte zetten en controleer de regels op de nieuwe plek."
         },
         "q3": {
           "question": "Hoe goed zijn de modules geïsoleerd?",
-          "answer": "ModulCA-modules benaderen passiefhuis-thermische prestaties — U-waarde van de buitenmuur is ongeveer 0,18 W/m²K (passiefhuis is ≤0,15). Verwarmingsvraag ligt doorgaans op 15–25 kWh/m²·jaar. Bouwers kunnen op verzoek volledige passiefstandaard specificeren."
+          "answer": "Dat hangt af van de opbouw van wand, vloer en dak bij de producent. Vraag de U-waarde van elk schriftelijk. Wij hebben nog geen geverifieerde waarden van een gebouwd product."
         }
       },
       "ai": {
@@ -871,7 +838,8 @@
       "annexLightweight": "Zonder fundering, demonteerbaar, houten of metalen constructie?",
       "annexType": "Wat voor bijgebouw?",
       "attached": "Vast aan het huis (uitbreiding)?",
-      "commercialUse": "Commercieel gebruik (winkel, kapper, verhuur…)?"
+      "commercialUse": "Commercieel gebruik (winkel, kapper, verhuur…)?",
+      "fixedRoof": "Vast dak (overdekt, permanent terras)?"
     },
     "options": {
       "house": "Eengezinswoning",
@@ -926,7 +894,9 @@
       "terracePergolaLimits": "De tekst geeft geen grens voor oppervlakte of hoogte van demonteerbare terrassen en pergola's; een gesloten, permanent prieel valt er waarschijnlijk niet onder.",
       "sanitaryTechnicalNewModule": "Het is nog niet duidelijk of een nieuw toegevoegde module telt als \"uitbreiding van ruimtes\" van een bestaand gebouw.",
       "lowModuleHeight": "Met de lage module (≤ 2,5 m, plat dak) kan het bijgebouw mogelijk zonder formaliteiten; de standaardmodule is ongeveer 3,0 m.",
-      "terracePergolaMaybeNone": "Als het terras of de pergola demonteerbaar is en het perceel niet in een beschermde zone ligt, zijn misschien geen formaliteiten nodig (art. 299 lid 2 b) 4)."
+      "terracePergolaMaybeNone": "Als het terras of de pergola demonteerbaar is, geen vast dak heeft en het perceel niet in een beschermde zone ligt, zijn misschien geen formaliteiten nodig (art. 299 lid 2 b) 4). Een overdekt terras wordt apart genoemd (art. 299 lid 2 c)).",
+      "cumulativeArea": "De grenzen van 20 en 50 m² zijn \"cumulatief\": tel de bijgebouwen die al op het perceel staan mee, tot het gemeentehuis bevestigt wat wordt opgeteld.",
+      "kitchenBathExtension": "Art. 294 lid 2 b) (iv) staat een melding toe voor het uitbreiden van een keuken of badkamer; onduidelijk is of dit ook voor huizen geldt. Vraag het gemeentehuis of een architect."
     }
   },
   "steps": {
@@ -1774,5 +1744,388 @@
     "maramures": "Maramureș",
     "rasnov": "Râșnov",
     "urlati": "Urlați"
+  },
+  "plan": {
+    "locked": {
+      "badge": "Vergrendeld",
+      "cardHint": "Alleen bekijken: je kunt het openen, exporteren of verwijderen.",
+      "readOnlyNotice": "Dit project is vergrendeld omdat het {tier}-abonnement {max, plural, one {# actief project} other {# actieve projecten}} bevat. Er is niets verwijderd: je kunt het bekijken, exporteren of verwijderen. Om er weer aan te werken, kies je het als actief project of stap je over op een hoger abonnement.",
+      "saveBlocked": "Dit project is vergrendeld (alleen lezen). Kies het als actief project of upgrade om wijzigingen op te slaan.",
+      "renderBlocked": "Dit project is vergrendeld, dus nieuwe renders zijn niet beschikbaar. Kies het als actief project of upgrade.",
+      "chooseActive": "Kies actieve projecten",
+      "seePlans": "Bekijk abonnementen",
+      "view": "Bekijken",
+      "noEdit": "Geen bewerken, nieuwe renders of dupliceren zolang het vergrendeld is."
+    },
+    "limit": {
+      "createBlocked": "Je hebt het maximum aantal actieve projecten van je abonnement bereikt. Vergrendelde projecten blijven bewaard. Kies andere actieve projecten, verwijder er een of upgrade."
+    },
+    "view": {
+      "back": "← Dashboard",
+      "title": "Vergrendeld project",
+      "loading": "Project laden…",
+      "notFound": "Project niet gevonden, of je hebt er geen toegang toe.",
+      "modules": "Modules",
+      "area": "Bebouwde oppervlakte",
+      "areaValue": "{m2} m²",
+      "renders": "Opgeslagen renders",
+      "plan": "Je abonnement",
+      "planValue": "{tier}, {max, plural, one {# actief project} other {# actieve projecten}}",
+      "updated": "Laatst gewijzigd",
+      "noRenders": "Dit project heeft geen opgeslagen renders.",
+      "exportTitle": "Exporteren",
+      "exportJson": "Samenvatting downloaden (JSON)",
+      "exportPdf": "Samenvatting opslaan als PDF",
+      "exportRenders": "Renders downloaden",
+      "downloadRender": "Downloaden",
+      "delete": "Project verwijderen",
+      "deleteConfirm": "Dit project verwijderen? Het wordt naar de prullenbak verplaatst.",
+      "deleting": "Verwijderen…",
+      "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
+    },
+    "export": {
+      "locked": "Exporteren en verwijderen blijven beschikbaar voor vergrendelde projecten."
+    },
+    "choose": {
+      "back": "← Dashboard",
+      "title": "Kies {max, plural, one {het project waaraan je nu werkt} other {de # projecten waaraan je nu werkt}}",
+      "intro": "De andere blijven bewaard en je kunt ze altijd bekijken. Upgrade om ze allemaal te ontgrendelen.",
+      "preDowngradeIntro": "Je huidige abonnement loopt binnenkort af. Kies nu welke projecten actief blijven op Explorer; de andere worden vergrendeld, niet verwijderd.",
+      "counter": "{n} van {max} gekozen",
+      "save": "Keuze opslaan",
+      "saving": "Opslaan…",
+      "saved": "Je keuze is opgeslagen.",
+      "cooldown": "Je kunt je keuze weer wijzigen op {date}.",
+      "cooldownRule": "Je kunt je keuze één keer per {days} dagen wijzigen. Een project verwijderen maakt meteen een plek vrij.",
+      "tooMany": "Je kunt er maximaal {max} kiezen.",
+      "empty": "Kies minstens één project.",
+      "error": "Je keuze kon niet worden opgeslagen. Probeer het opnieuw.",
+      "unlimited": "Je abonnement heeft geen projectlimiet: alle projecten zijn actief.",
+      "nothingToChoose": "Je hebt geen projecten boven de limiet van je abonnement. Er valt nu niets te kiezen.",
+      "updated": "Gewijzigd {date}",
+      "lockedNow": "nu vergrendeld"
+    },
+    "banner": {
+      "locked": "Je hebt {n, plural, one {# vergrendeld project} other {# vergrendelde projecten}} op het {tier}-abonnement. Er is niets verwijderd.",
+      "grace": "De betaling van je abonnement is mislukt. We houden je abonnement aan tot {date}; werk je betaalmethode bij zodat projecten boven de limiet niet worden vergrendeld.",
+      "updatePayment": "Betaling bijwerken",
+      "planEnded": "Je abonnement is afgelopen. Projecten boven de {tier}-limiet zijn vergrendeld (alleen lezen), niet verwijderd."
+    }
+  },
+  "referral": {
+    "back": "← Dashboard",
+    "navLink": "Nodig een vriend uit",
+    "title": "Nodig een vriend uit die droomt van een huis",
+    "intro": "Stuur je persoonlijke link naar wie je wilt. Wij versturen nooit uitnodigingen namens jou.",
+    "yourLink": "Je persoonlijke link",
+    "copyLink": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "share": "WhatsApp",
+    "email": "E-mail",
+    "shareText": "Ik ontwerp mijn modulaire huis op ModulCA. Probeer het ook: {link}",
+    "emailSubject": "Probeer ModulCA",
+    "betaNote": "Zolang we in bèta zijn, werkt je link ook als bèta-uitnodiging.",
+    "rewardsOff": "Beloningen zijn nog niet actief. De link werkt al als uitnodiging.",
+    "bonusUntil": "Je hebt Premium via aanbevelingen tot {date}.",
+    "progressTitle": "Je voortgang",
+    "monthsThisYear": "{n} / {cap} maanden verdiend dit jaar",
+    "stats": {
+      "pending": "In afwachting",
+      "activated": "Actief",
+      "paid": "Koos een abonnement"
+    },
+    "friend": "Vriend {n}",
+    "status": {
+      "pending": "in afwachting",
+      "activated": "actief",
+      "paid": "betaald"
+    },
+    "noFriends": "Nog niemand heeft zich met je link aangemeld.",
+    "rulesTitle": "De regels in het kort",
+    "rules": {
+      "friend": "Je vriend krijgt {days, plural, one {# dag} other {# dagen}} gratis Premium, zonder kaart en zonder automatische verlenging.",
+      "activation": "Jij krijgt één maand Premium wanneer je vriend binnen {window, plural, one {# dag} other {# dagen}} na aanmelding een eerste project met minstens één module opslaat (alleen als je op het Explorer-abonnement zit), na een controle van {hold, plural, one {# dag} other {# dagen}}.",
+      "paid": "Nog een maand wanneer je vriend een eerste factuur betaalt en er {hold, plural, one {# dag} other {# dagen}} zonder terugbetaling voorbijgaan. Heb je al een betaald abonnement, dan krijg je tegoed ter waarde van één maand Premium.",
+      "cap": "Maximaal {cap} verdiende maanden per kalenderjaar en maximaal {pending} openstaande uitnodigingen tegelijk.",
+      "noCash": "Verdiende maanden hebben geen geldwaarde en zijn niet overdraagbaar. Wegwerpadressen, dezelfde kaart als de jouwe of massale aanmeldingen krijgen geen beloning."
+    },
+    "termsLink": "Algemene voorwaarden",
+    "unavailable": "Het aanbevelingsprogramma is nu niet beschikbaar.",
+    "loading": "Laden…"
+  },
+  "showcase": {
+    "meta": {
+      "title": "ModulCA — Een extra kamer in je tuin",
+      "description": "Houten modules van 3×3 m: kies een gebruik, bekijk de plattegrond, zie welke Roemeense vergunningsroute kan gelden en begin met ontwerpen."
+    },
+    "nav": {
+      "uses": "Gebruik",
+      "sizes": "Maten",
+      "how": "Zo werkt het",
+      "faq": "Vragen",
+      "plans": "Abonnementen",
+      "start": "Start"
+    },
+    "hero": {
+      "title": "Een extra kamer, in je tuin",
+      "subtitle": "Zie wat je mogelijk mag bouwen, hoe het eruit kan zien en wat in de prijs zit, voordat je een producent belt.",
+      "ctaUses": "Kies een gebruik",
+      "ctaLand": "Begin bij je grond"
+    },
+    "concept": {
+      "badge": "Conceptrender",
+      "alt": "Conceptrender: {name}",
+      "caption": "Conceptrender, geen gebouwd project. Getoond is de standaardhoogte (circa 3,0 m totaal); afwerking, meubels en tuin zijn indicatief."
+    },
+    "plan": {
+      "alt": "Schematische plattegrond: {name}",
+      "caption": "Schematisch bovenaanzicht, ingang onderaan. Geen uitvoeringstekening."
+    },
+    "size": {
+      "short": "{width} × {depth} m · {area} m²"
+    },
+    "usesSection": {
+      "title": "Waarvoor wil je de ruimte?",
+      "subtitle": "Elke optie heeft maten, een plattegrond en een aanwijzing over vergunningen. De beelden zijn concepten, geen opgeleverd werk.",
+      "more": "Nog meer gebruik"
+    },
+    "route": {
+      "possible": {
+        "chip": "Mogelijk vergunningsvrij, met voorwaarden",
+        "text": "In Roemenië kan een licht bijgebouw van dit type zonder formaliteiten vallen (CATUC art. 299 lid (2) c)), alleen als aan alle voorwaarden is voldaan: landelijk gebied, naast een eengezinswoning, samen maximaal 20 m², 2,5 m hoog, zonder fundering, demontabel, hout of metaal, lokale regels gevolgd. Anders is een melding of vergunning nodig."
+      },
+      "unclear": {
+        "chip": "Route onduidelijk, eerst checken",
+        "text": "De wet noemt dit type bijgebouw niet duidelijk. Op het platteland valt het mogelijk onder vergunningsvrij of een melding, maar dat kunnen we niet bevestigen. In de stad is meestal een vergunning nodig. Vraag het na bij de gemeente."
+      },
+      "veryUnclear": {
+        "chip": "Zeer onzeker zonder vergunning",
+        "text": "Een ruimte waar je lang verblijft (werk, sport, hobby) telt mogelijk niet als bijgebouw. Reken niet op vergunningsvrij bouwen: waarschijnlijk is een melding of vergunning nodig. De gemeente beslist."
+      },
+      "permit": {
+        "chip": "Meestal vergunningsplichtig",
+        "text": "Slaapruimte geldt als woongebruik. Meestal is een bouwvergunning nodig, met stedenbouwkundig certificaat, project en adviezen."
+      },
+      "height": "De vergunningsvrije route vraagt een hoogte van 2,5 m. De lage module heeft binnen maar circa 1,90 m vrij.",
+      "disclaimer": "Indicatieve informatie voor Roemenië, nog niet door een architect gecontroleerd. Geen juridisch advies en geen belofte van goedkeuring. In andere landen gelden andere regels."
+    },
+    "sizes": {
+      "title": "Modellen van modules van 3 × 3 m",
+      "subtitle": "Begin met één module en combineer. Maten zijn buitenmaten; binnen blijft per module circa 2,5 × 2,5 m over.",
+      "m1": "Kantoor voor één, sauna, berging.",
+      "m2": "Een kamer met terras of badkamer. Blijft onder 20 m².",
+      "m4": "Meerdere functies onder één dak. Boven 20 m², dus een andere vergunningsroute.",
+      "note": "De standaardhoogte is circa 3,0 m totaal; er is ook een lage variant van maximaal 2,5 m. Dit zijn ontwerpmaten, nog niet door een constructeur gecontroleerd."
+    },
+    "steps": {
+      "title": "Kiezen, produceren, leveren, intrekken",
+      "subtitle": "ModulCA is het ontwerpplatform. Productie en montage doet een producent die je zelf kiest; we hebben nog geen aangekondigde partners.",
+      "choose": {
+        "title": "Kiezen",
+        "who": "Op het platform",
+        "text": "Gebruik, grond, plattegrond en afwerking. Bekijk de ruimte in 3D."
+      },
+      "produce": {
+        "title": "Produceren",
+        "who": "Bij een producent",
+        "text": "Na een geaccepteerde offerte en de benodigde papieren. De producent bepaalt de levertijd."
+      },
+      "deliver": {
+        "title": "Leveren",
+        "who": "Producent en transport",
+        "text": "Controleer op tijd de toegang: wegbreedte, poort, ruimte voor een kraan."
+      },
+      "move": {
+        "title": "Intrekken",
+        "who": "Jij",
+        "text": "Na montage, aansluitingen en oplevering."
+      }
+    },
+    "price": {
+      "title": "Wat zit in de prijs",
+      "subtitle": "De moduleprijs is niet de totaalprijs. Vraag in elke offerte per onderdeel hieronder: inbegrepen, niet inbegrepen of apart betaald.",
+      "modules": {
+        "title": "Modules en afwerking",
+        "text": "Constructie, isolatie, ramen, interieur. Hangt af van het gekozen niveau."
+      },
+      "foundation": {
+        "title": "Fundering",
+        "text": "Palen, platen of een andere oplossing, afhankelijk van de bodem."
+      },
+      "transport": {
+        "title": "Transport en montage",
+        "text": "Afstand, toegang tot het terrein en de kraan."
+      },
+      "utilities": {
+        "title": "Aansluitingen",
+        "text": "Elektriciteit, water, riool, verwarming."
+      },
+      "permits": {
+        "title": "Papieren en project",
+        "text": "Stedenbouwkundig certificaat, architect, adviezen en leges."
+      },
+      "vat": {
+        "title": "Btw",
+        "text": "Vraag of het bedrag inclusief is en tegen welk tarief."
+      }
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "all": "Alle vragen →",
+      "permit": {
+        "q": "Heb ik een vergunning nodig?",
+        "a": "Dat hangt af van de grond, afmeting, hoogte, fundering en het gebruik. In Roemenië zijn sommige lichte bijgebouwen op het platteland vergunningsvrij, andere vragen een melding of vergunning. Het platform toont de waarschijnlijke route; de gemeente beslist."
+      },
+      "foundation": {
+        "q": "Welke fundering heb ik nodig?",
+        "a": "Dat hangt af van bodem, helling en gewicht en wordt door een specialist bepaald. Let op: de vergunningsvrije route vraagt een demontabel bijgebouw zonder fundering."
+      },
+      "time": {
+        "q": "Hoe lang duurt het?",
+        "a": "We beloven geen termijn. Ontwerpen doe je in je eigen tempo; de papieren hangen af van de route en de gemeente; de producent noemt de productie- en montagetijd in de offerte."
+      },
+      "price": {
+        "q": "Wat kost het?",
+        "a": "Het platform berekent een indicatieve schatting uit je configuratie. Dat is geen offerte. De producent geeft de eindprijs op basis van terrein en afwerking. Platformabonnementen staan los van de bouwkosten."
+      },
+      "included": {
+        "q": "Wat is inbegrepen?",
+        "a": "Dat verschilt per producent. Vraag een lijst met inbegrepen, niet inbegrepen en apart betaald: fundering, transport, kraan, aansluitingen, papieren, btw."
+      },
+      "built": {
+        "q": "Hebben jullie deze modellen al gebouwd?",
+        "a": "Nee. ModulCA heeft nog geen gebouwde projecten. De beelden zijn conceptrenders van onze modules en plattegronden."
+      }
+    },
+    "contact": {
+      "title": "Vertel ons wat je in je tuin wilt",
+      "text": "Stuur ons het gebruik, de plaats en de gewenste maat. Een foto van de plek helpt.",
+      "email": "Mail ons",
+      "subjectGeneral": "Vraag over een tuinmodule",
+      "subjectUse": "Vraag: {name}"
+    },
+    "builders": {
+      "title": "Bouw of ontwerp je modules?",
+      "text": "Bekijk een demoproject en de platformabonnementen voor professionals.",
+      "demo": "Bekijk een demoproject",
+      "plans": "Platformabonnementen"
+    },
+    "detail": {
+      "back": "Alle gebruiksvormen",
+      "modules": "Modules",
+      "exterior": "Buitenmaat",
+      "area": "Oppervlakte",
+      "height": "Hoogte",
+      "heightValue": "~3,0 m / ≤ 2,5 m",
+      "start": "Start een project met deze modules",
+      "startNote": "Het project start met dezelfde moduletypes in dezelfde volgorde. De inrichting kies je op het platform en kan afwijken van het beeld.",
+      "fits": "Wat past erin",
+      "route": "Vergunning (Roemenië)",
+      "related": "Ander gebruik"
+    },
+    "concepts": {
+      "metaTitle": "Concepten",
+      "label": "Concepten",
+      "title": "Startideeën, nog niet gebouwd",
+      "subtitle": "ModulCA heeft nog geen opgeleverde projecten. Dit zijn concepten van onze modules die je kunt openen en aanpassen."
+    },
+    "uses": {
+      "garden-office": {
+        "name": "Tuinkantoor",
+        "tagline": "Werken op een paar stappen van huis.",
+        "intro": "Een dichte module om te werken en een overdekt terras voor pauzes.",
+        "fit1": "Een bureau van 120 cm met stoel en ladeblok",
+        "fit2": "Een kleine bank voor gasten of lezen",
+        "fit3": "Een terras met twee stoelen"
+      },
+      "guest-room": {
+        "name": "Gastenverblijf",
+        "tagline": "Gasten krijgen een eigen plek.",
+        "intro": "Een compacte slaapkamer en badkamer in twee modules.",
+        "fit1": "Een eenpersoonsbed in een alkoof met plank",
+        "fit2": "Een kast en een klaptafel",
+        "fit3": "Een badkamer met douche, wastafel en toilet"
+      },
+      "sauna": {
+        "name": "Sauna en wellness",
+        "tagline": "Warmte thuis, met een rustplek.",
+        "intro": "Een saunacabine in de ene module en overdekte ligbedden in de andere.",
+        "fit1": "Een cabine met bank op twee niveaus",
+        "fit2": "Een elektrische wandkachel",
+        "fit3": "Twee ligbedden onder het dak"
+      },
+      "art-studio": {
+        "name": "Kunstatelier",
+        "tagline": "Licht, een werkwand, rust.",
+        "intro": "Eén module om te schilderen en één als bureau of schetsplek.",
+        "fit1": "Een ezel en een werktafel",
+        "fit2": "Rekken voor materiaal",
+        "fit3": "Een schrijfhoek met breed bureau"
+      },
+      "home-gym": {
+        "name": "Thuisgym",
+        "tagline": "Trainen zonder reistijd of openingstijden.",
+        "intro": "Eén module voor gewichten en één voor mobiliteit en yoga. Vloerbelasting en ventilatie vragen een specialist.",
+        "fit1": "Een rek, een bank en dumbbells",
+        "fit2": "Twee yogamatten",
+        "fit3": "Een spiegel en een opbergbank"
+      },
+      "lounge": {
+        "name": "Lounge en poolhouse",
+        "tagline": "Zomerkeuken en een zithoek buiten.",
+        "intro": "Twee open modules onder één dak: koken en ontspannen.",
+        "fit1": "Een aanrecht met spoelbak en koelkast",
+        "fit2": "Een kleine tafel bij de keuken",
+        "fit3": "Een buitenbank, stoelen en een lage tafel"
+      },
+      "music-room": {
+        "name": "Muziekkamer",
+        "tagline": "Oefenen ver van de slaapkamers.",
+        "intro": "Een module om te luisteren en oefenen. Geluidsisolatie wordt apart ontworpen; de standaardbouw garandeert die niet.",
+        "fit1": "Een bank en lage meubels",
+        "fit2": "Een scherm of paneel aan de wand",
+        "fit3": "Ruimte voor instrumenten"
+      },
+      "craft-workshop": {
+        "name": "Hobbywerkplaats",
+        "tagline": "Een plek waar projecten op tafel mogen blijven.",
+        "intro": "Werkbank, gereedschapswand en rekken in één module.",
+        "fit1": "Een werkbank van 120 cm",
+        "fit2": "Een gereedschapsbord",
+        "fit3": "Rekken en een gereedschapskast"
+      },
+      "library": {
+        "name": "Bibliotheek",
+        "tagline": "Boeken, een fauteuil en een vensterbank.",
+        "intro": "Een stille module om te lezen.",
+        "fit1": "Een brede vensterbank",
+        "fit2": "Een fauteuil en bijzettafel",
+        "fit3": "Een boekenkast"
+      },
+      "playroom": {
+        "name": "Speelkamer",
+        "tagline": "Bordspellen zonder de tafel te hoeven ruimen.",
+        "intro": "Een module met tafel en bank voor spellen en huiswerk.",
+        "fit1": "Een tafel voor vier",
+        "fit2": "Een opbergbank",
+        "fit3": "Een dressoir voor spellen"
+      },
+      "summer-kitchen": {
+        "name": "Zomerkeuken",
+        "tagline": "Buiten koken, onder een dak.",
+        "intro": "Een open module met aanrecht, spoelbak en tafel. De barbecue staat buiten de dakrand.",
+        "fit1": "Een aanrecht met spoelbak en koelkast",
+        "fit2": "Een tafel voor twee tot vier",
+        "fit3": "Een barbecue ernaast, uit de buurt van hout"
+      },
+      "garden-storage": {
+        "name": "Tuinberging",
+        "tagline": "Gereedschap en maaier op hun plek.",
+        "intro": "Een dichte module met rekken aan twee wanden.",
+        "fit1": "Een plek voor de grasmaaier",
+        "fit2": "Stalen rekken",
+        "fit3": "Houten rek aan de achterwand"
+      }
+    }
   }
 }

@@ -14,7 +14,9 @@ import MobileStepFooter from "../shared/MobileStepFooter";
 
 import type { LightingMode, CameraAngle, RenderMode, ViewMode, PromptTemplate, RenderResolution, AiEngine, RenderInputMode } from "./renderConstants";
 import { AI_ENGINES, PROMPT_TEMPLATES, RENDER_RESOLUTIONS, STYLE_PINS } from "./renderConstants";
+import { useTranslations } from "next-intl";
 import { useRenderEngine, readApiError } from "./useRenderEngine";
+import { planBlockFromRender } from "@/features/plan-limits/errors";
 import { useAutoPersistRender } from "./useAutoPersistRender";
 import { authHeaders } from "@/shared/lib/authHeaders";
 import RenderGallery from "./RenderGallery";
@@ -30,12 +32,15 @@ import PublishButton from "@/features/gallery/components/PublishButton";
 import { getTierConfig } from "@/features/auth/types";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import { useProjectReady } from "../../hooks/useProjectReady";
+import StepSkeleton from "../shared/StepSkeleton";
 
 const RenderScene3D = dynamic(() => import("./RenderScene3D"), { ssr: false });
 const CombinedScene3D = dynamic(() => import("../visualize/CombinedScene3D"), { ssr: false });
 
 export default function RenderPage() {
   const projectId = useProjectId();
+  const tPlan = useTranslations("plan");
   // Granular selectors — each subscribes to one slice, avoiding whole-store re-renders
   const modules = useDesignStore((s) => s.modules);
   const selectedModule = useDesignStore((s) => s.selectedModule);
@@ -81,7 +86,7 @@ export default function RenderPage() {
     aiEngineMeta,
     handleGenerateAiRender: generateAiRender,
     resetAiImage,
-  } = useRenderEngine({ aiEngine, renderResolution, inputMode, captureRef, depthCaptureRef, uploadImage });
+  } = useRenderEngine({ projectId, aiEngine, renderResolution, inputMode, captureRef, depthCaptureRef, uploadImage });
   const savedRenders = useDesignStore((s) => s.savedRenders);
   const [shownSavedId, setShownSavedId] = useState<string | null>(null);
 
@@ -153,6 +158,7 @@ export default function RenderPage() {
   // Hydrate from localStorage first (preserves furnitureOverrides from Step 6),
   // then fall back to land store if localStorage had nothing.
   useLandDesignSync();
+  const projectReady = useProjectReady(); // 1.10: no "No modules" flash
 
   useEffect(() => {
     if (modules.length > 0 && !selectedModule) {
@@ -357,6 +363,8 @@ export default function RenderPage() {
       return next;
     });
   }, []);
+
+  if (!projectReady) return <StepSkeleton />;
 
   if (modules.length === 0) {
     return (
@@ -783,7 +791,7 @@ export default function RenderPage() {
               <RenderStatusBar
                 aiMode={renderMode === "ai"}
                 loading={aiLoading}
-                error={aiError}
+                error={planBlockFromRender(aiErrorInfo?.status ?? 0, aiErrorInfo?.code) ? tPlan("locked.renderBlocked") : aiError}
                 showPreviewHint={!renderedImage && !(renderMode === "ai" && (aiImageUrl || shownSaved))}
                 engineLabel={aiEngine === "auto" ? "AI" : AI_ENGINES[aiEngine].label}
                 elapsed={aiElapsed}

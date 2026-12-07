@@ -49,7 +49,7 @@ export default async function GalleryPage() {
           Modul<span className="text-brand-olive-700">CA</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm text-brand-gray">
-          <Link href="/#features" className="hover:text-brand-olive-700 transition-colors">Features</Link>
+          <Link href="/#uses" className="hover:text-brand-olive-700 transition-colors">Features</Link>
           <Link href="/portfolio" className="hover:text-brand-olive-700 transition-colors">Portfolio</Link>
           <Link href="/gallery" className="font-semibold text-brand-olive-700">Gallery</Link>
           <Link href="/pricing" className="hover:text-brand-olive-700 transition-colors">Pricing</Link>

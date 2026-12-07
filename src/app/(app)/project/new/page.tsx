@@ -6,9 +6,13 @@ import Link from "next/link";
 import { useAuthStore } from "@/features/auth/store";
 import { saveProject } from "@/features/auth/projectService";
 import { BUILDING_PRESETS } from "@/shared/types";
-import { applyTemplate } from "@/features/design/projectTemplate";
+import { applyCells, applyTemplate } from "@/features/design/projectTemplate";
+import { findUse } from "@/features/showcase/uses";
 import { startDraftProject, hasDraftProject, switchProjectScope, copyStoresToProject } from "@/features/design/switchProject";
 import { DRAFT_SCOPE } from "@/shared/lib/projectScope";
+import { isPlanUiActive } from "@/features/plan-limits/client";
+import { planBlockFromSaveError } from "@/features/plan-limits/errors";
+import { PlanBlockedMessage } from "@/features/plan-limits/components/PlanBlockedNotice";
 
 /**
  * New Project page — wrapped in Suspense because useSearchParams() needs it.
@@ -24,6 +28,8 @@ function NewProjectForm() {
   // Pre-fill from URL params (arriving from dashboard template)
   const initialName = searchParams.get("name") || "";
   const initialPreset = searchParams.get("preset");
+  // /uses/[slug] → same module types, in a row
+  const use = findUse(searchParams.get("use"));
 
   const [name, setName] = useState(initialName);
   const [preset, setPreset] = useState<string | null>(
@@ -31,6 +37,7 @@ function NewProjectForm() {
   );
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitBlocked, setLimitBlocked] = useState(false);
 
   // If URL changes post-mount, keep in sync
   useEffect(() => {
@@ -42,6 +49,7 @@ function NewProjectForm() {
 
   const handleCreate = async () => {
     setError(null);
+    setLimitBlocked(false);
 
     if (!name.trim()) {
       setError("Please enter a project name.");
@@ -51,6 +59,11 @@ function NewProjectForm() {
     // Respect tier limits — prevents silent failure when user hits cap
     const permission = canCreateProject();
     if (!permission.allowed) {
+      // 5.15: with plan limits enforced, the translated text with the ways out
+      if (await isPlanUiActive()) {
+        setLimitBlocked(true);
+        return;
+      }
       setError(permission.reason || "You have reached your project limit. Upgrade your plan to create more.");
       return;
     }
@@ -60,9 +73,14 @@ function NewProjectForm() {
     try {
       // BUG-ST10: the template's modules + grid are saved (and applied) with the project
       // A template or blank project starts empty; without a template, keep the wizard's draft
-      if (preset || !hasDraftProject()) startDraftProject();
+      if (preset || use || !hasDraftProject()) startDraftProject();
       else switchProjectScope(DRAFT_SCOPE);
-      const data: Record<string, unknown> = { preset: preset ?? undefined, ...applyTemplate(preset) };
+      const data: Record<string, unknown> = {
+        preset: preset ?? undefined,
+        ...(use && !preset
+          ? applyCells(use.modules.map((m, col) => ({ row: 0, col, moduleType: m.type })))
+          : applyTemplate(preset)),
+      };
       const result = await saveProject(userId ?? "demo", { name: name.trim(), data });
 
       if (result.ok) {
@@ -77,6 +95,11 @@ function NewProjectForm() {
         }
         router.push(`/project/${result.value.id}/land`);
         return; // Don't reset creating — page is navigating
+      }
+
+      if (planBlockFromSaveError(result.error) === "createBlocked") {
+        setLimitBlocked(true);
+        return;
       }
 
       // Save failed — show concrete error instead of silently re-enabling button
@@ -168,6 +191,12 @@ function NewProjectForm() {
               className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
             >
               {error}
+            </div>
+          )}
+
+          {limitBlocked && (
+            <div className="mb-4">
+              <PlanBlockedMessage block="createBlocked" />
             </div>
           )}
 
