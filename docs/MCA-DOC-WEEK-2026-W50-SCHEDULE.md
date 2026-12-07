@@ -27,7 +27,7 @@ Ritm: **max 2 sesiuni în paralel cât e Blender deschis, 3 fără**; MAIN verif
 |---|---|---|
 | 1 | Cele 8 întrebări despre vizualizatorul 3D (§4) | Lun 7 |
 | 2 | Termenii „Program de recomandări” (`docs/drafts/terms-referral-section-2026-12-04.md`) + ciorna Confidențialitate | Mar 8 |
-| 3 | PR #16 Next.js 16.5 (unire cu bypass din GitHub, după ce CI e verde) · PR #14 (preseturi „padureata”): unire sau închidere | Lun 7 |
+| 3 | PR-uri de unit cu bypass din GitHub: **#18** paginile pe utilizare + /cookies publice (urgent) · **#19** site: link demo, Start pe desktop, capturi, randări pentru cele 12 utilizări · **#16** Next.js 16.5 (până pe 14 dec) · **#14** 5 preseturi „padureata” (fără conflicte, 48 preseturi, 1223 teste) | Lun 7 |
 | 4 | Token Sentry (Settings → Auth Tokens) → Vercel Secret `SENTRY_AUTH_TOKEN` (source maps server) | W50 |
 | 5 | Modelele ArchiCAD 25 în `modulca-private\1-inputuri\06-archicad` (IFC + OBJ + PDF) | când poți |
 | 6 | Conturile Profitshare + 2Performant (rămas din W49) | W50 |
