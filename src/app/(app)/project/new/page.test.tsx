@@ -8,7 +8,15 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(query.value),
 }));
 
-import NewProjectPage from "./page";
+import { NextIntlClientProvider } from "next-intl";
+import en from "@/i18n/messages/en.json";
+import Page from "./page";
+
+const NewProjectPage = () => (
+  <NextIntlClientProvider locale="en" messages={en}>
+    <Page />
+  </NextIntlClientProvider>
+);
 import { useAuthStore } from "@/features/auth/store";
 
 describe("/project/new (BUG-ST10)", () => {
@@ -47,5 +55,27 @@ describe("/project/new (BUG-ST10)", () => {
       { row: 0, col: 1, moduleType: "gazebo" },
     ]);
     expect(data.modules).toHaveLength(2);
+  });
+
+  it("5.17: 'I want an annex' creates an empty project and opens the annex entry", async () => {
+    render(<NewProjectPage />);
+    fireEvent.click(screen.getByTestId("template-house-compact"));
+    const annex = screen.getByTestId("new-project-annex");
+    fireEvent.click(annex);
+    expect(annex.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.change(screen.getByLabelText("Project Name"), { target: { value: "Anexa" } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Create Project" }));
+    });
+    const data = mockSave.mock.calls[0][1].data;
+    expect(data.preset).toBeUndefined();
+    expect(data.modules).toBeUndefined();
+    expect(mockPush).toHaveBeenCalledWith("/project/p9/choose?start=annex");
+  });
+
+  it("5.17: ?start=annex preselects the annex option", () => {
+    query.value = "start=annex";
+    render(<NewProjectPage />);
+    expect(screen.getByTestId("new-project-annex").getAttribute("aria-pressed")).toBe("true");
   });
 });

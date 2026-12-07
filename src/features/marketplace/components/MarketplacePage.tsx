@@ -11,8 +11,10 @@ import FeatureGate from "@/shared/components/FeatureGate";
 import MobileStepFooter from "@/features/design/components/shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import type { Terrain } from "../store";
+import AnnexEntryFlow from "@/features/design/components/annexEntry/AnnexEntryFlow";
+import AnnexEntryCard from "@/features/design/components/annexEntry/AnnexEntryCard";
 
-type LandMode = "choose" | "have-land" | "want-land" | "play";
+type LandMode = "choose" | "have-land" | "want-land" | "play" | "annex";
 
 /* ------------------------------------------------------------------ */
 /*  Zoning color map                                                   */
@@ -52,6 +54,11 @@ export default function MarketplacePage() {
     }
   }, [mode, router]);
 
+  // 5.17: /project/[id]/choose?start=annex opens the annex entry directly (from /project/new)
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("start") === "annex") setMode("annex");
+  }, []);
+
   const filtered = useMemo(() => filterTerrains(terrains, filters), [terrains, filters]);
   const cities = useMemo(() => [...new Set(terrains.map((t) => t.location.city))].sort(), [terrains]);
   const detailTerrain = detailId ? terrains.find((t) => t.id === detailId) : null;
@@ -74,6 +81,8 @@ export default function MarketplacePage() {
       {/* Mode Chooser — shown initially */}
       {mode === "choose" ? (
         <LandModeChooser onSelect={setMode} />
+      ) : mode === "annex" ? (
+        <AnnexEntryFlow projectId={projectId} onBack={() => setMode("choose")} />
       ) : mode === "have-land" ? (
         <HaveLandFlow onBack={() => setMode("choose")} />
       ) : mode === "want-land" ? (
@@ -249,6 +258,8 @@ function LandModeChooser({ onSelect }: { onSelect: (mode: LandMode) => void }) {
             {tx("whereSubtitle")}
           </p>
         </div>
+
+        <AnnexEntryCard onSelect={() => onSelect("annex")} />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* I Have Land */}

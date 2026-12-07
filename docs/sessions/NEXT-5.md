@@ -1,5 +1,17 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+# 5.17 — "Vreau o anexă" entry (written by 5.17, 2026-12-07)
+
+**Done** (branch `claude/annex-entry-517-7361eb`, PR to master). W50 goal 1 / test-2 finding: an annex < 20 m² starts without painting modules on the map.
+
+- **Where:** Choose step (`/project/[id]/choose`) has a card "Vreau o anexă / I want an annex / Ik wil een bijgebouw" above the three land options. `/project/new` has the same option (also `?start=annex`): it creates an empty project and opens `/project/<id>/choose?start=annex`.
+- **Flow (3 steps):** annex type (the 5 with presets: gazebo, summer kitchen, sauna, shed/workshop, garden office; bathroom, technical room, garage, private gym shown "coming soon" with their notes) → module height (standard / low; low disabled where `lowModuleOk` is false: sauna, garden office) with the `HEIGHT_TEXT.note` → furnished preset (top-view thumbnail + RO/EN/NL name) → "Creează anexa" places one module and opens the Design step.
+- **Placement:** no plot → one cell at 0,0; a drawn plot → its grid is kept, every module is cleared and the annex goes on the first (north-west) cell. The entry warns first when the project already has modules. Height and preset are written on the module (`heightVariant`, `layoutPreset`), so Configure, PermitTracker (`designAnnexDefaults`: annex, type, 9 m², 2.5 / 3.0 m), render and presentation continue as usual.
+- **Code:** `features/design/annex/annexStart.ts` (logic, reuses `ANNEX_TYPES`, `MODULE_HEIGHTS`, `getPresetsForType`), `annex/annexEntryText.ts` (RO/EN/NL), `components/annexEntry/{AnnexEntryFlow,AnnexEntryCard,PresetPlanThumb}.tsx`; 13 lines in `MarketplacePage.tsx`, option in `app/(app)/project/new/page.tsx`. The 11 annex presets got RO/EN/NL `name` / `about`.
+- **Tests:** `annexStart.test.ts` (types, heights, cells, store + PermitTracker defaults, every preset fits the auto walls, i18n), `AnnexEntryFlow.test.tsx`, `/project/new` page test (+2).
+- **Browser** (local dev, demo mode, data cleared after): `docs/research/rules/5.17-1-choose-annex-card.jpg`, `5.17-2-annex-type.jpg`, `5.17-3-annex-preset.jpg`, `5.17-4-design-step.jpg`, `5.17-5-permit-tracker.jpg` (Anexă · Magazie/atelier · 9 mp · 2,5 m prefilled). No console errors.
+- **Not done / for others:** soon types stay disabled (no presets / need 2 modules → A2). Low module + tall items (steel shelving 190 in 1.90 m clear) not re-checked here. Technical → Specifications still shows old data (2700 mm, steel/SIP) → 5.18. Not checked on prod or mobile width; hero / landing buttons not changed (hotspot files) — they reach the card through `/project/demo/choose`.
+
 # 5.16 — small-space presets from R8 (written by 5.16, 2026-12-04)
 
 **Done** (5749a37, 39c78e4, 8ba1a6a + docs). 8 new one-module presets in `features/design/smallSpaceLayouts.ts`, appended by `layouts.ts` to the room type of the same name (43 presets in total). Picker shows the new RO / EN / NL `name` / `about` (`presetText`, `ConfigPanel.tsx`); older presets stay English.
