@@ -33,6 +33,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Picnic Table",
         description: "6-seat table with two benches under the roof",
         tier: "free",
+        name: { ro: "Masă de picnic", en: "Picnic table", nl: "Picknicktafel" },
+        about: { ro: "Masă de 6 locuri cu două bănci sub acoperiș", en: "6-seat table with two benches under the roof", nl: "Tafel voor 6 met twee banken onder het dak" },
         furniture: [
           { id: "bench-n", label: "Garden Bench", x: 0.585, z: 0.25, width: 1.83, depth: 0.45, height: 0.45, color: "#A0784C" },
           { id: "table", label: "Picnic Table", x: 0.585, z: 0.7, width: 1.83, depth: 0.76, height: 0.74, color: "#8B6B47" },
@@ -44,6 +46,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Gazebo Lounge",
         description: "Outdoor sofa, two chairs and a low table",
         tier: "free",
+        name: { ro: "Colț de relaxare", en: "Gazebo lounge", nl: "Loungehoek" },
+        about: { ro: "Canapea de exterior, două fotolii și o măsuță joasă", en: "Outdoor sofa, two chairs and a low table", nl: "Buitenbank, twee stoelen en een lage tafel" },
         furniture: [
           { id: "sofa", label: "Outdoor Sofa", x: 0.6, z: 0.25, width: 1.8, depth: 0.8, height: 0.7, color: "#8B7355" },
           { id: "chair-w", label: "Outdoor Chair", x: 0.3, z: 1.4, width: 0.6, depth: 0.55, height: 0.85, color: "#A0784C", facing: "east" },
@@ -56,6 +60,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Sun Loungers",
         description: "Two loungers and a side table in the shade",
         tier: "free",
+        name: { ro: "Șezlonguri", en: "Sun loungers", nl: "Ligbedden" },
+        about: { ro: "Două șezlonguri și o măsuță la umbră", en: "Two loungers and a side table in the shade", nl: "Twee ligbedden en een bijzettafel in de schaduw" },
         furniture: [
           { id: "lounger-1", label: "Sun Lounger", x: 0.4, z: 0.4, width: 0.7, depth: 1.95, height: 0.35, color: "#F5F3EF" },
           { id: "side-table", label: "Side Table", x: 1.25, z: 0.6, width: 0.5, depth: 0.5, height: 0.45, color: "#D4A76A" },
@@ -73,6 +79,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Counter Line + Table",
         description: "Counters, sink and fridge on the back wall; table for two to four, entry on the east side; grill outside",
         tier: "free",
+        name: { ro: "Blat pe perete + masă", en: "Counter line + table", nl: "Aanrecht + tafel" },
+        about: { ro: "Blat, chiuvetă și frigider pe peretele din spate; masă pentru 2–4, intrare pe latura de est; grătarul afară", en: "Counters, sink and fridge on the back wall; table for two to four, entry on the east side; grill outside", nl: "Aanrecht, spoelbak en koelkast tegen de achterwand; tafel voor 2–4, ingang aan de oostkant; barbecue buiten" },
         furniture: [
           { id: "counter-l", label: "Kitchen Counter", x: 0.25, z: 0.25, width: 0.8, depth: 0.6, height: 0.9, color: "#E8E4DC" },
           { id: "sink", label: "Sink Cabinet", x: 1.05, z: 0.25, width: 0.8, depth: 0.6, height: 0.9, color: "#E8E4DC" },
@@ -89,6 +97,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Galley + Prep Table",
         description: "Counter run on the west wall facing a prep table; grill outside",
         tier: "free",
+        name: { ro: "Blat + masă de lucru", en: "Galley + prep table", nl: "Kombuis + werktafel" },
+        about: { ro: "Blat pe peretele de vest, față în față cu o masă de lucru; grătarul afară", en: "Counter run on the west wall facing a prep table; grill outside", nl: "Aanrecht tegen de westwand tegenover een werktafel; barbecue buiten" },
         furniture: [
           { id: "counter-n", label: "Kitchen Counter", x: 0.25, z: 0.25, width: 0.6, depth: 0.8, height: 0.9, color: "#E8E4DC", facing: "east" },
           { id: "sink", label: "Sink Cabinet", x: 0.25, z: 1.05, width: 0.6, depth: 0.8, height: 0.9, color: "#E8E4DC", facing: "east" },
@@ -108,6 +118,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Sauna Cabin",
         description: "Cabin 2.5 × 1.5 × 2.1 m (≈ 7.9 m³), two-level bench set 180, 6 kW wall heater, changing bench",
         tier: "free",
+        name: { ro: "Cabină de saună", en: "Sauna cabin", nl: "Saunacabine" },
+        about: { ro: "Cabină 2,5 × 1,5 × 2,1 m (≈ 7,9 m³), bănci pe două niveluri, încălzitor de perete 6 kW, bancă de schimb", en: "Cabin 2.5 × 1.5 × 2.1 m (≈ 7.9 m³), two-level bench set 180, 6 kW wall heater, changing bench", nl: "Cabine 2,5 × 1,5 × 2,1 m (≈ 7,9 m³), banken op twee niveaus, wandkachel 6 kW, omkleedbank" },
         needsSolidWall: ["east", "north", "west"],
         furniture: [
           // 3.15 real model sauna-bench-set-180 (1.80 × 1.10 × 1.35, upper seat ~0.95)
@@ -122,6 +134,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Sauna with Lying Bench",
         description: "Same cabin with a 1.95 m lying bench on top, step below, coat hooks outside",
         tier: "free",
+        name: { ro: "Saună cu bancă de întins", en: "Sauna with lying bench", nl: "Sauna met ligbank" },
+        about: { ro: "Aceeași cabină cu bancă de 1,95 m pentru întins, treaptă dedesubt, cuiere afară", en: "Same cabin with a 1.95 m lying bench on top, step below, coat hooks outside", nl: "Dezelfde cabine met een ligbank van 1,95 m, opstap eronder, kapstok buiten" },
         needsSolidWall: ["east", "north", "west"],
         furniture: [
           { id: "bench-up", label: "Sauna Bench", x: 0.25, z: 0.25, width: 1.95, depth: 0.6, height: 1.0, color: "#E3C9A0" },
@@ -143,6 +157,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Workbench",
         description: "Workbench with tool wall, two steel shelving units, tool cabinet",
         tier: "free",
+        name: { ro: "Banc de lucru", en: "Workbench", nl: "Werkbank" },
+        about: { ro: "Banc de lucru cu panou de scule, două rafturi metalice, dulap de scule", en: "Workbench with tool wall, two steel shelving units, tool cabinet", nl: "Werkbank met gereedschapswand, twee stalen stellingen, gereedschapskast" },
         needsSolidWall: ["east", "north"],
         furniture: [
           { id: "workbench", label: "Workbench", x: 0.25, z: 0.25, width: 1.2, depth: 0.6, height: 0.84, color: "#B08D57" },
@@ -158,6 +174,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Garden Shed",
         description: "Mower bay with a straight run to the door, shelving on two walls",
         tier: "free",
+        name: { ro: "Magazie de grădină", en: "Garden shed", nl: "Tuinschuur" },
+        about: { ro: "Loc pentru mașina de tuns, drum drept spre ușă, rafturi pe doi pereți", en: "Mower bay with a straight run to the door, shelving on two walls", nl: "Plek voor de grasmaaier met een rechte weg naar de deur, stellingen aan twee wanden" },
         needsSolidWall: ["east", "north", "west"],
         furniture: [
           { id: "mower", label: "Lawn Mower", x: 0.25, z: 0.25, width: 0.6, depth: 1.6, height: 1.1, color: "#4F7942" },
@@ -177,6 +195,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Desk + Bookshelf",
         description: "Desk and bookshelf on the solid north wall, windows on both sides",
         tier: "free",
+        name: { ro: "Birou + bibliotecă", en: "Desk + bookshelf", nl: "Bureau + boekenkast" },
+        about: { ro: "Birou și bibliotecă pe peretele plin de nord, ferestre pe ambele laturi", en: "Desk and bookshelf on the solid north wall, windows on both sides", nl: "Bureau en boekenkast tegen de dichte noordwand, ramen aan beide kanten" },
         needsSolidWall: ["north"],
         furniture: [
           { id: "desk", label: "Office Desk", x: 0.25, z: 0.25, width: 1.2, depth: 0.7, height: 0.74, color: "#C8A165" },
@@ -189,6 +209,8 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
         label: "Desk + Guest Sofa",
         description: "Compact desk, drawer unit and a low sofa under the east window",
         tier: "free",
+        name: { ro: "Birou + canapea pentru oaspeți", en: "Desk + guest sofa", nl: "Bureau + logeerbank" },
+        about: { ro: "Birou compact, comodă cu sertare și o canapea joasă sub fereastra de est", en: "Compact desk, drawer unit and a low sofa under the east window", nl: "Compact bureau, ladeblok en een lage bank onder het oostraam" },
         furniture: [
           { id: "desk", label: "Office Desk", x: 0.25, z: 0.25, width: 1.2, depth: 0.6, height: 0.74, color: "#C8A165" },
           { id: "drawers", label: "Drawer Unit", x: 1.45, z: 0.25, width: 0.42, depth: 0.55, height: 0.57, color: "#F0EDE5" },
