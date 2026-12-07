@@ -57,3 +57,4 @@ Ritm: **max 2 sesiuni în paralel cât e Blender deschis, 3 fără**; MAIN verif
 | Când | Eveniment |
 |---|---|
 | Sâm 5 | Plan scris de 1.06 la închiderea W49. |
+| Lun 7 | **1.07 MAIN** preia de la 1.06. Resurse: C: 17 GB liberi (13,8 pe 5 dec); RAM / procese node + Blender necitite (comanda refuzată de verificatorul automat, de cerut lui Costin). `git pull` la zi, collision-check curat. **PR-uri**: #18 #19 #16 #14 încă deschise, toate verzi (Quality Gate + Vercel), fără conflicte, blocate doar de review → Costin le unește cu bypass. Ciornă Confidențialitate scrisă: `docs/drafts/privacy-referral-section-2026-12-07.md` (amprentă IP 30 zile, amprentă e-mail normalizat cât există contul; recomandare: sare secretă `REFERRAL_HASH_SALT` înainte de `REFERRAL_ENABLED=1`, prefixul de azi e public în repo). Harta sesiunilor §0 împrospătată. |

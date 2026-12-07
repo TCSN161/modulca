@@ -2,7 +2,7 @@
 
 **Ce e**: vederea de ansamblu asupra tuturor chat-urilor (1–10) și sesiunilor: ce face fiecare, în ce stare e, ce a livrat, ce urmează, de cine depinde.
 **Cine o ține la zi**: MAIN, după fiecare sesiune terminată și la închiderea de vineri.
-**Ultima actualizare**: 2026-12-05 (MAIN 1.06, închiderea W49)
+**Ultima actualizare**: 2026-12-07 (MAIN 1.07, început W50: §0 împrospătat pentru chat-urile 1–10)
 **Legat de**: [[MCA-DOC-CHAT-WORKFLOW-2026-11-22]] (cine ce deține) · [[MCA-DOC-CHAT-NAMING-2026-11-22]] (cum se numesc) · [[MCA-DOC-ROADMAP-ALL-CHATS-2026-11-23]] (ce urmează pe săptămâni) · [[MCA-DOC-ROADMAP-ALL-CHATS-2026-11-26]] (planul complet)
 
 Legendă: 🟢 lucrează acum · 🟡 așteaptă (pe cine scrie) · ✅ terminată (se poate arhiva) · 🔵 urmează (încă nepornită)
@@ -13,16 +13,16 @@ Legendă: 🟢 lucrează acum · 🟡 așteaptă (pe cine scrie) · ✅ terminat
 
 | Chat | Ultima sesiune | Stare | Următorul pas | Când |
 |---|---|---|---|---|
-| 1 MAIN | 1.07 (W50, de pornit luni 7 dec) | ⏳ | predare de la 1.06: `1.06-to-1.07-handover.md` · plan `MCA-DOC-WEEK-2026-W50-SCHEDULE.md` | Lun 7 |
-| 2 Neufert | 2.08 | ✅ F2, F3, capitol CATUC, consultant CATUC | 2.05 F4+F6 · 2.09 link-uri bibliotecă (ST28) | Lun 30 · Mar 1 |
-| 3 Engines | 3.07 | ✅ bake-off (klein implicit) + motoare de structură oprite până la credit | 3.08 PDF în RO (ST32, ST30, ST31, ST29) | Mar 1 |
-| 4 Billing | 4.04 | ✅ plăți sigure ST14–17, ST19 | 4.05 poartă de invitație + promo + plafon de cost | Joi 3 |
-| 5 Design + Drawings | 5.04 | 🟢 img2img automat (cameră, FOV, adâncime) | 5.05 audit export → spec PermitTracker + ST20 | W49 / W50 |
-| 6 Marketing | 6.03 | ✅ (pauză până la review-ul juridic) | 6.04 după review | ~5 dec |
-| 7 Partners | (aprilie) | 🔵 | 7.02 acord arhitect partener + DPA | Lun 30 |
-| 8 Express | 8.01 | ✅ | 8.02 MVP | Mie 2 – Joi 3 |
-| 9 Radar | 9.01 | ✅ | 9.02 raportul de vineri | Vin 4 |
-| 10 Business | 10.01 | ✅ plan de afaceri v0 | 10.02 benchmark-uri + prețuri | Sâm 5 |
+| 1 MAIN | 1.07 (W50, 7 dec →) | 🟢 | PR-uri #18 #19 #16 #14 (Costin) · ciorne Termeni + Confidențialitate · pornește 5.17 + 2.19 | Lun 7 |
+| 2 Neufert | 2.18 R8 tiny houses (3 dec) | ✅ | **2.19** ce utilizări pot fi „anexă” pe fiecare traseu (backlog §5) | Lun 7 |
+| 3 Engines | 3.17 seturi P2 la mărime reală (3 dec) | ✅ | **3.18** modelele E1 lipsă + listă licențe · P3 (spațiu tehnic, garaj, comercial) | Mar 8 |
+| 4 Billing | 4.07 recomandări + downgrade, server (3 dec) | ✅ flag-uri oprite | **4.08** structura de preț pe add-on (fără sume) | Joi 10 |
+| 5 Design + Drawings | 5.16 preseturi spații mici (4 dec) | ✅ | **5.17** intrarea „Vreau o anexă” · 5.18 Specificații reale · 5.19 E1 · 5.20 vizualizator 4 vederi | Lun 7 → Joi 10 |
+| 6 Marketing | 6.03 (nov) | 🟡 pauză | **6.0x** texte pe utilizare E1 (RO/EN/NL, „concept”) | Sâm 12 |
+| 7 Partners | 7.02 ciorne acord + DPA | 🟡 Costin: arhitectul partener amânat la 15 ian 2027 | — | 15 ian |
+| 8 Express | 8.03 golden briefs + E2E (2 dec) | ✅ `EXPRESS_ENABLED` oprit | — (după testul 3) | W51 |
+| 9 Radar | 9.03 Radar W49 (4–5 dec) | ✅ | **9.04** Radar W50 | Vin 11 |
+| 10 Business | 10.04 reguli recomandări aprobate (3 dec) | ✅ | backlog utilizări E1 (privat, 4 dec) → 5.19 | Mie 9 |
 
 **Bug-uri din testul complet** (detaliu: `MCA-DOC-BETA-SMOKE-TEST.md` §5–§6): **34 ✅ reparate din 39** · 3 🟡 parțial (ST04 MAIN, ST20 Chat 5, ST22 Chat 2) · 2 ❌ low (ST38, ST39 Chat 5). Seara de 27 nov, la cererea lui Costin, au rulat înainte de W49: **2.05** F4+F6 (d7f489f) · **2.09** ST28 (466b1a1) · **3.08** ST29–ST32 PDF în RO (7d2ac43, d27fac2) · **9.02** Radar + Blender (1783873). Testul complet 2 rămâne Vin 4.
 
