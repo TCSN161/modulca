@@ -1,6 +1,8 @@
 # MVP „Pachet cameră de grădină” (< 20 m²) — plan până la 31 dec 2026
 
-**Cerut de Costin pe 7 dec 2026** · scris de 1.07 MAIN · **ciornă, de aprobat** · fără prețuri (prețurile stau în `modulca-private`).
+**Cerut de Costin pe 7 dec 2026** · scris de 1.07 MAIN · **✅ aprobat de Costin (7 dec), cu recomandările din §4** · fără prețuri (prețurile stau în `modulca-private`, R3c).
+
+> **Completare 7 dec (seara)**: scara pachetelor P0–P5 pe nivel de autorizare, cu baza legală, e în [[MCA-DOC-NIVELURI-AUTORIZARE-ANEXA-2026-12-07]]. Pe scurt: **P2 „fără formalități” (art. 299 (2) c) nu cere semnătură** → e produsul MVP vândut din decembrie; **notificarea cere arhitect cu drept de semnătură** (art. 295 (4)) → P3 iese „gata de semnat”. Straturile din §2 de mai jos corespund: 3 = P1/P2, 4 = P3, 5 = P4, 6 = P5.
 
 ## 1. Ținta
 
