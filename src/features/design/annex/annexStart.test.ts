@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { useDesignStore } from "../store";
 import { useLandStore } from "@/features/land/store";
 import { getPresetsForType } from "../layouts";
+import { presetFitsWalls } from "../rules/adapt";
 import { designAnnexDefaults } from "../components/technical/PermitRouteCard";
 import { ANNEX_ENTRY_TEXT } from "./annexEntryText";
 import { annexType } from "./annexTypes";
@@ -81,6 +82,17 @@ describe("5.17 'Vreau o anexă' entry", () => {
     expect(modules[0].heightVariant).toBeUndefined();
     expect(designAnnexDefaults(modules)).toMatchObject({ kind: "annex", annexType: "garden-office", annexHeightM: 3 });
     expect(placedModuleCount()).toBe(1);
+  });
+
+  it("every preset offered fits the walls of the automatically placed module", () => {
+    for (const a of ANNEX_ENTRY_TYPES.filter(isAnnexStartable)) {
+      for (const p of getPresetsForType(a.roomType!)) {
+        useLandStore.setState(useLandStore.getInitialState(), true);
+        startAnnexProject({ roomType: a.roomType!, height: "standard", presetId: p.id });
+        const m = useDesignStore.getState().modules[0];
+        expect(presetFitsWalls(p, m.wallConfigs), `${a.roomType}/${p.id}`).toBe(true);
+      }
+    }
   });
 
   it("every entry text has RO, EN and NL", () => {

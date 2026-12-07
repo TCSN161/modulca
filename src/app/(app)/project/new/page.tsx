@@ -175,7 +175,7 @@ function NewProjectForm() {
               annex ? "border-brand-amber-500 bg-brand-amber-50 text-brand-teal-800" : "border-gray-100 text-gray-700 hover:border-gray-200"
             }`}
           >
-            🛖 {ANNEX_ENTRY_TEXT.newProjectOption[lang]}
+            🌲 {ANNEX_ENTRY_TEXT.newProjectOption[lang]}
           </button>
 
           <div className={`mb-6 ${annex ? "pointer-events-none opacity-40" : ""}`}>

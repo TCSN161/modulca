@@ -14,7 +14,7 @@ export default function AnnexEntryCard({ onSelect }: { onSelect: () => void }) {
       data-testid="annex-entry-card"
       className="group mb-5 flex w-full flex-col gap-4 rounded-[12px] border-2 border-brand-amber-400 bg-white p-6 text-left shadow-card transition-all hover:border-brand-amber-500 hover:shadow-subtle md:flex-row md:items-center"
     >
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[12px] bg-brand-amber-50 text-2xl">🛖</div>
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[12px] bg-brand-amber-50 text-2xl">🌲</div>
       <div className="flex-1">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <h2 className="text-base font-bold text-brand-charcoal">{T.cardTitle[lang]}</h2>
