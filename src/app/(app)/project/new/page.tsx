@@ -13,6 +13,9 @@ import { DRAFT_SCOPE } from "@/shared/lib/projectScope";
 import { isPlanUiActive } from "@/features/plan-limits/client";
 import { planBlockFromSaveError } from "@/features/plan-limits/errors";
 import { PlanBlockedMessage } from "@/features/plan-limits/components/PlanBlockedNotice";
+import { useLocale } from "next-intl";
+import { uiLocale } from "@/features/design/rules/uiText";
+import { ANNEX_ENTRY_TEXT } from "@/features/design/annex/annexEntryText";
 
 /**
  * New Project page — wrapped in Suspense because useSearchParams() needs it.
@@ -35,6 +38,9 @@ function NewProjectForm() {
   const [preset, setPreset] = useState<string | null>(
     initialPreset && BUILDING_PRESETS.some((p) => p.id === initialPreset) ? initialPreset : null
   );
+  // 5.17: "Vreau o anexă" — create an empty project, then the annex entry (?start=annex)
+  const [annex, setAnnex] = useState(searchParams.get("start") === "annex");
+  const lang = uiLocale(useLocale());
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [limitBlocked, setLimitBlocked] = useState(false);
@@ -73,11 +79,13 @@ function NewProjectForm() {
     try {
       // BUG-ST10: the template's modules + grid are saved (and applied) with the project
       // A template or blank project starts empty; without a template, keep the wizard's draft
-      if (preset || use || !hasDraftProject()) startDraftProject();
+      if (annex || preset || use || !hasDraftProject()) startDraftProject();
       else switchProjectScope(DRAFT_SCOPE);
       const data: Record<string, unknown> = {
-        preset: preset ?? undefined,
-        ...(use && !preset
+        preset: (!annex && preset) || undefined,
+        ...(annex
+          ? {}
+          : use && !preset
           ? applyCells(use.modules.map((m, col) => ({ row: 0, col, moduleType: m.type })))
           : applyTemplate(preset)),
       };
@@ -93,7 +101,7 @@ function NewProjectForm() {
         } catch {
           /* non-critical: localStorage might be disabled */
         }
-        router.push(`/project/${result.value.id}/land`);
+        router.push(annex ? `/project/${result.value.id}/choose?start=annex` : `/project/${result.value.id}/land`);
         return; // Don't reset creating — page is navigating
       }
 
@@ -155,7 +163,22 @@ function NewProjectForm() {
             />
           </div>
 
-          <div className="mb-6">
+          <button
+            type="button"
+            aria-pressed={annex}
+            data-testid="new-project-annex"
+            onClick={() => {
+              setAnnex(!annex);
+              if (!annex) setPreset(null);
+            }}
+            className={`mb-5 w-full rounded-lg border-2 px-3 py-2.5 text-left text-sm font-semibold transition-colors ${
+              annex ? "border-brand-amber-500 bg-brand-amber-50 text-brand-teal-800" : "border-gray-100 text-gray-700 hover:border-gray-200"
+            }`}
+          >
+            🛖 {ANNEX_ENTRY_TEXT.newProjectOption[lang]}
+          </button>
+
+          <div className={`mb-6 ${annex ? "pointer-events-none opacity-40" : ""}`}>
             <span id="template-label" className="mb-2 block text-xs font-medium text-gray-600">
               Start from template (optional)
             </span>
