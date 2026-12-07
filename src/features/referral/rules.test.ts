@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   REFERRAL, decideAttach, decideFriendGrant, decideActivationReward, decidePaidReward, generateReferralCode,
-  normalizeReferralCode, normalizeEmailForAbuse, hashEmail, isDisposableEmail, isBetaPeriod, isStripeTestKey,
+  normalizeReferralCode, normalizeEmailForAbuse, hashEmail, hashIp, isDisposableEmail, isBetaPeriod, isStripeTestKey,
   isReferralEnabled, isReferralRewardsEnabled, premiumMonthCreditCents, projectHasModule, summarizeReferrals,
   referralLink, activationWindowOpen, type ReferralRow, type AttachInput,
 } from "./rules";
@@ -107,6 +107,21 @@ describe("rewards", () => {
     expect(isReferralEnabled({})).toBe(false);
     expect(isReferralRewardsEnabled({ REFERRAL_REWARDS_ENABLED: "1" })).toBe(false);
     expect(isReferralRewardsEnabled({ REFERRAL_ENABLED: "1", REFERRAL_REWARDS_ENABLED: "1" })).toBe(true);
+  });
+  it("production needs the secret hash salt; fingerprints depend on it", () => {
+    const salt = "0123456789abcdef-secret";
+    expect(isReferralEnabled({ REFERRAL_ENABLED: "1", NODE_ENV: "production" })).toBe(false);
+    expect(isReferralEnabled({ REFERRAL_ENABLED: "1", NODE_ENV: "production", REFERRAL_HASH_SALT: "short" })).toBe(false);
+    expect(isReferralEnabled({ REFERRAL_ENABLED: "1", NODE_ENV: "production", REFERRAL_HASH_SALT: salt })).toBe(true);
+    expect(isReferralEnabled({ REFERRAL_ENABLED: "1", NODE_ENV: "test" })).toBe(true);
+    const a = { REFERRAL_HASH_SALT: salt };
+    const b = { REFERRAL_HASH_SALT: `${salt}-other` };
+    expect(hashEmail("ana@gmail.com", a)).toBe(hashEmail("a.n.a+1@gmail.com", a));
+    expect(hashEmail("ana@gmail.com", a)).not.toBe(hashEmail("ana@gmail.com", b));
+    expect(hashIp("203.0.113.7, 10.0.0.1", a)).toBe(hashIp("203.0.113.7", a));
+    expect(hashIp("203.0.113.7", a)).not.toBe(hashIp("203.0.113.7", b));
+    expect(hashIp("203.0.113.7", a)).toHaveLength(32);
+    expect(hashIp("", a)).toBeNull();
   });
   it("stats show counts only and the yearly cap", () => {
     const s = summarizeReferrals(

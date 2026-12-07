@@ -12,7 +12,7 @@
  *   No cash value, not transferable.
  */
 
-import { createHash, randomInt } from "node:crypto";
+import { createHmac, randomInt } from "node:crypto";
 
 export const REFERRAL = {
   FRIEND_TRIAL_DAYS: 30,
@@ -31,9 +31,22 @@ const DAY_MS = 86_400_000;
 
 /* ── Flags (all off by default) ─────────────────────────────────────────── */
 
-/** Code capture at sign-up + friend trial. */
+/** Minimum length of the secret salt for the IP / email fingerprints. */
+export const MIN_HASH_SALT_LENGTH = 16;
+
+/** Secret salt for the anti-abuse fingerprints; null when missing or too short. */
+export function referralHashSalt(env: Record<string, string | undefined> = process.env): string | null {
+  const s = (env.REFERRAL_HASH_SALT ?? "").trim();
+  return s.length >= MIN_HASH_SALT_LENGTH ? s : null;
+}
+
+/**
+ * Code capture at sign-up + friend trial. In production it also needs REFERRAL_HASH_SALT: without the secret
+ * salt the IP fingerprint could be reversed by brute force (the repo is public), so referrals stay off.
+ */
 export function isReferralEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  return env.REFERRAL_ENABLED === "1";
+  if (env.REFERRAL_ENABLED !== "1") return false;
+  return env.NODE_ENV !== "production" || referralHashSalt(env) !== null;
 }
 /** Referrer rewards (bonus months, Stripe credit) in the daily cron. */
 export function isReferralRewardsEnabled(env: Record<string, string | undefined> = process.env): boolean {
@@ -85,14 +98,26 @@ export function normalizeEmailForAbuse(email: string | null | undefined): string
   return local ? `${local}@${domain}` : null;
 }
 
-export function hashEmail(email: string | null | undefined): string | null {
-  const n = normalizeEmailForAbuse(email);
-  return n ? createHash("sha256").update(`modulca-ref:${n}`).digest("hex") : null;
+/** Dev/test only: production never hashes without the secret salt (isReferralEnabled is false there). */
+const DEV_HASH_SALT = "modulca-dev-only-salt";
+
+function fingerprint(kind: "ref" | "ip", value: string, env: Record<string, string | undefined>): string {
+  return createHmac("sha256", referralHashSalt(env) ?? DEV_HASH_SALT).update(`${kind}:${value}`).digest("hex");
 }
 
-export function hashIp(ip: string | null | undefined): string | null {
+/** Keyed (HMAC-SHA256) fingerprint of the normalized email; pseudonymised personal data, not anonymous. */
+export function hashEmail(
+  email: string | null | undefined,
+  env: Record<string, string | undefined> = process.env,
+): string | null {
+  const n = normalizeEmailForAbuse(email);
+  return n ? fingerprint("ref", n, env) : null;
+}
+
+/** Keyed fingerprint of the first IP in the header; kept at most 30 days (purge_referral_ip_hashes). */
+export function hashIp(ip: string | null | undefined, env: Record<string, string | undefined> = process.env): string | null {
   const v = (ip ?? "").split(",")[0].trim();
-  return v ? createHash("sha256").update(`modulca-ip:${v}`).digest("hex").slice(0, 32) : null;
+  return v ? fingerprint("ip", v, env).slice(0, 32) : null;
 }
 
 const DISPOSABLE = new Set([
