@@ -1,56 +1,47 @@
-import { WALL_THICKNESS_SPECS } from "../../../store";
-import type { WallThickness } from "../../../store";
+import { DEFAULT_TIER, tierBuildUp, totalMm as layersTotalMm, type LayerKind, type TierId } from "../../../specs/tierBuildUps";
 
-/** Hatching patterns and colors for material types — architectural conventions */
-const MATERIAL_STYLES: Record<string, {
+/** Hatching patterns and colors per layer kind — architectural conventions */
+const KIND_STYLES: Record<LayerKind, {
   fill: string;
   opacity: number;
   hatchType: "diagonal" | "cross" | "zigzag" | "dots" | "horizontal" | "solid" | "dashes";
 }> = {
-  cladding:     { fill: "#777", opacity: 0.5, hatchType: "horizontal" },
-  plasterboard: { fill: "#ddd", opacity: 0.4, hatchType: "dots" },
-  air:          { fill: "#fff", opacity: 0.2, hatchType: "dashes" },
-  mgo:          { fill: "#C8B89A", opacity: 0.5, hatchType: "cross" },
-  sheathing:    { fill: "#C8B89A", opacity: 0.5, hatchType: "cross" },
-  insulation:   { fill: "#FFE4B5", opacity: 0.4, hatchType: "zigzag" },
-  wool:         { fill: "#FFE4B5", opacity: 0.4, hatchType: "zigzag" },
-  steel:        { fill: "#999", opacity: 0.5, hatchType: "diagonal" },
-  frame:        { fill: "#999", opacity: 0.5, hatchType: "diagonal" },
-  sip:          { fill: "#aaa", opacity: 0.4, hatchType: "cross" },
-  stud:         { fill: "#999", opacity: 0.5, hatchType: "diagonal" },
-  vapour:       { fill: "#7EC8E3", opacity: 0.5, hatchType: "solid" },
-  barrier:      { fill: "#7EC8E3", opacity: 0.5, hatchType: "solid" },
-  service:      { fill: "#DDD", opacity: 0.3, hatchType: "dashes" },
-  cavity:       { fill: "#EEE", opacity: 0.2, hatchType: "dashes" },
-  batten:       { fill: "#DDD", opacity: 0.3, hatchType: "horizontal" },
+  cladding: { fill: "#777", opacity: 0.5, hatchType: "horizontal" },
+  board:    { fill: "#ddd", opacity: 0.4, hatchType: "dots" },
+  osb:      { fill: "#C8B89A", opacity: 0.5, hatchType: "cross" },
+  deck:     { fill: "#C8B89A", opacity: 0.5, hatchType: "cross" },
+  fibre:    { fill: "#E6D3A8", opacity: 0.5, hatchType: "zigzag" },
+  pir:      { fill: "#F3E9A0", opacity: 0.5, hatchType: "zigzag" },
+  wool:     { fill: "#FFE4B5", opacity: 0.4, hatchType: "zigzag" },
+  frame:    { fill: "#B98B5A", opacity: 0.5, hatchType: "diagonal" },
+  joist:    { fill: "#B98B5A", opacity: 0.5, hatchType: "diagonal" },
+  membrane: { fill: "#7EC8E3", opacity: 0.5, hatchType: "solid" },
+  cavity:   { fill: "#EEE", opacity: 0.2, hatchType: "dashes" },
+  batten:   { fill: "#DDD", opacity: 0.3, hatchType: "horizontal" },
 };
-
-function getStyle(material: string) {
-  const lower = material.toLowerCase();
-  for (const [key, val] of Object.entries(MATERIAL_STYLES)) {
-    if (lower.includes(key)) return val;
-  }
-  return { fill: "#ccc", opacity: 0.4, hatchType: "dots" as const };
-}
 
 interface WallDetailProps {
   wallColor: string;
-  wallType?: WallThickness;
+  /** 5.18: R7 tier (T1–T5), same data as Technical → Specifications. */
+  tier?: TierId;
 }
 
-export default function WallDetailDrawing({ wallColor: _wallColor, wallType = 25 }: WallDetailProps) {
+export default function WallDetailDrawing({ wallColor: _wallColor, tier = DEFAULT_TIER }: WallDetailProps) {
   void _wallColor; // Kept for API compatibility
   const dtlX = 100;
   const dtlY = 90;
 
-  const spec = WALL_THICKNESS_SPECS[wallType];
-  const totalMm = spec.layers.reduce((s, l) => s + l.mm, 0);
+  const spec = tierBuildUp(tier);
+  const totalMm = layersTotalMm(spec.wall);
   const layerScale = Math.min(2.5, 480 / totalMm);
 
-  const layers = spec.layers.map((l) => {
-    const style = getStyle(l.material);
-    return { label: l.material, thickness: l.mm, ...style };
-  });
+  // Drawn exterior (left) → interior (right); R7 lists inside → outside. Films drawn 3 mm wide.
+  const layers = [...spec.wall].reverse().map((l) => ({
+    label: l.name.en,
+    thickness: l.mm || 3,
+    thicknessLabel: l.mm === null ? "tbd" : l.mm === 0 ? "film" : `${l.mm}mm`,
+    ...KIND_STYLES[l.kind],
+  }));
 
   let runX = dtlX + 50;
   const sectionH = 420;
@@ -170,7 +161,7 @@ export default function WallDetailDrawing({ wallColor: _wallColor, wallType = 25
               x={x + lw / 2} y={labelStartY + i * 20 + 14}
               fontSize="6" textAnchor="middle" fill="#888"
             >
-              {layer.thickness}mm
+              {layer.thicknessLabel}
             </text>
           </g>
         );
@@ -211,13 +202,13 @@ export default function WallDetailDrawing({ wallColor: _wallColor, wallType = 25
         fill="none" stroke="#000" strokeWidth="0.5" rx="2"
       />
       <text x={dtlX + 390} y={dtlY + sectionH + 78} fontSize="8" fontWeight="bold" fill="#333">
-        {spec.label}
+        {spec.id} {spec.use.en.split(":")[0]} wall, timber frame C24
       </text>
       <text x={dtlX + 390} y={dtlY + sectionH + 92} fontSize="7" fill="#555">
-        Total thickness: {totalMm}mm ({wallType}cm)
+        Total thickness: ~{totalMm}mm (indicative, R7)
       </text>
       <text x={dtlX + 390} y={dtlY + sectionH + 106} fontSize="7" fill="#555">
-        U-value: {spec.uValue} W/(m&sup2;&middot;K)
+        U-value: ~{spec.u.wall} W/(m&sup2;&middot;K), not checked by an engineer
       </text>
 
       {/* ═══ HATCHING LEGEND ═══ */}
@@ -233,14 +224,14 @@ export default function WallDetailDrawing({ wallColor: _wallColor, wallType = 25
         <text x={dtlX + 20} y={dtlY + sectionH + 98} fontSize="6" fill="#555">Insulation</text>
 
         {/* Structural */}
-        <rect x={dtlX} y={dtlY + sectionH + 106} width={16} height={10} fill="#999" opacity="0.5" stroke="#000" strokeWidth="0.3" />
+        <rect x={dtlX} y={dtlY + sectionH + 106} width={16} height={10} fill="#B98B5A" opacity="0.5" stroke="#000" strokeWidth="0.3" />
         <rect x={dtlX} y={dtlY + sectionH + 106} width={16} height={10} fill="url(#wd-diag)" />
-        <text x={dtlX + 20} y={dtlY + sectionH + 114} fontSize="6" fill="#555">Structural Steel</text>
+        <text x={dtlX + 20} y={dtlY + sectionH + 114} fontSize="6" fill="#555">Timber frame C24</text>
 
         {/* Board */}
         <rect x={dtlX} y={dtlY + sectionH + 122} width={16} height={10} fill="#C8B89A" opacity="0.5" stroke="#000" strokeWidth="0.3" />
         <rect x={dtlX} y={dtlY + sectionH + 122} width={16} height={10} fill="url(#wd-cross)" />
-        <text x={dtlX + 20} y={dtlY + sectionH + 130} fontSize="6" fill="#555">Board (MgO/OSB)</text>
+        <text x={dtlX + 20} y={dtlY + sectionH + 130} fontSize="6" fill="#555">Board (OSB / gypsum fibre)</text>
 
         {/* Vapour barrier */}
         <rect x={dtlX + 100} y={dtlY + sectionH + 90} width={16} height={10} fill="#7EC8E3" opacity="0.5" stroke="#000" strokeWidth="0.3" />

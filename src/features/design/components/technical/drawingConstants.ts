@@ -1,7 +1,10 @@
 import type { FLOOR_MATERIALS, WALL_MATERIALS, getPreset } from "../../layouts";
+import { FLOOR_CASSETTE_M, MODULE_EXTERIOR_M, MODULE_WALL_M, mm } from "../../specs/moduleSpec";
+import { MODULE_HEIGHTS } from "../../annex/moduleHeight";
 
-export const WALL_THICKNESS = 0.25; // meters — default 25cm (standard exterior)
-export const EXT = 3000; // exterior in mm
+// 5.18: sizes come from specs/moduleSpec.ts (one source of truth).
+export const WALL_THICKNESS = MODULE_WALL_M; // meters — 25cm (standard exterior)
+export const EXT = mm(MODULE_EXTERIOR_M); // exterior in mm
 export const INT = EXT - WALL_THICKNESS * 2 * 1000; // interior in mm = 2500
 
 /** Convert WallThickness (cm) to meters for drawing calculations */
@@ -13,9 +16,9 @@ export function wallThicknessMeters(cm: 15 | 25 | 30): number {
 export function interiorDimension(thicknessCm: 15 | 25 | 30): number {
   return EXT - (thicknessCm / 100) * 2 * 1000;
 }
-export const CEIL_H = 2700; // mm
-export const FLOOR_SLAB = 200; // mm
-export const TOTAL_H = CEIL_H + FLOOR_SLAB; // 2900mm
+export const CEIL_H = mm(MODULE_HEIGHTS.standard.clearM); // mm, standard module clear height
+export const FLOOR_SLAB = mm(FLOOR_CASSETTE_M); // mm, timber floor cassette (was 200)
+export const TOTAL_H = CEIL_H + FLOOR_SLAB; // 2950mm
 
 /* ─── Drawing type label map ─── */
 export const DRAWING_LABELS: Record<string, string> = {

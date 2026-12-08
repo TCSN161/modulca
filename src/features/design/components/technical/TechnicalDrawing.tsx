@@ -4,6 +4,7 @@ import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
 import type { ModuleConfig } from "../../store";
+import type { TierId } from "../../specs/tierBuildUps";
 import { DRAWING_LABELS, DRAWING_SCALES } from "./drawingConstants";
 import CombinedFloorPlanDrawing from "./drawings/CombinedFloorPlanDrawing";
 import FloorPlanDrawing from "./drawings/FloorPlanDrawing";
@@ -18,6 +19,8 @@ interface Props {
   allModules?: ModuleConfig[];
   drawingType: string;
   projectName?: string;
+  /** 5.18: R7 tier for the Wall Detail drawing (default T3). */
+  wallTier?: TierId;
 }
 
 export default function TechnicalDrawing({
@@ -25,6 +28,7 @@ export default function TechnicalDrawing({
   allModules,
   drawingType,
   projectName = "ModulCA Project",
+  wallTier,
 }: Props) {
   const { preset } = getModuleLayout(module);
   const moduleType = MODULE_TYPES.find((mt) => mt.id === module.moduleType);
@@ -103,7 +107,7 @@ export default function TechnicalDrawing({
         <FrontElevationDrawing wallColor={wallColor} wallMat={wallMat} wallConfigs={module.wallConfigs} />
       )}
       {drawingType === "wall-detail" && (
-        <WallDetailDrawing wallColor={wallColor} />
+        <WallDetailDrawing wallColor={wallColor} tier={wallTier} />
       )}
       {drawingType === "mep-plan" && <MEPPlanDrawing moduleType={module.moduleType} />}
       {drawingType === "foundation-detail" && <FoundationDetailDrawing modules={allModules} />}

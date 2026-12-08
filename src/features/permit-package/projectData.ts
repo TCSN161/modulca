@@ -6,11 +6,12 @@ import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
 import { heightSpec, type HeightVariant } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
 import { livedInOnLow } from "./lowHeight";
+import { MODULE_EXTERIOR_M, MODULE_INTERIOR_M } from "@/features/design/specs/moduleSpec";
 import type { FoundationVariant, PackageLevel, ProjectData, SheetInfo } from "./types";
 
 /** Module footprint: 3 × 3 m exterior, 0.25 m walls → 2.5 × 2.5 m inside (CLAUDE.md). */
-export const MODULE_EXT_M = 3;
-export const MODULE_INT_M = 2.5;
+export const MODULE_EXT_M = MODULE_EXTERIOR_M; // 5.18: one source (specs/moduleSpec.ts)
+export const MODULE_INT_M = MODULE_INTERIOR_M;
 
 export interface ProjectDataOptions {
   projectNo: string;

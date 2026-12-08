@@ -1,0 +1,130 @@
+/**
+ * 5.18 — the module's technical spec, one source of truth for every screen
+ * and document that states structure, sizes, heights or layers:
+ * Technical → Specifications, the Technical drawings' constants and the P2
+ * permit package geometry.
+ *
+ * Built from: layouts.ts (0.25 m walls → interior), annex/moduleHeight.ts
+ * (height variants), R7 build-ups (tierBuildUps.ts), the P2 memoriu (C24
+ * frame, 25 cm floor cassette). Draft values: not checked by an engineer.
+ */
+import { INTERIOR_MAX, INTERIOR_MIN } from "../layouts";
+import { MODULE_HEIGHTS, type HeightVariant } from "../annex/moduleHeight";
+import type { LocalText } from "../rules/types";
+
+/** Module exterior side, m (3 × 3 m grid). */
+export const MODULE_EXTERIOR_M = 3;
+/** Wall thickness used by the app (plans, 3D, interior), m. */
+export const MODULE_WALL_M = INTERIOR_MIN;
+/** Clear interior side, m: 3.00 − 2 × 0.25 = 2.50. */
+export const MODULE_INTERIOR_M = Math.round((INTERIOR_MAX - INTERIOR_MIN) * 100) / 100;
+/** Timber floor cassette, m (P2 memoriu: "casetă de pardoseală de 25 cm"). */
+export const FLOOR_CASSETTE_M = 0.25;
+/** Gap ground → underside of the floor on pads / screw piles, m. */
+export const GROUND_GAP_M = 0.15;
+/** Stud spacing, cm (max). */
+export const STUD_SPACING_CM = 62.5;
+export const TIMBER_CLASS = "C24";
+
+export const mm = (m: number) => Math.round(m * 1000);
+/** "2,50" (ro/nl) / "2.50" (en). */
+export function fmtM(m: number, lang: keyof LocalText, digits = 2): string {
+  const s = m.toFixed(digits);
+  return lang === "en" ? s : s.replace(".", ",");
+}
+
+export interface SpecRow { label: LocalText; value: (lang: keyof LocalText) => string }
+
+/** Dimension rows (Technical → Specifications, "Module dimensions"). */
+export const DIMENSION_ROWS: SpecRow[] = [
+  {
+    label: { ro: "Exterior", en: "Exterior", nl: "Buitenmaat" },
+    value: () => `${mm(MODULE_EXTERIOR_M)} × ${mm(MODULE_EXTERIOR_M)} mm`,
+  },
+  {
+    label: { ro: "Interior liber", en: "Clear interior", nl: "Binnenmaat" },
+    value: (l) => `${mm(MODULE_INTERIOR_M)} × ${mm(MODULE_INTERIOR_M)} mm (${fmtM(MODULE_INTERIOR_M ** 2, l)} m²)`,
+  },
+  {
+    label: { ro: "Perete (în aplicație)", en: "Wall (in the app)", nl: "Wand (in de app)" },
+    value: () => `${mm(MODULE_WALL_M)} mm`,
+  },
+  {
+    label: { ro: "Casetă pardoseală", en: "Floor cassette", nl: "Vloercassette" },
+    value: () => `${mm(FLOOR_CASSETTE_M)} mm`,
+  },
+];
+
+export const HEIGHT_VARIANTS: HeightVariant[] = ["standard", "low"];
+
+export const HEIGHT_ROW_TEXT: Record<HeightVariant, LocalText> = {
+  standard: { ro: "Modul standard", en: "Standard module", nl: "Standaardmodule" },
+  low: { ro: "Modul jos (acoperiș plat)", en: "Low module (flat roof)", nl: "Lage module (plat dak)" },
+};
+
+/** "2,70 m liber · ~3,00 m total" — low says "≤ 2,50 m total". */
+export function heightValue(v: HeightVariant, lang: keyof LocalText): string {
+  const h = MODULE_HEIGHTS[v];
+  const clear = { ro: "liber", en: "clear", nl: "vrij" }[lang];
+  const total = { ro: "total", en: "total", nl: "totaal" }[lang];
+  const sign = v === "low" ? "≤ " : "~";
+  return `${fmtM(h.clearM, lang)} m ${clear} · ${sign}${fmtM(h.totalM, lang)} m ${total}`;
+}
+
+/** Structure lines (Technical → Specifications, "Structure"). */
+export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [
+  {
+    label: { ro: "Structură", en: "Structure", nl: "Draagstructuur" },
+    value: {
+      ro: `Cadre din lemn de rășinoase ${TIMBER_CLASS}, montanți la max. ${fmtM(STUD_SPACING_CM, "ro", 1)} cm, contravântuite cu OSB`,
+      en: `Softwood timber frame ${TIMBER_CLASS}, studs at max. ${fmtM(STUD_SPACING_CM, "en", 1)} cm, braced with OSB`,
+      nl: `Houtskelet naaldhout ${TIMBER_CLASS}, stijlen h.o.h. max. ${fmtM(STUD_SPACING_CM, "nl", 1)} cm, geschoord met OSB`,
+    },
+  },
+  {
+    label: { ro: "Pardoseală", en: "Floor", nl: "Vloer" },
+    value: {
+      ro: `Casetă din grinzi de lemn ${mm(FLOOR_CASSETTE_M) / 10} cm, ridicată de la sol`,
+      en: `Timber joist cassette ${mm(FLOOR_CASSETTE_M) / 10} cm, raised off the ground`,
+      nl: `Cassette van houten balken ${mm(FLOOR_CASSETTE_M) / 10} cm, vrij van de grond`,
+    },
+  },
+  {
+    label: { ro: "Acoperiș", en: "Roof", nl: "Dak" },
+    value: {
+      ro: "Plat (pantă 1,5–2 %), grinzi de lemn, membrană EPDM",
+      en: "Flat (1.5–2 % fall), timber joists, EPDM membrane",
+      nl: "Plat (afschot 1,5–2 %), houten balken, EPDM-membraan",
+    },
+  },
+  {
+    label: { ro: "Fundare", en: "Foundation", nl: "Fundering" },
+    value: {
+      ro: "Tălpi izolate, piloți înșurubați sau radier (la alegere)",
+      en: "Pads, screw piles or a slab (to choose)",
+      nl: "Poeren, schroefpalen of een plaat (naar keuze)",
+    },
+  },
+  {
+    label: { ro: "Îmbinări", en: "Connections", nl: "Verbindingen" },
+    value: {
+      ro: "Mecanice (șuruburi, plăci metalice): construcție demontabilă",
+      en: "Mechanical (screws, metal plates): demountable",
+      nl: "Mechanisch (schroeven, metalen platen): demonteerbaar",
+    },
+  },
+];
+
+/** Standards lines (replace the old steel / SIP references). */
+export const STANDARD_ROWS: LocalText[] = [
+  { ro: `Lemn ${TIMBER_CLASS} după EN 338; calcul după EN 1995 (Eurocod 5)`, en: `Timber ${TIMBER_CLASS} to EN 338; design to EN 1995 (Eurocode 5)`, nl: `Hout ${TIMBER_CLASS} volgens EN 338; berekening volgens EN 1995 (Eurocode 5)` },
+  { ro: "Lambriu din lemn: reacție la foc D-s2,d0 (Reg. UE 2024/1399)", en: "Timber cladding: reaction to fire D-s2,d0 (EU Reg. 2024/1399)", nl: "Houten gevelbekleding: brandreactie D-s2,d0 (EU-Verord. 2024/1399)" },
+  { ro: "Termic: Mc 001-2022 (nivel nZEB de la T4)", en: "Thermal: Mc 001-2022 (nZEB level from T4)", nl: "Thermisch: Mc 001-2022 (BENG-niveau vanaf T4)" },
+];
+
+/** Same wording as the P2 package ("orientativ"). */
+export const DRAFT_NOTE: LocalText = {
+  ro: "Valori orientative (R7), de confirmat de proiectant. Neverificate de inginer sau arhitect.",
+  en: "Indicative values (orientativ, R7), to be confirmed by the designer. Not checked by an engineer or architect.",
+  nl: "Indicatieve waarden (orientativ, R7), te bevestigen door de ontwerper. Niet gecontroleerd door een ingenieur of architect.",
+};
