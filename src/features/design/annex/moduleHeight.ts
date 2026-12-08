@@ -27,8 +27,15 @@ export interface HeightSpec {
   windowTopM: number;
 }
 
+/**
+ * 5.18 — standard module total height from the ground, m. The ONE place to change it.
+ * TODO(Costin, W50): decide the standard total height (code 3.0 m; the P2 section adds up
+ * 0.15 gap + 0.25 floor + 2.70 clear + 0.20 roof = 3.30 m). Labels, specs and checks follow.
+ */
+export const STANDARD_TOTAL_M = 3.0;
+
 export const MODULE_HEIGHTS: Record<HeightVariant, HeightSpec> = {
-  standard: { clearM: 2.7, totalM: 3.0, doorM: 2.1, windowTopM: 2.1 },
+  standard: { clearM: 2.7, totalM: STANDARD_TOTAL_M, doorM: 2.1, windowTopM: 2.1 },
   low: { clearM: 1.9, totalM: 2.5, doorM: 1.8, windowTopM: 1.7 },
 };
 
@@ -42,9 +49,9 @@ export const ceilingCm = (v: HeightVariant | undefined) => Math.round(heightSpec
 export const HEIGHT_TEXT = {
   label: { ro: "Înălțimea modulului", en: "Module height", nl: "Modulehoogte" },
   standard: {
-    ro: "Standard (~3,0 m total, 2,70 m liber)",
-    en: "Standard (~3.0 m total, 2.70 m clear)",
-    nl: "Standaard (~3,0 m totaal, 2,70 m vrij)",
+    ro: `Standard (~${STANDARD_TOTAL_M.toFixed(1).replace(".", ",")} m total, 2,70 m liber)`,
+    en: `Standard (~${STANDARD_TOTAL_M.toFixed(1)} m total, 2.70 m clear)`,
+    nl: `Standaard (~${STANDARD_TOTAL_M.toFixed(1).replace(".", ",")} m totaal, 2,70 m vrij)`,
   },
   low: {
     ro: "Jos (≤ 2,5 m total, acoperiș plat, ~1,90 m liber)",
