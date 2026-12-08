@@ -14,6 +14,9 @@ import { DrawingSetDocument, drawingSheets, translateRo } from "./DrawingSet";
 import { BorderouPage } from "./WrittenPages";
 import { svgChildren } from "./svgToPdf";
 import type { ModuleConfig } from "@/features/design/store";
+import { ROOM_LAYOUTS } from "@/features/design/layouts";
+import { ANNEX_ROOM_LAYOUTS } from "@/features/design/annex/annexLayouts";
+import { FURNITURE_RO, planTranslateRo } from "../drawings/roLabels";
 
 beforeAll(() => registerPdfFonts(resolve(process.cwd(), "public/fonts/pdf")));
 const pageCount = (buf: Buffer) => (buf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
@@ -56,6 +59,32 @@ describe("svgToPdf", () => {
     expect(translateRo("LEGEND")).toBe("LEGENDĂ");
     expect(translateRo("1 modules")).toBe("1 modul");
     expect(translateRo("Garden Office (1)")).toBe("Birou de grădină (1)");
+  });
+  it("plan sheet: every app furniture label has a Romanian name; mm → cm", () => {
+    const labels = new Set(
+      [...ROOM_LAYOUTS, ...ANNEX_ROOM_LAYOUTS].flatMap((r) => r.presets.flatMap((p) => p.furniture.map((f) => f.label))),
+    );
+    expect([...labels].filter((l) => !FURNITURE_RO[l])).toEqual([]);
+    expect(planTranslateRo("Office Desk")).toBe("Birou");
+    expect(planTranslateRo("3000")).toBe("300");
+    expect(planTranslateRo("6000")).toBe("600");
+    expect(planTranslateRo("LEGEND")).toBe("LEGENDĂ");
+  });
+  it("the A-01 plan prints Romanian furniture and cm, no English or mm", () => {
+    const plan = drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[0];
+    const texts: string[] = [];
+    const walk = (n: unknown) => {
+      if (Array.isArray(n)) return n.forEach(walk);
+      const el = n as { props?: { children?: unknown } } | null;
+      if (!el?.props) return;
+      if (typeof el.props.children === "string") texts.push(el.props.children);
+      else walk(el.props.children);
+    };
+    walk(svgChildren(plan.tree, translateRo));
+    expect(texts).toContain("300");
+    expect(texts).not.toContain("3000");
+    expect(texts.some((t) => /Desk|Chair|Shelf/.test(t))).toBe(false);
+    expect(texts).toContain("Cote în cm; mobilierul este orientativ.");
   });
 });
 

@@ -9,7 +9,8 @@ import { roNum } from "../conformity";
 import { MODULE_EXT_M } from "../projectData";
 import type { ProjectData } from "../types";
 import { gridBox, paper, supports } from "./geometry";
-import { Caption, DimH, DimV, FS, Hatch, LW, Note } from "./svgKit";
+import { planTranslateRo } from "./roLabels";
+import { Caption, DimH, DimV, FS, Hatch, LW, Note, TranslateScope } from "./svgKit";
 
 export interface SheetProps { modules: ModuleConfig[]; project: ProjectData; denom: number }
 
@@ -48,7 +49,9 @@ export function PlanSheet({ modules, project, denom }: SheetProps) {
   return (
     <g>
       <g transform={`translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${k.toFixed(5)})`}>
-        <CombinedFloorPlanDrawing modules={modules} />
+        <TranslateScope translate={planTranslateRo}>
+          <CombinedFloorPlanDrawing modules={modules} />
+        </TranslateScope>
       </g>
       <Caption x={AREA.cx - 20} y={AREA.cy + paper(totalH / 1000, denom) / 2 + 24} title="PLAN PARTER" scale={`1:${denom}`} />
       <Notes x={AREA.x + 2} y={AREA.y + 150} lines={[
@@ -56,7 +59,7 @@ export function PlanSheet({ modules, project, denom }: SheetProps) {
         `Suprafață construită: ${roNum(project.builtAreaM2)} m²`,
         `Suprafață utilă: ${roNum(project.usableAreaM2)} m²`,
         `Funcțiune: ${project.useRo}`,
-        "Cotele sunt în mm (desenul aplicației); mobilierul este orientativ.",
+        "Cote în cm; mobilierul este orientativ.",
       ]} />
     </g>
   );

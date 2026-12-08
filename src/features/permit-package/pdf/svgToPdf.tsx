@@ -7,6 +7,7 @@
  */
 import { Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 import { Circle, Ellipse, G, Line, Path, Polygon, Polyline, Rect, Svg, Text, Tspan } from "@react-pdf/renderer";
+import { TranslateScope, type Translate } from "../drawings/svgKit";
 import { PDF_FONT } from "./theme";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -25,9 +26,9 @@ const PASS = new Set([
 
 const NUMERIC = /^-?\d*\.?\d+$/;
 
-export type Translate = (text: string) => string;
+export type { Translate };
 
-interface Ctx { translate: Translate; key: number }
+interface Ctx { translate: Translate; keys: { n: number } }
 
 function textOf(children: ReactNode): string {
   if (children == null || typeof children === "boolean") return "";
@@ -62,11 +63,12 @@ function convert(node: ReactNode, ctx: Ctx): ReactNode {
   const el = node as ReactElement<Record<string, unknown>>;
   const props = el.props;
   if (el.type === Fragment) return convert(props.children as ReactNode, ctx);
+  if (el.type === TranslateScope) return convert(props.children as ReactNode, { ...ctx, translate: props.translate as Translate });
   if (typeof el.type === "function") return convert((el.type as (p: unknown) => ReactNode)(props), ctx);
   if (typeof el.type !== "string") return null;
   const Comp = MAP[el.type];
   if (!Comp) return el.type === "svg" ? convert(props.children as ReactNode, ctx) : null;
-  const key = ctx.key++;
+  const key = ctx.keys.n++;
   if (el.type === "text" || el.type === "tspan") {
     const str = ctx.translate(textOf(props.children as ReactNode).replace(/\s+/g, " ").trim());
     if (!str) return null;
@@ -77,7 +79,7 @@ function convert(node: ReactNode, ctx: Ctx): ReactNode {
 
 /** Children of a react-pdf <Svg> from a DOM-SVG element tree. */
 export function svgChildren(tree: ReactNode, translate: Translate = (t) => t): ReactNode {
-  return convert(tree, { translate, key: 0 });
+  return convert(tree, { translate, keys: { n: 0 } });
 }
 
 /** A whole react-pdf <Svg> (width/height in pt, viewBox in the tree's units). */

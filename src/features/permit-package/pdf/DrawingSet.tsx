@@ -5,9 +5,8 @@
 import type { ReactNode } from "react";
 import { Document, Page, Svg, View } from "@react-pdf/renderer";
 import type { ModuleConfig } from "@/features/design/store";
-import { MODULE_TYPES } from "@/shared/types";
-import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
 import { setScale } from "../drawings/geometry";
+import { translateRo } from "../drawings/roLabels";
 import { FoundationSheet, PlanSheet, RoofSheet } from "../drawings/planSheets";
 import { ElevationSheet, SectionSheet } from "../drawings/viewSheets";
 import { sheetsFor } from "../projectData";
@@ -34,21 +33,7 @@ export function drawingSheets(inp: PackageInputs, modules: ModuleConfig[]): Shee
   return sheetsFor(inp.level, denom).map((info) => ({ info, tree: trees[info.number] }));
 }
 
-/** English labels baked into the reused app drawing → Romanian on the legal sheet. */
-const RO_WORDS: Record<string, string> = { LEGEND: "LEGENDĂ" };
-for (const t of MODULE_TYPES) {
-  const annex = ANNEX_TYPES.find((a) => a.roomType === t.id);
-  if (annex) { RO_WORDS[t.label] = annex.label.ro; RO_WORDS[t.label.toUpperCase()] = annex.label.ro.toUpperCase(); }
-}
-export function translateRo(text: string): string {
-  if (RO_WORDS[text]) return RO_WORDS[text];
-  const typeCount = /^(.+) \((\d+)\)$/.exec(text);
-  if (typeCount && RO_WORDS[typeCount[1]]) return `${RO_WORDS[typeCount[1]]} (${typeCount[2]})`;
-  return text
-    .replace(/^(\d+) modules?$/, (_, n) => `${n} ${n === "1" ? "modul" : "module"}`)
-    .replace(/^(\d+) m² total$/, "$1 m² total")
-    .replace(/^(\d+)\.(\d+) m²$/, "$1,$2 m²");
-}
+export { translateRo };
 
 /** Sheet frame: 20 mm binding margin on the left, 10 mm elsewhere. */
 function Frame() {
