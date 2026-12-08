@@ -8,7 +8,8 @@ import { documentsFor } from "../documents";
 import { roDate } from "../projectData";
 import { DRAFT_STAMP_RO, PHASE_RO } from "../titleBlock";
 import type { PackageInputs, SheetInfo } from "../types";
-import { INK, MM, MUTED, s } from "./theme";
+import { lowHeightWarningRo } from "../lowHeight";
+import { DRAFT_RED, INK, MM, MUTED, s } from "./theme";
 
 /** A4 page with the draft bar on top and project / page number at the bottom. */
 export function WrittenPage({ inp, title, children }: { inp: PackageInputs; title: string; children: ReactNode }) {
@@ -25,6 +26,17 @@ export function WrittenPage({ inp, title, children }: { inp: PackageInputs; titl
         <Text render={({ pageNumber, totalPages }) => `pagina ${pageNumber} / ${totalPages}`} />
       </View>
     </Page>
+  );
+}
+
+/** Boxed warning when a lived-in use sits on the low module (lowHeight.ts); nothing otherwise. */
+export function LowHeightWarning({ inp }: { inp: PackageInputs }) {
+  const w = lowHeightWarningRo(inp.project);
+  if (!w) return null;
+  return (
+    <View wrap={false} style={{ borderWidth: 0.8, borderColor: DRAFT_RED, padding: 4, marginVertical: 6 }}>
+      <Text style={{ fontSize: 9.5, color: DRAFT_RED, fontWeight: 700 }}>{w}</Text>
+    </View>
   );
 }
 
@@ -46,6 +58,7 @@ export function BorderouPage({ inp, sheets }: { inp: PackageInputs; sheets: Shee
   return (
     <WrittenPage inp={inp} title="Borderou">
       <Text style={s.p}>{`Beneficiar: ${inp.client.fullName}. Amplasament: ${inp.client.plotAddress}.`}</Text>
+      <LowHeightWarning inp={inp} />
       <Text style={s.h2}>A. Piese scrise</Text>
       {written.map((d, i) => (
         <Row key={d.id} no={`${i + 1}.`} title={d.title.ro} note={d.signer === "client" ? "semnează beneficiarul" : undefined} />

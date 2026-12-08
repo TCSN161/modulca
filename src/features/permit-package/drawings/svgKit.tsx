@@ -3,7 +3,18 @@
  * svgToPdf can convert them). Dimensions are written in real centimetres,
  * the Romanian convention on 1:50 / 1:25 drawings.
  */
+import type { ReactNode } from "react";
 import { roNum } from "../conformity";
+
+export type Translate = (text: string) => string;
+
+/**
+ * Changes the text translation for its subtree when svgToPdf converts it
+ * (the reused app plan: furniture in Romanian, mm → cm). On screen: a plain <g>.
+ */
+export function TranslateScope({ children }: { translate: Translate; children: ReactNode }) {
+  return <g>{children}</g>;
+}
 
 export const LW = { thin: 0.13, mid: 0.25, cut: 0.5, heavy: 0.7 };
 export const FS = { small: 2.2, normal: 2.8, title: 4 };

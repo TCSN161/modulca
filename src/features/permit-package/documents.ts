@@ -1,7 +1,7 @@
 /**
  * Document list per package level, as data (spec §2 matrix). Titles are the
  * Romanian legal names first; en / nl for the UI. `status: "ready"` marks
- * the templates this module generates today (5.21); the rest are planned (§3).
+ * the templates this module generates today (5.21 + 5.22 written parts); the rest are planned (§3).
  */
 import type { FoundationVariant, PackageDocument, PackageLevel } from "./types";
 
@@ -24,17 +24,17 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
     title: { ro: "Memoriu tehnic simplificat", en: "Simplified technical report", nl: "Vereenvoudigde technische nota" } },
   { id: "fisa-art299", kind: "written", levels: P12, signer: "client", status: "ready",
     title: { ro: "Fișa de conformitate art. 299", en: "Art. 299 compliance sheet", nl: "Conformiteitsfiche art. 299" } },
-  { id: "materials-dop", kind: "written", levels: P1UP, signer: "none", status: "planned",
+  { id: "materials-dop", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Listă de materiale și declarații de performanță", en: "Bill of materials and declarations of performance", nl: "Materiaallijst en prestatieverklaringen" } },
-  { id: "assembly", kind: "written", levels: P1UP, signer: "none", status: "planned",
+  { id: "assembly", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Instrucțiuni de montaj", en: "Assembly instructions", nl: "Montage-instructies" } },
-  { id: "operation", kind: "written", levels: P1UP, signer: "none", status: "planned",
+  { id: "operation", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Instrucțiuni de exploatare și întreținere", en: "Operation and maintenance instructions", nl: "Gebruiks- en onderhoudsinstructies" } },
-  { id: "pv-receptie", kind: "written", levels: P12, signer: "client", status: "planned",
+  { id: "pv-receptie", kind: "written", levels: P12, signer: "client", status: "ready",
     title: { ro: "Model proces-verbal de recepție la terminarea lucrărilor", en: "Completion acceptance report (template)", nl: "Model proces-verbaal van oplevering" } },
-  { id: "carte-tehnica", kind: "written", levels: P1UP, signer: "none", status: "planned",
+  { id: "carte-tehnica", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Cartea tehnică a construcției", en: "Building technical book", nl: "Technisch dossier van het bouwwerk" } },
-  { id: "rnc-guide", kind: "written", levels: P12, signer: "none", status: "planned",
+  { id: "rnc-guide", kind: "written", levels: P12, signer: "none", status: "ready",
     title: { ro: "Ghid: înscrierea în Registrul Național al Construcțiilor", en: "Guide: National Construction Register entry", nl: "Gids: inschrijving in het nationale bouwregister" } },
   { id: "cerere-art295-9", kind: "written", levels: ["P2"], signer: "client", status: "ready", foundation: "screw-piles",
     title: { ro: "Cerere de încadrare a lucrărilor (art. 295 alin. 9)", en: "Request for works classification (art. 295 (9))", nl: "Verzoek om indeling van de werken (art. 295 lid 9)" } },

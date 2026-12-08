@@ -27,6 +27,10 @@ describe("memoriuP2", () => {
     expect(t).toContain("Nr. cadastral: 123456");
     expect(t).toMatch(/Concluzie: Se încadrează/);
   });
+  it("sample (garden office, low module) carries the low-height warning", () => {
+    expect(text()).toContain("recomandăm modulul standard (notificare, P3)");
+    expect(text({ ...SAMPLE_P2, project: { ...SAMPLE_P2.project, lowClearanceUsesRo: [] } })).not.toContain("modulul standard");
+  });
   it("lists the 9 art. 299 conditions a) … i)", () => {
     const sec = memoriuP2(SAMPLE_P2).find((s) => s.title.startsWith("3."))!;
     expect(sec.bullets!.filter((b) => /^[a-i]\) /.test(b))).toHaveLength(9);

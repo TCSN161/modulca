@@ -6,6 +6,7 @@
  * Draft, not reviewed by an architect.
  */
 import { checkArt299, eligibility, ELIGIBILITY_RO, roNum, type CheckStatus } from "./conformity";
+import { lowHeightWarningRo } from "./lowHeight";
 import { roDate } from "./projectData";
 import { FIRM, PHASE_RO } from "./titleBlock";
 import type { PackageInputs } from "./types";
@@ -40,6 +41,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
   const verdict = ELIGIBILITY_RO[eligibility(items)];
   const modules = project.moduleCount === 1 ? "un modul prefabricat" : `${project.moduleCount} module prefabricate`;
   const dims = `${roNum(project.gridCols * 3)} × ${roNum(project.gridRows * 3)} m`;
+  const lowWarning = lowHeightWarningRo(project);
 
   return [
     {
@@ -59,6 +61,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       paragraphs: [
         `Se propune amplasarea unei anexe gospodărești cu funcțiunea de ${project.useRo}, alcătuită din ${modules} din lemn, cu dimensiunile exterioare în plan de ${dims}, regim de înălțime parter, cu acoperiș plat.`,
         `Suprafața construită este de ${roNum(project.builtAreaM2)} m², iar suprafața utilă de ${roNum(project.usableAreaM2)} m². Înălțimea maximă, măsurată de la teren, este de ${roNum(project.totalHeightM)} m; înălțimea liberă interioară este de ${roNum(project.clearHeightM)} m.`,
+        ...(lowWarning ? [lowWarning] : []),
         `Anexa se amplasează pe aceeași parcelă cu locuința unifamilială existentă${site.distanceToHouseM !== undefined ? `, la ${roNum(site.distanceToHouseM)} m de aceasta` : ""}${site.distanceToBoundaryM !== undefined ? ` și la cel puțin ${roNum(site.distanceToBoundaryM)} m de limitele de proprietate` : ""}. Distanțele față de vecini respectă Codul civil (art. 612 și următoarele) și regulamentul local de urbanism.`,
       ],
     },

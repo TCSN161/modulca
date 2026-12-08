@@ -90,6 +90,8 @@ export interface ProjectData {
   totalHeightM: number;
   /** Clear height inside, m. */
   clearHeightM: number;
+  /** Lived-in uses placed on a low module (Romanian), for the warning (lowHeight.ts). */
+  lowClearanceUsesRo?: string[];
   structure: "timber";
   roof: "flat";
   claddingRo: string;
