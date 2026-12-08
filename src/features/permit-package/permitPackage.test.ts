@@ -1,0 +1,85 @@
+import { describe, it, expect } from "vitest";
+import type { ModuleConfig } from "@/features/design/store";
+import { documentsFor, foundationFits, signersFor, PACKAGE_DOCUMENTS } from "./documents";
+import { checkArt299, eligibility } from "./conformity";
+import { buildProjectData, roDate, sheetsFor } from "./projectData";
+import type { SiteData } from "./types";
+
+const mod = (over: Partial<ModuleConfig> = {}) =>
+  ({
+    row: 0, col: 0, moduleType: "garden-office", label: "M1", layoutPreset: "a",
+    floorFinish: "oak", wallColor: "white", furnitureOverrides: {},
+    wallConfigs: { north: "solid", south: "door", east: "window", west: "solid" },
+    heightVariant: "low", ...over,
+  }) as ModuleConfig;
+
+const site: SiteData = {
+  rural: "yes", intravilan: "yes", metropolitanArea: "no", protectedArea: "no",
+  nextToHouse: "yes", otherAnnexesM2: 0, pugRespected: "yes",
+};
+
+describe("documentsFor", () => {
+  it("P2 has borderou, memoriu, art. 299 sheet and the 5 ready drawings; no forms", () => {
+    const ids = documentsFor("P2", "pads").map((d) => d.id);
+    expect(ids).toEqual(expect.arrayContaining(["borderou", "memoriu-p2", "fisa-art299", "floor-plan", "foundation-plan", "section", "elevations", "roof-plan"]));
+    expect(documentsFor("P2", "pads").some((d) => d.kind === "form")).toBe(false);
+    expect(ids).not.toContain("cerere-art295-9");
+  });
+  it("the art. 295 (9) request appears only for screw piles", () => {
+    expect(documentsFor("P2", "screw-piles").map((d) => d.id)).toContain("cerere-art295-9");
+  });
+  it("P3 needs F-NOT_01 and designer signatures; P2 only the client", () => {
+    expect(documentsFor("P3").map((d) => d.id)).toContain("f-not-01");
+    expect([...signersFor("P2")]).toEqual(["client"]);
+    expect(signersFor("P3").has("designers")).toBe(true);
+  });
+  it("every document has RO/EN/NL titles and unique ids", () => {
+    const ids = new Set(PACKAGE_DOCUMENTS.map((d) => d.id));
+    expect(ids.size).toBe(PACKAGE_DOCUMENTS.length);
+    for (const d of PACKAGE_DOCUMENTS) expect(d.title.ro && d.title.en && d.title.nl).toBeTruthy();
+  });
+  it("foundation variants per level", () => {
+    expect(foundationFits("P2", "pads")).toBe("yes");
+    expect(foundationFits("P2", "screw-piles")).toBe("ask-town-hall");
+    expect(foundationFits("P2", "concrete")).toBe("no");
+    expect(foundationFits("P3", "concrete")).toBe("yes");
+  });
+});
+
+describe("buildProjectData", () => {
+  it("one low garden-office module: 9 m² built, 6.25 m² usable, 2.5 m high", () => {
+    const p = buildProjectData([mod()], { projectNo: "MCA-2026-0001", projectTitle: "Birou", date: "2026-12-08" });
+    expect(p).toMatchObject({ builtAreaM2: 9, usableAreaM2: 6.25, totalHeightM: 2.5, heightVariant: "low", gridCols: 1, gridRows: 1, foundation: "pads", annexKind: "garden-office", useRo: "birou de grădină" });
+  });
+  it("any standard module makes the project standard (3.0 m)", () => {
+    const p = buildProjectData([mod(), mod({ col: 1, heightVariant: undefined })], { projectNo: "x", projectTitle: "y" });
+    expect(p.heightVariant).toBe("standard");
+    expect(p.totalHeightM).toBe(3);
+    expect(p.gridCols).toBe(2);
+  });
+  it("formats dates and lists 5 sheets for P2", () => {
+    expect(roDate("2026-12-08")).toBe("08.12.2026");
+    expect(sheetsFor("P2").map((s) => s.number)).toEqual(["A-01", "A-02", "A-03", "A-04", "A-05"]);
+  });
+});
+
+describe("checkArt299", () => {
+  const project = buildProjectData([mod()], { projectNo: "x", projectTitle: "y" });
+  it("low module on pads, rural, next to a house → eligible", () => {
+    expect(eligibility(checkArt299({ site, project }))).toBe("eligible");
+  });
+  it("screw piles → conditional (town hall must confirm)", () => {
+    const items = checkArt299({ site, project: { ...project, foundation: "screw-piles" } });
+    expect(items.find((i) => i.id === "no-foundation")?.status).toBe("check");
+    expect(eligibility(items)).toBe("conditional");
+  });
+  it("standard height, > 20 m² cumulated or urban → not eligible", () => {
+    expect(eligibility(checkArt299({ site, project: { ...project, totalHeightM: 3 } }))).toBe("not-eligible");
+    expect(eligibility(checkArt299({ site: { ...site, otherAnnexesM2: 12 }, project }))).toBe("not-eligible");
+    expect(eligibility(checkArt299({ site: { ...site, rural: "no" }, project }))).toBe("not-eligible");
+  });
+  it("unknown other annexes → area to confirm", () => {
+    const items = checkArt299({ site: { ...site, otherAnnexesM2: undefined }, project });
+    expect(items.find((i) => i.id === "area")?.status).toBe("check");
+  });
+});
