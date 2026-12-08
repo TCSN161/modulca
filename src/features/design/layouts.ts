@@ -428,6 +428,19 @@ const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
         ],
       },
       {
+        // A2 (8 Dec 2026): a hallway that leads to 3 rooms has doors on 3 sides;
+        // everything sits in one corner of the last solid wall.
+        id: "passage",
+        label: "Passage",
+        description: "Hall with doors on 3 sides: coat hooks & shoe cabinet in a corner",
+        tier: "free",
+        needsSolidWall: ["west"],
+        furniture: [
+          { id: "coat-rack", label: "Coat Rack", x: 0.25, z: 0.25, width: 0.08, depth: 0.6, height: 0.25, color: "#8B7355", facing: "east", mountY: 1.6 },
+          { id: "shoe-cabinet", label: "Shoe Cabinet", x: 0.25, z: 0.25, width: 0.3, depth: 0.6, height: 0.45, color: "#D4A76A", facing: "east" },
+        ],
+      },
+      {
         id: "gallery",
         label: "Gallery Hall",
         description: "Display hallway with shelving",

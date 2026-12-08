@@ -401,6 +401,7 @@ function computeAllWallConfigs(
 const WALL_UPGRADE_PRICES: Record<WallType, number> = {
   solid: 0,
   window: 800,
+  "window-high": 350,
   door: 600,
   none: -200,
   shared: 0,

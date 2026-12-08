@@ -41,13 +41,21 @@ export function pointInPolygon(p: Vec2, poly: Vec2[]): boolean {
   return inside;
 }
 
-/** Rect fully inside a rectilinear polygon: corners inside, no polygon vertex strictly inside. */
-export function rectInPolygon(r: Rect, poly: Vec2[]): boolean {
+/**
+ * Rect fully inside a rectilinear polygon: corners inside, no polygon vertex strictly inside.
+ * `sides` = getSides(poly) when the caller tests many rects (A2: GEN-05 grid).
+ */
+export function rectInPolygon(r: Rect, poly: Vec2[], sides?: Side[]): boolean {
+  if (poly.length === 4) {
+    // axis-aligned rectangle (one module, or 2 side by side): plain bounds
+    const xs = poly.map((v) => v.x), zs = poly.map((v) => v.z);
+    return r.x0 >= Math.min(...xs) && r.x1 <= Math.max(...xs) && r.z0 >= Math.min(...zs) && r.z1 <= Math.max(...zs);
+  }
   const corners = [{ x: r.x0, z: r.z0 }, { x: r.x1, z: r.z0 }, { x: r.x0, z: r.z1 }, { x: r.x1, z: r.z1 }];
   if (!corners.every((c) => pointInPolygon(c, poly))) return false;
   if (poly.some((v) => v.x > r.x0 && v.x < r.x1 && v.z > r.z0 && v.z < r.z1)) return false;
   // Edges crossing the rect interior (concave notch between corners).
-  return getSides(poly).every((s) => {
+  return (sides ?? getSides(poly)).every((s) => {
     if (s.axis === "x") return !(s.at > r.z0 && s.at < r.z1 && overlap1D(s.lo, s.hi, r.x0, r.x1) > 0);
     return !(s.at > r.x0 && s.at < r.x1 && overlap1D(s.lo, s.hi, r.z0, r.z1) > 0);
   });

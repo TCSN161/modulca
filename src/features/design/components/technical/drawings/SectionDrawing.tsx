@@ -274,9 +274,10 @@ function SectionWall({
     );
   }
 
-  if (wallType === "window") {
-    const winTop = y + height * 0.3;
-    const winBottom = y + height * 0.7;
+  if (wallType === "window" || wallType === "window-high") {
+    // A2: high window = sill 1.70, head 2.10 of 2.70
+    const winTop = y + height * (wallType === "window-high" ? 0.22 : 0.3);
+    const winBottom = y + height * (wallType === "window-high" ? 0.37 : 0.7);
     return (
       <g>
         {/* Wall above window — CLT with hatching */}

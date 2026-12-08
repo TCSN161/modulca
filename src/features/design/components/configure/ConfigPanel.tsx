@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { formatNumber } from "@/shared/lib/format";
 import { useDesignStore } from "../../store";
 import { FINISH_LEVELS } from "@/shared/types";
 import { getPresetsForType, getPreset, presetText, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { useLocale } from "next-intl";
 import { presetFitsWalls } from "../../rules/adapt";
-import { normalizeRotation, rotatePreset } from "../../layoutRotation";
+import { rotatePreset, type LayoutRotation } from "../../layoutRotation";
+import { bestRotation } from "../../rules/suggestRotation";
 import { DIR_TEXT, RULE_UI, uiLocale } from "../../rules/uiText";
 import ModuleHeightPicker from "./ModuleHeightPicker";
 
@@ -37,6 +38,15 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
   const mod = modules.find((m) => m.row === moduleRow && m.col === moduleCol);
   const [activeTab, setActiveTab] = useState<"layouts" | "materials" | "fixtures" | "review">("layouts");
   const lang = uiLocale(useLocale());
+  // A2 (b): each preset at the quarter turn that suits this module's door / walls best
+  const wallsKey = JSON.stringify(mod?.wallConfigs ?? null);
+  const fits = useMemo(() => {
+    const out = new Map<string, { rotation: LayoutRotation; penalty: number }>();
+    if (!mod) return out;
+    for (const p of getPresetsForType(mod.moduleType)) out.set(p.id, bestRotation(mod, p.id));
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mod?.moduleType, mod?.heightVariant, wallsKey]);
 
   if (!mod) return null;
 
@@ -44,7 +54,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
   // needs a solid wall where this module has a window / opening is marked.
   const presets = getPresetsForType(mod.moduleType);
   const missingSides = (preset: (typeof presets)[number]) => {
-    const p = rotatePreset(preset, normalizeRotation(mod.layoutRotation));
+    const p = rotatePreset(preset, fits.get(preset.id)?.rotation ?? 0);
     return (p.needsSolidWall ?? []).filter((d) => !presetFitsWalls({ ...p, needsSolidWall: [d] }, mod.wallConfigs));
   };
   const finish = FINISH_LEVELS.find((f) => f.id === finishLevel)!;
@@ -102,7 +112,11 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
             </h4>
             <div className="space-y-2">
               {presets.map((preset) => {
-                const missing = missingSides(preset);
+                const fit = fits.get(preset.id);
+                // the coarse solid-wall note only when the checker finds something at the best turn
+                const missing = fit && fit.penalty === 0 ? [] : missingSides(preset);
+                // fits the solid walls but still clashes with a door / path at every turn
+                const doorMisfit = !missing.length && !!fit && fit.penalty >= 100;
                 const text = presetText(preset, lang);
                 return (
                   <button
@@ -110,12 +124,14 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                     onClick={() =>
                       updateModuleConfig(moduleRow, moduleCol, {
                         layoutPreset: preset.id,
+                        // A2 (b): turned to the module's door / walls when picked
+                        ...(mod.layoutPreset !== preset.id ? { layoutRotation: fit?.rotation ?? 0 } : {}),
                       })
                     }
                     className={`flex w-full items-center justify-between rounded-lg border-2 p-3 text-left transition-all ${
                       mod.layoutPreset === preset.id
                         ? "border-brand-amber-500 bg-brand-amber-50"
-                        : `bg-white hover:border-gray-200 ${missing.length ? "border-dashed border-gray-200" : "border-gray-100"}`
+                        : `bg-white hover:border-gray-200 ${missing.length || doorMisfit ? "border-dashed border-gray-200" : "border-gray-100"}`
                     }`}
                   >
                     <div>
@@ -135,6 +151,11 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                       {text.note && (
                         <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-note">
                           ⓘ {text.note}
+                        </div>
+                      )}
+                      {doorMisfit && (
+                        <div className="mt-1 text-[11px] leading-snug text-brand-amber-700" data-testid="preset-door-note">
+                          ⚠ {RULE_UI.doorMisfit[lang]}
                         </div>
                       )}
                       {missing.length > 0 && (

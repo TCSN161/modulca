@@ -1205,6 +1205,7 @@
     "wall_shared": "shared",
     "wallLetter_solid": "S",
     "wallLetter_window": "W",
+    "wallLetter_window-high": "HW",
     "wallLetter_door": "D",
     "bim": "BIM Metadata",
     "structureType": "Structure Type",

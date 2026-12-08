@@ -15,6 +15,7 @@ import type { WallConfigs, WallThicknessConfigs, FurnitureOverride } from "../..
 import { isPlaceholderLabel } from "../../furniturePlaceholders";
 import { modelFrame, type FurnitureItem } from "../../layouts";
 import { fitScale, isRealModelPath, realGlbPath } from "./realModels";
+import { highWindowBoxes } from "./highWindow3d";
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                          */
@@ -213,6 +214,16 @@ export function buildWall(
 
   if (wallType === "solid") {
     walls.push(<WallSegment key={key} position={pos} size={fullSize} color={wallColor} />);
+    return walls;
+  }
+
+  // A2: small high window (bathroom), 60 × 40 cm under the window head
+  if (wallType === "window-high") {
+    for (const b of highWindowBoxes(key, pos, fullSize, isHorizontal, WALL_HEIGHT)) {
+      walls.push(b.kind === "glass"
+        ? <GlassPane key={b.key} position={b.position} size={b.size} />
+        : <WallSegment key={b.key} position={b.position} size={b.size} color={wallColor} />);
+    }
     return walls;
   }
 

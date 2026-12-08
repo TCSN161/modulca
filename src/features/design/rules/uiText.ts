@@ -19,6 +19,13 @@ export const RULE_UI = {
   clean: { ro: "Nicio problemă găsită.", en: "No issues found.", nl: "Geen problemen gevonden." },
   measured: { ro: "măsurat", en: "measured", nl: "gemeten" },
   needed: { ro: "necesar", en: "needed", nl: "nodig" },
+  doorMisfit: {
+    ro: "Nu se potrivește cu ușile acestui modul (în nicio rotire).",
+    en: "Does not fit this module's doors (at any turn).",
+    nl: "Past niet bij de deuren van deze module (in geen enkele stand).",
+  },
+  makeSolid: { ro: "Fă peretele {side} plin", en: "Make the {side} wall solid", nl: "Maak de {side}muur dicht" },
+  roomOf: { ro: "cameră din {n} module", en: "room of {n} modules", nl: "kamer van {n} modules" },
   needsSolidWall: {
     ro: "Nu se potrivește: are nevoie de perete plin (fără fereastră sau deschidere) la",
     en: "Does not fit: needs a solid wall (no window or opening) on the",
@@ -39,6 +46,24 @@ export const ROTATE_UI = {
     nl: "Op {angle} past het beter bij de muren.",
   },
   apply: { ro: "Aplică", en: "Apply", nl: "Toepassen" },
+} satisfies Record<string, LocalText>;
+
+/** A2 (Costin, 8 Dec 2026): rooms of 2+ modules in Configure. */
+export const ROOM_UI = {
+  wallBetween: { ro: "Peretele dintre module", en: "Wall between modules", nl: "Muur tussen modules" },
+  same: { ro: "Aceeași cameră (deschis)", en: "Same room (open)", nl: "Zelfde kamer (open)" },
+  door: { ro: "Perete cu ușă", en: "Wall with door", nl: "Muur met deur" },
+  solid: { ro: "Perete plin", en: "Full wall", nl: "Volle muur" },
+  join: { ro: "Unește în cameră", en: "Join into one room", nl: "Samenvoegen tot één kamer" },
+  separate: { ro: "Separă", en: "Separate", nl: "Scheiden" },
+  selected: { ro: "{n} module selectate", en: "{n} modules selected", nl: "{n} modules geselecteerd" },
+  multiHint: {
+    ro: "Shift + clic pe module ca să selectezi mai multe. Clic pe linia dintre două module ca să alegi peretele.",
+    en: "Shift + click modules to select several. Click the line between two modules to choose the wall.",
+    nl: "Shift + klik op modules om er meerdere te kiezen. Klik op de lijn tussen twee modules om de muur te kiezen.",
+  },
+  room: { ro: "cameră · {n} module", en: "room · {n} modules", nl: "kamer · {n} modules" },
+  close: { ro: "Închide", en: "Close", nl: "Sluiten" },
 } satisfies Record<string, LocalText>;
 
 export const SEVERITY_TEXT: Record<Severity, LocalText> = {

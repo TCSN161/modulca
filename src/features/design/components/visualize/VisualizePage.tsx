@@ -196,7 +196,7 @@ export default function VisualizePage() {
             </div>
 
             {currentMod && (
-              <RuleWarningsPanel module={currentMod} labels={furnitureLabels} onHover={setRuleHover} />
+              <RuleWarningsPanel module={currentMod} house={modules} labels={furnitureLabels} onHover={setRuleHover} />
             )}
 
             {/* Color picker for selected furniture */}
@@ -400,7 +400,7 @@ export default function VisualizePage() {
                   </div>
                   {currentMod && (
                     <div className="-mx-4 mt-4">
-                      <RuleWarningsPanel module={currentMod} labels={furnitureLabels} onHover={setRuleHover} />
+                      <RuleWarningsPanel module={currentMod} house={modules} labels={furnitureLabels} onHover={setRuleHover} />
                     </div>
                   )}
                   {selectedItem && currentMod && (

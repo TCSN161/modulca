@@ -15,8 +15,10 @@ import {
   generateLabel,
   computeWallConfigs,
   computeWallThicknessDefaults,
+  houseWallConfigs,
   defaultThicknessForWallType,
 } from "./moduleDefaults";
+import { bestLayout, fitRoomLayouts } from "./defaultLayout";
 import type { ModuleConfig, WallConfigs, WallSide } from "./store";
 
 export type LandBaseline = Record<string, string>;
@@ -47,21 +49,27 @@ export function landMap(cells: GridCell[]): LandBaseline {
   return out;
 }
 
+/** "row,col" → module type */
+type HouseTypes = Map<string, string>;
+
 function newModule(
   row: number,
   col: number,
   moduleType: string,
   label: string,
-  occupied: Set<string>,
+  house: Map<string, WallConfigs>,
   materials: ModuleMaterials,
 ): ModuleConfig {
-  const wallConfigs = computeWallConfigs(row, col, occupied, moduleType);
+  const wallConfigs = house.get(keyOf({ row, col }))!;
+  // A2: the preset + quarter turn that fit these walls (door side) best
+  const layout = bestLayout({ moduleType, layoutPreset: getPresetsForType(moduleType)[0]?.id || "default", wallConfigs });
   return {
     row,
     col,
     moduleType,
     label,
-    layoutPreset: getPresetsForType(moduleType)[0]?.id || "default",
+    layoutPreset: layout.layoutPreset,
+    ...(layout.layoutRotation ? { layoutRotation: layout.layoutRotation } : {}),
     floorFinish: materials.floor,
     wallColor: materials.wall,
     furnitureOverrides: {},
@@ -82,27 +90,30 @@ function freeLabel(type: string, used: Set<string>): string {
 /** A whole new design from the land grid */
 export function buildModules(cells: GridCell[], materials: ModuleMaterials): ModuleConfig[] {
   const placed = cells.filter((c) => c.moduleType !== null);
-  const occupied = new Set(placed.map(keyOf));
+  const house = houseWallConfigs(new Map(placed.map((c) => [keyOf(c), c.moduleType!])));
   const used = new Set<string>();
-  return placed.map((c) =>
-    newModule(c.row, c.col, c.moduleType!, freeLabel(c.moduleType!, used), occupied, materials),
+  const modules = placed.map((c) =>
+    newModule(c.row, c.col, c.moduleType!, freeLabel(c.moduleType!, used), house, materials),
   );
+  // A2: a room of 2+ modules is furnished as one room
+  return fitRoomLayouts(modules, () => true);
 }
 
 /** Adjust a kept module's walls for neighbours that appeared or disappeared */
-function reshapeWalls(mod: ModuleConfig, before: Set<string>, after: Set<string>): ModuleConfig {
+function reshapeWalls(mod: ModuleConfig, before: Set<string>, after: Set<string>, house: Map<string, WallConfigs>): ModuleConfig {
   const changed = SIDES.filter(
     (s) => hasNeighbour(before, mod.row, mod.col, s) !== hasNeighbour(after, mod.row, mod.col, s),
   );
   if (changed.length === 0 || !mod.wallConfigs) return mod;
-  const defaults = computeWallConfigs(mod.row, mod.col, after, mod.moduleType);
+  const defaults = house.get(keyOf(mod)) ?? computeWallConfigs(mod.row, mod.col, after, mod.moduleType);
   const walls: WallConfigs = { ...mod.wallConfigs };
   const thickness = mod.wallThicknessConfigs ? { ...mod.wallThicknessConfigs } : undefined;
   for (const side of changed) {
     const was = walls[side];
     if (hasNeighbour(after, mod.row, mod.col, side)) {
-      // now an interior wall: a door or an opening the user chose still makes sense
-      walls[side] = was === "door" || was === "none" ? was : "shared";
+      // now an interior wall: a door the user chose still makes sense; otherwise
+      // the A2 default (same room = open, different rooms = partition / door)
+      walls[side] = was === "door" ? was : defaults[side];
     } else {
       // now exterior: keep a door, otherwise the default for this room type
       walls[side] = was === "door" ? was : defaults[side];
@@ -191,13 +202,19 @@ export function syncDesignWithLand(
   const after = new Set([...kept.keys(), ...added.map(([k]) => k)]);
   const used = new Set([...kept.values()].map((m) => m.label));
   const byKey = new Map<string, ModuleConfig>();
-  for (const [key, mod] of kept) byKey.set(key, reshapeWalls(mod, before, after));
+  const types: HouseTypes = new Map([...[...kept].map(([k, m]) => [k, m.moduleType] as [string, string]), ...added]);
+  const house = houseWallConfigs(types);
+  for (const [key, mod] of kept) byKey.set(key, reshapeWalls(mod, before, after, house));
   for (const [key, type] of added) {
     const [row, col] = key.split(",").map(Number);
-    byKey.set(key, newModule(row, col, type, freeLabel(type, used), after, materials));
+    byKey.set(key, newModule(row, col, type, freeLabel(type, used), house, materials));
   }
 
-  const next = [...byKey.values()].sort((a, b) => a.row - b.row || a.col - b.col);
+  const addedKeys = new Set(added.map(([k]) => k));
+  const next = fitRoomLayouts(
+    [...byKey.values()].sort((a, b) => a.row - b.row || a.col - b.col),
+    (m) => addedKeys.has(keyOf(m)),
+  );
   const unchanged = next.length === state.modules.length && next.every((m) => state.modules.includes(m));
   const fixtures = Object.fromEntries(Object.entries(moduleFixtures).filter(([k]) => kept.has(k)));
 

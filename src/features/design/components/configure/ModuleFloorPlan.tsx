@@ -11,8 +11,9 @@ const WALL = 12;
 const SCALE = SIZE / 3; // 100px per meter
 const POLE_SIZE = 8; // corner pole/column size for "none" walls
 
-const WALL_TYPE_CYCLE: WallType[] = ["solid", "window", "door", "none"];
-const SHARED_WALL_CYCLE: WallType[] = ["shared", "door", "none"];
+const WALL_TYPE_CYCLE: WallType[] = ["solid", "window", "window-high", "door", "none"];
+/** A2: between two modules = same room (open) / wall with door / full wall */
+const SHARED_WALL_CYCLE: WallType[] = ["shared", "door", "solid"];
 
 function nextWallType(current: WallType, isInterior: boolean): WallType {
   if (isInterior) {
@@ -45,6 +46,17 @@ function WallTypeIcon({ type, color }: { type: WallType; color: string }) {
           <line x1={w - 9} y1={y} x2={w - 1} y2={y}
             stroke={color} strokeWidth={5} strokeLinecap="round" />
           <rect x={10} y={y - 4} width={w - 20} height={8}
+            fill="#b8d4e3" stroke="#6ba3c7" strokeWidth={1} rx={1} />
+        </svg>
+      );
+    case "window-high":
+      return (
+        <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
+          <line x1={1} y1={y} x2={12} y2={y}
+            stroke={color} strokeWidth={5} strokeLinecap="round" />
+          <line x1={w - 12} y1={y} x2={w - 1} y2={y}
+            stroke={color} strokeWidth={5} strokeLinecap="round" />
+          <rect x={13} y={y - 2} width={w - 26} height={4}
             fill="#b8d4e3" stroke="#6ba3c7" strokeWidth={1} rx={1} />
         </svg>
       );
@@ -84,9 +96,10 @@ function wallTypeLabel(type: WallType): string {
   switch (type) {
     case "solid": return "Full Wall";
     case "window": return "Window";
+    case "window-high": return "High Window";
     case "door": return "Door";
     case "none": return "No Wall";
-    case "shared": return "Shared";
+    case "shared": return "Same Room (open)";
   }
 }
 
@@ -109,8 +122,10 @@ function WallSegment({
           stroke={moduleColor} strokeWidth={WALL} strokeLinecap="round" />
       );
 
-    case "window": {
-      const gapW = len * 0.4;
+    case "window":
+    case "window-high": {
+      // A2: the small high window (60 cm) is drawn narrower
+      const gapW = len * (wallType === "window-high" ? 0.2 : 0.4);
       const halfGap = gapW / 2;
       if (isHorizontal) {
         return (
@@ -244,10 +259,11 @@ export default function ModuleFloorPlan({ module }: Props) {
     east: occupied.has(`${module.row},${module.col + 1}`),
   };
 
+  const setInteriorWall = useDesignStore((s) => s.setInteriorWall);
   const setWallType = (side: WallSide, type: WallType) => {
-    if (updateWallConfig) {
-      updateWallConfig(module.row, module.col, side, type);
-    }
+    // A2: a wall between two modules is set on both, so they never disagree
+    if (isInterior[side]) setInteriorWall(module.row, module.col, side, type);
+    else if (updateWallConfig) updateWallConfig(module.row, module.col, side, type);
   };
 
   const handleWallClick = (side: WallSide) => {
@@ -426,7 +442,7 @@ export default function ModuleFloorPlan({ module }: Props) {
         <div className="mb-2 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
           Wall Types
         </div>
-        <div className="grid grid-cols-5 gap-3 text-[10px] text-gray-600">
+        <div className="grid grid-cols-6 gap-3 text-[10px] text-gray-600">
           <div className="flex flex-col items-center gap-1.5">
             <WallTypeIcon type="solid" color={color} />
             <span className="font-semibold">Full Wall</span>
@@ -436,6 +452,11 @@ export default function ModuleFloorPlan({ module }: Props) {
             <WallTypeIcon type="window" color={color} />
             <span className="font-semibold">Window</span>
             <span className="text-[8px] text-gray-400 text-center leading-tight">Wall with glass opening</span>
+          </div>
+          <div className="flex flex-col items-center gap-1.5">
+            <WallTypeIcon type="window-high" color={color} />
+            <span className="font-semibold">High Window</span>
+            <span className="text-[8px] text-gray-400 text-center leading-tight">60 × 40 cm, sill 1.70 m</span>
           </div>
           <div className="flex flex-col items-center gap-1.5">
             <WallTypeIcon type="door" color={color} />
@@ -449,8 +470,8 @@ export default function ModuleFloorPlan({ module }: Props) {
           </div>
           <div className="flex flex-col items-center gap-1.5">
             <WallTypeIcon type="shared" color="#f59e0b" />
-            <span className="font-semibold">Shared</span>
-            <span className="text-[8px] text-gray-400 text-center leading-tight">Adjacent module wall</span>
+            <span className="font-semibold">Same Room</span>
+            <span className="text-[8px] text-gray-400 text-center leading-tight">Open to the next module</span>
           </div>
         </div>
       </div>

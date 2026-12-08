@@ -8,7 +8,7 @@
  * head 210); shared / none = open (module3d draws no wall there); solid = wall.
  * `standaloneWalls()` is the fallback when there is no house context: one
  * module as A0 assumed it (south door; windows N/E/W for bedroom / living /
- * office / kitchen; north window for the bathroom; terrace open).
+ * office / kitchen; small high window north for the bathroom, A2; terrace open).
  *
  * Costin, 30 Nov: wardrobes default to sliding doors (BED-05 60 cm); movable
  * seats stay obstacles.
@@ -23,9 +23,11 @@ export const MODULE_INTERIOR = 250;
 export const CEILING = 270;
 export const DOOR = { width: 90, head: 210 };
 export const WINDOW = { from: 20, to: 230, sill: 90, head: 210 };
+/** A2: small high window (bathroom), 60 × 40 cm centred, sill 170. */
+export const HIGH_WINDOW = { from: 95, to: 155, sill: 170, head: 210 };
 
 /** Same values as the store's WallType (kept here so rules/ stays store-free). */
-export type WallKind = "solid" | "window" | "door" | "none" | "shared";
+export type WallKind = "solid" | "window" | "window-high" | "door" | "none" | "shared";
 export type ModuleWalls = Record<Dir, WallKind>;
 
 /** Label → tags. Order matters only for readability; all matches are merged. */
@@ -129,7 +131,8 @@ export function standaloneWalls(type: RoomType): ModuleWalls {
   if (annex === "open") return { north: "none", east: "none", south: "none", west: "none" };
   if (annex) return { north: "solid", east: "solid", south: "solid", west: "solid", ...annex };
   const win: WallKind = ["bedroom", "living", "office", "kitchen"].includes(type) ? "window" : "solid";
-  return { north: type === "bathroom" ? "window" : win, east: win, south: "door", west: win };
+  // A2 (Costin, 8 Dec): the bathroom gets the small high window
+  return { north: type === "bathroom" ? "window-high" : win, east: win, south: "door", west: win };
 }
 
 /** Checker room for one module with the given walls. */
@@ -141,6 +144,11 @@ export function moduleRoom(type: RoomType, walls: ModuleWalls, ceiling: number =
     const kind = walls[dir] ?? "solid";
     if (kind === "door") openings.push({ kind: "door", side, from: mid - DOOR.width / 2, to: mid + DOOR.width / 2, sill: 0, head: DOOR.head, swing: "in" });
     else if (kind === "window") openings.push({ kind: "window", side, ...WINDOW });
+    else if (kind === "window-high") {
+      // low module: keep the 40 cm pane under the ceiling
+      const head = Math.min(HIGH_WINDOW.head, ceiling - 10);
+      openings.push({ kind: "window", side, ...HIGH_WINDOW, head, sill: head - 40 });
+    }
     else if (kind === "none" || kind === "shared") openings.push({ kind: "open", side, from: 0, to: MODULE_INTERIOR, sill: 0, head: CEILING });
   }
   return { type, polygon: modulePolygon(), openings, ceiling, modules: 1 };

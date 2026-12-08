@@ -131,8 +131,8 @@ describe("A1: real walls, user moves, defaults (5.10)", () => {
 
 const cases = ROOM_LAYOUTS.flatMap((r) => r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture })));
 
-describe("49 presets (25 rooms incl. rest-120 5.10b + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules", () => {
-  it("has 49 presets", () => expect(cases.length).toBe(49));
+describe("50 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules", () => {
+  it("has 50 presets", () => expect(cases.length).toBe(50));
 
   it.each(cases)("$name: GEN-01/02/03 clean", ({ type, furniture }) => {
     const { room, items } = presetToCheckInput(type, furniture);

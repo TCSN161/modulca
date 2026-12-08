@@ -2,7 +2,8 @@
 
 import React from "react";
 import { MODULE_TYPES } from "@/shared/types";
-import type { ModuleConfig, WallType } from "../../store";
+import type { ModuleConfig, WallSide, WallType } from "../../store";
+import { roomGroups } from "../../rooms";
 import { FLOOR_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
 
@@ -10,13 +11,21 @@ const CELL = 300; // px per 3m module
 const WALL = 12;
 const SCALE = CELL / 3; // 100px per meter
 const OPENING_WIDTH = 60; // px width of shared-wall opening
-const WINDOW_WIDTH = 120; // px width of window opening
+const WIDE_WINDOW_WIDTH = 120; // px width of window opening
+const HIGH_WINDOW_WIDTH = 60; // A2: small high window
 const PADDING = 40; // px padding around the whole SVG
 
 interface Props {
   modules: ModuleConfig[];
   selectedModule: { row: number; col: number } | null;
   onSelectModule: (m: { row: number; col: number }) => void;
+  /** A2: modules picked with Shift + click ("row,col"). */
+  selectedKeys?: string[];
+  onToggleModule?: (m: { row: number; col: number }) => void;
+  /** A2: click on the line between two modules (east / south side of row/col). */
+  onWallClick?: (row: number, col: number, side: WallSide, at: { x: number; y: number }) => void;
+  /** Text under the name of a room of 2+ modules ({n} = module count). */
+  roomLabel?: string;
 }
 
 /** Render an SVG wall segment based on its type */
@@ -41,8 +50,9 @@ function renderWall(
   const midX = (x1 + x2) / 2;
   const midY = (y1 + y2) / 2;
 
-  if (wallType === "window") {
-    // Solid wall with a glass (blue) section in the middle
+  if (wallType === "window" || wallType === "window-high") {
+    // Solid wall with a glass (blue) section in the middle; the high window is half as wide (A2)
+    const WINDOW_WIDTH = wallType === "window-high" ? HIGH_WINDOW_WIDTH : WIDE_WINDOW_WIDTH;
     if (isHorizontal) {
       elements.push(
         <line key={`${key}-l`} x1={x1} y1={y1} x2={midX - WINDOW_WIDTH / 2} y2={y1} stroke={color} strokeWidth={WALL} />,
@@ -90,7 +100,7 @@ function renderWall(
     return elements;
   }
 
-  // "shared" — open zone, no wall. Just a light dashed boundary to indicate the connection
+  // "shared" — same room (A2): open, no wall; a faint dashed line marks the module joint
   elements.push(
     <line
       key={key}
@@ -98,21 +108,21 @@ function renderWall(
       stroke="#c8e6c9" strokeWidth={1} strokeDasharray="6 4"
       opacity={0.6}
     />,
-    <text
-      key={`${key}-label`}
-      x={midX} y={isHorizontal ? y1 - 6 : midY}
-      textAnchor="middle"
-      fontSize={7} fill="#66bb6a" fontWeight="bold"
-    >
-      OPEN
-    </text>,
   );
 
   return elements;
 }
 
-export default function CombinedFloorPlan({ modules, selectedModule, onSelectModule }: Props) {
+export default function CombinedFloorPlan({
+  modules, selectedModule, onSelectModule, selectedKeys = [], onToggleModule, onWallClick, roomLabel,
+}: Props) {
   if (modules.length === 0) return null;
+  const occupied = new Set(modules.map((m) => `${m.row},${m.col}`));
+  // A2: one name per room — the first module of a room of 2+ modules carries it
+  const roomSize = new Map<string, number>();
+  for (const room of roomGroups(modules)) {
+    room.forEach((m, i) => roomSize.set(`${m.row},${m.col}`, i === 0 ? room.length : 0));
+  }
 
   // Compute bounding box of the grid
   const minRow = Math.min(...modules.map((m) => m.row));
@@ -128,7 +138,7 @@ export default function CombinedFloorPlan({ modules, selectedModule, onSelectMod
 
   return (
     <div className="flex flex-col items-center">
-      <svg width={svgW} height={svgH} className="rounded-lg">
+      <svg width={svgW} height={svgH} className="rounded-lg select-none">
         {/* Background */}
         <rect width={svgW} height={svgH} fill="#F9FAFB" rx={8} />
 
@@ -149,11 +159,18 @@ export default function CombinedFloorPlan({ modules, selectedModule, onSelectMod
           return (
             <g
               key={`${mod.row}-${mod.col}`}
-              onClick={() => onSelectModule({ row: mod.row, col: mod.col })}
+              onClick={(e) => (e.shiftKey && onToggleModule ? onToggleModule : onSelectModule)({ row: mod.row, col: mod.col })}
+              data-testid={`plan-module-${mod.row}-${mod.col}`}
               className="cursor-pointer"
             >
               {/* Floor fill */}
               <rect x={ox} y={oy} width={CELL} height={CELL} fill={floorColor} />
+
+              {/* A2: multi-selection (Shift + click) */}
+              {selectedKeys.includes(`${mod.row},${mod.col}`) && (
+                <rect x={ox + 6} y={oy + 6} width={CELL - 12} height={CELL - 12}
+                  fill="#0f766e" fillOpacity={0.08} stroke="#0f766e" strokeWidth={2} strokeDasharray="8 4" rx={6} />
+              )}
 
               {/* Selection highlight */}
               {isSelected && (
@@ -223,7 +240,8 @@ export default function CombinedFloorPlan({ modules, selectedModule, onSelectMod
                 );
               })}
 
-              {/* Module label (centered) */}
+              {/* Module label (centered); a room of 2+ modules shows one name (A2) */}
+              {roomSize.get(`${mod.row},${mod.col}`) !== 0 && (<>
               <rect
                 x={ox + CELL / 2 - 40}
                 y={oy + CELL - 28}
@@ -242,8 +260,37 @@ export default function CombinedFloorPlan({ modules, selectedModule, onSelectMod
               >
                 {mod.label}
               </text>
+              {(roomSize.get(`${mod.row},${mod.col}`) ?? 1) > 1 && roomLabel && (
+                <text x={ox + CELL / 2} y={oy + CELL - 34} textAnchor="middle" className="text-[9px] font-semibold" fill="#0f766e">
+                  {roomLabel.replace("{n}", String(roomSize.get(`${mod.row},${mod.col}`)))}
+                </text>
+              )}
+              </>)}
             </g>
           );
+        })}
+
+        {/* A2: click targets on the line between two modules (east / south of each) */}
+        {onWallClick && modules.flatMap((mod) => {
+          const ox = PADDING + WALL + (mod.col - minCol) * CELL;
+          const oy = PADDING + WALL + (mod.row - minRow) * CELL;
+          return (["east", "south"] as WallSide[])
+            .filter((side) => occupied.has(side === "east" ? `${mod.row},${mod.col + 1}` : `${mod.row + 1},${mod.col}`))
+            .map((side) => {
+              const [x1, y1, x2, y2] = side === "east"
+                ? [ox + CELL, oy + 30, ox + CELL, oy + CELL - 30]
+                : [ox + 30, oy + CELL, ox + CELL - 30, oy + CELL];
+              return (
+                <line
+                  key={`hit-${mod.row}-${mod.col}-${side}`}
+                  x1={x1} y1={y1} x2={x2} y2={y2}
+                  stroke="#0f766e" strokeOpacity={0} strokeWidth={18}
+                  className="cursor-pointer hover:[stroke-opacity:0.25]"
+                  data-testid={`plan-wall-${mod.row}-${mod.col}-${side}`}
+                  onClick={(e) => { e.stopPropagation(); onWallClick(mod.row, mod.col, side, { x: e.clientX, y: e.clientY }); }}
+                />
+              );
+            });
         })}
       </svg>
 

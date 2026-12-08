@@ -17,6 +17,8 @@ import { readScoped, writeScoped, removeScoped } from "@/shared/lib/projectScope
 import type { HeightVariant } from "./annex/moduleHeight";
 import { normalizeRotation, toPresetFrame, type LayoutRotation } from "./layoutRotation";
 import { getPreset, getPresetsForType } from "./layouts";
+import { withInteriorWall, joinModules as joinRooms, separateModules as separateRooms } from "./rooms";
+import { upgradeAutomaticWalls } from "./defaultLayout";
 
 /**
  * Bump this when the localStorage schema changes.
@@ -26,7 +28,11 @@ const STORE_VERSION = 2;
 
 export type FinishLevelId = "basic" | "standard" | "premium";
 export type StyleDirectionId = "scandinavian" | "industrial" | "warm-contemporary" | "mediterranean" | "japanese-wabi-sabi" | "traditional-romanian" | "biophilic-organic" | "eclectic-mixed" | null;
-export type WallType = "solid" | "window" | "door" | "none" | "shared";
+/**
+ * "shared" = open toward the neighbour module (same room, no wall);
+ * "window-high" = small high window, 60 × 40 cm, sill 1.70 m (bathroom; A2, Costin 8 Dec).
+ */
+export type WallType = "solid" | "window" | "window-high" | "door" | "none" | "shared";
 export type WallSide = "north" | "south" | "east" | "west";
 export type WallThickness = 15 | 25 | 30; // cm — 15 interior, 25 standard exterior, 30 enhanced insulation
 
@@ -216,6 +222,11 @@ interface DesignStore {
   setFinishLevel: (level: FinishLevelId) => void;
   updateModuleConfig: (row: number, col: number, config: Partial<ModuleConfig>) => void;
   updateWallConfig: (row: number, col: number, side: WallSide, wallType: WallType) => void;
+  /** A2: the wall between two modules, set on BOTH (shared = same room, door, solid). */
+  setInteriorWall: (row: number, col: number, side: WallSide, wallType: WallType) => void;
+  /** A2: "Unește în cameră" / "Separă" for the selected modules ("row,col" keys). */
+  joinModules: (keys: string[]) => void;
+  separateModules: (keys: string[]) => void;
   updateWallThickness: (row: number, col: number, side: WallSide, thickness: WallThickness) => void;
   updateFurnitureOverride: (row: number, col: number, furnitureId: string, override: FurnitureOverride) => void;
   resetAllFurnitureOverrides: () => void;
@@ -330,6 +341,7 @@ function computeThicknessUpgradeCost(modules: ModuleConfig[]): number {
 const WALL_UPGRADE_PRICES: Record<WallType, number> = {
   solid: 0,    // included in base cost
   window: 800,
+  "window-high": 350,
   door: 600,
   none: -200,  // savings for removed wall
   shared: 0,   // handled by shared wall discount
@@ -459,6 +471,13 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
         return { ...m, wallConfigs: newWallConfigs, wallThicknessConfigs: newThickness };
       }),
     })),
+
+  setInteriorWall: (row, col, side, wallType) =>
+    set((state) => ({ modules: withInteriorWall(state.modules, row, col, side, wallType) })),
+
+  joinModules: (keys) => set((state) => ({ modules: joinRooms(state.modules, keys) })),
+
+  separateModules: (keys) => set((state) => ({ modules: separateRooms(state.modules, keys) })),
 
   updateWallThickness: (row, col, side, thickness) =>
     set((state) => ({
@@ -613,7 +632,8 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
         };
       });
       set({
-        modules: migratedModules,
+        // A2: walls still automatic → house-aware defaults (closed bathrooms, partitions, door side)
+        modules: upgradeAutomaticWalls(migratedModules),
         finishLevel: data.finishLevel ?? "standard",
         gridRotation: data.gridRotation ?? 0,
         styleDirection: data.styleDirection ?? null,

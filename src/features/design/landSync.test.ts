@@ -53,7 +53,9 @@ describe("land → design sync", () => {
     design().updateWallConfig(0, 0, "north", "solid");
     sync([cell(0, 0, "bedroom"), cell(0, 1, "kitchen")]);
     expect(at(0, 0).wallConfigs.north).toBe("solid"); // user edit stays
-    expect(at(0, 0).wallConfigs.east).toBe("shared");
+    // A2: bedroom ≠ kitchen → a partition, the bedroom opens toward the kitchen
+    expect(at(0, 0).wallConfigs.east).toBe("door");
+    expect(at(0, 1).wallConfigs.west).toBe("door");
 
     sync([cell(0, 0, "bedroom")]);
     expect(at(0, 0).wallConfigs.north).toBe("solid");
@@ -108,7 +110,8 @@ describe("designs saved before the orientation fix", () => {
     expect(at(1, 0).floorFinish).toBe("walnut");
     expect(at(1, 0).wallConfigs.south).toBe("door");
     expect(at(0, 0).moduleType).toBe("kitchen");
-    expect(at(0, 0).wallConfigs.south).toBe("shared");
+    // A2: the kitchen's automatic side matches the bedroom's door (no open wall between rooms)
+    expect(at(0, 0).wallConfigs.south).toBe("door");
     expect(design().moduleFixtures).toEqual({ "1,0": ["lamp"] });
     expect(design().orientation).toBe(2);
     expect(localStorage.getItem("modulca-design-backup:demo")).not.toBeNull();

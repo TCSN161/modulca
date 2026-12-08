@@ -6,6 +6,9 @@ import Link from "next/link";
 import ModuleFloorPlan from "./ModuleFloorPlan";
 import CombinedFloorPlan from "./CombinedFloorPlan";
 import ConfigPanel from "./ConfigPanel";
+import { RoomSelectionBar, WallBetweenMenu, type WallMenuState } from "./RoomControls";
+import { ROOM_UI, uiLocale } from "../../rules/uiText";
+import { useLocale } from "next-intl";
 import RotateLayoutControl from "../shared/RotateLayoutControl";
 import { useDesignStore } from "../../store";
 import type { WallSide, WallType, WallThickness, WallConfigs, ModuleConfig } from "../../store";
@@ -27,22 +30,25 @@ type ViewMode = "single" | "all";
 const WALL_PRICES: Record<WallType, number> = {
   solid: 0,
   window: 800,
+  "window-high": 350,
   door: 600,
   none: -200,
   shared: 0,
 };
 
 const WALL_SIDES: WallSide[] = ["north", "south", "east", "west"];
-const EXTERIOR_WALL_OPTIONS: WallType[] = ["solid", "window", "door", "none"];
-const INTERIOR_WALL_OPTIONS: WallType[] = ["shared", "solid", "window", "door", "none"];
+const EXTERIOR_WALL_OPTIONS: WallType[] = ["solid", "window", "window-high", "door", "none"];
+/** A2: between two modules: same room (open) / door / full wall (set on both modules) */
+const INTERIOR_WALL_OPTIONS: WallType[] = ["shared", "door", "solid", "window"];
 
 function wallLabel(type: WallType): string {
   switch (type) {
     case "solid": return "Solid Wall";
     case "window": return "Window";
+    case "window-high": return "High Window";
     case "door": return "Door";
     case "none": return "No Wall";
-    case "shared": return "Shared";
+    case "shared": return "Same Room (open)";
   }
 }
 
@@ -69,6 +75,7 @@ const THICKNESS_OPTIONS: WallThickness[] = [15, 25, 30];
 
 function WallSidebar({ mod }: { mod: ModuleConfig }) {
   const updateWallConfig = useDesignStore((s) => s.updateWallConfig);
+  const setInteriorWall = useDesignStore((s) => s.setInteriorWall);
   const updateWallThickness = useDesignStore((s) => s.updateWallThickness);
   const modules = useDesignStore((s) => s.modules);
   const finishLevel = useDesignStore((s) => s.finishLevel);
@@ -161,7 +168,7 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
                 </div>
                 <select
                   value={current}
-                  onChange={(e) => updateWallConfig(mod.row, mod.col, side, e.target.value as WallType)}
+                  onChange={(e) => (interior ? setInteriorWall : updateWallConfig)(mod.row, mod.col, side, e.target.value as WallType)}
                   className="w-full rounded border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-brand-teal-800 focus:outline-none focus:ring-1 focus:ring-brand-teal-400"
                 >
                   {options.map((opt) => (
@@ -223,6 +230,10 @@ export default function ConfigurePage() {
   const { modules, selectedModule, setSelectedModule } = useDesignStore();
   const [viewMode, setViewMode] = useState<ViewMode>("single");
   const [mobileSidebar, setMobileSidebar] = useState<"left" | "right" | null>(null);
+  // A2: rooms of 2+ modules (All Modules view)
+  const [roomKeys, setRoomKeys] = useState<string[]>([]);
+  const [wallMenu, setWallMenu] = useState<WallMenuState | null>(null);
+  const lang = uiLocale(useLocale());
   const { saved, handleSave } = useSaveDesign();
 
   useLandDesignSync();
@@ -361,11 +372,22 @@ export default function ConfigurePage() {
             {viewMode === "single" ? (
               currentMod && <ModuleFloorPlan module={currentMod} />
             ) : (
-              <CombinedFloorPlan
-                modules={modules}
-                selectedModule={selectedModule}
-                onSelectModule={setSelectedModule}
-              />
+              <>
+                <RoomSelectionBar keys={roomKeys} onClear={() => setRoomKeys([])} />
+                <CombinedFloorPlan
+                  modules={modules}
+                  selectedModule={selectedModule}
+                  onSelectModule={(m) => { setSelectedModule(m); setRoomKeys([]); }}
+                  selectedKeys={roomKeys}
+                  onToggleModule={({ row, col }) => {
+                    const k = `${row},${col}`;
+                    setRoomKeys((ks) => (ks.includes(k) ? ks.filter((x) => x !== k) : [...ks, k]));
+                  }}
+                  onWallClick={(row, col, side, at) => setWallMenu({ row, col, side, ...at })}
+                  roomLabel={ROOM_UI.room[lang]}
+                />
+                {wallMenu && <WallBetweenMenu menu={wallMenu} onClose={() => setWallMenu(null)} />}
+              </>
             )}
           </div>
         </main>

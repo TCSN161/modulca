@@ -1,23 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`49 presets (25 rooms incl. rest-120 5.10b + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`50 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "bathroom/accessible": [],
   "bathroom/dressing": [
-    "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
     "GEN-07 block [mirror] top 185 cm within 40 cm of the window on side 0",
-    "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
     "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
   ],
   "bathroom/spa": [
-    "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
-    "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
     "BTH-10 warn [tub] free depth in front (south) 40 cm",
   ],
   "bathroom/standard": [
-    "GEN-07 block [shower] top 210 cm within 40 cm of the window on side 0",
     "GEN-07 block [mirror] top 185 cm within 40 cm of the window on side 0",
-    "GEN-13 block [shower] backed onto a window on side 0, not a solid wall",
     "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
   ],
   "bedroom/alcove-guest": [
@@ -57,6 +51,7 @@ exports[`49 presets (25 rooms incl. rest-120 5.10b + 11 annex 5.12 + 8 small-spa
   "hallway/corridor": [],
   "hallway/entry": [],
   "hallway/gallery": [],
+  "hallway/passage": [],
   "kitchen/galley": [
     "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 0",
     "GEN-07 block [fridge] top 185 cm within 40 cm of the window on side 3",

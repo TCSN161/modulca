@@ -12,8 +12,9 @@ const CELL_PX = 140; // pixels per 3m module
 const PADDING = 40;
 const WALL_HIT_ZONE = 10; // clickable edge thickness in pixels
 
-const WALL_TYPE_CYCLE: WallType[] = ["solid", "window", "door", "none"];
-const SHARED_WALL_CYCLE: WallType[] = ["shared", "door", "none"];
+const WALL_TYPE_CYCLE: WallType[] = ["solid", "window", "window-high", "door", "none"];
+/** A2: same room (open) → door → full wall */
+const SHARED_WALL_CYCLE: WallType[] = ["shared", "door", "solid"];
 
 function nextWallType(current: WallType): WallType {
   if (current === "shared" || SHARED_WALL_CYCLE.includes(current)) {
@@ -28,6 +29,7 @@ function nextWallType(current: WallType): WallType {
 const WALL_COLORS: Record<WallType, string> = {
   solid: "#1B3A4B",
   window: "#38bdf8",
+  "window-high": "#7dd3fc",
   door: "#f59e0b",
   none: "#d1d5db",
   shared: "#94a3b8",
@@ -37,6 +39,7 @@ const WALL_COLORS: Record<WallType, string> = {
 const HAS_LETTER: Record<WallType, boolean> = {
   solid: true,
   window: true,
+  "window-high": true,
   door: true,
   none: false,
   shared: false,
@@ -52,7 +55,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
   const showAnnotations = layers?.annotations ?? true;
   const showPlumbing = layers?.plumbing ?? true;
   const showGrids = layers?.grids ?? true;
-  const { modules, selectedModule, setSelectedModule, updateWallConfig, moduleFixtures } = useDesignStore();
+  const { modules, selectedModule, setSelectedModule, updateWallConfig, setInteriorWall, moduleFixtures } = useDesignStore();
   const router = useRouter();
   const t = useTranslations("design");
   const { typeShort, roomLabel } = useModuleText();
@@ -81,9 +84,10 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
       } else {
         next = nextWallType(currentType);
       }
-      updateWallConfig(row, col, side, next);
+      // A2: an interior wall is set on both modules
+      (isInterior ? setInteriorWall : updateWallConfig)(row, col, side, next);
     },
-    [updateWallConfig]
+    [updateWallConfig, setInteriorWall]
   );
 
   // Compute grid bounds
@@ -164,7 +168,7 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
             const wallStroke = (wt: WallType) => ({
               stroke: WALL_COLORS[wt],
               strokeWidth: wt === "shared" ? 1 : wt === "none" ? 1 : 3,
-              strokeDasharray: wt === "shared" ? "4 3" : wt === "none" ? "2 4" : wt === "window" ? "8 4" : "none",
+              strokeDasharray: wt === "shared" ? "4 3" : wt === "none" ? "2 4" : wt === "window" || wt === "window-high" ? "8 4" : "none",
             });
 
             return (

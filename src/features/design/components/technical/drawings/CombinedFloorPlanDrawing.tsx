@@ -398,7 +398,7 @@ function CombinedWall({
 }) {
   const isH = orient === "h";
   const doorW = 900 * S;
-  const winW = 1200 * S;
+  const winW = (wt === "window-high" ? 600 : 1200) * S; // A2: small high window 60 cm
 
   // None: no rendering
   if (wt === "none") return null;
@@ -467,7 +467,7 @@ function CombinedWall({
   }
 
   // Window
-  if (wt === "window") {
+  if (wt === "window" || wt === "window-high") {
     const gap = (len - winW) / 2;
     return isH ? (
       <g>

@@ -5,6 +5,7 @@
 
 import { MODULE_TYPES } from "@/shared/types";
 import { ANNEX_DEFAULT_WALLS } from "./annex/annexTypes";
+import { computeHouseWalls, type HouseCell } from "./houseWalls";
 import type { WallConfigs, WallSide, WallThickness, WallThicknessConfigs, WallType } from "./store";
 
 export function generateLabel(moduleType: string, index: number): string {
@@ -20,6 +21,7 @@ export function defaultThicknessForWallType(wallType: WallType): WallThickness {
     case "none":    return 15; // placeholder, no physical wall
     case "solid":   return 25; // standard exterior
     case "window":  return 25; // exterior with window
+    case "window-high": return 25; // exterior with a small high window
     case "door":    return 25; // exterior with door
     default:        return 25;
   }
@@ -35,7 +37,39 @@ export function computeWallThicknessDefaults(wallConfigs: WallConfigs): WallThic
   };
 }
 
+/**
+ * Default walls of one module.
+ * - `house` = Map "row,col" → module type: A2 house-aware defaults
+ *   (houseWalls.ts: closed bathrooms, partitions between rooms, doors toward
+ *   circulation, one entrance per room on the access side).
+ * - `house` = Set of occupied cells (no types): the pre-A2 defaults
+ *   (`legacyWallConfigs`), kept to recognise walls that were still automatic
+ *   in saved designs.
+ */
 export function computeWallConfigs(
+  row: number,
+  col: number,
+  house: Set<string> | Map<string, string>,
+  moduleType?: string,
+  access?: WallSide,
+): WallConfigs {
+  if (house instanceof Set) return legacyWallConfigs(row, col, house, moduleType);
+  const types = new Map(house);
+  if (moduleType) types.set(`${row},${col}`, moduleType);
+  return houseWallConfigs(types, access).get(`${row},${col}`)!;
+}
+
+/** A2 defaults for every module of a house ("row,col" → type). */
+export function houseWallConfigs(types: Map<string, string>, access?: WallSide): Map<string, WallConfigs> {
+  const cells: HouseCell[] = [...types].map(([k, moduleType]) => {
+    const [row, col] = k.split(",").map(Number);
+    return { row, col, moduleType };
+  });
+  return computeHouseWalls(cells, access);
+}
+
+/** Pre-A2 defaults: open toward every neighbour, door south, windows everywhere. */
+export function legacyWallConfigs(
   row: number,
   col: number,
   occupiedSet: Set<string>,

@@ -485,8 +485,8 @@ function WallSegment2D({
   }
 
   // ── Window: opening with proper architectural double-line glass representation ──
-  if (wallType === "window") {
-    const openingW = winW;
+  if (wallType === "window" || wallType === "window-high") {
+    const openingW = wallType === "window-high" ? winW / 2 : winW; // A2: high window 60 cm
     const gapStart = (length - openingW) / 2;
     const gapEnd = gapStart + openingW;
 

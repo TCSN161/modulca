@@ -10,8 +10,11 @@ import { useLocale } from "next-intl";
 import type { ModuleConfig } from "../../store";
 import { checkLayout } from "../../rules/check";
 import { moduleCheckInput } from "../../rules/adapt";
+import { houseRoomCheckInput } from "../../rules/houseRoom";
 import { LAYOUT_RULES } from "../../rules/rules";
-import { RULE_UI, SEVERITY_TEXT, uiLocale } from "../../rules/uiText";
+import { DIR_TEXT, RULE_UI, SEVERITY_TEXT, uiLocale } from "../../rules/uiText";
+import { useDesignStore, type WallSide } from "../../store";
+import { neighbourKey } from "../../houseWalls";
 import type { Severity, Violation } from "../../rules/types";
 
 const SEVERITY_STYLE: Record<Severity, { dot: string; text: string }> = {
@@ -21,11 +24,32 @@ const SEVERITY_STYLE: Record<Severity, { dot: string; text: string }> = {
 };
 const ORDER: Severity[] = ["block", "warn", "recommend"];
 
-/** Violations of the module, one row per rule + items (two windows = one row). */
-export function moduleViolations(mod: ModuleConfig): Violation[] {
-  const { room, items } = moduleCheckInput(mod);
+/** Module side index (moduleRoom: 0 N, 1 E, 2 S, 3 W) → direction. */
+const SIDE_DIR: WallSide[] = ["north", "east", "south", "west"];
+/** A2 (c): rules whose fix can be "this wall solid" (window / opening behind a piece). */
+const WALL_FIX_RULES = ["GEN-07", "GEN-13"];
+
+/** The wall a GEN-07 / GEN-13 finding points at, for a one-module room. */
+export function wallToFix(v: Violation): WallSide | null {
+  if (!WALL_FIX_RULES.includes(v.ruleId)) return null;
+  const m = /on side ([0-3])/.exec(v.detail);
+  return m ? SIDE_DIR[Number(m[1])] ?? null : null;
+}
+
+/**
+ * Violations of the module's room, one row per rule + items (two windows = one
+ * row). A2: with the house given, a room of 2+ modules joined by open walls is
+ * checked as one room (items of every module; others' ids are "row,col:id").
+ */
+export function moduleViolations(mod: ModuleConfig, house?: ModuleConfig[]): Violation[] {
+  return roomViolations(mod, house).violations;
+}
+
+export function roomViolations(mod: ModuleConfig, house?: ModuleConfig[]): { violations: Violation[]; labels: Record<string, string>; modules: number } {
+  const input = house ? houseRoomCheckInput(house, mod.row, mod.col) : null;
+  const { room, items } = input ?? moduleCheckInput(mod);
   const seen = new Set<string>();
-  return checkLayout(room, items)
+  const violations = checkLayout(room, items)
     .filter((v) => {
       const key = `${v.ruleId}|${v.items.join(",")}`;
       if (seen.has(key)) return false;
@@ -33,20 +57,38 @@ export function moduleViolations(mod: ModuleConfig): Violation[] {
       return true;
     })
     .sort((a, b) => ORDER.indexOf(a.severity) - ORDER.indexOf(b.severity));
+  return { violations, labels: input?.labels ?? {}, modules: input?.modules.length ?? 1 };
 }
 
 interface Props {
   module: ModuleConfig;
+  /** A2: every module of the house, so a room of 2+ modules is checked as one. */
+  house?: ModuleConfig[];
   /** Item id → label shown to the user. */
   labels: Record<string, string>;
   onHover: (ids: string[] | null) => void;
 }
 
-export default function RuleWarningsPanel({ module, labels, onHover }: Props) {
+export default function RuleWarningsPanel({ module, house, labels, onHover }: Props) {
   const lang = uiLocale(useLocale());
   // Dragging updates overrides on every pointer move: let the check lag a frame.
   const deferred = useDeferredValue(module);
-  const violations = useMemo(() => moduleViolations(deferred), [deferred]);
+  const deferredHouse = useDeferredValue(house);
+  const result = useMemo(() => roomViolations(deferred, deferredHouse), [deferred, deferredHouse]);
+  const { violations } = result;
+  const allLabels = { ...result.labels, ...labels };
+  const updateWallConfig = useDesignStore((s) => s.updateWallConfig);
+  const setInteriorWall = useDesignStore((s) => s.setInteriorWall);
+  // (c) warn only: the user decides; a wall toward a neighbour is set on both modules
+  const makeSolid = (side: WallSide) => {
+    const interior = house?.some((m) => `${m.row},${m.col}` === neighbourKey(module.row, module.col, side));
+    (interior ? setInteriorWall : updateWallConfig)(module.row, module.col, side, "solid");
+  };
+  const fixable = (v: Violation) => {
+    if (result.modules > 1) return null; // side indices are the room outline's, not the module's
+    const side = wallToFix(v);
+    return side && module.wallConfigs?.[side] !== "solid" && module.wallConfigs?.[side] !== "door" ? side : null;
+  };
 
   return (
     <section className="border-t border-gray-200 p-4" data-testid="rule-warnings">
@@ -58,6 +100,11 @@ export default function RuleWarningsPanel({ module, labels, onHover }: Props) {
         >
           {RULE_UI.draft[lang]}
         </span>
+        {result.modules > 1 && (
+          <span className="rounded bg-brand-teal-50 px-1.5 py-0.5 text-[9px] font-bold text-brand-teal-700" data-testid="room-modules">
+            {RULE_UI.roomOf[lang].replace("{n}", String(result.modules))}
+          </span>
+        )}
       </div>
       {violations.length === 0 ? (
         <p className="text-[11px] text-gray-500">{RULE_UI.clean[lang]}</p>
@@ -82,11 +129,20 @@ export default function RuleWarningsPanel({ module, labels, onHover }: Props) {
                     </div>
                     <div className="text-[10px] text-gray-400">
                       {v.ruleId}
-                      {v.items.length > 0 && <> · {v.items.map((id) => labels[id] ?? id).join(", ")}</>}
+                      {v.items.length > 0 && <> · {v.items.map((id) => allLabels[id] ?? id).join(", ")}</>}
                       {v.measured !== undefined && v.required !== undefined && rule?.check.type !== "windowHeight" && (
                         <> · {RULE_UI.measured[lang]} {v.measured} cm, {RULE_UI.needed[lang]} {v.required} cm</>
                       )}
                     </div>
+                    {fixable(v) && (
+                      <button
+                        onClick={() => makeSolid(fixable(v)!)}
+                        className="mt-0.5 text-[10px] font-semibold text-brand-teal-700 underline hover:text-brand-teal-900"
+                        data-testid="make-wall-solid"
+                      >
+                        {RULE_UI.makeSolid[lang].replace("{side}", DIR_TEXT[fixable(v)!][lang])}
+                      </button>
+                    )}
                   </div>
                 </div>
               </li>

@@ -1205,6 +1205,7 @@
     "wall_shared": "comun",
     "wallLetter_solid": "P",
     "wallLetter_window": "F",
+    "wallLetter_window-high": "Fs",
     "wallLetter_door": "U",
     "bim": "Date BIM",
     "structureType": "Tip de structură",

@@ -11,6 +11,7 @@ import {
   WINDOW_BOTTOM,
   WINDOW_TOP,
 } from "./constants";
+import { highWindowBoxes } from "../../shared/highWindow3d";
 
 /** 5.12: per-module wall, door and window-head heights (m). */
 export interface WallHeights { wall: number; door: number; windowTop: number }
@@ -77,6 +78,16 @@ function buildWall(
 
   if (wallType === "solid") {
     walls.push(<WallSegment key={key} position={pos} size={fullSize} color={wallColor} />);
+    return walls;
+  }
+
+  // A2: small high window (bathroom), 60 × 40 cm under the window head
+  if (wallType === "window-high") {
+    for (const b of highWindowBoxes(key, pos, fullSize, isHorizontal, WALL_HEIGHT)) {
+      walls.push(b.kind === "glass"
+        ? <GlassPane key={b.key} position={b.position} size={b.size} />
+        : <WallSegment key={b.key} position={b.position} size={b.size} color={wallColor} />);
+    }
     return walls;
   }
 

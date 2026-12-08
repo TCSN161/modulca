@@ -153,7 +153,8 @@ const CHECKS: { [K in CheckSpec["type"]]: (c: Ctx, s: Extract<CheckSpec, { type:
       const span = openingSpan(o, side);
       const zone = zoneFromSide(side, span.lo, span.hi, 0, s.zone);
       for (const it of c.targets) {
-        if (isFlat(it, FLAT_HEIGHT) || it.base >= o.head) continue;
+        // A2: items fully below the sill (high window) or above the head are fine
+        if (isFlat(it, FLAT_HEIGHT) || it.base >= o.head || it.top <= o.sill) continue;
         const { dx, dz } = rectOverlap(it, zone);
         if (dx <= 1 || dz <= 1 || it.top <= s.okTop) continue;
         push(c, it.top > s.blockAbove ? "block" : "warn", [it.id], `top ${r1(it.top)} cm within ${s.zone} cm of the window on side ${o.side}`, it.top, s.okTop);
@@ -333,7 +334,7 @@ function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
     for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) {
       const cx = minX + i * g, cz = minZ + k * g;
       const body = { x0: cx - w / 2, x1: cx + w / 2, z0: cz - w / 2, z1: cz + w / 2 };
-      if (!rectInPolygon(body, c.room.polygon)) continue;
+      if (!rectInPolygon(body, c.room.polygon, c.sides)) continue;
       if (obs.some((o) => { const r = rectOverlap(o, body); return r.dx > 0.5 && r.dz > 0.5; })) continue;
       walk[i * nz + k] = 1;
     }

@@ -70,19 +70,19 @@ function buildWallBoxes(modules: ModuleConfig[]): WallBox[] {
     const htE = wallThickM(tc.east)  / 2;
 
     // North wall (z = oz)
-    if (cfg.north === "solid" || cfg.north === "window") {
+    if (cfg.north === "solid" || cfg.north === "window" || cfg.north === "window-high") {
       boxes.push({ minX: ox - htW, maxX: ox + MODULE_SIZE + htE, minZ: oz - htN, maxZ: oz + htN });
     }
     // South wall (z = oz + MODULE_SIZE)
-    if (cfg.south === "solid" || cfg.south === "window") {
+    if (cfg.south === "solid" || cfg.south === "window" || cfg.south === "window-high") {
       boxes.push({ minX: ox - htW, maxX: ox + MODULE_SIZE + htE, minZ: oz + MODULE_SIZE - htS, maxZ: oz + MODULE_SIZE + htS });
     }
     // West wall (x = ox)
-    if (cfg.west === "solid" || cfg.west === "window") {
+    if (cfg.west === "solid" || cfg.west === "window" || cfg.west === "window-high") {
       boxes.push({ minX: ox - htW, maxX: ox + htW, minZ: oz - htN, maxZ: oz + MODULE_SIZE + htS });
     }
     // East wall (x = ox + MODULE_SIZE)
-    if (cfg.east === "solid" || cfg.east === "window") {
+    if (cfg.east === "solid" || cfg.east === "window" || cfg.east === "window-high") {
       boxes.push({ minX: ox + MODULE_SIZE - htE, maxX: ox + MODULE_SIZE + htE, minZ: oz - htN, maxZ: oz + MODULE_SIZE + htS });
     }
   }
