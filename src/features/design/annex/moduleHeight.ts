@@ -27,7 +27,7 @@ export const HEIGHT_ORDER: HeightVariant[] = ["low", "medium", "standard"];
 export const GROUND_GAP_M = 0.15;
 /** Timber floor cassette, m (R10 §5). */
 export const FLOOR_CASSETTE_M = 0.25;
-/** Flat roof (joists + OSB + PIR + EPDM, incl. fall), m (R10 §2, §6). */
+/** Flat roof, m (R10 §2, §6): joists 120 + OSB 18 + PIR 60 + EPDM ≈ 0.199 — must equal the sum of the MVP roof layers (tierBuildUps.ts, tested). */
 export const FLAT_ROOF_M = 0.2;
 
 /** Clear height inside per variant, m — the only height that is typed. */

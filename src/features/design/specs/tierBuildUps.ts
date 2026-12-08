@@ -72,6 +72,15 @@ const ROOF_VCL = L(0, "membrane", "Barieră de vapori de terasă", "Flat-roof va
 const EPDM = L(1.14, "membrane", "Membrană EPDM 1,14 mm (EN 13956)", "EPDM membrane 1.14 mm (EN 13956)", "EPDM-membraan 1,14 mm (EN 13956)");
 const pir = (mm: number) => L(mm, "pir", `PIR pentru terase ${mm} mm (EN 13165)`, `Flat-roof PIR ${mm} mm (EN 13165)`, `PIR voor platte daken ${mm} mm (EN 13165)`);
 
+/**
+ * 5.23 (MAIN review): the MVP roof must fit the 0.20 m roof of the height
+ * stack (moduleHeight.ts FLAT_ROOF_M): joists 120 + OSB 18 + PIR 60 + EPDM
+ * 1.14 ≈ 199 mm. R10 §6 trade-off: PIR 100 (U ≈ 0.20) would need ≈ 0.24 m
+ * and raise every total; PIR 60 gives U ≈ 0.31 (ESTIMATE). PIR thickness
+ * and the joist depth are for the engineer to confirm (R10 §10 q2, q8).
+ */
+export const MVP_ROOF_PIR_MM = 60;
+
 export const TIERS: TierBuildUp[] = [
   {
     id: "T1",
@@ -97,8 +106,8 @@ export const TIERS: TierBuildUp[] = [
     use: { ro: "Sezonier: atelier, depozitare, cameră tehnică, garaj", en: "Seasonal: workshop, storage, technical room, garage", nl: "Seizoen: werkplaats, opslag, technische ruimte, garage" },
     wall: [GYPSUM_FIBRE, SERVICE_BATTENS, VCL_VARIABLE, OSB12, FRAME_MW, UV_MEMBRANE, VENT_BATTENS, CLAD],
     floor: [FLOOR_OSB22, L(160, "joist", "Grinzi lemn 160 + vată minerală", "Timber joists 160 + mineral wool", "Houten balken 160 + minerale wol"), DHF15, MESH],
-    roof: [ROOF_JOISTS, ROOF_OSB18, ROOF_VCL, pir(80), EPDM],
-    u: { wall: 0.37, floor: 0.24, roof: 0.24 },
+    roof: [ROOF_JOISTS, ROOF_OSB18, ROOF_VCL, pir(MVP_ROOF_PIR_MM), EPDM],
+    u: { wall: 0.37, floor: 0.24, roof: 0.31 },
   },
   {
     id: "T3",
@@ -106,13 +115,13 @@ export const TIERS: TierBuildUp[] = [
     use: { ro: "Tot anul (MVP): birou de grădină, sală de sport, baie — perete 25 cm", en: "All-year (MVP): garden office, gym, bathroom — 25 cm wall", nl: "Heel het jaar (MVP): tuinkantoor, fitnessruimte, badkamer — wand 25 cm" },
     wall: [GYPSUM_FIBRE, SERVICE_BATTENS, VCL_VARIABLE, OSB12, FRAME_MW, FIBRE55, UV_MEMBRANE, VENT_BATTENS, CLAD],
     floor: [FLOOR_OSB22, FLOOR_JOISTS_200, DHF15, MESH],
-    roof: [ROOF_JOISTS, ROOF_OSB18, ROOF_VCL, pir(100), EPDM],
-    u: { wall: 0.25, floor: 0.2, roof: 0.2 },
+    roof: [ROOF_JOISTS, ROOF_OSB18, ROOF_VCL, pir(MVP_ROOF_PIR_MM), EPDM],
+    u: { wall: 0.25, floor: 0.2, roof: 0.31 },
   },
   {
     id: "T4",
     status: "after-mvp",
-    use: { ro: "Premium, după MVP: perete 30 cm simetric (interior 2,40 m)", en: "Premium, after the MVP: 30 cm symmetric wall (2.40 m inside)", nl: "Premium, na de MVP: symmetrische wand 30 cm (2,40 m binnen)" },
+    use: { ro: "Premium, după MVP: perete 30 cm simetric (interior 2,40 m); acoperiș PIR 140 ≈ 28 cm, cere altă înălțime totală", en: "Premium, after the MVP: 30 cm symmetric wall (2.40 m inside); PIR 140 roof ≈ 28 cm needs another total height", nl: "Premium, na de MVP: symmetrische wand 30 cm (2,40 m binnen); PIR-140-dak ≈ 28 cm vraagt een andere totale hoogte" },
     wall: [
       L(25, "board", "Două plăci gips-fibră 2×12,5 (EN 15283-2)", "Two gypsum fibre boards 2×12.5 (EN 15283-2)", "Twee gipsvezelplaten 2×12,5 (EN 15283-2)"),
       L(60, "wool", "Strat de instalații pe șipci + vată minerală", "Service layer on battens + mineral wool", "Installatiezone op regels + minerale wol"),
@@ -149,5 +158,5 @@ export const MVP_WALL_MM = totalMm(tierBuildUp("T3").wall);
 export const MVP_BUILDUP_RO = {
   wall: "perete 25 cm: lambriu 20, șipci 25 ventilat, membrană UV, fibră de lemn 55, cadru C24 100 + vată, OSB 12, membrană de vapori, șipci 25, gips-fibră 12,5",
   floor: "pardoseală 25 cm: OSB 22, grinzi 200 + vată minerală, placă DHF 15 bandată, plasă anti-rozătoare",
-  roof: "acoperiș plat: EPDM 1,14, PIR 100, barieră de vapori, OSB 18 în pantă, grinzi C24 80×120",
+  roof: `acoperiș plat: EPDM 1,14, PIR ${MVP_ROOF_PIR_MM}, barieră de vapori, OSB 18 în pantă, grinzi C24 80×120`,
 } as const;

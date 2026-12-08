@@ -5,7 +5,7 @@ import {
 } from "./moduleSpec";
 import { HEIGHT_ROUTE, MODULE_HEIGHTS, tallestVariant } from "../annex/moduleHeight";
 import { FALLBACK_PRICES, MODULE_BOMS } from "@/features/pricing/fallback-prices";
-import { MVP_WALL_MM, TIERS, tierBuildUp, totalMm } from "./tierBuildUps";
+import { MVP_BUILDUP_RO, MVP_ROOF_PIR_MM, MVP_WALL_MM, TIERS, tierBuildUp, totalMm } from "./tierBuildUps";
 import { WALL_M, buildUp } from "@/features/permit-package/drawings/geometry";
 import { EXT, INT, WALL_THICKNESS } from "../components/technical/drawingConstants";
 
@@ -71,7 +71,7 @@ describe("5.18 module spec — one source of truth", () => {
     expect(totalMm(tierBuildUp("T4").wall)).toBe(300); // R10 §4: premium 30 cm, after the MVP
     expect(tierBuildUp("T4").status).toBe("after-mvp");
     expect(totalMm(tierBuildUp("T3").floor)).toBeLessThanOrEqual(250); // fits the 25 cm cassette
-    expect(tierBuildUp("T3").u).toEqual({ wall: 0.25, floor: 0.2, roof: 0.2 });
+    expect(tierBuildUp("T3").u).toEqual({ wall: 0.25, floor: 0.2, roof: 0.31 });
   });
 
   it("5.23: flat EPDM roof for every height in the MVP; no pitched roof in the module cost templates", () => {
@@ -81,6 +81,16 @@ describe("5.18 module spec — one source of truth", () => {
     const pitched = ["roof-metal-sheet", "roof-bitumen-shingle", "roof-ceramic-tile"];
     for (const b of MODULE_BOMS) for (const id of pitched) expect(b.items[id]).toBeUndefined();
     expect(FALLBACK_PRICES.find((p) => p.isDefault && p.category === "roofing")?.id).toBe("roof-flat-epdm");
+  });
+
+  it("5.23 MAIN review: the flat roof in the height stack equals the sum of the MVP roof layers", () => {
+    // T3 roof: joists 120 + OSB 18 + PIR 60 + EPDM 1.14 = 199.14 mm vs FLAT_ROOF_M 200 mm (≤ 1 mm: membrane rounding)
+    const t3 = tierBuildUp("T3").roof.reduce((s, l) => s + (l.mm ?? 0), 0);
+    expect(Math.abs(t3 - mm(FLAT_ROOF_M))).toBeLessThanOrEqual(1);
+    expect(MVP_BUILDUP_RO.roof).toContain(`PIR ${MVP_ROOF_PIR_MM}`);
+    for (const t of TIERS.filter((x) => x.status === "mvp")) expect(totalMm(t.roof), t.id).toBeLessThanOrEqual(mm(FLAT_ROOF_M));
+    for (const v of HEIGHT_VARIANTS) expect(buildUp({ heightVariant: v, foundation: "pads" }).roof).toBe(FLAT_ROOF_M);
+    expect(MODULE_HEIGHTS.low.totalM).toBeLessThanOrEqual(2.5);
   });
 
   it("marks values as orientativ", () => {

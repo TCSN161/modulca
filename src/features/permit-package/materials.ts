@@ -11,6 +11,7 @@
 import { FALLBACK_PRICES } from "@/features/pricing/fallback-prices";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { heightSpec } from "@/features/design/annex/moduleHeight";
+import { MVP_ROOF_PIR_MM } from "@/features/design/specs/tierBuildUps";
 import { buildUp, openings, supports } from "./drawings/geometry";
 import { MODULE_EXT_M, MODULE_INT_M } from "./projectData";
 import type { ProjectData } from "./types";
@@ -124,7 +125,7 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
   // ── Acoperiș plat (R10 §6) ──
   const perim = 2 * (project.gridCols + project.gridRows) * MODULE_EXT_M;
   out.push({ group: "acoperis", nameRo: "Barieră de vapori de terasă", spec: "pe platelaj, ridicată pe contur", unit: "m²", quantity: r1(floor * 1.15), dopStandard: "EN 13970 / EN 13984" });
-  out.push({ group: "acoperis", nameRo: "Plăci PIR pentru terase 100 mm", spec: "lipite sau fixate mecanic", unit: "m²", quantity: r1(floor), dopStandard: "EN 13165" });
+  out.push({ group: "acoperis", nameRo: `Plăci PIR pentru terase ${MVP_ROOF_PIR_MM} mm`, spec: "lipite sau fixate mecanic; grosime de confirmat de inginer", unit: "m²", quantity: r1(floor), dopStandard: "EN 13165" });
   out.push(fromPrice("acoperis", "roof-flat-epdm", r1(floor * 1.15), "EN 13956", "Membrană EPDM", "1,14 mm, lipită, cu întoarceri la atic"));
   out.push({ group: "acoperis", nameRo: "Folie anticondens", spec: "pe aticul din lemn, sub șorțul de tablă", unit: "m²", quantity: r1(perim * 0.5), dopStandard: "EN 13859-1" });
   out.push({ group: "acoperis", nameRo: "Șorț și atic din tablă", spec: "tablă zincată vopsită", unit: "m", quantity: r1(perim), dopStandard: "EN 14782" });
