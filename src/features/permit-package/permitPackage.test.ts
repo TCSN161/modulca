@@ -57,9 +57,10 @@ describe("buildProjectData", () => {
     expect(p.totalHeightM).toBe(3);
     expect(p.gridCols).toBe(2);
   });
-  it("formats dates and lists 5 sheets for P2", () => {
+  it("formats dates and lists 6 sheets for P2", () => {
     expect(roDate("2026-12-08")).toBe("08.12.2026");
-    expect(sheetsFor("P2").map((s) => s.number)).toEqual(["A-01", "A-02", "A-03", "A-04", "A-05"]);
+    expect(sheetsFor("P2", 25).map((s) => s.number)).toEqual(["A-01", "A-02", "A-03", "A-04", "A-05", "A-06"]);
+    expect(sheetsFor("P2", 25)[0].scale).toBe("1:25");
   });
 });
 

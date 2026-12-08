@@ -66,14 +66,17 @@ export const roDate = (iso: string) => {
   return d && m && y ? `${d}.${m}.${y}` : iso;
 };
 
-/** Drawing set of a package, in borderou order (A = arhitectură). */
-export function sheetsFor(level: PackageLevel): SheetInfo[] {
-  if (level === "P0") return [{ number: "A-01", titleRo: "Plan parter", scale: "1:50", format: "A3" }];
+/** Drawing set of a package, in borderou order (A = arhitectură). `denom` from drawings/geometry setScale(). */
+export function sheetsFor(level: PackageLevel, denom = 50): SheetInfo[] {
+  const sc = `1:${denom}`;
+  const plan: SheetInfo = { number: "A-01", titleRo: "Plan parter", scale: sc, format: "A3" };
+  if (level === "P0") return [plan];
   return [
-    { number: "A-01", titleRo: "Plan parter", scale: "1:50", format: "A3" },
-    { number: "A-02", titleRo: "Plan fundare", scale: "1:50", format: "A3" },
-    { number: "A-03", titleRo: "Secțiune transversală A-A", scale: "1:50", format: "A3" },
-    { number: "A-04", titleRo: "Fațade (N, S, E, V)", scale: "1:50", format: "A3" },
-    { number: "A-05", titleRo: "Plan acoperiș", scale: "1:50", format: "A3" },
+    plan,
+    { number: "A-02", titleRo: "Plan fundare", scale: sc, format: "A3" },
+    { number: "A-03", titleRo: "Secțiune transversală A-A", scale: sc, format: "A3" },
+    { number: "A-04", titleRo: "Fațade Sud și Nord", scale: sc, format: "A3" },
+    { number: "A-05", titleRo: "Fațade Est și Vest", scale: sc, format: "A3" },
+    { number: "A-06", titleRo: "Plan acoperiș", scale: sc, format: "A3" },
   ];
 }
