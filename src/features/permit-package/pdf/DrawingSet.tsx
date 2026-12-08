@@ -20,7 +20,7 @@ export interface Sheet { info: SheetInfo; tree: ReactNode }
 
 /** The drawing sheets of a package, in borderou order. */
 export function drawingSheets(inp: PackageInputs, modules: ModuleConfig[]): Sheet[] {
-  const denom = setScale(inp.project);
+  const denom = setScale(inp.project, inp.level);
   const props = { modules, project: inp.project, denom };
   const trees: Record<string, ReactNode> = {
     "A-01": <PlanSheet {...props} />,

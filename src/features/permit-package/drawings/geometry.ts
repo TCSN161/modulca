@@ -5,15 +5,19 @@
  */
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
-import type { FoundationVariant, ProjectData } from "../types";
+import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
 import { MODULE_EXT_M } from "../projectData";
 
 /**
- * Scale denominator for the whole set: the drawing stays ~120 mm on A3.
- * Spec asks 1:50; a one-module annex (3 m) is drawn at 1:25 so the reused
- * plan's texts stay readable. Change here to force one scale.
+ * Scale denominator for the whole set.
+ * P3 / P4 (notification, permit): always 1:50 — CATUC Anexa 3 asks the
+ * plans at 1:50, and the architect signs them.
+ * P0–P2: the legal text sets no scale, so the drawing stays ~120 mm on A3:
+ * a one-module annex (3 m) at 1:25 (the reused plan's texts stay readable),
+ * up to 7.5 m at 1:50, larger at 1:100.
  */
-export function setScale(p: Pick<ProjectData, "gridCols" | "gridRows">): number {
+export function setScale(p: Pick<ProjectData, "gridCols" | "gridRows">, level: PackageLevel = "P2"): number {
+  if (level === "P3" || level === "P4") return 50;
   const extent = Math.max(p.gridCols, p.gridRows) * MODULE_EXT_M;
   if (extent <= 3.5) return 25;
   if (extent <= 7.5) return 50;

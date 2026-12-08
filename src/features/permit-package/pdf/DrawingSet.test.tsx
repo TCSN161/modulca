@@ -30,6 +30,17 @@ describe("geometry", () => {
     expect(setScale({ gridCols: 1, gridRows: 1 })).toBe(25);
     expect(setScale({ gridCols: 2, gridRows: 1 })).toBe(50);
   });
+  it("scale rule: P2 keeps 1:25 for one module; P3 / P4 always 1:50 (CATUC Anexa 3)", () => {
+    const one = { gridCols: 1, gridRows: 1 };
+    expect(setScale(one, "P2")).toBe(25);
+    expect(setScale(one, "P3")).toBe(50);
+    expect(setScale(one, "P4")).toBe(50);
+    expect(setScale({ gridCols: 3, gridRows: 1 }, "P2")).toBe(100);
+    expect(setScale({ gridCols: 3, gridRows: 1 }, "P3")).toBe(50);
+    const p3 = drawingSheets({ ...SAMPLE_P2, level: "P3" }, SAMPLE_MODULES);
+    expect(p3.every((s) => s.info.scale === "1:50")).toBe(true);
+    expect(drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[0].info.scale).toBe("1:25");
+  });
   it("9 supports per module, shared lines reused; none for the concrete raft", () => {
     expect(supports(SAMPLE_MODULES, "pads")).toHaveLength(9);
     const two = [SAMPLE_MODULES[0], { ...SAMPLE_MODULES[0], col: 1 } as ModuleConfig];
