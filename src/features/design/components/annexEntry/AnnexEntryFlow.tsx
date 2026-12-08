@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { uiLocale } from "../../rules/uiText";
 import { SOON_TEXT, type AnnexKind } from "../../annex/annexTypes";
-import { HEIGHT_TEXT, type HeightVariant } from "../../annex/moduleHeight";
+import { HEIGHT_ORDER, HEIGHT_TEXT, type HeightVariant } from "../../annex/moduleHeight";
 import { getPresetsForType, presetText } from "../../layouts";
 import {
   ANNEX_ENTRY_TYPES,
@@ -109,7 +109,7 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
             <h1 className="mb-1 text-2xl font-bold tracking-heading text-brand-charcoal">{T.heightTitle[lang]}</h1>
             <p className="mb-6 text-sm text-brand-gray">{annex.label[lang]}</p>
             <div className="space-y-2" role="radiogroup" aria-label={HEIGHT_TEXT.label[lang]}>
-              {(["standard", "low"] as HeightVariant[]).map((v) => {
+              {HEIGHT_ORDER.map((v) => {
                 const ok = allowedHeights(annex).includes(v);
                 return (
                   <button

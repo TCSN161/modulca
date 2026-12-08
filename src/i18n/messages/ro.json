@@ -859,7 +859,8 @@
     "areaFromDesign": "Din proiectul dumneavoastră: {area} mp",
     "heightFromDesign": "Din proiect: modul {variant}, ~{height} m înălțime totală",
     "variant": {
-      "standard": "standard",
+      "standard": "înalt / standard",
+      "medium": "mediu",
       "low": "jos (≤ 2,5 m)"
     },
     "missing": "Mai răspundeți la: {fields}",

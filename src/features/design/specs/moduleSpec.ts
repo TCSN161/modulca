@@ -9,7 +9,9 @@
  * frame, 25 cm floor cassette). Draft values: not checked by an engineer.
  */
 import { INTERIOR_MAX, INTERIOR_MIN } from "../layouts";
-import { MODULE_HEIGHTS, type HeightVariant } from "../annex/moduleHeight";
+import {
+  FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, HEIGHT_ORDER, HEIGHT_ROUTE, MODULE_HEIGHTS, type HeightVariant,
+} from "../annex/moduleHeight";
 import type { LocalText } from "../rules/types";
 
 /** Module exterior side, m (3 × 3 m grid). */
@@ -18,10 +20,8 @@ export const MODULE_EXTERIOR_M = 3;
 export const MODULE_WALL_M = INTERIOR_MIN;
 /** Clear interior side, m: 3.00 − 2 × 0.25 = 2.50. */
 export const MODULE_INTERIOR_M = Math.round((INTERIOR_MAX - INTERIOR_MIN) * 100) / 100;
-/** Timber floor cassette, m (P2 memoriu: "casetă de pardoseală de 25 cm"). */
-export const FLOOR_CASSETTE_M = 0.25;
-/** Gap ground → underside of the floor on pads / screw piles, m. */
-export const GROUND_GAP_M = 0.15;
+/** 5.23: the vertical stack lives in annex/moduleHeight.ts (totals computed there); re-exported here. */
+export { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M };
 /** Stud spacing, cm (max). */
 export const STUD_SPACING_CM = 62.5;
 export const TIMBER_CLASS = "C24";
@@ -55,21 +55,30 @@ export const DIMENSION_ROWS: SpecRow[] = [
   },
 ];
 
-export const HEIGHT_VARIANTS: HeightVariant[] = ["standard", "low"];
+/** 5.23: low → medium → tall (one order for every screen). */
+export const HEIGHT_VARIANTS: HeightVariant[] = HEIGHT_ORDER;
 
 export const HEIGHT_ROW_TEXT: Record<HeightVariant, LocalText> = {
-  standard: { ro: "Modul standard", en: "Standard module", nl: "Standaardmodule" },
-  low: { ro: "Modul jos (acoperiș plat)", en: "Low module (flat roof)", nl: "Lage module (plat dak)" },
+  low: { ro: "Modul jos (P2)", en: "Low module (P2)", nl: "Lage module (P2)" },
+  medium: { ro: "Modul mediu (P3)", en: "Medium module (P3)", nl: "Middelhoge module (P3)" },
+  standard: { ro: "Modul înalt / standard (P3)", en: "Tall / standard module (P3)", nl: "Hoge / standaardmodule (P3)" },
 };
 
-/** "2,70 m liber · ~3,30 m total" — low says "≤ 2,50 m total". */
+/** "2,70 m liber · 3,30 m total" — low says "≤ 2,50 m total". */
 export function heightValue(v: HeightVariant, lang: keyof LocalText): string {
   const h = MODULE_HEIGHTS[v];
   const clear = { ro: "liber", en: "clear", nl: "vrij" }[lang];
   const total = { ro: "total", en: "total", nl: "totaal" }[lang];
-  const sign = v === "low" ? "≤ " : "~";
+  const sign = HEIGHT_ROUTE[v] === "P2" ? "≤ " : "";
   return `${fmtM(h.clearM, lang)} m ${clear} · ${sign}${fmtM(h.totalM, lang)} m ${total}`;
 }
+
+/** How every total is built: "0,15 sub modul + 0,25 podea + liber + 0,20 acoperiș plat". */
+export const HEIGHT_STACK_TEXT: LocalText = {
+  ro: `${fmtM(GROUND_GAP_M, "ro")} sub modul + ${fmtM(FLOOR_CASSETTE_M, "ro")} podea + înălțimea liberă + ${fmtM(FLAT_ROOF_M, "ro")} acoperiș plat`,
+  en: `${fmtM(GROUND_GAP_M, "en")} under the module + ${fmtM(FLOOR_CASSETTE_M, "en")} floor + clear height + ${fmtM(FLAT_ROOF_M, "en")} flat roof`,
+  nl: `${fmtM(GROUND_GAP_M, "nl")} onder de module + ${fmtM(FLOOR_CASSETTE_M, "nl")} vloer + vrije hoogte + ${fmtM(FLAT_ROOF_M, "nl")} plat dak`,
+};
 
 /** Structure lines (Technical → Specifications, "Structure"). */
 export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [

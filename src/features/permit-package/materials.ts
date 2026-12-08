@@ -9,6 +9,7 @@
  */
 import { FALLBACK_PRICES } from "@/features/pricing/fallback-prices";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
+import { heightSpec } from "@/features/design/annex/moduleHeight";
 import { buildUp, openings, supports } from "./drawings/geometry";
 import { MODULE_EXT_M, MODULE_INT_M } from "./projectData";
 import type { ProjectData } from "./types";
@@ -118,7 +119,7 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
 
   // ── Tâmplărie ──
   if (env.windows) out.push(fromPrice("tamplarie", "win-pvc-double", env.windows, "EN 14351-1", "Fereastră termoizolantă", "120 cm lățime, geam dublu"));
-  if (env.doors) out.push(fromPrice("tamplarie", "door-exterior-wood", env.doors, "EN 14351-1", "Ușă exterioară din lemn", `90 cm lățime, înălțime ${project.heightVariant === "low" ? "180" : "210"} cm`));
+  if (env.doors) out.push(fromPrice("tamplarie", "door-exterior-wood", env.doors, "EN 14351-1", "Ușă exterioară din lemn", `90 cm lățime, înălțime ${Math.round(heightSpec(project.heightVariant).doorM * 100)} cm`));
 
   // ── Finisaje ──
   out.push(fromPrice("finisaje", "floor-vinyl-lvt", r1(usable), "EN 14041", "Pardoseală vinilică LVT", "pe OSB"));

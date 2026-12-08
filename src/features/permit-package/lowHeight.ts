@@ -1,7 +1,7 @@
 /**
  * Low module (≤ 2,50 m total, ~1,90 m clear inside) + a use where people
  * stay (office, guest room, workshop …) → warning in the package: the clear
- * height is small, we recommend the standard module (notification, P3).
+ * height is small, we recommend the medium or tall module (notification, P3).
  * Uses that fit the low module (shed / storage, gazebo, summer kitchen,
  * terrace, hallway) get no warning. Draft rule, not a legal limit: the P2
  * route itself only caps the total height (art. 299 (2) c)).
@@ -39,12 +39,12 @@ export function lowHeightWarningRo(p: Pick<ProjectData, "lowClearanceUsesRo">): 
   const uses = p.lowClearanceUsesRo;
   if (!uses?.length) return undefined;
   const clear = roNum(heightSpec("low").clearM);
-  return `Atenție: înălțime liberă mică (${clear} m în modulul jos) pentru ${uses.join(", ")} — recomandăm modulul standard (notificare, P3).`;
+  return `Atenție: înălțime liberă mică (${clear} m în modulul jos) pentru ${uses.join(", ")} — recomandăm modulul mediu sau înalt (notificare, P3).`;
 }
 
 /** Same warning for the UI (RO / EN / NL). */
 export const LOW_HEIGHT_UI: LocalText = {
-  ro: "Înălțime liberă mică (~1,90 m) pentru o cameră folosită zilnic — recomandăm modulul standard (notificare, P3).",
-  en: "Low clear height (~1.90 m) for a room used every day — we recommend the standard module (notification, P3).",
-  nl: "Lage vrije hoogte (~1,90 m) voor een dagelijks gebruikte ruimte — we raden de standaardmodule aan (melding, P3).",
+  ro: "Înălțime liberă mică (~1,90 m) pentru o cameră folosită zilnic — recomandăm modulul mediu sau înalt (notificare, P3).",
+  en: "Low clear height (~1.90 m) for a room used every day — we recommend the medium or tall module (notification, P3).",
+  nl: "Lage vrije hoogte (~1,90 m) voor een dagelijks gebruikte ruimte — we raden de middelhoge of hoge module aan (melding, P3).",
 };

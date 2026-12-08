@@ -28,7 +28,7 @@ describe("memoriuP2", () => {
     expect(t).toMatch(/Concluzie: Se încadrează/);
   });
   it("sample (garden office, low module) carries the low-height warning", () => {
-    expect(text()).toContain("recomandăm modulul standard (notificare, P3)");
+    expect(text()).toContain("recomandăm modulul mediu sau înalt (notificare, P3)");
     expect(text({ ...SAMPLE_P2, project: { ...SAMPLE_P2.project, lowClearanceUsesRo: [] } })).not.toContain("modulul standard");
   });
   it("lists the 9 art. 299 conditions a) … i)", () => {

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   DIMENSION_ROWS, DRAFT_NOTE, FLOOR_CASSETTE_M, MODULE_EXTERIOR_M, MODULE_INTERIOR_M, MODULE_WALL_M,
-  STANDARD_ROWS, STRUCTURE_ROWS, heightValue,
+  STANDARD_ROWS, STRUCTURE_ROWS, heightValue, FLAT_ROOF_M, GROUND_GAP_M, HEIGHT_VARIANTS,
 } from "./moduleSpec";
+import { HEIGHT_ROUTE, MODULE_HEIGHTS, tallestVariant } from "../annex/moduleHeight";
 import { TIERS, tierBuildUp, totalMm } from "./tierBuildUps";
 import { WALL_M, buildUp } from "@/features/permit-package/drawings/geometry";
 import { EXT, INT, WALL_THICKNESS } from "../components/technical/drawingConstants";
@@ -34,7 +35,25 @@ describe("5.18 module spec — one source of truth", () => {
 
   it("shows heights per variant", () => {
     expect(heightValue("low", "ro")).toBe("1,90 m liber · ≤ 2,50 m total");
-    expect(heightValue("standard", "en")).toMatch(/^2\.70 m clear · ~\d\.\d\d m total$/);
+    expect(heightValue("medium", "ro")).toBe("2,40 m liber · 3,00 m total");
+    expect(heightValue("standard", "en")).toBe("2.70 m clear · 3.30 m total");
+    expect(HEIGHT_VARIANTS).toEqual(["low", "medium", "standard"]);
+  });
+
+  it("5.23: three heights computed from one vertical stack (0.15 + 0.25 + clear + 0.20)", () => {
+    expect(GROUND_GAP_M + FLOOR_CASSETTE_M + FLAT_ROOF_M).toBeCloseTo(0.6);
+    expect(MODULE_HEIGHTS.low).toMatchObject({ clearM: 1.9, totalM: 2.5 });
+    expect(MODULE_HEIGHTS.medium).toMatchObject({ clearM: 2.4, totalM: 3 });
+    expect(MODULE_HEIGHTS.standard).toMatchObject({ clearM: 2.7, totalM: 3.3 });
+    for (const v of HEIGHT_VARIANTS) {
+      const b = buildUp({ heightVariant: v, foundation: "pads" });
+      expect(b.total).toBe(MODULE_HEIGHTS[v].totalM);
+      expect(b.roof).toBe(FLAT_ROOF_M);
+    }
+    expect(HEIGHT_ROUTE).toEqual({ low: "P2", medium: "P3", standard: "P3" });
+    expect(tallestVariant(["low", "medium"])).toBe("medium");
+    expect(tallestVariant(["low", undefined])).toBe("standard");
+    expect(tallestVariant(["low", "low"])).toBe("low");
   });
 
   it("has five R7 tiers with wall/floor/roof layers named in RO/EN/NL", () => {

@@ -75,9 +75,9 @@ export const ANNEX_TYPES: AnnexType[] = [
     kind: "garden-office", roomType: "garden-office", status: "active", tier: "T3–T4", lowModuleOk: false,
     label: { ro: "Birou de grădină", en: "Garden office", nl: "Tuinkantoor" },
     note: {
-      ro: "Pentru lucru zilnic recomandăm modulul standard (înălțime confortabilă).",
-      en: "For daily work we recommend the standard module (comfortable height).",
-      nl: "Voor dagelijks werk raden we de standaardmodule aan (comfortabele hoogte).",
+      ro: "Pentru lucru zilnic recomandăm modulul mediu sau înalt (înălțime confortabilă).",
+      en: "For daily work we recommend the medium or tall module (comfortable height).",
+      nl: "Voor dagelijks werk raden we de middelhoge of hoge module aan (comfortabele hoogte).",
     },
   },
   // Coming soon (stubs). The terrace/pergola and "other" rows exist only for the permit question.

@@ -11,7 +11,7 @@ import type { ModuleConfig } from "../../store";
 import { uiLocale } from "../../rules/uiText";
 import type { LocalText } from "../../rules/types";
 import {
-  DIMENSION_ROWS, DRAFT_NOTE, HEIGHT_ROW_TEXT, HEIGHT_VARIANTS, STANDARD_ROWS, STRUCTURE_ROWS, heightValue,
+  DIMENSION_ROWS, DRAFT_NOTE, HEIGHT_ROW_TEXT, HEIGHT_STACK_TEXT, HEIGHT_VARIANTS, STANDARD_ROWS, STRUCTURE_ROWS, heightValue,
 } from "../../specs/moduleSpec";
 import { TIERS, tierBuildUp, totalMm, type Layer, type TierId } from "../../specs/tierBuildUps";
 
@@ -116,6 +116,7 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
             strong={v === variant}
           />
         ))}
+        <div className="text-[10px] text-gray-500" data-testid="height-stack">{HEIGHT_STACK_TEXT[lang]}</div>
       </Box>
 
       <Box title={UI.structure[lang]}>

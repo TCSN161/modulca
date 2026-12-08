@@ -6,6 +6,8 @@
  * Draft, not reviewed by an architect.
  */
 import { checkArt299, eligibility, ELIGIBILITY_RO, roNum, type CheckStatus } from "./conformity";
+import { HEIGHT_ROUTE } from "@/features/design/annex/moduleHeight";
+import { buildUp } from "./drawings/geometry";
 import { lowHeightWarningRo } from "./lowHeight";
 import { roDate } from "./projectData";
 import { FIRM, PHASE_RO } from "./titleBlock";
@@ -35,6 +37,15 @@ const FOUNDATION_TEXT: Record<PackageInputs["project"]["foundation"], string> = 
     "Modulul se reazemă pe un radier din beton armat de 15 cm pe pat de pietriș. ATENȚIE: această variantă are fundație și nu se încadrează la art. 299 alin. (2) lit. c); lucrarea se face pe bază de notificare (P3) sau autorizație de construire (P4).",
 };
 
+/** 5.23: how the total height is made (one stack, moduleHeight.ts) + the route of the chosen height. */
+export function heightStackRo(project: PackageInputs["project"]): string {
+  const b = buildUp(project);
+  const route = HEIGHT_ROUTE[project.heightVariant] === "P2"
+    ? "Varianta de modul jos este singura care poate intra la art. 299 alin. (2) lit. c)."
+    : "Varianta aleasă (mediu sau înalt) depășește 2,50 m: lucrarea se face pe bază de notificare (P3) sau autorizație de construire.";
+  return `Înălțimea totală rezultă din: ${roNum(b.groundGap)} m spațiu sub modul + ${roNum(b.floor)} m casetă de pardoseală + ${roNum(b.clear)} m înălțime liberă + ${roNum(b.roof)} m acoperiș plat = ${roNum(b.total)} m. ${route}`;
+}
+
 export function memoriuP2(inp: PackageInputs): TextSection[] {
   const { client, site, project } = inp;
   const items = checkArt299(inp);
@@ -61,6 +72,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       paragraphs: [
         `Se propune amplasarea unei anexe gospodărești cu funcțiunea de ${project.useRo}, alcătuită din ${modules} din lemn, cu dimensiunile exterioare în plan de ${dims}, regim de înălțime parter, cu acoperiș plat.`,
         `Suprafața construită este de ${roNum(project.builtAreaM2)} m², iar suprafața utilă de ${roNum(project.usableAreaM2)} m². Înălțimea maximă, măsurată de la teren, este de ${roNum(project.totalHeightM)} m; înălțimea liberă interioară este de ${roNum(project.clearHeightM)} m.`,
+        heightStackRo(project),
         ...(lowWarning ? [lowWarning] : []),
         `Anexa se amplasează pe aceeași parcelă cu locuința unifamilială existentă${site.distanceToHouseM !== undefined ? `, la ${roNum(site.distanceToHouseM)} m de aceasta` : ""}${site.distanceToBoundaryM !== undefined ? ` și la cel puțin ${roNum(site.distanceToBoundaryM)} m de limitele de proprietate` : ""}. Distanțele față de vecini respectă Codul civil (art. 612 și următoarele) și regulamentul local de urbanism.`,
       ],

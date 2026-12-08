@@ -859,7 +859,8 @@
     "areaFromDesign": "From your design: {area} m²",
     "heightFromDesign": "From your design: {variant} module, ~{height} m total height",
     "variant": {
-      "standard": "standard",
+      "standard": "tall / standard",
+      "medium": "medium",
       "low": "low (≤ 2.5 m)"
     },
     "missing": "Still to answer: {fields}",

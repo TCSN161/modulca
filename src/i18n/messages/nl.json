@@ -859,7 +859,8 @@
     "areaFromDesign": "Uit uw ontwerp: {area} m²",
     "heightFromDesign": "Uit uw ontwerp: {variant} module, ~{height} m totale hoogte",
     "variant": {
-      "standard": "standaard",
+      "standard": "hoge / standaard",
+      "medium": "middelhoge",
       "low": "lage (≤ 2,5 m)"
     },
     "missing": "Nog te beantwoorden: {fields}",
