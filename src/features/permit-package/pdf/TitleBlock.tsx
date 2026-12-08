@@ -39,13 +39,17 @@ export function TitleBlock({ f }: { f: TitleBlockFields }) {
         <View style={{ width: 125 * MM, borderRightWidth: B, borderColor: INK }}>
           <View style={{ flexDirection: "row", borderBottomWidth: 0.4, borderColor: INK }}>
             {["Specificație", "Nume", "Nr. TNA", "Semnătura"].map((h, i) => (
-              <Text key={h} style={{ width: sigCols[i] * MM, fontSize: 5.5, color: MUTED, paddingHorizontal: 1.5 * MM, paddingVertical: 0.6 * MM, borderRightWidth: i < 3 ? 0.4 : 0, borderColor: INK }}>{h}</Text>
+              <View key={h} style={{ width: sigCols[i] * MM, paddingHorizontal: 1.5 * MM, paddingVertical: 0.6 * MM, borderRightWidth: i < 3 ? 0.4 : 0, borderColor: INK }}>
+                <Text style={{ fontSize: 5.5, color: MUTED }}>{h}</Text>
+              </View>
             ))}
           </View>
           {f.signatures.map((r) => (
             <View key={r.role} style={{ flexDirection: "row", borderBottomWidth: 0.4, borderColor: INK, height: 4.6 * MM }}>
               {[r.role, r.name, r.tna, ""].map((v, i) => (
-                <Text key={i} style={{ width: sigCols[i] * MM, fontSize: 6.5, paddingHorizontal: 1.5 * MM, paddingTop: 0.8 * MM, borderRightWidth: i < 3 ? 0.4 : 0, borderColor: INK }}>{v || " "}</Text>
+                <View key={i} style={{ width: sigCols[i] * MM, paddingHorizontal: 1.5 * MM, paddingTop: 0.8 * MM, borderRightWidth: i < 3 ? 0.4 : 0, borderColor: INK }}>
+                  <Text style={{ fontSize: 6.5 }}>{v || " "}</Text>
+                </View>
               ))}
             </View>
           ))}
