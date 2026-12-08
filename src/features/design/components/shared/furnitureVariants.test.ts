@@ -22,8 +22,8 @@ describe("3.12 furniture variant registry", () => {
     }
   });
 
-  it("stage A batch: beds 80/90/140/160, tables for 2/4/6, chair + stool, 3 nightstands", () => {
-    expect(FURNITURE_VARIANTS.bed.map((v) => v.w)).toEqual([0.8, 0.9, 1.4, 1.6]);
+  it("stage A batch: beds 80/90/120/140/160, tables for 2/4/6, chair + stool, 3 nightstands", () => {
+    expect(FURNITURE_VARIANTS.bed.map((v) => v.w)).toEqual([0.8, 0.9, 1.2, 1.4, 1.6]);
     expect(FURNITURE_VARIANTS["dining-table"].map((v) => v.id)).toEqual(["table-2-80", "table-4-120", "table-6-180"]);
     expect(FURNITURE_VARIANTS.nightstand).toHaveLength(3);
     expect(variantsForLabel("Chair")[0].id).toBe("chair-back-41");
@@ -36,6 +36,7 @@ describe("3.12 furniture variant registry", () => {
     localStorage.removeItem("mca-real3d");
     expect(realGlbPath("Double Bed", 1.4, 2.0)).toBe("/models/real/bed-double-140.glb");
     expect(realGlbPath("Double Bed", 1.6, 2.0)).toBe("/models/real/bed-double-160.glb");
+    expect(realGlbPath("Double Bed", 1.2, 2.0)).toBe("/models/real/bed-double-120.glb"); // 5.10b
     expect(realGlbPath("Single Bed", 0.9, 2.0)).toBe("/models/real/bed-single-90.glb");
     expect(realGlbPath("Dining Table", 1.8, 0.9)).toBe("/models/real/table-6-180.glb");
     expect(realGlbPath("Double Bed")).toBe("/models/real/bed-double-140.glb");

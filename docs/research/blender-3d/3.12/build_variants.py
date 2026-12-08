@@ -125,6 +125,7 @@ def stool(piece, w=0.35, h=0.70):
 PIECES = {
     "bed-single-80": lambda: bed_w(0.80, "bed-single-80", head=0.85),
     "bed-single-90": lambda: bed_w(0.90, "bed-single-90", head=0.85),
+    "bed-double-120": lambda: bed_w(1.20, "bed-double-120"),  # 5.10b: compact double for 250 cm rooms
     "bed-double-160": lambda: bed_w(1.60, "bed-double-160"),
     "nightstand-40": lambda: nightstand_w(0.40, 0.35, 0.45, "nightstand-40"),
     "nightstand-55": lambda: nightstand_w(0.55, 0.40, 0.55, "nightstand-55"),

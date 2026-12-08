@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`48 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`49 presets (25 rooms incl. rest-120 5.10b + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "bathroom/accessible": [],
   "bathroom/dressing": [
@@ -32,6 +32,9 @@ exports[`48 presets (24 rooms + 11 annex 5.12 + 8 small-space 5.16 + 5 module re
   ],
   "bedroom/rest": [
     "GEN-04 warn [bed] bed within 120 cm straight in from the door on side 2",
+    "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
+  ],
+  "bedroom/rest-120": [
     "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 1",
   ],
   "bedroom/social": [],

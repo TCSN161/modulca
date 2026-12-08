@@ -112,6 +112,7 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
   bed: [
     v("bed-single-80", "bed", "Pat single 80×200", "Single bed 80×200", "Eenpersoonsbed 80×200", 0.8, 2.0, 0.85),
     v("bed-single-90", "bed", "Pat single 90×200", "Single bed 90×200", "Eenpersoonsbed 90×200", 0.9, 2.0, 0.85),
+    v("bed-double-120", "bed", "Pat dublu mic 120×200", "Small double bed 120×200", "Klein tweepersoonsbed 120×200", 1.2, 2.0, 0.95), // 5.10b
     v("bed-double-140", "bed", "Pat dublu 140×200", "Double bed 140×200", "Tweepersoonsbed 140×200", 1.4, 2.0, 0.95),
     v("bed-double-160", "bed", "Pat dublu 160×200", "Double bed 160×200", "Tweepersoonsbed 160×200", 1.6, 2.0, 0.95),
   ],

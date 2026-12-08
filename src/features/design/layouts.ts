@@ -123,6 +123,20 @@ const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
         ],
       },
       {
+        // 5.10b (Costin, 8 Dec): the 140 bed of "rest" keeps its GEN-04 warn (110 cm door
+        // corridor); this variant swaps in a 120 bed so the corridor clears 120.
+        id: "rest-120",
+        label: "Rest Compact",
+        description: "Small double bed 120, nightstand & wardrobe",
+        tier: "free",
+        needsSolidWall: ["east", "south"],
+        furniture: [
+          { id: "bed", label: "Double Bed", x: 0.25, z: 0.25, width: 2.0, depth: 1.2, height: 0.5, color: "#8B7355", facing: "east" },
+          { id: "nightstand-l", label: "Nightstand", x: 0.25, z: 1.45, width: 0.45, depth: 0.4, height: 0.5, color: "#8B7355" },
+          { id: "wardrobe", label: "Wardrobe", x: 1.95, z: 2.25, width: 0.8, depth: 0.5, height: 2.2, color: "#A0926B", facing: "north" },
+        ],
+      },
+      {
         id: "workspace",
         label: "Workspace",
         description: "Single bed, desk & bookshelf",
