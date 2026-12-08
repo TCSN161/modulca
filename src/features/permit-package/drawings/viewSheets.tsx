@@ -82,7 +82,7 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       <text x={AREA.x + 2} y={AREA.y + 188} fontSize={FS.small} fontWeight="bold">
         {`Înălțimea maximă de la teren: ${roNum(bu.total)} m · înălțime liberă: ${roNum(bu.clear)} m · ±0,00 = cota pardoselii finite`}
       </text>
-      <text x={AREA.x + 2} y={AREA.y + 192} fontSize={FS.small}>Cote în cm. Straturile sunt orientative (R7), de confirmat de proiectant.</text>
+      <text x={AREA.x + 2} y={AREA.y + 192} fontSize={FS.small}>Cote în cm. Straturile sunt orientative (după documentația furnizorilor), de confirmat de proiectant.</text>
     </g>
   );
 }

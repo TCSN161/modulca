@@ -1,7 +1,7 @@
 /**
  * Pure geometry for the P2 drawing set: scale, vertical build-up, supports
  * per foundation variant, openings per façade. Metres unless noted.
- * Draft values (R7 §5, moduleHeight.ts), not checked by an engineer.
+ * Draft values (R10 §2, moduleHeight.ts), not checked by an engineer.
  */
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
