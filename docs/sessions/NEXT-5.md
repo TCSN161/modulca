@@ -1,5 +1,28 @@
 # NEXT-5 — proposed next Chat 5 Design + Drawings session
 
+# 5.21 — A2 rooms: walls that make sense, door side, rooms of 2+ modules (written by 5.21, 2026-12-08)
+
+**Done** (master). Costin confirmed the point-4 UI on 8 Dec ("Da, așa"). MAIN told before `store.ts` / `moduleDefaults.ts` were touched.
+
+- **Defaults per house** (`houseWalls.ts`, used by `computeWallConfigs(row, col, Map<key,type>)`, `landSync`, and the store load): rooms = neighbours of the same kind joined open (living, kitchen + living, office, hallway, annex types; never bedroom / bathroom / storage); different rooms = partition (`solid`, or `door` set on BOTH modules); interior doors toward circulation (hallway > living > kitchen > office > bedroom > storage; bathroom → hallway > living > bedroom > office, never the kitchen), kept only if both rooms still furnish clean (checker, any preset / turn; hallway always takes it); rooms without an interior door get the exterior door, access side first (south: the land has no access side yet). Bathroom closed + **new `WallType` "window-high"** (60 × 40, sill 170; 3D `components/shared/highWindow3d.ts` in module3d + WallBuilder, plans / section / walkthrough, +€350, letters RO Fs / EN HW / NL HR). Living / office / bedroom / kitchen windows on free exterior walls, bedroom / kitchen / living keep ≥ 1 solid (Costin (a); living added for the TV / sofa wall), chosen with the checker.
+- **Saved designs** (`defaultLayout.ts upgradeAutomaticWalls`, on load): walls still equal to the pre-A2 automatic ones (`legacyWallConfigs`) or all solid / shared are moved to the A2 defaults; untouched layouts (first preset, 0°, no moves) get the best preset + turn. User-chosen walls / layouts are kept. **The demo house (12 modules) comes out with 0 findings in every room**, bedroom 1 first (test + `docs/research/rules/A2-demo-bedroom-clean-ro.jpg`).
+- **Door side (b)**: `bestLayout` / `bestRotation` (`rules/suggestRotation.ts`); new modules and migrated ones get the best preset + turn; the Layouts picker turns a preset to the module's door when picked, shows the solid-wall note only when the preset is not clean at its best turn, and "Does not fit this module's doors" when no turn works. New hallway preset **Passage** (doors on 3 sides, coat hooks + shoe cabinet in a corner).
+- **Rooms of 2+ modules (c)**: no new field; `rooms.ts` (groups = open walls on both sides, `withInteriorWall`, `joinModules`, `separateModules`), store actions `setInteriorWall` / `joinModules` / `separateModules`. Checker: `rules/houseRoom.ts` builds ONE `RoomInput` (union of interiors + the 50 cm wall gap, outline traced, openings of every outer side, items of every module, others' ids `row,col:id`); the Layout check panel gets `house` and shows "cameră din N module". Defaults furnish a joined room as one (`fitRoomLayouts`). Tests: 2 side by side, L of 3, 2 × 2, join / separate.
+- **Configure UI** (All Modules, `RoomControls.tsx`): click the line between two modules → "Aceeași cameră (deschis)" / "Perete cu ușă" / "Perete plin" (both modules); Shift + click → "Unește în cameră" / "Separă" (separate = first wall gets a door); a joined room shows one name + "cameră · N module". Interior walls in the sidebar / single-module plan are also set on both modules; interior cycle = same room → door → solid (no more one-sided "none").
+- **(c) "Make this wall solid"**: button under GEN-07 / GEN-13 rows (one-module rooms), warn only, never automatic.
+- **Speed**: GEN-05 no longer rebuilds the room outline per grid cell (rectangles = bounds check): 12 → 4 ms per check; house defaults memoised (2-module house ~0.4 s cold in vitest).
+- **Screenshots** (local, demo data, RO): `A2-demo-bedroom-clean-ro.jpg`, `A2-kitchen-living-2-module-room-ro.jpg`, `A2-wall-between-menu-ro.jpg`, `A2-two-bedrooms-joined-ro.jpg`, `A2-two-bedrooms-room-check-ro.jpg` (a joined room shows the real 50 cm joint path problem).
+- **Gates**: tsc 0, `npm run test:run` 1267+ green (snapshot: bathroom presets lose 6 window findings with the high window, + `hallway/passage` clean).
+
+## Not done / not verified (A2)
+
+- Not checked on prod (the migration runs on Costin's saved demo on next load: walls still automatic → A2). Elevation drawing still shows only a normal south window; Inspector / Scene3D window counts ignore `window-high`.
+- Checker room type of a mixed room (kitchen + living) = the active module's type, so kitchen rules run only from the kitchen tab.
+- The Layouts picker scores presets on the module alone, not on the joined room; "make this wall solid" is offered only for one-module rooms.
+- Wall thickness of partitions = 25 cm per module (2 × 25 between rooms), as before; Costin's ArchiCAD build-ups not applied.
+- Access side from the land (street side) not modelled → south. `wizard/generator.ts` keeps its own pre-A2 wall copy (only the price key added).
+- Next: presets spanning 2 modules (R8 P7–P10, garage GAR-01/02) on top of this; garage stub → active type.
+
 # 5.17 — "Vreau o anexă" entry (written by 5.17, 2026-12-07)
 
 **Done** (branch `claude/annex-entry-517-7361eb`, PR to master). W50 goal 1 / test-2 finding: an annex < 20 m² starts without painting modules on the map.
