@@ -1,0 +1,55 @@
+# Sistemul modulului: decizii (Costin, 8–9 dec 2026)
+
+**Scris de**: 1.07 MAIN · **Legat de**: [[2026-12-09-R10-real-build-ups-suppliers]] (straturi) · [[MCA-DOC-NIVELURI-AUTORIZARE-ANEXA-2026-12-07]] · [[MCA-DOC-MVP-PACHET-ANEXA-2026-12-07]]
+Sursa pentru toate sesiunile care desenează, calculează sau descriu modulul. Ce nu e aici rămâne la ce e în cod.
+
+## 1. Geometrie
+
+| Ce | Decizie | Stare |
+|---|---|---|
+| Exterior | 3,00 × 3,00 m | ✅ |
+| Perete MVP | **25 cm asimetric**: ≈ 5 cm spre interior, cadru 10 cm, ≈ 10 cm spre exterior → interior **2,50 m** | ✅ |
+| Perete premium | 30 cm simetric (10 + 10 + 10), mai multă izolație → interior 2,40 m | după MVP |
+| Cadru | 2,60 m între stâlpi; stâlpi de colț 10 × 10; laturi 10 × 5 lipite de stâlpi; șipci 5 × 2,5 pe ambele fețe | ✅ |
+| Între module | două cadre alăturate (fiecare modul stă singur) | ✅ |
+| Modul jos | **același sistem**, stâlpi și cadre mai scurte | ✅ |
+
+## 2. Înălțimi
+
+| Variantă | Total | Liber interior | Rol |
+|---|---|---|---|
+| **Jos** | ≤ 2,50 m | ≈ 1,90 m | traseul fără formalități (P2): magazie, foișor, saună mică, depozitare |
+| **Standard** | 3,30 m | ≈ 2,70 m | confort; notificare (P3) / autorizație |
+| 3,00 m (posibil) | 3,00 m | ≈ 2,40 m | **nu în MVP**; păstrat ca opțiune pentru transport (înălțimea totală pe trailer, limita rutieră de 4,0 m ❓) și pentru rulote |
+
+Înălțimea standard de 3,30 m = 0,15 sub modul + 0,25 podea + 2,70 liber + 0,20 acoperiș plat (R10 §2).
+
+## 3. Acoperiș
+
+| Tip | Când |
+|---|---|
+| **Plat / terasă (EPDM)** — modul jos **și** standard | **MVP** ✅ |
+| Într-o apă | după MVP, la alegere (nu încape în 3,30 m: R10 §7 → standard cu pantă = altă înălțime sau tavan înclinat) |
+| În 2 sau 4 ape, legat peste module alăturate | la final (complicat la multe module) |
+| „Fluture” (inversat, apa se strânge la mijloc și iese printr-o țeavă prin perete; văzut de Costin în Japonia) | alternativă ulterioară; MAIN caută exemple, altfel îi amintește lui Costin să trimită video-ul |
+
+## 4. Pereți: familii și variante (de detaliat cu Costin)
+
+Peretele are **tot ce îi trebuie în el**: golul dintre montanți ține termoizolația și instalațiile (cabluri, doze, prize montate din fabrică).
+
+| Familie | Variante |
+|---|---|
+| **1. Plin / deschis** | (a) perete plin cu structură; (b) **fără cadru** (latură deschisă spre modulul vecin) |
+| **2. Cu fereastră** | cât tot cadrul (perete de sticlă) · fereastră pe mijloc · fereastră mică sus (baie) · altele |
+| **3. Cu ușă** (propunere MAIN; de confirmat) | ușă simplă · ușă + fereastră laterală · ușă glisantă / dublă |
+
+**Regula de aliniere**: toate golurile (ferestre, uși) se aliniază la **șipcile orizontale și verticale** de pe panourile de structură (grila de șipci lipite pe cadre). Pasul grilei: ❓ de dat de Costin (montanți 62,5 cm; pasul șipcilor orizontale?).
+
+## 5. Straturi
+
+Se adoptă **R10** („ca la carte”, după documentația furnizorilor) pentru MVP: perete 25 cm (gips-fibră 12,5 · șipci 25 · membrană de vapori variabilă · OSB 12 · cadru 100 + vată · fibră de lemn ≈ 55 · membrană UV · șipci 25 ventilat · lambriu 20), casetă de podea 25 cm, terasă EPDM. **Orientativ, de confirmat de inginerul partener** (R10 §10, 10 întrebări). Anexele < 50 m² sunt scutite de cerințele minime Mc 001 (Legea 372/2005 art. 8) → fără „nZEB” în texte.
+
+## 6. Pentru mai târziu
+
+- Rulote / remorci (randări în privat `06-archicad/2026-12-08-randari-rulota/`): întâi „vehicul sau construcție?”.
+- Modul jos cu 2,5 m la cornișă + acoperiș în pantă (întrebarea „unde se măsoară 2,5 m” la art. 299).
