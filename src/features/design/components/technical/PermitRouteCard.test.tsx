@@ -27,7 +27,7 @@ function renderCard(inputs: Partial<RouteInputs> = answers, onChange: (n: Partia
 describe("5.12 designAnnexDefaults", () => {
   it("annex-only design → annex, its type and the module height", () => {
     expect(designAnnexDefaults([mod("workshop", "low")])).toEqual({ kind: "annex", annexType: "shed-workshop", annexHeightM: 2.5, variant: "low" });
-    expect(designAnnexDefaults([mod("sauna")])).toMatchObject({ annexType: "sauna", annexHeightM: 3.0, variant: "standard" });
+    expect(designAnnexDefaults([mod("sauna")])).toMatchObject({ annexType: "sauna", annexHeightM: 3.3, variant: "standard" });
     expect(designAnnexDefaults([mod("sauna"), mod("gazebo")]).annexType).toBeUndefined();
   });
   it("a house design or an empty one gives nothing", () => {
@@ -45,7 +45,7 @@ describe("5.12 PermitRouteCard with an annex design", () => {
     expect(screen.getByTestId("permit-route-card").textContent).toContain("art. 299 alin. (2) lit. c)");
   });
 
-  it("standard module (~3.0 m) → notification + note pointing to the low module", () => {
+  it("standard module (3.30 m) → notification + note pointing to the low module", () => {
     useDesignStore.setState({ modules: [mod("workshop")] });
     renderCard();
     expect(screen.getByTestId("permit-route").textContent).toContain("Notificare");

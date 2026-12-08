@@ -37,7 +37,7 @@ type BoolKey = "basement" | "protectedZone" | "metropolitanZone" | "annexLightwe
 /**
  * 5.12: what the design already says about an annex project. A design made
  * only of annex room types → kind "annex"; one annex function → its type;
- * all modules low → 2.5 m, else the standard ~3.0 m (moduleHeight.ts).
+ * all modules low → 2.5 m, else the standard 3.30 m (moduleHeight.ts).
  */
 export function designAnnexDefaults(modules: { moduleType: string; heightVariant?: "standard" | "low" }[]): {
   kind?: "annex"; annexType?: AnnexKind; annexHeightM?: number; variant?: "standard" | "low";

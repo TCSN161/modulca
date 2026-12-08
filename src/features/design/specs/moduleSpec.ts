@@ -62,7 +62,7 @@ export const HEIGHT_ROW_TEXT: Record<HeightVariant, LocalText> = {
   low: { ro: "Modul jos (acoperiș plat)", en: "Low module (flat roof)", nl: "Lage module (plat dak)" },
 };
 
-/** "2,70 m liber · ~3,00 m total" — low says "≤ 2,50 m total". */
+/** "2,70 m liber · ~3,30 m total" — low says "≤ 2,50 m total". */
 export function heightValue(v: HeightVariant, lang: keyof LocalText): string {
   const h = MODULE_HEIGHTS[v];
   const clear = { ro: "liber", en: "clear", nl: "vrij" }[lang];

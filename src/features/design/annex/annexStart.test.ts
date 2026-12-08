@@ -80,7 +80,7 @@ describe("5.17 'Vreau o anexă' entry", () => {
     const { modules } = useDesignStore.getState();
     expect(modules).toHaveLength(1);
     expect(modules[0].heightVariant).toBeUndefined();
-    expect(designAnnexDefaults(modules)).toMatchObject({ kind: "annex", annexType: "garden-office", annexHeightM: 3 });
+    expect(designAnnexDefaults(modules)).toMatchObject({ kind: "annex", annexType: "garden-office", annexHeightM: 3.3 });
     expect(placedModuleCount()).toBe(1);
   });
 

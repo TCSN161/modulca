@@ -224,7 +224,7 @@ describe("5.12 annex route: type, attached / detached, F2, N2, commercial (R3 §
     expect(n1.reasons).toEqual(["annexMetropolitan"]);
   });
 
-  it("standard module (~3.0 m) misses F1 → notification + 'use the low module' note; low module (2.5 m) → none", () => {
+  it("standard module (3.30 m) misses F1 → notification + 'use the low module' note; low module (2.5 m) → none", () => {
     const std = annex({ annexHeightM: 3.0 });
     expect(std.route).toBe("notification");
     expect(std.notes).toContain("lowModuleHeight");
