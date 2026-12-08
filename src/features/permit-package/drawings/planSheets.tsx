@@ -6,6 +6,7 @@
 import CombinedFloorPlanDrawing from "@/features/design/components/technical/drawings/CombinedFloorPlanDrawing";
 import type { ModuleConfig } from "@/features/design/store";
 import { roNum } from "../conformity";
+import { lowHeightWarningRo } from "../lowHeight";
 import { MODULE_EXT_M } from "../projectData";
 import type { ProjectData } from "../types";
 import { gridBox, paper, supports } from "./geometry";
@@ -34,6 +35,9 @@ function Notes({ x, y, lines }: { x: number; y: number; lines: string[] }) {
   );
 }
 
+/** Break a long note at " — " so it fits the left column of the sheet. */
+const splitNote = (t: string) => t.split(" — ").map((p, i, a) => (i < a.length - 1 ? `${p} —` : p));
+
 /** A-01: the app's combined plan, scaled so 1 m = 1000/denom mm on paper. */
 export function PlanSheet({ modules, project, denom }: SheetProps) {
   const b = gridBox(modules);
@@ -60,6 +64,7 @@ export function PlanSheet({ modules, project, denom }: SheetProps) {
         `Suprafață utilă: ${roNum(project.usableAreaM2)} m²`,
         `Funcțiune: ${project.useRo}`,
         "Cote în cm; mobilierul este orientativ.",
+        ...(lowHeightWarningRo(project) ? ["", ...splitNote(lowHeightWarningRo(project)!)] : []),
       ]} />
     </g>
   );

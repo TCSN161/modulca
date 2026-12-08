@@ -3,6 +3,7 @@ import type { ModuleConfig } from "@/features/design/store";
 import { documentsFor, foundationFits, signersFor, PACKAGE_DOCUMENTS } from "./documents";
 import { checkArt299, eligibility } from "./conformity";
 import { buildProjectData, roDate, sheetsFor } from "./projectData";
+import { livedInOnLow, lowHeightWarningRo, LOW_HEIGHT_UI } from "./lowHeight";
 import type { SiteData } from "./types";
 
 const mod = (over: Partial<ModuleConfig> = {}) =>
@@ -61,6 +62,19 @@ describe("buildProjectData", () => {
     expect(roDate("2026-12-08")).toBe("08.12.2026");
     expect(sheetsFor("P2", 25).map((s) => s.number)).toEqual(["A-01", "A-02", "A-03", "A-04", "A-05", "A-06"]);
     expect(sheetsFor("P2", 25)[0].scale).toBe("1:25");
+  });
+});
+
+describe("low module + lived-in use warning", () => {
+  it("garden office on the low module warns; standard module or a shed does not", () => {
+    expect(livedInOnLow([mod()])).toEqual(["birou de grădină"]);
+    expect(lowHeightWarningRo(buildProjectData([mod()], { projectNo: "x", projectTitle: "y" })))
+      .toBe("Atenție: înălțime liberă mică (1,90 m în modulul jos) pentru birou de grădină — recomandăm modulul standard (notificare, P3).");
+    expect(livedInOnLow([mod({ heightVariant: "standard" })])).toEqual([]);
+    expect(livedInOnLow([mod({ moduleType: "gazebo" }), mod({ moduleType: "storage" })])).toEqual([]);
+    expect(livedInOnLow([mod({ moduleType: "bedroom" }), mod({ moduleType: "workshop" })])).toEqual(["cameră de oaspeți / dormitor", "atelier"]);
+    expect(lowHeightWarningRo({ lowClearanceUsesRo: [] })).toBeUndefined();
+    expect(LOW_HEIGHT_UI.en && LOW_HEIGHT_UI.nl && LOW_HEIGHT_UI.ro).toBeTruthy();
   });
 });
 

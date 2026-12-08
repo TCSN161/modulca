@@ -5,6 +5,7 @@
 import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
 import { heightSpec, type HeightVariant } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
+import { livedInOnLow } from "./lowHeight";
 import type { FoundationVariant, PackageLevel, ProjectData, SheetInfo } from "./types";
 
 /** Module footprint: 3 × 3 m exterior, 0.25 m walls → 2.5 × 2.5 m inside (CLAUDE.md). */
@@ -51,6 +52,7 @@ export function buildProjectData(modules: ModuleConfig[], o: ProjectDataOptions)
     usableAreaM2: modules.length * MODULE_INT_M * MODULE_INT_M,
     totalHeightM: h.totalM,
     clearHeightM: h.clearM,
+    lowClearanceUsesRo: livedInOnLow(modules),
     structure: "timber",
     roof: "flat",
     claddingRo: o.claddingRo ?? "lambriu exterior din lemn tratat",

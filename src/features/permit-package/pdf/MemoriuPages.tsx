@@ -7,7 +7,7 @@ import { checkArt299, eligibility, ELIGIBILITY_RO, roNum } from "../conformity";
 import { memoriuP2, STATUS_RO, type TextSection } from "../memoriu";
 import type { PackageInputs } from "../types";
 import { DRAFT_RED, INK, MM, MUTED, s } from "./theme";
-import { WrittenPage } from "./WrittenPages";
+import { LowHeightWarning, WrittenPage } from "./WrittenPages";
 
 export function Sections({ sections }: { sections: TextSection[] }) {
   return (
@@ -72,6 +72,7 @@ export function FisaPage({ inp }: { inp: PackageInputs }) {
       <Text style={[s.p, { marginTop: 8, fontWeight: 700, color: STATUS_COLOR[verdict === "eligible" ? "ok" : verdict === "conditional" ? "check" : "fail"] }]}>
         {`Rezultat: ${ELIGIBILITY_RO[verdict]}`}
       </Text>
+      <LowHeightWarning inp={inp} />
       <Text style={s.h2}>Declarația beneficiarului</Text>
       <Text style={s.p}>
         {`Subsemnatul(a) ${client.fullName}, în calitate de beneficiar, declar pe propria răspundere că datele de mai sus sunt reale, că am verificat pe teren fiecare condiție bifată și că anexa se execută conform documentației. Am luat la cunoștință că, dacă oricare condiție nu este îndeplinită, lucrarea necesită notificare sau autorizație de construire și că răspund de respectarea condițiilor în solidar cu proiectanții și executanții (art. 299 alin. 4). Recepția la terminarea lucrărilor este obligatorie (art. 299 alin. 5).`}
