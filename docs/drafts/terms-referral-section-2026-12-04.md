@@ -1,6 +1,6 @@
 # Ciornă: secțiunea „Program de recomandări” pentru `/terms`
 
-> **Ciornă, de aprobat de Costin; nu e aviz juridic.** Nu este publicată; pagina `/terms` nu a fost modificată.
+> **✅ Aprobată de Costin pe 8 dec 2026** (decizii la final, §„Decis”). Nu e aviz juridic. Se publică pe `/terms` miercuri 9 dec, odată cu Confidențialitatea.
 > Surse: `docs/research/2026-12-03-referral-downgrade-spec.md` §3 și §8, textele `referral.rules.*`, codul din `src/features/referral/`.
 > Numerele sunt cele din `REFERRAL` (`src/features/referral/rules.ts`): 30 zile de probă, 30 zile pentru activare, 7 și 14 zile de verificare, 6 luni pe an, 10 invitații în așteptare, cont mai nou de 7 zile.
 > Punctele marcate **[nou]** nu vin din specificație; sunt propuneri de clauze și pot fi scoase.
@@ -16,7 +16,7 @@
 
 **Ce primești tu.**
 - **O lună Premium** când prietenul își salvează primul proiect cu cel puțin un modul în 30 de zile de la înscriere. Se acordă numai dacă ești pe planul Explorer, după o verificare de 7 zile.
-- **Încă o lună** când prietenul plătește prima factură și trec 14 zile fără rambursare. Dacă ai deja un plan plătit, primești credit în cont egal cu o lună Premium, nu o lună dintr-un plan superior.
+- **Încă o lună** când prietenul plătește prima factură și trec 14 zile fără rambursare. Se acordă numai dacă ești pe planul Explorer.
 
 **Limite.** Cel mult 6 luni câștigate pe an calendaristic și cel mult 10 invitații în așteptare în același timp. Peste aceste limite nu se acordă recompense. Lunile câștigate se adună și se folosesc pe rând, după promoția beta dacă ai una. Nu au valoare în bani, nu se răscumpără și nu pot fi transferate.
 
@@ -38,7 +38,7 @@
 
 **What you get.**
 - **One Premium month** when your friend saves a first project with at least one module within 30 days of signing up. Granted only if you are on the Explorer plan, after a 7-day check.
-- **One more month** when your friend pays a first invoice and 14 days pass without a refund. If you already have a paid plan, you get account credit equal to one Premium month, never a month of a higher plan.
+- **One more month** when your friend pays a first invoice and 14 days pass without a refund. Granted only if you are on the Explorer plan.
 
 **Limits.** At most 6 months earned per calendar year and at most 10 pending invitations at a time. No rewards are granted beyond these limits. Earned months add up and are used one after another, after the beta promotion if you have one. They have no cash value, cannot be redeemed for money and cannot be transferred.
 
@@ -60,7 +60,7 @@
 
 **Wat jij krijgt.**
 - **Eén maand Premium** wanneer je vriend binnen 30 dagen na aanmelding een eerste project met minstens één module opslaat. Alleen als je op het Explorer-abonnement zit, na een controle van 7 dagen.
-- **Nog een maand** wanneer je vriend een eerste factuur betaalt en er 14 dagen zonder terugbetaling voorbijgaan. Heb je al een betaald abonnement, dan krijg je tegoed ter waarde van één maand Premium, nooit een maand van een hoger abonnement.
+- **Nog een maand** wanneer je vriend een eerste factuur betaalt en er 14 dagen zonder terugbetaling voorbijgaan. Alleen als je op het Explorer-abonnement zit.
 
 **Grenzen.** Maximaal 6 verdiende maanden per kalenderjaar en maximaal 10 openstaande uitnodigingen tegelijk. Boven deze grenzen worden geen beloningen toegekend. Verdiende maanden worden opgeteld en na elkaar gebruikt, na de bèta-actie als je die hebt. Ze hebben geen geldwaarde, zijn niet inwisselbaar voor geld en niet overdraagbaar.
 
@@ -72,7 +72,11 @@
 
 **Wijzigingen [nieuw].** We kunnen het programma wijzigen of beëindigen, met een aankondiging op deze pagina. Al toegekende maanden blijven geldig en beloningen voor voorwaarden die vóór de aankondiging zijn vervuld, worden toegekend volgens de regels van dat moment. Bij fraude of misbruik kunnen we zo verkregen beloningen annuleren. Het programma doet niets af aan je wettelijke consumentenrechten, waaronder het herroepingsrecht.
 
-## De hotărât înainte de publicare
+## Decis de Costin (8 dec 2026)
+
+1. Creditul pentru cine plătește deja **scos din text** până pornește Stripe live (atunci adăugăm fraza). 2. Lunile câștigate **nu expiră**. 3. Înscrierile în serie: „se verifică, recompensa poate fi reținută” → aliniem și `referral.rules.noCash` din interfață. 4. Beta: rămâne textul despre promoția de 3 luni. 5. Confidențialitatea: ciorna din 7 dec, aprobată.
+
+## Punctele inițiale (istoric)
 
 1. **Creditul pentru cine plătește deja:** în cod se acordă doar cu o cheie Stripe de test (`decidePaidReward`, `stripeTestKey`); cu cheia live rămâne în așteptare. Textul promite creditul, deci trebuie activat înainte de live sau textul ajustat.
 2. **Expirarea lunilor câștigate:** specificația are parametrul `REFERRAL_MONTH_EXPIRY_MONTHS`, dar nu am găsit o regulă de expirare în cod, iar textul de mai sus nu promite una.

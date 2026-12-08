@@ -83,6 +83,11 @@ Căutare în textul CATUC din repo + web (8 dec). Sursele web sunt bloguri și p
 3. P1: chiar nu există limită de suprafață pentru terase demontabile și pergole?
 4. Distanțele față de vecini din Codul civil (art. 612 și următoarele) pentru anexele fără acte.
 5. Cât ar costa semnătura pe proiectul simplificat P3 (partea lui din €490–690).
+6. **„Înălțime 2,5 m” la art. 299 (2) c)**: înălțimea maximă totală sau la cornișă / streașină? Textul spune doar „înălțime 2,5 m” ✅ fără precizare. Contează pentru opțiunea de mai jos (5.7).
+
+### 5.7 Opțiune pe listă (cerută de Costin, 8 dec): modul jos cu acoperiș în pantă
+
+Variantă de rezervă: **2,5 m la cornișă / streașină / baza acoperișului** și **acoperiș în pantă** (de ex. într-o apă) peste, ca înălțimea interioară să crească (spații mai confortabile, alte funcțiuni). **Nu acum** — după MVP. Condiția: să fie admisă pe traseul fără formalități (întrebarea 6 din 5.5); dacă nu, merge pe notificare (P3). Captura ArchiCAD 8 (acoperiș într-o apă) e un punct de plecare.
 
 ### 5.6 Găsit pe drum (pentru mai târziu)
 
