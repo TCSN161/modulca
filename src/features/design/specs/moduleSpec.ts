@@ -101,9 +101,9 @@ export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [
   {
     label: { ro: "Acoperiș", en: "Roof", nl: "Dak" },
     value: {
-      ro: "Plat (pantă 1,5–2 %), grinzi de lemn, membrană EPDM",
-      en: "Flat (1.5–2 % fall), timber joists, EPDM membrane",
-      nl: "Plat (afschot 1,5–2 %), houten balken, EPDM-membraan",
+      ro: `Plat (terasă, pantă 1,5–2 %) la toate cele trei înălțimi: grinzi de lemn, OSB, PIR, membrană EPDM; ${mm(FLAT_ROOF_M) / 10} cm. Acoperișul în pantă vine după MVP`,
+      en: `Flat (1.5–2 % fall) on all three heights: timber joists, OSB, PIR, EPDM membrane; ${mm(FLAT_ROOF_M) / 10} cm. Pitched roofs come after the MVP`,
+      nl: `Plat (afschot 1,5–2 %) bij alle drie de hoogtes: houten balken, OSB, PIR, EPDM-membraan; ${mm(FLAT_ROOF_M) / 10} cm. Hellende daken komen na de MVP`,
     },
   },
   {

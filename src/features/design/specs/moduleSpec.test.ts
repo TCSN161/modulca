@@ -4,6 +4,7 @@ import {
   STANDARD_ROWS, STRUCTURE_ROWS, heightValue, FLAT_ROOF_M, GROUND_GAP_M, HEIGHT_VARIANTS,
 } from "./moduleSpec";
 import { HEIGHT_ROUTE, MODULE_HEIGHTS, tallestVariant } from "../annex/moduleHeight";
+import { FALLBACK_PRICES, MODULE_BOMS } from "@/features/pricing/fallback-prices";
 import { TIERS, tierBuildUp, totalMm } from "./tierBuildUps";
 import { WALL_M, buildUp } from "@/features/permit-package/drawings/geometry";
 import { EXT, INT, WALL_THICKNESS } from "../components/technical/drawingConstants";
@@ -66,6 +67,15 @@ describe("5.18 module spec — one source of truth", () => {
     }
     expect(totalMm(tierBuildUp("T4").wall)).toBe(294); // R7: "total 30 cm"
     expect(tierBuildUp("T4").u.wall).toBe(0.18);
+  });
+
+  it("5.23: flat EPDM roof for every height in the MVP; no pitched roof in the module cost templates", () => {
+    const roof = STRUCTURE_ROWS.find((r) => r.label.en === "Roof")!;
+    for (const lang of LANGS) expect(roof.value[lang]).toMatch(/EPDM/);
+    expect(roof.value.ro).toContain("toate cele trei înălțimi");
+    const pitched = ["roof-metal-sheet", "roof-bitumen-shingle", "roof-ceramic-tile"];
+    for (const b of MODULE_BOMS) for (const id of pitched) expect(b.items[id]).toBeUndefined();
+    expect(FALLBACK_PRICES.find((p) => p.isDefault && p.category === "roofing")?.id).toBe("roof-flat-epdm");
   });
 
   it("marks values as orientativ", () => {
