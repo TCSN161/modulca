@@ -334,6 +334,7 @@ Gate: `npx tsc --noEmit` 0, design vitest green, check in the browser on one bed
    - **UI in Configure** (floor plan): click the line between two modules → three choices: "Aceeași cameră (deschis)" / "Perete cu ușă" / "Perete plin" (today `SHARED_WALL_CYCLE` = shared / door / none, no solid). Plus: select 2+ modules → "Unește în cameră" / "Separă". A joined room shows one outline and one name.
    - Presets that span 2 modules (R8 P7–P10, garage GAR-01/02) come after this.
    - Points 2–4 edit `store.ts` / `moduleDefaults.ts` (shared with other chats): tell MAIN first.
+5. **Prod check (8 Dec, www.modulca.eu/project/demo/visualize):** the panel shows on desktop and mobile, hover highlights the item in 3D (`docs/research/rules/5.10b-prod-demo-bedroom-*.jpg`). But the **demo's first bedroom shows 6 red "Problem" rows** (GEN-03/04/05/13): the preset does not match that module's door/walls (point 3). The first room a visitor sees should be clean, so point 3 (and the Rotate 90° "Apply" suggestion, not tried on prod so the demo state stays untouched) comes first.
 
 ## Prompt
 
