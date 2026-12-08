@@ -73,7 +73,9 @@ function LayerTable({ title, layers, u, lang }: { title: string; layers: Layer[]
           ))}
           <tr className="border-t border-gray-300">
             <td className="py-0.5 font-semibold text-gray-700">{UI.total[lang]}</td>
-            <td className="py-0.5 text-right font-semibold text-gray-700">{totalMm(layers)} mm</td>
+            <td className="py-0.5 text-right font-semibold text-gray-700">
+              {layers.some((l) => l.mm === null) ? "> " : ""}{totalMm(layers)} mm
+            </td>
           </tr>
         </tbody>
       </table>
