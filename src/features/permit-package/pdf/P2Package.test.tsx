@@ -10,6 +10,7 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { registerPdfFonts } from "@/features/presentation/components/pdf/fonts";
 import { SAMPLE_MODULES, SAMPLE_P2 } from "../sample";
 import { memoriuP2 } from "../memoriu";
+import { cerereArt295 } from "../cerere";
 import { P2PackageDocument, packageFileName } from "./P2Package";
 
 beforeAll(() => registerPdfFonts(resolve(process.cwd(), "public/fonts/pdf")));
@@ -42,7 +43,26 @@ describe("memoriuP2", () => {
   });
 });
 
+describe("cerereArt295", () => {
+  it("addresses the town hall, describes screw piles, keeps unknown personal data blank", () => {
+    const c = cerereArt295({ ...SAMPLE_P2, project: { ...SAMPLE_P2.project, foundation: "screw-piles" } });
+    expect(c.addressee).toBe("Către: Primăria com. Exemplu, județul Ilfov");
+    const t = c.paragraphs.join(" ");
+    expect(t).toMatch(/piloți metalici înșurubați/);
+    expect(t).toContain("art. 299 alin. (2) lit. c)");
+    expect(t).toMatch(/CNP …/);
+    expect(t).toContain("nr. cadastral 123456");
+  });
+});
+
 describe("P2 package PDF", () => {
+  it("screw piles add the cerere page", async () => {
+    const inp = { ...SAMPLE_P2, project: { ...SAMPLE_P2.project, foundation: "screw-piles" as const } };
+    const base = pageCount(await renderToBuffer(<P2PackageDocument inp={SAMPLE_P2} modules={SAMPLE_MODULES} />));
+    const buf = await renderToBuffer(<P2PackageDocument inp={inp} modules={SAMPLE_MODULES} />);
+    if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, "MCA-2026-0001-P2-piloti.pdf"), buf);
+    expect(pageCount(buf)).toBe(base + 1);
+  }, 30000);
   it("renders borderou + memoriu + fișa + 6 A3 sheets", async () => {
     const buf = await renderToBuffer(<P2PackageDocument inp={SAMPLE_P2} modules={SAMPLE_MODULES} />);
     if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, packageFileName(SAMPLE_P2)), buf);

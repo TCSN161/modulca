@@ -1,12 +1,14 @@
 /**
  * The whole P2 package as one PDF: borderou, memoriu tehnic simplificat,
- * fișa de conformitate art. 299, then the A3 drawing set.
+ * fișa de conformitate art. 299, the art. 295 (9) request (screw piles only),
+ * then the A3 drawing set.
  * Call registerPdfFonts() first (browser: default folder; Node: absolute path).
  */
 import { Document } from "@react-pdf/renderer";
 import type { ModuleConfig } from "@/features/design/store";
 import type { PackageInputs } from "../types";
 import { drawingSheets, SheetPage } from "./DrawingSet";
+import { CererePage } from "./CererePage";
 import { FisaPage, MemoriuPages } from "./MemoriuPages";
 import { BorderouPage } from "./WrittenPages";
 
@@ -17,6 +19,7 @@ export function P2PackageDocument({ inp, modules }: { inp: PackageInputs; module
       <BorderouPage inp={inp} sheets={sheets.map((sh) => sh.info)} />
       <MemoriuPages inp={inp} />
       <FisaPage inp={inp} />
+      {inp.project.foundation === "screw-piles" && <CererePage inp={inp} />}
       {sheets.map((sh, i) => <SheetPage key={sh.info.number} inp={inp} sheet={sh} index={i} total={sheets.length} />)}
     </Document>
   );
