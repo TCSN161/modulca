@@ -12,3 +12,6 @@ export { memoriuP2 } from "./memoriu";
 export { cerereArt295 } from "./cerere";
 export { PACKAGE_UI, LEVEL_UI, uiText } from "./i18n";
 export { livedInOnLow, lowHeightWarningRo, LOW_HEIGHT_UI } from "./lowHeight";
+export { materialList, GROUP_RO } from "./materials";
+export { montaj, exploatare, intretinere } from "./exploatare";
+export { pvChecks, pvIntro, carteTehnica, ghidRnc } from "./receptie";
