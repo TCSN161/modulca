@@ -19,10 +19,10 @@ Sursa pentru toate sesiunile care desenează, calculează sau descriu modulul. C
 | Variantă | Total | Liber interior | Rol |
 |---|---|---|---|
 | **Jos** | ≤ 2,50 m | ≈ 1,90 m | traseul fără formalități (P2): magazie, foișor, saună mică, depozitare |
-| **Standard** | 3,30 m | ≈ 2,70 m | confort; notificare (P3) / autorizație |
-| 3,00 m (posibil) | 3,00 m | ≈ 2,40 m | **nu în MVP**; păstrat ca opțiune pentru transport (înălțimea totală pe trailer, limita rutieră de 4,0 m ❓) și pentru rulote |
+| **Înalt (standard)** | 3,30 m | ≈ 2,70 m | confort maxim; notificare (P3) / autorizație |
+| **Mediu** | 3,00 m | ≈ 2,40 m | **în MVP (decis Costin, 9 dec)**: „echilibrul ideal” pentru transport (pe trailer sub limita rutieră de 4,0 m ❓) și flexibilitate; notificare (P3) / autorizație |
 
-Înălțimea standard de 3,30 m = 0,15 sub modul + 0,25 podea + 2,70 liber + 0,20 acoperiș plat (R10 §2).
+Trei variante în MVP (jos / mediu / înalt). Înălțimea de 3,30 m = 0,15 sub modul + 0,25 podea + 2,70 liber + 0,20 acoperiș plat (R10 §2).
 
 ## 3. Acoperiș
 
