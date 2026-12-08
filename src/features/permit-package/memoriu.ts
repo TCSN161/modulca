@@ -1,0 +1,114 @@
+/**
+ * Memoriu tehnic simplificat P2 — Romanian text template filled from the
+ * package inputs (spec §2: descriere, încadrare art. 299 (2) c) punct cu
+ * punct, soluția constructivă, materiale și finisaje, instalații).
+ * Pure: returns sections of paragraphs; the PDF only lays them out.
+ * Draft, not reviewed by an architect.
+ */
+import { checkArt299, eligibility, ELIGIBILITY_RO, roNum, type CheckStatus } from "./conformity";
+import { roDate } from "./projectData";
+import { FIRM, PHASE_RO } from "./titleBlock";
+import type { PackageInputs } from "./types";
+
+export interface TextSection {
+  title: string;
+  paragraphs: string[];
+  /** Bullet lines (rendered as a list after the paragraphs). */
+  bullets?: string[];
+}
+
+export const STATUS_RO: Record<CheckStatus, string> = {
+  ok: "îndeplinit",
+  check: "de confirmat",
+  fail: "NU este îndeplinit",
+};
+
+const blank = (v: string | number | undefined, dots = "……………") => (v === undefined || v === "" ? dots : String(v));
+
+const FOUNDATION_TEXT: Record<PackageInputs["project"]["foundation"], string> = {
+  pads:
+    "Modulul se reazemă pe tălpi / plăci prefabricate din beton (40×40×10 cm), așezate pe un pat de pietriș compactat, fără excavare și fără beton turnat pe loc. Reglajul pe înălțime se face cu plăci de reglaj. La demontare, plăcile se ridică și terenul se readuce la starea inițială.",
+  "screw-piles":
+    "Modulul se reazemă pe piloți metalici înșurubați (Ø76 mm, L ≈ 1,0–1,5 m, zincați, cu placă de capăt), montați fără beton și scoși prin deșurubare la demontare. Întrucât legea nu definește „fundația”, încadrarea acestei variante la „fără formalități” se face numai după răspunsul scris al primăriei la cererea de încadrare (art. 295 alin. 9), anexată.",
+  concrete:
+    "Modulul se reazemă pe un radier din beton armat de 15 cm pe pat de pietriș. ATENȚIE: această variantă are fundație și nu se încadrează la art. 299 alin. (2) lit. c); lucrarea se face pe bază de notificare (P3) sau autorizație de construire (P4).",
+};
+
+export function memoriuP2(inp: PackageInputs): TextSection[] {
+  const { client, site, project } = inp;
+  const items = checkArt299(inp);
+  const verdict = ELIGIBILITY_RO[eligibility(items)];
+  const modules = project.moduleCount === 1 ? "un modul prefabricat" : `${project.moduleCount} module prefabricate`;
+  const dims = `${roNum(project.gridCols * 3)} × ${roNum(project.gridRows * 3)} m`;
+
+  return [
+    {
+      title: "1. Date generale",
+      paragraphs: [],
+      bullets: [
+        `Denumirea lucrării: ${project.projectTitle}`,
+        `Amplasament: ${client.plotAddress}`,
+        `Nr. cadastral: ${blank(client.cadastralNo)} · Carte funciară nr.: ${blank(client.landBookNo)} · Suprafața terenului: ${client.plotAreaM2 ? roNum(client.plotAreaM2) + " m²" : "……… m²"}`,
+        `Beneficiar: ${client.fullName}`,
+        `Documentație întocmită de: ${FIRM.name} (fără semnătură de proiectant: nu este cerută de art. 299)`,
+        `Faza: ${PHASE_RO[inp.level]} · Proiect nr. ${project.projectNo} · Data: ${roDate(project.date)}`,
+      ],
+    },
+    {
+      title: "2. Descrierea lucrării",
+      paragraphs: [
+        `Se propune amplasarea unei anexe gospodărești cu funcțiunea de ${project.useRo}, alcătuită din ${modules} din lemn, cu dimensiunile exterioare în plan de ${dims}, regim de înălțime parter, cu acoperiș plat.`,
+        `Suprafața construită este de ${roNum(project.builtAreaM2)} m², iar suprafața utilă de ${roNum(project.usableAreaM2)} m². Înălțimea maximă, măsurată de la teren, este de ${roNum(project.totalHeightM)} m; înălțimea liberă interioară este de ${roNum(project.clearHeightM)} m.`,
+        `Anexa se amplasează pe aceeași parcelă cu locuința unifamilială existentă${site.distanceToHouseM !== undefined ? `, la ${roNum(site.distanceToHouseM)} m de aceasta` : ""}${site.distanceToBoundaryM !== undefined ? ` și la cel puțin ${roNum(site.distanceToBoundaryM)} m de limitele de proprietate` : ""}. Distanțele față de vecini respectă Codul civil (art. 612 și următoarele) și regulamentul local de urbanism.`,
+      ],
+    },
+    {
+      title: "3. Încadrarea în CATUC art. 299 alin. (2) lit. c)",
+      paragraphs: [
+        "Lucrarea se încadrează în categoria anexelor gospodărești care se pot executa fără nicio formalitate dacă sunt îndeplinite cumulativ condițiile de mai jos (verificate punct cu punct):",
+      ],
+      bullets: [
+        ...items.map((i, n) => `${String.fromCharCode(97 + n)}) ${i.text.ro} — ${i.valueRo}: ${STATUS_RO[i.status]}.`),
+        `Concluzie: ${verdict}`,
+      ],
+    },
+    {
+      title: "4. Soluția constructivă",
+      paragraphs: [
+        `Infrastructură. ${FOUNDATION_TEXT[project.foundation]}`,
+        "Suprastructură. Fiecare modul este o structură autoportantă din lemn de rășinoase clasa C24: casetă de pardoseală de 25 cm, pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu plăci OSB și acoperiș din grinzi de lemn. Modulele se prind între ele și de reazeme numai mecanic (șuruburi, plăci și colțari metalici), astfel încât construcția este demontabilă și se poate muta.",
+        "Ancorare la vânt. Modulul se ancorează de reazeme cu colțari metalici și, la nevoie, cu ancore de pământ înșurubate. Încărcările din zăpadă și vânt se verifică pentru zona amplasamentului (CR 1-1-3, CR 1-1-4) — de confirmat de inginer.",
+      ],
+    },
+    {
+      title: "5. Materiale și finisaje",
+      paragraphs: [
+        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș: membrană EPDM pe OSB 18 mm, termoizolație din vată minerală, atic din lemn cu șorț de tablă. Tâmplărie din lemn sau PVC cu geam termoizolant.`,
+        "Interior: placări din OSB / plăci de gips-carton sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
+      ],
+    },
+    {
+      title: "6. Instalații",
+      paragraphs: [
+        project.electrical
+          ? "Instalația electrică: circuit separat din tabloul locuinței, cu protecție diferențială de 30 mA, cablu pozat îngropat în tub de protecție sau aparent; prize și iluminat interior / exterior. Se execută de un electrician autorizat ANRE, care emite buletinul de verificare a prizei de pământ."
+          : "Anexa nu are instalații.",
+        "Anexa nu are instalații de apă, canalizare sau gaz. Apele pluviale de pe acoperiș se colectează cu jgheab și burlan și se descarcă pe terenul propriu.",
+      ],
+    },
+    {
+      title: "7. Execuție, recepție și cartea tehnică",
+      paragraphs: [
+        "La terminarea lucrărilor, recepția este obligatorie și se consemnează într-un proces-verbal semnat de beneficiar și de executant (art. 299 alin. 5). Procesul-verbal, împreună cu această documentație, se păstrează în cartea tehnică a construcției.",
+        "Beneficiarul înscrie construcția și procesul-verbal de recepție în Registrul Național al Construcțiilor (art. 530 alin. 9); până la funcționarea registrului, o copie a procesului-verbal se transmite Inspectoratului de Stat în Construcții.",
+      ],
+    },
+    {
+      title: "8. Mențiuni",
+      paragraphs: [
+        "Documentul este o ciornă generată automat și trebuie verificat de un arhitect înainte de folosire. Nu este aviz juridic. Încadrarea finală o stabilește primăria (certificatul de urbanism sau răspunsul la cererea de încadrare).",
+        "Beneficiarul răspunde de respectarea condițiilor de mai sus, în solidar cu proiectanții și executanții (art. 299 alin. 4). Lucrările executate fără notificarea sau autorizația necesară se sancționează conform art. 357.",
+      ],
+    },
+  ];
+}
