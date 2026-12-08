@@ -33,6 +33,7 @@ const UI = {
   standards: { ro: "Norme", en: "Standards", nl: "Normen" },
   film: { ro: "folie", en: "film", nl: "folie" },
   tbd: { ro: "de stabilit", en: "to set", nl: "te bepalen" },
+  estimate: { ro: "estimare", en: "estimate", nl: "schatting" },
 } satisfies Record<string, LocalText>;
 
 type Lang = keyof LocalText;
@@ -60,7 +61,7 @@ function LayerTable({ title, layers, u, lang }: { title: string; layers: Layer[]
     <div>
       <div className="flex justify-between text-[10px] font-semibold text-gray-500">
         <span>{title}</span>
-        <span>U ≈ {u.toString().replace(".", lang === "en" ? "." : ",")}</span>
+        <span>U ≈ {u.toString().replace(".", lang === "en" ? "." : ",")} ({UI.estimate[lang]})</span>
       </div>
       <table className="w-full text-[11px]">
         <tbody>

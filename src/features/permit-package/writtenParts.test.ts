@@ -4,6 +4,8 @@ import type { ModuleConfig } from "@/features/design/store";
 import { documentsFor } from "./documents";
 import { exploatare, intretinere, montaj } from "./exploatare";
 import { materialList } from "./materials";
+import { memoriuP2, thermalNoteRo } from "./memoriu";
+import { STANDARD_ROWS } from "@/features/design/specs/moduleSpec";
 import { carteTehnica, ghidRnc, pvChecks, pvIntro } from "./receptie";
 import { SAMPLE_MODULES, SAMPLE_P2 } from "./sample";
 import type { PackageInputs } from "./types";
@@ -36,6 +38,15 @@ describe("materialList", () => {
     const fibre = list.find((l) => l.dopStandard === "EN 13171")!.quantity;
     expect(fibre).toBeGreaterThan(20);
     expect(fibre).toBeLessThan(30);
+  });
+  it("5.23: memoriu says 'orientative', the Law 372/2005 art. 8 exemption, the height stack — never nZEB", () => {
+    const txt = memoriuP2(SAMPLE_P2).flatMap((s) => [s.title, ...s.paragraphs, ...(s.bullets ?? [])]).join("\n");
+    expect(txt).toContain("alcătuiri orientative; anexă independentă sub 50 m², cerințele minime Mc 001-2022 nu sunt obligatorii (Legea 372/2005 art. 8)");
+    expect(txt).toContain("0,15 m spațiu sub modul + 0,25 m casetă de pardoseală + 1,90 m înălțime liberă + 0,20 m acoperiș plat = 2,50 m");
+    expect(txt).toContain("fibră de lemn 55");
+    expect(txt).not.toMatch(/nZEB|BENG/i);
+    expect(thermalNoteRo(60)).not.toContain("nu sunt obligatorii");
+    for (const s of STANDARD_ROWS) for (const l of ["ro", "en", "nl"] as const) expect(s[l]).not.toMatch(/nZEB|BENG/i);
   });
   it("names come from the app price list where the item exists", () => {
     expect(list.find((l) => l.priceId === "str-osb-18")?.unit).toBe("m²");

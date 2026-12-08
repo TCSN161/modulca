@@ -136,7 +136,12 @@ export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [
 export const STANDARD_ROWS: LocalText[] = [
   { ro: `Lemn ${TIMBER_CLASS} după EN 338; calcul după EN 1995 (Eurocod 5)`, en: `Timber ${TIMBER_CLASS} to EN 338; design to EN 1995 (Eurocode 5)`, nl: `Hout ${TIMBER_CLASS} volgens EN 338; berekening volgens EN 1995 (Eurocode 5)` },
   { ro: "Lambriu din lemn: reacție la foc D-s2,d0 (Reg. UE 2024/1399)", en: "Timber cladding: reaction to fire D-s2,d0 (EU Reg. 2024/1399)", nl: "Houten gevelbekleding: brandreactie D-s2,d0 (EU-Verord. 2024/1399)" },
-  { ro: "Termic: Mc 001-2022 (nivel nZEB de la T4)", en: "Thermal: Mc 001-2022 (nZEB level from T4)", nl: "Thermisch: Mc 001-2022 (BENG-niveau vanaf T4)" },
+  // 5.23: no energy-label claim; U values are estimates only (R10 §8).
+  {
+    ro: "Termic: alcătuiri orientative; anexă independentă sub 50 m², cerințele minime Mc 001-2022 nu sunt obligatorii (Legea 372/2005 art. 8). Valorile U sunt estimări, nu valori garantate",
+    en: "Thermal: orientative build-ups; a stand-alone annex under 50 m² is exempt from the Mc 001-2022 minimum requirements (Law 372/2005 art. 8). U values are estimates, not guaranteed values",
+    nl: "Thermisch: indicatieve opbouwen; een vrijstaand bijgebouw onder 50 m² is vrijgesteld van de minimumeisen van Mc 001-2022 (Wet 372/2005 art. 8). U-waarden zijn schattingen, geen gegarandeerde waarden",
+  },
 ];
 
 /** Same wording as the P2 package ("orientativ"). */

@@ -38,6 +38,16 @@ const FOUNDATION_TEXT: Record<PackageInputs["project"]["foundation"], string> = 
     "Modulul se reazemă pe un radier din beton armat de 15 cm pe pat de pietriș. ATENȚIE: această variantă are fundație și nu se încadrează la art. 299 alin. (2) lit. c); lucrarea se face pe bază de notificare (P3) sau autorizație de construire (P4).",
 };
 
+/**
+ * 5.23 (R10 §8): thermal wording — no energy-label claim, no guaranteed U.
+ * Law 372/2005 art. 8 (1) e): stand-alone buildings under 50 m² useful area.
+ */
+export function thermalNoteRo(usableAreaM2: number): string {
+  return usableAreaM2 < 50
+    ? "Performanța termică: alcătuiri orientative; anexă independentă sub 50 m², cerințele minime Mc 001-2022 nu sunt obligatorii (Legea 372/2005 art. 8). Valorile U menționate sunt estimări, nu valori garantate."
+    : "Performanța termică: alcătuiri orientative; la peste 50 m² suprafață utilă conformarea termică după Mc 001-2022 se verifică prin calcul de un specialist. Valorile U menționate sunt estimări, nu valori garantate.";
+}
+
 /** 5.23: how the total height is made (one stack, moduleHeight.ts) + the route of the chosen height. */
 export function heightStackRo(project: PackageInputs["project"]): string {
   const b = buildUp(project);
@@ -102,6 +112,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       paragraphs: [
         `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș plat (terasă), la fel pentru toate înălțimile: membrană EPDM 1,14 mm, termoizolație PIR, barieră de vapori, OSB 18 mm în pantă, atic din lemn cu șorț de tablă. Tâmplărie din lemn sau PVC cu geam termoizolant.`,
         "Interior: placări din plăci de gips-fibră sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
+        thermalNoteRo(project.usableAreaM2),
       ],
     },
     {
