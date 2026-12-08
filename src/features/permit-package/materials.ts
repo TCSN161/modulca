@@ -5,7 +5,8 @@
  * variant. Each line has a column for the declaration of performance (DoP,
  * Reg. UE 305/2011): the harmonised standard to look for and a blank for the
  * supplier's DoP number. Draft quantities and layer choices — to be checked
- * by the architect / engineer (R7 build-ups, 15 Jan 2027).
+ * by the architect / engineer. 5.23: layers from R10 (supplier documentation,
+ * §9 missing lines), orientative until the engineer checks them (Jan 2027).
  */
 import { FALLBACK_PRICES } from "@/features/pricing/fallback-prices";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
@@ -83,7 +84,7 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
   const env = envelope(modules, project);
   const floor = n * MODULE_EXT_M * MODULE_EXT_M;
   const usable = n * MODULE_INT_M * MODULE_INT_M;
-  const innerWalls = r1(env.sides * MODULE_INT_M * project.clearHeightM - (env.gross - env.net));
+  const innerFace = Math.max(0, r1(env.sides * MODULE_INT_M * project.clearHeightM - (env.gross - env.net)));
   const sup = supports(modules, project.foundation).length;
   const out: MaterialLine[] = [];
 
@@ -102,18 +103,30 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
 
   // ── Structură ──
   out.push(fromPrice("structura", "str-timber-frame", r1(env.gross + 2 * floor), "EN 14081-1 (C24)", "Cadre din lemn de construcție C24", "pereți 25 cm, casetă pardoseală, grinzi acoperiș"));
-  out.push(fromPrice("structura", "str-osb-18", r1(env.gross + 2 * floor), "EN 13986 (OSB/3)", "Plăci OSB/3 18 mm", "contravântuire pereți, pardoseală, acoperiș"));
+  // 5.23: OSB per thickness (R10 §3, §5, §6) — walls 12, floor 22, roof 18.
+  out.push({ group: "structura", nameRo: "Plăci OSB/3 12 mm, îmbinări bandate", spec: "pereți, spre interior de cadru (contravântuire + etanșare)", unit: "m²", quantity: r1(env.net), dopStandard: "EN 13986 / EN 300 (OSB/3)" });
+  out.push(fromPrice("structura", "str-osb-22", r1(floor), "EN 13986 / EN 300 (OSB/3)", "Plăci OSB/3 22 mm nut-feder", "pardoseală, îmbinări bandate"));
+  out.push(fromPrice("structura", "str-osb-18", r1(floor), "EN 13986 / EN 300 (OSB/3)", "Plăci OSB/3 18 mm", "platelaj acoperiș, cu pantă"));
+  // Battens 50×25 on both faces (service cavity inside, ventilated gap outside), at ~0.5 m.
+  out.push({ group: "structura", nameRo: "Șipci din lemn 50×25 mm", spec: "pe ambele fețe: gol de instalații (interior) și strat ventilat (exterior), la ~50 cm", unit: "m", quantity: Math.ceil(((env.net + innerFace) / 0.5) * 1.1), dopStandard: "EN 14081-1" });
 
-  // ── Anvelopă ──
-  const insul = r1(env.net + 2 * floor);
-  out.push(fromPrice("anvelopa", "ins-mineral-wool-200", insul, "EN 13162", "Vată minerală", "grosime de ciornă: pereți / pardoseală / acoperiș"));
-  out.push(fromPrice("anvelopa", "fast-vapour-barrier", insul, "EN 13984", "Barieră de vapori", "spre interior"));
-  out.push(fromPrice("anvelopa", "fast-wind-barrier", r1(env.net), "EN 13859-2", "Folie anticondens / antivânt", "spre exterior, difuzie deschisă"));
+  // ── Anvelopă (R10 §3, §5) ──
+  out.push(fromPrice("anvelopa", "ins-mineral-wool-100", r1(env.net), "EN 13162", "Vată minerală 100 mm", "pereți, între montanți"));
+  out.push(fromPrice("anvelopa", "ins-mineral-wool-200", r1(floor), "EN 13162", "Vată minerală 200 mm", "casetă de pardoseală, între grinzi"));
+  out.push({ group: "anvelopa", nameRo: "Placă de fibră de lemn pentru exterior", spec: "≈ 55–60 mm, continuă peste montanți, deschisă la vapori", unit: "m²", quantity: r1(env.net * 1.05), dopStandard: "EN 13171" });
+  out.push(fromPrice("anvelopa", "fast-vapour-barrier", r1(env.net * 1.1), "EN 13984", "Membrană de control al vaporilor, sd variabil", "pereți, spre interior, bandată"));
+  out.push({ group: "anvelopa", nameRo: "Membrană de fațadă rezistentă UV", spec: "pe fibra de lemn, sub lambriul cu rosturi deschise", unit: "m²", quantity: r1(env.net * 1.1), dopStandard: "EN 13859-2" });
+  out.push({ group: "anvelopa", nameRo: "Placă DHF 15 mm sub pardoseală", spec: "etanșă la vânt, deschisă la vapori, îmbinări bandate", unit: "m²", quantity: r1(floor), dopStandard: "EN 13986 / EN 14964" });
+  out.push({ group: "anvelopa", nameRo: "Plasă metalică anti-rozătoare", spec: "sub placa DHF, oțel zincat / inox", unit: "m²", quantity: r1(floor * 1.05), dopStandard: "— (fișă tehnică)" });
+  out.push({ group: "anvelopa", nameRo: "Bandă de etanșare pentru OSB și membrane", spec: "rolă 25 m, din sistemul furnizorului membranei", unit: "rolă", quantity: Math.ceil((env.net + 2 * floor) / 25), dopStandard: "— (fișă tehnică, sistemul membranei)" });
   out.push(fromPrice("anvelopa", "ext-wood-cladding", r1(env.net * 1.1), "EN 14915", "Lambriu exterior din lemn tratat", project.claddingRo));
 
-  // ── Acoperiș ──
+  // ── Acoperiș plat (R10 §6) ──
   const perim = 2 * (project.gridCols + project.gridRows) * MODULE_EXT_M;
-  out.push(fromPrice("acoperis", "roof-flat-epdm", r1(floor * 1.15), "EN 13956", "Membrană EPDM", "1,2 mm, cu întoarceri la atic"));
+  out.push({ group: "acoperis", nameRo: "Barieră de vapori de terasă", spec: "pe platelaj, ridicată pe contur", unit: "m²", quantity: r1(floor * 1.15), dopStandard: "EN 13970 / EN 13984" });
+  out.push({ group: "acoperis", nameRo: "Plăci PIR pentru terase 100 mm", spec: "lipite sau fixate mecanic", unit: "m²", quantity: r1(floor), dopStandard: "EN 13165" });
+  out.push(fromPrice("acoperis", "roof-flat-epdm", r1(floor * 1.15), "EN 13956", "Membrană EPDM", "1,14 mm, lipită, cu întoarceri la atic"));
+  out.push({ group: "acoperis", nameRo: "Folie anticondens", spec: "pe aticul din lemn, sub șorțul de tablă", unit: "m²", quantity: r1(perim * 0.5), dopStandard: "EN 13859-1" });
   out.push({ group: "acoperis", nameRo: "Șorț și atic din tablă", spec: "tablă zincată vopsită", unit: "m", quantity: r1(perim), dopStandard: "EN 14782" });
   out.push({ group: "acoperis", nameRo: "Jgheab + burlan", spec: "Ø80 mm", unit: "m", quantity: r1(project.gridCols * MODULE_EXT_M + env.wallH + 0.5), dopStandard: "EN 612" });
 
@@ -123,7 +136,7 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
 
   // ── Finisaje ──
   out.push(fromPrice("finisaje", "floor-vinyl-lvt", r1(usable), "EN 14041", "Pardoseală vinilică LVT", "pe OSB"));
-  out.push(fromPrice("finisaje", "wall-wood-panel", r1(Math.max(0, innerWalls) + usable), "EN 14915 / EN 13986", "Placare interioară (lambriu / OSB)", "pereți și tavan"));
+  out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
 
   // ── Instalație electrică ──
   if (project.electrical) {

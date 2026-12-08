@@ -24,6 +24,19 @@ describe("materialList", () => {
       expect(l.quantity).toBeGreaterThan(0);
     }
   });
+  it("5.23: has the R10 §9 lines (standards + quantities from geometry)", () => {
+    const by = (std: string) => list.find((l) => l.dopStandard.startsWith(std));
+    for (const std of ["EN 13171", "EN 13859-2", "EN 13859-1", "EN 15283-2", "EN 13165", "EN 13956"]) expect(by(std), std).toBeTruthy();
+    expect(list.find((l) => /DHF/.test(l.nameRo))?.quantity).toBe(9); // one module: 3 × 3 m floor
+    expect(list.some((l) => /anti-rozătoare/.test(l.nameRo))).toBe(true);
+    expect(list.find((l) => /Șipci din lemn 50×25/.test(l.nameRo))?.unit).toBe("m");
+    expect(list.filter((l) => /^Plăci OSB\/3 (12|18|22) mm/.test(l.nameRo)).length).toBe(3);
+    expect(list.find((l) => l.priceId === "roof-flat-epdm")?.spec).toContain("1,14 mm");
+    // fibre board ≈ exterior wall area: 4 sides × 3 m × 2.35 m, minus one window and one door
+    const fibre = list.find((l) => l.dopStandard === "EN 13171")!.quantity;
+    expect(fibre).toBeGreaterThan(20);
+    expect(fibre).toBeLessThan(30);
+  });
   it("names come from the app price list where the item exists", () => {
     expect(list.find((l) => l.priceId === "str-osb-18")?.unit).toBe("m²");
     expect(list.filter((l) => l.priceId).length).toBeGreaterThan(10);
