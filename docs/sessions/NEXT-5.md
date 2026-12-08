@@ -320,13 +320,28 @@ Gate: `npx tsc --noEmit` 0, design vitest green, check in the browser on one bed
 4. **Rooms of 2+ modules (R1 §10)**: adjacent modules with a shared (open) wall are one room; today each module is checked alone with the shared side open (so a fridge cannot back onto it, correct, but a path through the neighbour is not seen). Build the room polygon from the connected modules (same check input, bigger polygon, `modules: n` → `severityMultiModule`).
 5. Next rules from R1 §12 (`DEFERRED_RULE_IDS`) only after 2–4.
 
+## Costin's decisions (8 Dec 2026, given to 5.10)
+
+1. **Done, both** (13f3694): `rest` keeps the 140 bed and its GEN-04 warn; new preset `rest-120` "Rest Compact" with the real `bed-double-120.glb` (3.12 recipe + 1.10 AO re-bake), clears GEN-04.
+2. **Walls, windows, doors must make sense per room**, still editable. (a) + (c) approved, plus:
+   - **new window type: small high window** (bathroom; e.g. 60×40 cm, sill ~1.70 m). New `WallType` value → touches `module3d.tsx`, floor plans, drawings, thickness, cost.
+   - **bathrooms are closed rooms**: every wall solid, one **door toward the inside** (hallway / living / bedroom, not kitchen), one high window on an exterior wall. Today `shared` = open (no geometry), so a bathroom next to a bedroom is open to it: wrong.
+   - general rule: a wall **between two different rooms** is a partition (solid or door), never open by default; open only inside one room.
+3. **Door side**: the picker hides presets that do not fit the door, **and the door goes on the wall that makes most sense**: an interior door toward circulation (hallway > living > other); the exterior door on hallway / living, on the access side (land data if available, else south). Bedroom / bathroom get no exterior door when an interior route exists. `layoutRotation.ts` ("Rotate 90°") already exists: use it to turn a preset to the door.
+4. **Rooms of 2+ modules: Costin asked how to choose it in the configurator.** Proposal (5.10, confirm with Costin before building):
+   - **Data: no new field.** A room = modules connected by open walls (`shared` / `none`). The wall between two modules *is* the decision. Checker: one `RoomInput` per connected group.
+   - **Default when modules are placed:** same room type that is usually one space (living, kitchen + living, office, garage, sauna + rest) → open; different rooms → partition with door (per 3) or solid.
+   - **UI in Configure** (floor plan): click the line between two modules → three choices: "Aceeași cameră (deschis)" / "Perete cu ușă" / "Perete plin" (today `SHARED_WALL_CYCLE` = shared / door / none, no solid). Plus: select 2+ modules → "Unește în cameră" / "Separă". A joined room shows one outline and one name.
+   - Presets that span 2 modules (R8 P7–P10, garage GAR-01/02) come after this.
+   - Points 2–4 edit `store.ts` / `moduleDefaults.ts` (shared with other chats): tell MAIN first.
+
 ## Prompt
 
 You are Chat 5 Design + Drawings, session `5.NN.Drawings_A2-Rooms_YYYYMMDD`. Talk to Costin in Romanian.
 
 Read first: `src/features/design/rules/*`, `components/visualize/RuleWarningsPanel.tsx`, R1 §10 (`docs/research/2026-11-30-R1-layout-rules.md`) and this section.
 
-1. Ask Costin points 1 and 2 above (in Romanian, short, with the recommendation). Point 2 touches `store.ts`: if he says (a), tell MAIN before editing.
+1. Points 1–3 are decided ("Costin's decisions (8 Dec 2026)" above). Confirm the point 4 UI proposal with Costin (Romanian, short), then tell MAIN before editing `store.ts` / `moduleDefaults.ts`. Do 2 (defaults: closed bathrooms, high window, partitions between rooms, sensible door side) before 3–4.
 2. Door side: extend `presetFitsWalls` (or a rotated preset) so a preset whose door zone is not the module's door is hidden or rotated; test + snapshot.
 3. Multi-module rooms: build one `RoomInput` from connected modules of the same room (shared walls open), run the panel on the room, items from every module in it; test on 2 modules side by side and in L.
 4. UI: if he chose (c), the warning row gets "make this wall solid" (calls `updateWallConfig`), warn only, never automatic.
