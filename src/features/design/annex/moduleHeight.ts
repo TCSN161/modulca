@@ -1,8 +1,8 @@
 /**
  * 5.12 — module height variants (Costin, 30 Nov 2026).
  *
- * standard = today's module (2.70 m clear inside, about 3.0 m total from the
- *   ground: floor cassette + flat roof, R3 §6 #4 / R7 §4–§5 estimate).
+ * standard = today's module (2.70 m clear inside, 3.30 m total from the
+ *   ground: floor cassette + flat roof, R7 §4–§5; Costin 8 Dec 2026).
  * low = "≤ 2,5 m total, flat roof" for the rural no-formalities route
  *   (CATUC art. 299 alin. (2) lit. c): height 2.5 m). R7 §5: 2.50 − ~0.15
  *   ground clearance − ~0.25 floor − 0.15…0.35 roof ≈ 1.75–1.95 m clear inside,
@@ -27,8 +27,15 @@ export interface HeightSpec {
   windowTopM: number;
 }
 
+/**
+ * 5.18 — standard module total height from the ground, m. The ONE place to change it.
+ * Costin, 8 Dec 2026: 3.30 m = 0.15 gap + 0.25 floor + 2.70 clear + 0.20 roof (R7, P2 section).
+ * Labels, specs and checks follow.
+ */
+export const STANDARD_TOTAL_M = 3.3;
+
 export const MODULE_HEIGHTS: Record<HeightVariant, HeightSpec> = {
-  standard: { clearM: 2.7, totalM: 3.0, doorM: 2.1, windowTopM: 2.1 },
+  standard: { clearM: 2.7, totalM: STANDARD_TOTAL_M, doorM: 2.1, windowTopM: 2.1 },
   low: { clearM: 1.9, totalM: 2.5, doorM: 1.8, windowTopM: 1.7 },
 };
 
@@ -42,9 +49,9 @@ export const ceilingCm = (v: HeightVariant | undefined) => Math.round(heightSpec
 export const HEIGHT_TEXT = {
   label: { ro: "Înălțimea modulului", en: "Module height", nl: "Modulehoogte" },
   standard: {
-    ro: "Standard (~3,0 m total, 2,70 m liber)",
-    en: "Standard (~3.0 m total, 2.70 m clear)",
-    nl: "Standaard (~3,0 m totaal, 2,70 m vrij)",
+    ro: `Standard (~${STANDARD_TOTAL_M.toFixed(2).replace(".", ",")} m total, 2,70 m liber)`,
+    en: `Standard (~${STANDARD_TOTAL_M.toFixed(2)} m total, 2.70 m clear)`,
+    nl: `Standaard (~${STANDARD_TOTAL_M.toFixed(2).replace(".", ",")} m totaal, 2,70 m vrij)`,
   },
   low: {
     ro: "Jos (≤ 2,5 m total, acoperiș plat, ~1,90 m liber)",

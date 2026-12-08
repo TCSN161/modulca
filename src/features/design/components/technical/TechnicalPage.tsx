@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
-import { useDesignStore, WALL_THICKNESS_SPECS } from "../../store";
-import type { WallThickness } from "../../store";
+import { useDesignStore } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
 import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import StepNav from "../shared/StepNav";
 import TechnicalDrawing from "./TechnicalDrawing";
+import TechSpecsPanel from "./TechSpecsPanel";
+import { DEFAULT_TIER, type TierId } from "../../specs/tierBuildUps";
 import {
   findDrawingSvg,
   downloadPdf,
@@ -37,17 +38,6 @@ const DRAWING_TYPES = [
   { id: "foundation-detail", label: "Foundation Detail" },
 ];
 
-/** Get wall layer info from the single source of truth in store.ts */
-function getWallLayers(thickness: WallThickness = 25) {
-  const spec = WALL_THICKNESS_SPECS[thickness];
-  return spec.layers.map((l) => ({
-    material: l.material,
-    thickness: `${l.mm}mm`,
-  }));
-}
-
-const WALL_THICKNESS_OPTIONS: WallThickness[] = [15, 25, 30];
-
 export default function TechnicalPage() {
   const projectId = useProjectId();
   const { modules, selectedModule, setSelectedModule } = useDesignStore();
@@ -60,7 +50,7 @@ export default function TechnicalPage() {
   const [permitOpen, setPermitOpen] = useState(false);
   const [presentationOpen, setPresentationOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"none" | "drawings" | "specs">("none");
-  const [wallDetailType, setWallDetailType] = useState<WallThickness>(25);
+  const [wallTier, setWallTier] = useState<TierId>(DEFAULT_TIER); // 5.18: R7 tier for specs + Wall Detail
   const drawingRef = useRef<HTMLDivElement>(null);
 
   useLandDesignSync();
@@ -398,6 +388,7 @@ export default function TechnicalPage() {
                   allModules={modules}
                   drawingType={activeDrawing}
                   projectName="ModulCA Project"
+                  wallTier={wallTier}
                 />
               )}
             </div>
@@ -432,91 +423,9 @@ export default function TechnicalPage() {
 
         {/* ── Right Sidebar ── */}
         <aside className="w-80 flex-shrink-0 border-l border-gray-200 bg-white overflow-y-auto p-4 hidden md:block">
-          <h3 className="mb-4 text-xs font-bold text-gray-500 uppercase tracking-wider">
-            Specifications
-          </h3>
-
           {currentMod && (
             <div className="space-y-5">
-              {/* Module specs */}
-              <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
-                  Module Dimensions
-                </div>
-                <div className="flex justify-between text-xs text-gray-600">
-                  <span>Exterior Size</span>
-                  <span className="font-medium">3000 &times; 3000mm</span>
-                </div>
-                <div className="flex justify-between text-xs text-gray-600">
-                  <span>Interior Area</span>
-                  <span className="font-medium">
-                    7m&sup2; (2400 &times; 2400mm)
-                  </span>
-                </div>
-                <div className="flex justify-between text-xs text-gray-600">
-                  <span>Wall Thickness</span>
-                  <span className="font-medium">300mm</span>
-                </div>
-                <div className="flex justify-between text-xs text-gray-600">
-                  <span>Ceiling Height</span>
-                  <span className="font-medium">2700mm</span>
-                </div>
-                <div className="flex justify-between text-xs text-gray-600">
-                  <span>Floor Slab</span>
-                  <span className="font-medium">200mm</span>
-                </div>
-              </div>
-
-              {/* Materials */}
-              <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
-                  Materials
-                </div>
-                <div className="flex items-center gap-2">
-                  <div
-                    className="h-4 w-4 rounded border border-gray-200"
-                    style={{
-                      backgroundColor: floorMat?.color || "#D4A76A",
-                    }}
-                  />
-                  <span className="text-xs text-gray-700">
-                    Floor: {floorMat?.label || currentMod.floorFinish}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div
-                    className="h-4 w-4 rounded border border-gray-200"
-                    style={{
-                      backgroundColor: wallMat?.color || "#F0EDE5",
-                    }}
-                  />
-                  <span className="text-xs text-gray-700">
-                    Walls: {wallMat?.label || currentMod.wallColor}
-                  </span>
-                </div>
-                <div className="text-xs text-gray-600">
-                  Insulation: Mineral Wool 120mm
-                </div>
-              </div>
-
-              {/* Structural info */}
-              <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
-                  Structural
-                </div>
-                <div className="text-xs text-gray-600">
-                  Frame: Galvanized Steel
-                </div>
-                <div className="text-xs text-gray-600">
-                  Panels: SIP (Structural Insulated Panels)
-                </div>
-                <div className="text-xs text-gray-600">
-                  Foundation: Screw Pile / Pad
-                </div>
-                <div className="text-xs text-gray-600">
-                  Roof: Flat, EPDM Membrane
-                </div>
-              </div>
+              <TechSpecsPanel module={currentMod} floorLabel={floorMat?.label} wallLabel={wallMat?.label} tier={wallTier} onTierChange={setWallTier} />
 
               {/* MEP summary */}
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
@@ -549,86 +458,6 @@ export default function TechnicalPage() {
                 </div>
               </div>
 
-              {/* Layer buildup table — wall type selector + layers from single source of truth */}
-              <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="flex items-center justify-between mb-1">
-                  <div className="text-[10px] font-bold text-gray-400 uppercase">
-                    Wall Layer Buildup
-                  </div>
-                  <div className="flex gap-0.5">
-                    {WALL_THICKNESS_OPTIONS.map((t) => (
-                      <button
-                        key={t}
-                        onClick={() => setWallDetailType(t)}
-                        className={`px-2 py-0.5 text-[9px] rounded font-medium transition-colors ${
-                          wallDetailType === t
-                            ? "bg-brand-amber-500 text-white"
-                            : "bg-gray-200 text-gray-500 hover:bg-gray-300"
-                        }`}
-                      >
-                        {t}cm
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="text-[9px] text-gray-400 mb-1">
-                  {WALL_THICKNESS_SPECS[wallDetailType].label} — U={WALL_THICKNESS_SPECS[wallDetailType].uValue} W/(m²·K)
-                </div>
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="text-left py-1 font-medium text-gray-500">
-                        Layer
-                      </th>
-                      <th className="text-right py-1 font-medium text-gray-500">
-                        Thickness
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {getWallLayers(wallDetailType).map((layer, i) => (
-                      <tr
-                        key={i}
-                        className="border-b border-gray-100 last:border-0"
-                      >
-                        <td className="py-1 text-gray-600">
-                          {layer.material}
-                        </td>
-                        <td className="py-1 text-right text-gray-600 font-medium">
-                          {layer.thickness}
-                        </td>
-                      </tr>
-                    ))}
-                    <tr className="border-t border-gray-300">
-                      <td className="py-1 font-semibold text-gray-700">
-                        Total
-                      </td>
-                      <td className="py-1 text-right font-semibold text-gray-700">
-                        {wallDetailType * 10}mm
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Compliance notes */}
-              <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
-                  Compliance
-                </div>
-                <div className="text-xs text-gray-600">
-                  EN 1090 Steel Structures
-                </div>
-                <div className="text-xs text-gray-600">
-                  EN 14509 SIP Panels
-                </div>
-                <div className="text-xs text-gray-600">
-                  Passive House Compatible
-                </div>
-                <div className="text-xs text-gray-600">
-                  Fire Rating: REI 60
-                </div>
-              </div>
 
               {/* Download buttons */}
               <div className="space-y-2">
@@ -722,15 +551,7 @@ export default function TechnicalPage() {
             )}
             {mobilePanel === "specs" && currentMod && (
               <>
-                <h3 className="mb-3 text-xs font-bold text-gray-500 uppercase">Specifications</h3>
-                <div className="text-xs text-gray-600 space-y-2">
-                  <div className="flex justify-between"><span>Exterior</span><span className="font-medium">3000 x 3000mm</span></div>
-                  <div className="flex justify-between"><span>Interior</span><span className="font-medium">2400 x 2400mm</span></div>
-                  <div className="flex justify-between"><span>Wall</span><span className="font-medium">300mm</span></div>
-                  <div className="flex justify-between"><span>Ceiling</span><span className="font-medium">2700mm</span></div>
-                  <div className="flex justify-between"><span>Floor</span><span className="font-medium">{floorMat?.label || currentMod.floorFinish}</span></div>
-                  <div className="flex justify-between"><span>Walls</span><span className="font-medium">{wallMat?.label || currentMod.wallColor}</span></div>
-                </div>
+                <TechSpecsPanel module={currentMod} floorLabel={floorMat?.label} wallLabel={wallMat?.label} compact />
                 <div className="mt-4 space-y-2">
                   <button onClick={() => { handleDownloadSvg(); setMobilePanel("none"); }} className="w-full rounded-lg bg-brand-amber-500 py-2 text-sm font-bold text-white">
                     Download SVG

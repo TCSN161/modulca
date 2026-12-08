@@ -7,6 +7,7 @@ import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
 import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
 import { MODULE_EXT_M } from "../projectData";
+import { FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/features/design/specs/moduleSpec";
 
 /**
  * Scale denominator for the whole set.
@@ -27,7 +28,7 @@ export function setScale(p: Pick<ProjectData, "gridCols" | "gridRows">, level: P
 /** Real metres → paper millimetres at 1:denom. */
 export const paper = (m: number, denom: number) => (m * 1000) / denom;
 
-export const WALL_M = 0.25;
+export const WALL_M = MODULE_WALL_M; // 5.18: one source (specs/moduleSpec.ts)
 
 export interface BuildUp {
   /** Ground → underside of the floor cassette (supports zone). */
@@ -47,9 +48,9 @@ export interface BuildUp {
  */
 export function buildUp(p: Pick<ProjectData, "heightVariant" | "foundation">): BuildUp {
   const h = heightSpec(p.heightVariant);
-  const groundGap = p.foundation === "concrete" ? 0.1 : 0.15; // piles are cut to the same level as pads
-  const floor = 0.25;
-  const roofNominal = h.totalM - 0.15 - floor - h.clearM;
+  const groundGap = p.foundation === "concrete" ? 0.1 : GROUND_GAP_M; // piles are cut to the same level as pads
+  const floor = FLOOR_CASSETTE_M;
+  const roofNominal = h.totalM - GROUND_GAP_M - floor - h.clearM;
   const roof = Math.max(0.2, Math.round(roofNominal * 100) / 100);
   const total = Math.round((groundGap + floor + h.clearM + roof) * 100) / 100;
   return {

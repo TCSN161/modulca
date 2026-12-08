@@ -93,9 +93,9 @@ export const ANNEX_TYPES: AnnexType[] = [
     kind: "garage", status: "soon", tier: "T1–T2", lowModuleOk: false,
     label: { ro: "Garaj", en: "Garage", nl: "Garage" },
     note: {
-      ro: "O mașină are nevoie de 2 module în lățime (interior 2,4 m nu ajunge pentru deschiderea ușii).",
-      en: "A car needs 2 modules in width (a 2.4 m interior leaves no room to open the door).",
-      nl: "Een auto heeft 2 modules in de breedte nodig (2,4 m binnen laat geen ruimte om de deur te openen).",
+      ro: "O mașină are nevoie de 2 module în lățime (interiorul de 2,5 m nu ajunge pentru deschiderea ușii).",
+      en: "A car needs 2 modules in width (a 2.5 m interior leaves no room to open the door).",
+      nl: "Een auto heeft 2 modules in de breedte nodig (2,5 m binnen laat geen ruimte om de deur te openen).",
     },
   },
   {

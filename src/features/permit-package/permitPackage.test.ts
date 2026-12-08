@@ -52,10 +52,10 @@ describe("buildProjectData", () => {
     const p = buildProjectData([mod()], { projectNo: "MCA-2026-0001", projectTitle: "Birou", date: "2026-12-08" });
     expect(p).toMatchObject({ builtAreaM2: 9, usableAreaM2: 6.25, totalHeightM: 2.5, heightVariant: "low", gridCols: 1, gridRows: 1, foundation: "pads", annexKind: "garden-office", useRo: "birou de grădină" });
   });
-  it("any standard module makes the project standard (3.0 m)", () => {
+  it("any standard module makes the project standard (3.30 m)", () => {
     const p = buildProjectData([mod(), mod({ col: 1, heightVariant: undefined })], { projectNo: "x", projectTitle: "y" });
     expect(p.heightVariant).toBe("standard");
-    expect(p.totalHeightM).toBe(3);
+    expect(p.totalHeightM).toBe(3.3);
     expect(p.gridCols).toBe(2);
   });
   it("formats dates and lists 6 sheets for P2", () => {
