@@ -38,6 +38,18 @@ Fiecare strat = modul separat în cod (`src/features/permit-package/` propus), a
 3. **Cazul real pentru testul 4** (un teren și o anexă concretă).
 4. Prețul pe pachet / pe traseu (privat).
 
+## 4b. Rămas după 5.21 (PR #22, 8 dec) — de urmărit de MAIN
+
+| # | Ce | Cine / când |
+|---|---|---|
+| 1 | Planul refolosit: etichetele mobilierului în română, cotele în **cm** (acum engleză + mm) | 5.22 |
+| 2 | Scara: un modul desenat la **1:25** (lizibil), 2+ module la 1:50 automat. Pentru P2 legea nu impune scara; P3/P4 (Anexa 3) cer 1:50 → păstrăm 1:25 la P2, 1:50 forțat la P3+ | 5.22 |
+| 3 | Piese încă „în pregătire” în borderou: plan de situație, detalii 1:10, schemă electrică, listă materiale, instrucțiuni montaj + exploatare, PV recepție, carte tehnică, ghid Registrul Național | 5.22 (scrise) · 5.23 (plan de situație + detalii) |
+| 4 | Formularul „dosarul clientului” + descărcarea pachetului în aplicație + plata (Stripe TEST) | 5.23 / 4.08 |
+| 5 | Avertisment: birou / spațiu locuit pe modulul jos (1,90 m liber) | 5.22 |
+| 6 | Grosimi de straturi, tălpi, piloți = valori de ciornă → arhitect / inginer partener | 15 ian 2027 |
+| 7 | Înălțimea modulului standard: secțiunea 3,30 m vs `moduleHeight.ts` ~3,0 m → se aliniază după răspunsul lui Costin la întrebarea 6 despre vizualizatorul 3D | după răspuns |
+
 ## 5. Poarta de 31 dec
 
 - [ ] Din „Vreau o anexă” → pachet descărcabil (piese desenate + scrise + formular) pentru F1 și N1
