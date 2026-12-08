@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  DIMENSION_ROWS, DRAFT_NOTE, FLOOR_CASSETTE_M, MODULE_EXTERIOR_M, MODULE_INTERIOR_M, MODULE_WALL_M,
+  DIMENSION_ROWS, DRAFT_NOTE, FLOOR_CASSETTE_M, mm, MODULE_EXTERIOR_M, MODULE_INTERIOR_M, MODULE_WALL_M,
   STANDARD_ROWS, STRUCTURE_ROWS, heightValue, FLAT_ROOF_M, GROUND_GAP_M, HEIGHT_VARIANTS,
 } from "./moduleSpec";
 import { HEIGHT_ROUTE, MODULE_HEIGHTS, tallestVariant } from "../annex/moduleHeight";
 import { FALLBACK_PRICES, MODULE_BOMS } from "@/features/pricing/fallback-prices";
-import { TIERS, tierBuildUp, totalMm } from "./tierBuildUps";
+import { MVP_WALL_MM, TIERS, tierBuildUp, totalMm } from "./tierBuildUps";
 import { WALL_M, buildUp } from "@/features/permit-package/drawings/geometry";
 import { EXT, INT, WALL_THICKNESS } from "../components/technical/drawingConstants";
 
@@ -57,16 +57,21 @@ describe("5.18 module spec — one source of truth", () => {
     expect(tallestVariant(["low", "low"])).toBe("low");
   });
 
-  it("has five R7 tiers with wall/floor/roof layers named in RO/EN/NL", () => {
-    expect(TIERS.map((t) => t.id)).toEqual(["T1", "T2", "T3", "T4", "T5"]);
+  it("5.23: four R10 tiers (T5 out of the offer) with wall/floor/roof layers named in RO/EN/NL", () => {
+    expect(TIERS.map((t) => t.id)).toEqual(["T1", "T2", "T3", "T4"]);
     for (const t of TIERS) {
       for (const part of [t.wall, t.floor, t.roof]) {
         expect(part.length).toBeGreaterThan(1);
         for (const l of part) for (const lang of LANGS) expect(l.name[lang]).toBeTruthy();
       }
     }
-    expect(totalMm(tierBuildUp("T4").wall)).toBe(294); // R7: "total 30 cm"
-    expect(tierBuildUp("T4").u.wall).toBe(0.18);
+    expect(totalMm(tierBuildUp("T3").wall)).toBe(250); // R10 §3: MVP wall 25 cm = app geometry
+    expect(MVP_WALL_MM).toBe(mm(MODULE_WALL_M));
+    expect(tierBuildUp("T3").status).toBe("mvp");
+    expect(totalMm(tierBuildUp("T4").wall)).toBe(300); // R10 §4: premium 30 cm, after the MVP
+    expect(tierBuildUp("T4").status).toBe("after-mvp");
+    expect(totalMm(tierBuildUp("T3").floor)).toBeLessThanOrEqual(250); // fits the 25 cm cassette
+    expect(tierBuildUp("T3").u).toEqual({ wall: 0.25, floor: 0.2, roof: 0.2 });
   });
 
   it("5.23: flat EPDM roof for every height in the MVP; no pitched roof in the module cost templates", () => {

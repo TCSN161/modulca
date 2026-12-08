@@ -3,6 +3,7 @@
  * from the project's build-up (geometry.ts). DOM SVG in A3 paper mm.
  */
 import type { WallSide } from "@/features/design/store";
+import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { roNum } from "../conformity";
 import { MODULE_EXT_M } from "../projectData";
 import { buildUp, facadeWidth, gridBox, openings, paper, SIDE_RO, WALL_M, type BuildUp } from "./geometry";
@@ -74,9 +75,9 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       <Level x={x0 + W + 6} y={yTop} value={bu.topLevel} />
       <Level x={x0 + W + 6} y={yFloorTop} value={0} />
       <Level x={x0 + W + 6} y={yG} value={bu.groundLevel} />
-      <Note x={x0 + W - p(1)} y={yTop + p(bu.roof) / 2} tx={x0 + W + 28} ty={yTop - 6} text="acoperiș: EPDM, OSB 18 mm, grinzi lemn C24 + izolație" />
-      <Note x={x0 + W - w / 2} y={yCeil + p(bu.clear) / 2} tx={x0 + W + 28} ty={yCeil + p(bu.clear) / 2} text="perete 25 cm: lambriu, folie, montanți lemn + vată, OSB, finisaj" />
-      <Note x={x0 + W - p(1)} y={yFloorTop + p(bu.floor) / 2} tx={x0 + W + 28} ty={yFloorTop + 6} text="pardoseală: casetă din lemn 25 cm, izolată" />
+      <Note x={x0 + W - p(1)} y={yTop + p(bu.roof) / 2} tx={x0 + W + 28} ty={yTop - 6} text={MVP_BUILDUP_RO.roof} />
+      <Note x={x0 + W - w / 2} y={yCeil + p(bu.clear) / 2} tx={x0 + W + 28} ty={yCeil + p(bu.clear) / 2} text={MVP_BUILDUP_RO.wall} />
+      <Note x={x0 + W - p(1)} y={yFloorTop + p(bu.floor) / 2} tx={x0 + W + 28} ty={yFloorTop + 6} text={MVP_BUILDUP_RO.floor} />
       <Caption x={x0 + W / 2} y={yG + below + 20} title="SECȚIUNE A-A" scale={`1:${denom}`} />
       <text x={AREA.x + 2} y={AREA.y + 188} fontSize={FS.small} fontWeight="bold">
         {`Înălțimea maximă de la teren: ${roNum(bu.total)} m · înălțime liberă: ${roNum(bu.clear)} m · ±0,00 = cota pardoselii finite`}

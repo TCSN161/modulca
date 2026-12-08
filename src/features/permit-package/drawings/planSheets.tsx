@@ -5,6 +5,7 @@
  */
 import CombinedFloorPlanDrawing from "@/features/design/components/technical/drawings/CombinedFloorPlanDrawing";
 import type { ModuleConfig } from "@/features/design/store";
+import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { roNum } from "../conformity";
 import { lowHeightWarningRo } from "../lowHeight";
 import { MODULE_EXT_M } from "../projectData";
@@ -158,7 +159,7 @@ export function RoofSheet({ modules, project, denom }: SheetProps) {
       <rect x={ox} y={oy - paper(0.12, denom)} width={W} height={paper(0.12, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} />
       <circle cx={ox + paper(0.2, denom)} cy={oy - paper(0.06, denom)} r={paper(0.05, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} />
       <Note x={ox + W * 0.7} y={oy - paper(0.06, denom)} tx={ox + W + 10} ty={oy - 8} text="jgheab + burlan Ø80 mm" />
-      <Note x={ox + W * 0.75} y={oy + H * 0.6} tx={ox + W + 10} ty={oy + H * 0.6} text="membrană EPDM pe OSB 18 mm, termoizolație" />
+      <Note x={ox + W * 0.75} y={oy + H * 0.6} tx={ox + W + 10} ty={oy + H * 0.6} text={MVP_BUILDUP_RO.roof} />
       <Note x={ox + W - t / 2} y={oy + H * 0.3} tx={ox + W + 10} ty={oy + H * 0.3} text="atic / bordură din lemn, șorț de tablă" />
       <DimH x1={ox} x2={ox + W} y={oy + H + 8} cm={(W * denom) / 10} />
       <DimV x={ox - 8} y1={oy} y2={oy + H} cm={(H * denom) / 10} />

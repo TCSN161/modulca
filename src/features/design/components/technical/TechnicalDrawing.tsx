@@ -19,7 +19,7 @@ interface Props {
   allModules?: ModuleConfig[];
   drawingType: string;
   projectName?: string;
-  /** 5.18: R7 tier for the Wall Detail drawing (default T3). */
+  /** 5.23: R10 tier for the Wall Detail drawing (default T3 = MVP 25 cm wall). */
   wallTier?: TierId;
 }
 

@@ -8,6 +8,7 @@
 import { checkArt299, eligibility, ELIGIBILITY_RO, roNum, type CheckStatus } from "./conformity";
 import { HEIGHT_ROUTE } from "@/features/design/annex/moduleHeight";
 import { buildUp } from "./drawings/geometry";
+import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { lowHeightWarningRo } from "./lowHeight";
 import { roDate } from "./projectData";
 import { FIRM, PHASE_RO } from "./titleBlock";
@@ -91,15 +92,16 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       title: "4. Soluția constructivă",
       paragraphs: [
         `Infrastructură. ${FOUNDATION_TEXT[project.foundation]}`,
-        "Suprastructură. Fiecare modul este o structură autoportantă din lemn de rășinoase clasa C24: casetă de pardoseală de 25 cm, pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu plăci OSB și acoperiș din grinzi de lemn. Modulele se prind între ele și de reazeme numai mecanic (șuruburi, plăci și colțari metalici), astfel încât construcția este demontabilă și se poate muta.",
+        "Suprastructură. Fiecare modul este o structură autoportantă din lemn de rășinoase clasa C24: casetă de pardoseală de 25 cm, pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu plăci OSB și acoperiș plat din grinzi de lemn. Modulele se prind între ele și de reazeme numai mecanic (șuruburi, plăci și colțari metalici), astfel încât construcția este demontabilă și se poate muta.",
         "Ancorare la vânt. Modulul se ancorează de reazeme cu colțari metalici și, la nevoie, cu ancore de pământ înșurubate. Încărcările din zăpadă și vânt se verifică pentru zona amplasamentului (CR 1-1-3, CR 1-1-4) — de confirmat de inginer.",
+        `Alcătuirea straturilor (orientativă, după documentația furnizorilor): ${MVP_BUILDUP_RO.wall}; ${MVP_BUILDUP_RO.floor}; ${MVP_BUILDUP_RO.roof}.`,
       ],
     },
     {
       title: "5. Materiale și finisaje",
       paragraphs: [
-        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș: membrană EPDM pe OSB 18 mm, termoizolație din vată minerală, atic din lemn cu șorț de tablă. Tâmplărie din lemn sau PVC cu geam termoizolant.`,
-        "Interior: placări din OSB / plăci de gips-carton sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
+        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș plat (terasă), la fel pentru toate înălțimile: membrană EPDM 1,14 mm, termoizolație PIR, barieră de vapori, OSB 18 mm în pantă, atic din lemn cu șorț de tablă. Tâmplărie din lemn sau PVC cu geam termoizolant.`,
+        "Interior: placări din plăci de gips-fibră sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
       ],
     },
     {

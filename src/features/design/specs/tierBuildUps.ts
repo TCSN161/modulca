@@ -1,16 +1,24 @@
 /**
- * 5.18 — wall / floor / roof build-ups per tier T1–T5, from R7
- * (`docs/research/2026-11-30-R7-module-build-ups.md` §1, §3–§5).
+ * Wall / floor / roof build-ups per tier — 5.23: from R10 (supplier
+ * documentation, `docs/research/2026-12-09-R10-real-build-ups-suppliers.md`
+ * §1, §3–§6, §8), replacing the R7 set (5.18).
+ *
+ * MVP (Costin, 8–9 Dec 2026): ONE 25 cm wall, asymmetric — ≈ 5 cm inside the
+ * frame, 10 cm frame, ≈ 10 cm outside → 2.50 m interior. T3 is that wall;
+ * T2 is the same wall without the outer wood-fibre board; T1 is the summer
+ * shell. T4 = the 30 cm symmetric wall (premium, AFTER the MVP: interior
+ * 2.40 m, not in the app geometry). T5 is out of the offer until calculated.
+ * Floor: 25 cm cassette. Roof: flat warm roof with EPDM for every height.
  *
  * One source for every screen that lists layers (Technical → Specifications,
- * Wall Detail drawing). Draft values: not checked by an engineer or an
- * architect, so every screen that shows them says "orientativ".
- * `mm: null` = thickness not set yet (R7 leaves it to the engineer);
- * `mm: 0` = a membrane or film (no thickness that matters).
+ * Wall Detail drawing). ORIENTATIVE: not checked by an engineer or an
+ * architect (R10 §10, January 2027). U values are estimates (EN ISO 6946
+ * simplified, no thermal bridges), never a guarantee.
+ * `mm: null` = thickness not set yet; `mm: 0` = a membrane, film or mesh.
  */
 import type { LocalText } from "../rules/types";
 
-export type TierId = "T1" | "T2" | "T3" | "T4" | "T5";
+export type TierId = "T1" | "T2" | "T3" | "T4";
 
 /** Drives the hatch in the Wall Detail drawing. */
 export type LayerKind =
@@ -26,137 +34,120 @@ export interface Layer {
 export interface TierBuildUp {
   id: TierId;
   use: LocalText;
+  /** "mvp" = offered now; "after-mvp" = premium, shown for information only. */
+  status: "mvp" | "after-mvp";
   /** Wall, inside → outside. */
   wall: Layer[];
   /** Floor, top → bottom. */
   floor: Layer[];
   /** Roof, inside → outside. */
   roof: Layer[];
-  /** U, W/(m²·K), parallel-path estimate (R7 §2: add 10–15 %). */
+  /** U ESTIMATE, W/(m²·K), without thermal bridges (R10 §8: add ~15 %). Not a guaranteed value. */
   u: { wall: number; floor: number; roof: number };
 }
 
 const L = (mm: number | null, kind: LayerKind, ro: string, en: string, nl: string): Layer => ({ mm, kind, name: { ro, en, nl } });
 
-// Shared layers (same words in every tier).
-const OSB_AIR = L(15, "osb", "OSB/3 15 mm, îmbinări bandate (etanș)", "OSB/3, taped joints (airtight)", "OSB/3, afgeplakte naden (luchtdicht)");
-const FRAME_MW = L(100, "frame", "Cadru lemn C24 + vată minerală", "Timber frame C24 + mineral wool", "Houtskelet C24 + minerale wol");
-const BATTEN = L(24, "batten", "Șipci, strat de aer ventilat", "Battens, ventilated air gap", "Regels, geventileerde spouw");
+// ── Wall layers (R10 §3, §4) ──
+const GYPSUM_FIBRE = L(12.5, "board", "Placă gips-fibră (EN 15283-2)", "Gypsum fibre board (EN 15283-2)", "Gipsvezelplaat (EN 15283-2)");
+const SERVICE_BATTENS = L(25, "batten", "Șipci 50×25, gol de instalații", "Battens 50×25, service cavity", "Regels 50×25, installatiezone");
+const VCL_VARIABLE = L(0, "membrane", "Membrană de vapori cu sd variabil, bandată", "Variable-sd vapour control membrane, taped", "Vochtvariabele dampremmer, afgeplakt");
+const OSB12 = L(12, "osb", "OSB/3 12 mm, îmbinări bandate", "OSB/3 12 mm, taped joints", "OSB/3 12 mm, afgeplakte naden");
+const FRAME_MW = L(100, "frame", "Cadru lemn C24 + vată minerală 100", "Timber frame C24 + mineral wool 100", "Houtskelet C24 + minerale wol 100");
+const FIBRE55 = L(55, "fibre", "Placă fibră de lemn exterioară (EN 13171)", "Wood-fibre sheathing board (EN 13171)", "Houtvezel-buitenplaat (EN 13171)");
+const UV_MEMBRANE = L(0, "membrane", "Membrană de fațadă rezistentă UV (EN 13859-2)", "UV-resistant façade membrane (EN 13859-2)", "UV-bestendig gevelmembraan (EN 13859-2)");
+const VENT_BATTENS = L(25, "batten", "Șipci 50×25, strat de aer ventilat", "Battens 50×25, ventilated air gap", "Regels 50×25, geventileerde spouw");
 const CLAD = L(20, "cladding", "Lambriu exterior din lemn", "Timber cladding", "Houten gevelbekleding");
-const FIBRE60 = L(60, "fibre", "Plăci fibră de lemn", "Wood fibre board", "Houtvezelplaat");
-const FLOOR_TOP = L(22, "osb", "OSB / dușumea", "OSB / floorboards", "OSB / vloerdelen");
-const EPDM = L(0, "membrane", "Membrană EPDM", "EPDM membrane", "EPDM-membraan");
-const DECK = L(22, "deck", "Astereală / OSB", "Deck (OSB / boards)", "Dakbeschot (OSB / planken)");
-const VCL = L(0, "membrane", "Barieră de vapori", "Vapour control layer", "Dampremmende laag");
-const JOISTS_EMPTY = L(null, "joist", "Grinzi lemn (goale)", "Timber joists (empty)", "Houten balken (leeg)");
+
+// ── Floor cassette 25 cm, top → bottom (R10 §5) ──
+const FLOOR_OSB22 = L(22, "osb", "OSB/3 22 mm nut-feder, bandat", "OSB/3 22 mm tongue & groove, taped", "OSB/3 22 mm messing-groef, afgeplakt");
+const FLOOR_JOISTS_200 = L(200, "joist", "Grinzi lemn 200 + vată minerală", "Timber joists 200 + mineral wool", "Houten balken 200 + minerale wol");
+const DHF15 = L(15, "fibre", "Placă DHF sub podea, etanșă la vânt, bandată", "DHF board under the floor, windtight, taped", "DHF-plaat onder de vloer, winddicht, afgeplakt");
+const MESH = L(0, "membrane", "Plasă metalică anti-rozătoare", "Rodent mesh (galvanised steel)", "Knaagdiergaas (verzinkt staal)");
+
+// ── Flat warm roof with EPDM, inside → outside (R10 §6) ──
+const ROOF_JOISTS = L(120, "joist", "Grinzi lemn 80×120, gol neventilat", "Timber joists 80×120, unvented void", "Houten balken 80×120, ongeventileerde ruimte");
+const ROOF_OSB18 = L(18, "deck", "OSB/3 18 mm, cu pantă", "OSB/3 18 mm deck, laid to falls", "OSB/3 18 mm dakbeschot, op afschot");
+const ROOF_VCL = L(0, "membrane", "Barieră de vapori de terasă", "Flat-roof vapour barrier", "Dampscherm plat dak");
+const EPDM = L(1.14, "membrane", "Membrană EPDM 1,14 mm (EN 13956)", "EPDM membrane 1.14 mm (EN 13956)", "EPDM-membraan 1,14 mm (EN 13956)");
+const pir = (mm: number) => L(mm, "pir", `PIR pentru terase ${mm} mm (EN 13165)`, `Flat-roof PIR ${mm} mm (EN 13165)`, `PIR voor platte daken ${mm} mm (EN 13165)`);
 
 export const TIERS: TierBuildUp[] = [
   {
     id: "T1",
-    use: { ro: "Vară: foișor, magazie, bucătărie de vară, carport", en: "Summer: gazebo, shed, summer kitchen, carport", nl: "Zomer: prieel, schuur, zomerkeuken, carport" },
+    status: "mvp",
+    use: { ro: "Vară: foișor, magazie, bucătărie de vară, carport (neizolat)", en: "Summer: gazebo, shed, summer kitchen, carport (uninsulated)", nl: "Zomer: prieel, schuur, zomerkeuken, carport (niet geïsoleerd)" },
     wall: [
-      L(18, "osb", "Plăci OSB sau scânduri", "OSB or boards", "OSB of planken"),
+      L(12, "osb", "OSB/3 12 mm", "OSB/3 12 mm", "OSB/3 12 mm"),
       L(100, "frame", "Cadru lemn C24, neizolat", "Timber frame C24, no insulation", "Houtskelet C24, niet geïsoleerd"),
-      L(0, "membrane", "Folie respirantă (opțional)", "Breather membrane (optional)", "Dampopen folie (optioneel)"),
-      L(27, "batten", "Șipci, strat de aer ventilat", "Battens, ventilated air gap", "Regels, geventileerde spouw"),
-      CLAD,
+      L(0, "membrane", "Membrană de fațadă (EN 13859-2)", "Façade membrane (EN 13859-2)", "Gevelmembraan (EN 13859-2)"),
+      VENT_BATTENS, CLAD,
     ],
     floor: [
       L(28, "deck", "Dușumea / deck", "Decking / boards", "Vlonder / planken"),
-      L(160, "joist", "Grinzi lemn, dedesubt deschis cu plasă", "Timber joists, open underside with mesh", "Houten balken, open onderzijde met gaas"),
+      L(160, "joist", "Grinzi lemn, dedesubt deschis", "Timber joists, open underside", "Houten balken, open onderzijde"),
+      MESH,
     ],
-    roof: [
-      L(22, "deck", "Scânduri pe grinzi", "Boards on joists", "Planken op balken"),
-      L(0, "membrane", "Membrană bituminoasă / EPDM sau tablă", "Bitumen / EPDM membrane or metal sheet", "Bitumen- / EPDM-membraan of plaatstaal"),
-    ],
+    roof: [ROOF_JOISTS, ROOF_OSB18, EPDM],
     u: { wall: 1.6, floor: 1.8, roof: 3.2 },
   },
   {
     id: "T2",
+    status: "mvp",
     use: { ro: "Sezonier: atelier, depozitare, cameră tehnică, garaj", en: "Seasonal: workshop, storage, technical room, garage", nl: "Seizoen: werkplaats, opslag, technische ruimte, garage" },
-    wall: [
-      L(12.5, "board", "Gips-carton sau lambriu", "Gypsum board or wood boards", "Gipsplaat of houten planken"),
-      OSB_AIR, FRAME_MW,
-      L(16, "fibre", "Fibră de lemn 16 mm sau membrană", "Wood fibre 16 mm or membrane", "Houtvezel 16 mm of membraan"),
-      BATTEN, CLAD,
-    ],
-    floor: [
-      FLOOR_TOP,
-      L(160, "joist", "Grinzi lemn + vată minerală", "Timber joists + mineral wool", "Houten balken + minerale wol"),
-      L(16, "fibre", "Fibră de lemn / placă cimentoasă + plasă", "Wood fibre / cement board + mesh", "Houtvezel / cementplaat + gaas"),
-    ],
-    roof: [
-      L(12.5, "board", "Placare interioară", "Inner lining", "Binnenafwerking"),
-      VCL,
-      L(160, "joist", "Grinzi lemn + vată minerală", "Timber joists + mineral wool", "Houten balken + minerale wol"),
-      L(50, "cavity", "Strat de aer ventilat (acoperiș rece)", "Vented gap (cold roof)", "Geventileerde spouw (koud dak)"),
-      DECK, EPDM,
-    ],
-    u: { wall: 0.34, floor: 0.23, roof: 0.26 },
+    wall: [GYPSUM_FIBRE, SERVICE_BATTENS, VCL_VARIABLE, OSB12, FRAME_MW, UV_MEMBRANE, VENT_BATTENS, CLAD],
+    floor: [FLOOR_OSB22, L(160, "joist", "Grinzi lemn 160 + vată minerală", "Timber joists 160 + mineral wool", "Houten balken 160 + minerale wol"), DHF15, MESH],
+    roof: [ROOF_JOISTS, ROOF_OSB18, ROOF_VCL, pir(80), EPDM],
+    u: { wall: 0.37, floor: 0.24, roof: 0.24 },
   },
   {
     id: "T3",
-    use: { ro: "Tot anul: birou de grădină, sală de sport, baie", en: "All-year: garden office, gym, bathroom", nl: "Heel het jaar: tuinkantoor, fitnessruimte, badkamer" },
-    wall: [
-      L(12.5, "board", "Gips-fibră", "Gypsum fibre board", "Gipsvezelplaat"),
-      L(40, "cavity", "Spațiu pentru instalații (gol)", "Service cavity (empty)", "Installatiezone (leeg)"),
-      OSB_AIR, FRAME_MW, FIBRE60, BATTEN, CLAD,
-    ],
-    floor: [
-      FLOOR_TOP,
-      L(200, "joist", "Grinzi lemn + vată minerală", "Timber joists + mineral wool", "Houten balken + minerale wol"),
-      L(16, "fibre", "Placă de protecție + plasă", "Protection board + mesh", "Beschermplaat + gaas"),
-    ],
-    roof: [JOISTS_EMPTY, DECK, VCL, L(100, "pir", "PIR în pantă (acoperiș cald)", "Tapered PIR (warm roof)", "PIR op afschot (warm dak)"), EPDM],
-    u: { wall: 0.23, floor: 0.18, roof: 0.21 },
+    status: "mvp",
+    use: { ro: "Tot anul (MVP): birou de grădină, sală de sport, baie — perete 25 cm", en: "All-year (MVP): garden office, gym, bathroom — 25 cm wall", nl: "Heel het jaar (MVP): tuinkantoor, fitnessruimte, badkamer — wand 25 cm" },
+    wall: [GYPSUM_FIBRE, SERVICE_BATTENS, VCL_VARIABLE, OSB12, FRAME_MW, FIBRE55, UV_MEMBRANE, VENT_BATTENS, CLAD],
+    floor: [FLOOR_OSB22, FLOOR_JOISTS_200, DHF15, MESH],
+    roof: [ROOF_JOISTS, ROOF_OSB18, ROOF_VCL, pir(100), EPDM],
+    u: { wall: 0.25, floor: 0.2, roof: 0.2 },
   },
   {
     id: "T4",
-    use: { ro: "Nivel nZEB: camere folosite tot anul, oaspeți, birou", en: "nZEB level: all-year rooms, guests, office", nl: "BENG-niveau: kamers voor heel het jaar, gasten, kantoor" },
+    status: "after-mvp",
+    use: { ro: "Premium, după MVP: perete 30 cm simetric (interior 2,40 m)", en: "Premium, after the MVP: 30 cm symmetric wall (2.40 m inside)", nl: "Premium, na de MVP: symmetrische wand 30 cm (2,40 m binnen)" },
     wall: [
-      L(15, "board", "Gips-fibră", "Gypsum fibre board", "Gipsvezelplaat"),
-      L(60, "wool", "Spațiu pentru instalații + vată minerală", "Service cavity + mineral wool", "Installatiezone + minerale wol"),
-      OSB_AIR, FRAME_MW, FIBRE60, BATTEN, CLAD,
+      L(25, "board", "Două plăci gips-fibră 2×12,5 (EN 15283-2)", "Two gypsum fibre boards 2×12.5 (EN 15283-2)", "Twee gipsvezelplaten 2×12,5 (EN 15283-2)"),
+      L(60, "wool", "Strat de instalații pe șipci + vată minerală", "Service layer on battens + mineral wool", "Installatiezone op regels + minerale wol"),
+      VCL_VARIABLE,
+      L(15, "osb", "OSB/3 15 mm, îmbinări bandate", "OSB/3 15 mm, taped joints", "OSB/3 15 mm, afgeplakte naden"),
+      FRAME_MW, FIBRE55, UV_MEMBRANE, VENT_BATTENS, CLAD,
     ],
-    floor: [
-      FLOOR_TOP,
-      L(200, "joist", "Grinzi lemn + vată minerală", "Timber joists + mineral wool", "Houten balken + minerale wol"),
-      L(60, "fibre", "Fibră de lemn", "Wood fibre board", "Houtvezelplaat"),
-    ],
-    roof: [JOISTS_EMPTY, DECK, VCL, L(140, "pir", "PIR (acoperiș cald)", "PIR (warm roof)", "PIR (warm dak)"), EPDM],
-    u: { wall: 0.18, floor: 0.15, roof: 0.15 },
-  },
-  {
-    id: "T5",
-    use: { ro: "Aproape pasiv + opțiuni: fotovoltaic, pompă de căldură, ventilare cu recuperare", en: "Near-passive + add-ons: PV, heat pump, MVHR", nl: "Bijna passief + opties: PV, warmtepomp, WTW-ventilatie" },
-    wall: [
-      L(15, "board", "Gips-fibră", "Gypsum fibre board", "Gipsvezelplaat"),
-      L(60, "wool", "Spațiu pentru instalații + vată minerală", "Service cavity + mineral wool", "Installatiezone + minerale wol"),
-      OSB_AIR, FRAME_MW,
-      L(60, "pir", "PIR 60 mm (sau 120 mm fibră de lemn, ~36 cm)", "PIR 60 mm (or 120 mm wood fibre, ~36 cm)", "PIR 60 mm (of 120 mm houtvezel, ~36 cm)"),
-      BATTEN, CLAD,
-    ],
-    floor: [
-      FLOOR_TOP,
-      L(240, "joist", "Grinzi I + izolație", "I-joists + insulation", "I-liggers + isolatie"),
-      L(100, "fibre", "Fibră de lemn", "Wood fibre board", "Houtvezelplaat"),
-    ],
-    roof: [
-      L(160, "joist", "Grinzi lemn izolate", "Insulated timber joists", "Geïsoleerde houten balken"),
-      DECK, VCL, L(140, "pir", "PIR (hibrid)", "PIR (hybrid)", "PIR (hybride)"), EPDM,
-    ],
-    u: { wall: 0.14, floor: 0.11, roof: 0.09 },
+    floor: [FLOOR_OSB22, FLOOR_JOISTS_200, DHF15, MESH],
+    roof: [ROOF_JOISTS, ROOF_OSB18, ROOF_VCL, pir(140), EPDM],
+    u: { wall: 0.19, floor: 0.2, roof: 0.15 },
   },
 ];
 
-/** Default tier shown first: T3 "all-year" (garden office, the MVP's main use). */
+/** Default tier shown first: T3, the MVP's 25 cm all-year wall. */
 export const DEFAULT_TIER: TierId = "T3";
 
 export function tierBuildUp(id: TierId): TierBuildUp {
   return TIERS.find((t) => t.id === id) ?? TIERS[2];
 }
 
-/** Sum of the layers that have a thickness, mm (≈: R7 gives ranges). */
+/** Sum of the layers that have a thickness, mm (≈: membranes count as 0). */
 export function totalMm(layers: Layer[]): number {
   return Math.round(layers.reduce((s, l) => s + (l.mm ?? 0), 0));
 }
+
+/** The MVP wall (T3), mm — 25 cm, matches MODULE_WALL_M in the app geometry. */
+export const MVP_WALL_MM = totalMm(tierBuildUp("T3").wall);
+
+/**
+ * Short Romanian notes of the MVP build-up (T3) for the P2 drawings and the
+ * memoriu (outside → inside for the wall, as read on a section). Same layers
+ * as TIERS T3 above; orientative (R10).
+ */
+export const MVP_BUILDUP_RO = {
+  wall: "perete 25 cm: lambriu 20, șipci 25 ventilat, membrană UV, fibră de lemn 55, cadru C24 100 + vată, OSB 12, membrană de vapori, șipci 25, gips-fibră 12,5",
+  floor: "pardoseală 25 cm: OSB 22, grinzi 200 + vată minerală, placă DHF 15 bandată, plasă anti-rozătoare",
+  roof: "acoperiș plat: EPDM 1,14, PIR 100, barieră de vapori, OSB 18 în pantă, grinzi C24 80×120",
+} as const;

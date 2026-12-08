@@ -24,7 +24,8 @@ const UI = {
   finishes: { ro: "Finisaje", en: "Finishes", nl: "Afwerking" },
   floorFinish: { ro: "Pardoseală", en: "Floor", nl: "Vloer" },
   wallFinish: { ro: "Pereți", en: "Walls", nl: "Wanden" },
-  buildUp: { ro: "Straturi pe nivel (R7)", en: "Build-up per tier (R7)", nl: "Opbouw per niveau (R7)" },
+  buildUp: { ro: "Straturi pe nivel (R10)", en: "Build-up per tier (R10)", nl: "Opbouw per niveau (R10)" },
+  afterMvp: { ro: "după MVP: doar informativ, nu e în geometria aplicației", en: "after the MVP: for information, not in the app geometry", nl: "na de MVP: ter informatie, niet in de app-geometrie" },
   wall: { ro: "Perete (interior → exterior)", en: "Wall (inside → outside)", nl: "Wand (binnen → buiten)" },
   floor: { ro: "Pardoseală (sus → jos)", en: "Floor (top → bottom)", nl: "Vloer (boven → onder)" },
   roof: { ro: "Acoperiș (interior → exterior)", en: "Roof (inside → outside)", nl: "Dak (binnen → buiten)" },
@@ -151,6 +152,9 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
               ))}
             </div>
             <div className="text-[10px] text-gray-500">{tier.use[lang]}</div>
+            {tier.status === "after-mvp" && (
+              <div className="text-[10px] font-semibold text-brand-amber-700" data-testid="tier-after-mvp">{UI.afterMvp[lang]}</div>
+            )}
             <LayerTable title={UI.wall[lang]} layers={tier.wall} u={tier.u.wall} lang={lang} />
             <LayerTable title={UI.floor[lang]} layers={tier.floor} u={tier.u.floor} lang={lang} />
             <LayerTable title={UI.roof[lang]} layers={tier.roof} u={tier.u.roof} lang={lang} />

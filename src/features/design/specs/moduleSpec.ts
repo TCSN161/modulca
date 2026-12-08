@@ -5,7 +5,7 @@
  * permit package geometry.
  *
  * Built from: layouts.ts (0.25 m walls → interior), annex/moduleHeight.ts
- * (height variants), R7 build-ups (tierBuildUps.ts), the P2 memoriu (C24
+ * (height variants + vertical stack), R10 build-ups (tierBuildUps.ts), the P2 memoriu (C24
  * frame, 25 cm floor cassette). Draft values: not checked by an engineer.
  */
 import { INTERIOR_MAX, INTERIOR_MIN } from "../layouts";
@@ -93,9 +93,17 @@ export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [
   {
     label: { ro: "Pardoseală", en: "Floor", nl: "Vloer" },
     value: {
-      ro: `Casetă din grinzi de lemn ${mm(FLOOR_CASSETTE_M) / 10} cm, ridicată de la sol`,
-      en: `Timber joist cassette ${mm(FLOOR_CASSETTE_M) / 10} cm, raised off the ground`,
-      nl: `Cassette van houten balken ${mm(FLOOR_CASSETTE_M) / 10} cm, vrij van de grond`,
+      ro: `Casetă ${mm(FLOOR_CASSETTE_M) / 10} cm, ridicată de la sol: OSB 22, grinzi 200 + vată minerală, placă DHF bandată, plasă anti-rozătoare`,
+      en: `${mm(FLOOR_CASSETTE_M) / 10} cm cassette, raised off the ground: OSB 22, 200 joists + mineral wool, taped DHF board, rodent mesh`,
+      nl: `Cassette ${mm(FLOOR_CASSETTE_M) / 10} cm, vrij van de grond: OSB 22, balken 200 + minerale wol, afgeplakte DHF-plaat, knaagdiergaas`,
+    },
+  },
+  {
+    label: { ro: "Perete", en: "Wall", nl: "Wand" },
+    value: {
+      ro: `${mm(MODULE_WALL_M) / 10} cm asimetric (MVP): ≈ 5 cm spre interior (gips-fibră, șipci, membrană, OSB), cadru 10 cm cu vată, ≈ 10 cm spre exterior (fibră de lemn, membrană UV, șipci ventilate, lambriu). Varianta de 30 cm simetrică vine după MVP`,
+      en: `${mm(MODULE_WALL_M) / 10} cm asymmetric (MVP): ≈ 5 cm inside the frame (gypsum fibre, battens, membrane, OSB), 10 cm frame with wool, ≈ 10 cm outside (wood fibre, UV membrane, ventilated battens, cladding). The 30 cm symmetric wall comes after the MVP`,
+      nl: `${mm(MODULE_WALL_M) / 10} cm asymmetrisch (MVP): ≈ 5 cm binnen het skelet (gipsvezel, regels, membraan, OSB), skelet 10 cm met wol, ≈ 10 cm buiten (houtvezel, UV-membraan, geventileerde regels, gevelbekleding). De symmetrische wand van 30 cm komt na de MVP`,
     },
   },
   {
@@ -133,7 +141,7 @@ export const STANDARD_ROWS: LocalText[] = [
 
 /** Same wording as the P2 package ("orientativ"). */
 export const DRAFT_NOTE: LocalText = {
-  ro: "Valori orientative (R7), de confirmat de proiectant. Neverificate de inginer sau arhitect.",
-  en: "Indicative values (orientativ, R7), to be confirmed by the designer. Not checked by an engineer or architect.",
-  nl: "Indicatieve waarden (orientativ, R7), te bevestigen door de ontwerper. Niet gecontroleerd door een ingenieur of architect.",
+  ro: "Alcătuiri orientative (R10, documentația furnizorilor), de confirmat de proiectant. Neverificate de inginer sau arhitect.",
+  en: "Orientative build-ups (orientativ, R10 supplier documentation), to be confirmed by the designer. Not checked by an engineer or architect.",
+  nl: "Indicatieve opbouwen (orientativ, R10 leveranciersdocumentatie), te bevestigen door de ontwerper. Niet gecontroleerd door een ingenieur of architect.",
 };

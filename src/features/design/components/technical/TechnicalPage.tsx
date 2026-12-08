@@ -50,7 +50,7 @@ export default function TechnicalPage() {
   const [permitOpen, setPermitOpen] = useState(false);
   const [presentationOpen, setPresentationOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"none" | "drawings" | "specs">("none");
-  const [wallTier, setWallTier] = useState<TierId>(DEFAULT_TIER); // 5.18: R7 tier for specs + Wall Detail
+  const [wallTier, setWallTier] = useState<TierId>(DEFAULT_TIER); // 5.23: R10 tier for specs + Wall Detail
   const drawingRef = useRef<HTMLDivElement>(null);
 
   useLandDesignSync();
