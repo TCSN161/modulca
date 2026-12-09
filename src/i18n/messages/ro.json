@@ -865,7 +865,8 @@
     "variant": {
       "standard": "înalt / standard",
       "medium": "mediu",
-      "low": "jos (≤ 2,5 m)"
+      "low": "jos (≤ 2,5 m)",
+      "sunk": "jos îngropat (≤ 2,5 m, cuvă de pietriș)"
     },
     "missing": "Mai răspundeți la: {fields}",
     "articles": "CATUC: {list}",

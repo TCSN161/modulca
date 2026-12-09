@@ -38,7 +38,8 @@ describe("5.18 module spec — one source of truth", () => {
     expect(heightValue("low", "ro")).toBe("1,90 m liber · ≤ 2,50 m total");
     expect(heightValue("medium", "ro")).toBe("2,40 m liber · 3,00 m total");
     expect(heightValue("standard", "en")).toBe("2.70 m clear · 3.30 m total");
-    expect(HEIGHT_VARIANTS).toEqual(["low", "medium", "standard"]);
+    expect(heightValue("sunk", "ro")).toBe("2,20 m liber · ≤ 2,50 m total");
+    expect(HEIGHT_VARIANTS).toEqual(["low", "sunk", "medium", "standard"]);
   });
 
   it("5.23: three heights computed from one vertical stack (0.15 + 0.25 + clear + 0.20)", () => {
@@ -51,8 +52,10 @@ describe("5.18 module spec — one source of truth", () => {
       expect(b.total).toBe(MODULE_HEIGHTS[v].totalM);
       expect(b.roof).toBe(FLAT_ROOF_M);
     }
-    expect(HEIGHT_ROUTE).toEqual({ low: "P2", medium: "P3", standard: "P3" });
+    expect(HEIGHT_ROUTE).toEqual({ low: "P2", sunk: "P2", medium: "P3", standard: "P3" });
     expect(tallestVariant(["low", "medium"])).toBe("medium");
+    expect(tallestVariant(["low", "sunk"])).toBe("sunk");
+    expect(tallestVariant(["sunk", "medium"])).toBe("medium");
     expect(tallestVariant(["low", undefined])).toBe("standard");
     expect(tallestVariant(["low", "low"])).toBe("low");
   });
@@ -77,7 +80,7 @@ describe("5.18 module spec — one source of truth", () => {
   it("5.23: flat EPDM roof for every height in the MVP; no pitched roof in the module cost templates", () => {
     const roof = STRUCTURE_ROWS.find((r) => r.label.en === "Roof")!;
     for (const lang of LANGS) expect(roof.value[lang]).toMatch(/EPDM/);
-    expect(roof.value.ro).toContain("toate cele trei înălțimi");
+    expect(roof.value.ro).toContain("toate înălțimile");
     const pitched = ["roof-metal-sheet", "roof-bitumen-shingle", "roof-ceramic-tile"];
     for (const b of MODULE_BOMS) for (const id of pitched) expect(b.items[id]).toBeUndefined();
     expect(FALLBACK_PRICES.find((p) => p.isDefault && p.category === "roofing")?.id).toBe("roof-flat-epdm");

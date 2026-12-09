@@ -3,13 +3,14 @@
 /**
  * 5.24 — small card that links a project to its P2 package page. Renders
  * nothing while package sales are off (server flag) or the project is not a
- * low-module annex. Meant for the Finalize step: MAIN mounts it with one line
+ * P2-height annex (low or sunk low, 5.28). Meant for the Finalize step: MAIN mounts it with one line
  * (FinalizePage is a hotspot file, so it is not edited here).
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useDesignStore } from "@/features/design/store";
+import { isP2Height } from "@/features/design/annex/moduleHeight";
 import { uiLocale } from "@/features/design/rules/uiText";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { EMPTY_DOSSIER } from "../dossier/types";
@@ -21,7 +22,7 @@ export default function P2PackageEntry() {
   const lang = uiLocale(useLocale());
   const modules = useDesignStore((s) => s.modules);
   const [show, setShow] = useState(false);
-  const lowAnnex = modules.length > 0 && modules.every((m) => m.heightVariant === "low");
+  const lowAnnex = modules.length > 0 && modules.every((m) => isP2Height(m.heightVariant));
 
   useEffect(() => {
     if (!lowAnnex) return;

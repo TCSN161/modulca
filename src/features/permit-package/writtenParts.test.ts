@@ -17,7 +17,7 @@ const allText = (secs: { title: string; paragraphs: string[]; bullets?: string[]
 describe("materialList", () => {
   const list = materialList(SAMPLE_MODULES, SAMPLE_P2.project);
   it("one module on pads: 9 pads, EPDM roof, one window and one door, every line with a DoP reference", () => {
-    expect(list.find((l) => l.nameRo.startsWith("Placă prefabricată"))?.quantity).toBe(9);
+    expect(list.find((l) => l.nameRo.startsWith("Reazem reglabil"))?.quantity).toBe(9);
     expect(list.find((l) => l.priceId === "roof-flat-epdm")?.quantity).toBeCloseTo(10.4, 1);
     expect(list.find((l) => l.priceId === "win-pvc-double")?.quantity).toBe(1);
     expect(list.find((l) => l.priceId === "door-exterior-wood")?.spec).toContain("180 cm");
@@ -58,7 +58,7 @@ describe("materialList", () => {
     expect(materialList(SAMPLE_MODULES, withF("concrete").project).some((l) => /Beton C20\/25/.test(l.nameRo))).toBe(true);
     const two = [SAMPLE_MODULES[0], { ...SAMPLE_MODULES[0], col: 1 } as ModuleConfig];
     const p2 = { ...SAMPLE_P2.project, moduleCount: 2, gridCols: 2, builtAreaM2: 18, usableAreaM2: 12.5 };
-    expect(materialList(two, p2).find((l) => l.nameRo.startsWith("Placă prefabricată"))?.quantity).toBe(18);
+    expect(materialList(two, p2).find((l) => l.nameRo.startsWith("Reazem reglabil"))?.quantity).toBe(18);
   });
   it("no electrical lines without installation", () => {
     expect(materialList(SAMPLE_MODULES, { ...SAMPLE_P2.project, electrical: false }).some((l) => l.group === "instalatii")).toBe(false);

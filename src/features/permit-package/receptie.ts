@@ -10,6 +10,7 @@ import { roNum } from "./conformity";
 import { documentsFor } from "./documents";
 import type { TextSection } from "./memoriu";
 import { sheetsFor } from "./projectData";
+import { sunkProject } from "./sunkText";
 import type { PackageInputs } from "./types";
 
 // ── Proces-verbal de recepție ────────────────────────────────────────────
@@ -20,7 +21,11 @@ export interface PvCheck { text: string }
 export function pvChecks(inp: PackageInputs): PvCheck[] {
   const p = inp.project;
   return [
-    { text: "Lucrarea este executată conform documentației (planșele A-01 … A-06 și memoriul tehnic)." },
+    { text: `Lucrarea este executată conform documentației (planșele A-01 … ${sunkProject(p) ? "A-07" : "A-06"} și memoriul tehnic).` },
+    ...(sunkProject(p) ? [
+      { text: "Modul jos îngropat: cuva are geotextil, piatră spartă și pietriș pe toată suprafața; drenul are ieșire (puț de infiltrare sau aer liber) și apa turnată de probă s-a scurs." },
+      { text: "Sub casetă rămân ≈ 15 cm ventilați deasupra pietrișului; fusta perforată, șorțul cu lacrimar, tabla sub prag și grătarul de la ușă sunt montate." },
+    ] : []),
     { text: `Amplasarea respectă distanțele din documentație față de limitele de proprietate și față de casă.` },
     { text: `Suprafața construită (${roNum(p.builtAreaM2)} m²) și înălțimea maximă de la teren (${roNum(p.totalHeightM)} m) corespund documentației.` },
     { text: p.foundation === "concrete" ? "Fundația este executată conform proiectului și procesului-verbal de lucrări ascunse." : "Reazemele sunt fără fundație turnată, iar construcția rămâne demontabilă (prinderi mecanice)." },
@@ -68,7 +73,7 @@ export function carteTehnica(inp: PackageInputs): CtChapter[] {
     pk("Borderou"),
     pk("Memoriu tehnic simplificat"),
     pk("Fișa de conformitate art. 299 (semnată de beneficiar)"),
-    ...sheetsFor(inp.level, 50).map((s) => pk(`Planșa ${s.number} — ${s.titleRo}`)),
+    ...sheetsFor(inp.level, 50, { sunk: sunkProject(inp.project) }).map((s) => pk(`Planșa ${s.number} — ${s.titleRo}`)),
     ...(ready("cerere-art295-9") ? [pk("Cererea de încadrare art. 295 alin. (9)"), { title: "Răspunsul scris al primăriei la cererea de încadrare", source: "beneficiar" as const }] : []),
   ];
   return [

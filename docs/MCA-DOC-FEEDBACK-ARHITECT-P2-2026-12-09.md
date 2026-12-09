@@ -20,6 +20,8 @@
 
 **Stare (sesiunea 5.27, 9 dec)**: A1–A11 implementate în generatorul P2 (`src/features/permit-package/`). Eșantion: `docs/research/permit-package/5.27-sample-MCA-2026-0001-P2.pdf` + capturi `5.27-p*.jpg`. Rămas: ușa la colț apare doar în pachet (planul și 3D-ul din aplicație încă o centrează); randarea pe pagina „Imagini” are cârligul `renderImage`, dar pagina pachetului nu o trimite încă; nivelul de finisaj pentru cost e „standard” până îl trimite pagina pachetului. B1–B4 se leagă automat (înălțimi din `moduleHeight.ts`, straturi din `tierBuildUps.ts`).
 
+**Stare B1 (sesiunea 5.28, 9 dec)**: varianta **„jos îngropat”** este în aplicație și în pachetul P2: id `sunk` în `moduleHeight.ts` (2,20 m liber, −0,15 / +0,10, 2,50 m peste terenul natural, P2); alegerea înălțimii recomandă mereu varianta mai înaltă (jos → jos îngropat → mediu); lista de verificare a terenului din R11 §5 e în dosarul clientului și blochează vânzarea dacă lipsește sau nu trece (atunci recomandăm modulul mediu). Planșele arată cuva de pietriș, drenul, fusta, șorțul cu lacrimar și grătarul (A-02…A-05) și au planșa nouă **A-07, detaliu bază 1:10**; memoriul descrie baza, verificarea terenului și întreținerea. Treapta A9 nu mai apare la varianta îngropată. Eșantion: `docs/research/permit-package/5.28-sample-MCA-2026-0002-P2-ingropat.pdf` + capturi `5.28-p*.jpg`. Rămâne de confirmat de inginer (R11 §7).
+
 ## B. Decizii (Costin / inginer)
 
 | # | Observația | Variante | Recomandare MAIN |

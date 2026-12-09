@@ -865,7 +865,8 @@
     "variant": {
       "standard": "hoge / standaard",
       "medium": "middelhoge",
-      "low": "lage (≤ 2,5 m)"
+      "low": "lage (≤ 2,5 m)",
+      "sunk": "lage verzonken (≤ 2,5 m, grindbak)"
     },
     "missing": "Nog te beantwoorden: {fields}",
     "articles": "CATUC: {list}",

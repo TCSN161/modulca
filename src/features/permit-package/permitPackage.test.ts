@@ -69,7 +69,7 @@ describe("low module + lived-in use warning", () => {
   it("garden office on the low module warns; standard module or a shed does not", () => {
     expect(livedInOnLow([mod()])).toEqual(["birou de grădină"]);
     expect(lowHeightWarningRo(buildProjectData([mod()], { projectNo: "x", projectTitle: "y" })))
-      .toBe("Atenție: înălțime liberă mică (1,90 m în modulul jos) pentru birou de grădină — recomandăm modulul mediu sau înalt (notificare, P3).");
+      .toBe("Atenție: înălțime liberă mică (1,90 m în modulul jos) pentru birou de grădină — recomandăm varianta mai înaltă: modulul jos îngropat (≈ 2,20 m liber, tot fără formalități, după verificarea terenului) sau modulul mediu (notificare, P3).");
     expect(livedInOnLow([mod({ heightVariant: "standard" })])).toEqual([]);
     expect(livedInOnLow([mod({ moduleType: "gazebo" }), mod({ moduleType: "storage" })])).toEqual([]);
     expect(livedInOnLow([mod({ moduleType: "bedroom" }), mod({ moduleType: "workshop" })])).toEqual(["cameră de oaspeți / dormitor", "atelier"]);

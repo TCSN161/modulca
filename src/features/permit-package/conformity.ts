@@ -5,6 +5,7 @@
  * Draft, not legal advice; the urbanism certificate / town hall decides.
  */
 import type { LocalText, PackageInputs, TriState } from "./types";
+import { isSunk } from "@/features/design/annex/moduleHeight";
 
 export type CheckStatus = "ok" | "fail" | "check";
 
@@ -35,8 +36,11 @@ export function checkArt299(inp: Pick<PackageInputs, "site" | "project">): Confo
   const cumulated = project.builtAreaM2 + others;
   const foundation: CheckStatus =
     project.foundation === "pads" ? "ok" : project.foundation === "screw-piles" ? "check" : "fail";
+  const sunk = isSunk(project.heightVariant) && project.foundation === "pads";
   const foundationRo = {
-    pads: "tălpi / plăci așezate pe teren, fără excavare și fără beton turnat",
+    pads: sunk
+      ? "modul jos îngropat: reazeme reglabile într-o cuvă de pietriș drenată, fără beton turnat"
+      : "reazeme reglabile pe plăcuțe EPDM, așezate pe teren, fără excavare și fără beton turnat",
     "screw-piles": "piloți înșurubați — de confirmat în scris de primărie (art. 295 alin. 9)",
     concrete: "fundație de beton — nu se încadrează (notificare sau autorizație)",
   }[project.foundation];
@@ -76,7 +80,7 @@ export function checkArt299(inp: Pick<PackageInputs, "site" | "project">): Confo
         nl: `De maximale hoogte is ${roNum(ANNEX_MAX_HEIGHT_M, 1)} m.`,
       },
       status: project.totalHeightM <= ANNEX_MAX_HEIGHT_M + 1e-9 ? "ok" : "fail",
-      valueRo: `${roNum(project.totalHeightM)} m de la teren`,
+      valueRo: `${roNum(project.totalHeightM)} m de la ${sunk ? "terenul natural" : "teren"}`,
     },
     {
       id: "no-foundation",

@@ -18,7 +18,8 @@ import DossierForm from "../dossier/DossierForm";
 import { loadDossier } from "../dossier/storage";
 import { EMPTY_DOSSIER, type P2Dossier } from "../dossier/types";
 import { PREVIEW_WATERMARK_RO } from "../pdf/Watermark";
-import { BLOCK_UI, buildP2Inputs, p2Eligibility } from "../sales/eligibility";
+import { BLOCK_UI, SOFT_REASONS, buildP2Inputs, p2Eligibility } from "../sales/eligibility";
+import { isSunk, tallestVariant } from "@/features/design/annex/moduleHeight";
 import { SALES_UI } from "../sales/i18n";
 import {
   confirmPayment, downloadP2Pdf, fetchQuote, rememberedSession, rememberSession, startCheckout, type QuoteResponse,
@@ -105,7 +106,8 @@ export default function P2PackagePage() {
   }, [projectId]);
 
   const elig = useMemo(() => p2Eligibility(modules, dossier), [modules, dossier]);
-  const hardBlocks = elig.reasons.filter((r) => r !== "dossier-incomplete");
+  const hardBlocks = elig.reasons.filter((r) => !SOFT_REASONS.includes(r));
+  const sunk = isSunk(tallestVariant(modules.map((m) => m.heightVariant)));
   const serverOk = q?.eligibility?.ok ?? false;
 
   const inputs = (watermark?: string) => ({
@@ -167,7 +169,7 @@ export default function P2PackagePage() {
         {q?.enabled && (
           <>
             {!paid && (
-              <DossierForm projectId={projectId} value={dossier} onChange={setDossier} lang={lang} onSaved={(d) => void refresh(d)} />
+              <DossierForm projectId={projectId} value={dossier} onChange={setDossier} lang={lang} sunk={sunk} onSaved={(d) => void refresh(d)} />
             )}
 
             {hardBlocks.length > 0 && !paid && (
@@ -229,9 +231,9 @@ export default function P2PackagePage() {
 
               {busy === "checking" && <p className="text-xs text-gray-600">{SALES_UI.checking[lang]}</p>}
               {notice && <p className="text-xs text-amber-800" data-testid="p2-notice">{SALES_UI[notice][lang]}</p>}
-              {!paid && elig.reasons.includes("dossier-incomplete") && hardBlocks.length === 0 && (
-                <p className="text-xs text-gray-600">{BLOCK_UI["dossier-incomplete"][lang]}</p>
-              )}
+              {!paid && hardBlocks.length === 0 && elig.reasons.filter((r) => SOFT_REASONS.includes(r)).map((r) => (
+                <p key={r} className="text-xs text-gray-600">{BLOCK_UI[r][lang]}</p>
+              ))}
               <p className="text-[11px] text-gray-500">{SALES_UI.testMode[lang]}</p>
               <p className="text-[11px] text-gray-500">{SALES_UI.draftNote[lang]}</p>
             </section>

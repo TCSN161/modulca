@@ -100,8 +100,8 @@ describe("5.19 annex catalogue: groups and R9 routes", () => {
     }
     const sure = ANNEX_TYPES.filter((a) => a.likelyRoute?.sure).map((a) => a.kind);
     expect(sure).toEqual(["summer-kitchen", "bathroom", "garage", "terrace-pergola"]);
-    expect(allowedHeights(annexType("artist-studio")!)).toEqual(["medium", "standard"]);
-    expect(allowedHeights(annexType("garden-lounge")!)).toEqual(["low", "medium", "standard"]);
+    expect(allowedHeights(annexType("artist-studio")!)).toEqual(["sunk", "medium", "standard"]);
+    expect(allowedHeights(annexType("garden-lounge")!)).toEqual(["low", "sunk", "medium", "standard"]);
   });
 
   it("route line: 'traseu probabil, de confirmat' where R9 has ❓", () => {

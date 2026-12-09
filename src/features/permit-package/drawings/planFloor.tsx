@@ -11,6 +11,7 @@ import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { roNum } from "../conformity";
 import { lowHeightWarningRo } from "../lowHeight";
+import { SUNK_PLAN } from "../sunkBase";
 import { MODULE_EXT_M, MODULE_INT_M } from "../projectData";
 import type { ProjectData } from "../types";
 import { buildUp, doorOffset, entranceSteps, gridBox, paper, sectionCut, WALL_M } from "./geometry";
@@ -304,7 +305,9 @@ export function FloorPlanSheet({ modules, project, denom }: { modules: ModuleCon
         `Suprafață utilă: ${roNum(project.usableAreaM2)} m²`,
         `Funcțiune: ${project.useRo}`,
         "Cote în cm; ±0,00 = pardoseala finită; mobilierul este orientativ.",
-        `Treaptă de intrare: ${steps.risers} contratrepte de ${roNum(steps.riser * 100, 0)} cm (teren ${levelRo(buildUp(project).groundLevel)}).`,
+        buildUp(project).sunk
+          ? `Modul jos îngropat: teren natural la ${levelRo(buildUp(project).groundLevel)}; fără treaptă, grătar de ${Math.round(SUNK_PLAN.grating * 100)} cm la ușă (A-07).`
+          : `Treaptă de intrare: ${steps.risers} contratrepte de ${roNum(steps.riser * 100, 0)} cm (teren ${levelRo(buildUp(project).groundLevel)}).`,
         ...(lowHeightWarningRo(project) ? ["", ...splitNote(lowHeightWarningRo(project)!)] : []),
       ]} />
       <Notes x={300} y={AREA.y + 34} bold={[0, 1]} lines={[

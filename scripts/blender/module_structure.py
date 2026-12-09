@@ -13,10 +13,17 @@ Decisions it follows (docs/MCA-DOC-SISTEM-MODUL-DECIZII-2026-12-09.md):
   faces; studs at max 62.5 cm; each module stands alone (two frames side by
   side between modules); heights 2.50 / 3.00 / 3.30 = gap 0.15 + floor 0.25 +
   clear + flat roof 0.20.
+  5.28 "jos_ingropat" (sunk low, R11): the same structure as "jos" but with
+  2.20 m clear, set 0.15 m INTO a drained gravel dish: cassette underside at
+  -0.15, top at +0.10, roof at +2.50 above the NATURAL ground (still P2).
 Draft geometry, not checked by an engineer. Values marked (?) wait for Costin.
 
 Origin: exterior corner of the module at (0, 0); z = 0 is the underside of the
-floor cassette (the 0.15 m gap to the ground is below z = 0).
+floor cassette (the 0.15 m gap to the ground is below z = 0). Each module gets
+a thin "Teren_natural" marker at the natural ground (z = -BASE[variant]: -0.15
+on supports, +0.15 for the sunk module) and the custom properties mca_base_m /
+mca_ground_z. build_all(ground_ref=True) instead puts z = 0 on the natural
+ground for every module (sunk one 0.15 m lower).
 
 Run in Blender:   exec(open(PATH).read()); build_all()
 Run headless:     blender --background --python module_structure.py -- OUT_DIR
@@ -43,7 +50,11 @@ FLOOR_JOIST_H = 0.20
 ROOF = 0.20                # flat roof
 ROOF_JOIST_H = 0.12
 DECK = 0.022               # OSB deck (floor) / 0.018 roof, shown as a board
-HEIGHTS = {"jos": 2.50, "mediu": 3.00, "inalt": 3.30}   # total from the ground
+HEIGHTS = {"jos": 2.50, "jos_ingropat": 2.50, "mediu": 3.00, "inalt": 3.30}   # total above the natural ground
+SUNK = 0.15                # 5.28: cassette underside below the natural ground (sunk low module)
+# cassette underside relative to the natural ground, per variant (+ gap on supports, - when sunk)
+BASE = {"jos": GAP, "jos_ingropat": -SUNK, "mediu": GAP, "inalt": GAP}
+VARIANTS = ("jos", "jos_ingropat", "mediu", "inalt")   # low -> sunk low -> medium -> tall
 
 FRAME_IN = OUT_LAYER                      # outer face of the frame layer
 FRAME_OUT = EXT - OUT_LAYER               # 2.90
@@ -57,12 +68,13 @@ COLORS = {
     "Pardoseala": (0.55, 0.40, 0.25, 1),
     "Acoperis": (0.55, 0.40, 0.25, 1),
     "Placi": (0.80, 0.74, 0.60, 1),
+    "Teren": (0.45, 0.55, 0.35, 0.35),
 }
 
 
-def clear_of(e):
-    """Clear interior height for a total height e."""
-    return round(e - GAP - FLOOR - ROOF, 3)
+def clear_of(e, base=GAP):
+    """Clear interior height for a total height e above the natural ground (base = cassette underside vs ground)."""
+    return round(e - base - FLOOR - ROOF, 3)
 
 
 # ---- helpers ----------------------------------------------------------------
@@ -174,13 +186,16 @@ def wall_frame(coll, side, z0, H):
 
 
 # ---- one module ----------------------------------------------------------------
-def build_module(variant, offset_x=0.0, root=None):
+def build_module(variant, offset_x=0.0, root=None, ground_ref=False):
     total = HEIGHTS[variant]
-    clear = clear_of(total)
+    base = BASE[variant]
+    clear = clear_of(total, base)   # jos 1.90, jos_ingropat 2.20, mediu 2.40, inalt 2.70
     root = root or bpy.context.scene.collection
     mod = collection(f"Modul_{variant}_{int(total*100)}", root)
     mod["mca_total_m"] = total
     mod["mca_clear_m"] = clear
+    mod["mca_base_m"] = base
+    mod["mca_ground_z"] = 0.0 if ground_ref else -base
     mod["mca_note"] = "Structura de baza, orientativa (neverificata de inginer)"
     posts = collection(f"{variant}_Stalpi", mod)
     walls = collection(f"{variant}_Pereti", mod)
@@ -227,17 +242,24 @@ def build_module(variant, offset_x=0.0, root=None):
     box("Acoperis_inel_E", roof, FRAME_OUT - POST, a, zr0, FRAME_OUT, b, zr1, "Acoperis", "100x120")
     box("Acoperis_OSB", boards, 0, 0, zr1, EXT, EXT, zr1 + 0.018, "Placi", "OSB 18")
 
+    # natural ground marker (thin plate 0.6 m around the footprint), not a building part
+    ground = collection(f"{variant}_Teren", mod)
+    gz = -base
+    box("Teren_natural", ground, -0.6, -0.6, gz - 0.005, EXT + 0.6, EXT + 0.6, gz, "Teren", None)
+
     # move the whole module; unique names per variant (jos_S_Montant_1 ...)
+    dz = base if ground_ref else 0.0
     for ob in [o for c in [mod, *mod.children_recursive] for o in c.objects]:
         ob.location.x += offset_x
+        ob.location.z += dz
         ob.name = f"{variant}_{ob.name.split('.')[0]}"
     return mod
 
 
-def build_all(spacing=4.5):
+def build_all(spacing=4.5, ground_ref=False):
     root = bpy.data.collections.get("MCA_Structura_Baza") or collection("MCA_Structura_Baza", bpy.context.scene.collection)
-    for i, v in enumerate(("jos", "mediu", "inalt")):
-        build_module(v, offset_x=i * spacing, root=root)
+    for i, v in enumerate(VARIANTS):
+        build_module(v, offset_x=i * spacing, root=root, ground_ref=ground_ref)
     bpy.context.scene.unit_settings.system = "METRIC"
     return root
 

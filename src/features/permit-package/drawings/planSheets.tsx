@@ -6,7 +6,8 @@ import type { ModuleConfig } from "@/features/design/store";
 import { roNum } from "../conformity";
 import { MODULE_EXT_M } from "../projectData";
 import type { ProjectData } from "../types";
-import { downpipeCount, gridBox, paper, supports } from "./geometry";
+import { buildUp, downpipeCount, gridBox, paper, supports } from "./geometry";
+import { SUNK_PLAN } from "../sunkBase";
 import { bandLinesRo, INSULATION_RO, ROOF_FALL_PCT, ROOF_FORM_RO, roofBandsFit } from "./layers";
 import { FloorPlanSheet } from "./planFloor";
 import { AREA, Caption, DimH, DimV, FS, Hatch, LW, Note } from "./svgKit";
@@ -39,9 +40,9 @@ export function PlanSheet(props: SheetProps) {
 
 const FOUNDATION_NOTES: Record<ProjectData["foundation"], string[]> = {
   pads: [
-    "Varianta (a) — tălpi / plăci prefabricate așezate",
-    "Plăci de beton prefabricate 40×40×10 cm pe pat de pietriș compactat 10 cm,",
-    "fără excavare și fără beton turnat; nivelare cu plăci de reglaj; se scot la demontare.",
+    "Varianta (a) — reazeme reglabile așezate (fără fundație)",
+    "Reazeme reglabile (plots din plastic / oțel zincat, sau grinzi de lemn clasa 4) pe plăcuță EPDM / DPC,",
+    "pe pat de pietriș compactat 10 cm; umplu cei 15 cm până sub casetă; fără beton; se ridică la demontare.",
     "Implicită pentru P2 (art. 299 alin. 2 lit. c): „fără fundație”.",
   ],
   "screw-piles": [
@@ -57,6 +58,14 @@ const FOUNDATION_NOTES: Record<ProjectData["foundation"], string[]> = {
   ],
 };
 
+/** 5.28: the sunk low module (gravel dish, perimeter drain, adjustable supports). */
+const SUNK_NOTES = [
+  "Modul jos îngropat — cuvă de pietriș drenată, fără beton (detaliu A-07)",
+  "Săpătură −0,55 TN pe amprentă + 0,60 m pe contur; geotextil, piatră spartă 0/32 (20 cm), pietriș 16/32;",
+  "dren DN100 pe contur, pantă ≥ 1:50 spre puț de infiltrare (≥ 3 m) sau aer liber; reazeme reglabile pe EPDM.",
+  "Implicită pentru P2 (art. 299 alin. 2 lit. c): „fără fundație” = fără beton; numai după verificarea terenului.",
+];
+
 /** A-02: supports under the modules (or the raft), with the variant's notes. */
 export function FoundationSheet({ modules, project, denom }: SheetProps) {
   const { W, H, ox, oy } = footprint(modules, denom);
@@ -64,9 +73,24 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
   const xs = [...new Set(sup.map((s) => s.x))].sort((a, c) => a - c);
   const ys = [...new Set(sup.map((s) => s.y))].sort((a, c) => a - c);
   const b = gridBox(modules);
-  const pad = paper(project.foundation === "pads" ? 0.4 : 0.15, denom);
+  const sunk = buildUp(project).sunk;
+  const pad = paper(project.foundation === "pads" ? 0.3 : 0.15, denom);
+  const notes = sunk ? SUNK_NOTES : FOUNDATION_NOTES[project.foundation];
+  const ov = paper(SUNK_PLAN.overhang, denom), dr = paper(SUNK_PLAN.overhang - 0.15, denom);
+  // Notes under the dish (it reaches the left text column at 1:25).
+  const ny = sunk ? Math.max(AREA.y + 160, oy + H + ov + 18) : AREA.y + 160;
   return (
     <g>
+      {sunk && (
+        <g>
+          <rect x={ox - ov} y={oy - ov} width={W + 2 * ov} height={H + 2 * ov} fill="#F4EEDC" stroke="#000" strokeWidth={LW.cut} />
+          <rect x={ox - dr} y={oy - dr} width={W + 2 * dr} height={H + 2 * dr} fill="none" stroke="#000" strokeWidth={LW.mid} strokeDasharray="3 0.8 0.6 0.8" />
+          <line x1={ox + W + dr} y1={oy + H + dr} x2={ox + W + dr + 10} y2={oy + H + dr + 6} stroke="#000" strokeWidth={LW.mid} />
+          <polygon points={`${ox + W + dr + 10},${oy + H + dr + 6} ${ox + W + dr + 7.6},${oy + H + dr + 5.9} ${ox + W + dr + 8.8},${oy + H + dr + 3.9}`} fill="#000" />
+          <text x={ox + W + dr + 11} y={oy + H + dr + 8} fontSize={FS.small}>spre puț de infiltrare (≥ 3 m) / aer liber</text>
+          <text x={ox - ov} y={oy - ov - 1.5} fontSize={FS.small}>cuvă de pietriș (amprentă + 60 cm), dren DN100 pe contur (linie-punct)</text>
+        </g>
+      )}
       {project.foundation === "concrete" && (
         <g>
           <rect x={ox - paper(0.1, denom)} y={oy - paper(0.1, denom)} width={W + paper(0.2, denom)} height={H + paper(0.2, denom)} fill="none" stroke="#000" strokeWidth={LW.cut} />
@@ -81,8 +105,9 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
         const x = ox + paper(s.x, denom), y = oy + paper(s.y, denom);
         return project.foundation === "pads" ? (
           <g key={i}>
-            <rect x={x - pad / 2} y={y - pad / 2} width={pad} height={pad} fill="#fff" stroke="#000" strokeWidth={LW.cut} />
-            <Hatch x={x - pad / 2} y={y - pad / 2} w={pad} h={pad} step={1} />
+            <rect x={x - pad / 2} y={y - pad / 2} width={pad} height={pad} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+            <circle cx={x} cy={y} r={paper(0.03, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} />
+            <circle cx={x} cy={y} r={paper(0.1, denom)} fill="none" stroke="#000" strokeWidth={LW.thin} />
           </g>
         ) : (
           <g key={i}>
@@ -100,12 +125,12 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
       <DimH x1={ox} x2={ox + W} y={oy - 15} cm={(W * denom) / 10} />
       <DimV x={ox - 17} y1={oy} y2={oy + H} cm={(H * denom) / 10} />
       <text x={ox + W + 4} y={oy + H + 4} fontSize={FS.small}>conturul modulului (deasupra)</text>
-      <Caption x={AREA.cx} y={oy + H + 22} title="PLAN FUNDARE" scale={`1:${denom}`} />
-      <Notes x={AREA.x + 2} y={AREA.y + 160} lines={FOUNDATION_NOTES[project.foundation]} />
-      <text x={AREA.x + 2} y={AREA.y + 160 + FOUNDATION_NOTES[project.foundation].length * 4 + 2} fontSize={FS.small}>
-        Celelalte variante: (a) tălpi așezate · (b) piloți înșurubați · (c) radier beton — vezi memoriul tehnic.
+      <Caption x={AREA.cx} y={oy + H + (sunk ? ov + 10 : 22)} title="PLAN FUNDARE" scale={`1:${denom}`} />
+      <Notes x={AREA.x + 2} y={ny} lines={notes} />
+      <text x={AREA.x + 2} y={ny + notes.length * 4 + 2} fontSize={FS.small}>
+        Celelalte variante: (a) reazeme reglabile · (b) piloți înșurubați · (c) radier beton — vezi memoriul tehnic.
       </text>
-      <text x={AREA.x + 2} y={AREA.y + 160 + FOUNDATION_NOTES[project.foundation].length * 4 + 6} fontSize={FS.small}>Cote în cm.</text>
+      <text x={AREA.x + 2} y={ny + notes.length * 4 + 6} fontSize={FS.small}>Cote în cm.</text>
     </g>
   );
 }
