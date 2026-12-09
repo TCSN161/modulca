@@ -83,7 +83,7 @@ export const INTERIOR_MAX = 2.75;
 /** Inward swing of the default 0.9 m south door (x 1.05–1.95, 0.9 m deep). */
 export const DOOR_ZONE = { x0: 1.05, x1: 1.95, z0: 1.85, z1: 2.75 };
 /** Room types without a door (open sides) — DOOR_ZONE does not apply. */
-export const NO_DOOR_TYPES = ["terrace", "gazebo", "summer-kitchen"];
+export const NO_DOOR_TYPES = ["terrace", "gazebo", "summer-kitchen", "garden-lounge"];
 
 const ROT: Record<Facing, number> = { south: 0, east: Math.PI / 2, north: Math.PI, west: -Math.PI / 2 };
 
@@ -105,7 +105,7 @@ export function modelFrame(item: FurnitureItem): { rotationY: number; modelW: nu
 }
 
 const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
-  // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office
+  // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office (+ 5.19 artist studio, garden lounge)
   ...ANNEX_ROOM_LAYOUTS,
   {
     moduleType: "bedroom",

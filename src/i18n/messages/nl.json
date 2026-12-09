@@ -953,7 +953,9 @@
     "summer-kitchen": "Zomerkeuken",
     "sauna": "Sauna",
     "workshop": "Werkplaats",
-    "garden-office": "Tuinkantoor"
+    "garden-office": "Tuinkantoor",
+    "artist-studio": "Kunstenaarsatelier",
+    "garden-lounge": "Tuinlounge"
   },
   "moduleShort": {
     "bedroom": "SLP",
@@ -968,7 +970,9 @@
     "summer-kitchen": "ZOM",
     "sauna": "SAU",
     "workshop": "WERK",
-    "garden-office": "TUIN"
+    "garden-office": "TUIN",
+    "artist-studio": "KUN",
+    "garden-lounge": "LNG"
   },
   "buildingPresets": {
     "house-compact": {

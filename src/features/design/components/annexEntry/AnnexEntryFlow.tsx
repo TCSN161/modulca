@@ -15,6 +15,7 @@ import {
   startAnnexProject,
 } from "../../annex/annexStart";
 import { ANNEX_ENTRY_TEXT as T, fill } from "../../annex/annexEntryText";
+import { CATALOG_TEXT, routeLine } from "../../annex/annexCatalogText";
 import PresetPlanThumb from "./PresetPlanThumb";
 
 type Step = 1 | 2 | 3;
@@ -67,7 +68,8 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
         {step === 1 && (
           <section>
             <h1 className="mb-1 text-2xl font-bold tracking-heading text-brand-charcoal">{T.typeTitle[lang]}</h1>
-            <p className="mb-6 text-sm text-brand-gray">{T.typeSubtitle[lang]}</p>
+            <p className="mb-1 text-sm text-brand-gray">{T.typeSubtitle[lang]}</p>
+            <p className="mb-6 text-xs text-brand-gray">{CATALOG_TEXT.assumption[lang]}</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3" role="list">
               {ANNEX_ENTRY_TYPES.map((a) => {
                 const ok = isAnnexStartable(a);
@@ -95,6 +97,11 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                       <div className="mt-1 text-[11px] text-brand-gray">
                         {fill(T.presetCount[lang], getPresetsForType(a.roomType).length)}
                       </div>
+                    )}
+                    {a.likelyRoute && (
+                      <p className={`mt-1 text-[11px] font-medium ${a.likelyRoute.sure ? "text-brand-teal-800" : "text-amber-700"}`} data-testid={`annex-route-${a.kind}`}>
+                        {routeLine(a, lang)}
+                      </p>
                     )}
                     {a.note && <p className="mt-2 text-[11px] leading-snug text-brand-gray">{a.note[lang]}</p>}
                   </button>

@@ -44,8 +44,8 @@ const cases = ROOM_LAYOUTS.flatMap((r) =>
 );
 
 describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () => {
-  it("has all 50 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders)", () => {
-    expect(cases.length).toBe(50);
+  it("has all 55 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19)", () => {
+    expect(cases.length).toBe(55);
   });
 
   it.each(cases)("$name: rendered footprint equals the authored footprint", ({ furniture }) => {

@@ -22,8 +22,9 @@
  * Labels map to the B0 / 3.15 model types in annexTypes.ts ANNEX_LABEL_TAGS.
  */
 import type { RoomLayouts } from "../layouts";
+import { E1_ROOM_LAYOUTS } from "./annexLayoutsE1";
 
-export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
+const LOT1_LAYOUTS: RoomLayouts[] = [
   // ─── Gazebo / covered terrace (open sides: no DOOR_ZONE) ─────────
   {
     moduleType: "gazebo",
@@ -220,4 +221,13 @@ export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
       },
     ],
   },
+];
+
+/** Lot 1 (5.12) + E1 (5.19, annexLayoutsE1.ts), merged per module type: lot 1 presets first. */
+export const ANNEX_ROOM_LAYOUTS: RoomLayouts[] = [
+  ...LOT1_LAYOUTS.map((r) => ({
+    ...r,
+    presets: [...r.presets, ...E1_ROOM_LAYOUTS.filter((e) => e.moduleType === r.moduleType).flatMap((e) => e.presets)],
+  })),
+  ...E1_ROOM_LAYOUTS.filter((e) => !LOT1_LAYOUTS.some((r) => r.moduleType === e.moduleType)),
 ];

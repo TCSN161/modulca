@@ -1,7 +1,9 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`50 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`55 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
+  "artist-studio/drawing": [],
+  "artist-studio/easel": [],
   "bathroom/accessible": [],
   "bathroom/dressing": [
     "GEN-07 block [mirror] top 185 cm within 40 cm of the window on side 0",
@@ -40,6 +42,8 @@ exports[`50 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 
     "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
   ],
+  "garden-lounge/dining": [],
+  "garden-lounge/sofa": [],
   "garden-office/desk-daybed": [],
   "garden-office/desk-shelf": [],
   "garden-office/desk-sofa": [],
@@ -110,6 +114,7 @@ exports[`50 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 
   "terrace/dining": [],
   "terrace/garden": [],
   "terrace/lounge": [],
+  "workshop/creative": [],
   "workshop/garden-shed": [],
   "workshop/workbench": [],
 }

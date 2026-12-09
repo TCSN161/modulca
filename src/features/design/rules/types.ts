@@ -19,6 +19,8 @@ export type RoomType =
   | "storage" | "hallway" | "terrace"
   // 5.12 annex room types
   | "gazebo" | "summer-kitchen" | "sauna" | "workshop" | "garden-office"
+  // 5.19 E1 annex room types
+  | "artist-studio" | "garden-lounge"
   // 5.13 rule-only room types (R1b §4.2): no module type uses them yet
   | "garage" | "gym" | "shop";
 
