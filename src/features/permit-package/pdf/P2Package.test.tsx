@@ -74,3 +74,30 @@ describe("P2 package PDF", () => {
     expect(packageFileName(SAMPLE_P2)).toBe("MCA-2026-0001-P2.pdf");
   }, 30000);
 });
+
+describe("5.24 unpaid preview", () => {
+  it("watermarks every page and keeps the page count", async () => {
+    const { PREVIEW_WATERMARK_RO } = await import("./Watermark");
+    const clean = await renderToBuffer(<P2PackageDocument inp={SAMPLE_P2} modules={SAMPLE_MODULES} />);
+    const marked = await renderToBuffer(<P2PackageDocument inp={{ ...SAMPLE_P2, watermark: PREVIEW_WATERMARK_RO }} modules={SAMPLE_MODULES} />);
+    if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, "MCA-2026-0001-P2-previzualizare.pdf"), marked);
+    expect(pageCount(marked)).toBe(pageCount(clean));
+    expect(marked.length).toBeGreaterThan(clean.length);
+  }, 60000);
+});
+
+describe("5.24 paid package from the dossier", () => {
+  it("fills beneficiary, site and cadastral number (title block, memoriu)", async () => {
+    const { normalizeDossier } = await import("../dossier/types");
+    const { buildP2Inputs } = await import("../sales/eligibility");
+    const dossier = normalizeDossier({
+      fullName: "Ana Exemplu (test)", siteAddress: "Str. Livezii nr. 12", locality: "com. Exemplu", county: "Ilfov",
+      cadastralNo: "654321", rural: "yes", outsideProtected: "yes", otherAnnexesM2: 0,
+    });
+    const inp = buildP2Inputs(SAMPLE_MODULES, dossier, { projectId: "local-1796821621340", projectName: "Test P2 magazie", date: "2026-12-09" });
+    const buf = await renderToBuffer(<P2PackageDocument inp={inp} modules={SAMPLE_MODULES} />);
+    if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, "5.24-" + packageFileName(inp)), buf);
+    expect(pageCount(buf)).toBeGreaterThanOrEqual(10);
+    expect(packageFileName(inp)).toBe("MCA-2026-LOCAL1-P2.pdf");
+  }, 60000);
+});

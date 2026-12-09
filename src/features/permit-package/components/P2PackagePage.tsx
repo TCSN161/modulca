@@ -1,0 +1,243 @@
+"use client";
+
+/**
+ * 5.24 — /project/[id]/package: sell the P2 package of one project.
+ * Dossier form (A) → server quote (price by group, eligibility) → free
+ * watermarked preview → Stripe TEST Checkout → download with the dossier data.
+ * Hidden ("not open yet") while PACKAGE_SALES_ENABLED is off on the server.
+ */
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useLocale } from "next-intl";
+import { useDesignStore } from "@/features/design/store";
+import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import DesignHeader from "@/features/design/components/shared/DesignHeader";
+import { uiLocale } from "@/features/design/rules/uiText";
+import { useProjectId } from "@/shared/hooks/useProjectId";
+import DossierForm from "../dossier/DossierForm";
+import { loadDossier } from "../dossier/storage";
+import { EMPTY_DOSSIER, type P2Dossier } from "../dossier/types";
+import { PREVIEW_WATERMARK_RO } from "../pdf/Watermark";
+import { BLOCK_UI, buildP2Inputs, p2Eligibility } from "../sales/eligibility";
+import { SALES_UI } from "../sales/i18n";
+import {
+  confirmPayment, downloadP2Pdf, fetchQuote, rememberedSession, rememberSession, startCheckout, type QuoteResponse,
+} from "../sales/client";
+
+type Busy = null | "preview" | "pay" | "download" | "checking";
+type Notice = null | "cancelled" | "notConfirmed" | "error" | "signIn" | "saveProject" | "ordersNotReady";
+
+function activeProjectName(): string {
+  try {
+    return (JSON.parse(localStorage.getItem("modulca-active-project") || "{}") as { name?: string }).name ?? "";
+  } catch {
+    return "";
+  }
+}
+
+const money = (cents: number, lang: string) =>
+  new Intl.NumberFormat(lang === "en" ? "en-IE" : lang === "nl" ? "nl-NL" : "ro-RO", {
+    style: "currency", currency: "EUR", minimumFractionDigits: cents % 100 ? 2 : 0,
+  }).format(cents / 100);
+
+export default function P2PackagePage() {
+  useLandDesignSync();
+  const projectId = useProjectId();
+  const lang = uiLocale(useLocale());
+  const localModules = useDesignStore((s) => s.modules);
+  const [dossier, setDossier] = useState<P2Dossier>(EMPTY_DOSSIER);
+  const [q, setQ] = useState<QuoteResponse | null>(null);
+  const [paid, setPaid] = useState(false);
+  const [busy, setBusy] = useState<Busy>(null);
+  const [notice, setNotice] = useState<Notice>(null);
+
+  const cloud = q?.mode === "cloud";
+  const modules = cloud && q?.modules ? q.modules : localModules;
+  const projectName = (cloud ? q?.projectName : "") || activeProjectName();
+  const body = useCallback(
+    (d: P2Dossier = dossier) => ({ projectId, modules: localModules, dossier: d, projectName: activeProjectName(), locale: lang }),
+    [projectId, localModules, dossier, lang],
+  );
+
+  const refresh = useCallback(async (d?: P2Dossier) => {
+    const r = await fetchQuote(body(d));
+    setQ(r);
+    if (r.paid) setPaid(true);
+    if (r.code === "auth_required") setNotice("signIn");
+    else if (r.code === "project_not_found") setNotice("saveProject");
+    else if (r.enabled && r.ordersReady === false) setNotice("ordersNotReady");
+    return r;
+  }, [body]);
+
+  // First load: dossier, quote, then the return from Stripe (or the remembered demo payment).
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      let d = EMPTY_DOSSIER;
+      try {
+        d = (await loadDossier(projectId)).dossier ?? EMPTY_DOSSIER;
+      } catch (e) {
+        console.error("[P2] dossier load failed", e);
+      }
+      if (!alive) return;
+      setDossier(d);
+      const r = await refresh(d);
+      if (!alive || !r.enabled) return;
+      const url = new URL(window.location.href);
+      const sessionId = url.searchParams.get("session_id") || (r.mode === "demo" ? rememberedSession(projectId) : null);
+      if (url.searchParams.get("cancelled")) setNotice("cancelled");
+      if (sessionId && !r.paid) {
+        setBusy("checking");
+        const ok = await confirmPayment({ ...body(d), sessionId }).catch(() => false);
+        if (!alive) return;
+        setBusy(null);
+        if (ok) {
+          setPaid(true);
+          if (r.mode === "demo") rememberSession(projectId, sessionId);
+        } else if (url.searchParams.get("session_id")) setNotice("notConfirmed");
+      }
+      if (url.searchParams.has("session_id") || url.searchParams.has("cancelled") || url.searchParams.has("paid")) {
+        window.history.replaceState(null, "", url.pathname);
+      }
+    })();
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [projectId]);
+
+  const elig = useMemo(() => p2Eligibility(modules, dossier), [modules, dossier]);
+  const hardBlocks = elig.reasons.filter((r) => r !== "dossier-incomplete");
+  const serverOk = q?.eligibility?.ok ?? false;
+
+  const inputs = (watermark?: string) => ({
+    ...buildP2Inputs(modules, dossier, { projectId, projectName }),
+    ...(watermark ? { watermark } : {}),
+  });
+
+  const runPdf = async (kind: "preview" | "download") => {
+    setBusy(kind);
+    setNotice(null);
+    try {
+      await downloadP2Pdf(inputs(kind === "preview" ? PREVIEW_WATERMARK_RO : undefined), modules);
+    } catch (e) {
+      console.error("[P2] PDF failed", e);
+      setNotice("error");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const pay = async () => {
+    setBusy("pay");
+    setNotice(null);
+    try {
+      const r = await startCheckout(body());
+      if (r.url) {
+        window.location.href = r.url;
+        return;
+      }
+      if (r.code === "already_paid") setPaid(true);
+      else if (r.code === "auth_required") setNotice("signIn");
+      else if (r.code === "orders_not_ready") setNotice("ordersNotReady");
+      else setNotice("error");
+      await refresh();
+    } catch {
+      setNotice("error");
+    }
+    setBusy(null);
+  };
+
+  const btn = "rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+  const quote = q?.quote;
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <DesignHeader activeStep={11} />
+      <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
+        <div>
+          <Link href={`/project/${projectId}/finalize`} className="text-xs text-brand-teal-800 hover:underline">← {SALES_UI.back[lang]}</Link>
+          <h1 className="mt-2 text-xl font-bold text-brand-teal-800">{SALES_UI.pageTitle[lang]}</h1>
+          <p className="mt-1 text-sm text-gray-600">{SALES_UI.pageIntro[lang]}</p>
+        </div>
+
+        {!q && <p className="text-sm text-gray-500">{SALES_UI.loading[lang]}</p>}
+        {q && !q.enabled && (
+          <p className="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-600" data-testid="p2-not-open">{SALES_UI.notAvailable[lang]}</p>
+        )}
+
+        {q?.enabled && (
+          <>
+            {!paid && (
+              <DossierForm projectId={projectId} value={dossier} onChange={setDossier} lang={lang} onSaved={(d) => void refresh(d)} />
+            )}
+
+            {hardBlocks.length > 0 && !paid && (
+              <section className="rounded-xl border border-red-200 bg-red-50 p-4" data-testid="p2-blocked">
+                <h2 className="text-sm font-bold text-red-800">{SALES_UI.blockedTitle[lang]}</h2>
+                <ul className="mt-2 list-disc pl-5 text-sm text-red-800 space-y-1">
+                  {hardBlocks.map((r) => <li key={r}>{BLOCK_UI[r][lang]}</li>)}
+                </ul>
+              </section>
+            )}
+
+            <section className="rounded-xl border border-gray-200 bg-white p-5 space-y-3" data-testid="p2-buy">
+              {quote && !paid && (
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-xs uppercase tracking-wide text-gray-500">{SALES_UI.price[lang]}</span>
+                  <span className="text-2xl font-bold text-gray-900" data-testid="p2-price">{money(quote.amountCents, lang)}</span>
+                  {quote.amountCents !== quote.fullCents && (
+                    <span className="text-sm text-gray-400 line-through">{SALES_UI.insteadOf[lang]} {money(quote.fullCents, lang)}</span>
+                  )}
+                  <span className="text-xs text-gray-600">{SALES_UI.group[lang]}: {quote.group}</span>
+                  {quote.launch && (
+                    <span className="rounded bg-brand-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                      {SALES_UI.launch[lang]} · {quote.launchLeft} {SALES_UI.launchLeft[lang]}
+                    </span>
+                  )}
+                  {quote.premiumDiscount && <span className="rounded bg-teal-50 px-2 py-0.5 text-xs font-semibold text-brand-teal-800">{SALES_UI.premium[lang]}</span>}
+                </div>
+              )}
+
+              {paid ? (
+                <>
+                  <p className="text-sm font-semibold text-green-700" data-testid="p2-paid">{SALES_UI.paid[lang]}</p>
+                  {hardBlocks.length > 0 && (
+                    <ul className="list-disc pl-5 text-xs text-red-700">{hardBlocks.map((r) => <li key={r}>{BLOCK_UI[r][lang]}</li>)}</ul>
+                  )}
+                  <button className={`${btn} bg-brand-teal-800 text-white hover:bg-brand-teal-700`} disabled={busy !== null} onClick={() => runPdf("download")}>
+                    {busy === "download" ? SALES_UI.generating[lang] : SALES_UI.download[lang]}
+                  </button>
+                </>
+              ) : (
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    className={`${btn} border border-gray-300 bg-white text-gray-800 hover:bg-gray-50`}
+                    disabled={busy !== null || hardBlocks.length > 0 || modules.length === 0}
+                    onClick={() => runPdf("preview")}
+                  >
+                    {busy === "preview" ? SALES_UI.generating[lang] : SALES_UI.preview[lang]}
+                  </button>
+                  <button
+                    className={`${btn} bg-brand-amber-500 text-white hover:brightness-95`}
+                    disabled={busy !== null || !elig.ok || !serverOk || !quote}
+                    onClick={pay}
+                    data-testid="p2-pay"
+                  >
+                    {busy === "pay" ? SALES_UI.redirecting[lang] : `${SALES_UI.pay[lang]}${quote ? ` · ${money(quote.amountCents, lang)}` : ""}`}
+                  </button>
+                </div>
+              )}
+
+              {busy === "checking" && <p className="text-xs text-gray-600">{SALES_UI.checking[lang]}</p>}
+              {notice && <p className="text-xs text-amber-800" data-testid="p2-notice">{SALES_UI[notice][lang]}</p>}
+              {!paid && elig.reasons.includes("dossier-incomplete") && hardBlocks.length === 0 && (
+                <p className="text-xs text-gray-600">{BLOCK_UI["dossier-incomplete"][lang]}</p>
+              )}
+              <p className="text-[11px] text-gray-500">{SALES_UI.testMode[lang]}</p>
+              <p className="text-[11px] text-gray-500">{SALES_UI.draftNote[lang]}</p>
+            </section>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

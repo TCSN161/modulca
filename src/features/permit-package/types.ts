@@ -107,6 +107,8 @@ export interface PackageInputs {
   client: ClientData;
   site: SiteData;
   project: ProjectData;
+  /** 5.24: text drawn across every page of an unpaid preview (e.g. "PREVIZUALIZARE — neplătit"). */
+  watermark?: string;
 }
 
 export type DocKind = "written" | "drawn" | "form";

@@ -10,6 +10,7 @@ import { DRAFT_STAMP_RO, PHASE_RO } from "../titleBlock";
 import type { PackageInputs, SheetInfo } from "../types";
 import { lowHeightWarningRo } from "../lowHeight";
 import { DRAFT_RED, INK, MM, MUTED, s } from "./theme";
+import { A4_H, A4_W, Watermark } from "./Watermark";
 
 /** A4 page with the draft bar on top and project / page number at the bottom. */
 export function WrittenPage({ inp, title, children }: { inp: PackageInputs; title: string; children: ReactNode }) {
@@ -25,6 +26,7 @@ export function WrittenPage({ inp, title, children }: { inp: PackageInputs; titl
         <Text>{`MCA SRL — ModulCA · ${inp.project.projectNo}`}</Text>
         <Text render={({ pageNumber, totalPages }) => `pagina ${pageNumber} / ${totalPages}`} />
       </View>
+      <Watermark text={inp.watermark} width={A4_W} height={A4_H} />
     </Page>
   );
 }

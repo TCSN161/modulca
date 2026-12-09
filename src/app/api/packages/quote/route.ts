@@ -1,0 +1,39 @@
+import { NextRequest, NextResponse } from "next/server";
+import * as Sentry from "@sentry/nextjs";
+import { loadSaleContext, saleState, salesGate } from "@/features/permit-package/sales/server";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * POST /api/packages/quote (5.24)
+ * Body: { projectId, modules?, dossier?, projectName? } (modules / dossier used only in demo mode).
+ * Returns the P2 price (server-side), eligibility and whether this project is paid.
+ * 404 { enabled: false } while PACKAGE_SALES_ENABLED is off (the UI then shows nothing).
+ */
+export async function POST(req: NextRequest) {
+  const gate = salesGate();
+  if (gate) return NextResponse.json({ enabled: false }, { status: 404 });
+  try {
+    const body = await req.json().catch(() => ({}));
+    const loaded = await loadSaleContext(req, body);
+    if (!loaded.ok) return NextResponse.json({ enabled: true, error: loaded.error, code: loaded.code }, { status: loaded.status });
+    const { ctx } = loaded;
+    const st = await saleState(ctx);
+    return NextResponse.json({
+      enabled: true,
+      mode: ctx.mode,
+      quote: st.quote,
+      eligibility: st.eligibility,
+      paid: !!st.paidOrder,
+      ordersReady: st.ordersReady,
+      // Cloud: what the PDF is built from (the paid snapshot, else the saved project).
+      ...(ctx.mode === "cloud"
+        ? { projectName: ctx.projectName, modules: st.paidOrder?.snapshot?.modules ?? ctx.modules, dossier: ctx.dossier }
+        : {}),
+    });
+  } catch (err) {
+    console.error("[packages/quote]", err);
+    Sentry.captureException(err, { tags: { source: "packages-quote" } });
+    return NextResponse.json({ enabled: true, error: "Quote failed" }, { status: 500 });
+  }
+}
