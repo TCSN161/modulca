@@ -38,6 +38,7 @@ Trei variante în MVP (jos / mediu / înalt).
 | **Plat / terasă (EPDM)** — modul jos **și** standard | **MVP** ✅ |
 | Într-o apă | după MVP, la alegere (nu încape în 3,30 m: R10 §7 → standard cu pantă = altă înălțime sau tavan înclinat) |
 | În 2 sau 4 ape, legat peste module alăturate | la final (complicat la multe module) |
+| **Atic de jur împrejur** (idee Costin, 9 dec): un cadru / parapet pe tot conturul acoperișului plat, ca panta de 2 % să nu se vadă pe fațade (acum fațadele P2 arată panta) | **de discutat**; atenție la înălțimea totală P2 (≤ 2,50 m) și la scurgerea apei prin atic (guri de scurgere / jgheab ascuns) |
 | „Fluture” (inversat, apa se strânge la mijloc și iese printr-o țeavă prin perete; văzut de Costin în Japonia) | alternativă ulterioară; MAIN caută exemple, altfel îi amintește lui Costin să trimită video-ul |
 
 ## 4. Pereți: familii și variante (de detaliat cu Costin)
