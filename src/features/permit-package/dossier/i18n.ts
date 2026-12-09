@@ -69,8 +69,8 @@ export const DOSSIER_UI = {
     nl: "Foto's van het perceel kunnen later worden toegevoegd (optioneel).",
   },
   privacy: {
-    ro: "Datele sunt folosite doar pentru documentele acestui proiect și se pot șterge oricând din cont.",
-    en: "The data is used only for this project's documents and can be deleted from your account at any time.",
-    nl: "De gegevens worden alleen gebruikt voor de documenten van dit project en kunnen altijd uit je account worden verwijderd.",
+    ro: "Datele sunt folosite doar pentru documentele acestui proiect. Le poți modifica oricând aici.",
+    en: "The data is used only for this project's documents. You can change it here at any time.",
+    nl: "De gegevens worden alleen gebruikt voor de documenten van dit project. Je kunt ze hier altijd wijzigen.",
   },
 } satisfies Record<string, LocalText>;
