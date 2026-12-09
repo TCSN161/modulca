@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { isPackageSalesEnabled, isStripeKeyAllowed, LAUNCH_BUYERS, P2_PRICES_EUR } from "./config";
+import { annexGroup, isPremiumSubscriber, moduleGroup, quoteP2 } from "./pricing";
+
+const NOW = new Date("2026-12-09T12:00:00Z");
+
+describe("annex group", () => {
+  it("maps the annex types to A / B / C", () => {
+    for (const t of ["gazebo", "terrace", "storage"]) expect(moduleGroup({ moduleType: t })).toBe("A");
+    for (const t of ["summer-kitchen", "sauna", "garden-office", "workshop", "garage", "gym"]) expect(moduleGroup({ moduleType: t })).toBe("B");
+    for (const t of ["bathroom", "technical"]) expect(moduleGroup({ moduleType: t })).toBe("C");
+  });
+
+  it("workshop: magazie (garden-shed preset) is A, atelier is B", () => {
+    expect(moduleGroup({ moduleType: "workshop", layoutPreset: "garden-shed" })).toBe("A");
+    expect(moduleGroup({ moduleType: "workshop", layoutPreset: "workbench" })).toBe("B");
+  });
+
+  it("unknown types fall to B, never to the cheapest group", () => {
+    expect(moduleGroup({ moduleType: "bedroom" })).toBe("B");
+  });
+
+  it("a project takes its highest group", () => {
+    expect(annexGroup([{ moduleType: "gazebo" }, { moduleType: "storage" }])).toBe("A");
+    expect(annexGroup([{ moduleType: "gazebo" }, { moduleType: "sauna" }])).toBe("B");
+    expect(annexGroup([{ moduleType: "sauna" }, { moduleType: "bathroom" }])).toBe("C");
+  });
+});
+
+describe("P2 quote", () => {
+  it("launch price for the first 20 paid orders, then Complet", () => {
+    expect(quoteP2({ group: "A", paidOrders: 0, premium: false })).toMatchObject({ amountCents: 9900, launch: true, launchLeft: 20 });
+    expect(quoteP2({ group: "B", paidOrders: LAUNCH_BUYERS - 1, premium: false })).toMatchObject({ amountCents: 13900, launch: true, launchLeft: 1 });
+    expect(quoteP2({ group: "B", paidOrders: LAUNCH_BUYERS, premium: false })).toMatchObject({ amountCents: 19900, launch: false, launchLeft: 0 });
+    expect(quoteP2({ group: "C", paidOrders: 500, premium: false }).amountCents).toBe(24900);
+    expect(quoteP2({ group: "C", paidOrders: 3, premium: false }).amountCents).toBe(16900);
+  });
+
+  it("Premium subscribers get −30 % on the price that applies", () => {
+    expect(quoteP2({ group: "A", paidOrders: 25, premium: true }).amountCents).toBe(10430);
+    expect(quoteP2({ group: "A", paidOrders: 0, premium: true }).amountCents).toBe(6930);
+    expect(quoteP2({ group: "C", paidOrders: 25, premium: true })).toMatchObject({ amountCents: 17430, premiumDiscount: true, fullCents: 24900 });
+  });
+
+  it("keeps the approved numbers", () => {
+    expect(P2_PRICES_EUR).toEqual({ A: { full: 149, launch: 99 }, B: { full: 199, launch: 139 }, C: { full: 249, launch: 169 } });
+  });
+});
+
+describe("Premium subscriber", () => {
+  const base = { created_at: "2026-01-01", beta_invited_at: null, subscription_status: null, stripe_subscription_id: null };
+  it("paying Premium (or higher) and comp accounts count", () => {
+    expect(isPremiumSubscriber({ ...base, tier: "premium", stripe_subscription_id: "sub_1", subscription_status: "active" }, NOW)).toBe(true);
+    expect(isPremiumSubscriber({ ...base, tier: "architect", stripe_subscription_id: "sub_1", subscription_status: "active" }, NOW)).toBe(true);
+    expect(isPremiumSubscriber({ ...base, tier: "premium" }, NOW)).toBe(true); // comp
+  });
+  it("free, beta promo and referral bonus do not", () => {
+    expect(isPremiumSubscriber(null, NOW)).toBe(false);
+    expect(isPremiumSubscriber({ ...base, tier: "free" }, NOW)).toBe(false);
+    expect(isPremiumSubscriber({ ...base, tier: "free", beta_invited_at: "2026-12-01" }, NOW)).toBe(false);
+    expect(isPremiumSubscriber({ ...base, tier: "free", bonus_premium_until: "2027-03-01" }, NOW)).toBe(false);
+  });
+  it("a cancelled subscription does not", () => {
+    expect(isPremiumSubscriber({ ...base, tier: "premium", stripe_subscription_id: "sub_1", subscription_status: "canceled" }, NOW)).toBe(false);
+  });
+});
+
+describe("sales flags", () => {
+  it("off by default", () => {
+    expect(isPackageSalesEnabled({})).toBe(false);
+    expect(isPackageSalesEnabled({ PACKAGE_SALES_ENABLED: "1" })).toBe(true);
+  });
+  it("TEST keys only unless live is allowed explicitly", () => {
+    expect(isStripeKeyAllowed("sk_test_x", {})).toBe(true);
+    expect(isStripeKeyAllowed("sk_live_x", {})).toBe(false);
+    expect(isStripeKeyAllowed("sk_live_x", { PACKAGE_SALES_ALLOW_LIVE: "1" })).toBe(true);
+    expect(isStripeKeyAllowed(undefined, {})).toBe(false);
+  });
+});
