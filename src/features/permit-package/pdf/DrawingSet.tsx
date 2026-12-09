@@ -15,6 +15,7 @@ import type { PackageInputs, SheetInfo } from "../types";
 import { svgChildren } from "./svgToPdf";
 import { A3_H, A3_W, MM, s, SHEET_MARGIN } from "./theme";
 import { DraftStamp, TitleBlock } from "./TitleBlock";
+import { Watermark } from "./Watermark";
 
 export interface Sheet { info: SheetInfo; tree: ReactNode }
 
@@ -57,6 +58,7 @@ export function SheetPage({ inp, sheet, index, total }: { inp: PackageInputs; sh
         <View style={{ marginBottom: 1.5 * MM }}><DraftStamp text={f.draft} /></View>
         <TitleBlock f={f} />
       </View>
+      <Watermark text={inp.watermark} width={A3_W} height={A3_H} />
     </Page>
   );
 }

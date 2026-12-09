@@ -74,3 +74,14 @@ describe("P2 package PDF", () => {
     expect(packageFileName(SAMPLE_P2)).toBe("MCA-2026-0001-P2.pdf");
   }, 30000);
 });
+
+describe("5.24 unpaid preview", () => {
+  it("watermarks every page and keeps the page count", async () => {
+    const { PREVIEW_WATERMARK_RO } = await import("./Watermark");
+    const clean = await renderToBuffer(<P2PackageDocument inp={SAMPLE_P2} modules={SAMPLE_MODULES} />);
+    const marked = await renderToBuffer(<P2PackageDocument inp={{ ...SAMPLE_P2, watermark: PREVIEW_WATERMARK_RO }} modules={SAMPLE_MODULES} />);
+    if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, "MCA-2026-0001-P2-previzualizare.pdf"), marked);
+    expect(pageCount(marked)).toBe(pageCount(clean));
+    expect(marked.length).toBeGreaterThan(clean.length);
+  }, 60000);
+});

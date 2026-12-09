@@ -66,7 +66,8 @@ export function titleBlockFields(
     firmRegNo: FIRM.regNo,
     beneficiary: inp.client.fullName,
     projectTitle: inp.project.projectTitle,
-    address: inp.client.plotAddress,
+    // 5.24: the cadastral number goes with the site (amplasament) when the dossier gives it.
+    address: inp.client.cadastralNo ? `${inp.client.plotAddress}, nr. cad. ${inp.client.cadastralNo}` : inp.client.plotAddress,
     projectNo: inp.project.projectNo,
     phase: PHASE_RO[inp.level],
     sheetTitle: sheet.titleRo,
