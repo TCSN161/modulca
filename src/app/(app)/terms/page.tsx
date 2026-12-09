@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function TermsPage() {
   const t = useTranslations("legal.terms");
   const tCommon = useTranslations("legal.common");
-  const lastUpdated = tCommon("lastUpdatedDate");
+  const lastUpdated = t("lastUpdatedDate"); // terms have their own date
 
   return (
     <div className="min-h-screen bg-brand-bone-100">
@@ -117,6 +117,60 @@ export default function TermsPage() {
               During the beta phase, new free accounts receive 3 months of Premium-level features
               at no cost. After the beta bonus expires, you may upgrade to a paid plan or continue
               with the Explorer (free) tier.
+            </p>
+          </Section>
+
+          <Section title={t("sections.referral.title")}>
+            <p>
+              <strong>Who can take part.</strong> Every ModulCA account holder gets a personal link. You send it to
+              whoever you like; ModulCA never sends invitations on your behalf. The link is used when creating a new
+              account. You cannot refer yourself or keep more than one free account. A friend can be referred only
+              once, and their email address must not have been used with ModulCA before. A code is accepted only for
+              an account created at most 7 days earlier.
+            </p>
+            <p className="mt-2">
+              <strong>What your friend gets.</strong> After confirming their email address, your friend gets 30 days
+              of Premium for free, with no card and no automatic renewal. While ModulCA is in beta, the link works as
+              a beta invite: instead of the 30 days, the beta promotion applies (3 months at Premium level), on the
+              same terms: no card and no automatic renewal. Someone who already has a paid plan or a beta invite gets
+              no additional benefit.
+            </p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li>
+                <strong>One Premium month</strong> when your friend saves a first project with at least one module
+                within 30 days of signing up. Granted only if you are on the Explorer plan, after a 7-day check.
+              </li>
+              <li>
+                <strong>One more month</strong> when your friend pays a first invoice and 14 days pass without a
+                refund. Granted only if you are on the Explorer plan.
+              </li>
+            </ul>
+            <p className="mt-2">
+              <strong>Limits.</strong> At most 6 months earned per calendar year and at most 10 pending invitations at
+              a time. No rewards are granted beyond these limits. Earned months add up and are used one after another,
+              after the beta promotion if you have one. They do not expire, have no cash value, cannot be redeemed for
+              money and cannot be transferred.
+            </p>
+            <p className="mt-2">
+              <strong>No reward.</strong> Accounts with disposable email addresses earn no rewards. There is no
+              payment reward if your friend uses the same card as you or is refunded. Bulk sign-ups from the same link
+              or IP address are reviewed before any reward, and the reward may be withheld.
+            </p>
+            <p className="mt-2">
+              <strong>When earned months end.</strong> We delete nothing. Projects over your plan&apos;s limit become
+              locked: you can view, export and delete them, but not edit them. You choose which projects stay active
+              (one change every 30 days), or move to a paid plan, which unlocks all of them.
+            </p>
+            <p className="mt-2">
+              <strong>Personal data.</strong> You see only the number and status of your invitations, never your
+              friends&apos; names or email addresses. To prevent abuse we keep a fingerprint of the IP address for at
+              most 30 days. See the Privacy Policy.
+            </p>
+            <p className="mt-2">
+              <strong>Changes.</strong> We may change or end the programme, with notice on this page. Months already
+              granted stay valid, and rewards for conditions met before the notice are granted under the rules in
+              force at that time. In case of fraud or abuse we may cancel rewards obtained that way. The programme does
+              not affect your statutory consumer rights, including the right of withdrawal.
             </p>
           </Section>
 

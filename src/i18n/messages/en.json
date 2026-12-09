@@ -163,11 +163,12 @@
           "title": "11. Changes to This Policy"
         }
       },
-      "lastUpdatedDate": "December 4, 2026"
+      "lastUpdatedDate": "December 9, 2026"
     },
     "terms": {
       "metaTitle": "Terms of Service",
       "metaDescription": "ModulCA terms of service — rules and conditions for using the platform.",
+      "lastUpdatedDate": "December 9, 2026",
       "title": "Terms of Service",
       "sections": {
         "provider": {
@@ -187,6 +188,9 @@
         },
         "betaBonus": {
           "title": "5. Beta Bonus"
+        },
+        "referral": {
+          "title": "5a. Referral Programme"
         },
         "content": {
           "title": "6. Your Content"
@@ -1456,9 +1460,9 @@
     "rules": {
       "friend": "Your friend gets {days, plural, one {# day} other {# days}} of Premium for free, no card and no automatic renewal.",
       "activation": "You get one Premium month when your friend saves a first project with at least one module within {window, plural, one {# day} other {# days}} of signing up (only if you are on the Explorer plan), after a {hold, plural, one {#-day} other {#-day}} check.",
-      "paid": "One more month when your friend pays a first invoice and {hold, plural, one {# day passes} other {# days pass}} without a refund. If you already have a paid plan, you get account credit equal to one Premium month.",
+      "paid": "One more month when your friend pays a first invoice and {hold, plural, one {# day passes} other {# days pass}} without a refund. Granted only if you are on the Explorer plan.",
       "cap": "At most {cap} months earned per calendar year and at most {pending} pending invitations at a time.",
-      "noCash": "Earned months have no cash value and cannot be transferred. Disposable email addresses, the same card as yours, or bulk sign-ups get no rewards."
+      "noCash": "Earned months do not expire, have no cash value and cannot be transferred. Disposable email addresses, the same card as yours or a refund get no reward; bulk sign-ups from the same link or IP are reviewed first and the reward may be withheld."
     },
     "termsLink": "Terms and conditions",
     "unavailable": "The referral programme is not available right now.",

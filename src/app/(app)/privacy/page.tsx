@@ -56,6 +56,7 @@ export default function PrivacyPage() {
               <li><strong>Payment data</strong> — processed securely by Stripe; we never store card numbers</li>
               <li><strong>Usage analytics</strong> — anonymized page views and interactions (Google Analytics, Microsoft Clarity), only with your consent</li>
               <li><strong>Technical data</strong> — browser type, device type, IP address (anonymized)</li>
+              <li><strong>Referral programme</strong> — if you sign up with someone&apos;s link: who referred you, the referral&apos;s status and a fingerprint (keyed hash) of the IP address used at sign-up. For all accounts: a fingerprint of your normalised email address (dots and &quot;+tags&quot; removed), used only to prevent abuse. Fingerprints are pseudonymised personal data, not anonymous.</li>
             </ul>
           </Section>
 
@@ -66,6 +67,7 @@ export default function PrivacyPage() {
               <li>Send transactional emails (welcome, password reset, subscription updates)</li>
               <li>Analyze usage patterns to improve the product (only with consent)</li>
               <li>Respond to support requests</li>
+              <li>Grant referral rewards and prevent abuse (multiple accounts, bulk sign-ups, the same card). The person who referred you sees only the number and status of their invitations, never your name or email address. When checking a payment we compare, through Stripe, the card fingerprint of the two accounts; we do not store card details.</li>
             </ul>
             <p className="mt-2">We do <strong>not</strong> sell your personal data to third parties.</p>
           </Section>
@@ -74,7 +76,7 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-5 space-y-1">
               <li><strong>Contract</strong> — processing necessary to provide the service you signed up for</li>
               <li><strong>Consent</strong> — analytics cookies (you can accept or decline via our cookie banner)</li>
-              <li><strong>Legitimate interest</strong> — security, fraud prevention, product improvement</li>
+              <li><strong>Legitimate interest</strong> — security, fraud and abuse prevention, including in the referral programme (IP and email fingerprints), product improvement</li>
             </ul>
           </Section>
 
@@ -117,6 +119,8 @@ export default function PrivacyPage() {
               <li><strong>Backups</strong> — rolling 30-day backup retention; deletion requests are honored in the live database immediately and purged from backups within 30 days.</li>
               <li><strong>Billing records</strong> — retained for 10 years as required by Romanian tax law (Law 227/2015).</li>
               <li><strong>Error logs (Sentry)</strong> — 90 days.</li>
+              <li><strong>IP fingerprint (referrals)</strong> — 30 days, then deleted automatically.</li>
+              <li><strong>Email fingerprint and referral link</strong> — for as long as the account exists; deleted together with the account.</li>
               <li><strong>Anonymized analytics</strong> — may be retained indefinitely (no personal data).</li>
             </ul>
           </Section>
