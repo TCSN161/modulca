@@ -78,6 +78,10 @@ Leonardo guard (`engines/leonardoBudget.ts`), shared by `leonardo` and `leonardo
 
 Upscale (`/api/ai-render/upscale`, Prodia): **quota only** (1 render unit), no plan gate, in beta (decision 2 Dec).
 
+**5.26 (9 Dec 2026), free engines for photomontage / interiors / finish variations:** `cloudflare-klein`
+handles all three at €0 in 3–7 s; it also takes up to 4 reference images (plot photo + module). Finish
+variations on the same image are the strongest case. Details and examples: `docs/research/ai-renders-5.26/README.md`.
+
 Older price comparison:
 
 | Provider | Model | Cost | Quality | Speed |
