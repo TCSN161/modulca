@@ -28,3 +28,6 @@
 {"engine":"qwen2511-space","job":"var-ext-dark","seed":42,"at":"2026-12-09T18:18:43.508Z","ok":false,"s":1.2,"error":"space: event: error data: null "}
 {"engine":"cf-klein","job":"foto-2mod","seed":42,"at":"2026-12-09T18:18:56.205Z","ok":true,"file":"foto-2mod--cf-klein.jpg","s":5.4}
 {"engine":"pollinations-t2i","job":"foto-instr","seed":42,"at":"2026-12-09T18:20:23.283Z","ok":true,"file":"foto-instr--pollinations-t2i.jpg","s":3}
+{"engine":"horde-depth","job":"int-office-top","seed":42,"at":"2026-12-09T18:16:15.940Z","ok":false,"s":517.2,"error":"horde faulted/impossible"}
+{"engine":"horde-depth","job":"int-bedroom-cut","seed":42,"at":"2026-12-09T18:24:53.204Z","ok":true,"file":"int-bedroom-cut--horde-depth.webp","s":916.5,"note":"576x320 Deliberate"}
+{"engine":"horde-img2img","job":"foto-comp","seed":42,"at":"2026-12-09T18:40:09.771Z","ok":true,"file":"foto-comp--horde-img2img.webp","s":806,"note":"576x384 Deliberate"}

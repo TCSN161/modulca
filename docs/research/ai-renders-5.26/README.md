@@ -29,7 +29,7 @@ Script (re-runnable): [`scripts/ai-renders-526.mjs`](../../../scripts/ai-renders
 | Engine | In the app as | How it was called | Result |
 |---|---|---|---|
 | **FLUX.2 klein 4B** on Cloudflare Workers AI | `cloudflare-klein` (default img2img) | direct CF API, same call as `cloudflareKlein.ts`, plus **multi-reference** (`input_image_0..1`) | **14/14 OK, 3–7 s each** |
-| AI Horde SD1.5 + depth ControlNet / img2img | `ai-horde` (fallback 1) | anonymous API | see "AI Horde" below |
+| AI Horde SD1.5 + depth ControlNet / img2img | `ai-horde` (fallback 1) | anonymous API | 2/3 OK, **13–15 min each**, 576 px max (see below) |
 | FLUX.2 klein / Qwen-Image-Edit 2509/2511 / FLUX.1 Kontext on HF Spaces | not in the app (reference only) | anonymous Gradio API | 2 images, then **anonymous ZeroGPU quota exhausted** (`error: null`) for every Space |
 | Pollinations classic | `pollinations` (text2img only) | keyless | 503 at first, then 1 image (`out/foto-instr--pollinations-t2i.jpg`, 3 s): **ignores the plot**, wrong building (wide pavilion, dark), watermark. Useless for these use cases. |
 | Gemini image (free tier) | `gemini` | **not called** | free image quota is `limit 0` (BUG-E01, 3.06 bake-off); a call could bill if the key's project has billing |
@@ -70,7 +70,15 @@ This is the strongest result: "edit only X, keep everything" works reliably on k
 
 ## AI Horde (free fallback 1)
 
-<!-- HORDE -->
+Anonymous queue today: ~970 requests for 13 workers.
+
+| File | Verdict |
+|---|---|
+| `out/int-office-top--horde-depth` | ✗ job "faulted/impossible" after 8.6 min. |
+| `out/int-bedroom-cut--horde-depth.webp` | 15 min, 576×320. Keeps the cutaway box and the bed better than klein, but it looks like a 2010 CG render, too small to show to a client. |
+| `out/foto-comp--horde-img2img.webp` | 13 min, 576×384. **Rewrites the whole garden** (other trees and fence), puts on a hip roof instead of a flat one, and the walls come out grey render, not timber. Unusable for photomontage. |
+
+Horde stays a last-resort fallback only: too slow and too low-res for any of these three use cases.
 
 ## Recommendation for the app
 
