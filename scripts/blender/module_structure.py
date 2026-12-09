@@ -37,7 +37,6 @@ MEMBER_W = 0.05            # frame member in-plane width (10 x 5)
 STUD_SPACING = 0.625       # max stud spacing
 BATTEN_T = 0.025           # batten thickness (5 x 2.5)
 BATTEN_W = 0.05
-BATTEN_SPACING = 0.40      # (?) horizontal batten grid, to confirm with Costin
 GAP = 0.15                 # under the module (supports / screw piles)
 FLOOR = 0.25               # floor cassette
 FLOOR_JOIST_H = 0.20
@@ -106,47 +105,56 @@ def box(name, coll, x0, y0, z0, x1, y1, z1, kind, section=None):
     return ob
 
 
-# ---- one wall frame, built along +X in local coords, then placed -----------
-def wall_frame(coll, side, z0, clear):
-    """
-    Frame between two corner posts on one side (N/E/S/W): side members,
-    bottom/top plates, studs at <= 62.5 cm, battens on both faces.
-    Local u runs along the wall (0..FRAME_LEN), d across (0 = outer face of
-    frame layer, FRAME_D = inner face).
-    """
-    pieces = []
-    L, H = FRAME_LEN, clear
-    # side members (against posts) + plates
-    pieces.append(("Latura_1", 0, 0, 0, MEMBER_W, FRAME_D, H, "Cadre"))
-    pieces.append(("Latura_2", L - MEMBER_W, 0, 0, L, FRAME_D, H, "Cadre"))
-    pieces.append(("Talpa_jos", MEMBER_W, 0, 0, L - MEMBER_W, FRAME_D, MEMBER_W, "Cadre"))
-    pieces.append(("Talpa_sus", MEMBER_W, 0, H - MEMBER_W, L - MEMBER_W, FRAME_D, H, "Cadre"))
-    # studs: equal bays not wider than STUD_SPACING (axis to axis)
-    bays = math.ceil((L - MEMBER_W) / STUD_SPACING)
-    step = (L - MEMBER_W) / bays
-    for i in range(1, bays):
-        u = MEMBER_W / 2 + i * step
-        pieces.append((f"Montant_{i}", u - MEMBER_W / 2, 0, MEMBER_W, u + MEMBER_W / 2, FRAME_D, H - MEMBER_W, "Montanti"))
-    # battens, both faces, horizontal, full frame length
-    n = int((H - BATTEN_W) // BATTEN_SPACING) + 1
-    gap = (H - BATTEN_W) / max(n - 1, 1)
-    for i in range(n):
-        z = i * gap
-        pieces.append((f"Sipca_ext_{i+1}", 0, -BATTEN_T, z, L, 0, z + BATTEN_W, "Sipci"))
-        pieces.append((f"Sipca_int_{i+1}", 0, FRAME_D, z, L, FRAME_D + BATTEN_T, z + BATTEN_W, "Sipci"))
+# ---- one wall = frame (middle) + two removable face panels (sandwich) -------
+# Elevation by Costin, 9 Dec 2026 (frame 2.60 wide). Along the wall (u, m):
+#   frame sides 0-0.05 and 2.55-2.60; panel edge verticals 0.20-0.25 and
+#   2.35-2.40; panel studs 10 wide at 0.65, 1.25, 1.85 (bays 0.40/0.50/0.50/0.40);
+#   panel battens 5 high, every 0.35 m (0.30 clear), from 0.20 under the top.
+# Assembly order: 1 posts, 2 frames, 3 face panels on the frame, 4 doors/windows.
+PANEL_VERTICALS = [(0.20, 0.25), (0.65, 0.75), (1.25, 1.35), (1.85, 1.95), (2.35, 2.40)]
+PANEL_STUD_D = 0.05        # (?) depth of the panel verticals, against the frame
+PANEL_BATTEN_T = 0.025     # panel battens, outermost (finishes fixed on them)
+BATTEN_PITCH = 0.35        # axis to axis (0.05 batten + 0.30 clear)
+BATTEN_TOP = 0.20          # top of the first batten under the top of the wall
 
+
+def _place(coll, side, pieces, z0, kind, section):
     o = OUT_LAYER + POST  # where the frame starts along the wall
-    for (nm, u0, d0, h0, u1, d1, h1, kind) in pieces:
-        if side == "S":    # y = FRAME_IN face, along +x
+    for (nm, u0, d0, h0, u1, d1, h1) in pieces:
+        if side == "S":    # outside is -y
             x0, x1, y0, y1 = o + u0, o + u1, FRAME_IN + d0, FRAME_IN + d1
-        elif side == "N":  # y = FRAME_OUT face, along +x, outside is +y
+        elif side == "N":  # outside is +y
             x0, x1, y0, y1 = o + u0, o + u1, FRAME_OUT - d1, FRAME_OUT - d0
-        elif side == "W":  # x = FRAME_IN face, along +y
+        elif side == "W":  # outside is -x
             x0, x1, y0, y1 = FRAME_IN + d0, FRAME_IN + d1, o + u0, o + u1
-        else:              # E: x = FRAME_OUT face, along +y
+        else:              # E: outside is +x
             x0, x1, y0, y1 = FRAME_OUT - d1, FRAME_OUT - d0, o + u0, o + u1
-        box(f"{side}_{nm}", coll, x0, y0, z0 + h0, x1, y1, z0 + h1, kind,
-            "50x25" if kind == "Sipci" else "100x50")
+        box(f"{side}_{nm}", coll, x0, y0, z0 + h0, x1, y1, z0 + h1, kind, section)
+
+
+def wall_frame(coll, side, z0, H):
+    """Wall on one side: Cadru (middle) + Panou_ext + Panou_int, each its own collection."""
+    L = FRAME_LEN
+    cadru = collection(f"{coll.name}_Cadru", coll)
+    _place(cadru, side, [
+        ("Cadru_latura_1", 0, 0, 0, MEMBER_W, FRAME_D, H),
+        ("Cadru_latura_2", L - MEMBER_W, 0, 0, L, FRAME_D, H),
+        ("Cadru_grinda_sus", MEMBER_W, 0, H - 0.10, L - MEMBER_W, FRAME_D, H),
+        ("Cadru_grinda_jos", MEMBER_W, 0, 0, L - MEMBER_W, FRAME_D, 0.10),
+    ], z0, "Cadre", "100x50")
+
+    n = int((H - BATTEN_TOP - 0.10) // BATTEN_PITCH) + 1
+    for face, d_st, d_bt in (("ext", (-PANEL_STUD_D, 0), (-PANEL_STUD_D - PANEL_BATTEN_T, -PANEL_STUD_D)),
+                             ("int", (FRAME_D, FRAME_D + PANEL_STUD_D), (FRAME_D + PANEL_STUD_D, FRAME_D + PANEL_STUD_D + PANEL_BATTEN_T))):
+        panel = collection(f"{coll.name}_Panou_{face}", coll)
+        panel["mca_removable"] = True
+        st = [(f"Panou_{face}_montant_{i+1}", u0, d_st[0], 0, u1, d_st[1], H) for i, (u0, u1) in enumerate(PANEL_VERTICALS)]
+        _place(panel, side, st, z0, "Montanti", None)
+        bt = []
+        for i in range(n):
+            top = H - BATTEN_TOP - i * BATTEN_PITCH
+            bt.append((f"Panou_{face}_sipca_{i+1}", PANEL_VERTICALS[0][0], d_bt[0], top - BATTEN_W, PANEL_VERTICALS[-1][1], d_bt[1], top))
+        _place(panel, side, bt, z0, "Sipci", "50x25")
 
 
 # ---- one module ----------------------------------------------------------------
@@ -166,10 +174,11 @@ def build_module(variant, offset_x=0.0, root=None):
 
     top_floor = FLOOR
     top_wall = FLOOR + clear
-    # corner posts: floor underside to top of walls (roof joists sit on the ring)
+    # corner posts: floor underside up into the flat roof (top of the roof joists).
+    # Pitched roofs (later): wall posts a bit shorter, roof posts come down between the frames.
     for nm, x, y in (("SV", FRAME_IN, FRAME_IN), ("SE", FRAME_OUT - POST, FRAME_IN),
                      ("NE", FRAME_OUT - POST, FRAME_OUT - POST), ("NV", FRAME_IN, FRAME_OUT - POST)):
-        box(f"Stalp_{nm}", posts, x, y, 0, x + POST, y + POST, top_wall, "Stalpi", "100x100")
+        box(f"Stalp_{nm}", posts, x, y, 0, x + POST, y + POST, top_wall + ROOF_JOIST_H, "Stalpi", "100x100")
 
     # floor cassette: rim beams between posts + joists at <= 62.5 cm + deck
     zj0, zj1 = 0.0, FLOOR_JOIST_H
@@ -193,8 +202,8 @@ def build_module(variant, offset_x=0.0, root=None):
 
     # flat roof: ring beams on the frame line + joists + deck
     zr0, zr1 = top_wall, top_wall + ROOF_JOIST_H
-    box("Acoperis_inel_S", roof, FRAME_IN, FRAME_IN, zr0, FRAME_OUT, FRAME_IN + POST, zr1, "Acoperis", "100x120")
-    box("Acoperis_inel_N", roof, FRAME_IN, FRAME_OUT - POST, zr0, FRAME_OUT, FRAME_OUT, zr1, "Acoperis", "100x120")
+    box("Acoperis_inel_S", roof, a, FRAME_IN, zr0, b, FRAME_IN + POST, zr1, "Acoperis", "100x120")
+    box("Acoperis_inel_N", roof, a, FRAME_OUT - POST, zr0, b, FRAME_OUT, zr1, "Acoperis", "100x120")
     for i in range(1, bays):
         x = a + i * span / bays
         box(f"Acoperis_grinda_{i}", roof, x - 0.025, FRAME_IN + POST, zr0, x + 0.025, FRAME_OUT - POST, zr1, "Acoperis", "50x120")
