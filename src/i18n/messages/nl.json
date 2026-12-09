@@ -163,11 +163,12 @@
           "title": "11. Wijzigingen in dit beleid"
         }
       },
-      "lastUpdatedDate": "4 december 2026"
+      "lastUpdatedDate": "9 december 2026"
     },
     "terms": {
       "metaTitle": "Algemene voorwaarden",
       "metaDescription": "ModulCA-voorwaarden — regels en voorwaarden voor het gebruik van het platform.",
+      "lastUpdatedDate": "9 december 2026",
       "title": "Algemene voorwaarden",
       "sections": {
         "provider": {
@@ -187,6 +188,9 @@
         },
         "betaBonus": {
           "title": "5. Bètabonus"
+        },
+        "referral": {
+          "title": "5a. Aanbevelingsprogramma"
         },
         "content": {
           "title": "6. Jouw inhoud"
@@ -1848,9 +1852,9 @@
     "rules": {
       "friend": "Je vriend krijgt {days, plural, one {# dag} other {# dagen}} gratis Premium, zonder kaart en zonder automatische verlenging.",
       "activation": "Jij krijgt één maand Premium wanneer je vriend binnen {window, plural, one {# dag} other {# dagen}} na aanmelding een eerste project met minstens één module opslaat (alleen als je op het Explorer-abonnement zit), na een controle van {hold, plural, one {# dag} other {# dagen}}.",
-      "paid": "Nog een maand wanneer je vriend een eerste factuur betaalt en er {hold, plural, one {# dag} other {# dagen}} zonder terugbetaling voorbijgaan. Heb je al een betaald abonnement, dan krijg je tegoed ter waarde van één maand Premium.",
+      "paid": "Nog een maand wanneer je vriend een eerste factuur betaalt en er {hold, plural, one {# dag} other {# dagen}} zonder terugbetaling voorbijgaan. Alleen als je op het Explorer-abonnement zit.",
       "cap": "Maximaal {cap} verdiende maanden per kalenderjaar en maximaal {pending} openstaande uitnodigingen tegelijk.",
-      "noCash": "Verdiende maanden hebben geen geldwaarde en zijn niet overdraagbaar. Wegwerpadressen, dezelfde kaart als de jouwe of massale aanmeldingen krijgen geen beloning."
+      "noCash": "Verdiende maanden vervallen niet, hebben geen geldwaarde en zijn niet overdraagbaar. Wegwerpadressen, dezelfde kaart als de jouwe of een terugbetaling leveren geen beloning op; massale aanmeldingen via dezelfde link of hetzelfde IP-adres worden eerst gecontroleerd en de beloning kan worden ingehouden."
     },
     "termsLink": "Algemene voorwaarden",
     "unavailable": "Het aanbevelingsprogramma is nu niet beschikbaar.",

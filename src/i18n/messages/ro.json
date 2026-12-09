@@ -163,11 +163,12 @@
           "title": "11. Modificări ale acestei politici"
         }
       },
-      "lastUpdatedDate": "4 decembrie 2026"
+      "lastUpdatedDate": "9 decembrie 2026"
     },
     "terms": {
       "metaTitle": "Termeni și condiții",
       "metaDescription": "Termenii și condițiile ModulCA — regulile și condițiile de utilizare a platformei.",
+      "lastUpdatedDate": "9 decembrie 2026",
       "title": "Termeni și condiții",
       "sections": {
         "provider": {
@@ -187,6 +188,9 @@
         },
         "betaBonus": {
           "title": "5. Bonus Beta"
+        },
+        "referral": {
+          "title": "5a. Program de recomandări"
         },
         "content": {
           "title": "6. Conținutul tău"
@@ -1848,9 +1852,9 @@
     "rules": {
       "friend": "Prietenul tău primește {days, plural, one {# zi} few {# zile} other {# de zile}} de Premium gratuit, fără card și fără reînnoire automată.",
       "activation": "Tu primești o lună Premium când prietenul își salvează primul proiect cu cel puțin un modul în {window, plural, one {# zi} few {# zile} other {# de zile}} de la înscriere (doar dacă ești pe planul Explorer), după o verificare de {hold, plural, one {# zi} few {# zile} other {# de zile}}.",
-      "paid": "Încă o lună când prietenul plătește prima factură și trec {hold, plural, one {# zi} few {# zile} other {# de zile}} fără rambursare. Dacă ai deja un plan plătit, primești credit în cont egal cu o lună Premium.",
+      "paid": "Încă o lună când prietenul plătește prima factură și trec {hold, plural, one {# zi} few {# zile} other {# de zile}} fără rambursare. Se acordă numai dacă ești pe planul Explorer.",
       "cap": "Cel mult {cap} luni câștigate pe an calendaristic și cel mult {pending} invitații în așteptare în același timp.",
-      "noCash": "Lunile câștigate nu au valoare în bani și nu pot fi transferate. Conturile cu adrese de unică folosință, același card ca al tău sau înscrierile în serie nu primesc recompense."
+      "noCash": "Lunile câștigate nu expiră, nu au valoare în bani și nu pot fi transferate. Adresele de unică folosință, același card ca al tău sau rambursarea nu primesc recompensă; înscrierile în serie de pe același link sau aceeași adresă IP se verifică întâi, iar recompensa poate fi reținută."
     },
     "termsLink": "Termeni și condiții",
     "unavailable": "Programul de recomandări nu este disponibil acum.",
