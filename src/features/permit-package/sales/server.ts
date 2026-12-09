@@ -41,12 +41,14 @@ export function salesGate(): Fail | null {
   return isPackageSalesEnabled() ? null : fail(404, "sales_disabled", "Package sales are not enabled");
 }
 
+const isLiveKey = (key: string | undefined) => !!key && (key.startsWith("sk_live_") || key.startsWith("rk_live_"));
+
 /** Stripe client with an allowed key (TEST only unless PACKAGE_SALES_ALLOW_LIVE=1). */
 export function getSalesStripe(): { ok: true; stripe: Stripe; livemode: boolean } | Fail {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return fail(503, "stripe_missing", "STRIPE_SECRET_KEY not configured");
   if (!isStripeKeyAllowed(key)) return fail(503, "live_key_refused", "Package sales run with a Stripe TEST key only");
-  return { ok: true, stripe: new Stripe(key, { apiVersion: "2026-08-26.dahlia" }), livemode: key.startsWith("sk_live_") || key.startsWith("rk_live_") };
+  return { ok: true, stripe: new Stripe(key, { apiVersion: "2026-08-26.dahlia" }), livemode: isLiveKey(key) };
 }
 
 const asModules = (v: unknown): ModuleConfig[] => (Array.isArray(v) ? (v as ModuleConfig[]) : []);
@@ -131,7 +133,7 @@ export async function saleState(ctx: SaleContext): Promise<SaleState> {
   let ordersReady = true;
   if (ctx.sb && ctx.user) {
     try {
-      paidOrders = await countPaidOrders(ctx.sb);
+      paidOrders = await countPaidOrders(ctx.sb, isLiveKey(process.env.STRIPE_SECRET_KEY));
       paidOrder = await findPaidOrder(ctx.sb, ctx.user.id, ctx.projectId);
     } catch (e) {
       if (!isMissingTable(e as { code?: string })) throw e;
