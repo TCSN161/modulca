@@ -109,6 +109,14 @@ export interface PackageInputs {
   project: ProjectData;
   /** 5.24: text drawn across every page of an unpaid preview (e.g. "PREVIZUALIZARE — neplătit"). */
   watermark?: string;
+  /** 5.27 (A11): finish level of the design (FINISH_LEVELS id) for the estimated-cost page; default "standard". */
+  finishLevel?: string;
+  /**
+   * 5.27 (A10): optional render / 3D snapshot of the project for the "Imagini" page
+   * (data URL or absolute URL). TODO: pass the latest saved render from the
+   * package page; without it the page shows the vector axonometries only.
+   */
+  renderImage?: string;
 }
 
 export type DocKind = "written" | "drawn" | "form";

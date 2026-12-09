@@ -12,7 +12,7 @@ import { FALLBACK_PRICES } from "@/features/pricing/fallback-prices";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import { MVP_ROOF_PIR_MM } from "@/features/design/specs/tierBuildUps";
-import { buildUp, openings, supports } from "./drawings/geometry";
+import { buildUp, downpipeCount, entranceSteps, openings, supports } from "./drawings/geometry";
 import { MODULE_EXT_M, MODULE_INT_M } from "./projectData";
 import type { ProjectData } from "./types";
 
@@ -21,8 +21,8 @@ export type MaterialGroup = "fundare" | "structura" | "anvelopa" | "acoperis" | 
 export const GROUP_RO: Record<MaterialGroup, string> = {
   fundare: "Reazeme / fundare",
   structura: "Structură din lemn",
-  anvelopa: "Anvelopă (izolație, folii, placare exterioară)",
-  acoperis: "Acoperiș",
+  anvelopa: "Anvelopă pereți și pardoseală (termoizolație vată minerală, folii, placare exterioară)",
+  acoperis: "Acoperiș (termoizolație PIR, hidroizolație, ape pluviale)",
   tamplarie: "Tâmplărie",
   finisaje: "Finisaje interioare",
   instalatii: "Instalație electrică",
@@ -124,14 +124,21 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
 
   // ── Acoperiș plat (R10 §6) ──
   const perim = 2 * (project.gridCols + project.gridRows) * MODULE_EXT_M;
+  const pipes = downpipeCount(modules);
   out.push({ group: "acoperis", nameRo: "Barieră de vapori de terasă", spec: "pe platelaj, ridicată pe contur", unit: "m²", quantity: r1(floor * 1.15), dopStandard: "EN 13970 / EN 13984" });
   out.push({ group: "acoperis", nameRo: `Plăci PIR pentru terase ${MVP_ROOF_PIR_MM} mm`, spec: "lipite sau fixate mecanic; grosime de confirmat de inginer", unit: "m²", quantity: r1(floor), dopStandard: "EN 13165" });
   out.push(fromPrice("acoperis", "roof-flat-epdm", r1(floor * 1.15), "EN 13956", "Membrană EPDM", "1,14 mm, lipită, cu întoarceri la atic"));
   out.push({ group: "acoperis", nameRo: "Folie anticondens", spec: "pe aticul din lemn, sub șorțul de tablă", unit: "m²", quantity: r1(perim * 0.5), dopStandard: "EN 13859-1" });
   out.push({ group: "acoperis", nameRo: "Șorț și atic din tablă", spec: "tablă zincată vopsită", unit: "m", quantity: r1(perim), dopStandard: "EN 14782" });
-  out.push({ group: "acoperis", nameRo: "Jgheab + burlan", spec: "Ø80 mm", unit: "m", quantity: r1(project.gridCols * MODULE_EXT_M + env.wallH + 0.5), dopStandard: "EN 612" });
+  out.push({ group: "acoperis", nameRo: "Jgheab semirotund", spec: "Ø125 mm, pe latura de nord, cu cârlige", unit: "m", quantity: r1(project.gridCols * MODULE_EXT_M + 0.2), dopStandard: "EN 612" });
+  out.push({ group: "acoperis", nameRo: "Burlan cu cot de descărcare", spec: `Ø80 mm, ${pipes} buc.`, unit: "m", quantity: r1(pipes * (env.wallH + 0.5)), dopStandard: "EN 612" });
 
   // ── Tâmplărie ──
+  if (env.doors) {
+    const st = entranceSteps(buildUp(project));
+    out.push({ group: "tamplarie", nameRo: "Treaptă de intrare din lemn", spec: `1,20 × ${roQty(st.depth)} m, ${st.risers} contratrepte de ${Math.round(st.riser * 100)} cm, demontabilă`, unit: "buc", quantity: env.doors, dopStandard: "EN 14081-1 (lemn); fără marcaj pentru ansamblu" });
+  }
+  if (env.doors + env.windows) out.push({ group: "tamplarie", nameRo: "Ancadramente exterioare din lemn", spec: "uși și ferestre, 6 cm lățime", unit: "m", quantity: r1(env.doors * (2 * 1.9 + 1.1) + env.windows * (2 * 1.1 + 1.4)), dopStandard: "EN 14915" });
   if (env.windows) out.push(fromPrice("tamplarie", "win-pvc-double", env.windows, "EN 14351-1", "Fereastră termoizolantă", "120 cm lățime, geam dublu"));
   if (env.doors) out.push(fromPrice("tamplarie", "door-exterior-wood", env.doors, "EN 14351-1", "Ușă exterioară din lemn", `90 cm lățime, înălțime ${Math.round(heightSpec(project.heightVariant).doorM * 100)} cm`));
 

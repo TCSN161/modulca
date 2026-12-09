@@ -7,7 +7,8 @@
  */
 import { checkArt299, eligibility, ELIGIBILITY_RO, roNum, type CheckStatus } from "./conformity";
 import { HEIGHT_ROUTE } from "@/features/design/annex/moduleHeight";
-import { buildUp } from "./drawings/geometry";
+import { buildUp, entranceSteps } from "./drawings/geometry";
+import { INSULATION_LINE_RO, ROOF_FORM_RO } from "./drawings/layers";
 import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { lowHeightWarningRo } from "./lowHeight";
 import { roDate } from "./projectData";
@@ -57,6 +58,13 @@ export function heightStackRo(project: PackageInputs["project"]): string {
   return `Înălțimea totală rezultă din: ${roNum(b.groundGap)} m spațiu sub modul + ${roNum(b.floor)} m casetă de pardoseală + ${roNum(b.clear)} m înălțime liberă + ${roNum(b.roof)} m acoperiș plat = ${roNum(b.total)} m. ${route}`;
 }
 
+/** 5.27 (A9): the entrance step(s) from the ground to the finished floor. */
+export function entranceRo(project: PackageInputs["project"]): string {
+  const b = buildUp(project);
+  const s = entranceSteps(b);
+  return `Pardoseala finită (±0,00) este la ${roNum(-b.groundLevel)} m peste teren; la intrare se prevede o treaptă din lemn (${s.risers} contratrepte de câte ${roNum(s.riser * 100, 0)} cm), demontabilă, așezată pe teren.`;
+}
+
 export function memoriuP2(inp: PackageInputs): TextSection[] {
   const { client, site, project } = inp;
   const items = checkArt299(inp);
@@ -81,10 +89,11 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
     {
       title: "2. Descrierea lucrării",
       paragraphs: [
-        `Se propune amplasarea unei anexe gospodărești cu funcțiunea de ${project.useRo}, alcătuită din ${modules} din lemn, cu dimensiunile exterioare în plan de ${dims}, regim de înălțime parter, cu acoperiș plat.`,
+        `Se propune amplasarea unei anexe gospodărești cu funcțiunea de ${project.useRo}, alcătuită din ${modules} din lemn, cu dimensiunile exterioare în plan de ${dims}, regim de înălțime parter, cu ${ROOF_FORM_RO}.`,
         `Suprafața construită este de ${roNum(project.builtAreaM2)} m², iar suprafața utilă de ${roNum(project.usableAreaM2)} m². Înălțimea maximă, măsurată de la teren, este de ${roNum(project.totalHeightM)} m; înălțimea liberă interioară este de ${roNum(project.clearHeightM)} m.`,
         heightStackRo(project),
         ...(lowWarning ? [lowWarning] : []),
+        entranceRo(project),
         `Anexa se amplasează pe aceeași parcelă cu locuința unifamilială existentă${site.distanceToHouseM !== undefined ? `, la ${roNum(site.distanceToHouseM)} m de aceasta` : ""}${site.distanceToBoundaryM !== undefined ? ` și la cel puțin ${roNum(site.distanceToBoundaryM)} m de limitele de proprietate` : ""}. Distanțele față de vecini respectă Codul civil (art. 612 și următoarele) și regulamentul local de urbanism.`,
       ],
     },
@@ -104,13 +113,14 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
         `Infrastructură. ${FOUNDATION_TEXT[project.foundation]}`,
         "Suprastructură. Fiecare modul este o structură autoportantă din lemn de rășinoase clasa C24: casetă de pardoseală de 25 cm, pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu plăci OSB și acoperiș plat din grinzi de lemn. Modulele se prind între ele și de reazeme numai mecanic (șuruburi, plăci și colțari metalici), astfel încât construcția este demontabilă și se poate muta.",
         "Ancorare la vânt. Modulul se ancorează de reazeme cu colțari metalici și, la nevoie, cu ancore de pământ înșurubate. Încărcările din zăpadă și vânt se verifică pentru zona amplasamentului (CR 1-1-3, CR 1-1-4) — de confirmat de inginer.",
-        `Alcătuirea straturilor (orientativă, după documentația furnizorilor): ${MVP_BUILDUP_RO.wall}; ${MVP_BUILDUP_RO.floor}; ${MVP_BUILDUP_RO.roof}.`,
+        `Alcătuirea straturilor (orientativă, după documentația furnizorilor): ${MVP_BUILDUP_RO.wall}; ${MVP_BUILDUP_RO.floor}; ${MVP_BUILDUP_RO.roof}. Peretele este de tip „sandviș”: cadrul din lemn de 10 cm cu termoizolația la mijloc, un panou de față exterior (șipci + fibră de lemn, sub lambriu) și un panou interior subțire, cu finisajul.`,
       ],
     },
     {
       title: "5. Materiale și finisaje",
       paragraphs: [
-        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș plat (terasă), la fel pentru toate înălțimile: membrană EPDM 1,14 mm, termoizolație PIR, barieră de vapori, OSB 18 mm în pantă, atic din lemn cu șorț de tablă. Tâmplărie din lemn sau PVC cu geam termoizolant.`,
+        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș: ${ROOF_FORM_RO}, la fel pentru toate înălțimile; hidroizolație cu membrană EPDM 1,14 mm, bordură din lemn cu șorț de tablă, jgheab pe latura de nord și burlan. Tâmplărie din lemn sau PVC cu geam termoizolant, cu ancadramente exterioare din lemn.`,
+        `${INSULATION_LINE_RO} (vezi alcătuirea straturilor de la pct. 4 și secțiunea A-A).`,
         "Interior: placări din plăci de gips-fibră sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
         thermalNoteRo(project.usableAreaM2),
       ],

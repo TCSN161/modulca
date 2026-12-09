@@ -58,6 +58,14 @@ export interface LayoutPreset {
   needsSolidWall?: Facing[];
   /** Side whose centred door the preset leaves free. Default south; turns with the layout. */
   doorSide?: Facing;
+  /**
+   * 5.27 (architect feedback A8): offset of the door centre from the middle of
+   * its wall, m, in the preset frame (south door: − = towards the west corner).
+   * Default 0 = centred. Today only the P2 package drawings place the door by
+   * it; the app plan and 3D still centre the door (follow-up), so presets that
+   * set it also keep the centred DOOR_ZONE free (layouts.overlap.test.ts).
+   */
+  doorOffsetM?: number;
   /** 5.16: translated name / description for the picker (falls back to label / description). */
   name?: PresetText;
   about?: PresetText;

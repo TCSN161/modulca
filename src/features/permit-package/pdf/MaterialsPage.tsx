@@ -5,6 +5,7 @@
 import { Text, View } from "@react-pdf/renderer";
 import type { ModuleConfig } from "@/features/design/store";
 import { GROUP_RO, materialList, roQty, type MaterialGroup } from "../materials";
+import { INSULATION_LINE_RO } from "../drawings/layers";
 import type { PackageInputs } from "../types";
 import { INK, MM, MUTED, s } from "./theme";
 import { WrittenPage } from "./WrittenPages";
@@ -36,6 +37,7 @@ export function MaterialsPage({ inp, modules }: { inp: PackageInputs; modules: M
         material are marcaj CE și declarație de performanță (Reg. UE 305/2011); constructorul trece numărul declarației și o anexează
         în cartea tehnică (cap. B). Grosimile straturilor și reazemele sunt valori de ciornă, de confirmat de arhitect / inginer.
       </Text>
+      <Text style={s.p}>{`${INSULATION_LINE_RO}.`}</Text>
       <Head />
       {groups.map((g) => (
         <View key={g}>

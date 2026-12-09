@@ -9,7 +9,7 @@ import type { PackageInputs } from "./types";
 
 export const SAMPLE_MODULES: ModuleConfig[] = [
   {
-    row: 0, col: 0, moduleType: "garden-office", label: "M1", layoutPreset: "desk-shelf",
+    row: 0, col: 0, moduleType: "garden-office", label: "M1", layoutPreset: "desk-wide",
     floorFinish: "oak", wallColor: "white", furnitureOverrides: {},
     wallConfigs: { north: "solid", south: "door", east: "window", west: "solid" },
     heightVariant: "low",

@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`55 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`56 presets (26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "artist-studio/drawing": [],
   "artist-studio/easel": [],
@@ -47,6 +47,7 @@ exports[`55 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 
   "garden-office/desk-daybed": [],
   "garden-office/desk-shelf": [],
   "garden-office/desk-sofa": [],
+  "garden-office/desk-wide": [],
   "garden-office/writer": [],
   "garden-office/yoga": [],
   "gazebo/lounge": [],
