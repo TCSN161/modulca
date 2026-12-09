@@ -73,6 +73,8 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "window seat": "window seat with storage, 60 deep, 45 high, up to 250 long, under the sill (R8 PT-12)",
   "wall shelf": "wall shelf 25 deep × 30 high, 120 / 160 long, hung at 140 (R8 PT-18)",
   armchair: "reading armchair 75 × 75 × 80 (R8 §4.1 #5)",
+  // 5.19 E1 annexes (artist studio)
+  easel: "studio easel 70 × 60 footprint, canvas top 190 (needs the medium or tall module)",
 };
 
 export function isPlaceholderLabel(label: string): boolean {

@@ -949,7 +949,9 @@
     "summer-kitchen": "Summer Kitchen",
     "sauna": "Sauna",
     "workshop": "Workshop",
-    "garden-office": "Garden Office"
+    "garden-office": "Garden Office",
+    "artist-studio": "Artist Studio",
+    "garden-lounge": "Garden Lounge"
   },
   "moduleShort": {
     "bedroom": "BED",
@@ -964,7 +966,9 @@
     "summer-kitchen": "SUM",
     "sauna": "SAU",
     "workshop": "WOR",
-    "garden-office": "GAR"
+    "garden-office": "GAR",
+    "artist-studio": "ART",
+    "garden-lounge": "LNG"
   },
   "buildingPresets": {
     "house-compact": {

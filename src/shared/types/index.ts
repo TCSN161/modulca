@@ -44,6 +44,9 @@ export const MODULE_TYPES: ModuleType[] = [
   { id: "sauna",          label: "Sauna",          color: "#B5835A", icon: "🧖" },
   { id: "workshop",       label: "Workshop",       color: "#7D8B6A", icon: "🛠️" },
   { id: "garden-office",  label: "Garden Office",  color: "#6D7FB5", icon: "🌳" },
+  // 5.19 E1
+  { id: "artist-studio",  label: "Artist Studio",  color: "#B5768F", icon: "🎨" },
+  { id: "garden-lounge",  label: "Garden Lounge",  color: "#7FA98C", icon: "🪑" },
 ];
 
 /** Pre-built building layouts that place multiple modules at once */

@@ -13,8 +13,8 @@ import { isPlaceholderLabel } from "../furniturePlaceholders";
 const active = ANNEX_TYPES.filter((a) => a.status === "active" && a.roomType);
 
 describe("annex catalogue", () => {
-  it("five functions ship now, each a palette type with ≥ 2 presets", () => {
-    expect(ANNEX_ROOM_TYPES).toEqual(["gazebo", "summer-kitchen", "sauna", "workshop", "garden-office"]);
+  it("seven functions ship now (5.19: + artist studio, garden lounge), each a palette type with ≥ 2 presets", () => {
+    expect(ANNEX_ROOM_TYPES).toEqual(["gazebo", "summer-kitchen", "sauna", "workshop", "garden-office", "artist-studio", "garden-lounge"]);
     for (const a of active) {
       expect(MODULE_TYPES.some((m) => m.id === a.roomType)).toBe(true);
       expect(getPresetsForType(a.roomType!).length).toBeGreaterThanOrEqual(2);

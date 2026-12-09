@@ -949,7 +949,9 @@
     "summer-kitchen": "Bucătărie de vară",
     "sauna": "Saună",
     "workshop": "Atelier",
-    "garden-office": "Birou de grădină"
+    "garden-office": "Birou de grădină",
+    "artist-studio": "Atelier de artist",
+    "garden-lounge": "Lounge de grădină"
   },
   "moduleShort": {
     "bedroom": "DOR",
@@ -964,7 +966,9 @@
     "summer-kitchen": "VARĂ",
     "sauna": "SAU",
     "workshop": "ATL",
-    "garden-office": "BGR"
+    "garden-office": "BGR",
+    "artist-studio": "ART",
+    "garden-lounge": "LNG"
   },
   "buildingPresets": {
     "house-compact": {

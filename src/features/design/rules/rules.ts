@@ -177,7 +177,7 @@ export const LAYOUT_RULES: LayoutRule[] = [
     // roof, its BBQ preset must move out (terrace/dining)
     id: "ANX-01", severity: "block",
     rooms: ["bedroom", "kitchen", "bathroom", "living", "office", "storage", "hallway",
-      "gazebo", "summer-kitchen", "sauna", "workshop", "garden-office"],
+      "gazebo", "summer-kitchen", "sauna", "workshop", "garden-office", "artist-studio", "garden-lounge"],
     check: { type: "notIndoors" },
     appliesTo: { itemTags: ["grill"] },
     text: {

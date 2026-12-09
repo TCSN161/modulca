@@ -22,14 +22,14 @@ describe("5.17 'Vreau o anexă' entry", () => {
     useDesignStore.setState(useDesignStore.getInitialState(), true);
   });
 
-  it("offers the 5 annex types with presets, then the coming-soon ones; no permit-only kinds", () => {
+  it("offers the 7 annex types with presets (5.19: + artist studio, garden lounge), then the coming-soon ones; no permit-only kinds", () => {
     const kinds = ANNEX_ENTRY_TYPES.map((a) => a.kind);
-    expect(kinds.slice(0, 5)).toEqual(["gazebo", "summer-kitchen", "sauna", "shed-workshop", "garden-office"]);
+    expect(kinds.slice(0, 7)).toEqual(["gazebo", "summer-kitchen", "sauna", "shed-workshop", "garden-office", "artist-studio", "garden-lounge"]);
     expect(kinds).toEqual(expect.arrayContaining(["bathroom", "technical", "garage", "gym"]));
     expect(kinds).not.toContain("terrace-pergola");
     expect(kinds).not.toContain("other");
     const startable = ANNEX_ENTRY_TYPES.filter(isAnnexStartable).map((a) => a.kind);
-    expect(startable).toEqual(kinds.slice(0, 5));
+    expect(startable).toEqual(kinds.slice(0, 7));
     for (const a of ANNEX_ENTRY_TYPES.filter(isAnnexStartable)) {
       expect(getPresetsForType(a.roomType!).length).toBeGreaterThan(0);
     }

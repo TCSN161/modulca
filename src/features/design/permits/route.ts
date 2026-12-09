@@ -145,7 +145,11 @@ const ART_EXTENSION = "art. 259 alin. (2) lit. b), alin. (3)";
 
 export const SANITARY_TECHNICAL_NOTIFICATION_MAX_M2 = 25;
 /** "and the like" in art. 299 (2) c) / 294 (2) a) (i) is ❓ for these (R3 §2, §6 #1, #15). */
-const USE_UNCLEAR: AnnexKind[] = ["gazebo", "sauna", "shed-workshop", "garden-office", "technical", "gym", "garage"];
+const USE_UNCLEAR: AnnexKind[] = [
+  "gazebo", "sauna", "shed-workshop", "garden-office", "technical", "gym", "garage",
+  // 5.19 E1 (R9 §2 🟡 ❓1)
+  "artist-studio", "garden-lounge",
+];
 
 function isValidArea(a: unknown): a is number {
   return typeof a === "number" && Number.isFinite(a) && a > 0;
