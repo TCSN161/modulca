@@ -22,7 +22,14 @@ Sursa pentru toate sesiunile care desenează, calculează sau descriu modulul. C
 | **Înalt (standard)** | 3,30 m | ≈ 2,70 m | confort maxim; notificare (P3) / autorizație |
 | **Mediu** | 3,00 m | ≈ 2,40 m | **în MVP (decis Costin, 9 dec)**: „echilibrul ideal” pentru transport (pe trailer sub limita rutieră de 4,0 m ❓) și flexibilitate; notificare (P3) / autorizație |
 
-Trei variante în MVP (jos / mediu / înalt). Înălțimea de 3,30 m = 0,15 sub modul + 0,25 podea + 2,70 liber + 0,20 acoperiș plat (R10 §2).
+Trei variante în MVP (jos / mediu / înalt).
+
+**Decis Costin, 9 dec (seara), după feedback-ul arhitectului** (`MCA-DOC-FEEDBACK-ARHITECT-P2-2026-12-09.md` B1):
+- **Modulul jos rămâne**, ca variantă de rezervă pentru cine vrea ceva mic (magazie, depozitare).
+- **Varianta nouă „jos îngropat”**: modulul coborât ≈ 15 cm în teren (săpat cu lopata, fără beton, fără spațiu sub modul). Rămâne **≤ 2,50 m peste teren** și are **≈ 2,20 m liber**; intrarea e la ≈ 30–35 cm. E de confirmat de inginer (umezeală, membrană, drenaj, ventilare) și de jurist („fără fundație” = fără beton).
+- **Modulul mediu (3,00 m)** pentru birou / saună / dormitor.
+- **Recomandarea din aplicație: mereu varianta mai înaltă.** Jos → jos îngropat → mediu.
+- **P2 rămâne la maximum 2,50 m la exterior.** Înălțimea de 3,30 m = 0,15 sub modul + 0,25 podea + 2,70 liber + 0,20 acoperiș plat (R10 §2).
 
 ## 3. Acoperiș
 
