@@ -26,7 +26,7 @@ Trei variante în MVP (jos / mediu / înalt).
 
 **Decis Costin, 9 dec (seara), după feedback-ul arhitectului** (`MCA-DOC-FEEDBACK-ARHITECT-P2-2026-12-09.md` B1):
 - **Modulul jos rămâne**, ca variantă de rezervă pentru cine vrea ceva mic (magazie, depozitare).
-- **Varianta nouă „jos îngropat”**: modulul coborât ≈ 15 cm în teren (săpat cu lopata, fără beton, fără spațiu sub modul). Rămâne **≤ 2,50 m peste teren** și are **≈ 2,20 m liber**; intrarea e la ≈ 30–35 cm. E de confirmat de inginer (umezeală, membrană, drenaj, ventilare) și de jurist („fără fundație” = fără beton).
+- **Varianta nouă „jos îngropat”**: modulul coborât ≈ 15 cm în teren (săpat cu lopata, fără beton, fără spațiu sub modul). Rămâne **≤ 2,50 m peste teren** și are **≈ 2,20 m liber**; intrarea e la ≈ 30–35 cm. E de confirmat de inginer (umezeală, membrană, drenaj, ventilare) și de jurist („fără fundație” = fără beton). **Juridic, decis Costin (9 dec): mergem așa**: o săpătură de ≈ 15 cm cu lopata, fără beton, nu e fundație; revedem dacă apare altă interpretare. Detaliile tehnice (pat de pietriș, membrană, drenaj, ventilare, șorț metalic, prag la ușă): nota R11.
 - **Modulul mediu (3,00 m)** pentru birou / saună / dormitor.
 - **Recomandarea din aplicație: mereu varianta mai înaltă.** Jos → jos îngropat → mediu.
 - **P2 rămâne la maximum 2,50 m la exterior.** Înălțimea de 3,30 m = 0,15 sub modul + 0,25 podea + 2,70 liber + 0,20 acoperiș plat (R10 §2).
