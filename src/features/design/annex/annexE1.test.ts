@@ -120,3 +120,26 @@ describe("5.19 annex catalogue: groups and R9 routes", () => {
     }
   });
 });
+
+describe("5.19 E1 add-ons (data only, no prices)", () => {
+  it("unique ids, RO / EN / NL texts, valid kinds, no price fields", async () => {
+    const { ANNEX_ADDONS, addonsFor } = await import("./annexAddons");
+    const ids = ANNEX_ADDONS.map((a) => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const kinds = new Set(ANNEX_TYPES.map((a) => a.kind));
+    for (const a of ANNEX_ADDONS) {
+      for (const l of ["ro", "en", "nl"] as const) {
+        expect(a.label[l] && a.about[l], `${a.id} ${l}`).toBeTruthy();
+        if (a.routeNote) expect(a.routeNote[l]).toBeTruthy();
+        for (const o of a.options ?? []) expect(o.label[l]).toBeTruthy();
+      }
+      if (a.appliesTo !== "all") for (const k of a.appliesTo) expect(kinds.has(k), `${a.id} ${k}`).toBe(true);
+      expect(Object.keys(a).filter((k) => /price|cost|amount/i.test(k)), a.id).toEqual([]);
+      expect(JSON.stringify(a), a.id).not.toMatch(/€|\blei\b|\bRON\b|\bEUR\b/);
+    }
+    expect(addonsFor("artist-studio").map((a) => a.id)).toContain("panoramic-glazing");
+    expect(addonsFor("gazebo").map((a) => a.id)).not.toContain("covered-porch");
+    // add-ons that can change the route carry a note (R9 §3)
+    expect(ANNEX_ADDONS.filter((a) => a.routeNote).map((a) => a.id)).toEqual(["covered-porch", "terrace-pergola", "panoramic-glazing"]);
+  });
+});
