@@ -43,6 +43,8 @@ Peretele are **tot ce îi trebuie în el**: golul dintre montanți ține termoiz
 | **2. Cu fereastră** | cât tot cadrul (perete de sticlă) · fereastră pe mijloc · fereastră mică sus (baie) · altele |
 | **3. Cu ușă** (propunere MAIN; de confirmat) | ușă simplă · ușă + fereastră laterală · ușă glisantă / dublă |
 
+**Peretele = „sandviș”** (Costin, 9 dec): cadrul rămâne la mijloc, iar pe el se prind **două panouri de față** (exterior / interior), ușor detașabile, care vin cu finisajele pe ele și se pot înlocui ulterior. Cadrul are laturi de 5 cm și grinzi sus / jos de 10 cm. Fiecare panou are montanți la 0,20 / 0,65 / 1,25 / 1,85 / 2,35 m (cei din mijloc de 10 cm) și șipci de 5 cm la 35 cm ax la ax (30 cm liber). **Ordinea de montaj**: 1 stâlpii, 2 cadrele, 3 panourile, 4 ușile / ferestrele (dacă nu vin deja pe panou). Variantă: panourile gata făcute, prinse direct pe stâlpi (după soluția tehnică, complexitate, sit). **Stâlpii**: la acoperișul plat urcă până în acoperiș; la acoperișul în pantă, stâlpii pereților sunt puțin mai scurți, iar stâlpul acoperișului coboară între cadre și se prinde de ele. Model 3D: `scripts/blender/module_structure.py`.
+
 **Regula de aliniere**: toate golurile (ferestre, uși) se aliniază la **șipcile orizontale și verticale** de pe panourile de structură (grila de șipci lipite pe cadre). Pasul grilei: ❓ de dat de Costin (montanți 62,5 cm; pasul șipcilor orizontale?).
 
 ## 5. Straturi
