@@ -10,6 +10,7 @@ import {
 import { decideSubscriptionUpdate, resolveCheckoutTier, tierForPriceId, toDbSubscriptionStatus, type PaidTier } from "../billing";
 import { syncPlanLimits } from "@/features/plan-limits/server";
 import { markReferralPaid, markReferralRefunded } from "@/features/referral/server";
+import { markOrderPaid, markOrderRefunded, PACKAGE_KIND } from "@/features/permit-package/sales/orders";
 
 export const dynamic = "force-dynamic";
 
@@ -61,6 +62,11 @@ export async function POST(req: NextRequest) {
     switch (event.type) {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
+        // 5.24: one-off documentation package (P2), not a subscription. Idempotent.
+        if (session.metadata?.kind === PACKAGE_KIND) {
+          await handlePackagePaid(session);
+          break;
+        }
         await handleCheckoutComplete(session);
         break;
       }
@@ -90,6 +96,10 @@ export async function POST(req: NextRequest) {
         // 4.07: a refund during the hold cancels the referrer's paid reward.
         const charge = event.data.object as Stripe.Charge;
         if (supabase) await markReferralRefunded(supabase, customerIdOf(charge.customer));
+        // 5.24: a fully refunded package no longer unlocks the download.
+        if (supabase && charge.refunded && charge.payment_intent) {
+          await markOrderRefunded(supabase, customerIdOf(charge.payment_intent) as string);
+        }
         break;
       }
 
@@ -126,6 +136,20 @@ export async function POST(req: NextRequest) {
 }
 
 /* ── Helpers ── */
+
+/** 5.24: package order paid (pending → paid once; repeats are no-ops). */
+async function handlePackagePaid(session: Stripe.Checkout.Session) {
+  if (!supabase) return;
+  const result = await markOrderPaid(supabase, session);
+  console.log("[Stripe Webhook] Package order:", { sessionId: session.id, result });
+  if (result === "mismatch") {
+    Sentry.captureMessage("P2 package paid but order not matched", {
+      level: "warning",
+      tags: { source: "stripe-webhook", action: "package-paid" },
+      extra: { sessionId: session.id, orderId: session.metadata?.orderId },
+    });
+  }
+}
 
 async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
   const userId = session.metadata?.userId || session.client_reference_id;
