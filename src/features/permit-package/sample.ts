@@ -38,3 +38,15 @@ export const SAMPLE_P2: PackageInputs = {
     date: "2026-12-08",
   }),
 };
+
+/** 5.28: the same garden office on the sunk low module (~2,20 m clear, gravel dish, A-07 detail). */
+export const SAMPLE_SUNK_MODULES: ModuleConfig[] = SAMPLE_MODULES.map((m) => ({ ...m, heightVariant: "sunk" }) as ModuleConfig);
+
+export const SAMPLE_P2_SUNK: PackageInputs = {
+  ...SAMPLE_P2,
+  project: buildProjectData(SAMPLE_SUNK_MODULES, {
+    projectNo: "MCA-2026-0002",
+    projectTitle: "Birou de grădină — anexă de un modul, varianta jos îngropat",
+    date: "2026-12-09",
+  }),
+};

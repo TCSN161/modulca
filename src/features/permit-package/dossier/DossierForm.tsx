@@ -9,6 +9,7 @@ import type { UiLocale } from "@/features/design/rules/uiText";
 import { DOSSIER_FIELD_UI, DOSSIER_UI } from "./i18n";
 import { saveDossier, type DossierSource } from "./storage";
 import { missingFields, type P2Dossier, type YesNo } from "./types";
+import SiteChecklistForm from "./SiteChecklistForm";
 
 type TextField = "fullName" | "siteAddress" | "locality" | "county" | "cadastralNo" | "landBookNo";
 
@@ -21,12 +22,15 @@ export default function DossierForm({
   onChange,
   lang,
   onSaved,
+  sunk = false,
 }: {
   projectId: string;
   value: P2Dossier;
   onChange: (d: P2Dossier) => void;
   lang: UiLocale;
   onSaved?: (d: P2Dossier) => void;
+  /** 5.28: the project uses the sunk low module → the R11 §5 site checklist is asked. */
+  sunk?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<DossierSource | "error" | null>(null);
@@ -116,6 +120,8 @@ export default function DossierForm({
           {area.hint && <span className="text-[11px] text-gray-500">{area.hint[lang]}</span>}
         </label>
       </div>
+
+      {sunk && <SiteChecklistForm value={value.siteChecks ?? {}} onChange={(a) => set("siteChecks", a)} lang={lang} />}
 
       <p className="mt-3 text-[11px] text-gray-500">{DOSSIER_UI.photosLater[lang]}</p>
       <p className="text-[11px] text-gray-500">{DOSSIER_UI.privacy[lang]}</p>

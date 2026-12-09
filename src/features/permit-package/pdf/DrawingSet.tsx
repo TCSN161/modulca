@@ -9,6 +9,8 @@ import { setScale } from "../drawings/geometry";
 import { translateRo } from "../drawings/roLabels";
 import { FoundationSheet, PlanSheet, RoofSheet } from "../drawings/planSheets";
 import { ElevationSheet, SectionSheet } from "../drawings/viewSheets";
+import { BaseDetailSheet } from "../drawings/baseDetailSheet";
+import { sunkProject } from "../sunkText";
 import { sheetsFor } from "../projectData";
 import { titleBlockFields } from "../titleBlock";
 import type { PackageInputs, SheetInfo } from "../types";
@@ -30,8 +32,9 @@ export function drawingSheets(inp: PackageInputs, modules: ModuleConfig[]): Shee
     "A-04": <ElevationSheet {...props} sides={["south", "north"]} />,
     "A-05": <ElevationSheet {...props} sides={["east", "west"]} />,
     "A-06": <RoofSheet {...props} />,
+    "A-07": <BaseDetailSheet />,
   };
-  return sheetsFor(inp.level, denom).map((info) => ({ info, tree: trees[info.number] }));
+  return sheetsFor(inp.level, denom, { sunk: sunkProject(inp.project) }).map((info) => ({ info, tree: trees[info.number] }));
 }
 
 export { translateRo };

@@ -5,6 +5,8 @@
  * to a gutter on the north edge with a downpipe; entrance step outside the
  * door. Heights unchanged (buildUp, decision B1 pending): the roof keeps
  * 0,20 m at its high (south) edge, so the maximum stays 2,50 m.
+ * 5.28: the sunk low module shows its drained gravel dish (sunkBaseSide.tsx)
+ * with the levels vs the natural ground (TN) and the door grating; no step.
  */
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
@@ -17,6 +19,8 @@ import { moduleOpenings } from "./planFloor";
 import type { SheetProps } from "./planSheets";
 import { AREA, Caption, DimV, FS, Ground, Level, levelRo, LW } from "./svgKit";
 import { SupportsSide } from "./supportsSide";
+import { LevelTN, SunkBaseSide, SunkLevels } from "./sunkBaseSide";
+import { SUNK_LEVELS, SUNK_PLAN } from "../sunkBase";
 
 /** Solid parts of a wall cut at `u` (m along the wall): [from, to] above the floor, m. */
 function wallSolid(m: ModuleConfig | undefined, side: "north" | "south", cutLocal: number, bu: BuildUp, head: { door: number; window: number }) {
@@ -55,7 +59,7 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
   const L = n * MODULE_EXT_M;
   const W = p(L);
   const x0 = AREA.cx - 40 - W / 2;
-  const yG = AREA.cy + p(bu.total) / 2 + 4;
+  const yG = AREA.cy + p(bu.total) / 2 + (bu.sunk ? -10 : 4);
   const yFloorBot = yG - p(bu.groundGap);
   const yFloorTop = yFloorBot - p(bu.floor);
   const yCeil = yFloorTop - p(bu.clear);
@@ -83,12 +87,24 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
     const a = Math.PI * (i / 8);
     return `${(gx + gr * Math.cos(a)).toFixed(2)},${(yTopR + p(0.02) + gr * Math.sin(a)).toFixed(2)}`;
   }).join(" ");
-  const below = project.foundation === "screw-piles" ? p(1.2) : 2;
+  const below = bu.sunk ? p(-SUNK_LEVELS.dishBottom) - 1 : project.foundation === "screw-piles" ? p(1.2) : 2;
+  const capGap = bu.sunk ? { dir: 3, cap: 10 } : { dir: 5, cap: 14 };
+  const supportsX = Array.from({ length: n }, (_, i) => [0.2, 1.5, 2.8].map((d) => x0 + p(i * 3 + d))).flat();
   const lx = Math.min(300, x0 + W + 38);
   return (
     <g>
-      <Ground x1={x0 - 25} x2={x0 + W + 20} y={yG} />
-      <SupportsSide x={x0} yG={yG} n={n} bu={bu} denom={denom} f={project.foundation} />
+      {bu.sunk ? (
+        <g>
+          <SunkBaseSide x0={x0} W={W} yG={yG} denom={denom} cut supportsX={supportsX} doorLeft={sw.op?.kind === "door"} />
+          <SunkLevels x={x0 + W + p(SUNK_PLAN.overhang) + 5} yG={yG} denom={denom} />
+          <LevelTN x={x0 + p(1.3)} y={yTopL} value={SUNK_LEVELS.roofTop} />
+        </g>
+      ) : (
+        <g>
+          <Ground x1={x0 - 25} x2={x0 + W + 20} y={yG} />
+          <SupportsSide x={x0} yG={yG} n={n} bu={bu} denom={denom} f={project.foundation} />
+        </g>
+      )}
       {/* Floor cassette, full footprint (bands bottom → top). */}
       <LayeredRect x={x0} y={yFloorTop} w={W} h={yFloorBot - yFloorTop} bands={[...FLOOR_BANDS].reverse()} outside="bottom" />
       {/* South wall (left), north wall (right): sandwich bands, cut at the door / window. */}
@@ -130,15 +146,15 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       <DimV x={x0 - 24} y1={yTopL} y2={yCeil} cm={bu.roof * 100} />
       <DimV x={x0 - 24} y1={yCeil} y2={yFloorTop} cm={bu.clear * 100} />
       <DimV x={x0 - 24} y1={yFloorTop} y2={yFloorBot} cm={bu.floor * 100} />
-      <DimV x={x0 - 24} y1={yFloorBot} y2={yG} cm={bu.groundGap * 100} />
+      {!bu.sunk && <DimV x={x0 - 24} y1={yFloorBot} y2={yG} cm={bu.groundGap * 100} />}
       <DimV x={x0 - 36} y1={yTopL} y2={yG} cm={bu.total * 100} />
       <Level x={x0 + p(0.4)} y={yTopL} value={bu.topLevel} />
       <Level x={gx + 6} y={yTopR} value={Math.round((bu.topLevel - fall) * 100) / 100} />
       <Level x={x0 + W - t - p(0.5)} y={yCeil} value={bu.clear} />
       <Level x={x0 + W - t - p(0.5)} y={yFloorTop} value={0} />
-      <Level x={gx + 6} y={yG} value={bu.groundLevel} />
-      <text x={x0 + W / 2} y={yG + below + 5} fontSize={FS.small} textAnchor="middle">{"Sud ←   → Nord"}</text>
-      <Caption x={x0 + W / 2} y={yG + below + 14} title="SECȚIUNE A-A" scale={`1:${denom}`} />
+      {!bu.sunk && <Level x={gx + 6} y={yG} value={bu.groundLevel} />}
+      <text x={x0 + W / 2} y={yG + below + capGap.dir} fontSize={FS.small} textAnchor="middle">{"Sud ←   → Nord"}</text>
+      <Caption x={x0 + W / 2} y={yG + below + capGap.cap} title="SECȚIUNE A-A" scale={`1:${denom}`} />
       {/* Layer legends with leaders (A4). */}
       <Leader x1={x0 + W * 0.55} y1={yCeil - p(0.08)} x2={lx - 2} y2={AREA.y + 24} />
       <Legend x={lx} y={AREA.y + 24} title="ACOPERIȘ (de sus în jos)" lines={bandLinesRo([...roof].reverse())} />
@@ -147,11 +163,13 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       <Leader x1={x0 + W * 0.55} y1={yFloorTop + p(0.12)} x2={lx - 2} y2={AREA.y + 82} />
       <Legend x={lx} y={AREA.y + 82} title="PARDOSEALĂ 25 cm (de sus în jos)" lines={bandLinesRo(FLOOR_BANDS)} />
       <text x={AREA.x + 2} y={AREA.y + 180} fontSize={FS.small} fontWeight="bold">
-        {`Înălțimea maximă de la teren: ${roNum(bu.total)} m (latura de sud) · înălțime liberă: ${roNum(bu.clear)} m · ±0,00 = pardoseala finită`}
+        {`Înălțimea maximă de la ${bu.sunk ? "terenul natural" : "teren"}: ${roNum(bu.total)} m (latura de sud) · înălțime liberă: ${roNum(bu.clear)} m · ±0,00 = pardoseala finită`}
       </text>
       <text x={AREA.x + 2} y={AREA.y + 184} fontSize={FS.small}>{`${INSULATION_LINE_RO}.`}</text>
       <text x={AREA.x + 2} y={AREA.y + 188} fontSize={FS.small}>
-        {`Treaptă de intrare ${levelRo(steps.treads[0] ?? 0)} (teren ${levelRo(bu.groundLevel)}); jgheab Ø125 + burlan Ø80, descărcare pe teren propriu.`}
+        {bu.sunk
+          ? `Modul jos îngropat: teren natural (TN) la ${levelRo(bu.groundLevel)} față de pardoseală; cuvă drenată fără beton (fund −0,55 TN), grătar la ușă, fără treaptă; detaliu bază: planșa A-07. Jgheab Ø125 + burlan Ø80, descărcare pe teren propriu, departe de cuvă.`
+          : `Treaptă de intrare ${levelRo(steps.treads[0] ?? 0)} (teren ${levelRo(bu.groundLevel)}); jgheab Ø125 + burlan Ø80, descărcare pe teren propriu.`}
       </text>
       <text x={AREA.x + 2} y={AREA.y + 192} fontSize={FS.small}>Cote în cm. Straturile sunt orientative (R10, documentația furnizorilor), de confirmat de inginer.</text>
     </g>

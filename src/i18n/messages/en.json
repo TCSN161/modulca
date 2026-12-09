@@ -865,7 +865,8 @@
     "variant": {
       "standard": "tall / standard",
       "medium": "medium",
-      "low": "low (≤ 2.5 m)"
+      "low": "low (≤ 2.5 m)",
+      "sunk": "low sunk (≤ 2.5 m, gravel dish)"
     },
     "missing": "Still to answer: {fields}",
     "articles": "CATUC: {list}",

@@ -1,17 +1,26 @@
 /**
  * 5.24 — can this project be sold as P2 ("fără formalități", art. 299 (2) c))?
  * Pure; used by the API (before checkout and before download) and by the UI.
- * Blocks: no modules, not the low module, > 20 m² cumulated, urban, protected
- * zone, a concrete foundation, or an incomplete dossier. "Unknown" answers the
+ * Blocks: no modules, not a P2 height (low / sunk low), > 20 m² cumulated,
+ * urban, protected zone, a concrete foundation, or an incomplete dossier.
+ * 5.28: the sunk low module also needs the R11 §5 site checklist answered
+ * and passed (siteChecklist.ts); a failed site → recommend the medium module. "Unknown" answers the
  * dossier does not ask (next to a house, PUG) are left for the compliance sheet.
  */
 import type { ModuleConfig } from "@/features/design/store";
+import { isP2Height, isSunk } from "@/features/design/annex/moduleHeight";
+import { evaluateSiteChecks } from "../siteChecklist";
 import { checkArt299 } from "../conformity";
 import { dossierToInputs, isDossierComplete, type P2Dossier } from "../dossier/types";
 import { buildProjectData } from "../projectData";
 import type { FoundationVariant, LocalText, PackageInputs } from "../types";
 
-export type P2BlockReason = "no-modules" | "not-low" | "area" | "urban" | "protected" | "foundation" | "dossier-incomplete";
+export type P2BlockReason =
+  | "no-modules" | "not-low" | "area" | "urban" | "protected" | "foundation" | "dossier-incomplete"
+  | "site-check-incomplete" | "site-check-failed";
+
+/** Reasons the user fixes by filling in the form (shown as a hint, not as a red block). */
+export const SOFT_REASONS: P2BlockReason[] = ["dossier-incomplete", "site-check-incomplete"];
 
 export interface P2Eligibility {
   ok: boolean;
@@ -57,12 +66,17 @@ export function p2Eligibility(modules: ModuleConfig[], dossier: P2Dossier, found
   if (!modules.length) return { ok: false, reasons: ["no-modules"] };
   const inp = buildP2Inputs(modules, dossier, { projectId: "check", foundation });
   const reasons = new Set<P2BlockReason>();
-  if (inp.project.heightVariant !== "low") reasons.add("not-low");
+  if (!isP2Height(inp.project.heightVariant)) reasons.add("not-low");
   for (const item of checkArt299(inp)) {
     const r = FAIL_REASON[item.id];
     if (r && item.status === "fail") reasons.add(r);
   }
   if (!isDossierComplete(dossier)) reasons.add("dossier-incomplete");
+  if (isSunk(inp.project.heightVariant)) {
+    const site = evaluateSiteChecks(dossier.siteChecks);
+    if (site.failed.length) reasons.add("site-check-failed");
+    else if (!site.complete) reasons.add("site-check-incomplete");
+  }
   return { ok: reasons.size === 0, reasons: [...reasons] };
 }
 
@@ -73,9 +87,9 @@ export const BLOCK_UI: Record<P2BlockReason, LocalText> = {
     nl: "Het project heeft nog geen modules. Sla het project op en kom terug.",
   },
   "not-low": {
-    ro: "Pachetul P2 este doar pentru modulul jos (cel mult 2,5 m înălțime). Alege modulul jos sau un pachet de notificare (P3).",
-    en: "Package P2 is only for the low module (at most 2.5 m high). Choose the low module or a notification package (P3).",
-    nl: "Pakket P2 is alleen voor de lage module (hoogstens 2,5 m). Kies de lage module of een meldingspakket (P3).",
+    ro: "Pachetul P2 este doar pentru modulul jos sau jos îngropat (cel mult 2,5 m peste teren). Alege una dintre ele sau un pachet de notificare (P3).",
+    en: "Package P2 is only for the low or low sunk module (at most 2.5 m above ground). Choose one of them or a notification package (P3).",
+    nl: "Pakket P2 is alleen voor de lage of lage verzonken module (hoogstens 2,5 m boven het maaiveld). Kies er een of een meldingspakket (P3).",
   },
   area: {
     ro: "Anexa, împreună cu celelalte anexe de pe teren, depășește 20 m². Este nevoie de notificare (P3) sau autorizație (P4).",
@@ -96,6 +110,16 @@ export const BLOCK_UI: Record<P2BlockReason, LocalText> = {
     ro: "O fundație de beton nu se încadrează la „fără formalități”.",
     en: "A concrete foundation does not fit \"no formalities\".",
     nl: "Een betonnen fundering past niet bij \"zonder formaliteiten\".",
+  },
+  "site-check-incomplete": {
+    ro: "Modulul jos îngropat: răspundeți la toate întrebările din verificarea terenului.",
+    en: "Low sunk module: answer every question of the site check.",
+    nl: "Lage verzonken module: beantwoord alle vragen van de terreincontrole.",
+  },
+  "site-check-failed": {
+    ro: "Terenul nu trece verificarea pentru modulul jos îngropat (apă, infiltrare, dren, inundabilitate sau argilă). Vă recomandăm modulul mediu (3,00 m, notificare P3).",
+    en: "The site does not pass the check for the low sunk module (water, infiltration, drain, flooding or clay). We recommend the medium module (3.00 m, notification P3).",
+    nl: "Het terrein voldoet niet aan de controle voor de lage verzonken module (water, infiltratie, drain, overstroming of klei). We raden de middelhoge module aan (3,00 m, melding P3).",
   },
   "dossier-incomplete": {
     ro: "Completează și salvează dosarul clientului.",

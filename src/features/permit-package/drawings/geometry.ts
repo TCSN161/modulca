@@ -3,7 +3,7 @@
  * per foundation variant, openings per façade. Metres unless noted.
  * Draft values (R10 §2, moduleHeight.ts), not checked by an engineer.
  */
-import { heightSpec } from "@/features/design/annex/moduleHeight";
+import { heightSpec, isSunk } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
 import { getModuleLayout } from "@/features/design/layoutRotation";
 import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
@@ -32,8 +32,10 @@ export const paper = (m: number, denom: number) => (m * 1000) / denom;
 export const WALL_M = MODULE_WALL_M; // 5.18: one source (specs/moduleSpec.ts)
 
 export interface BuildUp {
-  /** Ground → underside of the floor cassette (supports zone). */
+  /** Ground → underside of the floor cassette (supports zone); negative when sunk (5.28). */
   groundGap: number;
+  /** 5.28: sunk low module in a drained gravel dish (sunkBase.ts). */
+  sunk: boolean;
   floor: number;
   clear: number;
   roof: number;
@@ -47,15 +49,18 @@ export interface BuildUp {
  * Vertical build-up from the one stack in moduleHeight.ts (5.23): 0.15 gap +
  * 0.25 floor + clear (1.90 / 2.40 / 2.70) + 0.20 flat roof = 2.50 / 3.00 / 3.30 m.
  * Pads and screw piles leave 0.15 m under the floor; a concrete slab 0.10 m.
+ * 5.28 sunk: the cassette underside is 0.15 m BELOW the natural ground
+ * (groundGap −0.15 → ground at −0.10 under the finished floor, top +2.50).
  */
 export function buildUp(p: Pick<ProjectData, "heightVariant" | "foundation">): BuildUp {
   const h = heightSpec(p.heightVariant);
-  const groundGap = p.foundation === "concrete" ? 0.1 : GROUND_GAP_M; // piles are cut to the same level as pads
+  const sunk = isSunk(p.heightVariant) && p.foundation !== "concrete";
+  const groundGap = sunk ? h.baseM : p.foundation === "concrete" ? 0.1 : GROUND_GAP_M; // piles are cut to the same level as pads
   const floor = FLOOR_CASSETTE_M;
   const roof = FLAT_ROOF_M;
   const total = Math.round((groundGap + floor + h.clearM + roof) * 100) / 100;
   return {
-    groundGap, floor, clear: h.clearM, roof, total,
+    groundGap, sunk, floor, clear: h.clearM, roof, total,
     groundLevel: -(groundGap + floor),
     topLevel: Math.round((h.clearM + roof) * 100) / 100,
   };
@@ -174,10 +179,12 @@ export const SIDE_RO: Record<WallSide, string> = { north: "Nord", south: "Sud", 
 
 /**
  * 5.27 (A9): entrance steps from the ground to ±0,00 (finished floor), risers
- * ≤ 20 cm. Today ground is −0,40 → one tread at −0,20. TODO(B1): if the module
- * is sunk ~15 cm, groundLevel follows from buildUp() and this recomputes.
+ * ≤ 20 cm. Ground at −0,40 → one tread at −0,20. 5.28: the sunk module has
+ * its floor only +0,10 above the natural ground → no step, a door grating
+ * over the gravel strip instead (sunkBase.ts), so no treads.
  */
-export function entranceSteps(bu: Pick<BuildUp, "groundLevel">): { risers: number; riser: number; treads: number[]; depth: number; extraWidth: number } {
+export function entranceSteps(bu: Pick<BuildUp, "groundLevel"> & { sunk?: boolean }): { risers: number; riser: number; treads: number[]; depth: number; extraWidth: number } {
+  if (bu.sunk) return { risers: 0, riser: 0, treads: [], depth: 0.35, extraWidth: 0.3 };
   const drop = -bu.groundLevel;
   const risers = Math.max(1, Math.ceil(drop / 0.2 - 1e-6));
   const riser = drop / risers;

@@ -67,8 +67,11 @@ export const roDate = (iso: string) => {
   return d && m && y ? `${d}.${m}.${y}` : iso;
 };
 
-/** Drawing set of a package, in borderou order (A = arhitectură). `denom` from drawings/geometry setScale(). */
-export function sheetsFor(level: PackageLevel, denom = 50): SheetInfo[] {
+/**
+ * Drawing set of a package, in borderou order (A = arhitectură). `denom` from drawings/geometry setScale().
+ * 5.28: the sunk low module adds A-07, the 1:10 base detail (gravel dish, drain, flashing, grating).
+ */
+export function sheetsFor(level: PackageLevel, denom = 50, o: { sunk?: boolean } = {}): SheetInfo[] {
   const sc = `1:${denom}`;
   const plan: SheetInfo = { number: "A-01", titleRo: "Plan parter", scale: sc, format: "A3" };
   if (level === "P0") return [plan];
@@ -79,5 +82,6 @@ export function sheetsFor(level: PackageLevel, denom = 50): SheetInfo[] {
     { number: "A-04", titleRo: "Fațade Sud și Nord", scale: sc, format: "A3" },
     { number: "A-05", titleRo: "Fațade Est și Vest", scale: sc, format: "A3" },
     { number: "A-06", titleRo: "Plan acoperiș", scale: sc, format: "A3" },
+    ...(o.sunk ? [{ number: "A-07", titleRo: "Detaliu bază modul îngropat", scale: "1:10", format: "A3" } as SheetInfo] : []),
   ];
 }

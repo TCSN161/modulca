@@ -36,9 +36,10 @@ describe("5.17 'Vreau o anexă' entry", () => {
   });
 
   it("the low module is offered only where the type allows it", () => {
-    expect(allowedHeights(annexType("gazebo")!)).toEqual(["low", "medium", "standard"]);
-    expect(allowedHeights(annexType("sauna")!)).toEqual(["medium", "standard"]);
-    expect(allowedHeights(annexType("garden-office")!)).toEqual(["medium", "standard"]);
+    expect(allowedHeights(annexType("gazebo")!)).toEqual(["low", "sunk", "medium", "standard"]);
+    // 5.28: the sunk low module (~2,20 m clear) is offered for every type, the plain low one only where it fits.
+    expect(allowedHeights(annexType("sauna")!)).toEqual(["sunk", "medium", "standard"]);
+    expect(allowedHeights(annexType("garden-office")!)).toEqual(["sunk", "medium", "standard"]);
   });
 
   it("annexStartCells: one cell at 0,0 without land; first cell of a drawn grid otherwise", () => {

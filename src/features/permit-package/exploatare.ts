@@ -8,6 +8,7 @@
 import { roNum } from "./conformity";
 import type { TextSection } from "./memoriu";
 import type { PackageInputs } from "./types";
+import { SUNK_MAINTENANCE_ROWS, sunkProject, sunkSupportsStage } from "./sunkText";
 
 const SUPPORTS_STAGE: Record<PackageInputs["project"]["foundation"], TextSection> = {
   pads: {
@@ -63,7 +64,7 @@ export function montaj(inp: PackageInputs): TextSection[] {
         "Se pregătesc materialele din lista de materiale și declarațiile lor de performanță.",
       ],
     },
-    SUPPORTS_STAGE[project.foundation],
+    sunkProject(project) ? sunkSupportsStage() : SUPPORTS_STAGE[project.foundation],
     {
       title: "Etapa 3 — Livrarea și așezarea modulelor",
       paragraphs: [],
@@ -115,6 +116,7 @@ export function intretinere(inp: PackageInputs): MaintenanceRow[] {
     { when: "Anual", what: "Se verifică lambriul exterior (crăpături, lazură uzată) și instalația electrică (prize, cabluri, aparatul diferențial)." },
     { when: "La 2–4 ani", what: "Se retratează lemnul exterior cu lazură / ulei, după fișa producătorului." },
     { when: "La 10–15 ani", what: "Se verifică starea membranei EPDM și a tâmplăriei; se înlocuiesc garniturile." },
+    ...(sunkProject(inp.project) ? SUNK_MAINTENANCE_ROWS : []),
   ];
 }
 
@@ -145,7 +147,9 @@ export function exploatare(inp: PackageInputs): TextSection[] {
       paragraphs: [
         project.foundation === "concrete"
           ? "Modulele se demontează în ordinea inversă montajului; radierul de beton se desface ca deșeu de construcții, cu firmă autorizată."
-          : "Construcția este demontabilă: modulele se desfac în ordinea inversă montajului, reazemele se ridică (plăcile) sau se deșurubează (piloții), iar terenul se readuce la starea inițială. Materialele se predau la reciclare pe categorii (lemn, metal, membrane).",
+          : sunkProject(project)
+            ? "Construcția este demontabilă: modulele se desfac în ordinea inversă montajului, reazemele reglabile se ridică, pietrișul se poate refolosi, drenul se scoate, iar cuva se umple cu pământ și terenul se readuce la starea inițială. Materialele se predau la reciclare pe categorii (lemn, metal, membrane)."
+            : "Construcția este demontabilă: modulele se desfac în ordinea inversă montajului, reazemele se ridică (plăcile) sau se deșurubează (piloții), iar terenul se readuce la starea inițială. Materialele se predau la reciclare pe categorii (lemn, metal, membrane).",
       ],
     },
   ];

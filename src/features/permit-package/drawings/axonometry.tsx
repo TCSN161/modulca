@@ -29,9 +29,10 @@ export function Axonometry({ modules, project, view, x, y, w, h }: {
   const b = gridBox(modules);
   const Wm = (b.maxCol - b.minCol + 1) * MODULE_EXT_M, Dm = (b.maxRow - b.minRow + 1) * MODULE_EXT_M;
   const bu = buildUp(project);
-  const gap = bu.groundGap, top = bu.total, roofT = bu.roof;
+  // 5.28 sunk: the walls are seen from the natural ground up; the gravel dish is drawn around.
+  const gap = bu.sunk ? 0 : bu.groundGap, top = bu.total, roofT = bu.roof;
   const hs = heightSpec(project.heightVariant);
-  const fl = gap + bu.floor; // ±0,00 above ground
+  const fl = bu.groundGap + bu.floor; // ±0,00 above ground
   // Rotate the world for the north-west view, then isometric projection.
   const rot = ([X, Y, H]: V3): V3 => (view === "se" ? [X, Y, H] : [Wm - X, Dm - Y, H]);
   const raw = (v: V3) => { const [X, Y, H] = rot(v); return [(X - Y) * COS, (X + Y) * SIN - H] as [number, number]; };
@@ -64,6 +65,7 @@ export function Axonometry({ modules, project, view, x, y, w, h }: {
   return (
     <g>
       {poly([[-0.8, -0.8, 0], [Wm + 0.8, -0.8, 0], [Wm + 0.8, Dm + 0.8, 0], [-0.8, Dm + 0.8, 0]], C.ground, "none")}
+      {bu.sunk && poly([[-0.6, -0.6, 0], [Wm + 0.6, -0.6, 0], [Wm + 0.6, Dm + 0.6, 0], [-0.6, Dm + 0.6, 0]], "#D9D2C0", "#8a8170", 0.15)}
       {poly([[0.1, 0.1, 0], [Wm + 0.35, 0.1, 0], [Wm + 0.35, Dm + 0.35, 0], [0.1, Dm + 0.35, 0]], "#000", "none", 0, { fillOpacity: 0.18 })}
       {sorted.map((m) => {
         const sides = visible.filter((s) => !at.has(`${m.row + nb[s][0]},${m.col + nb[s][1]}`));

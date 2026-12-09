@@ -15,6 +15,7 @@ import { MVP_ROOF_PIR_MM } from "@/features/design/specs/tierBuildUps";
 import { buildUp, downpipeCount, entranceSteps, openings, supports } from "./drawings/geometry";
 import { MODULE_EXT_M, MODULE_INT_M } from "./projectData";
 import type { ProjectData } from "./types";
+import { sunkBaseLines, sunkDoorLines } from "./sunkMaterials";
 
 export type MaterialGroup = "fundare" | "structura" | "anvelopa" | "acoperis" | "tamplarie" | "finisaje" | "instalatii" | "prinderi";
 
@@ -89,8 +90,11 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
   const sup = supports(modules, project.foundation).length;
   const out: MaterialLine[] = [];
 
-  // ── Reazeme / fundare (varianta a / b / c) ──
-  if (project.foundation === "pads") {
+  // ── Reazeme / fundare (varianta a / b / c; 5.28: cuva drenată a modulului jos îngropat) ──
+  const sunk = buildUp(project).sunk;
+  if (sunk) {
+    out.push(...sunkBaseLines(project, sup));
+  } else if (project.foundation === "pads") {
     out.push({ group: "fundare", nameRo: "Placă prefabricată din beton", spec: "40×40×10 cm, așezată fără mortar", unit: "buc", quantity: sup, dopStandard: "EN 1339 / EN 13369" });
     out.push({ group: "fundare", nameRo: "Pietriș sort 16–32 mm, compactat", spec: "pat 10 cm sub fiecare placă", unit: "m³", quantity: r1(sup * 0.5 * 0.5 * 0.1 + 0.05), dopStandard: "EN 13242" });
   } else if (project.foundation === "screw-piles") {
@@ -134,7 +138,8 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
   out.push({ group: "acoperis", nameRo: "Burlan cu cot de descărcare", spec: `Ø80 mm, ${pipes} buc.`, unit: "m", quantity: r1(pipes * (env.wallH + 0.5)), dopStandard: "EN 612" });
 
   // ── Tâmplărie ──
-  if (env.doors) {
+  if (env.doors && sunk) out.push(...sunkDoorLines(env.doors));
+  if (env.doors && !sunk) {
     const st = entranceSteps(buildUp(project));
     out.push({ group: "tamplarie", nameRo: "Treaptă de intrare din lemn", spec: `1,20 × ${roQty(st.depth)} m, ${st.risers} contratrepte de ${Math.round(st.riser * 100)} cm, demontabilă`, unit: "buc", quantity: env.doors, dopStandard: "EN 14081-1 (lemn); fără marcaj pentru ansamblu" });
   }

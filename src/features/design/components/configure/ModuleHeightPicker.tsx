@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useDesignStore, type ModuleConfig } from "../../store";
 import { ANNEX_TYPES } from "../../annex/annexTypes";
-import { HEIGHT_ORDER, HEIGHT_TEXT, type HeightVariant } from "../../annex/moduleHeight";
+import { HEIGHT_ORDER, HEIGHT_TEXT, recommendTaller, recommendText, type HeightVariant } from "../../annex/moduleHeight";
 import { uiLocale } from "../../rules/uiText";
 
 /**
@@ -11,6 +11,8 @@ import { uiLocale } from "../../rules/uiText";
  * (≤ 2.5 m total, flat roof, rural no-formalities route). The note with the
  * comfort recommendation and the standard route's steps is always shown next
  * to the option (Costin, 30 Nov). House rooms do not get the option.
+ * 5.28: four heights (low · sunk low · medium · tall); the next taller one
+ * is always marked "recommended" (Costin, 9 Dec). Low stays selectable.
  */
 export default function ModuleHeightPicker({ mod }: { mod: ModuleConfig }) {
   const updateModuleConfig = useDesignStore((s) => s.updateModuleConfig);
@@ -20,6 +22,7 @@ export default function ModuleHeightPicker({ mod }: { mod: ModuleConfig }) {
 
   const current: HeightVariant = mod.heightVariant ?? "standard";
   const options: HeightVariant[] = HEIGHT_ORDER;
+  const next = recommendTaller(current, annex.lowModuleOk ? HEIGHT_ORDER : HEIGHT_ORDER.filter((v) => v !== "low"));
 
   return (
     <div className="mb-5" data-testid="module-height-picker">
@@ -38,12 +41,18 @@ export default function ModuleHeightPicker({ mod }: { mod: ModuleConfig }) {
           >
             <span>{HEIGHT_TEXT[v][lang]}</span>
             {current === v && <span className="text-brand-amber-500">✓</span>}
+            {next === v && (
+              <span className="ml-2 shrink-0 rounded bg-brand-teal-800 px-1.5 py-0.5 text-[10px] font-semibold text-white" data-testid="height-recommended">
+                {HEIGHT_TEXT.recommended[lang]}
+              </span>
+            )}
           </button>
         ))}
       </div>
       {!annex.lowModuleOk && current === "low" && (
         <p className="mt-1.5 text-[11px] font-semibold text-amber-700" data-testid="low-not-for-type">{HEIGHT_TEXT.notForType[lang]}</p>
       )}
+      {next && <p className="mt-1.5 text-[11px] font-semibold text-brand-teal-800" data-testid="height-recommend-text">{recommendText(next)[lang]}</p>}
       <p className="mt-1.5 text-[11px] leading-snug text-gray-500" data-testid="low-module-note">{HEIGHT_TEXT.note[lang]}</p>
       {annex.note && <p className="mt-1.5 text-[11px] leading-snug text-gray-500">{annex.note[lang]}</p>}
     </div>

@@ -4,6 +4,8 @@
  * (apex at the hinges), exterior casing around doors and windows, window
  * sills, the roof fall seen on the east / west façades, the north gutter
  * with its downpipes, and the entrance step. The section is in sectionSheet.tsx.
+ * 5.28: the sunk low module shows the dish under the natural ground dashed
+ * (hidden) and the door grating instead of the step.
  * DOM SVG in A3 paper mm.
  */
 import type { WallSide } from "@/features/design/store";
@@ -13,6 +15,8 @@ import { ROOF_FALL_PCT, ROOF_FORM_RO } from "./layers";
 import { AREA, type SheetProps } from "./planSheets";
 import { Boards, Caption, DimH, DimV, FS, Ground, Level, LW } from "./svgKit";
 import { SupportsSide } from "./supportsSide";
+import { SunkBaseSide } from "./sunkBaseSide";
+import { SUNK_PLAN } from "../sunkBase";
 
 export { SectionSheet } from "./sectionSheet";
 
@@ -83,12 +87,19 @@ function Elevation({ modules, project, denom, side, cx, yG }: SheetProps & { sid
   const pipeXs = side === "north" ? (pipes === 2 ? [x0 + p(0.15), x0 + W - p(0.15)] : [x0 + W - p(0.15)])
     : side === "west" ? [x0 - p(0.08)] : side === "east" && pipes === 2 ? [x0 + W + p(0.08)] : [];
   const gutterY = side === "north" ? yTop + fall : yTop + fall;
+  // 5.28: the dish (dashed) goes 0,55 m under the natural ground; dimensions and caption below it.
+  const below = bu.sunk ? p(0.6) + 4 : 7;
   return (
     <g>
-      <Ground x1={x0 - 10} x2={x0 + W + 10} y={yG} />
-      <SupportsSide x={x0} yG={yG} n={Math.round(Wm / 3)} bu={bu} denom={denom} f={project.foundation} />
+      {!bu.sunk && <Ground x1={x0 - 10} x2={x0 + W + 10} y={yG} />}
+      {!bu.sunk && <SupportsSide x={x0} yG={yG} n={Math.round(Wm / 3)} bu={bu} denom={denom} f={project.foundation} />}
       <polygon points={`${x0},${yBodyBot} ${x0 + W},${yBodyBot} ${x0 + W},${yR} ${x0},${yL}`} fill="#fff" stroke="#000" strokeWidth={LW.cut} />
       <Boards x={x0} y={Math.max(yL, yR) + fascia} w={W} h={yBodyBot - Math.max(yL, yR) - fascia} step={p(0.12)} />
+      {bu.sunk && (
+        <SunkBaseSide x0={x0} W={W} yG={yG} denom={denom} cut={false}
+          supportsX={Array.from({ length: Math.round(Wm / 3) }, (_, i) => [0.2, 1.5, 2.8].map((d) => x0 + p(i * 3 + d))).flat()}
+          doors={ops.filter((o) => o.kind === "door").map((o) => ({ x: x0 + p(o.x), w: p(o.width) }))} />
+      )}
       <polygon points={`${x0 - 0.3},${yL} ${x0 + W + 0.3},${yR} ${x0 + W + 0.3},${yR + fascia} ${x0 - 0.3},${yL + fascia}`} fill="#6B6B6B" stroke="#000" strokeWidth={LW.mid} />
       {ops.map((o, i) => <OpeningView key={i} o={o} x0={x0} yFloorTop={yFloorTop} denom={denom} />)}
       {ops.filter((o) => o.kind === "door").map((o, i) => (
@@ -111,11 +122,11 @@ function Elevation({ modules, project, denom, side, cx, yG }: SheetProps & { sid
         </g>
       ))}
       <DimV x={x0 - 7} y1={Math.min(yL, yR)} y2={yG} cm={bu.total * 100} />
-      <DimH x1={x0} x2={x0 + W} y={yG + 7} cm={Wm * 100} />
+      <DimH x1={x0} x2={x0 + W} y={yG + below} cm={Wm * 100} />
       <Level x={x0 + W + 6} y={yR} value={Math.round((bu.topLevel - (yR - yTop) * denom / 1000) * 100) / 100} />
       <Level x={x0 + W + 6} y={yFloorTop} value={0} />
       <Level x={x0 + W + 6} y={yG} value={bu.groundLevel} />
-      <Caption x={cx} y={yG + 18} title={`FAȚADA ${SIDE_RO[side].toUpperCase()}`} scale={`1:${denom}`} />
+      <Caption x={cx} y={yG + below + 11} title={`FAȚADA ${SIDE_RO[side].toUpperCase()}`} scale={`1:${denom}`} />
     </g>
   );
 }
@@ -123,7 +134,7 @@ function Elevation({ modules, project, denom, side, cx, yG }: SheetProps & { sid
 /** A-04 / A-05: two elevations side by side + finishes note. */
 export function ElevationSheet({ sides, ...props }: SheetProps & { sides: [WallSide, WallSide] }) {
   const bu = buildUp(props.project);
-  const yG = AREA.cy + paper(bu.total, props.denom) / 2;
+  const yG = AREA.cy + paper(bu.total, props.denom) / 2 - (bu.sunk ? paper(0.55, props.denom) : 0);
   const pipes = downpipeCount(props.modules);
   return (
     <g>
@@ -135,8 +146,13 @@ export function ElevationSheet({ sides, ...props }: SheetProps & { sides: [WallS
         {`${ROOF_FORM_RO.charAt(0).toUpperCase() + ROOF_FORM_RO.slice(1)}; bordură din lemn cu șorț de tablă gri antracit; jgheab pe nord, ${pipes === 2 ? "două burlane" : "un burlan"} Ø80.`}
       </text>
       <text x={AREA.x + 2} y={AREA.y + 192} fontSize={FS.small}>
-        {`Tâmplărie din lemn / PVC cu geam termoizolant; linia punctată arată sensul de deschidere (vârful spre balamale). Înălțime maximă ${roNum(bu.total)} m de la teren. Cote în cm.`}
+        {`Tâmplărie din lemn / PVC cu geam termoizolant; linia punctată arată sensul de deschidere (vârful spre balamale). Înălțime maximă ${roNum(bu.total)} m de la ${bu.sunk ? "terenul natural" : "teren"}. Cote în cm.`}
       </text>
+      {bu.sunk && (
+        <text x={AREA.x + 2} y={AREA.y + 196} fontSize={FS.small}>
+          {`Modul jos îngropat: sub terenul natural (linie întreruptă) cuva de pietriș drenată, reazemele, fusta perforată și drenul DN100; la ușă grătar ${Math.round(SUNK_PLAN.grating * 100)} cm peste banda de pietriș. Detaliu: planșa A-07.`}
+        </text>
+      )}
     </g>
   );
 }

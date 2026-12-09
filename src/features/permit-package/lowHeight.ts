@@ -39,12 +39,13 @@ export function lowHeightWarningRo(p: Pick<ProjectData, "lowClearanceUsesRo">): 
   const uses = p.lowClearanceUsesRo;
   if (!uses?.length) return undefined;
   const clear = roNum(heightSpec("low").clearM);
-  return `Atenție: înălțime liberă mică (${clear} m în modulul jos) pentru ${uses.join(", ")} — recomandăm modulul mediu sau înalt (notificare, P3).`;
+  const sunk = roNum(heightSpec("sunk").clearM);
+  return `Atenție: înălțime liberă mică (${clear} m în modulul jos) pentru ${uses.join(", ")} — recomandăm varianta mai înaltă: modulul jos îngropat (≈ ${sunk} m liber, tot fără formalități, după verificarea terenului) sau modulul mediu (notificare, P3).`;
 }
 
 /** Same warning for the UI (RO / EN / NL). */
 export const LOW_HEIGHT_UI: LocalText = {
-  ro: "Înălțime liberă mică (~1,90 m) pentru o cameră folosită zilnic — recomandăm modulul mediu sau înalt (notificare, P3).",
-  en: "Low clear height (~1.90 m) for a room used every day — we recommend the medium or tall module (notification, P3).",
-  nl: "Lage vrije hoogte (~1,90 m) voor een dagelijks gebruikte ruimte — we raden de middelhoge of hoge module aan (melding, P3).",
+  ro: "Înălțime liberă mică (~1,90 m) pentru o cameră folosită zilnic — recomandăm varianta mai înaltă: jos îngropat (~2,20 m, P2, cu verificarea terenului) sau mediu (notificare, P3).",
+  en: "Low clear height (~1.90 m) for a room used every day — we recommend the taller option: low sunk (~2.20 m, P2, site check needed) or medium (notification, P3).",
+  nl: "Lage vrije hoogte (~1,90 m) voor een dagelijks gebruikte ruimte — we raden de hogere optie aan: laag verzonken (~2,20 m, P2, terreincontrole nodig) of middelhoog (melding, P3).",
 };

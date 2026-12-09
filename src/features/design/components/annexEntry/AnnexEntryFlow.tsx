@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { uiLocale } from "../../rules/uiText";
 import { SOON_TEXT, type AnnexKind } from "../../annex/annexTypes";
-import { HEIGHT_ORDER, HEIGHT_TEXT, type HeightVariant } from "../../annex/moduleHeight";
+import { HEIGHT_ORDER, HEIGHT_TEXT, recommendTaller, recommendText, type HeightVariant } from "../../annex/moduleHeight";
 import { getPresetsForType, presetText } from "../../layouts";
 import {
   ANNEX_ENTRY_TYPES,
@@ -118,6 +118,7 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
             <div className="space-y-2" role="radiogroup" aria-label={HEIGHT_TEXT.label[lang]}>
               {HEIGHT_ORDER.map((v) => {
                 const ok = allowedHeights(annex).includes(v);
+                const rec = recommendTaller(height, allowedHeights(annex)) === v;
                 return (
                   <button
                     key={v}
@@ -136,10 +137,15 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                       {!ok && <span className="mt-0.5 block text-[11px] font-normal text-amber-700">{T.lowNotAllowed[lang]}</span>}
                     </span>
                     {height === v && <span className="text-brand-amber-500">✓</span>}
+                    {rec && <span className="ml-2 shrink-0 rounded bg-brand-teal-800 px-2 py-0.5 text-[11px] font-semibold text-white">{HEIGHT_TEXT.recommended[lang]}</span>}
                   </button>
                 );
               })}
             </div>
+            {(() => {
+              const next = recommendTaller(height, allowedHeights(annex));
+              return next ? <p className="mt-3 text-xs font-semibold text-brand-teal-800" data-testid="annex-entry-recommend">{recommendText(next)[lang]}</p> : null;
+            })()}
             <p className="mt-3 text-xs leading-relaxed text-brand-gray" data-testid="annex-entry-low-note">{HEIGHT_TEXT.note[lang]}</p>
             <div className="mt-6 flex justify-end">
               <button type="button" onClick={() => setStep(3)} className="btn-primary px-6 py-2.5 text-sm" data-testid="annex-height-next">

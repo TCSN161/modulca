@@ -12,6 +12,7 @@ import { INSULATION_LINE_RO, ROOF_FORM_RO } from "./drawings/layers";
 import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { lowHeightWarningRo } from "./lowHeight";
 import { roDate } from "./projectData";
+import { sunkEntranceRo, sunkHeightStackRo, sunkInfrastructureRo, sunkProject, sunkSectionsRo } from "./sunkText";
 import { FIRM, PHASE_RO } from "./titleBlock";
 import type { PackageInputs } from "./types";
 
@@ -51,15 +52,17 @@ export function thermalNoteRo(usableAreaM2: number): string {
 
 /** 5.23: how the total height is made (one stack, moduleHeight.ts) + the route of the chosen height. */
 export function heightStackRo(project: PackageInputs["project"]): string {
+  if (sunkProject(project)) return sunkHeightStackRo(project);
   const b = buildUp(project);
   const route = HEIGHT_ROUTE[project.heightVariant] === "P2"
-    ? "Varianta de modul jos este singura care poate intra la art. 299 alin. (2) lit. c)."
+    ? "Variantele de modul jos (jos și jos îngropat) sunt singurele care pot intra la art. 299 alin. (2) lit. c)."
     : "Varianta aleasă (mediu sau înalt) depășește 2,50 m: lucrarea se face pe bază de notificare (P3) sau autorizație de construire.";
   return `Înălțimea totală rezultă din: ${roNum(b.groundGap)} m spațiu sub modul + ${roNum(b.floor)} m casetă de pardoseală + ${roNum(b.clear)} m înălțime liberă + ${roNum(b.roof)} m acoperiș plat = ${roNum(b.total)} m. ${route}`;
 }
 
 /** 5.27 (A9): the entrance step(s) from the ground to the finished floor. */
 export function entranceRo(project: PackageInputs["project"]): string {
+  if (sunkProject(project)) return sunkEntranceRo();
   const b = buildUp(project);
   const s = entranceSteps(b);
   return `Pardoseala finită (±0,00) este la ${roNum(-b.groundLevel)} m peste teren; la intrare se prevede o treaptă din lemn (${s.risers} contratrepte de câte ${roNum(s.riser * 100, 0)} cm), demontabilă, așezată pe teren.`;
@@ -110,12 +113,13 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
     {
       title: "4. Soluția constructivă",
       paragraphs: [
-        `Infrastructură. ${FOUNDATION_TEXT[project.foundation]}`,
+        sunkProject(project) ? sunkInfrastructureRo(project) : `Infrastructură. ${FOUNDATION_TEXT[project.foundation]}`,
         "Suprastructură. Fiecare modul este o structură autoportantă din lemn de rășinoase clasa C24: casetă de pardoseală de 25 cm, pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu plăci OSB și acoperiș plat din grinzi de lemn. Modulele se prind între ele și de reazeme numai mecanic (șuruburi, plăci și colțari metalici), astfel încât construcția este demontabilă și se poate muta.",
         "Ancorare la vânt. Modulul se ancorează de reazeme cu colțari metalici și, la nevoie, cu ancore de pământ înșurubate. Încărcările din zăpadă și vânt se verifică pentru zona amplasamentului (CR 1-1-3, CR 1-1-4) — de confirmat de inginer.",
         `Alcătuirea straturilor (orientativă, după documentația furnizorilor): ${MVP_BUILDUP_RO.wall}; ${MVP_BUILDUP_RO.floor}; ${MVP_BUILDUP_RO.roof}. Peretele este de tip „sandviș”: cadrul din lemn de 10 cm cu termoizolația la mijloc, un panou de față exterior (șipci + fibră de lemn, sub lambriu) și un panou interior subțire, cu finisajul.`,
       ],
     },
+    ...(sunkProject(project) ? sunkSectionsRo() : []),
     {
       title: "5. Materiale și finisaje",
       paragraphs: [
