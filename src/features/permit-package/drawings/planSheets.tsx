@@ -40,9 +40,9 @@ export function PlanSheet(props: SheetProps) {
 
 const FOUNDATION_NOTES: Record<ProjectData["foundation"], string[]> = {
   pads: [
-    "Varianta (a) — tălpi / plăci prefabricate așezate",
-    "Plăci de beton prefabricate 40×40×10 cm pe pat de pietriș compactat 10 cm,",
-    "fără excavare și fără beton turnat; nivelare cu plăci de reglaj; se scot la demontare.",
+    "Varianta (a) — reazeme reglabile așezate (fără fundație)",
+    "Reazeme reglabile (plots din plastic / oțel zincat, sau grinzi de lemn clasa 4) pe plăcuță EPDM / DPC,",
+    "pe pat de pietriș compactat 10 cm; umplu cei 15 cm până sub casetă; fără beton; se ridică la demontare.",
     "Implicită pentru P2 (art. 299 alin. 2 lit. c): „fără fundație”.",
   ],
   "screw-piles": [
@@ -74,7 +74,7 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
   const ys = [...new Set(sup.map((s) => s.y))].sort((a, c) => a - c);
   const b = gridBox(modules);
   const sunk = buildUp(project).sunk;
-  const pad = paper(sunk ? 0.3 : project.foundation === "pads" ? 0.4 : 0.15, denom);
+  const pad = paper(project.foundation === "pads" ? 0.3 : 0.15, denom);
   const notes = sunk ? SUNK_NOTES : FOUNDATION_NOTES[project.foundation];
   const ov = paper(SUNK_PLAN.overhang, denom), dr = paper(SUNK_PLAN.overhang - 0.15, denom);
   // Notes under the dish (it reaches the left text column at 1:25).
@@ -103,10 +103,11 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
       ))}
       {sup.map((s, i) => {
         const x = ox + paper(s.x, denom), y = oy + paper(s.y, denom);
-        return project.foundation === "pads" && !sunk ? (
+        return project.foundation === "pads" ? (
           <g key={i}>
-            <rect x={x - pad / 2} y={y - pad / 2} width={pad} height={pad} fill="#fff" stroke="#000" strokeWidth={LW.cut} />
-            <Hatch x={x - pad / 2} y={y - pad / 2} w={pad} h={pad} step={1} />
+            <rect x={x - pad / 2} y={y - pad / 2} width={pad} height={pad} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+            <circle cx={x} cy={y} r={paper(0.03, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} />
+            <circle cx={x} cy={y} r={paper(0.1, denom)} fill="none" stroke="#000" strokeWidth={LW.thin} />
           </g>
         ) : (
           <g key={i}>
@@ -127,7 +128,7 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
       <Caption x={AREA.cx} y={oy + H + (sunk ? ov + 10 : 22)} title="PLAN FUNDARE" scale={`1:${denom}`} />
       <Notes x={AREA.x + 2} y={ny} lines={notes} />
       <text x={AREA.x + 2} y={ny + notes.length * 4 + 2} fontSize={FS.small}>
-        Celelalte variante: (a) tălpi așezate · (b) piloți înșurubați · (c) radier beton — vezi memoriul tehnic.
+        Celelalte variante: (a) reazeme reglabile · (b) piloți înșurubați · (c) radier beton — vezi memoriul tehnic.
       </text>
       <text x={AREA.x + 2} y={ny + notes.length * 4 + 6} fontSize={FS.small}>Cote în cm.</text>
     </g>

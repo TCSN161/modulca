@@ -10,6 +10,7 @@ import { roNum } from "../conformity";
 import { SUNK_LEVELS as LV, SUNK_PLAN as PL } from "../sunkBase";
 import { paper } from "./geometry";
 import { FS, Ground, Hatch, LW } from "./svgKit";
+import { Pedestal } from "./supportsSide";
 
 export const STONE_FILL = "#E4DDCB";
 export const GRAVEL_FILL = "#F4EEDC";
@@ -103,11 +104,13 @@ export function SunkBaseSide({ x0, W, yG, denom, cut, supportsX, doors = [], doo
       {/* Gravel top in elevations (hidden). */}
       {!cut && <line x1={xa} y1={yGr} x2={xb} y2={yGr} stroke="#000" strokeWidth={LW.thin} strokeDasharray={dash} />}
       {/* Adjustable supports on EPDM pads + waterproof strip under the cassette. */}
-      {supportsX.map((sx, i) => (
+      {supportsX.map((sx, i) => cut ? (
         <g key={`s${i}`}>
-          <rect x={sx - sw / 2} y={yC} width={sw} height={supH} fill={cut ? "#cfcfcf" : "none"} stroke="#000" strokeWidth={cut ? LW.mid : LW.thin} strokeDasharray={dash} />
-          {cut && <rect x={sx - sw / 2} y={yC} width={sw} height={Math.max(0.15, p(0.012))} fill="#222" />}
+          <Pedestal cx={sx} yG={yGr} yTop={yC + Math.max(0.15, p(0.012))} denom={denom} />
+          <rect x={sx - sw / 2} y={yC} width={sw} height={Math.max(0.15, p(0.012))} fill="#222" />
         </g>
+      ) : (
+        <rect key={`s${i}`} x={sx - sw / 2} y={yC} width={sw} height={supH} fill="none" stroke="#000" strokeWidth={LW.thin} strokeDasharray={dash} />
       ))}
       {/* Perforated skirt on the outline, between the gravel and the cassette. */}
       {[x0 - 0.15, x0 + W + 0.15].map((sx, i) => (

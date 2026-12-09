@@ -95,7 +95,8 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
   if (sunk) {
     out.push(...sunkBaseLines(project, sup));
   } else if (project.foundation === "pads") {
-    out.push({ group: "fundare", nameRo: "Placă prefabricată din beton", spec: "40×40×10 cm, așezată fără mortar", unit: "buc", quantity: sup, dopStandard: "EN 1339 / EN 13369" });
+    out.push({ group: "fundare", nameRo: "Reazem reglabil (plot din plastic / oțel zincat sau lemn clasa 4)", spec: "≈ 15 cm, reglabil, pe plăcuță EPDM / DPC", unit: "buc", quantity: sup, dopStandard: "— (fișă tehnică); lemn: EN 350 / EN 335 clasa 4" });
+    out.push({ group: "fundare", nameRo: "Plăcuță EPDM / DPC sub reazem", spec: "30 × 30 cm", unit: "buc", quantity: sup, dopStandard: "EN 13967" });
     out.push({ group: "fundare", nameRo: "Pietriș sort 16–32 mm, compactat", spec: "pat 10 cm sub fiecare placă", unit: "m³", quantity: r1(sup * 0.5 * 0.5 * 0.1 + 0.05), dopStandard: "EN 13242" });
   } else if (project.foundation === "screw-piles") {
     out.push({ group: "fundare", nameRo: "Pilot metalic înșurubat, zincat", spec: "Ø76 mm, L 1,0–1,5 m, placă de capăt 15×15 cm", unit: "buc", quantity: sup, dopStandard: "ETA / evaluare tehnică (fără standard armonizat)" });

@@ -148,6 +148,11 @@ export function ElevationSheet({ sides, ...props }: SheetProps & { sides: [WallS
       <text x={AREA.x + 2} y={AREA.y + 192} fontSize={FS.small}>
         {`Tâmplărie din lemn / PVC cu geam termoizolant; linia punctată arată sensul de deschidere (vârful spre balamale). Înălțime maximă ${roNum(bu.total)} m de la ${bu.sunk ? "terenul natural" : "teren"}. Cote în cm.`}
       </text>
+      {!bu.sunk && props.project.foundation === "pads" && (
+        <text x={AREA.x + 2} y={AREA.y + 196} fontSize={FS.small}>
+          Reazeme reglabile (plots / lemn clasa 4) pe plăcuțe EPDM / DPC, de la teren până sub caseta de pardoseală (15 cm), fără beton: construcție fără fundație.
+        </text>
+      )}
       {bu.sunk && (
         <text x={AREA.x + 2} y={AREA.y + 196} fontSize={FS.small}>
           {`Modul jos îngropat: sub terenul natural (linie întreruptă) cuva de pietriș drenată, reazemele, fusta perforată și drenul DN100; la ușă grătar ${Math.round(SUNK_PLAN.grating * 100)} cm peste banda de pietriș. Detaliu: planșa A-07.`}

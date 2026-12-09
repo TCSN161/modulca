@@ -108,7 +108,7 @@ describe("5.28 drawings and written parts", () => {
     const names = materialList(sunk, SAMPLE_P2_SUNK.project).map((m) => m.nameRo);
     expect(names).toContain("Țeavă de dren perforată DN100");
     expect(names).toContain("Grătar de intrare detașabil");
-    expect(names).not.toContain("Placă prefabricată din beton");
+    expect(names).not.toContain("Plăcuță EPDM / DPC sub reazem");
     expect(names).not.toContain("Treaptă de intrare din lemn");
     expect(digVolumeM3(3, 3)).toBeCloseTo(9.7, 1);
     expect(SUNK_LEVELS).toMatchObject({ dishBottom: -0.55, stoneTop: -0.35, gravelTop: -0.3, cassetteBottom: -0.15, floorTop: 0.1, roofTop: 2.5 });

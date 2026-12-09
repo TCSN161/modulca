@@ -33,7 +33,7 @@ const blank = (v: string | number | undefined, dots = "……………") => (v =
 
 const FOUNDATION_TEXT: Record<PackageInputs["project"]["foundation"], string> = {
   pads:
-    "Modulul se reazemă pe tălpi / plăci prefabricate din beton (40×40×10 cm), așezate pe un pat de pietriș compactat, fără excavare și fără beton turnat pe loc. Reglajul pe înălțime se face cu plăci de reglaj. La demontare, plăcile se ridică și terenul se readuce la starea inițială.",
+    "Modulul se reazemă pe reazeme reglabile (plots din plastic sau oțel zincat, ori grinzi de lemn clasa 4), așezate pe plăcuțe EPDM / DPC pe un pat de pietriș compactat de 10 cm, fără excavare și fără beton turnat. Reazemele umplu cei 15 cm dintre teren și dedesubtul casetei și se reglează pe înălțime. La demontare, reazemele se ridică și terenul se readuce la starea inițială.",
   "screw-piles":
     "Modulul se reazemă pe piloți metalici înșurubați (Ø76 mm, L ≈ 1,0–1,5 m, zincați, cu placă de capăt), montați fără beton și scoși prin deșurubare la demontare. Întrucât legea nu definește „fundația”, încadrarea acestei variante la „fără formalități” se face numai după răspunsul scris al primăriei la cererea de încadrare (art. 295 alin. 9), anexată.",
   concrete:

@@ -40,7 +40,7 @@ export function checkArt299(inp: Pick<PackageInputs, "site" | "project">): Confo
   const foundationRo = {
     pads: sunk
       ? "modul jos îngropat: reazeme reglabile într-o cuvă de pietriș drenată, fără beton turnat"
-      : "tălpi / plăci așezate pe teren, fără excavare și fără beton turnat",
+      : "reazeme reglabile pe plăcuțe EPDM, așezate pe teren, fără excavare și fără beton turnat",
     "screw-piles": "piloți înșurubați — de confirmat în scris de primărie (art. 295 alin. 9)",
     concrete: "fundație de beton — nu se încadrează (notificare sau autorizație)",
   }[project.foundation];

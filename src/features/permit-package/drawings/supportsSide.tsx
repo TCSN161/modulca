@@ -1,7 +1,27 @@
-/** Supports seen from the side (section, elevations): pads, screw piles or the raft. */
+/**
+ * Supports seen from the side (section, elevations): adjustable pedestals,
+ * screw piles or the raft. 5.28 (MAIN / Costin): the supports fill the whole
+ * gap ground → underside of the floor cassette (no floating module), and the
+ * P2 "pads" variant is drawn as an adjustable pedestal on a DPC / EPDM pad,
+ * not as a concrete block (no hatch).
+ */
 import { paper, type BuildUp } from "./geometry";
 import type { SheetProps } from "./planSheets";
 import { Hatch, LW } from "./svgKit";
+
+/** Adjustable pedestal from the ground (yG) up to the cassette underside (yTop): DPC pad, foot, threaded stem, head plate. */
+export function Pedestal({ cx, yG, yTop, denom }: { cx: number; yG: number; yTop: number; denom: number }) {
+  const p = (m: number) => paper(m, denom);
+  const foot = p(0.3), head = p(0.2), stem = p(0.06), plate = Math.max(0.35, p(0.02));
+  return (
+    <g>
+      <rect x={cx - foot / 2 - p(0.02)} y={yG - Math.max(0.2, p(0.008))} width={foot + p(0.04)} height={Math.max(0.2, p(0.008))} fill="#222" />
+      <polygon points={`${cx - foot / 2},${yG - Math.max(0.2, p(0.008))} ${cx + foot / 2},${yG - Math.max(0.2, p(0.008))} ${cx + stem},${yG - p(0.05)} ${cx - stem},${yG - p(0.05)}`} fill="#d9d9d9" stroke="#000" strokeWidth={LW.mid} />
+      <rect x={cx - stem / 2} y={yTop + plate} width={stem} height={Math.max(0, yG - p(0.05) - yTop - plate)} fill="#ececec" stroke="#000" strokeWidth={LW.mid} />
+      <rect x={cx - head / 2} y={yTop} width={head} height={plate} fill="#d9d9d9" stroke="#000" strokeWidth={LW.mid} />
+    </g>
+  );
+}
 
 /** Supports under a run of `n` modules, seen from the side. */
 export function SupportsSide({ x, yG, n, bu, denom, f }: { x: number; yG: number; n: number; bu: BuildUp; denom: number; f: SheetProps["project"]["foundation"] }) {
@@ -14,7 +34,7 @@ export function SupportsSide({ x, yG, n, bu, denom, f }: { x: number; yG: number
   return (
     <g>
       {xs.map((sx, i) => f === "pads" ? (
-        <rect key={i} x={x + p(sx - 0.2)} y={yG - p(0.1)} width={p(0.4)} height={p(0.1)} fill="#ccc" stroke="#000" strokeWidth={LW.mid} />
+        <Pedestal key={i} cx={x + p(sx)} yG={yG} yTop={yG - p(bu.groundGap)} denom={denom} />
       ) : (
         <g key={i}>
           <rect x={x + p(sx - 0.075)} y={yG - p(bu.groundGap)} width={p(0.15)} height={p(0.01) + 0.3} fill="#000" />

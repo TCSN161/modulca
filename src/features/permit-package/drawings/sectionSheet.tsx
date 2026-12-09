@@ -87,7 +87,7 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
     const a = Math.PI * (i / 8);
     return `${(gx + gr * Math.cos(a)).toFixed(2)},${(yTopR + p(0.02) + gr * Math.sin(a)).toFixed(2)}`;
   }).join(" ");
-  const below = bu.sunk ? p(-SUNK_LEVELS.dishBottom) - 1 : project.foundation === "screw-piles" ? p(1.2) : 2;
+  const below = bu.sunk ? p(-SUNK_LEVELS.dishBottom) + 2 : project.foundation === "screw-piles" ? p(1.2) : 2;
   const capGap = bu.sunk ? { dir: 3, cap: 10 } : { dir: 5, cap: 14 };
   const supportsX = Array.from({ length: n }, (_, i) => [0.2, 1.5, 2.8].map((d) => x0 + p(i * 3 + d))).flat();
   const lx = Math.min(300, x0 + W + 38);
@@ -169,7 +169,7 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       <text x={AREA.x + 2} y={AREA.y + 188} fontSize={FS.small}>
         {bu.sunk
           ? `Modul jos îngropat: teren natural (TN) la ${levelRo(bu.groundLevel)} față de pardoseală; cuvă drenată fără beton (fund −0,55 TN), grătar la ușă, fără treaptă; detaliu bază: planșa A-07. Jgheab Ø125 + burlan Ø80, descărcare pe teren propriu, departe de cuvă.`
-          : `Treaptă de intrare ${levelRo(steps.treads[0] ?? 0)} (teren ${levelRo(bu.groundLevel)}); jgheab Ø125 + burlan Ø80, descărcare pe teren propriu.`}
+          : `Treaptă de intrare ${levelRo(steps.treads[0] ?? 0)} (teren ${levelRo(bu.groundLevel)}); ${project.foundation === "pads" ? "reazeme reglabile pe plăcuțe EPDM / DPC, până sub casetă, fără beton; " : ""}jgheab Ø125 + burlan Ø80, descărcare pe teren propriu.`}
       </text>
       <text x={AREA.x + 2} y={AREA.y + 192} fontSize={FS.small}>Cote în cm. Straturile sunt orientative (R10, documentația furnizorilor), de confirmat de inginer.</text>
     </g>

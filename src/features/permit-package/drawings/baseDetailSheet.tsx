@@ -12,6 +12,7 @@ import { LayeredRect } from "./layerKit";
 import { AREA, Caption, DimH, DimV, FS, Ground, Hatch, LW, wrapNote } from "./svgKit";
 import { GRAVEL_FILL, LevelTN, Pebbles, STONE_FILL } from "./sunkBaseSide";
 import { WALL_M } from "./geometry";
+import { Pedestal } from "./supportsSide";
 
 const DENOM = 10;
 const p = (m: number) => (m * 1000) / DENOM;
@@ -61,8 +62,7 @@ function Detail({ ox, oyG, door }: { ox: number; oyG: number; door: boolean }) {
       <circle cx={X(drainX)} cy={Y(-0.45)} r={p(0.1)} fill={GRAVEL_FILL} stroke="#2a6" strokeWidth={0.25} strokeDasharray="1.5 0.8" />
       <circle cx={X(drainX)} cy={Y(-0.45)} r={p(PL.drainDia / 2)} fill="#fff" stroke="#000" strokeWidth={LW.cut} />
       {/* 6 support on EPDM pad, 7 waterproof strip. */}
-      <rect x={X(sup.a)} y={Y(LV.cassetteBottom - 0.012)} width={p(sup.b - sup.a)} height={p(LV.cassetteBottom - 0.012 - LV.gravelTop) - p(0.01)} fill="#d4d4d4" stroke="#000" strokeWidth={LW.mid} />
-      <rect x={X(sup.a + 0.03)} y={Y(LV.gravelTop + 0.01)} width={p(sup.b - sup.a - 0.06)} height={p(0.01)} fill="#222" />
+      <Pedestal cx={X((sup.a + sup.b) / 2)} yG={Y(LV.gravelTop)} yTop={Y(LV.cassetteBottom - 0.012)} denom={DENOM} />
       <rect x={X(sup.a - 0.01)} y={Y(LV.cassetteBottom)} width={p(sup.b - sup.a + 0.02)} height={p(0.012)} fill="#222" />
       {/* 8 floor cassette (bands top → bottom; outside = bottom). */}
       <LayeredRect x={X(0)} y={Y(LV.floorTop)} w={p(right)} h={p(FLOOR_CASSETTE_M)} bands={[...FLOOR_BANDS].reverse()} outside="bottom" />
