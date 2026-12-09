@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useDesignStats, useDesignStore } from "../../store";
 import { ANNEX_TYPES, SOON_TEXT, annexKindForRoomType } from "../../annex/annexTypes";
-import { heightSpec } from "../../annex/moduleHeight";
+import { heightSpec, tallestVariant, type HeightVariant } from "../../annex/moduleHeight";
 import { uiLocale } from "../../rules/uiText";
 import {
   checkPermitRoute,
@@ -37,16 +37,16 @@ type BoolKey = "basement" | "protectedZone" | "metropolitanZone" | "annexLightwe
 /**
  * 5.12: what the design already says about an annex project. A design made
  * only of annex room types → kind "annex"; one annex function → its type;
- * all modules low → 2.5 m, else the standard 3.30 m (moduleHeight.ts).
+ * the tallest module sets the height (5.23: 2.50 / 3.00 / 3.30 m, moduleHeight.ts).
  */
-export function designAnnexDefaults(modules: { moduleType: string; heightVariant?: "standard" | "low" }[]): {
-  kind?: "annex"; annexType?: AnnexKind; annexHeightM?: number; variant?: "standard" | "low";
+export function designAnnexDefaults(modules: { moduleType: string; heightVariant?: HeightVariant }[]): {
+  kind?: "annex"; annexType?: AnnexKind; annexHeightM?: number; variant?: HeightVariant;
 } {
   if (!modules.length) return {};
   const kinds = modules.map((m) => annexKindForRoomType(m.moduleType));
   if (kinds.some((k) => !k)) return {};
   const unique = [...new Set(kinds)];
-  const variant = modules.every((m) => m.heightVariant === "low") ? "low" : "standard";
+  const variant = tallestVariant(modules.map((m) => m.heightVariant));
   return {
     kind: "annex",
     ...(unique.length === 1 ? { annexType: unique[0] } : {}),
@@ -63,7 +63,7 @@ export function designAnnexDefaults(modules: { moduleType: string; heightVariant
 export function useRouteResult(inputs: Partial<RouteInputs>): {
   effective: Partial<RouteInputs>;
   result: RouteResult;
-  designVariant?: "standard" | "low";
+  designVariant?: HeightVariant;
   totalArea: number;
 } {
   const { totalArea } = useDesignStats();

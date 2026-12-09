@@ -11,7 +11,7 @@ import { useDesignStore } from "../store";
 import { useLandStore, type GridCell } from "@/features/land/store";
 import { getPresetsForType } from "../layouts";
 import { ANNEX_TYPES, type AnnexType } from "./annexTypes";
-import type { HeightVariant } from "./moduleHeight";
+import { HEIGHT_ORDER, type HeightVariant } from "./moduleHeight";
 
 /** Kinds that exist only as permit-question options, not as something to design. */
 const PERMIT_ONLY = new Set(["terrace-pergola", "other"]);
@@ -29,7 +29,7 @@ export function isAnnexStartable(a: AnnexType): boolean {
 
 /** Height variants allowed for a type: low only when the type's clear height allows it. */
 export function allowedHeights(a: AnnexType): HeightVariant[] {
-  return a.lowModuleOk ? ["standard", "low"] : ["standard"];
+  return a.lowModuleOk ? HEIGHT_ORDER : HEIGHT_ORDER.filter((v) => v !== "low");
 }
 
 /**
@@ -73,7 +73,7 @@ export function startAnnexProject({ roomType, height, presetId }: AnnexStart): v
   design.setModulesFromGrid(cells, land.gridRotation);
   design.updateModuleConfig(placed.row, placed.col, {
     layoutPreset: presetId,
-    heightVariant: height === "low" ? "low" : undefined,
+    heightVariant: height === "standard" ? undefined : height,
   });
   useDesignStore.getState().saveToLocalStorage();
 

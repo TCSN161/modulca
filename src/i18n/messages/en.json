@@ -859,7 +859,8 @@
     "areaFromDesign": "From your design: {area} m²",
     "heightFromDesign": "From your design: {variant} module, ~{height} m total height",
     "variant": {
-      "standard": "standard",
+      "standard": "tall / standard",
+      "medium": "medium",
       "low": "low (≤ 2.5 m)"
     },
     "missing": "Still to answer: {fields}",
@@ -1211,8 +1212,9 @@
     "structureType": "Structure Type",
     "timberFrame": "Modular Timber Frame",
     "thermal": "Thermal Performance",
-    "uValue": "U-Value: 0.15",
+    "uValue": "Wall U ≈ {u} W/(m²·K) (25 cm wall)",
     "pass": "PASS",
+    "uEstimate": "estimate",
     "statistics": "Project Statistics",
     "totalArea": "Total Area",
     "netModules": "Net Modules",

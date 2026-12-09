@@ -36,9 +36,9 @@ describe("5.17 'Vreau o anexă' entry", () => {
   });
 
   it("the low module is offered only where the type allows it", () => {
-    expect(allowedHeights(annexType("gazebo")!)).toEqual(["standard", "low"]);
-    expect(allowedHeights(annexType("sauna")!)).toEqual(["standard"]);
-    expect(allowedHeights(annexType("garden-office")!)).toEqual(["standard"]);
+    expect(allowedHeights(annexType("gazebo")!)).toEqual(["low", "medium", "standard"]);
+    expect(allowedHeights(annexType("sauna")!)).toEqual(["medium", "standard"]);
+    expect(allowedHeights(annexType("garden-office")!)).toEqual(["medium", "standard"]);
   });
 
   it("annexStartCells: one cell at 0,0 without land; first cell of a drawn grid otherwise", () => {

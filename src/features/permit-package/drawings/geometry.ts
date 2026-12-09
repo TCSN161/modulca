@@ -1,13 +1,13 @@
 /**
  * Pure geometry for the P2 drawing set: scale, vertical build-up, supports
  * per foundation variant, openings per façade. Metres unless noted.
- * Draft values (R7 §5, moduleHeight.ts), not checked by an engineer.
+ * Draft values (R10 §2, moduleHeight.ts), not checked by an engineer.
  */
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
 import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
 import { MODULE_EXT_M } from "../projectData";
-import { FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/features/design/specs/moduleSpec";
+import { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/features/design/specs/moduleSpec";
 
 /**
  * Scale denominator for the whole set.
@@ -43,15 +43,15 @@ export interface BuildUp {
 }
 
 /**
- * Vertical build-up. Low module: 0.15 + 0.25 + 1.90 + 0.20 = 2.50 m (R7 §5).
+ * Vertical build-up from the one stack in moduleHeight.ts (5.23): 0.15 gap +
+ * 0.25 floor + clear (1.90 / 2.40 / 2.70) + 0.20 flat roof = 2.50 / 3.00 / 3.30 m.
  * Pads and screw piles leave 0.15 m under the floor; a concrete slab 0.10 m.
  */
 export function buildUp(p: Pick<ProjectData, "heightVariant" | "foundation">): BuildUp {
   const h = heightSpec(p.heightVariant);
   const groundGap = p.foundation === "concrete" ? 0.1 : GROUND_GAP_M; // piles are cut to the same level as pads
   const floor = FLOOR_CASSETTE_M;
-  const roofNominal = h.totalM - GROUND_GAP_M - floor - h.clearM;
-  const roof = Math.max(0.2, Math.round(roofNominal * 100) / 100);
+  const roof = FLAT_ROOF_M;
   const total = Math.round((groundGap + floor + h.clearM + roof) * 100) / 100;
   return {
     groundGap, floor, clear: h.clearM, roof, total,

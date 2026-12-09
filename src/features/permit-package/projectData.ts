@@ -3,7 +3,7 @@
  * list. Pure functions: no store access, so the PDF can be built in Node.
  */
 import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
-import { heightSpec, type HeightVariant } from "@/features/design/annex/moduleHeight";
+import { heightSpec, tallestVariant, type HeightVariant } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
 import { livedInOnLow } from "./lowHeight";
 import { MODULE_EXTERIOR_M, MODULE_INTERIOR_M } from "@/features/design/specs/moduleSpec";
@@ -24,11 +24,9 @@ export interface ProjectDataOptions {
   date?: string;
 }
 
-/** Lowest module variant wins nothing: the tallest module sets the height. */
+/** The tallest module sets the building height (5.23: low / medium / tall). */
 function projectHeight(modules: ModuleConfig[]): HeightVariant {
-  return modules.some((m) => (m.heightVariant ?? "standard") === "standard") || modules.length === 0
-    ? "standard"
-    : "low";
+  return tallestVariant(modules.map((m) => m.heightVariant));
 }
 
 export function buildProjectData(modules: ModuleConfig[], o: ProjectDataOptions): ProjectData {

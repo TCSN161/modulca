@@ -6,6 +6,9 @@
  * Draft, not reviewed by an architect.
  */
 import { checkArt299, eligibility, ELIGIBILITY_RO, roNum, type CheckStatus } from "./conformity";
+import { HEIGHT_ROUTE } from "@/features/design/annex/moduleHeight";
+import { buildUp } from "./drawings/geometry";
+import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { lowHeightWarningRo } from "./lowHeight";
 import { roDate } from "./projectData";
 import { FIRM, PHASE_RO } from "./titleBlock";
@@ -35,6 +38,25 @@ const FOUNDATION_TEXT: Record<PackageInputs["project"]["foundation"], string> = 
     "Modulul se reazemă pe un radier din beton armat de 15 cm pe pat de pietriș. ATENȚIE: această variantă are fundație și nu se încadrează la art. 299 alin. (2) lit. c); lucrarea se face pe bază de notificare (P3) sau autorizație de construire (P4).",
 };
 
+/**
+ * 5.23 (R10 §8): thermal wording — no energy-label claim, no guaranteed U.
+ * Law 372/2005 art. 8 (1) e): stand-alone buildings under 50 m² useful area.
+ */
+export function thermalNoteRo(usableAreaM2: number): string {
+  return usableAreaM2 < 50
+    ? "Performanța termică: alcătuiri orientative; anexă independentă sub 50 m², cerințele minime Mc 001-2022 nu sunt obligatorii (Legea 372/2005 art. 8). Valorile U menționate sunt estimări, nu valori garantate."
+    : "Performanța termică: alcătuiri orientative; la peste 50 m² suprafață utilă conformarea termică după Mc 001-2022 se verifică prin calcul de un specialist. Valorile U menționate sunt estimări, nu valori garantate.";
+}
+
+/** 5.23: how the total height is made (one stack, moduleHeight.ts) + the route of the chosen height. */
+export function heightStackRo(project: PackageInputs["project"]): string {
+  const b = buildUp(project);
+  const route = HEIGHT_ROUTE[project.heightVariant] === "P2"
+    ? "Varianta de modul jos este singura care poate intra la art. 299 alin. (2) lit. c)."
+    : "Varianta aleasă (mediu sau înalt) depășește 2,50 m: lucrarea se face pe bază de notificare (P3) sau autorizație de construire.";
+  return `Înălțimea totală rezultă din: ${roNum(b.groundGap)} m spațiu sub modul + ${roNum(b.floor)} m casetă de pardoseală + ${roNum(b.clear)} m înălțime liberă + ${roNum(b.roof)} m acoperiș plat = ${roNum(b.total)} m. ${route}`;
+}
+
 export function memoriuP2(inp: PackageInputs): TextSection[] {
   const { client, site, project } = inp;
   const items = checkArt299(inp);
@@ -61,6 +83,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       paragraphs: [
         `Se propune amplasarea unei anexe gospodărești cu funcțiunea de ${project.useRo}, alcătuită din ${modules} din lemn, cu dimensiunile exterioare în plan de ${dims}, regim de înălțime parter, cu acoperiș plat.`,
         `Suprafața construită este de ${roNum(project.builtAreaM2)} m², iar suprafața utilă de ${roNum(project.usableAreaM2)} m². Înălțimea maximă, măsurată de la teren, este de ${roNum(project.totalHeightM)} m; înălțimea liberă interioară este de ${roNum(project.clearHeightM)} m.`,
+        heightStackRo(project),
         ...(lowWarning ? [lowWarning] : []),
         `Anexa se amplasează pe aceeași parcelă cu locuința unifamilială existentă${site.distanceToHouseM !== undefined ? `, la ${roNum(site.distanceToHouseM)} m de aceasta` : ""}${site.distanceToBoundaryM !== undefined ? ` și la cel puțin ${roNum(site.distanceToBoundaryM)} m de limitele de proprietate` : ""}. Distanțele față de vecini respectă Codul civil (art. 612 și următoarele) și regulamentul local de urbanism.`,
       ],
@@ -79,15 +102,17 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       title: "4. Soluția constructivă",
       paragraphs: [
         `Infrastructură. ${FOUNDATION_TEXT[project.foundation]}`,
-        "Suprastructură. Fiecare modul este o structură autoportantă din lemn de rășinoase clasa C24: casetă de pardoseală de 25 cm, pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu plăci OSB și acoperiș din grinzi de lemn. Modulele se prind între ele și de reazeme numai mecanic (șuruburi, plăci și colțari metalici), astfel încât construcția este demontabilă și se poate muta.",
+        "Suprastructură. Fiecare modul este o structură autoportantă din lemn de rășinoase clasa C24: casetă de pardoseală de 25 cm, pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu plăci OSB și acoperiș plat din grinzi de lemn. Modulele se prind între ele și de reazeme numai mecanic (șuruburi, plăci și colțari metalici), astfel încât construcția este demontabilă și se poate muta.",
         "Ancorare la vânt. Modulul se ancorează de reazeme cu colțari metalici și, la nevoie, cu ancore de pământ înșurubate. Încărcările din zăpadă și vânt se verifică pentru zona amplasamentului (CR 1-1-3, CR 1-1-4) — de confirmat de inginer.",
+        `Alcătuirea straturilor (orientativă, după documentația furnizorilor): ${MVP_BUILDUP_RO.wall}; ${MVP_BUILDUP_RO.floor}; ${MVP_BUILDUP_RO.roof}.`,
       ],
     },
     {
       title: "5. Materiale și finisaje",
       paragraphs: [
-        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș: membrană EPDM pe OSB 18 mm, termoizolație din vată minerală, atic din lemn cu șorț de tablă. Tâmplărie din lemn sau PVC cu geam termoizolant.`,
-        "Interior: placări din OSB / plăci de gips-carton sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
+        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș plat (terasă), la fel pentru toate înălțimile: membrană EPDM 1,14 mm, termoizolație PIR, barieră de vapori, OSB 18 mm în pantă, atic din lemn cu șorț de tablă. Tâmplărie din lemn sau PVC cu geam termoizolant.`,
+        "Interior: placări din plăci de gips-fibră sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
+        thermalNoteRo(project.usableAreaM2),
       ],
     },
     {

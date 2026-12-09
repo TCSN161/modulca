@@ -98,8 +98,8 @@ export const FALLBACK_PRICES: MaterialPrice[] = [
   fb("str-plywood-birch",     "Birch Plywood 18mm",           "Placaj mesteacan 18mm",        "structure", "m2",  28, "BB/CP grade"),
 
   // ── Roofing ──────────────────────────────────────────────
-  fb("roof-metal-sheet",      "Metal Roof Sheet",             "Tabla acoperis",               "roofing", "m2", 18, "0.5mm, polyester",    true),
-  fb("roof-flat-epdm",        "Flat Roof EPDM Membrane",      "Membrana EPDM acoperis plat", "roofing", "m2", 25, "1.2mm, single-ply"),
+  fb("roof-metal-sheet",      "Metal Roof Sheet",             "Tabla acoperis",               "roofing", "m2", 18, "0.5mm, polyester"),
+  fb("roof-flat-epdm",        "Flat Roof EPDM Membrane",      "Membrana EPDM acoperis plat", "roofing", "m2", 25, "1.14mm, single-ply", true), // 5.23: MVP roof = flat EPDM (R10 §6)
   fb("roof-flat-tpo",         "Flat Roof TPO Membrane",       "Membrana TPO acoperis plat",  "roofing", "m2", 22, "1.5mm"),
   fb("roof-ceramic-tile",     "Ceramic Roof Tile",            "Tigla ceramica",               "roofing", "m2", 32, "Bramac-type"),
   fb("roof-green-sedum",      "Green Roof (sedum)",           "Acoperis verde sedum",         "roofing", "m2", 65, "substrate + sedum mat"),
@@ -237,7 +237,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "elec-led-panel": 1,
       "fast-vapour-barrier": 9,
       "ext-metal-cladding": 12,
-      "roof-bitumen-shingle": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
     },
   },
   {
@@ -258,7 +258,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "fast-vapour-barrier": 9,
       "fast-wind-barrier": 12,
       "ext-wood-cladding": 12,
-      "roof-metal-sheet": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
       "hvac-duct-150": 3,
     },
   },
@@ -308,7 +308,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "elec-led-panel": 1,
       "fast-vapour-barrier": 9,
       "ext-metal-cladding": 12,
-      "roof-bitumen-shingle": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
     },
   },
   {
@@ -333,7 +333,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "fast-vapour-barrier": 9,
       "fast-wind-barrier": 12,
       "ext-wood-cladding": 12,
-      "roof-metal-sheet": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
       "hvac-duct-150": 4,
     },
   },
@@ -391,7 +391,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "fast-vapour-barrier": 9,
       "fast-sealant-silic": 4,
       "ext-metal-cladding": 12,
-      "roof-bitumen-shingle": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
     },
   },
   {
@@ -420,7 +420,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "fast-wind-barrier": 12,
       "fast-sealant-silic": 5,
       "ext-wood-cladding": 12,
-      "roof-metal-sheet": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
       "hvac-duct-150": 3,
     },
   },
@@ -476,7 +476,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "elec-led-panel": 2,
       "fast-vapour-barrier": 9,
       "ext-metal-cladding": 12,
-      "roof-bitumen-shingle": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
     },
   },
   {
@@ -497,7 +497,7 @@ export const MODULE_BOMS: ModuleBOM[] = [
       "fast-vapour-barrier": 9,
       "fast-wind-barrier": 12,
       "ext-wood-cladding": 12,
-      "roof-metal-sheet": 9,
+      "roof-flat-epdm": 9,           // 5.23: flat EPDM roof on every module in the MVP
       "hvac-duct-150": 4,
     },
   },

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useModuleText } from "@/i18n/useModuleText";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { DEFAULT_TIER, tierBuildUp } from "../specs/tierBuildUps";
 
 function formatEuro(n: number): string {
   return new Intl.NumberFormat("en-EU", {
@@ -51,11 +52,12 @@ export default function ProjectStats() {
                 {t("thermal")}
               </div>
               <div className="text-sm font-bold text-brand-teal-800">
-                {t("uValue")}
+                {t("uValue", { u: tierBuildUp(DEFAULT_TIER).u.wall })}
               </div>
             </div>
-            <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-[10px] font-bold text-green-700">
-              {t("pass")}
+            {/* 5.23: U is only an estimate (R10 §8), never a pass / guaranteed value. */}
+            <span className="rounded-full bg-brand-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-brand-amber-700">
+              {t("uEstimate")}
             </span>
           </div>
         </div>

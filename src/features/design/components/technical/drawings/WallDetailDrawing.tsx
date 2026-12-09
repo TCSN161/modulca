@@ -22,7 +22,7 @@ const KIND_STYLES: Record<LayerKind, {
 
 interface WallDetailProps {
   wallColor: string;
-  /** 5.18: R7 tier (T1–T5), same data as Technical → Specifications. */
+  /** 5.23: R10 tier (T1–T4; T3 = MVP 25 cm wall), same data as Technical → Specifications. */
   tier?: TierId;
 }
 
@@ -35,7 +35,7 @@ export default function WallDetailDrawing({ wallColor: _wallColor, tier = DEFAUL
   const totalMm = layersTotalMm(spec.wall);
   const layerScale = Math.min(2.5, 480 / totalMm);
 
-  // Drawn exterior (left) → interior (right); R7 lists inside → outside. Films drawn 3 mm wide.
+  // Drawn exterior (left) → interior (right); R10 lists inside → outside. Films drawn 3 mm wide.
   const layers = [...spec.wall].reverse().map((l) => ({
     label: l.name.en,
     thickness: l.mm || 3,
@@ -205,10 +205,10 @@ export default function WallDetailDrawing({ wallColor: _wallColor, tier = DEFAUL
         {spec.id} {spec.use.en.split(":")[0]} wall, timber frame C24
       </text>
       <text x={dtlX + 390} y={dtlY + sectionH + 92} fontSize="7" fill="#555">
-        Total thickness: ~{totalMm}mm (indicative, R7)
+        Total thickness: ~{totalMm}mm (orientative, R10)
       </text>
       <text x={dtlX + 390} y={dtlY + sectionH + 106} fontSize="7" fill="#555">
-        U-value: ~{spec.u.wall} W/(m&sup2;&middot;K), not checked by an engineer
+        U estimate: ~{spec.u.wall} W/(m&sup2;&middot;K), not a guaranteed value
       </text>
 
       {/* ═══ HATCHING LEGEND ═══ */}

@@ -64,12 +64,26 @@ export function Level({ x, y, value }: { x: number; y: number; value: number }) 
 }
 
 /** Leader + note text. */
+/** Split a note at ", " into lines of at most `max` characters (5.23: long R10 build-up notes). */
+export function wrapNote(text: string, max = 46): string[] {
+  const lines: string[] = [];
+  for (const part of text.split(", ")) {
+    const last = lines.length - 1;
+    if (last >= 0 && lines[last].length + 2 + part.length <= max) lines[last] += `, ${part}`;
+    else lines.push(part);
+  }
+  return lines.map((l, i) => (i < lines.length - 1 ? `${l},` : l));
+}
+
 export function Note({ x, y, tx, ty, text }: { x: number; y: number; tx: number; ty: number; text: string }) {
+  const anchor = tx >= x ? "start" : "end";
   return (
     <g>
       <circle cx={x} cy={y} r={0.4} fill="#000" />
       <line x1={x} y1={y} x2={tx} y2={ty} stroke="#000" strokeWidth={LW.thin} />
-      <text x={tx + (tx >= x ? 1 : -1)} y={ty + 0.8} fontSize={FS.small} textAnchor={tx >= x ? "start" : "end"}>{text}</text>
+      {wrapNote(text).map((line, i) => (
+        <text key={i} x={tx + (tx >= x ? 1 : -1)} y={ty + 0.8 + i * FS.small * 1.25} fontSize={FS.small} textAnchor={anchor}>{line}</text>
+      ))}
     </g>
   );
 }

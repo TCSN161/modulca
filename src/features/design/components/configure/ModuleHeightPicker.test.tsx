@@ -24,10 +24,10 @@ describe("5.12 module height (low ≤ 2.5 m variant)", () => {
 
   it("annex: standard is the default, the note with the comfort recommendation is shown", () => {
     renderPicker(mod("workshop"));
-    expect(screen.getByRole("radio", { checked: true }).textContent).toContain("Standard");
+    expect(screen.getByRole("radio", { checked: true }).textContent).toContain("standard (3,30 m total");
     const note = screen.getByTestId("low-module-note").textContent!;
     expect(note).toContain("art. 299");
-    expect(note).toContain("recomandăm modulul standard");
+    expect(note).toContain("recomandăm modulul mediu");
     expect(note).toContain("F-NOT_01");
   });
 

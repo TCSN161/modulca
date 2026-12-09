@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useDesignStore, type ModuleConfig } from "../../store";
 import { ANNEX_TYPES } from "../../annex/annexTypes";
-import { HEIGHT_TEXT, type HeightVariant } from "../../annex/moduleHeight";
+import { HEIGHT_ORDER, HEIGHT_TEXT, type HeightVariant } from "../../annex/moduleHeight";
 import { uiLocale } from "../../rules/uiText";
 
 /**
@@ -19,7 +19,7 @@ export default function ModuleHeightPicker({ mod }: { mod: ModuleConfig }) {
   if (!annex) return null;
 
   const current: HeightVariant = mod.heightVariant ?? "standard";
-  const options: HeightVariant[] = ["standard", "low"];
+  const options: HeightVariant[] = HEIGHT_ORDER;
 
   return (
     <div className="mb-5" data-testid="module-height-picker">

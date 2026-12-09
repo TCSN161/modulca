@@ -5,11 +5,13 @@
  * permit package geometry.
  *
  * Built from: layouts.ts (0.25 m walls → interior), annex/moduleHeight.ts
- * (height variants), R7 build-ups (tierBuildUps.ts), the P2 memoriu (C24
+ * (height variants + vertical stack), R10 build-ups (tierBuildUps.ts), the P2 memoriu (C24
  * frame, 25 cm floor cassette). Draft values: not checked by an engineer.
  */
 import { INTERIOR_MAX, INTERIOR_MIN } from "../layouts";
-import { MODULE_HEIGHTS, type HeightVariant } from "../annex/moduleHeight";
+import {
+  FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, HEIGHT_ORDER, HEIGHT_ROUTE, MODULE_HEIGHTS, type HeightVariant,
+} from "../annex/moduleHeight";
 import type { LocalText } from "../rules/types";
 
 /** Module exterior side, m (3 × 3 m grid). */
@@ -18,10 +20,8 @@ export const MODULE_EXTERIOR_M = 3;
 export const MODULE_WALL_M = INTERIOR_MIN;
 /** Clear interior side, m: 3.00 − 2 × 0.25 = 2.50. */
 export const MODULE_INTERIOR_M = Math.round((INTERIOR_MAX - INTERIOR_MIN) * 100) / 100;
-/** Timber floor cassette, m (P2 memoriu: "casetă de pardoseală de 25 cm"). */
-export const FLOOR_CASSETTE_M = 0.25;
-/** Gap ground → underside of the floor on pads / screw piles, m. */
-export const GROUND_GAP_M = 0.15;
+/** 5.23: the vertical stack lives in annex/moduleHeight.ts (totals computed there); re-exported here. */
+export { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M };
 /** Stud spacing, cm (max). */
 export const STUD_SPACING_CM = 62.5;
 export const TIMBER_CLASS = "C24";
@@ -55,21 +55,30 @@ export const DIMENSION_ROWS: SpecRow[] = [
   },
 ];
 
-export const HEIGHT_VARIANTS: HeightVariant[] = ["standard", "low"];
+/** 5.23: low → medium → tall (one order for every screen). */
+export const HEIGHT_VARIANTS: HeightVariant[] = HEIGHT_ORDER;
 
 export const HEIGHT_ROW_TEXT: Record<HeightVariant, LocalText> = {
-  standard: { ro: "Modul standard", en: "Standard module", nl: "Standaardmodule" },
-  low: { ro: "Modul jos (acoperiș plat)", en: "Low module (flat roof)", nl: "Lage module (plat dak)" },
+  low: { ro: "Modul jos (P2)", en: "Low module (P2)", nl: "Lage module (P2)" },
+  medium: { ro: "Modul mediu (P3)", en: "Medium module (P3)", nl: "Middelhoge module (P3)" },
+  standard: { ro: "Modul înalt / standard (P3)", en: "Tall / standard module (P3)", nl: "Hoge / standaardmodule (P3)" },
 };
 
-/** "2,70 m liber · ~3,30 m total" — low says "≤ 2,50 m total". */
+/** "2,70 m liber · 3,30 m total" — low says "≤ 2,50 m total". */
 export function heightValue(v: HeightVariant, lang: keyof LocalText): string {
   const h = MODULE_HEIGHTS[v];
   const clear = { ro: "liber", en: "clear", nl: "vrij" }[lang];
   const total = { ro: "total", en: "total", nl: "totaal" }[lang];
-  const sign = v === "low" ? "≤ " : "~";
+  const sign = HEIGHT_ROUTE[v] === "P2" ? "≤ " : "";
   return `${fmtM(h.clearM, lang)} m ${clear} · ${sign}${fmtM(h.totalM, lang)} m ${total}`;
 }
+
+/** How every total is built: "0,15 sub modul + 0,25 podea + liber + 0,20 acoperiș plat". */
+export const HEIGHT_STACK_TEXT: LocalText = {
+  ro: `${fmtM(GROUND_GAP_M, "ro")} sub modul + ${fmtM(FLOOR_CASSETTE_M, "ro")} podea + înălțimea liberă + ${fmtM(FLAT_ROOF_M, "ro")} acoperiș plat`,
+  en: `${fmtM(GROUND_GAP_M, "en")} under the module + ${fmtM(FLOOR_CASSETTE_M, "en")} floor + clear height + ${fmtM(FLAT_ROOF_M, "en")} flat roof`,
+  nl: `${fmtM(GROUND_GAP_M, "nl")} onder de module + ${fmtM(FLOOR_CASSETTE_M, "nl")} vloer + vrije hoogte + ${fmtM(FLAT_ROOF_M, "nl")} plat dak`,
+};
 
 /** Structure lines (Technical → Specifications, "Structure"). */
 export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [
@@ -84,17 +93,25 @@ export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [
   {
     label: { ro: "Pardoseală", en: "Floor", nl: "Vloer" },
     value: {
-      ro: `Casetă din grinzi de lemn ${mm(FLOOR_CASSETTE_M) / 10} cm, ridicată de la sol`,
-      en: `Timber joist cassette ${mm(FLOOR_CASSETTE_M) / 10} cm, raised off the ground`,
-      nl: `Cassette van houten balken ${mm(FLOOR_CASSETTE_M) / 10} cm, vrij van de grond`,
+      ro: `Casetă ${mm(FLOOR_CASSETTE_M) / 10} cm, ridicată de la sol: OSB 22, grinzi 200 + vată minerală, placă DHF bandată, plasă anti-rozătoare`,
+      en: `${mm(FLOOR_CASSETTE_M) / 10} cm cassette, raised off the ground: OSB 22, 200 joists + mineral wool, taped DHF board, rodent mesh`,
+      nl: `Cassette ${mm(FLOOR_CASSETTE_M) / 10} cm, vrij van de grond: OSB 22, balken 200 + minerale wol, afgeplakte DHF-plaat, knaagdiergaas`,
+    },
+  },
+  {
+    label: { ro: "Perete", en: "Wall", nl: "Wand" },
+    value: {
+      ro: `${mm(MODULE_WALL_M) / 10} cm asimetric (MVP): ≈ 5 cm spre interior (gips-fibră, șipci, membrană, OSB), cadru 10 cm cu vată, ≈ 10 cm spre exterior (fibră de lemn, membrană UV, șipci ventilate, lambriu). Varianta de 30 cm simetrică vine după MVP`,
+      en: `${mm(MODULE_WALL_M) / 10} cm asymmetric (MVP): ≈ 5 cm inside the frame (gypsum fibre, battens, membrane, OSB), 10 cm frame with wool, ≈ 10 cm outside (wood fibre, UV membrane, ventilated battens, cladding). The 30 cm symmetric wall comes after the MVP`,
+      nl: `${mm(MODULE_WALL_M) / 10} cm asymmetrisch (MVP): ≈ 5 cm binnen het skelet (gipsvezel, regels, membraan, OSB), skelet 10 cm met wol, ≈ 10 cm buiten (houtvezel, UV-membraan, geventileerde regels, gevelbekleding). De symmetrische wand van 30 cm komt na de MVP`,
     },
   },
   {
     label: { ro: "Acoperiș", en: "Roof", nl: "Dak" },
     value: {
-      ro: "Plat (pantă 1,5–2 %), grinzi de lemn, membrană EPDM",
-      en: "Flat (1.5–2 % fall), timber joists, EPDM membrane",
-      nl: "Plat (afschot 1,5–2 %), houten balken, EPDM-membraan",
+      ro: `Plat (terasă, pantă 1,5–2 %) la toate cele trei înălțimi: grinzi de lemn, OSB, PIR, membrană EPDM; ${mm(FLAT_ROOF_M) / 10} cm. Acoperișul în pantă vine după MVP`,
+      en: `Flat (1.5–2 % fall) on all three heights: timber joists, OSB, PIR, EPDM membrane; ${mm(FLAT_ROOF_M) / 10} cm. Pitched roofs come after the MVP`,
+      nl: `Plat (afschot 1,5–2 %) bij alle drie de hoogtes: houten balken, OSB, PIR, EPDM-membraan; ${mm(FLAT_ROOF_M) / 10} cm. Hellende daken komen na de MVP`,
     },
   },
   {
@@ -119,12 +136,17 @@ export const STRUCTURE_ROWS: { label: LocalText; value: LocalText }[] = [
 export const STANDARD_ROWS: LocalText[] = [
   { ro: `Lemn ${TIMBER_CLASS} după EN 338; calcul după EN 1995 (Eurocod 5)`, en: `Timber ${TIMBER_CLASS} to EN 338; design to EN 1995 (Eurocode 5)`, nl: `Hout ${TIMBER_CLASS} volgens EN 338; berekening volgens EN 1995 (Eurocode 5)` },
   { ro: "Lambriu din lemn: reacție la foc D-s2,d0 (Reg. UE 2024/1399)", en: "Timber cladding: reaction to fire D-s2,d0 (EU Reg. 2024/1399)", nl: "Houten gevelbekleding: brandreactie D-s2,d0 (EU-Verord. 2024/1399)" },
-  { ro: "Termic: Mc 001-2022 (nivel nZEB de la T4)", en: "Thermal: Mc 001-2022 (nZEB level from T4)", nl: "Thermisch: Mc 001-2022 (BENG-niveau vanaf T4)" },
+  // 5.23: no energy-label claim; U values are estimates only (R10 §8).
+  {
+    ro: "Termic: alcătuiri orientative; anexă independentă sub 50 m², cerințele minime Mc 001-2022 nu sunt obligatorii (Legea 372/2005 art. 8). Valorile U sunt estimări, nu valori garantate",
+    en: "Thermal: orientative build-ups; a stand-alone annex under 50 m² is exempt from the Mc 001-2022 minimum requirements (Law 372/2005 art. 8). U values are estimates, not guaranteed values",
+    nl: "Thermisch: indicatieve opbouwen; een vrijstaand bijgebouw onder 50 m² is vrijgesteld van de minimumeisen van Mc 001-2022 (Wet 372/2005 art. 8). U-waarden zijn schattingen, geen gegarandeerde waarden",
+  },
 ];
 
 /** Same wording as the P2 package ("orientativ"). */
 export const DRAFT_NOTE: LocalText = {
-  ro: "Valori orientative (R7), de confirmat de proiectant. Neverificate de inginer sau arhitect.",
-  en: "Indicative values (orientativ, R7), to be confirmed by the designer. Not checked by an engineer or architect.",
-  nl: "Indicatieve waarden (orientativ, R7), te bevestigen door de ontwerper. Niet gecontroleerd door een ingenieur of architect.",
+  ro: "Alcătuiri orientative (R10, documentația furnizorilor), de confirmat de proiectant. Neverificate de inginer sau arhitect.",
+  en: "Orientative build-ups (orientativ, R10 supplier documentation), to be confirmed by the designer. Not checked by an engineer or architect.",
+  nl: "Indicatieve opbouwen (orientativ, R10 leveranciersdocumentatie), te bevestigen door de ontwerper. Niet gecontroleerd door een ingenieur of architect.",
 };
