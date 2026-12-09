@@ -105,3 +105,29 @@ describe("PV recepție / carte tehnică / ghid RNC", () => {
     expect(planned.map((d) => d.id).sort()).toEqual(["details", "electrical", "site-plan"]);
   });
 });
+
+describe("5.27 architect feedback (A1, A2, A9, A10, A11)", () => {
+  it("A1/A2: memoriu names insulation per element and one roof wording", async () => {
+    const { memoriuP2 } = await import("./memoriu");
+    const { INSULATION_LINE_RO, ROOF_FORM_RO } = await import("./drawings/layers");
+    const t = memoriuP2(SAMPLE_P2).flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]).join("\n");
+    expect(t).toContain(INSULATION_LINE_RO);
+    expect(t).toContain(ROOF_FORM_RO);
+    expect(t).not.toMatch(/termoizolație PIR,/);
+    expect(t).toMatch(/treaptă din lemn \(2 contratrepte de câte 20 cm\)/);
+  });
+  it("A10/A11: images and estimated cost are listed right after the borderou", () => {
+    const ids = documentsFor("P2", "pads").map((d) => d.id);
+    expect(ids.slice(0, 3)).toEqual(["borderou", "images", "cost-estimate"]);
+  });
+  it("A11: cost lines come from computeProjectCost and end with the total", async () => {
+    const { costLines, eurRo } = await import("./cost");
+    const { computeProjectCost } = await import("@/features/design/projectCost");
+    const { lines } = costLines(SAMPLE_P2, SAMPLE_MODULES);
+    const total = lines.at(-1)!;
+    expect(total).toMatchObject({ label: "Total estimativ", total: true });
+    expect(total.eur).toBe(computeProjectCost({ modules: SAMPLE_MODULES, finishLevel: "standard" }).grandTotal);
+    expect(lines.slice(0, -1).reduce((s, l) => s + l.eur, 0)).toBeCloseTo(total.eur, 6);
+    expect(eurRo(11556.4)).toBe("11.556 €");
+  });
+});

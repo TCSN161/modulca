@@ -40,12 +40,12 @@ const isFlat = (f: FurnitureItem) => (f.mountY ?? 0) === 0 && f.height <= FLAT_H
 const ov = (a0: number, a1: number, b0: number, b1: number) => Math.min(a1, b1) - Math.max(a0, b0);
 
 const cases = ROOM_LAYOUTS.flatMap((r) =>
-  r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture })),
+  r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture, doorOffsetM: p.doorOffsetM })),
 );
 
 describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () => {
-  it("has all 55 presets (26 rooms incl. rest-120 5.10b + passage A2 + 11 annex 5.12 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19)", () => {
-    expect(cases.length).toBe(55);
+  it("has all 56 presets (26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19)", () => {
+    expect(cases.length).toBe(56);
   });
 
   it.each(cases)("$name: rendered footprint equals the authored footprint", ({ furniture }) => {
@@ -84,6 +84,22 @@ describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () =
   it.each(cases.filter((c) => !NO_DOOR_TYPES.includes(c.type)))("$name: door swing zone is free", ({ furniture }) => {
     const blocking = furniture.filter((f) => !isFlat(f)).map(renderedBox)
       .filter((b) => b.y0 < 2.1 && ov(b.x0, b.x1, DOOR_ZONE.x0, DOOR_ZONE.x1) > TOLERANCE && ov(b.z0, b.z1, DOOR_ZONE.z0, DOOR_ZONE.z1) > TOLERANCE)
+      .map((b) => b.id);
+    expect(blocking).toEqual([]);
+  });
+});
+
+describe("5.27 corner door (doorOffsetM, P2 drawings)", () => {
+  const offset = cases.filter((c) => c.doorOffsetM);
+  it("garden office has a corner-door preset", () => {
+    expect(offset.map((c) => c.name)).toContain("garden-office/desk-wide");
+  });
+  it.each(offset)("$name: the moved door swing zone is free and stays inside the wall", ({ furniture, doorOffsetM }) => {
+    const x0 = DOOR_ZONE.x0 + doorOffsetM!, x1 = DOOR_ZONE.x1 + doorOffsetM!;
+    expect(x0).toBeGreaterThanOrEqual(INTERIOR_MIN + 0.05);
+    expect(x1).toBeLessThanOrEqual(INTERIOR_MAX - 0.05);
+    const blocking = furniture.filter((f) => !isFlat(f)).map(renderedBox)
+      .filter((b) => b.y0 < 2.1 && ov(b.x0, b.x1, x0, x1) > TOLERANCE && ov(b.z0, b.z1, DOOR_ZONE.z0, DOOR_ZONE.z1) > TOLERANCE)
       .map((b) => b.id);
     expect(blocking).toEqual([]);
   });

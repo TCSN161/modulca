@@ -9,7 +9,8 @@ import { join, resolve } from "node:path";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { registerPdfFonts } from "@/features/presentation/components/pdf/fonts";
 import { SAMPLE_MODULES, SAMPLE_P2 } from "../sample";
-import { buildUp, facadeModules, openings, setScale, supports } from "../drawings/geometry";
+import { buildUp, downpipeCount, entranceSteps, facadeModules, openings, sectionCut, setScale, supports } from "../drawings/geometry";
+import { FLOOR_BANDS, INSULATION_LINE_RO, ROOF_BANDS, WALL_BANDS, WALL_BANDS_M, wallBandsFit } from "../drawings/layers";
 import { DrawingSetDocument, drawingSheets, translateRo } from "./DrawingSet";
 import { BorderouPage } from "./WrittenPages";
 import { svgChildren } from "./svgToPdf";
@@ -47,11 +48,41 @@ describe("geometry", () => {
     expect(supports(two, "screw-piles")).toHaveLength(18);
     expect(supports(two, "concrete")).toHaveLength(0);
   });
-  it("door on the south façade, window east, nothing north", () => {
-    expect(openings(SAMPLE_MODULES, "south", SAMPLE_P2.project)).toEqual([{ kind: "door", x: 1.05, width: 0.9, sill: 0, head: 1.8 }]);
+  it("door on the south façade (5.27 A8: near the west corner), window east, nothing north", () => {
+    expect(openings(SAMPLE_MODULES, "south", SAMPLE_P2.project)).toEqual([{ kind: "door", x: 0.35, width: 0.9, sill: 0, head: 1.8, hinge: "left" }]);
+    const centred = [{ ...SAMPLE_MODULES[0], layoutPreset: "desk-shelf" } as ModuleConfig];
+    expect(openings(centred, "south", SAMPLE_P2.project)[0].x).toBe(1.05);
     expect(openings(SAMPLE_MODULES, "east", SAMPLE_P2.project)[0].kind).toBe("window");
     expect(openings(SAMPLE_MODULES, "north", SAMPLE_P2.project)).toEqual([]);
     expect(facadeModules(SAMPLE_MODULES, "west")).toHaveLength(1);
+  });
+});
+
+describe("5.27 layers, step, section, rain water", () => {
+  it("wall = sandwich from T3: outside cladding first, frame in the middle, 25 cm", () => {
+    expect(WALL_BANDS[0].kind).toBe("cladding");
+    expect(WALL_BANDS.at(-1)!.kind).toBe("board");
+    expect(WALL_BANDS.map((b) => b.zone)).toEqual(["exterior", "exterior", "exterior", "cadru", "interior", "interior", "interior"]);
+    expect(WALL_BANDS_M).toBeCloseTo(0.25, 2);
+    expect(wallBandsFit().reduce((a, b) => a + b.m, 0)).toBeCloseTo(0.25, 6);
+  });
+  it("floor 25 cm with the finish on top; roof ≈ 20 cm with membranes kept in the labels", () => {
+    expect(FLOOR_BANDS.reduce((a, b) => a + b.m, 0)).toBeCloseTo(0.25, 6);
+    expect(FLOOR_BANDS[0].kind).toBe("finish");
+    expect(ROOF_BANDS.map((b) => b.ro).join(" ")).toMatch(/barieră de vapori/);
+  });
+  it("A1: one insulation wording per element (walls wool, roof PIR)", () => {
+    expect(INSULATION_LINE_RO).toBe("Termoizolație (pe element): pereți — vată minerală 100 mm + fibră de lemn 55 mm; pardoseală — vată minerală 200 mm; acoperiș — PIR 60 mm");
+  });
+  it("A9: ground at −0,40 → two risers of 20 cm, one tread at −0,20", () => {
+    expect(entranceSteps(buildUp(SAMPLE_P2.project))).toMatchObject({ risers: 2, treads: [-0.2] });
+    expect(entranceSteps({ groundLevel: -0.25 }).risers).toBe(2);
+  });
+  it("A5: section through the south door; one downpipe up to 6 m of gutter", () => {
+    expect(sectionCut(SAMPLE_MODULES)).toEqual({ col: 0, x: 0.8 });
+    expect(downpipeCount(SAMPLE_MODULES)).toBe(1);
+    const three = [0, 1, 2].map((c) => ({ ...SAMPLE_MODULES[0], col: c }) as ModuleConfig);
+    expect(downpipeCount(three)).toBe(2);
   });
 });
 
@@ -66,7 +97,7 @@ describe("svgToPdf", () => {
     expect(text.props.children).toBe("Plan parter");
     expect((text.props.style as { fontFamily: string }).fontFamily).toBe("Inter");
   });
-  it("translates the app drawing's English labels", () => {
+  it("translates English labels", () => {
     expect(translateRo("LEGEND")).toBe("LEGENDĂ");
     expect(translateRo("1 modules")).toBe("1 modul");
     expect(translateRo("Garden Office (1)")).toBe("Birou de grădină (1)");
@@ -95,7 +126,9 @@ describe("svgToPdf", () => {
     expect(texts).toContain("300");
     expect(texts).not.toContain("3000");
     expect(texts.some((t) => /Desk|Chair|Shelf/.test(t))).toBe(false);
-    expect(texts).toContain("Cote în cm; mobilierul este orientativ.");
+    expect(texts).toContain("Cote în cm; ±0,00 = pardoseala finită; mobilierul este orientativ.");
+    expect(texts).toContain("250");
+    expect(texts.some((t) => t.startsWith("treaptă"))).toBe(true);
   });
 });
 

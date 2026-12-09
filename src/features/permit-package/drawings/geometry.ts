@@ -5,6 +5,7 @@
  */
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
+import { getModuleLayout } from "@/features/design/layoutRotation";
 import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
 import { MODULE_EXT_M } from "../projectData";
 import { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/features/design/specs/moduleSpec";
@@ -105,6 +106,20 @@ export interface Opening {
   /** Sill and head above finished floor, m. */
   sill: number;
   head: number;
+  /** 5.27 A7: hinge side as seen from outside (the dashed opening lines meet there). */
+  hinge: "left" | "right";
+}
+
+/**
+ * 5.27 (A8): door centre offset from the middle of the wall, m, along the
+ * grid axis (x west → east for north / south walls). From the layout preset
+ * (doorOffsetM, authored for a south door); applies only when the preset is
+ * not rotated and the door is south.
+ */
+export function doorOffset(m: ModuleConfig, side: WallSide): number {
+  if (side !== "south") return 0;
+  const { preset, rotation } = getModuleLayout(m);
+  return rotation ? 0 : preset?.doorOffsetM ?? 0;
 }
 
 /** Façade seen from outside: which modules face it and in which order (left → right). */
@@ -135,19 +150,58 @@ export function openings(modules: ModuleConfig[], side: WallSide, p: Pick<Projec
     const idx = horizontal ? m.col - b.minCol : m.row - b.minRow;
     const fromWestOrNorth = idx * MODULE_EXT_M;
     const width = wt === "door" ? 0.9 : 1.2;
-    const centre = fromWestOrNorth + MODULE_EXT_M / 2;
+    const off = wt === "door" ? doorOffset(m, side) : 0;
+    const centre = fromWestOrNorth + MODULE_EXT_M / 2 + off;
     const total = facadeWidth(modules, side);
     // Seen from outside: south and west run with the grid, north and east mirrored.
-    const c = side === "south" || side === "west" ? centre : total - centre;
+    const withGrid = side === "south" || side === "west";
+    const c = withGrid ? centre : total - centre;
+    // Hinge towards the nearer corner (a centred door hinges on the grid-start side).
+    const hinge: Opening["hinge"] = (off <= 0) === withGrid ? "left" : "right";
     out.push({
       kind: wt,
       x: Math.round((c - width / 2) * 100) / 100,
       width,
       sill: wt === "door" ? 0 : Math.max(0.6, Math.round((h.windowTopM - 1.0) * 100) / 100),
       head: wt === "door" ? h.doorM : h.windowTopM,
+      hinge,
     });
   }
   return out;
 }
 
 export const SIDE_RO: Record<WallSide, string> = { north: "Nord", south: "Sud", east: "Est", west: "Vest" };
+
+/**
+ * 5.27 (A9): entrance steps from the ground to ±0,00 (finished floor), risers
+ * ≤ 20 cm. Today ground is −0,40 → one tread at −0,20. TODO(B1): if the module
+ * is sunk ~15 cm, groundLevel follows from buildUp() and this recomputes.
+ */
+export function entranceSteps(bu: Pick<BuildUp, "groundLevel">): { risers: number; riser: number; treads: number[]; depth: number; extraWidth: number } {
+  const drop = -bu.groundLevel;
+  const risers = Math.max(1, Math.ceil(drop / 0.2 - 1e-6));
+  const riser = drop / risers;
+  const treads = Array.from({ length: risers - 1 }, (_, i) => Math.round(-(i + 1) * riser * 100) / 100);
+  return { risers, riser, treads, depth: 0.35, extraWidth: 0.3 };
+}
+
+/**
+ * 5.27 (A5): section A-A runs north–south (looking west) so it shows the roof
+ * fall towards the north gutter; it cuts through the south door when there is
+ * one (A9: the step), else through the middle column. x = m from the west edge.
+ */
+export function sectionCut(modules: ModuleConfig[]): { col: number; x: number } {
+  const b = gridBox(modules);
+  const door = modules.find((m) => m.row === b.maxRow && m.wallConfigs?.south === "door");
+  if (door) {
+    const col = door.col - b.minCol;
+    return { col, x: Math.round((col * MODULE_EXT_M + MODULE_EXT_M / 2 + doorOffset(door, "south")) * 100) / 100 };
+  }
+  const col = Math.floor((b.maxCol - b.minCol) / 2);
+  return { col, x: col * MODULE_EXT_M + MODULE_EXT_M / 2 };
+}
+
+/** 5.27 (A5): downpipes on the north gutter: one up to 6 m of gutter, two beyond (at the ends). */
+export function downpipeCount(modules: ModuleConfig[]): number {
+  return facadeWidth(modules, "north") > 6 ? 2 : 1;
+}

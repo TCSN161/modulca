@@ -16,6 +16,9 @@ export function TranslateScope({ children }: { translate: Translate; children: R
   return <g>{children}</g>;
 }
 
+/** Free drawing area on the A3 sheet (left of / above the title block). */
+export const AREA = { x: 25, y: 18, w: 380, h: 200, cx: 215, cy: 112 };
+
 export const LW = { thin: 0.13, mid: 0.25, cut: 0.5, heavy: 0.7 };
 export const FS = { small: 2.2, normal: 2.8, title: 4 };
 
@@ -51,9 +54,12 @@ export function DimV({ x, y1, y2, cm }: { x: number; y1: number; y2: number; cm:
   );
 }
 
+/** Level text: "±0,00", "+2,10", "−0,40". */
+export const levelRo = (v: number) => (Math.abs(v) < 0.005 ? "±0,00" : `${v > 0 ? "+" : "−"}${roNum(Math.abs(v))}`);
+
 /** Level mark (triangle + "±0,00" / "+2,10" / "-0,40") pointing at y. */
 export function Level({ x, y, value }: { x: number; y: number; value: number }) {
-  const txt = Math.abs(value) < 0.005 ? "±0,00" : `${value > 0 ? "+" : "−"}${roNum(Math.abs(value))}`;
+  const txt = levelRo(value);
   return (
     <g>
       <polygon points={`${x},${y} ${x - 1.5},${y - 2.2} ${x + 1.5},${y - 2.2}`} fill="none" stroke="#000" strokeWidth={LW.thin} />

@@ -1,5 +1,6 @@
 /**
- * The whole P2 package as one PDF, in borderou order: borderou, memoriu
+ * The whole P2 package as one PDF, in borderou order: cover (5.27), borderou,
+ * images + estimated cost (5.27), memoriu
  * tehnic simplificat, fișa de conformitate art. 299, listă de materiale,
  * montaj, exploatare, PV recepție, cartea tehnică, ghid RNC, the art. 295 (9)
  * request (screw piles only), then the A3 drawing set.
@@ -14,12 +15,16 @@ import { CarteTehnicaPages, ExploatarePages, GhidRncPage, MontajPages, PvRecepti
 import { MaterialsPage } from "./MaterialsPage";
 import { FisaPage, MemoriuPages } from "./MemoriuPages";
 import { BorderouPage } from "./WrittenPages";
+import { CostPage, CoverPage, ImagesPage } from "./PresentationPages";
 
 export function P2PackageDocument({ inp, modules }: { inp: PackageInputs; modules: ModuleConfig[] }) {
   const sheets = drawingSheets(inp, modules);
   return (
     <Document title={`${inp.project.projectNo} — pachet ${inp.level}`} language="ro" author="MCA SRL — ModulCA">
+      <CoverPage inp={inp} modules={modules} />
       <BorderouPage inp={inp} sheets={sheets.map((sh) => sh.info)} />
+      <ImagesPage inp={inp} modules={modules} />
+      <CostPage inp={inp} modules={modules} />
       <MemoriuPages inp={inp} />
       <FisaPage inp={inp} />
       <MaterialsPage inp={inp} modules={modules} />

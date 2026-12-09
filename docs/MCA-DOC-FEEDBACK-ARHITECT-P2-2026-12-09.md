@@ -18,6 +18,8 @@
 | A10 | Prezentare: o copertă cu 3D în culori de lemn și titlu mare; perspectivă, axonometrie, randări | Copertă cu imaginea 3D a proiectului + titlu; o pagină „Imagini” (perspectivă / axonometrie / randare) |
 | A11 | Oamenii vor să știe de la început cât costă | Pagină „Cost estimativ” (din `computeProjectCost`), marcată orientativ, la început sau la final |
 
+**Stare (sesiunea 5.27, 9 dec)**: A1–A11 implementate în generatorul P2 (`src/features/permit-package/`). Eșantion: `docs/research/permit-package/5.27-sample-MCA-2026-0001-P2.pdf` + capturi `5.27-p*.jpg`. Rămas: ușa la colț apare doar în pachet (planul și 3D-ul din aplicație încă o centrează); randarea pe pagina „Imagini” are cârligul `renderImage`, dar pagina pachetului nu o trimite încă; nivelul de finisaj pentru cost e „standard” până îl trimite pagina pachetului. B1–B4 se leagă automat (înălțimi din `moduleHeight.ts`, straturi din `tierBuildUps.ts`).
+
 ## B. Decizii (Costin / inginer)
 
 | # | Observația | Variante | Recomandare MAIN |

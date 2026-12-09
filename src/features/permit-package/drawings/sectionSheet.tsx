@@ -1,0 +1,159 @@
+/**
+ * 5.27 — A-03 SECȚIUNE A-A (architect feedback A4, A5, A9): north–south
+ * section looking west, through the south door. Floor, walls and roof drawn
+ * by layers (layers.ts) with a legend per element; the roof falls 1,5–2 %
+ * to a gutter on the north edge with a downpipe; entrance step outside the
+ * door. Heights unchanged (buildUp, decision B1 pending): the roof keeps
+ * 0,20 m at its high (south) edge, so the maximum stays 2,50 m.
+ */
+import { heightSpec } from "@/features/design/annex/moduleHeight";
+import type { ModuleConfig } from "@/features/design/store";
+import { roNum } from "../conformity";
+import { MODULE_EXT_M } from "../projectData";
+import { buildUp, entranceSteps, gridBox, paper, sectionCut, WALL_M, type BuildUp } from "./geometry";
+import { bandLinesRo, FLOOR_BANDS, INSULATION_LINE_RO, ROOF_FALL_PCT, roofBandsFit, wallBandsFit } from "./layers";
+import { LayeredRect, SlopedBands } from "./layerKit";
+import { moduleOpenings } from "./planFloor";
+import type { SheetProps } from "./planSheets";
+import { AREA, Caption, DimV, FS, Ground, Level, levelRo, LW } from "./svgKit";
+import { SupportsSide } from "./supportsSide";
+
+/** Solid parts of a wall cut at `u` (m along the wall): [from, to] above the floor, m. */
+function wallSolid(m: ModuleConfig | undefined, side: "north" | "south", cutLocal: number, bu: BuildUp, head: { door: number; window: number }) {
+  const op = m && moduleOpenings(m).find((o) => o.side === side && cutLocal > o.a && cutLocal < o.a + o.w);
+  if (!op) return { parts: [[0, bu.clear]] as [number, number][], op: undefined };
+  if (op.kind === "door") return { parts: [[head.door, bu.clear]] as [number, number][], op };
+  const sill = Math.max(0.6, head.window - 1.0);
+  return { parts: [[0, sill], [head.window, bu.clear]] as [number, number][], op: { ...op, sill } };
+}
+
+function Legend({ x, y, title, lines }: { x: number; y: number; title: string; lines: string[] }) {
+  return (
+    <g>
+      <text x={x} y={y} fontSize={FS.small} fontWeight="bold">{title}</text>
+      {lines.map((l, i) => <text key={i} x={x} y={y + 3.2 * (i + 1)} fontSize={FS.small}>{l}</text>)}
+    </g>
+  );
+}
+
+function Leader({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
+  return (
+    <g>
+      <circle cx={x1} cy={y1} r={0.45} fill="#000" />
+      <polyline points={`${x1},${y1} ${x2 - 3},${y2} ${x2},${y2}`} fill="none" stroke="#000" strokeWidth={LW.thin} />
+    </g>
+  );
+}
+
+export function SectionSheet({ modules, project, denom }: SheetProps) {
+  const p = (m: number) => paper(m, denom);
+  const bu = buildUp(project);
+  const b = gridBox(modules);
+  const cut = sectionCut(modules);
+  const colMods = modules.filter((m) => m.col - b.minCol === cut.col).sort((a, c) => c.row - a.row); // south first
+  const n = b.maxRow - b.minRow + 1;
+  const L = n * MODULE_EXT_M;
+  const W = p(L);
+  const x0 = AREA.cx - 40 - W / 2;
+  const yG = AREA.cy + p(bu.total) / 2 + 4;
+  const yFloorBot = yG - p(bu.groundGap);
+  const yFloorTop = yFloorBot - p(bu.floor);
+  const yCeil = yFloorTop - p(bu.clear);
+  const t = p(WALL_M);
+  const cutLocal = cut.x - cut.col * MODULE_EXT_M;
+  const hs = heightSpec(project.heightVariant);
+  const head = { door: hs.doorM, window: hs.windowTopM };
+  const south = colMods.find((m) => m.row === b.maxRow);
+  const north = colMods.find((m) => m.row === b.minRow);
+  const sw = wallSolid(south, "south", cutLocal, bu, head);
+  const nw = wallSolid(north, "north", MODULE_EXT_M - cutLocal, bu, head);
+  // Roof: 0,20 m at the high (south) edge; the fall comes out of the joist zone (firrings).
+  const roof = roofBandsFit(bu.roof);
+  const fall = Math.min((ROOF_FALL_PCT / 100) * L, roof[0].m * 0.5);
+  const pct = roNum((fall / L) * 100, 1);
+  const rb = roof.map((x) => ({ t: p(x.m), b: x }));
+  const yTopL = yCeil - p(bu.roof);
+  const yTopR = yTopL + p(fall);
+  const steps = entranceSteps(bu);
+  const doorSouth = sw.op?.kind === "door";
+  const walls = wallBandsFit();
+  const gx = x0 + W + p(0.08); // gutter centre
+  const gr = p(0.0625);
+  const arc = Array.from({ length: 9 }, (_, i) => {
+    const a = Math.PI * (i / 8);
+    return `${(gx + gr * Math.cos(a)).toFixed(2)},${(yTopR + p(0.02) + gr * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+  const below = project.foundation === "screw-piles" ? p(1.2) : 2;
+  const lx = Math.min(300, x0 + W + 38);
+  return (
+    <g>
+      <Ground x1={x0 - 25} x2={x0 + W + 20} y={yG} />
+      <SupportsSide x={x0} yG={yG} n={n} bu={bu} denom={denom} f={project.foundation} />
+      {/* Floor cassette, full footprint (bands bottom → top). */}
+      <LayeredRect x={x0} y={yFloorTop} w={W} h={yFloorBot - yFloorTop} bands={[...FLOOR_BANDS].reverse()} outside="bottom" />
+      {/* South wall (left), north wall (right): sandwich bands, cut at the door / window. */}
+      {sw.parts.map(([a, c], i) => (
+        <LayeredRect key={`s${i}`} x={x0} y={yFloorTop - p(c)} w={t} h={p(c - a)} bands={walls} outside="left" />
+      ))}
+      {nw.parts.map(([a, c], i) => (
+        <LayeredRect key={`n${i}`} x={x0 + W - t} y={yFloorTop - p(c)} w={t} h={p(c - a)} bands={walls} outside="right" />
+      ))}
+      {doorSouth && (
+        <g>
+          <rect x={x0 + p(0.12)} y={yFloorTop - p(head.door)} width={p(0.06)} height={p(head.door)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+          <rect x={x0 + p(0.1)} y={yFloorTop - p(0.02)} width={p(0.12)} height={p(0.02)} fill="#888" stroke="#000" strokeWidth={LW.thin} />
+          <rect x={x0 - p(0.02)} y={yFloorTop - p(head.door) - p(0.06)} width={p(0.02)} height={p(0.06)} fill="#E3C9A1" stroke="#000" strokeWidth={LW.thin} />
+          {steps.treads.map((lv, i) => (
+            <rect key={i} x={x0 - p((i + 1) * steps.depth)} y={yFloorTop - p(lv)} width={p(steps.depth)} height={yG - (yFloorTop - p(lv))} fill="#F1E3CB" stroke="#000" strokeWidth={LW.mid} />
+          ))}
+          {steps.treads.map((lv, i) => <Level key={`l${i}`} x={x0 - p((i + 0.5) * steps.depth)} y={yFloorTop - p(lv)} value={lv} />)}
+        </g>
+      )}
+      {nw.op?.kind === "window" && (
+        <rect x={x0 + W - p(0.17)} y={yFloorTop - p(head.window)} width={p(0.06)} height={p(head.window - ("sill" in nw.op ? nw.op.sill : 0))} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+      )}
+      {/* Roof laid to falls, high at the south. */}
+      <SlopedBands x0={x0} x1={x0 + W} yBottom={yCeil} bands={rb} firstLeft={rb[0].t} firstRight={rb[0].t - p(fall)} />
+      <polygon points={`${x0},${yCeil} ${x0 + W},${yCeil} ${x0 + W},${yTopR} ${x0},${yTopL}`} fill="none" stroke="#000" strokeWidth={LW.cut} />
+      <polyline points={`${x0 - p(0.03)},${yTopL + p(0.06)} ${x0 - p(0.03)},${yTopL - 0.2} ${x0 + p(0.1)},${yTopL - 0.2}`} fill="none" stroke="#000" strokeWidth={LW.mid} />
+      {/* Gutter + downpipe on the north edge (A5). */}
+      <polyline points={arc} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+      <line x1={x0 + W} y1={yTopR} x2={gx + gr} y2={yTopR + p(0.02)} stroke="#000" strokeWidth={LW.mid} />
+      <rect x={gx - p(0.04)} y={yTopR + p(0.02) + gr} width={p(0.08)} height={yG - p(0.12) - (yTopR + p(0.02) + gr)} fill="#fff" stroke="#000" strokeWidth={LW.thin} />
+      <polyline points={`${gx - p(0.04)},${yG - p(0.12)} ${gx + p(0.1)},${yG - p(0.02)} ${gx + p(0.2)},${yG - p(0.02)}`} fill="none" stroke="#000" strokeWidth={LW.mid} />
+      <rect x={gx} y={yG - p(0.02)} width={p(0.4)} height={p(0.02)} fill="#bbb" stroke="#000" strokeWidth={LW.thin} />
+      {/* Fall arrow on the roof. */}
+      <line x1={x0 + W * 0.3} y1={yTopL - 4} x2={x0 + W * 0.7} y2={yTopL - 4 + (yTopR - yTopL) * 0.4} stroke="#000" strokeWidth={LW.mid} />
+      <polygon points={`${x0 + W * 0.7 + 1.5},${yTopL - 4 + (yTopR - yTopL) * 0.4} ${x0 + W * 0.7 - 1},${yTopL - 5.2} ${x0 + W * 0.7 - 1},${yTopL - 2.8}`} fill="#000" />
+      <text x={x0 + W * 0.3} y={yTopL - 6} fontSize={FS.small}>{`pantă ${pct} % spre jgheab (nord)`}</text>
+      {/* Dimensions and levels. */}
+      <DimV x={x0 - 24} y1={yTopL} y2={yCeil} cm={bu.roof * 100} />
+      <DimV x={x0 - 24} y1={yCeil} y2={yFloorTop} cm={bu.clear * 100} />
+      <DimV x={x0 - 24} y1={yFloorTop} y2={yFloorBot} cm={bu.floor * 100} />
+      <DimV x={x0 - 24} y1={yFloorBot} y2={yG} cm={bu.groundGap * 100} />
+      <DimV x={x0 - 36} y1={yTopL} y2={yG} cm={bu.total * 100} />
+      <Level x={x0 + p(0.4)} y={yTopL} value={bu.topLevel} />
+      <Level x={gx + 6} y={yTopR} value={Math.round((bu.topLevel - fall) * 100) / 100} />
+      <Level x={x0 + W - t - p(0.5)} y={yCeil} value={bu.clear} />
+      <Level x={x0 + W - t - p(0.5)} y={yFloorTop} value={0} />
+      <Level x={gx + 6} y={yG} value={bu.groundLevel} />
+      <text x={x0 + W / 2} y={yG + below + 5} fontSize={FS.small} textAnchor="middle">{"Sud ←   → Nord"}</text>
+      <Caption x={x0 + W / 2} y={yG + below + 14} title="SECȚIUNE A-A" scale={`1:${denom}`} />
+      {/* Layer legends with leaders (A4). */}
+      <Leader x1={x0 + W * 0.55} y1={yCeil - p(0.08)} x2={lx - 2} y2={AREA.y + 24} />
+      <Legend x={lx} y={AREA.y + 24} title="ACOPERIȘ (de sus în jos)" lines={bandLinesRo([...roof].reverse())} />
+      <Leader x1={x0 + W - t / 2} y1={yCeil + p(0.6)} x2={lx - 2} y2={AREA.y + 50} />
+      <Legend x={lx} y={AREA.y + 50} title="PERETE 25 cm, sandviș (din exterior)" lines={bandLinesRo(walls)} />
+      <Leader x1={x0 + W * 0.55} y1={yFloorTop + p(0.12)} x2={lx - 2} y2={AREA.y + 82} />
+      <Legend x={lx} y={AREA.y + 82} title="PARDOSEALĂ 25 cm (de sus în jos)" lines={bandLinesRo(FLOOR_BANDS)} />
+      <text x={AREA.x + 2} y={AREA.y + 180} fontSize={FS.small} fontWeight="bold">
+        {`Înălțimea maximă de la teren: ${roNum(bu.total)} m (latura de sud) · înălțime liberă: ${roNum(bu.clear)} m · ±0,00 = pardoseala finită`}
+      </text>
+      <text x={AREA.x + 2} y={AREA.y + 184} fontSize={FS.small}>{`${INSULATION_LINE_RO}.`}</text>
+      <text x={AREA.x + 2} y={AREA.y + 188} fontSize={FS.small}>
+        {`Treaptă de intrare ${levelRo(steps.treads[0] ?? 0)} (teren ${levelRo(bu.groundLevel)}); jgheab Ø125 + burlan Ø80, descărcare pe teren propriu.`}
+      </text>
+      <text x={AREA.x + 2} y={AREA.y + 192} fontSize={FS.small}>Cote în cm. Straturile sunt orientative (R10, documentația furnizorilor), de confirmat de inginer.</text>
+    </g>
+  );
+}

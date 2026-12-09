@@ -20,6 +20,11 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
   // ── Written parts, P1/P2 (and kept as a core for P3/P4) ──
   { id: "borderou", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Borderou (lista pieselor)", en: "Document list (borderou)", nl: "Stukkenlijst (borderou)" } },
+  // 5.27 (architect feedback A10, A11): presentation pages right after the borderou.
+  { id: "images", kind: "written", levels: P12, signer: "none", status: "ready",
+    title: { ro: "Imagini (axonometrii, randare)", en: "Images (axonometric views, render)", nl: "Beelden (axonometrieën, render)" } },
+  { id: "cost-estimate", kind: "written", levels: P12, signer: "none", status: "ready",
+    title: { ro: "Cost estimativ (orientativ)", en: "Estimated cost (indicative)", nl: "Kostenraming (indicatief)" } },
   { id: "memoriu-p2", kind: "written", levels: P12, signer: "none", status: "ready",
     title: { ro: "Memoriu tehnic simplificat", en: "Simplified technical report", nl: "Vereenvoudigde technische nota" } },
   { id: "fisa-art299", kind: "written", levels: P12, signer: "client", status: "ready",

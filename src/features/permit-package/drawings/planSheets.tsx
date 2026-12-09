@@ -1,23 +1,19 @@
 /**
- * A-01 plan (reuses the app's CombinedFloorPlanDrawing at true scale),
- * A-02 foundation plan (3 variants), A-05 roof plan. DOM SVG in A3 paper mm
+ * A-01 plan (5.27: own drawing, planFloor.tsx), A-02 foundation plan (3 variants), A-05 roof plan. DOM SVG in A3 paper mm
  * (420 × 297); the title block is added by the PDF page on top.
  */
-import CombinedFloorPlanDrawing from "@/features/design/components/technical/drawings/CombinedFloorPlanDrawing";
 import type { ModuleConfig } from "@/features/design/store";
-import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { roNum } from "../conformity";
-import { lowHeightWarningRo } from "../lowHeight";
 import { MODULE_EXT_M } from "../projectData";
 import type { ProjectData } from "../types";
-import { gridBox, paper, supports } from "./geometry";
-import { planTranslateRo } from "./roLabels";
-import { Caption, DimH, DimV, FS, Hatch, LW, Note, TranslateScope } from "./svgKit";
+import { downpipeCount, gridBox, paper, supports } from "./geometry";
+import { bandLinesRo, INSULATION_RO, ROOF_FALL_PCT, ROOF_FORM_RO, roofBandsFit } from "./layers";
+import { FloorPlanSheet } from "./planFloor";
+import { AREA, Caption, DimH, DimV, FS, Hatch, LW, Note } from "./svgKit";
 
 export interface SheetProps { modules: ModuleConfig[]; project: ProjectData; denom: number }
 
-/** Free drawing area on the A3 sheet (left of / above the title block). */
-export const AREA = { x: 25, y: 18, w: 380, h: 200, cx: 215, cy: 112 };
+export { AREA };
 
 function footprint(modules: ModuleConfig[], denom: number) {
   const b = gridBox(modules);
@@ -36,39 +32,9 @@ function Notes({ x, y, lines }: { x: number; y: number; lines: string[] }) {
   );
 }
 
-/** Break a long note at " — " so it fits the left column of the sheet. */
-const splitNote = (t: string) => t.split(" — ").map((p, i, a) => (i < a.length - 1 ? `${p} —` : p));
-
-/** A-01: the app's combined plan, scaled so 1 m = 1000/denom mm on paper. */
-export function PlanSheet({ modules, project, denom }: SheetProps) {
-  const b = gridBox(modules);
-  const totalW = (b.maxCol - b.minCol + 1) * 3000;
-  const totalH = (b.maxRow - b.minRow + 1) * 3000;
-  // Same fit as CombinedFloorPlanDrawing (px per real mm, origin in its 800 × 900 box).
-  const S = Math.min(680 / totalW, 600 / totalH);
-  const cx = (800 - totalW * S) / 2 + (totalW * S) / 2;
-  const cy = 95 + (600 - totalH * S) / 2 + (totalH * S) / 2;
-  const k = 1 / denom / S;
-  const tx = AREA.cx - 20 - k * cx;
-  const ty = AREA.cy - k * cy;
-  return (
-    <g>
-      <g transform={`translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${k.toFixed(5)})`}>
-        <TranslateScope translate={planTranslateRo}>
-          <CombinedFloorPlanDrawing modules={modules} />
-        </TranslateScope>
-      </g>
-      <Caption x={AREA.cx - 20} y={AREA.cy + paper(totalH / 1000, denom) / 2 + 24} title="PLAN PARTER" scale={`1:${denom}`} />
-      <Notes x={AREA.x + 2} y={AREA.y + 150} lines={[
-        "Suprafețe",
-        `Suprafață construită: ${roNum(project.builtAreaM2)} m²`,
-        `Suprafață utilă: ${roNum(project.usableAreaM2)} m²`,
-        `Funcțiune: ${project.useRo}`,
-        "Cote în cm; mobilierul este orientativ.",
-        ...(lowHeightWarningRo(project) ? ["", ...splitNote(lowHeightWarningRo(project)!)] : []),
-      ]} />
-    </g>
-  );
+/** A-01: 5.27 own plan (walls by layers, dimensions, step) — planFloor.tsx. */
+export function PlanSheet(props: SheetProps) {
+  return <FloorPlanSheet {...props} />;
 }
 
 const FOUNDATION_NOTES: Record<ProjectData["foundation"], string[]> = {
@@ -144,31 +110,49 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
   );
 }
 
-/** A-05 / A-06: flat roof, 2 % slope to a gutter on the north edge. */
+/** A-06: flat roof, 1,5–2 % fall to a gutter on the north edge, 1–2 downpipes (A2, A5). */
 export function RoofSheet({ modules, project, denom }: SheetProps) {
   const { W, H, ox, oy } = footprint(modules, denom);
-  const t = paper(0.1, denom);
-  const midX = ox + W / 2;
+  const p = (m: number) => paper(m, denom);
+  const t = p(0.05);
+  const g = p(0.125);
+  const pipes = downpipeCount(modules);
+  const pipeX = pipes === 2 ? [ox + p(0.15), ox + W - p(0.15)] : [ox + p(0.15)];
+  const arrows = Math.max(1, Math.round(W / p(1.5)));
   return (
     <g>
-      <rect x={ox} y={oy} width={W} height={H} fill="none" stroke="#000" strokeWidth={LW.heavy} />
+      <rect x={ox} y={oy} width={W} height={H} fill="#F4F4F4" stroke="#000" strokeWidth={LW.heavy} />
       <rect x={ox + t} y={oy + t} width={W - 2 * t} height={H - 2 * t} fill="none" stroke="#000" strokeWidth={LW.thin} />
-      <line x1={midX} y1={oy + H - 8} x2={midX} y2={oy + 10} stroke="#000" strokeWidth={LW.mid} />
-      <polygon points={`${midX},${oy + 7} ${midX - 1.5},${oy + 11} ${midX + 1.5},${oy + 11}`} fill="#000" />
-      <text x={midX + 2} y={oy + H / 2} fontSize={FS.normal}>pantă 2 %</text>
-      <rect x={ox} y={oy - paper(0.12, denom)} width={W} height={paper(0.12, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} />
-      <circle cx={ox + paper(0.2, denom)} cy={oy - paper(0.06, denom)} r={paper(0.05, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} />
-      <Note x={ox + W * 0.7} y={oy - paper(0.06, denom)} tx={ox + W + 10} ty={oy - 8} text="jgheab + burlan Ø80 mm" />
-      <Note x={ox + W * 0.75} y={oy + H * 0.6} tx={ox + W + 10} ty={oy + H * 0.6} text={MVP_BUILDUP_RO.roof} />
-      <Note x={ox + W - t / 2} y={oy + H * 0.3} tx={ox + W + 10} ty={oy + H * 0.3} text="atic / bordură din lemn, șorț de tablă" />
+      {Array.from({ length: arrows }, (_, i) => {
+        const x = ox + (W * (i + 0.5)) / arrows;
+        return (
+          <g key={i}>
+            <line x1={x} y1={oy + H - 8} x2={x} y2={oy + 10} stroke="#000" strokeWidth={LW.mid} />
+            <polygon points={`${x},${oy + 7} ${x - 1.5},${oy + 11} ${x + 1.5},${oy + 11}`} fill="#000" />
+          </g>
+        );
+      })}
+      <text x={ox + W / (2 * arrows) + 2} y={oy + H / 2} fontSize={FS.normal}>{`pantă 1,5–${ROOF_FALL_PCT} %`}</text>
+      <text x={ox + W / (2 * arrows) + 2} y={oy + H / 2 + 3.5} fontSize={FS.small}>spre jgheab (nord)</text>
+      <rect x={ox - p(0.05)} y={oy - g} width={W + p(0.1)} height={g} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+      <line x1={ox - p(0.05)} y1={oy - g / 2} x2={ox + W + p(0.05)} y2={oy - g / 2} stroke="#000" strokeWidth={LW.thin} strokeDasharray="1 0.8" />
+      {pipeX.map((x, i) => <circle key={i} cx={x} cy={oy - g / 2} r={p(0.04)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />)}
+      <Note x={ox + W * 0.6} y={oy - g / 2} tx={ox + W + 12} ty={oy - 10} text="jgheab semirotund Ø125 mm, tablă zincată vopsită" />
+      <Note x={pipeX[0]} y={oy - g / 2} tx={ox - 12} ty={oy - 12} text={`burlan Ø80 mm (${pipes} buc.), descărcare pe teren propriu`} />
+      <Note x={ox + W - t / 2} y={oy + H * 0.3} tx={ox + W + 12} ty={oy + H * 0.3} text="bordură din lemn, șorț de tablă" />
       <DimH x1={ox} x2={ox + W} y={oy + H + 8} cm={(W * denom) / 10} />
       <DimV x={ox - 8} y1={oy} y2={oy + H} cm={(H * denom) / 10} />
       <Caption x={AREA.cx} y={oy + H + 24} title="PLAN ACOPERIȘ" scale={`1:${denom}`} />
-      <Notes x={AREA.x + 2} y={AREA.y + 170} lines={[
-        "Acoperiș plat (terasă necirculabilă)",
-        `Înălțimea maximă a construcției de la teren: ${roNum(project.totalHeightM)} m.`,
-        "Apele pluviale se descarcă pe teren propriu, la cel puțin 1 m de limita vecină.",
-        "Cote în cm.",
+      <Notes x={300} y={AREA.y + 40} lines={[
+        "Acoperiș, de sus în jos",
+        ...bandLinesRo([...roofBandsFit()].reverse()),
+        `Termoizolație acoperiș: ${INSULATION_RO.roof} (orientativ, R10).`,
+      ]} />
+      <Notes x={AREA.x + 2} y={AREA.y + 166} lines={[
+        ROOF_FORM_RO.charAt(0).toUpperCase() + ROOF_FORM_RO.slice(1),
+        `Înălțimea maximă a construcției de la teren: ${roNum(project.totalHeightM)} m (la marginea de sud, cea mai înaltă).`,
+        `Apele pluviale: jgheab pe latura de nord + ${pipes === 2 ? "două burlane" : "un burlan"}, descărcate pe terenul propriu,`,
+        "la cel puțin 1 m de limita vecină (Codul civil art. 611). Cote în cm.",
       ]} />
     </g>
   );

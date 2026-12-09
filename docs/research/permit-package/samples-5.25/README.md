@@ -18,7 +18,7 @@ Surse: `docs/MCA-DOC-PACHETE-CONTINUT-P0-P4-2026-12-08.md`, `docs/MCA-DOC-NIVELU
 
 | Stare | Piese |
 |---|---|
-| există | Borderou (lista pieselor) · Memoriu tehnic simplificat · Fișa de conformitate art. 299 · Listă de materiale și declarații de performanță · Instrucțiuni de montaj · Instrucțiuni de exploatare și întreținere · Model proces-verbal de recepție la terminarea lucrărilor · Cartea tehnică a construcției · Ghid: înscrierea în Registrul Național al Construcțiilor · Plan parter · Plan fundare · Secțiune transversală · Fațade · Plan acoperiș · planșele A-01 … A-06 |
+| există | Borderou (lista pieselor) · Imagini (axonometrii, randare) · Cost estimativ (orientativ) · Memoriu tehnic simplificat · Fișa de conformitate art. 299 · Listă de materiale și declarații de performanță · Instrucțiuni de montaj · Instrucțiuni de exploatare și întreținere · Model proces-verbal de recepție la terminarea lucrărilor · Cartea tehnică a construcției · Ghid: înscrierea în Registrul Național al Construcțiilor · Plan parter · Plan fundare · Secțiune transversală · Fațade · Plan acoperiș · planșele A-01 … A-06 |
 | de construit | Plan de situație · Detalii de execuție · Schemă electrică |
 
 ### P0 — Concept

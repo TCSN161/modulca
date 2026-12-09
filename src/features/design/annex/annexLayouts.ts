@@ -219,6 +219,25 @@ const LOT1_LAYOUTS: RoomLayouts[] = [
           { id: "sofa", label: "Guest Sofa", x: 1.9, z: 0.25, width: 0.85, depth: 1.6, height: 0.8, color: "#7A8088", facing: "west" },
         ],
       },
+      {
+        // 5.27 (architect feedback A8): door at the south-west corner, so a 160 × 80
+        // desk fits on the north wall; a low sideboard (≤ 90 cm, GEN-07 next to the
+        // east window) beside the door. Also keeps the centred DOOR_ZONE free (the
+        // app 3D still centres the door).
+        id: "desk-wide",
+        label: "Large Desk, Corner Door",
+        description: "160 cm desk on the north wall, door moved to the corner, low sideboard by the door",
+        tier: "free",
+        name: { ro: "Birou mare, ușa la colț", en: "Large desk, corner door", nl: "Groot bureau, deur in de hoek" },
+        about: { ro: "Birou de 160 cm pe peretele de nord, ușa mutată spre colț, bufet jos lângă ușă", en: "160 cm desk on the north wall, door moved to the corner, low sideboard by the door", nl: "Bureau van 160 cm tegen de noordwand, deur naar de hoek verplaatst, laag dressoir bij de deur" },
+        doorOffsetM: -0.7,
+        furniture: [
+          { id: "desk", label: "Office Desk", x: 0.25, z: 0.25, width: 1.6, depth: 0.8, height: 0.74, color: "#C8A165" },
+          { id: "drawers", label: "Drawer Unit", x: 2.0, z: 0.25, width: 0.42, depth: 0.55, height: 0.57, color: "#F0EDE5" },
+          { id: "chair", label: "Office Chair", x: 0.725, z: 1.08, width: 0.65, depth: 0.65, height: 1.0, color: "#333333", facing: "north" },
+          { id: "sideboard", label: "Sideboard", x: 1.95, z: 2.35, width: 0.7, depth: 0.4, height: 0.85, color: "#F0EDE5", facing: "north" },
+        ],
+      },
     ],
   },
 ];
