@@ -114,6 +114,7 @@ def box(name, coll, x0, y0, z0, x1, y1, z1, kind, section=None):
 PANEL_VERTICALS = [(0.20, 0.25), (0.65, 0.75), (1.25, 1.35), (1.85, 1.95), (2.35, 2.40)]
 PANEL_STUD_D = 0.05        # (?) depth of the panel verticals, against the frame
 PANEL_BATTEN_T = 0.025     # panel battens, outermost (finishes fixed on them)
+PANEL_INNER_D = 0.025      # interior panel: one 2.5 cm plane (+ finish 2.5) = 5 cm
 BATTEN_PITCH = 0.35        # axis to axis (0.05 batten + 0.30 clear)
 BATTEN_TOP = 0.20          # top of the first batten under the top of the wall
 
@@ -144,17 +145,32 @@ def wall_frame(coll, side, z0, H):
     ], z0, "Cadre", "100x50")
 
     n = int((H - BATTEN_TOP - 0.10) // BATTEN_PITCH) + 1
-    for face, d_st, d_bt in (("ext", (-PANEL_STUD_D, 0), (-PANEL_STUD_D - PANEL_BATTEN_T, -PANEL_STUD_D)),
-                             ("int", (FRAME_D, FRAME_D + PANEL_STUD_D), (FRAME_D + PANEL_STUD_D, FRAME_D + PANEL_STUD_D + PANEL_BATTEN_T))):
-        panel = collection(f"{coll.name}_Panou_{face}", coll)
-        panel["mca_removable"] = True
-        st = [(f"Panou_{face}_montant_{i+1}", u0, d_st[0], 0, u1, d_st[1], H) for i, (u0, u1) in enumerate(PANEL_VERTICALS)]
-        _place(panel, side, st, z0, "Montanti", None)
-        bt = []
-        for i in range(n):
-            top = H - BATTEN_TOP - i * BATTEN_PITCH
-            bt.append((f"Panou_{face}_sipca_{i+1}", PANEL_VERTICALS[0][0], d_bt[0], top - BATTEN_W, PANEL_VERTICALS[-1][1], d_bt[1], top))
-        _place(panel, side, bt, z0, "Sipci", "50x25")
+    tops = [H - BATTEN_TOP - i * BATTEN_PITCH for i in range(n)]
+
+    # Exterior panel (7.5 cm): verticals 5 deep against the frame, battens 2.5 on
+    # them; cladding (~2.5) fills the 10 cm outside the frame -> exterior 3.00.
+    ext = collection(f"{coll.name}_Panou_ext", coll)
+    ext["mca_removable"] = True
+    _place(ext, side, [(f"Panou_ext_montant_{i+1}", u0, -PANEL_STUD_D, 0, u1, 0, H)
+                       for i, (u0, u1) in enumerate(PANEL_VERTICALS)], z0, "Montanti", None)
+    d0 = -PANEL_STUD_D - PANEL_BATTEN_T
+    _place(ext, side, [(f"Panou_ext_sipca_{i+1}", PANEL_VERTICALS[0][0], d0, t - BATTEN_W, PANEL_VERTICALS[-1][1], -PANEL_STUD_D, t)
+                       for i, t in enumerate(tops)], z0, "Sipci", "50x25")
+
+    # Interior panel (Costin, 9 Dec: thin, so the interior stays 2.50 m): same
+    # grid, one plane 2.5 deep (verticals laid flat, battens between them);
+    # the finish board (gypsum-fibre 12.5 + reserve) goes straight on it = 5 cm.
+    inn = collection(f"{coll.name}_Panou_int", coll)
+    inn["mca_removable"] = True
+    d0, d1 = FRAME_D, FRAME_D + PANEL_INNER_D
+    _place(inn, side, [(f"Panou_int_montant_{i+1}", u0, d0, 0, u1, d1, H)
+                       for i, (u0, u1) in enumerate(PANEL_VERTICALS)], z0, "Montanti", None)
+    segs = []
+    for i, t in enumerate(tops):
+        for j in range(len(PANEL_VERTICALS) - 1):
+            a, b = PANEL_VERTICALS[j][1], PANEL_VERTICALS[j + 1][0]
+            segs.append((f"Panou_int_sipca_{i+1}_{j+1}", a, d0, t - BATTEN_W, b, d1, t))
+    _place(inn, side, segs, z0, "Sipci", "50x25")
 
 
 # ---- one module ----------------------------------------------------------------
