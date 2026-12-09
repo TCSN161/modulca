@@ -40,12 +40,17 @@ export function isMissingTable(err: { code?: string } | null | undefined): boole
   return !!err && ["42P01", "42703", "PGRST204", "PGRST205"].includes(err.code ?? "");
 }
 
-export async function countPaidOrders(sb: Sb, level = "P2"): Promise<number> {
+/**
+ * Paid orders that count toward the launch places. Only orders of the same
+ * Stripe mode count: TEST payments never use up the launch price of live sales.
+ */
+export async function countPaidOrders(sb: Sb, livemode: boolean, level = "P2"): Promise<number> {
   const { count, error } = await sb
     .from("package_orders")
     .select("id", { count: "exact", head: true })
     .eq("level", level)
-    .eq("status", "paid");
+    .eq("status", "paid")
+    .eq("livemode", livemode);
   if (error) throw error;
   return count ?? 0;
 }
