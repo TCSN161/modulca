@@ -18,6 +18,7 @@ import DesignHeader from "../shared/DesignHeader";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import FeatureGate from "@/shared/components/FeatureGate";
+import P2PackageEntry from "@/features/permit-package/components/P2PackageEntry";
 
 type ContactMode = null | "quote" | "consultation";
 
@@ -329,6 +330,7 @@ export default function FinalizePage() {
           {/* Next steps */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
             <h2 className="text-lg font-semibold text-brand-teal-800 mb-4">What&apos;s Next?</h2>
+            <div className="mb-4 empty:hidden"><P2PackageEntry /></div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <FeatureGate requires="pdfPresentation" fallback={
                 <div className="text-center p-4 rounded-lg bg-gray-50 border border-dashed border-gray-200">

@@ -10,7 +10,7 @@
 import {
   effectiveTierOf, hasLiveSubscription, isCompAccount, normalizeAccountTier, TIER_RANK, type BillingProfile,
 } from "@/app/api/stripe/billing";
-import { CURRENCY, LAUNCH_BUYERS, P2_PRICES_EUR, PREMIUM_DISCOUNT, type AnnexGroup } from "./config";
+import { CURRENCY, LAUNCH_BUYERS, p2Prices, PREMIUM_DISCOUNT, type AnnexGroup } from "./config";
 
 export type { AnnexGroup };
 
@@ -80,8 +80,11 @@ export interface P2Quote {
   amountCents: number;
 }
 
-export function quoteP2(o: { group: AnnexGroup; paidOrders: number; premium: boolean }): P2Quote {
-  const price = P2_PRICES_EUR[o.group];
+export function quoteP2(
+  o: { group: AnnexGroup; paidOrders: number; premium: boolean },
+  env: Record<string, string | undefined> = process.env,
+): P2Quote {
+  const price = p2Prices(env)[o.group];
   const paid = Math.max(0, Math.floor(o.paidOrders));
   const launch = paid < LAUNCH_BUYERS;
   const base = (launch ? price.launch : price.full) * 100;

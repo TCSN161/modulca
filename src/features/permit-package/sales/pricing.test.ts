@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPackageSalesEnabled, isStripeKeyAllowed, LAUNCH_BUYERS, P2_PRICES_EUR } from "./config";
+import { isPackageSalesEnabled, isStripeKeyAllowed, LAUNCH_BUYERS, P2_PRICES_EUR, p2Prices, parseP2PriceOverride } from "./config";
 import { annexGroup, isPremiumSubscriber, moduleGroup, quoteP2 } from "./pricing";
 
 const NOW = new Date("2026-12-09T12:00:00Z");
@@ -44,6 +44,30 @@ describe("P2 quote", () => {
 
   it("keeps the approved numbers", () => {
     expect(P2_PRICES_EUR).toEqual({ A: { full: 149, launch: 99 }, B: { full: 199, launch: 139 }, C: { full: 249, launch: 169 } });
+  });
+});
+
+describe("P2 price override (env)", () => {
+  const promo = JSON.stringify({ A: { full: 129, launch: 79 }, B: { full: 199, launch: 139 }, C: { full: 249, launch: 169 } });
+
+  it("uses a complete, valid override", () => {
+    expect(p2Prices({ P2_PRICES_EUR_OVERRIDE: promo }).A).toEqual({ full: 129, launch: 79 });
+    expect(quoteP2({ group: "A", paidOrders: 0, premium: false }, { P2_PRICES_EUR_OVERRIDE: promo }).amountCents).toBe(7900);
+  });
+
+  it("falls back to the approved prices when missing or invalid", () => {
+    expect(p2Prices({})).toEqual(P2_PRICES_EUR);
+    for (const bad of [
+      "not json",
+      "{}",
+      JSON.stringify({ A: { full: 129, launch: 79 } }),
+      JSON.stringify({ A: { full: 99, launch: 129 }, B: { full: 199, launch: 139 }, C: { full: 249, launch: 169 } }),
+      JSON.stringify({ A: { full: 0, launch: 0 }, B: { full: 199, launch: 139 }, C: { full: 249, launch: 169 } }),
+      JSON.stringify({ A: { full: 149.5, launch: 99 }, B: { full: 199, launch: 139 }, C: { full: 249, launch: 169 } }),
+    ]) {
+      expect(parseP2PriceOverride(bad)).toBeNull();
+      expect(p2Prices({ P2_PRICES_EUR_OVERRIDE: bad })).toEqual(P2_PRICES_EUR);
+    }
   });
 });
 
