@@ -8,6 +8,7 @@
  * marked "de completat de beneficiar". DOM SVG in A3 paper mm.
  */
 import { ANNEX_MAX_M2, roNum } from "../conformity";
+import { ANNEX_NOTIFICATION_MAX_M2 } from "@/features/design/permits/route";
 import type { PackageInputs } from "../types";
 import {
   DOWNPIPE_MIN_M, MIN_BOUNDARY_M, SOAKAWAY_MIN_M, polygonArea, rayToBoundary, rectGap, siteChecks, siteLayoutFor,
@@ -79,7 +80,12 @@ function Table({ x, y, rows, w = 113 }: { x: number; y: number; rows: [string, s
 
 const OK = (ok: boolean | null) => (ok === null ? "de verificat" : ok ? "respectat" : "NU respectă");
 
-export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
+/** 5.31: `mode="existing"` (P3 U-02) draws the plot and the existing buildings only; P3 tables use the art. 294 limit (50 m²) and POT / CUT. */
+export function SitePlanSheet({ inp, mode = "proposed" }: { inp: PackageInputs; mode?: "existing" | "proposed" }) {
+  const existing = mode === "existing";
+  const p3 = inp.level === "P3" || inp.level === "P4";
+  const limitM2 = p3 ? ANNEX_NOTIFICATION_MAX_M2 : ANNEX_MAX_M2;
+  const art = p3 ? "art. 294" : "art. 299";
   const l = siteLayoutFor(inp);
   const c = siteChecks(l);
   const denom = sitePlanScale(l);
@@ -92,7 +98,7 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
   const poly = (pts: Pt[]) => pts.map((p) => P(p).map((v) => v.toFixed(2)).join(",")).join(" ");
   const a = l.annex, A = R(a);
   const sch = l.schematic;
-  const anySchematic = sch.plot || sch.annex || sch.house;
+  const anySchematic = sch.plot || (sch.annex && mode !== "existing") || sch.house;
 
   // Distances annex → limit along the 4 axes (from the middle of each annex side).
   const rays: { from: Pt; dir: Pt }[] = [
@@ -181,11 +187,11 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
       })()}
 
       {/* Sunk module: gravel dish, drain outlet, soakaway. */}
-      {l.dish && (() => {
+      {!existing && l.dish && (() => {
         const d = R(l.dish);
         return <rect x={d.x} y={d.y} width={d.w} height={d.h} fill="#F4EEDC" stroke="#000" strokeWidth={LW.mid} strokeDasharray="2 0.8" />;
       })()}
-      {l.soakaway && (() => {
+      {!existing && l.soakaway && (() => {
         const [sx, sy] = P(l.soakaway);
         const ac: Pt = P([a.x + a.w / 2, a.y + a.d / 2]);
         const g = rectGap(a, { x: l.soakaway[0], y: l.soakaway[1], w: 0, d: 0 });
@@ -200,7 +206,8 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
         );
       })()}
 
-      {/* Proposed annex. */}
+      {/* Proposed annex (not on the existing-situation sheet). */}
+      {!existing && (<g>
       <rect x={A.x} y={A.y} width={A.w} height={A.h} fill="#222" stroke="#000" strokeWidth={LW.cut} />
       {/* Annex label outside the plot (east), leader from the annex's north-east corner. */}
       <line x1={A.x + A.w} y1={A.y} x2={lab.x - 1} y2={lab.y} stroke="#000" strokeWidth={LW.thin} />
@@ -209,9 +216,10 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
       <text x={lab.x} y={lab.y + 3} fontSize={FS.small}>{`${roNum(a.w)} × ${roNum(a.d)} m, Sc = ${m2(annexArea)}`}</text>
       <text x={lab.x} y={lab.y + 6} fontSize={FS.small}>{`H max ${roNum(inp.project.totalHeightM)} m${l.dish ? ", modul jos îngropat" : ""}`}</text>
       {sch.annex && <text x={lab.x} y={lab.y + 9} fontSize={FS.small} fill="#B00020">poziție indicativă</text>}
+      </g>)}
 
       {/* Downpipes → discharge on the own plot. */}
-      {l.downpipes.map((p, i) => {
+      {!existing && l.downpipes.map((p, i) => {
         const top = P([p[0], a.y + a.d]), end = P(p);
         return (
           <g key={i}>
@@ -222,20 +230,20 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
         );
       })}
       {/* Distances to the limits and to the house. */}
-      {dims.map((r, i) => {
+      {!existing && dims.map((r, i) => {
         const to: Pt = [r.from[0] + r.dir[0] * r.m, r.from[1] + r.dir[1] * r.m];
         return <DimM key={i} a={P(r.from)} b={P(to)} m={r.m} />;
       })}
-      {hg && hg.m > 0.05 && <DimM a={P(hg.from)} b={P(hg.to)} m={hg.m} offset={1} />}
+      {!existing && hg && hg.m > 0.05 && <DimM a={P(hg.from)} b={P(hg.to)} m={hg.m} offset={1} />}
 
       <NorthArrow x={ZONE.x + ZONE.w + 4} y={ZONE.y + 4} />
-      <Caption x={ZONE.x + ZONE.w / 2} y={Math.min(212, Math.max(oy + H + 18, ZONE.y + ZONE.h + 6))} title="PLAN DE SITUAȚIE" scale={`1:${denom}`} />
+      <Caption x={ZONE.x + ZONE.w / 2} y={Math.min(212, Math.max(oy + H + 18, ZONE.y + ZONE.h + 6))} title={existing ? "PLAN DE SITUAȚIE EXISTENT" : p3 ? "PLAN DE SITUAȚIE PROPUS" : "PLAN DE SITUAȚIE"} scale={`1:${denom}`} />
 
       {anySchematic && (
         <g>
           <rect x={22} y={14.5} width={233} height={7.5} fill="#fff" stroke="#B00020" strokeWidth={LW.mid} />
           <text x={24} y={19.6} fontSize={FS.normal} fontWeight="bold" fill="#B00020">
-            {`INDICATIV — de completat de beneficiar: ${[sch.plot && "forma terenului", sch.house && "poziția locuinței", sch.annex && "poziția anexei"].filter(Boolean).join(", ")}`}
+            {`INDICATIV — de completat de beneficiar: ${[sch.plot && "forma terenului", sch.house && "poziția locuinței", sch.annex && !existing && "poziția anexei"].filter(Boolean).join(", ")}`}
           </text>
         </g>
       )}
@@ -246,17 +254,18 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
         ["Suprafața terenului", sch.plot && !inp.client.plotAreaM2 ? "de completat" : m2(plotArea)],
         ["Locuință existentă (Sc)", houseArea !== null && !sch.house ? m2(houseArea) : "de completat"],
         ["Anexe existente (Sc)", others === undefined ? "de declarat" : m2(others)],
-        ["Anexă propusă (Sc)", m2(annexArea)],
-        [`Total anexe (art. 299: ≤ ${ANNEX_MAX_M2} m²)`, `${m2(cumulated)} ${cumulated <= ANNEX_MAX_M2 ? "(da)" : "(NU)"}`, true],
-        ["POT rezultat (informativ)", houseArea !== null && !sch.house && !sch.plot ? `${roNum((built / plotArea) * 100, 1)} %` : "—"],
+        ...(existing ? [] : [["Anexă propusă (Sc)", m2(annexArea)] as [string, string]]),
+        ...(existing ? [] : [[`Total anexe (${art}: ≤ ${limitM2} m²)`, `${m2(cumulated)} ${cumulated <= limitM2 ? "(da)" : "(NU)"}`, true] as [string, string, boolean]]),
+        ...(p3 ? potCut(existing, houseArea !== null && !sch.house && !sch.plot ? plotArea : null, (houseArea ?? 0) + (others ?? 0), annexArea)
+          : [["POT rezultat (informativ)", houseArea !== null && !sch.house && !sch.plot ? `${roNum((built / plotArea) * 100, 1)} %` : "—"] as [string, string]]),
       ]} />
-      <text x={292} y={58} fontSize={FS.normal} fontWeight="bold">Verificări</text>
-      <Table x={292} y={60} rows={[
+      {!existing && <text x={292} y={p3 ? 62 : 58} fontSize={FS.normal} fontWeight="bold">Verificări</text>}
+      {!existing && <Table x={292} y={p3 ? 64 : 60} rows={[
         [`Anexă – limite ≥ ${roNum(MIN_BOUNDARY_M)} m: ${roNum(c.boundaryM)} m`, measured ? OK(c.boundaryM >= MIN_BOUNDARY_M - 1e-9) : "de verificat"],
         [`Anexă – locuință: ${c.houseM !== null ? `${roNum(c.houseM)} m` : "—"}`, c.houseM !== null && measured && !sch.house ? "informativ" : "de completat"],
         [`Burlan – limită ≥ ${roNum(DOWNPIPE_MIN_M)} m: ${roNum(c.downpipeM)} m`, measured ? OK(c.downpipeM >= DOWNPIPE_MIN_M - 1e-9) : "de verificat"],
         ...(c.soakawayM !== null ? [[`Puț infiltrare – anexă ≥ ${roNum(SOAKAWAY_MIN_M)} m: ${roNum(c.soakawayM)} m`, OK(c.soakawayM >= SOAKAWAY_MIN_M - 1e-9)] as [string, string]] : []),
-      ]} />
+      ]} />}
       <text x={292} y={84} fontSize={FS.normal} fontWeight="bold">Legendă</text>
       <g>
         <line x1={292} y1={89} x2={304} y2={89} stroke="#000" strokeWidth={LW.heavy} strokeDasharray="8 1.5 1 1.5" />
@@ -286,7 +295,8 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
           `Distanța minimă adoptată față de limite: ${roNum(MIN_BOUNDARY_M)} m (Codul civil art. 612:`,
           "minimum 0,60 m; art. 615: vederi directe 2,00 m). PUG / RLU poate cere mai mult.",
           "Apele pluviale se descarcă pe terenul propriu (Codul civil art. 611).",
-          "Anexa: provizorie, demontabilă, fără fundație (CATUC art. 299 alin. 2 lit. c).",
+          p3 ? "Anexa: lemn, parter; fundație conform A-02 (CATUC art. 294 alin. 2 lit. a pct. i)." : "Anexa: provizorie, demontabilă, fără fundație (CATUC art. 299 alin. 2 lit. c).",
+          ...(p3 ? ["Plan cadastral / topografic: de atașat de beneficiar (OCPI); cote teren de verificat."] : []),
           ...(l.dish ? ["Dren cu pantă ≥ 1:50 spre puțul de infiltrare sau spre aer liber (A-07)."] : []),
         ].map((t, i) => (
           <text key={i} x={292} y={(l.dish ? 128 : 116) + i * 3.6} fontSize={FS.small} fontWeight={i === 0 ? "bold" : undefined}>{t}</text>
@@ -294,4 +304,13 @@ export function SitePlanSheet({ inp }: { inp: PackageInputs }) {
       </g>
     </g>
   );
+}
+
+/** 5.31 (P3): POT / CUT existing and proposed (the house counted as ground floor only — the architect corrects). */
+function potCut(existingOnly: boolean, plot: number | null, existingM2: number, annexM2: number): [string, string][] {
+  const pot = (a: number) => (plot ? `${roNum((a / plot) * 100, 1)} %` : "—");
+  const cut = (a: number) => (plot ? roNum(a / plot, 3) : "—");
+  return existingOnly
+    ? [["POT existent", pot(existingM2)], ["CUT existent", cut(existingM2)]]
+    : [["POT existent / propus", `${pot(existingM2)} / ${pot(existingM2 + annexM2)}`], ["CUT existent / propus", `${cut(existingM2)} / ${cut(existingM2 + annexM2)}`]];
 }

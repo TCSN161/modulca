@@ -3,7 +3,7 @@
  * compliance sheet the client signs — A4 pages.
  */
 import { Text, View } from "@react-pdf/renderer";
-import { checkArt299, eligibility, ELIGIBILITY_RO, roNum } from "../conformity";
+import { checkArt299, eligibility, ELIGIBILITY_RO, roNum, type ConformityItem, type Eligibility } from "../conformity";
 import { memoriuP2, STATUS_RO, type TextSection } from "../memoriu";
 import type { PackageInputs } from "../types";
 import { DRAFT_RED, INK, MM, MUTED, s } from "./theme";
@@ -42,16 +42,10 @@ function Box() {
   return <View style={{ width: 3.6 * MM, height: 3.6 * MM, borderWidth: 0.8, borderColor: INK }} />;
 }
 
-/** Fișa de conformitate art. 299 — the client ticks, dates and signs. */
-export function FisaPage({ inp }: { inp: PackageInputs }) {
-  const items = checkArt299(inp);
-  const verdict = eligibility(items);
-  const { client, project } = inp;
+/** 5.31: the checklist table + verdict line, shared by the art. 299 (P2) and art. 294 (P3) sheets. */
+export function CheckTable({ items, verdictRo, verdict }: { items: ConformityItem[]; verdictRo: string; verdict: Eligibility }) {
   return (
-    <WrittenPage inp={inp} title="Fișa de conformitate — CATUC art. 299 alin. (2) lit. c)">
-      <Text style={s.p}>
-        {`Anexă gospodărească fără formalități: ${project.useRo}, ${roNum(project.builtAreaM2)} m² construiți, înălțime maximă ${roNum(project.totalHeightM)} m, amplasament ${client.plotAddress}${client.cadastralNo ? `, nr. cadastral ${client.cadastralNo}` : ""}.`}
-      </Text>
+    <View>
       <View style={{ flexDirection: "row", borderBottomWidth: 0.8, borderColor: INK, paddingBottom: 2, marginTop: 6 }}>
         <Text style={{ width: 8 * MM, fontSize: 8, color: MUTED }}>Nr.</Text>
         <Text style={{ flex: 1, fontSize: 8, color: MUTED }}>Condiția legală · ce rezultă din proiect</Text>
@@ -70,8 +64,23 @@ export function FisaPage({ inp }: { inp: PackageInputs }) {
         </View>
       ))}
       <Text style={[s.p, { marginTop: 8, fontWeight: 700, color: STATUS_COLOR[verdict === "eligible" ? "ok" : verdict === "conditional" ? "check" : "fail"] }]}>
-        {`Rezultat: ${ELIGIBILITY_RO[verdict]}`}
+        {`Rezultat: ${verdictRo}`}
       </Text>
+    </View>
+  );
+}
+
+/** Fișa de conformitate art. 299 — the client ticks, dates and signs. */
+export function FisaPage({ inp }: { inp: PackageInputs }) {
+  const items = checkArt299(inp);
+  const verdict = eligibility(items);
+  const { client, project } = inp;
+  return (
+    <WrittenPage inp={inp} title="Fișa de conformitate — CATUC art. 299 alin. (2) lit. c)">
+      <Text style={s.p}>
+        {`Anexă gospodărească fără formalități: ${project.useRo}, ${roNum(project.builtAreaM2)} m² construiți, înălțime maximă ${roNum(project.totalHeightM)} m, amplasament ${client.plotAddress}${client.cadastralNo ? `, nr. cadastral ${client.cadastralNo}` : ""}.`}
+      </Text>
+      <CheckTable items={items} verdict={verdict} verdictRo={ELIGIBILITY_RO[verdict]} />
       <LowHeightWarning inp={inp} />
       <Text style={s.h2}>Declarația beneficiarului</Text>
       <Text style={s.p}>

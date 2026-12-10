@@ -5,14 +5,14 @@
 import type { ModuleConfig } from "@/features/design/store";
 import { roNum } from "../conformity";
 import { MODULE_EXT_M } from "../projectData";
-import type { ProjectData } from "../types";
+import type { PackageLevel, ProjectData } from "../types";
 import { buildUp, downpipeCount, gridBox, paper, supports } from "./geometry";
 import { SUNK_PLAN } from "../sunkBase";
 import { bandLinesRo, INSULATION_RO, ROOF_FALL_PCT, ROOF_FORM_RO, roofBandsFit } from "./layers";
 import { FloorPlanSheet } from "./planFloor";
 import { AREA, Caption, DimH, DimV, FS, Hatch, LW, Note } from "./svgKit";
 
-export interface SheetProps { modules: ModuleConfig[]; project: ProjectData; denom: number }
+export interface SheetProps { modules: ModuleConfig[]; project: ProjectData; denom: number; /** 5.31: P3 notes on A-02. */ level?: PackageLevel }
 
 export { AREA };
 
@@ -58,6 +58,25 @@ const FOUNDATION_NOTES: Record<ProjectData["foundation"], string[]> = {
   ],
 };
 
+/** 5.31: P3 (notification, art. 294 (2) a) (i)) — a foundation is allowed; what the engineer must confirm. */
+const P3_FOUNDATION_NOTES: Record<ProjectData["foundation"], string[]> = {
+  pads: [
+    "Varianta (a) — reazeme reglabile așezate (fără beton)",
+    "Reazeme reglabile din oțel zincat / plastic tehnic pe plăcuță EPDM / DPC, pe pat de pietriș compactat 10 cm.",
+    "P3 (notificare): admisă; numărul reazemelor și ancorarea la vânt se verifică de inginerul structurist.",
+  ],
+  "screw-piles": [
+    "Varianta (b) — piloți metalici înșurubați (recomandată P3)",
+    "Piloți Ø76 mm, zincați, cu placă de capăt 15×15 cm, L ≈ 1,0–1,5 m; fără beton; se scot prin deșurubare.",
+    "Adâncimea și capacitatea portantă: de confirmat de INGINERUL STRUCTURIST (test de înșurubare al furnizorului).",
+  ],
+  concrete: [
+    "Varianta (c) — radier din beton armat — NECESITĂ DIMENSIONARE DE INGINER",
+    "Orientativ: radier C20/25 de 15 cm pe pietriș compactat 15 cm și folie, depășește conturul cu 10 cm.",
+    "Grosimea, armarea, adâncimea de fundare (îngheț) și prinderile modul–radier: numai după calculul și semnătura inginerului.",
+  ],
+};
+
 /** 5.28: the sunk low module (gravel dish, perimeter drain, adjustable supports). */
 const SUNK_NOTES = [
   "Modul jos îngropat — cuvă de pietriș drenată, fără beton (detaliu A-07)",
@@ -67,7 +86,7 @@ const SUNK_NOTES = [
 ];
 
 /** A-02: supports under the modules (or the raft), with the variant's notes. */
-export function FoundationSheet({ modules, project, denom }: SheetProps) {
+export function FoundationSheet({ modules, project, denom, level }: SheetProps) {
   const { W, H, ox, oy } = footprint(modules, denom);
   const sup = supports(modules, project.foundation);
   const xs = [...new Set(sup.map((s) => s.x))].sort((a, c) => a - c);
@@ -75,7 +94,7 @@ export function FoundationSheet({ modules, project, denom }: SheetProps) {
   const b = gridBox(modules);
   const sunk = buildUp(project).sunk;
   const pad = paper(project.foundation === "pads" ? 0.3 : 0.15, denom);
-  const notes = sunk ? SUNK_NOTES : FOUNDATION_NOTES[project.foundation];
+  const notes = sunk ? SUNK_NOTES : (level === "P3" || level === "P4" ? P3_FOUNDATION_NOTES : FOUNDATION_NOTES)[project.foundation];
   const ov = paper(SUNK_PLAN.overhang, denom), dr = paper(SUNK_PLAN.overhang - 0.15, denom);
   // Notes under the dish (it reaches the left text column at 1:25).
   const ny = sunk ? Math.max(AREA.y + 160, oy + H + ov + 18) : AREA.y + 160;

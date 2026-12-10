@@ -98,8 +98,14 @@ export function sheetsFor(level: PackageLevel, denom = 50, o: { sunk?: boolean; 
   const plan: SheetInfo = { number: "A-01", titleRo: "Plan parter", scale: sc, format: "A3" };
   if (level === "P0") return [plan];
   const p2up = level !== "P1";
+  // 5.31: P3 opens with the zone plan (U-01, indicative) and the existing site plan (U-02); A-00 becomes the proposed site plan.
+  const p3up = level === "P3" || level === "P4";
   return [
-    ...(p2up ? [{ number: "A-00", titleRo: "Plan de situație", scale: `1:${o.siteDenom ?? 500}`, format: "A3" } as SheetInfo] : []),
+    ...(p3up ? [
+      { number: "U-01", titleRo: "Plan de încadrare în zonă", scale: "indicativ", format: "A3" } as SheetInfo,
+      { number: "U-02", titleRo: "Plan de situație existent", scale: `1:${o.siteDenom ?? 500}`, format: "A3" } as SheetInfo,
+    ] : []),
+    ...(p2up ? [{ number: "A-00", titleRo: p3up ? "Plan de situație propus" : "Plan de situație", scale: `1:${o.siteDenom ?? 500}`, format: "A3" } as SheetInfo] : []),
     plan,
     { number: "A-02", titleRo: "Plan fundare", scale: sc, format: "A3" },
     { number: "A-03", titleRo: "Secțiune transversală A-A", scale: sc, format: "A3" },

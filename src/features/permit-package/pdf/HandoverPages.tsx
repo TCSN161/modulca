@@ -8,7 +8,8 @@ import { Text, View } from "@react-pdf/renderer";
 import { roNum } from "../conformity";
 import { exploatare, intretinere, montaj } from "../exploatare";
 import { roDate } from "../projectData";
-import { carteTehnica, CT_NOTES, CT_SOURCE_RO, ghidRnc, PV_CLOSING, pvChecks, pvIntro } from "../receptie";
+import { carteTehnica, CT_NOTES, CT_SOURCE_RO, ghidRnc, pvChecks, pvClosing, pvIntro } from "../receptie";
+import { isNotification } from "../levels";
 import { FIRM, PHASE_RO } from "../titleBlock";
 import type { PackageInputs } from "../types";
 import { Sections } from "./MemoriuPages";
@@ -41,9 +42,9 @@ export function ExploatarePages({ inp }: { inp: PackageInputs }) {
   );
 }
 
-function Sign({ who }: { who: string }) {
+function Sign({ who, wide = true }: { who: string; wide?: boolean }) {
   return (
-    <View style={{ width: "46%" }}>
+    <View style={{ width: wide ? "46%" : "31%" }}>
       <Text style={{ fontSize: 9.5, fontWeight: 700 }}>{who}</Text>
       <Text style={{ fontSize: 9, marginTop: 4 }}>Nume, prenume: ……………………………………</Text>
       <Text style={{ fontSize: 9, marginTop: 6 }}>Semnătura: ………………………………………</Text>
@@ -71,10 +72,11 @@ export function PvReceptiePage({ inp }: { inp: PackageInputs }) {
           <Text style={{ width: 40 * MM, fontSize: 9 }}>……………………</Text>
         </View>
       ))}
-      <View style={{ marginTop: 6 }}>{PV_CLOSING.map((p, i) => <Text key={i} style={[s.p, { textAlign: "left" }]}>{p}</Text>)}</View>
+      <View style={{ marginTop: 6 }}>{pvClosing(inp).map((p, i) => <Text key={i} style={[s.p, { textAlign: "left" }]}>{p}</Text>)}</View>
       <View wrap={false} style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 10 }}>
-        <Sign who="Beneficiar" />
-        <Sign who="Constructor / executant" />
+        <Sign who="Beneficiar" wide={!isNotification(inp.level)} />
+        <Sign who="Constructor / executant" wide={!isNotification(inp.level)} />
+        {isNotification(inp.level) && <Sign who="Reprezentantul primăriei" wide={false} />}
       </View>
     </WrittenPage>
   );

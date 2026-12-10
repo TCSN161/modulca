@@ -23,6 +23,27 @@ export const PHASE_RO: Record<PackageLevel, string> = {
   P4: "D.T.A.C.",
 };
 
+/**
+ * Signature rows of the title block per level. 5.31 (P3, art. 295 (4)): the
+ * architect with signature rights (TNA) and the structural engineer; the
+ * rows stay EMPTY boxes — names, TNA numbers and signatures come only from
+ * the designers themselves (the partner's name is never generated).
+ */
+export const DESIGNER_ROLES: Record<PackageLevel, string[]> = {
+  P0: ["Șef proiect", "Proiectat", "Desenat"],
+  P1: ["Șef proiect", "Proiectat", "Desenat"],
+  P2: ["Șef proiect", "Proiectat", "Desenat"],
+  P3: ["Șef proiect arh.", "Proiectat arh.", "Structură (ing.)", "Desenat"],
+  P4: ["Șef proiect arh.", "Proiectat arh.", "Structură (ing.)", "Desenat"],
+};
+
+/** 5.31: the designers' list on the P3 cover (foaie de capăt): specialty, what the designer brings. */
+export const DESIGNERS_LIST_P3: { specialty: string; id: string }[] = [
+  { specialty: "Șef de proiect / arhitectură — arhitect cu drept de semnătură", id: "Nr. TNA" },
+  { specialty: "Structură — inginer constructor", id: "Atestat / legitimație" },
+  { specialty: "Instalații electrice — electrician autorizat ANRE (la execuție)", id: "Nr. autorizație ANRE" },
+];
+
 export interface SignatureRow {
   /** Role, Romanian ("Șef proiect", "Proiectat", "Desenat", "Verificat"). */
   role: string;
@@ -60,7 +81,7 @@ export function titleBlockFields(
   total: number,
 ): TitleBlockFields {
   const noFormalities = inp.level === "P1" || inp.level === "P2";
-  const roles = ["Șef proiect", "Proiectat", "Desenat"];
+  const roles = DESIGNER_ROLES[inp.level];
   return {
     firm: FIRM.name,
     firmRegNo: FIRM.regNo,

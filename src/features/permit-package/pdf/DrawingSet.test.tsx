@@ -39,7 +39,8 @@ describe("geometry", () => {
     expect(setScale({ gridCols: 3, gridRows: 1 }, "P2")).toBe(100);
     expect(setScale({ gridCols: 3, gridRows: 1 }, "P3")).toBe(50);
     const p3 = drawingSheets({ ...SAMPLE_P2, level: "P3" }, SAMPLE_MODULES);
-    expect(p3.filter((s) => s.info.number !== "A-00").every((s) => s.info.scale === "1:50")).toBe(true);
+    // 5.31: the site sheets (U-01 zone plan, U-02 existing, A-00 proposed) have their own scale.
+    expect(p3.filter((s) => !["A-00", "U-01", "U-02"].includes(s.info.number)).every((s) => s.info.scale === "1:50")).toBe(true);
     expect(drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[1].info.scale).toBe("1:25");
     // 5.30: the 24 × 50 m sample plot fits A3 at 1:500 (1:200 would need 120 × 250 mm).
     expect(drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[0].info.scale).toBe("1:500");

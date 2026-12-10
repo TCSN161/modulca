@@ -12,6 +12,7 @@ import { ElevationSheet, SectionSheet } from "../drawings/viewSheets";
 import { BaseDetailSheet } from "../drawings/baseDetailSheet";
 import { SitePlanSheet, sitePlanScale } from "../drawings/sitePlanSheet";
 import { ElectricalSheet } from "../drawings/electricalSheet";
+import { ZoneSheet } from "../drawings/zoneSheet";
 import { packageFeederM } from "../electrical";
 import { siteLayoutFor } from "../sitePlan";
 import { sunkProject } from "../sunkText";
@@ -28,7 +29,7 @@ export interface Sheet { info: SheetInfo; tree: ReactNode }
 /** The drawing sheets of a package, in borderou order. */
 export function drawingSheets(inp: PackageInputs, modules: ModuleConfig[]): Sheet[] {
   const denom = setScale(inp.project, inp.level);
-  const props = { modules, project: inp.project, denom };
+  const props = { modules, project: inp.project, denom, level: inp.level };
   const trees: Record<string, ReactNode> = {
     "A-01": <PlanSheet {...props} />,
     "A-02": <FoundationSheet {...props} />,
@@ -38,6 +39,8 @@ export function drawingSheets(inp: PackageInputs, modules: ModuleConfig[]): Shee
     "A-06": <RoofSheet {...props} />,
     "A-07": <BaseDetailSheet />,
     "A-00": <SitePlanSheet inp={inp} />,
+    "U-01": <ZoneSheet inp={inp} />,
+    "U-02": <SitePlanSheet inp={inp} mode="existing" />,
     "IE-01": <ElectricalSheet modules={modules} denom={denom} feederM={packageFeederM(inp)} />,
   };
   const siteDenom = sitePlanScale(siteLayoutFor(inp));
