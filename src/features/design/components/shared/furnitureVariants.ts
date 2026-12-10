@@ -10,10 +10,12 @@
  * maps to a type below and the variant whose footprint fits the slot ±5 % wins.
  * Sources: docs/research/blender-3d/3.11/build_bedroom.py, 3.12/build_variants.py,
  * 3.15/build_annex_kit.py (annex kit B0 P1: sauna, summer kitchen, workshop, garden office),
- * 3.16/build_bathroom.py, 3.17/build_p2_kit.py (terrace + gym, registered in furnitureVariantsP2.ts).
+ * 3.16/build_bathroom.py, 3.17/build_p2_kit.py (terrace + gym, registered in furnitureVariantsP2.ts),
+ * 3.18/build_e1_kit.py (E1 small-space + lounge + bathroom left-overs, registered in furnitureVariantsE1.ts).
  */
 
 import { P2_DEFAULTS, P2_LABELS, P2_VARIANTS, type P2Type } from "./furnitureVariantsP2";
+import { E1_DEFAULTS, E1_LABELS, E1_VARIANTS, type E1Type } from "./furnitureVariantsE1";
 
 export type Locale = "ro" | "en" | "nl";
 
@@ -54,7 +56,9 @@ export type FurnitureType =
   | "shower-left"
   | "shower-rollin"
   // 3.17 B0 P2: gazebo / terrace + private gym (furnitureVariantsP2.ts)
-  | P2Type;
+  | P2Type
+  // 3.18 E1 small-space + P3 left-overs (furnitureVariantsE1.ts)
+  | E1Type;
 
 /**
  * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
@@ -335,6 +339,7 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
     }),
   ],
   ...P2_VARIANTS,
+  ...E1_VARIANTS,
 };
 
 /** layout label (lower case, exact) → furniture type. Other labels keep the old kit path. */
@@ -391,6 +396,7 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   "rain shower": "shower-left",
   "roll-in shower": "shower-rollin",
   ...P2_LABELS,
+  ...E1_LABELS,
 };
 
 /** variant used when a label comes without a slot size */
@@ -411,6 +417,7 @@ export const LABEL_DEFAULT: Record<string, string> = {
   washbasin: "vanity-60",
   shower: "shower-90x90",
   ...P2_DEFAULTS,
+  ...E1_DEFAULTS,
 };
 
 export function variantsForLabel(label: string): FurnitureVariant[] {
