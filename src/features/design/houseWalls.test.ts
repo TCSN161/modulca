@@ -131,3 +131,47 @@ describe("A2 saved designs + door side", () => {
     expect(res.penalty).toBe(0);
   });
 });
+
+describe("A2 Small House quick start (2 × 2, 5.10b prod check 10 Dec)", () => {
+  // bedroom NW, bathroom NE, living SW, kitchen SE
+  const SMALL: HouseCell[] = [
+    { row: 0, col: 0, moduleType: "bedroom" }, { row: 0, col: 1, moduleType: "bathroom" },
+    { row: 1, col: 0, moduleType: "living" }, { row: 1, col: 1, moduleType: "kitchen" },
+  ];
+  const EXTERIOR: Record<string, string[]> = { "0,0": ["north", "west"], "0,1": ["north", "east"] };
+
+  it("bedroom and bathroom are entered from inside, never from outside", () => {
+    const w = walls(SMALL);
+    expect(w.get("0,0")!.south).toBe("door");   // bedroom → living
+    expect(w.get("1,0")!.north).toBe("door");
+    expect(w.get("0,1")!.west).toBe("door");    // bathroom → bedroom (never the kitchen)
+    expect(w.get("0,0")!.east).toBe("door");
+    expect(w.get("0,1")!.south).toBe("solid");
+    for (const [k, sides] of Object.entries(EXTERIOR)) {
+      for (const s of sides) expect(w.get(k)![s as "north"], `${k} ${s}`).not.toBe("door");
+    }
+    // the living / kitchen room is the entrance
+    expect([w.get("1,0")!.south, w.get("1,0")!.west, w.get("1,1")!.south, w.get("1,1")!.east]).toContain("door");
+  });
+
+  it("every room gets a clean layout (kitchen + living as one room)", () => {
+    const occupied = new Set(SMALL.map((c) => `${c.row},${c.col}`));
+    const mods = SMALL.map((c) => {
+      const wallConfigs = legacyWallConfigs(c.row, c.col, occupied, c.moduleType);
+      return {
+        row: c.row, col: c.col, moduleType: c.moduleType, label: c.moduleType.toUpperCase(),
+        layoutPreset: { bedroom: "rest", bathroom: "standard", kitchen: "l-shape", living: "lounge" }[c.moduleType]!,
+        floorFinish: "oak", wallColor: "x", furnitureOverrides: {}, wallConfigs,
+        wallThicknessConfigs: computeWallThicknessDefaults(wallConfigs),
+      } as ModuleConfig;
+    });
+    const after = upgradeAutomaticWalls(mods);
+    for (const m of after) {
+      const found = moduleViolations(m, after);
+      if (m.moduleType !== "bedroom") expect(found, `${m.label} ${m.layoutPreset}`).toEqual([]);
+      // Known limit (doors are centred): a bedroom with its own door + the en-suite
+      // door cannot keep both 90 cm door zones free in 250 cm. Only door findings.
+      else expect(found.every((v) => v.ruleId === "GEN-03" || v.ruleId === "GEN-04"), JSON.stringify(found)).toBe(true);
+    }
+  });
+});
