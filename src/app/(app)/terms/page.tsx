@@ -39,7 +39,7 @@ export default function TermsPage() {
               <li><strong>Legal entity:</strong> ATELIER DE PROIECTARE MCA S.R.L. </li>
               <li><strong>Registered address:</strong> Str. Lacul Plopului nr. 10, Sector 5, București, 051735, România</li>
               <li><strong>Registration (ONRC):</strong> J40/14760/2015</li>
-              <li><strong>CUI / VAT:</strong> 35294600</li>
+              <li><strong>CUI:</strong> 35294600</li>
               <li><strong>Email:</strong> <a href="mailto:contact@modulca.eu" className="text-brand-olive-700 underline">contact@modulca.eu</a></li>
             </ul>
             <p className="mt-2 text-xs">
@@ -84,7 +84,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>You may upgrade or downgrade your plan at any time via the Customer Portal.</li>
               <li>Downgrades take effect at the end of the current billing period.</li>
-              <li>Prices are displayed in EUR. VAT at the applicable Romanian / EU rate is added at checkout where legally required.</li>
+              <li>Prices are displayed in EUR and are final. MCA SRL is not registered for VAT (Romanian Fiscal Code art. 310), so no VAT is added. If this changes, the price shown at checkout will already include any VAT due.</li>
               <li>Subscriptions renew automatically until cancelled.</li>
             </ul>
             <p className="mt-3">
