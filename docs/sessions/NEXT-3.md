@@ -39,11 +39,27 @@
 - Still kit: Outdoor Sofa 1.8×0.8, Coffee Table, Side Table, terrace Dining Table 1.2×1.2, BBQ 0.6×0.5. No gym preset exists yet (annex `gym` is "soon"): for 5.x, the 2.5 interior fits rack + bench + dumbbell rack + mat; rower/treadmill need a diagonal or a 2-module gym.
 - Not verified: models seen in the app (unit test + GLB bbox only; no dev server run); FPS on Costin's phone; the shrub look at app scale.
 
+### ✅ 3.18 E1 models + licences (Thu 10 Dec): E1 small-space set, living, garden lounge, bathroom left-overs
+
+`docs/research/blender-3d/3.18/build_e1_kit.py` (copy of 3.17, headless: `blender -b --factory-startup -P build_e1_kit.py -- e1 3.18-e1.png e1-kit-3.18.blend`, then `-b e1-kit-3.18.blend ... -- living|lounge|bath ...`), `compress.sh`, `rebake_e1.py` (headless driver for `1.10-rebake_ao.py`; then `node ../1.10-patch_ao.mjs <glb> ao/<id>.png`), `e1-kit-3.18.blend`, sheets `3.18-{e1,living,lounge,bath}.jpg`, app check `3.18-app-visualize-e1.jpg` + `3.18-app-reading-room.png`. Generic shapes; new materials sage upholstery, mattress, mirror, LED.
+- **25 GLBs, 20.2k tris, 1.05 MB** after the AO re-bake (≤ 1.5 MB, checked by the test). Bbox = registry ±1 cm, floor at 0: `furnitureVariants.e1.test.ts`.
+  | set | ids (w×d×h m) | tris | KB |
+  |---|---|---|---|
+  | E1 | `storage-bench-100/120/140/160/180` ×0.45×0.45, `bunk-bed-90` 0.94×2.04×1.75 (mattress tops 0.46 / 1.50, guard to 1.75, ladder on +X at the foot), `headboard-shelf-90/-140` ×0.312×0.9, `fold-table-70` 0.7×0.6×0.75 (open, gate leg), `window-seat-200/-250` ×0.614×0.45 (drawers, cushion), `wall-shelf-120/-160` ×0.25×0.3 | 10 008 | 620 |
+  | living | `armchair-75` 0.75×0.75×0.8, `side-table-45` Ø0.45×0.5, `sideboard-70` 0.7×0.412×0.85, `sideboard-80` 0.8×0.412×0.8 | 3 252 | 165 |
+  | garden lounge | `outdoor-sofa-180` 1.8×0.8×0.7, `outdoor-coffee-80` 0.8×0.5×0.4, `outdoor-coffee-80x60`, `outdoor-side-40` 0.4×0.4×0.5, `outdoor-side-50` 0.5×0.5×0.45 (teak) | 4 800 | 220 |
+  | bathroom | `water-heater-50` 0.5×0.45×0.9, `towel-radiator-50` 0.49×0.1×1.2, `mirror-cabinet-60` 0.6×0.15×0.7 | 2 112 | 69 |
+- **Registry**: new `furnitureVariantsE1.ts` (same merge as P2). Types `storage-bench`, `bunk-bed`, `headboard-shelf`, `fold-table`, `window-seat`, `wall-shelf`, `armchair`, `side-table`, `sideboard`, `outdoor-sofa`, `coffee-table`, `water-heater`, `towel-radiator`, `mirror-cabinet`; `clearance` from R8 PT-03/04/09/11/12/18 and B0 (`mountY` 1.4 wall shelf, 1.2 water heater / mirror cabinet). Registry test now allows a dimension = 2.5 (window seat).
+- **Now real**: every mapped slot of the 5.16 small-space presets (test: 0 misses): Headboard Shelf, Fold-down Table, Bunk Bed, Storage Bench ×4 sizes, Window Seat, Wall Shelf ×2, Armchair, Side Table, Sideboard. Also house living Side Table 0.45 + Sideboard 0.8 (west), annex Sideboard 0.7, 5.12 / 5.19 garden lounge Outdoor Sofa + Coffee Table + Side Table, house terrace Outdoor Sofa + Coffee Table 0.8×0.6 + Side Table 0.4, house bathroom Water Heater. Placeholder entries stay in `furniturePlaceholders.ts` as fallback (the renderer asks `realGlbPath` first).
+- **Still placeholder / kit**: Coat Rack (primitive), living Coffee Table 1.0×0.4 (new misfit in the snapshot: label mapped, no 1.0×0.4 size), Easel (5.19), fold-down table folded state, no preset uses Towel Radiator / Mirror Cabinet yet (labels mapped).
+- **Licences**: `3.18/LICENCES.md`: all 99 GLBs in `public/models/real/` are our own scripts (no imported mesh or texture). Flagged: the old kit `public/models/*.glb` is probably Kenney CC0 but has no licence file.
+- Checked in the app: local dev, `/project/demo/visualize`, 6 modules (bunk, alcove-guest, writer, window-seat, dining-nook, garden-lounge sofa): the 13 new GLBs those presets use load (200; towel radiator, mirror cabinet, water heater, sideboard-70, outdoor-side-* and the other sizes not loaded there), no console errors, orientation OK in the reading room (armchair back to the wall, seat drawers to the room). Not checked: Walkthrough / Render, FPS on the phone, the bunk ladder side seen close up.
+
 ### ▶ P3 next (W51): technical room, garage, small commercial (B0 §1.7, §1.8, §1.10, §3)
 - **Technical room**: heat pump indoor tower 60×69×188, hot-water cylinder (200/300 L), electrical panel, PV inverter, battery stack, expansion vessel; `needsSolidWall` + service clearance (front 0.6–1.0) per manual.
 - **Garage**: generic car 182×440×153 (B0 §0 #1: 2 modules wide, mirrors 200–214), city car, bicycle + wall hook, wall box charger; search CC0 cars/bikes first (B0 §2.2).
 - **Small commercial**: sales counter, display shelving, mirror station, bike repair stand 67×71, waiting bench (barber chair: Poly Haven CC0).
-- Left-overs: outdoor sofa 1.8×0.8 + coffee/side table (5.12 Gazebo Lounge), bathroom water heater / towel radiator / mirror cabinet, sauna bench 190/195 + depth 40, office desk 120×70, office chair 0.55, workbench 180×70.
+- Left-overs: sauna bench 190/195 + depth 40, office desk 120×70, office chair 0.55, workbench 180×70, living coffee table 1.0×0.4, coat rack, easel (outdoor sofa set + water heater / towel radiator / mirror cabinet done in 3.18).
 - Same pipeline: copy `3.17/build_p2_kit.py` → `3.18/build_p3_kit.py`, `compress.sh`, register in a new `furnitureVariantsP3.ts` (same merge pattern) + `clearance`/`inUse`, budget ≤ 1.5 MB.
 
 ## ✅ 3.12 done (Mon 30 Nov): furniture variants, stage A batch 1

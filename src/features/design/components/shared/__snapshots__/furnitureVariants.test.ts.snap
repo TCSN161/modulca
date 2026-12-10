@@ -4,6 +4,7 @@ exports[`3.12 furniture variant registry > preset slots: which ones take a real 
 [
   "bedroom/workspace/chair",
   "living/dining-six/table",
+  "living/lounge/coffee-table",
   "office/dual/chair1",
   "office/dual/chair2",
   "office/single/chair",
