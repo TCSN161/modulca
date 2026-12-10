@@ -1776,6 +1776,16 @@
     }
   },
   "viewer3d": {
+    "takePhoto": "Take a photo for render",
+    "walk": {
+      "hint": "Drag to look · WASD or arrows to walk",
+      "forward": "Walk forward",
+      "back": "Walk back",
+      "left": "Step left",
+      "right": "Step right",
+      "bannerText": "New: walk through your module in the 3D view and take photos for the AI render.",
+      "bannerCta": "Walk in the 3D view"
+    },
     "saved3d": {
       "title": "Views saved in 3D",
       "delete": "Delete",
@@ -1830,7 +1840,6 @@
     "resetCamera": "Reset view",
     "saveForRender": "Save for render",
     "saved": "Saved",
-    "dragToLook": "Drag to look around",
     "structureNote": "Schematic drawing, not a structural design.",
     "structureTeaser": "The timber frame of your own design: posts, wall frames, floor and roof joists.",
     "loadError": "The 3D view could not load.",

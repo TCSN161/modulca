@@ -16,6 +16,8 @@ import { FACADE_COLORS, THUMB_MAX_SIDE, VIEW_IDS, facadeColor, type SectionAxis,
 import { CanvasErrorBoundary } from "../visualize/scene/SceneHelpers";
 import { buildHouse, SIDES } from "./houseModel";
 import type { ViewerCapture } from "./ViewerCanvas";
+import { moduleAt, type WalkInput } from "./walkModel";
+import { WalkPad } from "./WalkPad";
 
 const ViewerCanvas = dynamic(() => import("./ViewerCanvas"), { ssr: false });
 
@@ -24,7 +26,7 @@ const chip = (active: boolean) =>
     active ? "bg-brand-teal-800 text-white" : "bg-white/90 text-gray-600 border border-gray-200 hover:border-gray-300"
   }`;
 
-export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }) {
+export default function HouseViewer({ readOnly = false, initialView = "exterior" }: { readOnly?: boolean; initialView?: ViewId }) {
   const t = useTranslations("viewer3d");
   const { roomLabel } = useModuleText();
   const modules = useDesignStore((s) => s.modules);
@@ -33,7 +35,7 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
   const saveView = useDesignStore((s) => s.saveViewForRender);
   const structureAllowed = useAuthStore((s) => s.canAccess("structureView"));
 
-  const [view, setView] = useState<ViewId>("exterior");
+  const [view, setView] = useState<ViewId>(initialView);
   const [side, setSide] = useState<Side>("south");
   const [axis, setAxis] = useState<SectionAxis>("A");
   const [roomKey, setRoomKey] = useState<string | null>(null);
@@ -42,10 +44,19 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
   const [boards, setBoards] = useState(true);
   const [resetNonce, setResetNonce] = useState(0);
   const [justSaved, setJustSaved] = useState(false);
+  /** Module you are standing in while walking (the chips follow it). */
+  const [hereKey, setHereKey] = useState<string | null>(null);
+  const pad = useRef<WalkInput>({ forward: 0, strafe: 0 });
   const capture = useRef<ViewerCapture | null>(null);
 
   const house = useMemo(() => buildHouse(modules), [modules]);
   const activeRoom = house.find((h) => h.key === roomKey) ?? house[0];
+  const hereRoom = house.find((h) => h.key === hereKey) ?? activeRoom;
+  const goTo = (key: string) => {
+    setRoomKey(key);
+    setHereKey(key);
+    setResetNonce((n) => n + 1); // also brings you back when you walked away from that room
+  };
   const locked = view === "structure" && !structureAllowed;
   const onReady = useCallback((c: ViewerCapture) => {
     capture.current = c;
@@ -56,13 +67,15 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
     if (!camera) return;
     const frame = capture.current?.image() ?? null;
     const thumb = frame ? await toJpegDataUrl(frame, THUMB_MAX_SIDE, 0.7) : null;
+    // walking: remember the room you are in; a photo taken outside is an exterior
+    const standing = view === "rooms" ? moduleAt(house, camera.position[0], camera.position[2]) : undefined;
     saveView({
       ...camera,
       id: `v-${Date.now().toString(36)}`,
-      view,
+      view: view === "rooms" && !standing ? "exterior" : view,
       ...(view === "facade" ? { side } : {}),
       ...(view === "section" ? { axis } : {}),
-      ...(view === "rooms" && activeRoom ? { room: activeRoom.key } : {}),
+      ...(standing ? { room: standing.key } : {}),
       ...(view === "interior" && fullHeight ? { fullHeight } : {}),
       ...(view === "structure" ? { panels, boards } : {}),
       ...(thumb ? { thumb } : {}),
@@ -90,7 +103,7 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
           <CanvasErrorBoundary fallback={<p className="p-6 text-center text-sm text-gray-500">{t("loadError")}</p>}>
             <ViewerCanvas
               house={house} view={view} side={side} axis={axis} roomKey={roomKey} fullHeight={fullHeight}
-              panels={panels} boards={boards} facade={facadeColor(prefs.facade)} resetNonce={resetNonce} onReady={onReady}
+              panels={panels} boards={boards} facade={facadeColor(prefs.facade)} resetNonce={resetNonce} pad={pad} onRoom={setHereKey} onReady={onReady}
             />
           </CanvasErrorBoundary>
         )}
@@ -99,7 +112,7 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
           <div className="absolute right-2 top-2 flex flex-col items-end gap-2">
             {!readOnly && (
               <button onClick={save} className="rounded-full bg-brand-amber-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-amber-600">
-                {justSaved ? t("saved") : t("saveForRender")}
+                {justSaved ? t("saved") : view === "rooms" ? t("takePhoto") : t("saveForRender")}
                 {savedCount > 0 && <span className="ml-1.5 rounded-full bg-white/30 px-1.5">{savedCount}</span>}
               </button>
             )}
@@ -129,9 +142,12 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
           </p>
         )}
         {view === "rooms" && (
-          <p className="pointer-events-none absolute left-1/2 bottom-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/40 px-3 py-1 text-[11px] text-white">
-            {t("dragToLook")}
-          </p>
+          <>
+            <WalkPad pad={pad} />
+            <p className="pointer-events-none absolute right-2 bottom-2 hidden max-w-[50%] rounded-full bg-black/40 px-3 py-1 text-center text-[11px] text-white md:block">
+              {t("walk.hint")}
+            </p>
+          </>
         )}
       </div>
 
@@ -151,7 +167,7 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
             </>
           )}
           {view === "rooms" && house.map((h) => (
-            <button key={h.key} onClick={() => setRoomKey(h.key)} aria-pressed={activeRoom?.key === h.key} className={chip(activeRoom?.key === h.key)}>
+            <button key={h.key} onClick={() => goTo(h.key)} aria-pressed={hereRoom?.key === h.key} className={chip(hereRoom?.key === h.key)}>
               {roomLabel(h.module.moduleType, h.module.label)}
             </button>
           ))}

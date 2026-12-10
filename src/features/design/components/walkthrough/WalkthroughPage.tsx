@@ -17,6 +17,7 @@ import { useAuthStore } from "@/features/auth/store";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 import { useProjectReady } from "../../hooks/useProjectReady";
 import StepSkeleton from "../shared/StepSkeleton";
+import WalkInViewerBanner from "./WalkInViewerBanner";
 
 const WalkthroughScene = dynamic(() => import("./WalkthroughScene"), {
   ssr: false,
@@ -350,6 +351,9 @@ export default function WalkthroughPage() {
           </Link>
         </div>
       </div>
+
+      {/* 5.20 E3: the same walk, inside the 3D viewer */}
+      <WalkInViewerBanner projectId={projectId} />
 
       {/* ── Main Content (3-column) ── */}
       <div className="flex flex-1 overflow-hidden">

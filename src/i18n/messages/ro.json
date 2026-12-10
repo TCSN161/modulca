@@ -2168,6 +2168,16 @@
     }
   },
   "viewer3d": {
+    "takePhoto": "Fă o poză pentru randare",
+    "walk": {
+      "hint": "Trage ca să privești · WASD sau săgeți ca să mergi",
+      "forward": "Mergi înainte",
+      "back": "Mergi înapoi",
+      "left": "Pas la stânga",
+      "right": "Pas la dreapta",
+      "bannerText": "Nou: mergi prin modul în vederea 3D și fă poze pentru randarea AI.",
+      "bannerCta": "Mergi în vederea 3D"
+    },
     "saved3d": {
       "title": "Vederi salvate în 3D",
       "delete": "Șterge",
@@ -2222,7 +2232,6 @@
     "resetCamera": "Resetează vederea",
     "saveForRender": "Salvează pentru randare",
     "saved": "Salvat",
-    "dragToLook": "Trage ca să privești în jur",
     "structureNote": "Desen schematic, nu proiect de rezistență.",
     "structureTeaser": "Cadrul de lemn al designului tău: stâlpi, cadre de perete, grinzi de pardoseală și acoperiș.",
     "loadError": "Vederea 3D nu s-a putut încărca.",

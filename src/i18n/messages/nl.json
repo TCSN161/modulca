@@ -2168,6 +2168,16 @@
     }
   },
   "viewer3d": {
+    "takePhoto": "Foto maken voor de render",
+    "walk": {
+      "hint": "Sleep om te kijken · WASD of pijltjes om te lopen",
+      "forward": "Vooruit lopen",
+      "back": "Achteruit lopen",
+      "left": "Stap naar links",
+      "right": "Stap naar rechts",
+      "bannerText": "Nieuw: loop door je module in de 3D-weergave en maak foto's voor de AI-render.",
+      "bannerCta": "Lopen in 3D"
+    },
     "saved3d": {
       "title": "Bewaarde 3D-weergaven",
       "delete": "Verwijderen",
@@ -2222,7 +2232,6 @@
     "resetCamera": "Beeld herstellen",
     "saveForRender": "Bewaren voor render",
     "saved": "Bewaard",
-    "dragToLook": "Sleep om rond te kijken",
     "structureNote": "Schematische tekening, geen constructief ontwerp.",
     "structureTeaser": "Het houtskelet van je eigen ontwerp: stijlen, wandframes, vloer- en dakbalken.",
     "loadError": "De 3D-weergave kon niet laden.",

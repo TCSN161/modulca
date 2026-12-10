@@ -23,6 +23,11 @@ describe("saved view request", () => {
     }
   });
 
+  it("names the room in plain English", () => {
+    const p = savedViewPrompt({ view: "rooms", moduleLabels: ["LIVING"], roomLabel: "living", styleName: "modern", facade: "larch" });
+    expect(p).toContain("view of the living room of a timber module");
+  });
+
   it("keeps the shape of the saved view, long side at most 1024", () => {
     expect(savedViewSize(view, 2048)).toEqual({ width: 1024, height: 576 });
     expect(savedViewSize({ size: [375, 600] }, 1024)).toEqual({ width: 640, height: 1024 });
