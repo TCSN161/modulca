@@ -1,7 +1,27 @@
 # NEXT-4 — proposed next Chat 4 Billing session
 
-**Session:** `4.08.Billing_Referral-Downgrade-Live_2026MMDD` (date = day MAIN starts it)
-**Written by:** 4.07 (2026-12-03) · **Model:** Opus (code)
+**Session:** `4.09.Billing_Addon-Prices-Stripe-Test_2026MMDD` (date = day MAIN starts it)
+**Written by:** 4.08 (2026-12-10) · **Model:** Opus (code)
+
+## What 4.08 shipped — add-on price structure, no amounts
+- Doc: `docs/research/2026-12-10-addon-price-structure.md` — catalogue (P0–P5 packages, partner signature, E1 build options, render credits, PDF/DWG unlocks, recurring slot), Stripe mapping (Product per add-on, Price by `lookup_key` `addon_<id>[_<variant>]_<cur>`, server-computed `price_data.product` for P2-style prices, metadata, Invoice for quotes), downgrade / lock / refund / dispute / EU withdrawal table, VAT notes (packages = immovable-property service → RO VAT where the plot is; subscriptions/credits = ESS → OSS above €10k; e-Factura), 11 decisions in §9.
+- Code: `src/features/billing/addons.ts` (typed catalogue, `tierAccess`, `lookupKey`, `addonMetadata`; **no prices, not used by any route yet**) + `addons.test.ts`.
+- Private fill-in sheet: `modulca-private/4-venituri/R11-ADDON-PRETURI-DE-COMPLETAT-2026-12-10.md`.
+- No Stripe object, env var, flag or migration changed.
+
+## Prompt for 4.09
+You are Chat 4 Billing, session `4.09`. Read this file and the 4.08 doc first.
+0. Check with MAIN which §9 decisions Costin took and whether the private sheet R11 has amounts. Without amounts, do only steps 3–4.
+1. Script (TEST keys only, idempotent, dry-run by default) that creates one Product per sold add-on + Prices by `lookup_key` from `ADDONS`; amounts read from a private/env source, never committed.
+2. P2 checkout: `price_data.product` (Product of `pkg-p2`) instead of inline `product_data`; metadata through `addonMetadata` (keeps `kind=doc-package`, so the webhook is unchanged); `invoice_creation` on. Behind the existing `PACKAGE_SALES_ENABLED`.
+3. Generic `quotePackage(level, group, tier)` next to `quoteP2` (P1, P3), using `tierAccess` for the discount rule; upgrade credit P2 → P3 if Q3 approved.
+4. Withdrawal-consent field on `package_orders` (migration 019, MAIN applies) + server refuses checkout without it; text from Chat 2, checkbox by Chat 5.
+5. VAT: only after the accountant answers Q9 — `automatic_tax` + `tax_id_collection` behind a new flag, off.
+Finish: vitest + tsc + build, commit with explicit paths, PR, next NEXT-4.
+
+---
+
+# (history) 4.07 → 4.08
 
 ## What 4.07 shipped (master) — server side of referral + non-destructive downgrade
 Spec: `docs/research/2026-12-03-referral-downgrade-spec.md` (§8 decisions approved by Costin).
@@ -27,7 +47,7 @@ Not verified live: no SQL applied, no Stripe test-mode event run, no signed-in b
 3. Leave flags unset until Chat 5 ships the UI. Then, in this order: `REFERRAL_ENABLED=1` → `PLAN_LIMITS_ENFORCE=1` → (after a test-mode run) `REFERRAL_REWARDS_ENABLED=1`.
 4. Dry run any time: `curl -H "Authorization: Bearer $CRON_SECRET" "https://www.modulca.eu/api/cron/billing-daily?dry=1"`.
 
-## Prompt for 4.08
+## Prompt for 4.08 (as written by 4.07; 4.08 was used for the add-on structure instead, these items stay open)
 You are Chat 4 Billing, session `4.08`. Read this file first.
 0. Check with MAIN: 017 applied (PASUL 2 all true), webhook events added.
 1. ✅ Done 2026-12-03 (4.07, Costin approved test accounts on prod): `src/__e2e__/billing408.e2e.ts` (opt-in, `npx vitest run --config src/__e2e__/e2e.config.ts`; flags ON only in that process, no email, 2 test users + Stripe TEST objects deleted in afterAll). 9/9 passed twice: code+link; self-referral refused; friend → 30 days Premium + referral verified; activation (+1 module) → +1 month after the 7-day hold (time simulated by back-dating rows); friend's first invoice (signed `invoice.paid`) → 14 days → paying referrer gets a Stripe credit −€19.99 (`cbtxn_…`, balance −1999 EUR); counts-only stats (2 months this year); real Stripe refund + `charge.refunded` → no paid reward; payment failure → grace keeps Premium → after 14 days free, oldest project locked, swap ok then 429 cooldown, claim shows 1 locked, active again → all unlocked; cron dry run 200. DB after: 0 test users / referrals / ledger / locked. Not covered: `checkout.session.completed` path, beta-invite branch of the friend grant (unit-tested only), a real browser session (route auth was mocked).
