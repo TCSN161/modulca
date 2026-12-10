@@ -143,7 +143,7 @@ export function checkArt299(inp: Pick<PackageInputs, "site" | "project" | "siteP
  * from the limit. Under 0,60 m or outside the plot: fail. 0,60–2,00 m: to be
  * confirmed (blind wall towards the limit / PUG / the neighbour's agreement).
  */
-function distancesItem(site: SiteData, sc: SiteChecks | null): ConformityItem {
+export function distancesItem(site: SiteData, sc: SiteChecks | null): ConformityItem {
   const text: LocalText = {
     ro: `Anexa este la cel puțin ${roNum(MIN_BOUNDARY_M)} m de limitele de proprietate, iar apele de pe acoperiș se descarcă pe terenul propriu, la cel puțin ${roNum(DOWNPIPE_MIN_M, 0)} m de limita vecină (Codul civil art. 611, 612, 615; PUG / RLU poate cere mai mult).`,
     en: `The annex is at least ${MIN_BOUNDARY_M} m from the property limits and roof water is discharged on the own plot, at least ${DOWNPIPE_MIN_M} m from the neighbour (Civil Code art. 611, 612, 615; local rules may ask more).`,

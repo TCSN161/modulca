@@ -34,6 +34,8 @@ export interface ClientData {
   cnp?: string;
   idDocument?: string;
   domicile?: string;
+  /** 5.31 (F-NOT_01 §2): owner of the plot or the owner's proxy (împuternicit). */
+  ownerRole?: "owner" | "proxy";
   email?: string;
   phone?: string;
   /** Plot address (street, number, locality, county). */

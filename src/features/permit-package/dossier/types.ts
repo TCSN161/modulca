@@ -5,12 +5,13 @@
  * beneficiary name, the site address, cadastral number, land book (optional),
  * county / locality, rural yes/no, outside a protected zone yes/no and the
  * area of the other annexes (≤ 20 m² cumulated). No CNP / ID document /
- * domicile here: those come with P3. Site photos come later.
+ * domicile here: those come with P3 (5.31: optional `p3` part, dossier/p3.ts). Site photos come later.
  * Pure: no storage, no React, so the server and the PDF reuse it.
  */
 import type { ClientData, SiteData } from "../types";
 import { normalizeSiteAnswers, type SiteAnswers } from "../siteChecklist";
 import { normalizeSitePlan, type SitePlanInput } from "../sitePlan";
+import { normalizeP3Part, type P3DossierPart } from "./p3";
 
 export type YesNo = "yes" | "no" | "";
 
@@ -34,6 +35,8 @@ export interface P2Dossier {
   siteChecks?: SiteAnswers;
   /** 5.30: plot outline, existing house and annex position for the site plan (A-00); all optional. */
   sitePlan?: SitePlanInput;
+  /** 5.31: what the notification (P3, F-NOT_01) needs beyond P2 — all optional, blank = handwritten (p3.ts). */
+  p3?: P3DossierPart;
   /** ISO timestamp of the last save. */
   updatedAt?: string;
 }
@@ -50,7 +53,7 @@ export const EMPTY_DOSSIER: P2Dossier = {
   otherAnnexesM2: null,
 };
 
-export type DossierField = Exclude<keyof P2Dossier, "updatedAt" | "landBookNo" | "siteChecks" | "sitePlan">;
+export type DossierField = Exclude<keyof P2Dossier, "updatedAt" | "landBookNo" | "siteChecks" | "sitePlan" | "p3">;
 /** Required fields, in form order (land book is optional). */
 export const REQUIRED_FIELDS: DossierField[] = [
   "fullName", "siteAddress", "locality", "county", "cadastralNo", "rural", "outsideProtected", "otherAnnexesM2",
@@ -75,6 +78,7 @@ export function normalizeDossier(raw: unknown): P2Dossier {
     otherAnnexesM2: Number.isFinite(area) && area >= 0 && area < 10_000 ? Math.round(area * 100) / 100 : null,
     ...(o.siteChecks && typeof o.siteChecks === "object" ? { siteChecks: normalizeSiteAnswers(o.siteChecks) } : {}),
     ...(normalizeSitePlan(o.sitePlan) ? { sitePlan: normalizeSitePlan(o.sitePlan) } : {}),
+    ...(normalizeP3Part(o.p3) ? { p3: normalizeP3Part(o.p3) } : {}),
     ...(typeof o.updatedAt === "string" ? { updatedAt: o.updatedAt } : {}),
   };
 }

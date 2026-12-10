@@ -9,6 +9,7 @@ import { roNum } from "./conformity";
 import type { TextSection } from "./memoriu";
 import type { PackageInputs } from "./types";
 import { SUNK_MAINTENANCE_ROWS, sunkProject, sunkSupportsStage } from "./sunkText";
+import { isNotification } from "./levels";
 
 const SUPPORTS_STAGE: Record<PackageInputs["project"]["foundation"], TextSection> = {
   pads: {
@@ -44,6 +45,18 @@ const SUPPORTS_STAGE: Record<PackageInputs["project"]["foundation"], TextSection
   },
 };
 
+/** 5.31: in P3 (notification) a foundation is allowed — the stage intro says what the engineer confirms instead of the art. 299 / 295 (9) conditions. */
+const P3_SUPPORTS_INTRO: Record<PackageInputs["project"]["foundation"], string> = {
+  pads: "Variantă fără beton turnat; poziția și numărul reazemelor după planșa A-02, verificate de inginerul structurist.",
+  "screw-piles": "Varianta recomandată pentru P3. Adâncimea de înșurubare și capacitatea piloților se confirmă de inginerul structurist (test de înșurubare al furnizorului); se notează în procesul-verbal de lucrări ascunse.",
+  concrete: "Se execută numai după detaliile semnate de inginerul structurist (dimensiunile din planșa A-02 sunt orientative); procesul-verbal de lucrări ascunse pentru armătură, înainte de turnare.",
+};
+
+function supportsStage(inp: PackageInputs): TextSection {
+  const st = SUPPORTS_STAGE[inp.project.foundation];
+  return isNotification(inp.level) ? { ...st, paragraphs: [P3_SUPPORTS_INTRO[inp.project.foundation]] } : st;
+}
+
 export function montaj(inp: PackageInputs): TextSection[] {
   const { project } = inp;
   const multi = project.moduleCount > 1;
@@ -59,12 +72,15 @@ export function montaj(inp: PackageInputs): TextSection[] {
       title: "Etapa 1 — Pregătirea",
       paragraphs: [],
       bullets: [
+        ...(isNotification(inp.level)
+          ? ["Lucrările încep numai după termenele notificării (aprobare tacită după 15 zile lucrătoare de la înregistrare + încă 15 zile calendaristice, art. 296), cu panoul de identificare F=02 montat vizibil din drum."]
+          : []),
         "Se verifică pe teren distanțele față de limitele de proprietate și față de casă (planul de situație) și că nu trec rețele subterane prin zonă.",
         "Se asigură accesul pentru transport și pentru macara / manipulator; se verifică prognoza meteo (fără vânt puternic sau ploaie la ridicare).",
         "Se pregătesc materialele din lista de materiale și declarațiile lor de performanță.",
       ],
     },
-    sunkProject(project) ? sunkSupportsStage() : SUPPORTS_STAGE[project.foundation],
+    sunkProject(project) ? sunkSupportsStage() : supportsStage(inp),
     {
       title: "Etapa 3 — Livrarea și așezarea modulelor",
       paragraphs: [],
@@ -99,7 +115,9 @@ export function montaj(inp: PackageInputs): TextSection[] {
       bullets: [
         "Se verifică ușa și ferestrele (închidere, etanșare), scurgerea apei pe acoperiș, prinderile vizibile.",
         "Se strâng resturile de materiale; terenul din jur se readuce la starea inițială.",
-        "Se face recepția la terminarea lucrărilor cu procesul-verbal din pachet (beneficiar + constructor, art. 299 alin. 5).",
+        isNotification(inp.level)
+          ? "Beneficiarul depune anunțul F-NOT_07 (data începerii, a finalizării și data propusă pentru recepție); recepția se face cu procesul-verbal din pachet, de executant, beneficiar și reprezentantul primăriei (art. 298 alin. 6)."
+          : "Se face recepția la terminarea lucrărilor cu procesul-verbal din pachet (beneficiar + constructor, art. 299 alin. 5).",
       ],
     },
   ];

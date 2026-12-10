@@ -57,14 +57,22 @@ export function BorderouPage({ inp, sheets }: { inp: PackageInputs; sheets: Shee
   const docs = documentsFor(inp.level, inp.project.foundation);
   const written = docs.filter((d) => d.kind === "written" && d.status === "ready");
   const planned = docs.filter((d) => d.status === "planned");
+  const forms = docs.filter((d) => d.kind === "form" && d.status === "ready");
+  const p3 = inp.level === "P3";
   return (
     <WrittenPage inp={inp} title="Borderou">
       <Text style={s.p}>{`Beneficiar: ${inp.client.fullName}. Amplasament: ${inp.client.plotAddress}.`}</Text>
       <LowHeightWarning inp={inp} />
       <Text style={s.h2}>A. Piese scrise</Text>
       {written.map((d, i) => (
-        <Row key={d.id} no={`${i + 1}.`} title={d.title.ro} note={d.signer === "client" ? "semnează beneficiarul" : undefined} />
+        <Row key={d.id} no={`${i + 1}.`} title={d.title.ro} note={d.signer === "client" ? "semnează beneficiarul" : d.signer === "designers" ? "semnează proiectanții" : undefined} />
       ))}
+      {forms.length > 0 && (
+        <View>
+          <Text style={s.h2}>Formulare (Ordinul 975/2026 — machete precompletate)</Text>
+          {forms.map((d, i) => <Row key={d.id} no={`F${i + 1}.`} title={d.title.ro} note={d.signer === "client" ? "semnează beneficiarul" : undefined} />)}
+        </View>
+      )}
       <Text style={s.h2}>B. Piese desenate (format A3)</Text>
       {sheets.map((sh) => <Row key={sh.number} no={sh.number} title={sh.titleRo} note={`scara ${sh.scale}`} />)}
       {planned.length > 0 && (
@@ -74,8 +82,9 @@ export function BorderouPage({ inp, sheets }: { inp: PackageInputs; sheets: Shee
         </View>
       )}
       <Text style={[s.small, { marginTop: 10, color: INK }]}>
-        Documentația este întocmită pentru încadrarea în CATUC (Legea 169/2026) art. 299 alin. (2) lit. c) — anexă fără formalități.
-        Beneficiarul răspunde de respectarea condițiilor, în solidar cu proiectanții și executanții (art. 299 alin. 4).
+        {p3
+          ? "Proiect tehnic de execuție cu conținut simplificat pentru notificare, CATUC (Legea 169/2026) art. 294 alin. (2) lit. a) pct. (i) și art. 295. Se depune cu formularul oficial F-NOT_01, extrasul de carte funciară și dovada plății taxei, numai după semnarea de către arhitectul cu drept de semnătură și inginerul constructor (art. 295 alin. 4)."
+          : "Documentația este întocmită pentru încadrarea în CATUC (Legea 169/2026) art. 299 alin. (2) lit. c) — anexă fără formalități. Beneficiarul răspunde de respectarea condițiilor, în solidar cu proiectanții și executanții (art. 299 alin. 4)."}
       </Text>
     </WrittenPage>
   );
