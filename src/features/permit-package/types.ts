@@ -92,6 +92,8 @@ export interface ProjectData {
   clearHeightM: number;
   /** Lived-in uses placed on a low module (Romanian), for the warning (lowHeight.ts). */
   lowClearanceUsesRo?: string[];
+  /** 5.29: exterior doors in Romanian, from the door data (projectData entranceDoorsRo). */
+  entranceDoorsRo?: string[];
   structure: "timber";
   roof: "flat";
   claddingRo: string;

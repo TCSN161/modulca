@@ -142,7 +142,7 @@ function SceneContent({ modules, viewport }: { modules: ModuleConfig[]; viewport
         return (
           <group key={`mod-${mod.row}-${mod.col}`}>
             <ModuleFloor offsetX={ox} offsetZ={oz} color={floorColor} />
-            <ModuleWalls wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
+            <ModuleWalls module={mod} wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
             {/* No ceiling in combined view — allows orbital camera to see interiors */}
 
             {furniture.map((item) => (

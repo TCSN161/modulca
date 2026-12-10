@@ -222,15 +222,16 @@ const LOT1_LAYOUTS: RoomLayouts[] = [
       {
         // 5.27 (architect feedback A8): door at the south-west corner, so a 160 × 80
         // desk fits on the north wall; a low sideboard (≤ 90 cm, GEN-07 next to the
-        // east window) beside the door. Also keeps the centred DOOR_ZONE free (the
-        // app 3D still centres the door).
+        // east window) beside the door. 5.29: the door is data (door.ts; left = west
+        // seen from outside); the centred DOOR_ZONE stays free too, so the user
+        // can move the door back to the middle.
         id: "desk-wide",
         label: "Large Desk, Corner Door",
         description: "160 cm desk on the north wall, door moved to the corner, low sideboard by the door",
         tier: "free",
         name: { ro: "Birou mare, ușa la colț", en: "Large desk, corner door", nl: "Groot bureau, deur in de hoek" },
         about: { ro: "Birou de 160 cm pe peretele de nord, ușa mutată spre colț, bufet jos lângă ușă", en: "160 cm desk on the north wall, door moved to the corner, low sideboard by the door", nl: "Bureau van 160 cm tegen de noordwand, deur naar de hoek verplaatst, laag dressoir bij de deur" },
-        doorOffsetM: -0.7,
+        door: { position: "left", hinge: "left" },
         furniture: [
           { id: "desk", label: "Office Desk", x: 0.25, z: 0.25, width: 1.6, depth: 0.8, height: 0.74, color: "#C8A165" },
           { id: "drawers", label: "Drawer Unit", x: 2.0, z: 0.25, width: 0.42, depth: 0.55, height: 0.57, color: "#F0EDE5" },

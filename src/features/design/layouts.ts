@@ -16,6 +16,7 @@
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
+import type { DoorSpec } from "./door";
 
 export type Facing = "south" | "north" | "east" | "west";
 
@@ -59,13 +60,10 @@ export interface LayoutPreset {
   /** Side whose centred door the preset leaves free. Default south; turns with the layout. */
   doorSide?: Facing;
   /**
-   * 5.27 (architect feedback A8): offset of the door centre from the middle of
-   * its wall, m, in the preset frame (south door: − = towards the west corner).
-   * Default 0 = centred. Today only the P2 package drawings place the door by
-   * it; the app plan and 3D still centre the door (follow-up), so presets that
-   * set it also keep the centred DOOR_ZONE free (layouts.overlap.test.ts).
+   * 5.29: the preset's automatic door on `doorSide` (door.ts resolveDoor; the
+   * user's choice on the module wins). 5.27 A8: desk-wide → left corner.
    */
-  doorOffsetM?: number;
+  door?: DoorSpec;
   /** 5.16: translated name / description for the picker (falls back to label / description). */
   name?: PresetText;
   about?: PresetText;

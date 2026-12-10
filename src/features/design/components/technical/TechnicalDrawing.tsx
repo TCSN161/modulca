@@ -8,6 +8,7 @@ import type { TierId } from "../../specs/tierBuildUps";
 import { DRAWING_LABELS, DRAWING_SCALES } from "./drawingConstants";
 import CombinedFloorPlanDrawing from "./drawings/CombinedFloorPlanDrawing";
 import FloorPlanDrawing from "./drawings/FloorPlanDrawing";
+import { moduleDoors } from "../../rules/adapt";
 import SectionAADrawing from "./drawings/SectionDrawing";
 import FrontElevationDrawing from "./drawings/ElevationDrawing";
 import WallDetailDrawing from "./drawings/WallDetailDrawing";
@@ -91,6 +92,7 @@ export default function TechnicalDrawing({
           wallMat={wallMat}
           preset={preset}
           wallConfigs={module.wallConfigs}
+          doors={moduleDoors(module)}
           moduleTypeLabel={moduleType?.label}
           moduleLabel={module.label}
         />

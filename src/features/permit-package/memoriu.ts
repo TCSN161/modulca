@@ -29,6 +29,14 @@ export const STATUS_RO: Record<CheckStatus, string> = {
   fail: "NU este îndeplinit",
 };
 
+/** 5.29: " Ușa de intrare (90 × …): pe latura de sud, …." from the door data. */
+function doorsLineRo(doors: string[] | undefined): string {
+  if (!doors?.length) return "";
+  return doors.length === 1
+    ? ` Ușa de intrare, de 90 cm, este ${doors[0]}.`
+    : ` Ușile de intrare, de 90 cm: ${doors.join("; ")}.`;
+}
+
 const blank = (v: string | number | undefined, dots = "……………") => (v === undefined || v === "" ? dots : String(v));
 
 const FOUNDATION_TEXT: Record<PackageInputs["project"]["foundation"], string> = {
@@ -123,7 +131,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
     {
       title: "5. Materiale și finisaje",
       paragraphs: [
-        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș: ${ROOF_FORM_RO}, la fel pentru toate înălțimile; hidroizolație cu membrană EPDM 1,14 mm, bordură din lemn cu șorț de tablă, jgheab pe latura de nord și burlan. Tâmplărie din lemn sau PVC cu geam termoizolant, cu ancadramente exterioare din lemn.`,
+        `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș: ${ROOF_FORM_RO}, la fel pentru toate înălțimile; hidroizolație cu membrană EPDM 1,14 mm, bordură din lemn cu șorț de tablă, jgheab pe latura de nord și burlan. Tâmplărie din lemn sau PVC cu geam termoizolant, cu ancadramente exterioare din lemn.${doorsLineRo(project.entranceDoorsRo)}`,
         `${INSULATION_LINE_RO} (vezi alcătuirea straturilor de la pct. 4 și secțiunea A-A).`,
         "Interior: placări din plăci de gips-fibră sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
         thermalNoteRo(project.usableAreaM2),

@@ -5,7 +5,7 @@
  */
 import { heightSpec, isSunk } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
-import { getModuleLayout } from "@/features/design/layoutRotation";
+import { doorCentreM, resolveDoor } from "@/features/design/door";
 import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
 import { MODULE_EXT_M } from "../projectData";
 import { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/features/design/specs/moduleSpec";
@@ -116,15 +116,12 @@ export interface Opening {
 }
 
 /**
- * 5.27 (A8): door centre offset from the middle of the wall, m, along the
- * grid axis (x west → east for north / south walls). From the layout preset
- * (doorOffsetM, authored for a south door); applies only when the preset is
- * not rotated and the door is south.
+ * 5.29: door centre offset from the middle of the wall, m, along the grid axis
+ * (x west → east for north / south walls, z north → south for east / west).
+ * From the module's door data (door.ts), the same the app plan and 3D read.
  */
 export function doorOffset(m: ModuleConfig, side: WallSide): number {
-  if (side !== "south") return 0;
-  const { preset, rotation } = getModuleLayout(m);
-  return rotation ? 0 : preset?.doorOffsetM ?? 0;
+  return doorCentreM(side, resolveDoor(m, side).position, MODULE_EXT_M) - MODULE_EXT_M / 2;
 }
 
 /** Façade seen from outside: which modules face it and in which order (left → right). */
@@ -161,8 +158,8 @@ export function openings(modules: ModuleConfig[], side: WallSide, p: Pick<Projec
     // Seen from outside: south and west run with the grid, north and east mirrored.
     const withGrid = side === "south" || side === "west";
     const c = withGrid ? centre : total - centre;
-    // Hinge towards the nearer corner (a centred door hinges on the grid-start side).
-    const hinge: Opening["hinge"] = (off <= 0) === withGrid ? "left" : "right";
+    // Doors: the door data's hinge (already seen from outside); windows: grid-start side.
+    const hinge: Opening["hinge"] = wt === "door" ? resolveDoor(m, side).hinge : withGrid ? "left" : "right";
     out.push({
       kind: wt,
       x: Math.round((c - width / 2) * 100) / 100,

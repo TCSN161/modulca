@@ -16,6 +16,18 @@ import { syncDesignWithLand, buildModules, landMap, type LandBaseline } from "./
 import { readScoped, writeScoped, removeScoped } from "@/shared/lib/projectScope";
 import type { HeightVariant } from "./annex/moduleHeight";
 import { normalizeRotation, toPresetFrame, type LayoutRotation } from "./layoutRotation";
+import { cleanDoorSpec, type DoorSpec } from "./door";
+
+/** 5.29: stored door choices, invalid values dropped (non-destructive load). */
+function cleanDoors(v: unknown): ModuleConfig["doors"] {
+  const out: NonNullable<ModuleConfig["doors"]> = {};
+  if (!v || typeof v !== "object") return out;
+  for (const s of ["north", "south", "east", "west"] as WallSide[]) {
+    const spec = cleanDoorSpec((v as Record<string, unknown>)[s]);
+    if (Object.keys(spec).length) out[s] = spec;
+  }
+  return out;
+}
 import { getPreset, getPresetsForType } from "./layouts";
 import { withInteriorWall, joinModules as joinRooms, separateModules as separateRooms } from "./rooms";
 import { upgradeAutomaticWalls } from "./defaultLayout";
@@ -174,6 +186,11 @@ export interface ModuleConfig {
    * above stay in the preset's own frame.
    */
   layoutRotation?: LayoutRotation;
+  /**
+   * 5.29: the user's door choices per wall (door.ts: position / swing / hinge).
+   * Missing = the layout's automatic door (default centred, swinging in).
+   */
+  doors?: Partial<Record<WallSide, DoorSpec>>;
 }
 
 /** Get the furniture overrides for the module's current layout preset. */
@@ -222,6 +239,8 @@ interface DesignStore {
   setFinishLevel: (level: FinishLevelId) => void;
   updateModuleConfig: (row: number, col: number, config: Partial<ModuleConfig>) => void;
   updateWallConfig: (row: number, col: number, side: WallSide, wallType: WallType) => void;
+  /** 5.29: change the door on one wall (merged into ModuleConfig.doors). */
+  setDoor: (row: number, col: number, side: WallSide, patch: DoorSpec) => void;
   /** A2: the wall between two modules, set on BOTH (shared = same room, door, solid). */
   setInteriorWall: (row: number, col: number, side: WallSide, wallType: WallType) => void;
   /** A2: "Unește în cameră" / "Separă" for the selected modules ("row,col" keys). */
@@ -472,6 +491,14 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
       }),
     })),
 
+  setDoor: (row, col, side, patch) =>
+    set((state) => ({
+      modules: state.modules.map((m) =>
+        m.row === row && m.col === col
+          ? { ...m, doors: { ...m.doors, [side]: cleanDoorSpec({ ...m.doors?.[side], ...patch }) } }
+          : m),
+    })),
+
   setInteriorWall: (row, col, side, wallType) =>
     set((state) => ({ modules: withInteriorWall(state.modules, row, col, side, wallType) })),
 
@@ -629,6 +656,7 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
           furnitureOverrides: cleanedOverrides,
           wallThicknessConfigs: migratedThickness,
           layoutRotation: normalizeRotation(m.layoutRotation),
+          ...(m.doors ? { doors: cleanDoors(m.doors) } : {}),
         };
       });
       set({

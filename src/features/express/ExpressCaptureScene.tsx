@@ -70,7 +70,7 @@ function House({ modules, ceilingRef }: { modules: ModuleConfig[]; ceilingRef: R
         return (
           <group key={`m-${mod.row}-${mod.col}`}>
             <ModuleFloor offsetX={ox} offsetZ={oz} color={floorColor} />
-            <ModuleWalls wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
+            <ModuleWalls module={mod} showSwing={false} wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
             {furniture.map((item) => (
               <StaticFurniturePiece key={item.id} item={item} override={overrides[item.id]} offsetX={ox} offsetZ={oz} />
             ))}

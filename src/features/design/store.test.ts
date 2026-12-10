@@ -142,3 +142,20 @@ describe("getEffectiveThickness", () => {
     expect(result).toEqual({ north: 25, south: 25, east: 15, west: 25 });
   });
 });
+
+/* 5.29: door data on the module (door.ts) */
+describe("setDoor", () => {
+  it("merges the user's door choice per wall and drops invalid values", async () => {
+    const { useDesignStore } = await import("./store");
+    const mod = {
+      row: 0, col: 0, moduleType: "garden-office", label: "M1", layoutPreset: "desk-wide",
+      floorFinish: "oak", wallColor: "white", furnitureOverrides: {},
+      wallConfigs: { north: "solid", south: "door", east: "window", west: "solid" },
+    } as ModuleConfig;
+    useDesignStore.setState({ modules: [mod] });
+    const { setDoor } = useDesignStore.getState();
+    setDoor(0, 0, "south", { position: "right" });
+    setDoor(0, 0, "south", { swing: "out", hinge: "sideways" as never });
+    expect(useDesignStore.getState().modules[0].doors).toEqual({ south: { position: "right", swing: "out" } });
+  });
+});

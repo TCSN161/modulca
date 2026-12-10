@@ -80,7 +80,7 @@ const SceneContent = memo(function SceneContent({ module, lighting, showPlants, 
 
       <group position={[-MODULE_SIZE / 2, 0, -MODULE_SIZE / 2]}>
         <ModuleFloor color={floorColor} />
-        <ModuleWalls wallConfigs={module.wallConfigs} wallColor={wallColor} wallThickness={effectiveThickness} />
+        <ModuleWalls module={module} showSwing={false} wallConfigs={module.wallConfigs} wallColor={wallColor} wallThickness={effectiveThickness} />
         {showCeiling && <ModuleCeiling />}
 
         {furniture.map((item) => (

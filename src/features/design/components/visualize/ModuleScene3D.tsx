@@ -201,7 +201,7 @@ function SceneContent({ module, furniture, overrides, floorColor, wallColor, hig
       {/* Module structure */}
       <group position={[-MODULE_SIZE / 2, 0, -MODULE_SIZE / 2]}>
         <Floor color={floorColor} />
-        <Walls color={wallColor} wallConfigs={module.wallConfigs} wallThickness={getEffectiveThickness(module)} heights={wallHeights(module.heightVariant)} />
+        <Walls color={wallColor} module={module} wallConfigs={module.wallConfigs} wallThickness={getEffectiveThickness(module)} heights={wallHeights(module.heightVariant)} />
         <Ceiling height={heightSpec(module.heightVariant).clearM} />
 
         {/* Invisible drag plane */}

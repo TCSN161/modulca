@@ -6,12 +6,15 @@ import {
   MODULE_SIZE,
   WALL_HEIGHT,
   WALL_THICKNESS,
-  DOOR_WIDTH,
   DOOR_HEIGHT,
   WINDOW_BOTTOM,
   WINDOW_TOP,
 } from "./constants";
 import { highWindowBoxes } from "../../shared/highWindow3d";
+import { doorWall3D } from "../../shared/door3d";
+import { DoorLeaf } from "../../shared/DoorLeaf";
+import { defaultDoor, resolveDoor, type Door, type DoorModule } from "../../../door";
+import type { Facing } from "../../../layouts";
 
 /** 5.12: per-module wall, door and window-head heights (m). */
 export interface WallHeights { wall: number; door: number; windowTop: number }
@@ -65,9 +68,10 @@ function buildWall(
   wallColor: string,
   isHorizontal: boolean,
   hs: WallHeights = STANDARD_HEIGHTS,
+  door: Door = defaultDoor(key as Facing),
 ): ReactElement[] {
   // 5.12: wall / door / window heights of this module (low variant = 1.90 m clear)
-  const WALL_HEIGHT = hs.wall, HALF_HEIGHT = hs.wall / 2, DOOR_HEIGHT = hs.door, WINDOW_TOP = hs.windowTop;
+  const WALL_HEIGHT = hs.wall, DOOR_HEIGHT = hs.door, WINDOW_TOP = hs.windowTop;
   const walls: ReactElement[] = [];
 
   if (wallType === "none") return walls;
@@ -115,27 +119,10 @@ function buildWall(
     return walls;
   }
 
-  // "door"
-  const wallLen = isHorizontal ? fullSize[0] : fullSize[2];
-  const doorLeft = (wallLen - DOOR_WIDTH) / 2;
-  const doorRight = doorLeft + DOOR_WIDTH;
-  const rightWidth = wallLen - doorRight;
-  const topHeight = WALL_HEIGHT - DOOR_HEIGHT;
-
-  if (isHorizontal) {
-    const baseX = pos[0] - wallLen / 2;
-    const baseZ = pos[2];
-    walls.push(<WallSegment key={`${key}-l`} position={[baseX + doorLeft / 2, HALF_HEIGHT, baseZ]} size={[doorLeft, WALL_HEIGHT, wt]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-r`} position={[baseX + doorRight + rightWidth / 2, HALF_HEIGHT, baseZ]} size={[rightWidth, WALL_HEIGHT, wt]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-t`} position={[pos[0], DOOR_HEIGHT + topHeight / 2, baseZ]} size={[DOOR_WIDTH, topHeight, wt]} color={wallColor} />);
-  } else {
-    const baseX = pos[0];
-    const baseZ = pos[2] - wallLen / 2;
-    walls.push(<WallSegment key={`${key}-l`} position={[baseX, HALF_HEIGHT, baseZ + doorLeft / 2]} size={[wt, WALL_HEIGHT, doorLeft]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-r`} position={[baseX, HALF_HEIGHT, baseZ + doorRight + rightWidth / 2]} size={[wt, WALL_HEIGHT, rightWidth]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-t`} position={[baseX, DOOR_HEIGHT + topHeight / 2, pos[2]]} size={[wt, topHeight, DOOR_WIDTH]} color={wallColor} />);
-  }
-
+  // "door" — 5.29: position / swing / hinge from the door data (door.ts)
+  const { boxes, leaf } = doorWall3D(key, pos, fullSize, isHorizontal, key as Facing, door, WALL_HEIGHT, DOOR_HEIGHT);
+  for (const b of boxes) walls.push(<WallSegment key={b.key} position={b.position} size={b.size} color={wallColor} />);
+  walls.push(<DoorLeaf key={`${key}-leaf`} leaf={leaf} />);
   return walls;
 }
 
@@ -143,7 +130,8 @@ function buildWall(
 /*  Walls using wallConfigs                                            */
 /* ------------------------------------------------------------------ */
 
-export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HEIGHTS }: { color: string; wallConfigs: WallConfigs; wallThickness?: WallThicknessConfigs; heights?: WallHeights }) {
+export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HEIGHTS, module }: { color: string; wallConfigs: WallConfigs; wallThickness?: WallThicknessConfigs; heights?: WallHeights; /** 5.29: door data source (door.ts) */ module?: DoorModule }) {
+  const doorOf = (s: Facing) => (module ? resolveDoor(module, s) : defaultDoor(s));
   const walls: ReactElement[] = [];
   const WALL_HEIGHT = heights.wall, HALF_HEIGHT = heights.wall / 2;
   const wc = wallConfigs;
@@ -159,7 +147,7 @@ export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HE
     ...buildWall(
       "north", [MODULE_SIZE / 2, HALF_HEIGHT, tN / 2],
       [MODULE_SIZE, WALL_HEIGHT, tN],
-      wc.north, color, true, heights,
+      wc.north, color, true, heights, doorOf("north"),
     ),
   );
 
@@ -168,7 +156,7 @@ export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HE
     ...buildWall(
       "south", [MODULE_SIZE / 2, HALF_HEIGHT, MODULE_SIZE - tS / 2],
       [MODULE_SIZE, WALL_HEIGHT, tS],
-      wc.south, color, true, heights,
+      wc.south, color, true, heights, doorOf("south"),
     ),
   );
 
@@ -177,7 +165,7 @@ export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HE
     ...buildWall(
       "west", [tW / 2, HALF_HEIGHT, MODULE_SIZE / 2],
       [tW, WALL_HEIGHT, MODULE_SIZE],
-      wc.west, color, false, heights,
+      wc.west, color, false, heights, doorOf("west"),
     ),
   );
 
@@ -186,7 +174,7 @@ export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HE
     ...buildWall(
       "east", [MODULE_SIZE - tE / 2, HALF_HEIGHT, MODULE_SIZE / 2],
       [tE, WALL_HEIGHT, MODULE_SIZE],
-      wc.east, color, false, heights,
+      wc.east, color, false, heights, doorOf("east"),
     ),
   );
 

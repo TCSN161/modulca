@@ -6,7 +6,9 @@ import {
   type WallMat,
   type Preset,
 } from "../drawingConstants";
-import type { WallConfigs, WallType } from "../../../store";
+import type { WallConfigs, WallSide, WallType } from "../../../store";
+import type { Door } from "../../../door";
+import { DoorTechSvg } from "../../shared/DoorPlanSvg";
 
 interface FloorPlanProps {
   floorColor: string;
@@ -15,6 +17,8 @@ interface FloorPlanProps {
   wallMat: WallMat;
   preset: Preset;
   wallConfigs?: WallConfigs;
+  /** 5.29: door data per side (door.ts resolveDoor); missing = centred door. */
+  doors?: Partial<Record<WallSide, Door>>;
   moduleTypeLabel?: string;
   moduleLabel?: string;
 }
@@ -26,6 +30,7 @@ export default function FloorPlanDrawing({
   wallMat,
   preset,
   wallConfigs,
+  doors,
   moduleTypeLabel,
   moduleLabel,
 }: FloorPlanProps) {
@@ -84,6 +89,7 @@ export default function FloorPlanDrawing({
       {/* NORTH wall */}
       <WallSegment2D
         wallType={north}
+        side="north" door={doors?.north}
         x={fpX} y={fpY}
         length={w} thickness={wt}
         orientation="horizontal"
@@ -93,6 +99,7 @@ export default function FloorPlanDrawing({
       {/* SOUTH wall */}
       <WallSegment2D
         wallType={south}
+        side="south" door={doors?.south}
         x={fpX} y={fpY + w - wt}
         length={w} thickness={wt}
         orientation="horizontal"
@@ -103,6 +110,7 @@ export default function FloorPlanDrawing({
       {/* WEST wall */}
       <WallSegment2D
         wallType={west}
+        side="west" door={doors?.west}
         x={fpX} y={fpY}
         length={w} thickness={wt}
         orientation="vertical"
@@ -113,6 +121,7 @@ export default function FloorPlanDrawing({
       {/* EAST wall */}
       <WallSegment2D
         wallType={east}
+        side="east" door={doors?.east}
         x={fpX + w - wt} y={fpY}
         length={w} thickness={wt}
         orientation="vertical"
@@ -363,6 +372,8 @@ function WallSegment2D({
   doorW,
   winW,
   doorSwingSide,
+  side,
+  door,
 }: {
   wallType: WallType;
   x: number;
@@ -373,6 +384,8 @@ function WallSegment2D({
   doorW: number;
   winW: number;
   doorSwingSide?: "top" | "bottom" | "left" | "right";
+  side: WallSide;
+  door?: Door;
 }) {
   const isH = orientation === "horizontal";
 
@@ -429,6 +442,11 @@ function WallSegment2D({
         />
       </g>
     );
+  }
+
+  // 5.29: door from the door data (position / swing / hinge)
+  if (wallType === "door" && door) {
+    return <DoorTechSvg side={side} door={door} x={x} y={y} len={length} thick={thickness} />;
   }
 
   // ── Door: opening in center with proper architectural door swing arc ──
