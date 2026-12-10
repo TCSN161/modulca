@@ -105,7 +105,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
         heightStackRo(project),
         ...(lowWarning ? [lowWarning] : []),
         entranceRo(project),
-        `Anexa se amplasează pe aceeași parcelă cu locuința unifamilială existentă${site.distanceToHouseM !== undefined ? `, la ${roNum(site.distanceToHouseM)} m de aceasta` : ""}${site.distanceToBoundaryM !== undefined ? ` și la cel puțin ${roNum(site.distanceToBoundaryM)} m de limitele de proprietate` : ""}. Distanțele față de vecini respectă Codul civil (art. 612 și următoarele) și regulamentul local de urbanism.`,
+        `Anexa se amplasează pe aceeași parcelă cu locuința unifamilială existentă${site.distanceToHouseM !== undefined ? `, la ${roNum(site.distanceToHouseM)} m de aceasta` : ""}${site.distanceToBoundaryM !== undefined ? ` și la cel puțin ${roNum(site.distanceToBoundaryM)} m de limitele de proprietate` : ""}. Distanțele față de vecini respectă Codul civil (art. 612 și următoarele) și regulamentul local de urbanism (planșa A-00, plan de situație).`,
       ],
     },
     {
@@ -141,7 +141,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       title: "6. Instalații",
       paragraphs: [
         project.electrical
-          ? "Instalația electrică: circuit separat din tabloul locuinței, cu protecție diferențială de 30 mA, cablu pozat îngropat în tub de protecție sau aparent; prize și iluminat interior / exterior. Se execută de un electrician autorizat ANRE, care emite buletinul de verificare a prizei de pământ."
+          ? "Instalația electrică (planșa IE-01): circuit separat din tabloul locuinței, protejat cu întrerupător automat diferențial (RCBO) C16 A / 30 mA, cablu 3×2,5 mm² în tub de protecție până la tabloul anexei TE-A; în TE-A, circuit de iluminat C10 A (cablu 3×1,5 mm²) și circuit de prize C16 A (cablu 3×2,5 mm²); prize cu împământare, întrerupător lângă ușă, iluminat interior LED și aplică exterioară IP44; conductorul de protecție legat la priza de pământ a locuinței. Se execută și se verifică numai de un electrician autorizat ANRE, care emite buletinul de verificare."
           : "Anexa nu are instalații.",
         "Anexa nu are instalații de apă, canalizare sau gaz. Apele pluviale de pe acoperiș se colectează cu jgheab și burlan și se descarcă pe terenul propriu.",
       ],

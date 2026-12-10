@@ -10,6 +10,10 @@ import { translateRo } from "../drawings/roLabels";
 import { FoundationSheet, PlanSheet, RoofSheet } from "../drawings/planSheets";
 import { ElevationSheet, SectionSheet } from "../drawings/viewSheets";
 import { BaseDetailSheet } from "../drawings/baseDetailSheet";
+import { SitePlanSheet, sitePlanScale } from "../drawings/sitePlanSheet";
+import { ElectricalSheet } from "../drawings/electricalSheet";
+import { packageFeederM } from "../electrical";
+import { siteLayoutFor } from "../sitePlan";
 import { sunkProject } from "../sunkText";
 import { sheetsFor } from "../projectData";
 import { titleBlockFields } from "../titleBlock";
@@ -33,8 +37,12 @@ export function drawingSheets(inp: PackageInputs, modules: ModuleConfig[]): Shee
     "A-05": <ElevationSheet {...props} sides={["east", "west"]} />,
     "A-06": <RoofSheet {...props} />,
     "A-07": <BaseDetailSheet />,
+    "A-00": <SitePlanSheet inp={inp} />,
+    "IE-01": <ElectricalSheet modules={modules} denom={denom} feederM={packageFeederM(inp)} />,
   };
-  return sheetsFor(inp.level, denom, { sunk: sunkProject(inp.project) }).map((info) => ({ info, tree: trees[info.number] }));
+  const siteDenom = sitePlanScale(siteLayoutFor(inp));
+  return sheetsFor(inp.level, denom, { sunk: sunkProject(inp.project), siteDenom, electrical: inp.project.electrical })
+    .map((info) => ({ info, tree: trees[info.number] }));
 }
 
 export { translateRo };

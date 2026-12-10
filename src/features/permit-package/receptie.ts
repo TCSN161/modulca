@@ -73,7 +73,7 @@ export function carteTehnica(inp: PackageInputs): CtChapter[] {
     pk("Borderou"),
     pk("Memoriu tehnic simplificat"),
     pk("Fișa de conformitate art. 299 (semnată de beneficiar)"),
-    ...sheetsFor(inp.level, 50, { sunk: sunkProject(inp.project) }).map((s) => pk(`Planșa ${s.number} — ${s.titleRo}`)),
+    ...sheetsFor(inp.level, 50, { sunk: sunkProject(inp.project), electrical: inp.project.electrical }).map((s) => pk(`Planșa ${s.number} — ${s.titleRo}`)),
     ...(ready("cerere-art295-9") ? [pk("Cererea de încadrare art. 295 alin. (9)"), { title: "Răspunsul scris al primăriei la cererea de încadrare", source: "beneficiar" as const }] : []),
   ];
   return [

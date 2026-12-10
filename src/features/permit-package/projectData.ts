@@ -89,14 +89,17 @@ export const roDate = (iso: string) => {
 };
 
 /**
- * Drawing set of a package, in borderou order (A = arhitectură). `denom` from drawings/geometry setScale().
+ * Drawing set of a package, in borderou order (A = arhitectură, IE = instalații electrice). `denom` from drawings/geometry setScale().
  * 5.28: the sunk low module adds A-07, the 1:10 base detail (gravel dish, drain, flashing, grating).
+ * 5.30: P2+ open with A-00 plan de situație (`siteDenom`, default 1:500) and close with IE-01 when the annex has electricity.
  */
-export function sheetsFor(level: PackageLevel, denom = 50, o: { sunk?: boolean } = {}): SheetInfo[] {
+export function sheetsFor(level: PackageLevel, denom = 50, o: { sunk?: boolean; siteDenom?: number; electrical?: boolean } = {}): SheetInfo[] {
   const sc = `1:${denom}`;
   const plan: SheetInfo = { number: "A-01", titleRo: "Plan parter", scale: sc, format: "A3" };
   if (level === "P0") return [plan];
+  const p2up = level !== "P1";
   return [
+    ...(p2up ? [{ number: "A-00", titleRo: "Plan de situație", scale: `1:${o.siteDenom ?? 500}`, format: "A3" } as SheetInfo] : []),
     plan,
     { number: "A-02", titleRo: "Plan fundare", scale: sc, format: "A3" },
     { number: "A-03", titleRo: "Secțiune transversală A-A", scale: sc, format: "A3" },
@@ -104,5 +107,6 @@ export function sheetsFor(level: PackageLevel, denom = 50, o: { sunk?: boolean }
     { number: "A-05", titleRo: "Fațade Est și Vest", scale: sc, format: "A3" },
     { number: "A-06", titleRo: "Plan acoperiș", scale: sc, format: "A3" },
     ...(o.sunk ? [{ number: "A-07", titleRo: "Detaliu bază modul îngropat", scale: "1:10", format: "A3" } as SheetInfo] : []),
+    ...(p2up && o.electrical ? [{ number: "IE-01", titleRo: "Schemă electrică monofilară și amplasarea aparatelor", scale: sc, format: "A3" } as SheetInfo] : []),
   ];
 }

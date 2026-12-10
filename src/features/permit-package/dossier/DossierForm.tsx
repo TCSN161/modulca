@@ -10,6 +10,7 @@ import { DOSSIER_FIELD_UI, DOSSIER_UI } from "./i18n";
 import { saveDossier, type DossierSource } from "./storage";
 import { missingFields, type P2Dossier, type YesNo } from "./types";
 import SiteChecklistForm from "./SiteChecklistForm";
+import SitePlanForm from "./SitePlanForm";
 
 type TextField = "fullName" | "siteAddress" | "locality" | "county" | "cadastralNo" | "landBookNo";
 
@@ -120,6 +121,8 @@ export default function DossierForm({
           {area.hint && <span className="text-[11px] text-gray-500">{area.hint[lang]}</span>}
         </label>
       </div>
+
+      <SitePlanForm value={value.sitePlan} onChange={(v) => set("sitePlan", v)} lang={lang} />
 
       {sunk && <SiteChecklistForm value={value.siteChecks ?? {}} onChange={(a) => set("siteChecks", a)} lang={lang} />}
 

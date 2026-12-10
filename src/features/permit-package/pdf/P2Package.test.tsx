@@ -65,7 +65,9 @@ describe("P2 package PDF", () => {
     const base = pageCount(await renderToBuffer(<P2PackageDocument inp={SAMPLE_P2} modules={SAMPLE_MODULES} />));
     const buf = await renderToBuffer(<P2PackageDocument inp={inp} modules={SAMPLE_MODULES} />);
     if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, "MCA-2026-0001-P2-piloti.pdf"), buf);
-    expect(pageCount(buf)).toBe(base + 1);
+    // 5.30: the cartea tehnică (now listing A-00 and IE-01) may also run onto a 2nd page with the town-hall answer line.
+    expect(pageCount(buf)).toBeGreaterThanOrEqual(base + 1);
+    expect(pageCount(buf)).toBeLessThanOrEqual(base + 2);
   }, 30000);
   it("renders borderou + memoriu + fișa + 6 A3 sheets", async () => {
     const buf = await renderToBuffer(<P2PackageDocument inp={SAMPLE_P2} modules={SAMPLE_MODULES} />);

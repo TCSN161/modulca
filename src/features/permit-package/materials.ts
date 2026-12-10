@@ -16,6 +16,7 @@ import { buildUp, downpipeCount, entranceSteps, openings, supports } from "./dra
 import { MODULE_EXT_M, MODULE_INT_M } from "./projectData";
 import type { ProjectData } from "./types";
 import { sunkBaseLines, sunkDoorLines } from "./sunkMaterials";
+import { electricalQuantities } from "./electrical";
 
 export type MaterialGroup = "fundare" | "structura" | "anvelopa" | "acoperis" | "tamplarie" | "finisaje" | "instalatii" | "prinderi";
 
@@ -81,7 +82,8 @@ function envelope(modules: ModuleConfig[], project: Pick<ProjectData, "heightVar
   };
 }
 
-export function materialList(modules: ModuleConfig[], project: ProjectData): MaterialLine[] {
+/** 5.30: `o.feederM` = feeder length from the site plan (electrical.ts feederLength); default 20 m. */
+export function materialList(modules: ModuleConfig[], project: ProjectData, o: { feederM?: number } = {}): MaterialLine[] {
   const n = Math.max(1, modules.length);
   const env = envelope(modules, project);
   const floor = n * MODULE_EXT_M * MODULE_EXT_M;
@@ -152,13 +154,19 @@ export function materialList(modules: ModuleConfig[], project: ProjectData): Mat
   out.push(fromPrice("finisaje", "floor-vinyl-lvt", r1(usable), "EN 14041", "Pardoseală vinilică LVT", "pe OSB"));
   out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
 
-  // ── Instalație electrică ──
+  // ── Instalație electrică (5.30: same data as the IE-01 scheme, electrical.ts) ──
   if (project.electrical) {
-    out.push(fromPrice("instalatii", "elec-cable-3x2.5", 25 + 10 * n, "EN 50575 (CPR, clasa de reacție la foc)", "Cablu 3×2,5 mm²", "de la tabloul locuinței, în tub de protecție"));
-    out.push(fromPrice("instalatii", "elec-rcd-breaker", 1, "— (Directiva joasă tensiune, declarație UE)", "Întrerupător automat cu protecție diferențială", "30 mA, 16 A"));
-    out.push(fromPrice("instalatii", "elec-socket", 3 * n, "— (declarație UE de conformitate)", "Priză cu împământare", "îngropată, 16 A"));
-    out.push(fromPrice("instalatii", "elec-switch", n, "— (declarație UE de conformitate)", "Întrerupător", "simplu, îngropat"));
-    out.push(fromPrice("instalatii", "elec-led-panel", n, "— (declarație UE de conformitate)", "Corp de iluminat LED", "interior, IP44 lângă ușă"));
+    const q = electricalQuantities(modules, o.feederM);
+    out.push(fromPrice("instalatii", "elec-cable-3x2.5", q.feederM + q.socketCableM, "EN 50575 (CPR, clasa de reacție la foc)", "Cablu 3×2,5 mm²", `alimentare din tabloul locuinței (${q.feederM} m, în tub de protecție) + circuitul de prize`));
+    out.push(fromPrice("instalatii", "elec-cable-3x1.5", q.lightCableM, "EN 50575 (CPR, clasa de reacție la foc)", "Cablu 3×1,5 mm²", "circuitul de iluminat"));
+    out.push({ group: "instalatii", nameRo: "Tub de protecție pentru cablul de alimentare", spec: "pentru exterior; cu bandă avertizoare dacă e îngropat", unit: "m", quantity: q.feederM, dopStandard: "EN 61386 (declarație UE)" });
+    out.push(fromPrice("instalatii", "elec-rcd-breaker", 1, "— (Directiva joasă tensiune, declarație UE)", "Întrerupător automat cu protecție diferențială (RCBO)", "C16 A / 30 mA, tip A, în tabloul locuinței"));
+    out.push(fromPrice("instalatii", "elec-consumer-unit", 1, "EN 61439-3 (declarație UE)", "Tablou electric anexă TE-A", "4–6 module, cu bară PE"));
+    out.push({ group: "instalatii", nameRo: "Aparataj TE-A: separator 2P 25 A, MCB C10 A, MCB C16 A", spec: "montaj pe șină DIN", unit: "set", quantity: 1, dopStandard: "EN 60898-1 / EN 60947-3 (declarație UE)" });
+    out.push(fromPrice("instalatii", "elec-socket", q.sockets, "— (declarație UE de conformitate)", "Priză cu împământare", "16 A, la 30 cm de pardoseală"));
+    out.push(fromPrice("instalatii", "elec-switch", q.switches, "— (declarație UE de conformitate)", "Întrerupător", "dublu la ușa de intrare (interior + exterior), la 1,10 m"));
+    out.push(fromPrice("instalatii", "elec-led-panel", q.interiorLights, "— (declarație UE de conformitate)", "Corp de iluminat LED interior", "aplică de tavan"));
+    if (q.exteriorLights) out.push({ group: "instalatii", nameRo: "Corp de iluminat LED exterior", spec: "IP44, deasupra ușii", unit: "buc", quantity: q.exteriorLights, dopStandard: "— (declarație UE de conformitate)" });
   }
 
   // ── Prinderi ──

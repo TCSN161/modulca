@@ -10,6 +10,7 @@
  */
 import type { ClientData, SiteData } from "../types";
 import { normalizeSiteAnswers, type SiteAnswers } from "../siteChecklist";
+import { normalizeSitePlan, type SitePlanInput } from "../sitePlan";
 
 export type YesNo = "yes" | "no" | "";
 
@@ -31,6 +32,8 @@ export interface P2Dossier {
   otherAnnexesM2: number | null;
   /** 5.28: R11 §5 site checklist answers, asked only for the sunk low module (siteChecklist.ts). */
   siteChecks?: SiteAnswers;
+  /** 5.30: plot outline, existing house and annex position for the site plan (A-00); all optional. */
+  sitePlan?: SitePlanInput;
   /** ISO timestamp of the last save. */
   updatedAt?: string;
 }
@@ -47,7 +50,7 @@ export const EMPTY_DOSSIER: P2Dossier = {
   otherAnnexesM2: null,
 };
 
-export type DossierField = Exclude<keyof P2Dossier, "updatedAt" | "landBookNo" | "siteChecks">;
+export type DossierField = Exclude<keyof P2Dossier, "updatedAt" | "landBookNo" | "siteChecks" | "sitePlan">;
 /** Required fields, in form order (land book is optional). */
 export const REQUIRED_FIELDS: DossierField[] = [
   "fullName", "siteAddress", "locality", "county", "cadastralNo", "rural", "outsideProtected", "otherAnnexesM2",
@@ -71,6 +74,7 @@ export function normalizeDossier(raw: unknown): P2Dossier {
     outsideProtected: yn(o.outsideProtected),
     otherAnnexesM2: Number.isFinite(area) && area >= 0 && area < 10_000 ? Math.round(area * 100) / 100 : null,
     ...(o.siteChecks && typeof o.siteChecks === "object" ? { siteChecks: normalizeSiteAnswers(o.siteChecks) } : {}),
+    ...(normalizeSitePlan(o.sitePlan) ? { sitePlan: normalizeSitePlan(o.sitePlan) } : {}),
     ...(typeof o.updatedAt === "string" ? { updatedAt: o.updatedAt } : {}),
   };
 }
@@ -98,7 +102,7 @@ export function fullSiteAddress(d: P2Dossier): string {
  * (next to a house, PUG, intravilan, metropolitan area) stay "unknown": the
  * compliance sheet prints them "de confirmat" and the client ticks them.
  */
-export function dossierToInputs(d: P2Dossier): { client: ClientData; site: SiteData } {
+export function dossierToInputs(d: P2Dossier): { client: ClientData; site: SiteData; sitePlan?: SitePlanInput } {
   return {
     client: {
       fullName: d.fullName,
@@ -117,5 +121,6 @@ export function dossierToInputs(d: P2Dossier): { client: ClientData; site: SiteD
       otherAnnexesM2: d.otherAnnexesM2 ?? undefined,
       pugRespected: "unknown",
     },
+    ...(d.sitePlan ? { sitePlan: d.sitePlan } : {}),
   };
 }

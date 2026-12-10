@@ -90,7 +90,7 @@ export function montaj(inp: PackageInputs): TextSection[] {
     ...(project.electrical
       ? [{
           title: "Etapa 6 — Instalația electrică",
-          paragraphs: ["Racordul la tabloul locuinței, circuitul separat cu protecție diferențială de 30 mA și verificarea prizei de pământ le face un electrician autorizat ANRE, care predă buletinul de verificare (se păstrează în cartea tehnică)."],
+          paragraphs: ["Racordul la tabloul locuinței, circuitul separat cu protecție diferențială de 30 mA, tabloul anexei TE-A și verificarea prizei de pământ le face un electrician autorizat ANRE, după schema din planșa IE-01; el predă buletinul de verificare (se păstrează în cartea tehnică)."],
         }]
       : []),
     {

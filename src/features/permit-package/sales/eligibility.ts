@@ -11,6 +11,7 @@ import type { ModuleConfig } from "@/features/design/store";
 import { isP2Height, isSunk } from "@/features/design/annex/moduleHeight";
 import { evaluateSiteChecks } from "../siteChecklist";
 import { checkArt299 } from "../conformity";
+import { applySiteChecks } from "../sitePlan";
 import { dossierToInputs, isDossierComplete, type P2Dossier } from "../dossier/types";
 import { buildProjectData } from "../projectData";
 import type { FoundationVariant, LocalText, PackageInputs } from "../types";
@@ -43,7 +44,7 @@ export function projectNoFor(projectId: string, date = new Date().toISOString().
 
 /** The package inputs (A client · B site · C project) for P2. */
 export function buildP2Inputs(modules: ModuleConfig[], dossier: P2Dossier, o: P2BuildOptions): PackageInputs {
-  const { client, site } = dossierToInputs(dossier);
+  const { client, site, sitePlan } = dossierToInputs(dossier);
   const date = o.date ?? new Date().toISOString().slice(0, 10);
   const project = buildProjectData(modules, {
     projectNo: projectNoFor(o.projectId, date),
@@ -51,7 +52,7 @@ export function buildP2Inputs(modules: ModuleConfig[], dossier: P2Dossier, o: P2
     foundation: o.foundation,
     date,
   });
-  return { level: "P2", client, site, project };
+  return applySiteChecks({ level: "P2", client, site, project, ...(sitePlan ? { sitePlan } : {}) });
 }
 
 const FAIL_REASON: Record<string, P2BlockReason> = {

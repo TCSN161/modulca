@@ -5,6 +5,7 @@
 import { Text, View } from "@react-pdf/renderer";
 import type { ModuleConfig } from "@/features/design/store";
 import { GROUP_RO, materialList, roQty, type MaterialGroup } from "../materials";
+import { packageFeederM } from "../electrical";
 import { INSULATION_LINE_RO } from "../drawings/layers";
 import type { PackageInputs } from "../types";
 import { INK, MM, MUTED, s } from "./theme";
@@ -27,7 +28,7 @@ function Head() {
 }
 
 export function MaterialsPage({ inp, modules }: { inp: PackageInputs; modules: ModuleConfig[] }) {
-  const lines = materialList(modules, inp.project);
+  const lines = materialList(modules, inp.project, { feederM: packageFeederM(inp) });
   const groups = [...new Set(lines.map((l) => l.group))] as MaterialGroup[];
   let no = 0;
   return (

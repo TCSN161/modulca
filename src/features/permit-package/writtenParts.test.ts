@@ -87,10 +87,14 @@ describe("PV recepție / carte tehnică / ghid RNC", () => {
     expect(intro).toContain("art. 299 alin. 5");
     expect(pvChecks(SAMPLE_P2).some((c) => c.text.includes("2,50 m"))).toBe(true);
   });
-  it("carte tehnică: 4 chapters (art. 530), lists the 6 sheets; piles add the town-hall answer", () => {
+  it("carte tehnică: 4 chapters (art. 530), lists the 8 sheets (A-00 … A-06, IE-01); piles add the town-hall answer", () => {
     const ct = carteTehnica(SAMPLE_P2);
     expect(ct.map((c) => c.title[0])).toEqual(["A", "B", "C", "D"]);
-    expect(ct[0].items.filter((i) => i.title.startsWith("Planșa"))).toHaveLength(6);
+    const sheets = ct[0].items.filter((i) => i.title.startsWith("Planșa")).map((i) => i.title);
+    expect(sheets).toHaveLength(8);
+    expect(sheets[0]).toBe("Planșa A-00 — Plan de situație");
+    expect(sheets.at(-1)).toMatch(/^Planșa IE-01 — Schemă electrică monofilară/);
+    expect(carteTehnica({ ...SAMPLE_P2, project: { ...SAMPLE_P2.project, electrical: false } })[0].items.some((i) => /IE-01/.test(i.title))).toBe(false);
     expect(carteTehnica(withF("screw-piles"))[0].items.some((i) => /Răspunsul scris al primăriei/.test(i.title))).toBe(true);
   });
   it("RNC guide: beneficiary registers (art. 530 (9)); ISC copy until the registry works (art. 298 (6))", () => {
@@ -102,7 +106,8 @@ describe("PV recepție / carte tehnică / ghid RNC", () => {
   it("borderou: no written part of P2 is still 'în pregătire'", () => {
     const planned = documentsFor("P2", "pads").filter((d) => d.status === "planned");
     expect(planned.filter((d) => d.kind === "written")).toEqual([]);
-    expect(planned.map((d) => d.id).sort()).toEqual(["details", "electrical", "site-plan"]);
+    // 5.30: the site plan (A-00) and the electrical scheme (IE-01) are drawn; only the general details remain.
+    expect(planned.map((d) => d.id).sort()).toEqual(["details"]);
   });
 });
 
