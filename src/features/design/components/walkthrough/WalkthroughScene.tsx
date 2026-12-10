@@ -446,7 +446,7 @@ function SceneContent({
         return (
           <group key={`mod-${mod.row}-${mod.col}`}>
             <ModuleFloor offsetX={ox} offsetZ={oz} color={floorColor} />
-            <ModuleWalls wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
+            <ModuleWalls module={mod} showSwing={false} wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
             <ModuleCeiling offsetX={ox} offsetZ={oz} />
 
             {furniture.map((item) => (

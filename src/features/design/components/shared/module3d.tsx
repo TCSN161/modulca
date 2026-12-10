@@ -16,6 +16,10 @@ import { isPlaceholderLabel } from "../../furniturePlaceholders";
 import { modelFrame, type FurnitureItem } from "../../layouts";
 import { fitScale, isRealModelPath, realGlbPath } from "./realModels";
 import { highWindowBoxes } from "./highWindow3d";
+import { doorWall3D } from "./door3d";
+import { DoorLeaf } from "./DoorLeaf";
+import { defaultDoor, resolveDoor, type Door, type DoorModule } from "../../door";
+import type { WallSide } from "../../store";
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                          */
@@ -201,6 +205,8 @@ export function buildWall(
   wallType: string,
   wallColor: string,
   isHorizontal: boolean,
+  door: Door = defaultDoor(key as WallSide),
+  showSwing = true,
 ): ReactElement[] {
   const walls: ReactElement[] = [];
 
@@ -251,27 +257,10 @@ export function buildWall(
     return walls;
   }
 
-  // "door"
-  const wallLen = isHorizontal ? fullSize[0] : fullSize[2];
-  const doorLeft = (wallLen - DOOR_WIDTH) / 2;
-  const doorRight = doorLeft + DOOR_WIDTH;
-  const rightWidth = wallLen - doorRight;
-  const topHeight = WALL_HEIGHT - DOOR_HEIGHT;
-
-  if (isHorizontal) {
-    const baseX = pos[0] - wallLen / 2;
-    const baseZ = pos[2];
-    walls.push(<WallSegment key={`${key}-l`} position={[baseX + doorLeft / 2, HALF_HEIGHT, baseZ]} size={[doorLeft, WALL_HEIGHT, wt]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-r`} position={[baseX + doorRight + rightWidth / 2, HALF_HEIGHT, baseZ]} size={[rightWidth, WALL_HEIGHT, wt]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-t`} position={[pos[0], DOOR_HEIGHT + topHeight / 2, baseZ]} size={[DOOR_WIDTH, topHeight, wt]} color={wallColor} />);
-  } else {
-    const baseX = pos[0];
-    const baseZ = pos[2] - wallLen / 2;
-    walls.push(<WallSegment key={`${key}-l`} position={[baseX, HALF_HEIGHT, baseZ + doorLeft / 2]} size={[wt, WALL_HEIGHT, doorLeft]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-r`} position={[baseX, HALF_HEIGHT, baseZ + doorRight + rightWidth / 2]} size={[wt, WALL_HEIGHT, rightWidth]} color={wallColor} />);
-    walls.push(<WallSegment key={`${key}-t`} position={[baseX, DOOR_HEIGHT + topHeight / 2, pos[2]]} size={[wt, topHeight, DOOR_WIDTH]} color={wallColor} />);
-  }
-
+  // "door" — 5.29: position / swing / hinge from the door data (door.ts)
+  const { boxes, leaf } = doorWall3D(key, pos, fullSize, isHorizontal, key as WallSide, door, WALL_HEIGHT, DOOR_HEIGHT);
+  for (const b of boxes) walls.push(<WallSegment key={b.key} position={b.position} size={b.size} color={wallColor} />);
+  walls.push(<DoorLeaf key={`${key}-leaf`} leaf={leaf} showSwing={showSwing} />);
   return walls;
 }
 
@@ -283,16 +272,21 @@ export function buildWall(
  *  When wallThickness is provided, each wall uses its real thickness (meters).
  *  Otherwise falls back to the WALL_THICKNESS constant. */
 export function ModuleWalls({
-  wallConfigs, wallColor, offsetX = 0, offsetZ = 0, wallThickness,
+  wallConfigs, wallColor, offsetX = 0, offsetZ = 0, wallThickness, module, showSwing = true,
 }: {
   wallConfigs: WallConfigs;
   wallColor: string;
   offsetX?: number;
   offsetZ?: number;
   wallThickness?: WallThicknessConfigs;
+  /** 5.29: the module, for its door data (door.ts); missing = centred inward doors. */
+  module?: DoorModule;
+  /** 5.29: draw the floor swing arc of the doors (off for picture views). */
+  showSwing?: boolean;
 }) {
   const wc = wallConfigs;
   const walls: ReactElement[] = [];
+  const doorOf = (s: WallSide) => (module ? resolveDoor(module, s) : defaultDoor(s));
 
   // Per-wall thickness in meters (default 25cm)
   const tN = wallThickness ? wallThickM(wallThickness.north) : WALL_THICKNESS;
@@ -300,10 +294,10 @@ export function ModuleWalls({
   const tW = wallThickness ? wallThickM(wallThickness.west)  : WALL_THICKNESS;
   const tE = wallThickness ? wallThickM(wallThickness.east)  : WALL_THICKNESS;
 
-  walls.push(...buildWall("north", [offsetX + MODULE_SIZE / 2, HALF_HEIGHT, offsetZ + tN / 2],                      [MODULE_SIZE, WALL_HEIGHT, tN], wc.north, wallColor, true));
-  walls.push(...buildWall("south", [offsetX + MODULE_SIZE / 2, HALF_HEIGHT, offsetZ + MODULE_SIZE - tS / 2],         [MODULE_SIZE, WALL_HEIGHT, tS], wc.south, wallColor, true));
-  walls.push(...buildWall("west",  [offsetX + tW / 2,                      HALF_HEIGHT, offsetZ + MODULE_SIZE / 2],  [tW, WALL_HEIGHT, MODULE_SIZE], wc.west,  wallColor, false));
-  walls.push(...buildWall("east",  [offsetX + MODULE_SIZE - tE / 2,        HALF_HEIGHT, offsetZ + MODULE_SIZE / 2],  [tE, WALL_HEIGHT, MODULE_SIZE], wc.east,  wallColor, false));
+  walls.push(...buildWall("north", [offsetX + MODULE_SIZE / 2, HALF_HEIGHT, offsetZ + tN / 2],                      [MODULE_SIZE, WALL_HEIGHT, tN], wc.north, wallColor, true, doorOf("north"), showSwing));
+  walls.push(...buildWall("south", [offsetX + MODULE_SIZE / 2, HALF_HEIGHT, offsetZ + MODULE_SIZE - tS / 2],         [MODULE_SIZE, WALL_HEIGHT, tS], wc.south, wallColor, true, doorOf("south"), showSwing));
+  walls.push(...buildWall("west",  [offsetX + tW / 2,                      HALF_HEIGHT, offsetZ + MODULE_SIZE / 2],  [tW, WALL_HEIGHT, MODULE_SIZE], wc.west,  wallColor, false, doorOf("west"), showSwing));
+  walls.push(...buildWall("east",  [offsetX + MODULE_SIZE - tE / 2,        HALF_HEIGHT, offsetZ + MODULE_SIZE / 2],  [tE, WALL_HEIGHT, MODULE_SIZE], wc.east,  wallColor, false, doorOf("east"), showSwing));
 
   // Baseboards (skirting boards) — thin dark strip at bottom of visible walls
   const baseH = 0.06;

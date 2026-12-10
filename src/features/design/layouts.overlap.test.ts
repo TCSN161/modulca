@@ -17,6 +17,7 @@ import {
   ROOM_LAYOUTS, modelFrame, INTERIOR_MIN, INTERIOR_MAX, DOOR_ZONE, NO_DOOR_TYPES,
   type FurnitureItem,
 } from "./layouts";
+import { DOOR_WIDTH_M, doorPlan, resolveDoor } from "./door";
 
 const TOLERANCE = 0.02;
 const FLAT_HEIGHT = 0.05;
@@ -40,7 +41,7 @@ const isFlat = (f: FurnitureItem) => (f.mountY ?? 0) === 0 && f.height <= FLAT_H
 const ov = (a0: number, a1: number, b0: number, b1: number) => Math.min(a1, b1) - Math.max(a0, b0);
 
 const cases = ROOM_LAYOUTS.flatMap((r) =>
-  r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture, doorOffsetM: p.doorOffsetM })),
+  r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture, door: p.door })),
 );
 
 describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () => {
@@ -89,13 +90,14 @@ describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () =
   });
 });
 
-describe("5.27 corner door (doorOffsetM, P2 drawings)", () => {
-  const offset = cases.filter((c) => c.doorOffsetM);
+describe("5.27 / 5.29 preset door off-centre (door.ts, every view)", () => {
+  const offset = cases.filter((c) => c.door?.position && c.door.position !== "center");
   it("garden office has a corner-door preset", () => {
     expect(offset.map((c) => c.name)).toContain("garden-office/desk-wide");
   });
-  it.each(offset)("$name: the moved door swing zone is free and stays inside the wall", ({ furniture, doorOffsetM }) => {
-    const x0 = DOOR_ZONE.x0 + doorOffsetM!, x1 = DOOR_ZONE.x1 + doorOffsetM!;
+  it.each(offset)("$name: the moved door swing zone is free and stays inside the wall", ({ type, name, furniture }) => {
+    const { from: x0, to: x1 } = doorPlan("south", resolveDoor({ moduleType: type, layoutPreset: name.split("/")[1] }, "south"));
+    expect(x1 - x0).toBeCloseTo(DOOR_WIDTH_M);
     expect(x0).toBeGreaterThanOrEqual(INTERIOR_MIN + 0.05);
     expect(x1).toBeLessThanOrEqual(INTERIOR_MAX - 0.05);
     const blocking = furniture.filter((f) => !isFlat(f)).map(renderedBox)

@@ -15,6 +15,7 @@ import { SUNK_PLAN } from "../sunkBase";
 import { MODULE_EXT_M, MODULE_INT_M } from "../projectData";
 import type { ProjectData } from "../types";
 import { buildUp, doorOffset, entranceSteps, gridBox, paper, sectionCut, WALL_M } from "./geometry";
+import { hingeAtLowEnd, resolveDoor } from "@/features/design/door";
 import { bandLinesRo, wallBandsFit } from "./layers";
 import { LayeredRect } from "./layerKit";
 import { FURNITURE_RO } from "./roLabels";
@@ -25,7 +26,8 @@ const STEP: Record<WallSide, [number, number]> = { north: [-1, 0], south: [1, 0]
 const FRAME = 0.06; // door / window frame (toc), m
 const CASING = 0.06; // exterior casing (ancadrament) width, m
 
-export interface PlanOpening { side: WallSide; kind: "door" | "window"; a: number; w: number; hingeAtStart: boolean }
+/** 5.29: hinge end and swing from the module's door data (door.ts), same as the app. */
+export interface PlanOpening { side: WallSide; kind: "door" | "window"; a: number; w: number; hingeAtStart: boolean; inward: boolean }
 
 /** Openings of one module in its own frame: `a` from the west / north end of the wall, m. */
 export function moduleOpenings(m: ModuleConfig): PlanOpening[] {
@@ -34,9 +36,13 @@ export function moduleOpenings(m: ModuleConfig): PlanOpening[] {
     const wt = m.wallConfigs?.[side];
     if (wt !== "door" && wt !== "window") continue;
     const w = wt === "door" ? 0.9 : 1.2;
-    const off = wt === "door" ? doorOffset(m, side) : 0;
-    const c = MODULE_EXT_M / 2 + off;
-    out.push({ side, kind: wt, a: Math.round((c - w / 2) * 100) / 100, w, hingeAtStart: off <= 0 });
+    const door = wt === "door" ? resolveDoor(m, side) : null;
+    const c = MODULE_EXT_M / 2 + (door ? doorOffset(m, side) : 0);
+    out.push({
+      side, kind: wt, a: Math.round((c - w / 2) * 100) / 100, w,
+      hingeAtStart: door ? hingeAtLowEnd(side, door.hinge) : true,
+      inward: door?.swing !== "out",
+    });
   }
   return out;
 }
@@ -82,14 +88,15 @@ function OpeningSymbol({ o, at, steps }: { o: PlanOpening; at: (s: number, d: nu
       </g>
     );
   }
-  // Door: frame at the wall's middle, leaf open 90° inwards, swing arc, threshold.
+  // Door: frame at the wall's middle, leaf open 90° in or out (door data), swing arc, threshold.
   const hs = o.hingeAtStart ? a + FRAME : a + w - FRAME;
   const dir = o.hingeAtStart ? 1 : -1;
   const r = w - 2 * FRAME;
-  const d0 = 0.2;
+  const d0 = o.inward ? 0.2 : 0.12;
+  const nd = o.inward ? 1 : -1; // leaf goes inwards (+d) or outwards (−d)
   const arc: Pt[] = Array.from({ length: 13 }, (_, i) => {
     const th = (Math.PI / 2) * (i / 12);
-    return at(hs + dir * r * Math.cos(th), d0 + r * Math.sin(th));
+    return at(hs + dir * r * Math.cos(th), d0 + nd * r * Math.sin(th));
   });
   return (
     <g>
@@ -97,7 +104,7 @@ function OpeningSymbol({ o, at, steps }: { o: PlanOpening; at: (s: number, d: nu
       <polygon points={quad(at, a, a + FRAME, 0.12, d0)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
       <polygon points={quad(at, a + w - FRAME, a + w, 0.12, d0)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
       {line(at(a, 0.12), at(a + w, 0.12), LW.thin)}
-      {line(at(hs, d0), at(hs, d0 + r), LW.mid)}
+      {line(at(hs, d0), at(hs, d0 + nd * r), LW.mid)}
       <polyline points={poly(arc)} fill="none" stroke="#000" strokeWidth={LW.thin} />
       {steps && steps.treads.map((_, i) => (
         <polygon key={i} points={quad(at, a - steps.extraWidth / 2, a + w + steps.extraWidth / 2, -(i + 1) * steps.depth, -i * steps.depth)}

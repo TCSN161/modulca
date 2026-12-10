@@ -15,6 +15,7 @@
  */
 import { INTERIOR_MIN, type Facing, type FurnitureItem, type LayoutPreset } from "../layouts";
 import { getModuleLayout, type LayoutRotation } from "../layoutRotation";
+import { doorCentreM, resolveDoor, type Door, type DoorSpec } from "../door";
 import type { Dir, ItemTag, Opening, RoomInput, RoomType, RuleItem, Vec2 } from "./types";
 import { ANNEX_DEFAULT_WALLS } from "../annex/annexTypes";
 import { ceilingCm, type HeightVariant } from "../annex/moduleHeight";
@@ -135,14 +136,25 @@ export function standaloneWalls(type: RoomType): ModuleWalls {
   return { north: type === "bathroom" ? "window-high" : win, east: win, south: "door", west: win };
 }
 
-/** Checker room for one module with the given walls. */
-export function moduleRoom(type: RoomType, walls: ModuleWalls, ceiling: number = CEILING): RoomInput {
+/**
+ * 5.29: door opening on polygon side `dir` from the door data (door.ts).
+ * Sides run N: west→east, E: north→south, S: east→west, W: south→north.
+ */
+export function doorOpening(dir: Dir, door: Door = DEFAULT_DOOR): Opening {
+  const c = cm(doorCentreM(dir, door.position)) - cm(INTERIOR_MIN);
+  const along = dir === "north" || dir === "east" ? c : MODULE_INTERIOR - c;
+  const from = Math.round((along - DOOR.width / 2) * 10) / 10;
+  return { kind: "door", side: SIDE_INDEX[dir], from, to: from + DOOR.width, sill: 0, head: DOOR.head, swing: door.swing };
+}
+const DEFAULT_DOOR: Door = { position: "center", swing: "in", hinge: "left" };
+
+/** Checker room for one module with the given walls (doors: 5.29 door data per side, default centred, inward). */
+export function moduleRoom(type: RoomType, walls: ModuleWalls, ceiling: number = CEILING, doors: Partial<Record<Dir, Door>> = {}): RoomInput {
   const openings: Opening[] = [];
-  const mid = MODULE_INTERIOR / 2;
   for (const dir of DIRS) {
     const side = SIDE_INDEX[dir];
     const kind = walls[dir] ?? "solid";
-    if (kind === "door") openings.push({ kind: "door", side, from: mid - DOOR.width / 2, to: mid + DOOR.width / 2, sill: 0, head: DOOR.head, swing: "in" });
+    if (kind === "door") openings.push(doorOpening(dir, doors[dir]));
     else if (kind === "window") openings.push({ kind: "window", side, ...WINDOW });
     else if (kind === "window-high") {
       // low module: keep the 40 cm pane under the ceiling
@@ -175,6 +187,13 @@ export interface ModuleLike {
   layoutRotation?: LayoutRotation;
   /** 5.12: missing = standard module (2.70 m clear). */
   heightVariant?: HeightVariant;
+  /** 5.29: the user's door choices per side (door.ts). */
+  doors?: Partial<Record<Dir, DoorSpec>>;
+}
+
+/** 5.29: resolved doors of every side (door.ts: defaults → preset → user). */
+export function moduleDoors(mod: ModuleLike): Record<Dir, Door> {
+  return Object.fromEntries(DIRS.map((d) => [d, resolveDoor(mod, d)])) as Record<Dir, Door>;
 }
 
 /** Real module → checker input: real walls, active preset, user moves applied. */
@@ -183,7 +202,7 @@ export function moduleCheckInput(mod: ModuleLike): { room: RoomInput; items: Rul
   const { furniture, overrides } = getModuleLayout(mod);
   const walls = mod.wallConfigs ? { ...standaloneWalls(type), ...mod.wallConfigs } : standaloneWalls(type);
   return {
-    room: moduleRoom(type, walls, ceilingCm(mod.heightVariant)),
+    room: moduleRoom(type, walls, ceilingCm(mod.heightVariant), moduleDoors(mod)),
     items: furniture.filter(indoor).map((f) => presetItemToRuleItem(applyOverride(f, overrides[f.id]))),
   };
 }

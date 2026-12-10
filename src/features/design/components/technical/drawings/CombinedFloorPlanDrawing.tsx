@@ -1,7 +1,9 @@
 import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS } from "../../../layouts";
 import { getModuleLayout } from "../../../layoutRotation";
-import type { ModuleConfig, WallType } from "../../../store";
+import { resolveDoor, type Door } from "../../../door";
+import { DoorTechSvg } from "../../shared/DoorPlanSvg";
+import type { ModuleConfig, WallSide, WallType } from "../../../store";
 import { WALL_THICKNESS } from "../drawingConstants";
 
 interface CombinedFloorPlanProps {
@@ -214,16 +216,20 @@ export default function CombinedFloorPlanDrawing({ modules }: CombinedFloorPlanP
             {/* ─── WALLS ─── */}
             {/* NORTH */}
             <CombinedWall wt={mod.wallConfigs?.north ?? (hasNorth ? "shared" : "solid")}
-              x={mx} y={my} len={modW} thick={WT} orient="h" S={S} swingDir="down" />
+              x={mx} y={my} len={modW} thick={WT} orient="h" S={S} swingDir="down"
+              side="north" door={hasNorth ? undefined : resolveDoor(mod, "north")} />
             {/* SOUTH */}
             <CombinedWall wt={mod.wallConfigs?.south ?? (hasSouth ? "shared" : "solid")}
-              x={mx} y={my + modW - WT} len={modW} thick={WT} orient="h" S={S} swingDir="up" />
+              x={mx} y={my + modW - WT} len={modW} thick={WT} orient="h" S={S} swingDir="up"
+              side="south" door={hasSouth ? undefined : resolveDoor(mod, "south")} />
             {/* WEST */}
             <CombinedWall wt={mod.wallConfigs?.west ?? (hasWest ? "shared" : "solid")}
-              x={mx} y={my} len={modW} thick={WT} orient="v" S={S} swingDir="right" />
+              x={mx} y={my} len={modW} thick={WT} orient="v" S={S} swingDir="right"
+              side="west" door={hasWest ? undefined : resolveDoor(mod, "west")} />
             {/* EAST */}
             <CombinedWall wt={mod.wallConfigs?.east ?? (hasEast ? "shared" : "solid")}
-              x={mx + modW - WT} y={my} len={modW} thick={WT} orient="v" S={S} swingDir="left" />
+              x={mx + modW - WT} y={my} len={modW} thick={WT} orient="v" S={S} swingDir="left"
+              side="east" door={hasEast ? undefined : resolveDoor(mod, "east")} />
 
             {/* Furniture */}
             {furniture.map((item) => {
@@ -387,7 +393,7 @@ export default function CombinedFloorPlanDrawing({ modules }: CombinedFloorPlanP
 
 /* ═══ Wall segment for combined plan ═══ */
 function CombinedWall({
-  wt, x, y, len, thick, orient, S, swingDir,
+  wt, x, y, len, thick, orient, S, swingDir, side, door,
 }: {
   wt: WallType;
   x: number; y: number;
@@ -395,6 +401,9 @@ function CombinedWall({
   orient: "h" | "v";
   S: number;
   swingDir: "up" | "down" | "left" | "right";
+  side: WallSide;
+  /** 5.29: exterior door data (door.ts); undefined between two modules. */
+  door?: Door;
 }) {
   const isH = orient === "h";
   const doorW = 900 * S;
@@ -425,7 +434,12 @@ function CombinedWall({
     );
   }
 
-  // Door
+  // 5.29: exterior door from the door data
+  if (wt === "door" && door) {
+    return <DoorTechSvg side={side} door={door} x={x} y={y} len={len} thick={thick} />;
+  }
+
+  // Door (between two modules)
   if (wt === "door") {
     const gap = (len - doorW) / 2;
     return isH ? (

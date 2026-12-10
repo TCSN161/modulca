@@ -5,6 +5,8 @@
 import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
 import { heightSpec, tallestVariant, type HeightVariant } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
+import type { Facing } from "@/features/design/layouts";
+import { resolveDoor } from "@/features/design/door";
 import { livedInOnLow } from "./lowHeight";
 import { MODULE_EXTERIOR_M, MODULE_INTERIOR_M } from "@/features/design/specs/moduleSpec";
 import type { FoundationVariant, PackageLevel, ProjectData, SheetInfo } from "./types";
@@ -27,6 +29,24 @@ export interface ProjectDataOptions {
 /** The tallest module sets the building height (5.23: low / medium / tall). */
 function projectHeight(modules: ModuleConfig[]): HeightVariant {
   return tallestVariant(modules.map((m) => m.heightVariant));
+}
+
+const SIDE_RO_LC: Record<Facing, string> = { north: "nord", south: "sud", east: "est", west: "vest" };
+const STEP: Record<Facing, [number, number]> = { north: [-1, 0], south: [1, 0], west: [0, -1], east: [0, 1] };
+
+/** 5.29: exterior doors from the door data (door.ts), e.g. "pe latura de sud, spre colțul din stânga, se deschide spre interior". */
+export function entranceDoorsRo(modules: ModuleConfig[]): string[] {
+  const at = new Set(modules.map((m) => `${m.row},${m.col}`));
+  const out: string[] = [];
+  for (const m of modules) {
+    for (const side of ["south", "east", "west", "north"] as Facing[]) {
+      if (m.wallConfigs?.[side] !== "door" || at.has(`${m.row + STEP[side][0]},${m.col + STEP[side][1]}`)) continue;
+      const d = resolveDoor(m, side);
+      const where = d.position === "center" ? "la mijloc" : `spre colțul din ${d.position === "left" ? "stânga" : "dreapta"} (văzut din exterior)`;
+      out.push(`pe latura de ${SIDE_RO_LC[side]}, ${where}, se deschide spre ${d.swing === "in" ? "interior" : "exterior"}`);
+    }
+  }
+  return out;
 }
 
 export function buildProjectData(modules: ModuleConfig[], o: ProjectDataOptions): ProjectData {
@@ -52,6 +72,7 @@ export function buildProjectData(modules: ModuleConfig[], o: ProjectDataOptions)
     totalHeightM: h.totalM,
     clearHeightM: h.clearM,
     lowClearanceUsesRo: livedInOnLow(modules),
+    entranceDoorsRo: entranceDoorsRo(modules),
     structure: "timber",
     roof: "flat",
     claddingRo: o.claddingRo ?? "lambriu exterior din lemn tratat",

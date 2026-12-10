@@ -6,6 +6,7 @@ import Link from "next/link";
 import ModuleFloorPlan from "./ModuleFloorPlan";
 import CombinedFloorPlan from "./CombinedFloorPlan";
 import ConfigPanel from "./ConfigPanel";
+import DoorControls from "./DoorControls";
 import { RoomSelectionBar, WallBetweenMenu, type WallMenuState } from "./RoomControls";
 import { ROOM_UI, uiLocale } from "../../rules/uiText";
 import { useLocale } from "next-intl";
@@ -177,6 +178,8 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
                     </option>
                   ))}
                 </select>
+                {/* 5.29: door position / swing / hinge (exterior doors) */}
+                {current === "door" && !interior && <DoorControls mod={mod} side={side} />}
                 {/* Wall thickness selector — only for physical walls */}
                 {current !== "none" && (
                   <div className="mt-1 flex items-center gap-1">

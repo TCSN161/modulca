@@ -8,7 +8,7 @@
  * Room coordinates: cm, origin at the interior north-west corner of the
  * room's first column / row; module (r, c) starts at ((c - c0) · 300, (r - r0) · 300).
  */
-import { DIRS, MODULE_INTERIOR, moduleCheckInput, moduleRoom, standaloneWalls, type ModuleLike, type ModuleWalls } from "./adapt";
+import { DIRS, MODULE_INTERIOR, moduleCheckInput, moduleDoors, moduleRoom, standaloneWalls, type ModuleLike, type ModuleWalls } from "./adapt";
 import { ceilingCm } from "../annex/moduleHeight";
 import type { Dir, Opening, RoomInput, RoomType, RuleItem, Vec2 } from "./types";
 
@@ -152,7 +152,7 @@ export function houseRoomCheckInput(all: HouseModuleLike[], row: number, col: nu
     const type = m.moduleType as RoomType;
     const walls: ModuleWalls = m.wallConfigs ? { ...standaloneWalls(type), ...m.wallConfigs } as ModuleWalls : standaloneWalls(type);
     const { x, z } = origin(m);
-    for (const o of moduleRoom(type, walls, ceiling).openings) {
+    for (const o of moduleRoom(type, walls, ceiling, moduleDoors(m)).openings) {
       if (joined(m, SIDE_DIR[o.side])) continue; // open toward the same room
       const placed = placeOnOutline(polygon, openingSegment(o, x, z));
       if (placed) openings.push({ ...o, ...placed });

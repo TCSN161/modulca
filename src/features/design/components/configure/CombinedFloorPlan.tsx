@@ -6,6 +6,8 @@ import type { ModuleConfig, WallSide, WallType } from "../../store";
 import { roomGroups } from "../../rooms";
 import { FLOOR_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
+import { resolveDoor, type Door } from "../../door";
+import { DoorPlanSvg } from "../shared/DoorPlanSvg";
 
 const CELL = 300; // px per 3m module
 const WALL = 12;
@@ -35,6 +37,9 @@ function renderWall(
   x1: number, y1: number, x2: number, y2: number,
   color: string,
   isHorizontal: boolean,
+  side: WallSide,
+  /** 5.29: exterior door data; undefined for a wall between two modules. */
+  door: Door | undefined,
 ): React.ReactNode[] {
   const elements: React.ReactNode[] = [];
 
@@ -74,8 +79,14 @@ function renderWall(
     return elements;
   }
 
+  if (wallType === "door" && door) {
+    // 5.29: exterior door from the door data (door.ts)
+    elements.push(<DoorPlanSvg key={`${key}-door`} side={side} door={door} x1={x1} y1={y1} x2={x2} y2={y2} wallColor={color} wallWidth={WALL} />);
+    return elements;
+  }
+
   if (wallType === "door") {
-    // Wall with door opening + arc
+    // Door between two modules (drawn on both): opening + arc
     if (isHorizontal) {
       elements.push(
         <line key={`${key}-l`} x1={x1} y1={y1} x2={midX - OPENING_WIDTH / 2} y2={y1} stroke={color} strokeWidth={WALL} />,
@@ -118,6 +129,10 @@ export default function CombinedFloorPlan({
 }: Props) {
   if (modules.length === 0) return null;
   const occupied = new Set(modules.map((m) => `${m.row},${m.col}`));
+  const STEP: Record<WallSide, [number, number]> = { north: [-1, 0], south: [1, 0], west: [0, -1], east: [0, 1] };
+  /** 5.29: door data for an exterior wall; walls between modules keep the shared symbol. */
+  const extDoor = (m: ModuleConfig, s: WallSide) =>
+    occupied.has(`${m.row + STEP[s][0]},${m.col + STEP[s][1]}`) ? undefined : resolveDoor(m, s);
   // A2: one name per room — the first module of a room of 2+ modules carries it
   const roomSize = new Map<string, number>();
   for (const room of roomGroups(modules)) {
@@ -190,22 +205,22 @@ export default function CombinedFloorPlan({
               {/* North wall (top) */}
               {renderWall(
                 `${mod.row}-${mod.col}-n`, mod.wallConfigs.north,
-                ox, oy, ox + CELL, oy, color, true,
+                ox, oy, ox + CELL, oy, color, true, "north", extDoor(mod, "north"),
               )}
               {/* South wall (bottom) */}
               {renderWall(
                 `${mod.row}-${mod.col}-s`, mod.wallConfigs.south,
-                ox, oy + CELL, ox + CELL, oy + CELL, color, true,
+                ox, oy + CELL, ox + CELL, oy + CELL, color, true, "south", extDoor(mod, "south"),
               )}
               {/* West wall (left) */}
               {renderWall(
                 `${mod.row}-${mod.col}-w`, mod.wallConfigs.west,
-                ox, oy, ox, oy + CELL, color, false,
+                ox, oy, ox, oy + CELL, color, false, "west", extDoor(mod, "west"),
               )}
               {/* East wall (right) */}
               {renderWall(
                 `${mod.row}-${mod.col}-e`, mod.wallConfigs.east,
-                ox + CELL, oy, ox + CELL, oy + CELL, color, false,
+                ox + CELL, oy, ox + CELL, oy + CELL, color, false, "east", extDoor(mod, "east"),
               )}
 
               {/* Furniture */}

@@ -5,6 +5,8 @@ import type { ModuleConfig, WallType, WallSide, WallConfigs } from "../../store"
 import { useDesignStore } from "../../store";
 import { FLOOR_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
+import { resolveDoor, type Door } from "../../door";
+import { DoorPlanSvg } from "../shared/DoorPlanSvg";
 
 const SIZE = 300; // px for 3000mm
 const WALL = 12;
@@ -105,10 +107,11 @@ function wallTypeLabel(type: WallType): string {
 
 /** Render a wall segment in the SVG based on type */
 function WallSegment({
-  x1, y1, x2, y2, wallType, moduleColor,
+  x1, y1, x2, y2, wallType, moduleColor, side, door,
 }: {
   x1: number; y1: number; x2: number; y2: number;
   wallType: WallType; moduleColor: string;
+  side: WallSide; door: Door;
 }) {
   const len = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
   const midX = (x1 + x2) / 2;
@@ -157,46 +160,12 @@ function WallSegment({
       );
     }
 
-    case "door": {
-      const gapW = len * 0.3;
-      const halfGap = gapW / 2;
-      if (isHorizontal) {
-        const arcY = y1 - gapW; // swing upward
-        return (
-          <g>
-            <line x1={x1} y1={y1} x2={midX - halfGap} y2={y1}
-              stroke={moduleColor} strokeWidth={WALL} strokeLinecap="round" />
-            <line x1={midX + halfGap} y1={y1} x2={x2} y2={y2}
-              stroke={moduleColor} strokeWidth={WALL} strokeLinecap="round" />
-            {/* Door panel line */}
-            <line x1={midX - halfGap} y1={y1} x2={midX - halfGap} y2={arcY}
-              stroke="#6b7280" strokeWidth={1.5} />
-            {/* Door swing arc */}
-            <path
-              d={`M ${midX - halfGap} ${arcY} A ${gapW} ${gapW} 0 0 1 ${midX + halfGap} ${y1}`}
-              fill="none" stroke="#9ca3af" strokeWidth={1} strokeDasharray="3 2" />
-          </g>
-        );
-      }
-      {
-        const arcX = x1 + gapW; // swing rightward
-        return (
-          <g>
-            <line x1={x1} y1={y1} x2={x1} y2={midY - halfGap}
-              stroke={moduleColor} strokeWidth={WALL} strokeLinecap="round" />
-            <line x1={x1} y1={midY + halfGap} x2={x2} y2={y2}
-              stroke={moduleColor} strokeWidth={WALL} strokeLinecap="round" />
-            {/* Door panel line */}
-            <line x1={x1} y1={midY - halfGap} x2={arcX} y2={midY - halfGap}
-              stroke="#6b7280" strokeWidth={1.5} />
-            {/* Door swing arc */}
-            <path
-              d={`M ${arcX} ${midY - halfGap} A ${gapW} ${gapW} 0 0 1 ${x1} ${midY + halfGap}`}
-              fill="none" stroke="#9ca3af" strokeWidth={1} strokeDasharray="3 2" />
-          </g>
-        );
-      }
-    }
+    case "door":
+      // 5.29: position / swing / hinge from the door data (door.ts)
+      return (
+        <DoorPlanSvg side={side} door={door} x1={x1} y1={y1} x2={x2} y2={y2}
+          wallColor={moduleColor} wallWidth={WALL} />
+      );
 
     case "none":
       return (
@@ -366,6 +335,8 @@ export default function ModuleFloorPlan({ module }: Props) {
                 x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2}
                 wallType={wc[w.side]}
                 moduleColor={color}
+                side={w.side}
+                door={resolveDoor(liveModule, w.side)}
               />
               {/* Invisible wider hit area for clicking walls */}
               <line
