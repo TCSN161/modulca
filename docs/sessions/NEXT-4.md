@@ -11,7 +11,7 @@
 
 ## Prompt for 4.09
 You are Chat 4 Billing, session `4.09`. Read this file and the 4.08 doc first.
-0. Check with MAIN which §9 decisions Costin took and whether the private sheet R11 has amounts. Without amounts, do only steps 3–4.
+0. §9 decisions: all 11 approved by Costin on 2026-12-10 as recommended (one discount for all paid tiers, E1 = cost estimate only, full P2→P3 credit, partner bills the signature, render packs yes, credits never expire, refund before download, packages not a referral reward, VAT status → accountant, prices VAT-inclusive B2C, P4 per stage). Check whether the private sheet R11 has amounts. Without amounts, do only steps 3–4.
 1. Script (TEST keys only, idempotent, dry-run by default) that creates one Product per sold add-on + Prices by `lookup_key` from `ADDONS`; amounts read from a private/env source, never committed.
 2. P2 checkout: `price_data.product` (Product of `pkg-p2`) instead of inline `product_data`; metadata through `addonMetadata` (keeps `kind=doc-package`, so the webhook is unchanged); `invoice_creation` on. Behind the existing `PACKAGE_SALES_ENABLED`.
 3. Generic `quotePackage(level, group, tier)` next to `quoteP2` (P1, P3), using `tierAccess` for the discount rule; upgrade credit P2 → P3 if Q3 approved.

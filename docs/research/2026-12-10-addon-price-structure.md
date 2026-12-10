@@ -1,6 +1,6 @@
 # Add-on price structure (4.08, 2026-12-10) — structure only, no amounts
 
-Status: **draft for Costin's decisions (§9)**. Written by Chat 4 Billing, session `4.08.Billing_Addon-Price-Structure_20261210`, from W50 plan (Thu 10).
+Status: **structure approved by Costin on 2026-12-10: all 11 decisions in §9 as recommended** (amounts still to fill, Q9 waits for the accountant). Written by Chat 4 Billing, session `4.08.Billing_Addon-Price-Structure_20261210`, from W50 plan (Thu 10).
 Every amount is a placeholder `[€ …]`. Real numbers, margins and strategy go to the private folder (`modulca-private/4-venituri/`), never here: this repo is public.
 Exception already in the repo: the P2 prices approved by Costin on 7–8 Dec live in `src/features/permit-package/sales/config.ts` (5.24). This doc does not repeat or change them.
 
@@ -36,7 +36,7 @@ Legend — **Billing**: one-off / recurring / quote (custom price, invoice) / no
 | `pkg-p5` | 2+ modules, houses, commercial (layers on P4) | quote | project | — | quote | quote | quote | 🔵 2027 |
 
 Notes:
-- **Upgrade credit.** When a project's route goes up after a purchase (P2 → P3: a porch pushes it over 20 m², or the owner wants a foundation), the amount paid for the lower package counts toward the higher one, once (`upgradeCreditFrom`). Alternative: a fixed percentage. §9 Q3.
+- **Upgrade credit** (✅ Q3: full amount, once). When a project's route goes up after a purchase (P2 → P3: a porch pushes it over 20 m², or the owner wants a foundation), the amount paid for the lower package counts toward the higher one, once (`upgradeCreditFrom`).
 - **P4 is sold per stage** (CU, then PAC), because stage 2 (avize) takes weeks and depends on the CU. A buyer who stops after the CU paid only for the CU.
 - **P3-house, P5** need people (topo, geo, county architect) → quoted per project, paid by Stripe **Invoice** (not Checkout), possibly with a deposit `[% deposit]`.
 - **Architect / Constructor tiers** reselling packages to their own clients is a 2027 question (white-label, volume price). Until then they buy like everyone else, with their discount.
@@ -171,7 +171,7 @@ Today P2 gives the same −30 % to every tier ≥ Premium. Recommendation: keep 
 
 All amounts go in `modulca-private/4-venituri/` (fill-in sheet written with this doc): `[€ P1]`, `[€ P3]` per group, `[€ SIG-P3]`, `[€ P4-CU]`, `[€ P4-PAC]`, `[% deposit]`, `[% A/B/C]` tier discounts, `[€ pack of N]` render credits and `[N renders]`, `[€ book]`, `[€ dwg]`, `[€ cost per add-on]` for E1 options.
 
-## 9. Decisions for Costin (with the recommendation)
+## 9. Decisions (✅ approved by Costin 2026-12-10, all as recommended)
 
 1. **One package discount for all paid tiers, or bigger for Architect / Constructor?** → one discount (as P2 today) until those tiers have buyers.
 2. **Do E1 add-ons change the P2 price group?** → no; they are construction options (cost estimate only), not ModulCA sales.
