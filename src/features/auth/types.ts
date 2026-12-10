@@ -39,6 +39,7 @@ export interface FeatureAccess {
 
   // Step 3 — 3D Preview
   highQualityPreview: boolean;      // enhanced materials & lighting
+  structureView: boolean;            // 5.20 timber structure view in the 3D viewer
   moduleSwap: boolean;              // right-click swap feature
 
   // Step 4 — Design Vision
@@ -127,6 +128,7 @@ export const ACCOUNT_TIERS: AccountTierConfig[] = [
       allModuleTypes: false,
       customModuleDimensions: false,
       highQualityPreview: false,
+      structureView: false,
       moduleSwap: false,
       styleDirections: 1,
       moodboardPins: 3,
@@ -190,6 +192,7 @@ export const ACCOUNT_TIERS: AccountTierConfig[] = [
       allModuleTypes: true,
       customModuleDimensions: false,
       highQualityPreview: true,
+      structureView: false,
       moduleSwap: true,
       styleDirections: 2,
       moodboardPins: 6,
@@ -252,6 +255,7 @@ export const ACCOUNT_TIERS: AccountTierConfig[] = [
       allModuleTypes: true,
       customModuleDimensions: false,
       highQualityPreview: true,
+      structureView: true,
       moduleSwap: true,
       styleDirections: 5,
       moodboardPins: 20,
@@ -314,6 +318,7 @@ export const ACCOUNT_TIERS: AccountTierConfig[] = [
       allModuleTypes: true,
       customModuleDimensions: true,
       highQualityPreview: true,
+      structureView: true,
       moduleSwap: true,
       styleDirections: -1, // unlimited
       moodboardPins: 50,
@@ -376,6 +381,7 @@ export const ACCOUNT_TIERS: AccountTierConfig[] = [
       allModuleTypes: true,
       customModuleDimensions: true,
       highQualityPreview: true,
+      structureView: true,
       moduleSwap: true,
       styleDirections: -1,
       moodboardPins: -1,

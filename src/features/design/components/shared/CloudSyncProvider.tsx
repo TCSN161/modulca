@@ -141,6 +141,7 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
   const styleDirection = useDesignStore((s) => s.styleDirection);
   // BUG-ST27: a new or removed render must reach the project row too
   const savedRenders = useDesignStore((s) => s.savedRenders);
+  const viewerPrefs = useDesignStore((s) => s.viewerPrefs);
   // Rooms changed on Land must reach the row too, or a reload brings the old ones back
   const gridCells = useLandStore((s) => s.gridCells);
   // BUG-ST06: products live outside the design store; a user change bumps this
@@ -183,7 +184,7 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
-  }, [isAuthenticated, userId, projectId, hydrated, modules, finishLevel, styleDirection, savedRenders, productsVersion, gridCells]);
+  }, [isAuthenticated, userId, projectId, hydrated, modules, finishLevel, styleDirection, savedRenders, productsVersion, gridCells, viewerPrefs]);
 
   return (
     <ProjectLoadingContext.Provider value={cloudLoading}>

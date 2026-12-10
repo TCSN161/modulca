@@ -1774,5 +1774,50 @@
       "demo": "Try it in the demo project, no account needed →",
       "credit": "Map © OpenStreetMap contributors"
     }
+  },
+  "viewer3d": {
+    "views": "3D views",
+    "view": {
+      "plan": "Plan",
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "rooms": "Rooms",
+      "facade": "Facade",
+      "section": "Section",
+      "axo": "Axonometry",
+      "structure": "Structure"
+    },
+    "side": {
+      "north": "North",
+      "east": "East",
+      "south": "South",
+      "west": "West"
+    },
+    "section": {
+      "A": "Section A-A",
+      "B": "Section B-B"
+    },
+    "facadeColor": "Facade colour",
+    "facade": {
+      "larch": "Larch",
+      "honey": "Honey",
+      "walnut": "Walnut",
+      "silver": "Silver grey",
+      "charcoal": "Charcoal",
+      "white": "White"
+    },
+    "wallsCut": "Walls cut at 1.2 m",
+    "wallsFull": "Full height",
+    "panels": "Face panels",
+    "boards": "OSB boards",
+    "resetCamera": "Reset view",
+    "saveForRender": "Save for render",
+    "saved": "Saved",
+    "dragToLook": "Drag to look around",
+    "structureNote": "Schematic drawing, not a structural design.",
+    "structureTeaser": "The timber frame of your own design: posts, wall frames, floor and roof joists.",
+    "loadError": "The 3D view could not load.",
+    "editRoom": "Edit room",
+    "house3d": "3D house"
   }
 }

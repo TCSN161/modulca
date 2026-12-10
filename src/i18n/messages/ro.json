@@ -2166,5 +2166,50 @@
       "demo": "Încearcă în proiectul demo, fără cont →",
       "credit": "Hartă © contribuitorii OpenStreetMap"
     }
+  },
+  "viewer3d": {
+    "views": "Vederi 3D",
+    "view": {
+      "plan": "Plan",
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "rooms": "Camere",
+      "facade": "Fațadă",
+      "section": "Secțiune",
+      "axo": "Axonometrie",
+      "structure": "Structură"
+    },
+    "side": {
+      "north": "Nord",
+      "east": "Est",
+      "south": "Sud",
+      "west": "Vest"
+    },
+    "section": {
+      "A": "Secțiunea A-A",
+      "B": "Secțiunea B-B"
+    },
+    "facadeColor": "Culoarea fațadei",
+    "facade": {
+      "larch": "Larice",
+      "honey": "Miere",
+      "walnut": "Nuc",
+      "silver": "Gri argintiu",
+      "charcoal": "Antracit",
+      "white": "Alb"
+    },
+    "wallsCut": "Pereți tăiați la 1,2 m",
+    "wallsFull": "Înălțime întreagă",
+    "panels": "Panouri de față",
+    "boards": "Plăci OSB",
+    "resetCamera": "Resetează vederea",
+    "saveForRender": "Salvează pentru randare",
+    "saved": "Salvat",
+    "dragToLook": "Trage ca să privești în jur",
+    "structureNote": "Desen schematic, nu proiect de rezistență.",
+    "structureTeaser": "Cadrul de lemn al designului tău: stâlpi, cadre de perete, grinzi de pardoseală și acoperiș.",
+    "loadError": "Vederea 3D nu s-a putut încărca.",
+    "editRoom": "Editează camera",
+    "house3d": "Casa în 3D"
   }
 }

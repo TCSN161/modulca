@@ -2166,5 +2166,50 @@
       "demo": "Probeer het in het demoproject, zonder account →",
       "credit": "Kaart © OpenStreetMap-bijdragers"
     }
+  },
+  "viewer3d": {
+    "views": "3D-weergaven",
+    "view": {
+      "plan": "Plattegrond",
+      "exterior": "Buitenkant",
+      "interior": "Interieur",
+      "rooms": "Kamers",
+      "facade": "Gevel",
+      "section": "Doorsnede",
+      "axo": "Axonometrie",
+      "structure": "Constructie"
+    },
+    "side": {
+      "north": "Noord",
+      "east": "Oost",
+      "south": "Zuid",
+      "west": "West"
+    },
+    "section": {
+      "A": "Doorsnede A-A",
+      "B": "Doorsnede B-B"
+    },
+    "facadeColor": "Gevelkleur",
+    "facade": {
+      "larch": "Lariks",
+      "honey": "Honing",
+      "walnut": "Noten",
+      "silver": "Zilvergrijs",
+      "charcoal": "Antraciet",
+      "white": "Wit"
+    },
+    "wallsCut": "Wanden afgesneden op 1,2 m",
+    "wallsFull": "Volle hoogte",
+    "panels": "Gevelpanelen",
+    "boards": "OSB-platen",
+    "resetCamera": "Beeld herstellen",
+    "saveForRender": "Bewaren voor render",
+    "saved": "Bewaard",
+    "dragToLook": "Sleep om rond te kijken",
+    "structureNote": "Schematische tekening, geen constructief ontwerp.",
+    "structureTeaser": "Het houtskelet van je eigen ontwerp: stijlen, wandframes, vloer- en dakbalken.",
+    "loadError": "De 3D-weergave kon niet laden.",
+    "editRoom": "Kamer bewerken",
+    "house3d": "Huis in 3D"
   }
 }
