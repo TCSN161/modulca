@@ -10,6 +10,7 @@
  */
 import type { LocalText } from "@/features/design/rules/types";
 import type { HeightVariant } from "@/features/design/annex/moduleHeight";
+import type { SitePlanInput } from "./sitePlan";
 
 export type { LocalText };
 
@@ -119,6 +120,8 @@ export interface PackageInputs {
    * package page; without it the page shows the vector axonometries only.
    */
   renderImage?: string;
+  /** 5.30: plot outline, existing house and annex position for the site plan (A-00); indicative layout when missing. */
+  sitePlan?: SitePlanInput;
 }
 
 export type DocKind = "written" | "drawn" | "form";

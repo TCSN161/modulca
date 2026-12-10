@@ -58,10 +58,13 @@ describe("buildProjectData", () => {
     expect(p.totalHeightM).toBe(3.3);
     expect(p.gridCols).toBe(2);
   });
-  it("formats dates and lists 6 sheets for P2", () => {
+  it("formats dates and lists the site plan + 6 sheets for P2 (+ IE-01 with electricity)", () => {
     expect(roDate("2026-12-08")).toBe("08.12.2026");
-    expect(sheetsFor("P2", 25).map((s) => s.number)).toEqual(["A-01", "A-02", "A-03", "A-04", "A-05", "A-06"]);
-    expect(sheetsFor("P2", 25)[0].scale).toBe("1:25");
+    expect(sheetsFor("P2", 25).map((s) => s.number)).toEqual(["A-00", "A-01", "A-02", "A-03", "A-04", "A-05", "A-06"]);
+    expect(sheetsFor("P2", 25)[1].scale).toBe("1:25");
+    expect(sheetsFor("P2", 25, { siteDenom: 200 })[0].scale).toBe("1:200");
+    expect(sheetsFor("P2", 25, { electrical: true }).at(-1)?.number).toBe("IE-01");
+    expect(sheetsFor("P0", 25, { electrical: true }).map((s) => s.number)).toEqual(["A-01"]);
   });
 });
 
@@ -80,8 +83,16 @@ describe("low module + lived-in use warning", () => {
 
 describe("checkArt299", () => {
   const project = buildProjectData([mod()], { projectNo: "x", projectTitle: "y" });
-  it("low module on pads, rural, next to a house → eligible", () => {
-    expect(eligibility(checkArt299({ site, project }))).toBe("eligible");
+  it("low module on pads, rural, next to a house, 2 m from the limits → eligible", () => {
+    expect(eligibility(checkArt299({ site: { ...site, distanceToBoundaryM: 2 }, project }))).toBe("eligible");
+  });
+  it("5.30 distances: unknown → to confirm; 0,60–2,00 → to confirm; < 0,60 → fail", () => {
+    const d = (m?: number) => checkArt299({ site: { ...site, distanceToBoundaryM: m }, project }).find((i) => i.id === "distances")!;
+    expect(d(undefined).status).toBe("check");
+    expect(d(undefined).valueRo).toContain("A-00");
+    expect(d(1.2).status).toBe("check");
+    expect(d(0.4).status).toBe("fail");
+    expect(d(2.5).status).toBe("ok");
   });
   it("screw piles → conditional (town hall must confirm)", () => {
     const items = checkArt299({ site, project: { ...project, foundation: "screw-piles" } });

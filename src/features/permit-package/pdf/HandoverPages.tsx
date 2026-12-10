@@ -84,7 +84,7 @@ export function CarteTehnicaPages({ inp }: { inp: PackageInputs }) {
   const { client, project } = inp;
   return (
     <WrittenPage inp={inp} title="Cartea tehnică a construcției">
-      <View style={{ borderWidth: 1, borderColor: INK, padding: 8 * MM, marginTop: 4, marginBottom: 8 }}>
+      <View style={{ borderWidth: 1, borderColor: INK, padding: 5 * MM, marginTop: 2, marginBottom: 6 }}>
         <Text style={{ fontSize: 18, fontWeight: 700, textAlign: "center" }}>CARTEA TEHNICĂ A CONSTRUCȚIEI</Text>
         <Text style={{ fontSize: 11, textAlign: "center", marginTop: 4 }}>{`${project.projectTitle}`}</Text>
         <View style={{ marginTop: 8 }}>
@@ -102,7 +102,7 @@ export function CarteTehnicaPages({ inp }: { inp: PackageInputs }) {
         <View key={ch.title} wrap={false}>
           <Text style={{ fontSize: 10, fontWeight: 700, marginTop: 6, marginBottom: 1 }}>{ch.title}</Text>
           {ch.items.map((it, i) => (
-            <View key={i} style={[line, { paddingVertical: 1.8 }]}>
+            <View key={i} style={[line, { paddingVertical: 1.2 }]}>
               <Text style={{ width: 8 * MM, fontSize: 9 }}>{`${i + 1}.`}</Text>
               <Text style={{ flex: 1, fontSize: 9 }}>{it.title}</Text>
               <Text style={{ width: 42 * MM, fontSize: 8, color: it.source === "pachet" ? INK : MUTED, textAlign: "right" }}>{CT_SOURCE_RO[it.source]}</Text>

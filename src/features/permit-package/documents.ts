@@ -45,7 +45,7 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
     title: { ro: "Cerere de încadrare a lucrărilor (art. 295 alin. 9)", en: "Request for works classification (art. 295 (9))", nl: "Verzoek om indeling van de werken (art. 295 lid 9)" } },
 
   // ── Drawn parts (title block on each sheet) ──
-  { id: "site-plan", kind: "drawn", levels: P2UP, signer: "none", status: "planned", scale: "1:200",
+  { id: "site-plan", kind: "drawn", levels: P2UP, signer: "none", status: "ready", scale: "1:200",
     title: { ro: "Plan de situație", en: "Site plan", nl: "Situatieplan" } },
   { id: "floor-plan", kind: "drawn", levels: P2UP, signer: "none", status: "ready", scale: "1:50",
     title: { ro: "Plan parter", en: "Ground floor plan", nl: "Plattegrond begane grond" } },
@@ -59,7 +59,7 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
     title: { ro: "Plan acoperiș", en: "Roof plan", nl: "Dakplan" } },
   { id: "details", kind: "drawn", levels: P2UP, signer: "none", status: "planned", scale: "1:10",
     title: { ro: "Detalii de execuție", en: "Construction details", nl: "Uitvoeringsdetails" } },
-  { id: "electrical", kind: "drawn", levels: P2UP, signer: "none", status: "planned", scale: "1:50",
+  { id: "electrical", kind: "drawn", levels: P2UP, signer: "none", status: "ready", scale: "1:50",
     title: { ro: "Schemă electrică", en: "Electrical scheme", nl: "Elektrisch schema" } },
 
   // ── P3 notification ──

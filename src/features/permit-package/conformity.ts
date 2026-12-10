@@ -4,8 +4,9 @@
  * on the compliance sheet the client signs (fisa-art299).
  * Draft, not legal advice; the urbanism certificate / town hall decides.
  */
-import type { LocalText, PackageInputs, TriState } from "./types";
+import type { LocalText, PackageInputs, SiteData, TriState } from "./types";
 import { isSunk } from "@/features/design/annex/moduleHeight";
+import { CIVIL_CODE_MIN_M, DOWNPIPE_MIN_M, MIN_BOUNDARY_M, measuredSiteChecks, type SiteChecks } from "./sitePlan";
 
 export type CheckStatus = "ok" | "fail" | "check";
 
@@ -30,8 +31,11 @@ const triRo = (v: TriState) => (v === "yes" ? "da" : v === "no" ? "nu" : "de con
 export const ANNEX_MAX_M2 = 20;
 export const ANNEX_MAX_HEIGHT_M = 2.5;
 
-export function checkArt299(inp: Pick<PackageInputs, "site" | "project">): ConformityItem[] {
+export function checkArt299(inp: Pick<PackageInputs, "site" | "project" | "sitePlan">): ConformityItem[] {
   const { site, project } = inp;
+  // 5.30: measured on the site plan (A-00) once the client placed the plot and the annex.
+  const sc = measuredSiteChecks(inp);
+  const nextToHouse: TriState = site.nextToHouse !== "unknown" ? site.nextToHouse : sc?.houseM != null ? "yes" : "unknown";
   const others = site.otherAnnexesM2 ?? 0;
   const cumulated = project.builtAreaM2 + others;
   const foundation: CheckStatus =
@@ -59,8 +63,8 @@ export function checkArt299(inp: Pick<PackageInputs, "site" | "project">): Confo
         en: "The annex stands next to an existing single-family house on the same plot.",
         nl: "Het bijgebouw staat naast een bestaande eengezinswoning op hetzelfde perceel.",
       },
-      status: tri(site.nextToHouse),
-      valueRo: triRo(site.nextToHouse),
+      status: tri(nextToHouse),
+      valueRo: sc?.houseM != null && nextToHouse === "yes" ? `da — la ${roNum(sc.houseM)} m de locuință (plan de situație A-00)` : triRo(nextToHouse),
     },
     {
       id: "area",
@@ -118,6 +122,7 @@ export function checkArt299(inp: Pick<PackageInputs, "site" | "project">): Confo
       status: site.protectedArea === "no" ? "ok" : site.protectedArea === "yes" ? "fail" : "check",
       valueRo: site.protectedArea === "no" ? "da (în afara zonei protejate)" : site.protectedArea === "yes" ? "nu" : "de confirmat",
     },
+    distancesItem(site, sc),
     {
       id: "pug",
       text: {
@@ -129,6 +134,30 @@ export function checkArt299(inp: Pick<PackageInputs, "site" | "project">): Confo
       valueRo: triRo(site.pugRespected),
     },
   ];
+}
+
+/**
+ * 5.30: distances on the site plan. Rule adopted in the package: ≥ 2,00 m to
+ * every property limit (covers the Civil Code minimum of 0,60 m, art. 612, and
+ * direct-view windows, art. 615); roof water discharged on the own plot, ≥ 1 m
+ * from the limit. Under 0,60 m or outside the plot: fail. 0,60–2,00 m: to be
+ * confirmed (blind wall towards the limit / PUG / the neighbour's agreement).
+ */
+function distancesItem(site: SiteData, sc: SiteChecks | null): ConformityItem {
+  const text: LocalText = {
+    ro: `Anexa este la cel puțin ${roNum(MIN_BOUNDARY_M)} m de limitele de proprietate, iar apele de pe acoperiș se descarcă pe terenul propriu, la cel puțin ${roNum(DOWNPIPE_MIN_M, 0)} m de limita vecină (Codul civil art. 611, 612, 615; PUG / RLU poate cere mai mult).`,
+    en: `The annex is at least ${MIN_BOUNDARY_M} m from the property limits and roof water is discharged on the own plot, at least ${DOWNPIPE_MIN_M} m from the neighbour (Civil Code art. 611, 612, 615; local rules may ask more).`,
+    nl: `Het bijgebouw staat op minstens ${roNum(MIN_BOUNDARY_M)} m van de perceelsgrenzen en het dakwater loopt af op het eigen perceel, op minstens ${roNum(DOWNPIPE_MIN_M, 0)} m van de buur (Burgerlijk Wetboek art. 611, 612, 615; lokale regels kunnen meer vragen).`,
+  };
+  const d = sc?.boundaryM ?? site.distanceToBoundaryM;
+  if (d === undefined) return { id: "distances", text, status: "check", valueRo: "de completat pe planul de situație (A-00)" };
+  const pipe = sc?.downpipeM;
+  const status: CheckStatus =
+    d < CIVIL_CODE_MIN_M || (pipe !== undefined && pipe < 0) ? "fail"
+      : d < MIN_BOUNDARY_M - 1e-9 || (pipe !== undefined && pipe < DOWNPIPE_MIN_M - 1e-9) ? "check" : "ok";
+  const where = d < 0 ? "anexa iese din limitele terenului" : `minimum ${roNum(d)} m față de limite`;
+  const pipeRo = pipe !== undefined ? `; burlanul descarcă la ${roNum(Math.max(0, pipe))} m de limită` : "";
+  return { id: "distances", text, status, valueRo: `${where}${pipeRo}${sc ? " (plan de situație A-00)" : ""}` };
 }
 
 export function eligibility(items: ConformityItem[]): Eligibility {

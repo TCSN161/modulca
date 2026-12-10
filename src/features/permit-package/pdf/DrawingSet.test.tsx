@@ -39,8 +39,10 @@ describe("geometry", () => {
     expect(setScale({ gridCols: 3, gridRows: 1 }, "P2")).toBe(100);
     expect(setScale({ gridCols: 3, gridRows: 1 }, "P3")).toBe(50);
     const p3 = drawingSheets({ ...SAMPLE_P2, level: "P3" }, SAMPLE_MODULES);
-    expect(p3.every((s) => s.info.scale === "1:50")).toBe(true);
-    expect(drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[0].info.scale).toBe("1:25");
+    expect(p3.filter((s) => s.info.number !== "A-00").every((s) => s.info.scale === "1:50")).toBe(true);
+    expect(drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[1].info.scale).toBe("1:25");
+    // 5.30: the 24 × 50 m sample plot fits A3 at 1:500 (1:200 would need 120 × 250 mm).
+    expect(drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[0].info.scale).toBe("1:500");
   });
   it("9 supports per module, shared lines reused; none for the concrete raft", () => {
     expect(supports(SAMPLE_MODULES, "pads")).toHaveLength(9);
@@ -113,7 +115,7 @@ describe("svgToPdf", () => {
     expect(planTranslateRo("LEGEND")).toBe("LEGENDĂ");
   });
   it("the A-01 plan prints Romanian furniture and cm, no English or mm", () => {
-    const plan = drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[0];
+    const plan = drawingSheets(SAMPLE_P2, SAMPLE_MODULES).find((s) => s.info.number === "A-01")!;
     const texts: string[] = [];
     const walk = (n: unknown) => {
       if (Array.isArray(n)) return n.forEach(walk);
@@ -132,16 +134,45 @@ describe("svgToPdf", () => {
   });
 });
 
+describe("5.30 A-00 site plan", () => {
+  const texts = (inp: typeof SAMPLE_P2) => {
+    const sheet = drawingSheets(inp, SAMPLE_MODULES).find((s) => s.info.number === "A-00")!;
+    const out: string[] = [];
+    const walk = (n: unknown) => {
+      if (Array.isArray(n)) return n.forEach(walk);
+      const el = n as { props?: { children?: unknown } } | null;
+      if (!el?.props) return;
+      if (typeof el.props.children === "string") out.push(el.props.children);
+      else walk(el.props.children);
+    };
+    walk(svgChildren(sheet.tree, translateRo));
+    return out;
+  };
+  it("sample: plot, house, annex, distances, table; no 'indicativ' banner", () => {
+    const t = texts(SAMPLE_P2);
+    expect(t).toContain("LOCUINȚĂ EXISTENTĂ");
+    expect(t).toContain("ANEXĂ PROPUSĂ");
+    expect(t).toContain("4,00");
+    expect(t).toContain("6,00");
+    expect(t).toContain("1200,00 m²");
+    expect(t.some((x) => x.startsWith("INDICATIV"))).toBe(false);
+  });
+  it("no site data → indicative layout marked 'de completat de beneficiar'", () => {
+    const t = texts({ ...SAMPLE_P2, sitePlan: undefined });
+    expect(t.find((x) => x.startsWith("INDICATIV"))).toContain("de completat de beneficiar");
+  });
+});
+
 describe("drawing set PDF", () => {
   for (const foundation of ["pads", "screw-piles", "concrete"] as const) {
-    it(`renders borderou + 6 A3 sheets (${foundation})`, async () => {
+    it(`renders borderou + 8 A3 sheets (${foundation})`, async () => {
       const inp = { ...SAMPLE_P2, project: { ...SAMPLE_P2.project, foundation } };
       const sheets = drawingSheets(inp, SAMPLE_MODULES);
       const buf = await renderToBuffer(
         <DrawingSetDocument inp={inp} modules={SAMPLE_MODULES} borderou={<BorderouPage inp={inp} sheets={sheets.map((s) => s.info)} />} />,
       );
       if (process.env.PDF_OUT && foundation === "pads") writeFileSync(join(process.env.PDF_OUT, "p2-drawing-set.pdf"), buf);
-      expect(pageCount(buf)).toBe(7);
+      expect(pageCount(buf)).toBe(9);
     }, 30000);
   }
 });
