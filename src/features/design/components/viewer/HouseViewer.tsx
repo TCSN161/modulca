@@ -9,12 +9,13 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import { useModuleText } from "@/i18n/useModuleText";
+import { toJpegDataUrl } from "../render/renderImage";
 import FeatureGate from "@/shared/components/FeatureGate";
 import { useDesignStore } from "../../store";
-import { FACADE_COLORS, VIEW_IDS, facadeColor, type SectionAxis, type Side, type ViewId } from "../../viewerPrefs";
+import { FACADE_COLORS, THUMB_MAX_SIDE, VIEW_IDS, facadeColor, type SectionAxis, type Side, type ViewId } from "../../viewerPrefs";
 import { CanvasErrorBoundary } from "../visualize/scene/SceneHelpers";
 import { buildHouse, SIDES } from "./houseModel";
-import type { CameraSnapshot } from "./ViewerCanvas";
+import type { ViewerCapture } from "./ViewerCanvas";
 
 const ViewerCanvas = dynamic(() => import("./ViewerCanvas"), { ssr: false });
 
@@ -41,18 +42,20 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
   const [boards, setBoards] = useState(true);
   const [resetNonce, setResetNonce] = useState(0);
   const [justSaved, setJustSaved] = useState(false);
-  const capture = useRef<(() => CameraSnapshot) | null>(null);
+  const capture = useRef<ViewerCapture | null>(null);
 
   const house = useMemo(() => buildHouse(modules), [modules]);
   const activeRoom = house.find((h) => h.key === roomKey) ?? house[0];
   const locked = view === "structure" && !structureAllowed;
-  const onReady = useCallback((fn: () => CameraSnapshot) => {
-    capture.current = fn;
+  const onReady = useCallback((c: ViewerCapture) => {
+    capture.current = c;
   }, []);
 
-  const save = () => {
-    const camera = capture.current?.();
+  const save = async () => {
+    const camera = capture.current?.camera();
     if (!camera) return;
+    const frame = capture.current?.image() ?? null;
+    const thumb = frame ? await toJpegDataUrl(frame, THUMB_MAX_SIDE, 0.7) : null;
     saveView({
       ...camera,
       id: `v-${Date.now().toString(36)}`,
@@ -61,6 +64,8 @@ export default function HouseViewer({ readOnly = false }: { readOnly?: boolean }
       ...(view === "section" ? { axis } : {}),
       ...(view === "rooms" && activeRoom ? { room: activeRoom.key } : {}),
       ...(view === "interior" && fullHeight ? { fullHeight } : {}),
+      ...(view === "structure" ? { panels, boards } : {}),
+      ...(thumb ? { thumb } : {}),
       createdAt: Date.now(),
     });
     setJustSaved(true);
