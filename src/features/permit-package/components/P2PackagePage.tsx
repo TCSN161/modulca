@@ -19,7 +19,7 @@ import { loadDossier } from "../dossier/storage";
 import { EMPTY_DOSSIER, type P2Dossier } from "../dossier/types";
 import { PREVIEW_WATERMARK_RO } from "../pdf/Watermark";
 import { BLOCK_UI, SOFT_REASONS, buildP2Inputs, p2Eligibility } from "../sales/eligibility";
-import { isSunk, tallestVariant } from "@/features/design/annex/moduleHeight";
+import { isP2Height, isSunk, tallestVariant } from "@/features/design/annex/moduleHeight";
 import { SALES_UI } from "../sales/i18n";
 import {
   confirmPayment, downloadP2Pdf, fetchQuote, rememberedSession, rememberSession, startCheckout, type QuoteResponse,
@@ -56,7 +56,8 @@ export default function P2PackagePage() {
   const modules = cloud && q?.modules ? q.modules : localModules;
   const projectName = (cloud ? q?.projectName : "") || activeProjectName();
   const body = useCallback(
-    (d: P2Dossier = dossier) => ({ projectId, modules: localModules, dossier: d, projectName: activeProjectName(), locale: lang }),
+    // 5.31b: the P3 personal part (CNP, ID…) never goes to the P2 quote / checkout API (data minimisation).
+    (d: P2Dossier = dossier) => ({ projectId, modules: localModules, dossier: { ...d, p3: undefined }, projectName: activeProjectName(), locale: lang }),
     [projectId, localModules, dossier, lang],
   );
 
@@ -108,6 +109,8 @@ export default function P2PackagePage() {
   const elig = useMemo(() => p2Eligibility(modules, dossier), [modules, dossier]);
   const hardBlocks = elig.reasons.filter((r) => !SOFT_REASONS.includes(r));
   const sunk = isSunk(tallestVariant(modules.map((m) => m.heightVariant)));
+  // 5.31b: medium / tall module → P3 route; the dossier asks the notification data (P3 itself is not on sale yet).
+  const p3 = modules.length > 0 && !isP2Height(tallestVariant(modules.map((m) => m.heightVariant)));
   const serverOk = q?.eligibility?.ok ?? false;
 
   const inputs = (watermark?: string) => ({
@@ -169,7 +172,7 @@ export default function P2PackagePage() {
         {q?.enabled && (
           <>
             {!paid && (
-              <DossierForm projectId={projectId} value={dossier} onChange={setDossier} lang={lang} sunk={sunk} onSaved={(d) => void refresh(d)} />
+              <DossierForm projectId={projectId} value={dossier} onChange={setDossier} lang={lang} sunk={sunk} p3={p3} onSaved={(d) => void refresh(d)} />
             )}
 
             {hardBlocks.length > 0 && !paid && (

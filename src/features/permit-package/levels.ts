@@ -16,6 +16,7 @@ import type { ModuleConfig } from "@/features/design/store";
 import { isP2Height } from "@/features/design/annex/moduleHeight";
 import { checkPermitRoute, ANNEX_NOTIFICATION_MAX_M2, ANNEX_NO_FORMALITIES_MAX_M2, type PermitRoute, type RouteInputs } from "@/features/design/permits/route";
 import { dossierToInputs, type P2Dossier } from "./dossier/types";
+import { idDocumentRo } from "./dossier/p3";
 import { buildProjectData } from "./projectData";
 import { applySiteChecks } from "./sitePlan";
 import type { FoundationVariant, PackageInputs, PackageLevel, ProjectData, SiteData, TriState } from "./types";
@@ -101,7 +102,7 @@ export function buildP3Inputs(modules: ModuleConfig[], dossier: P2Dossier, o: P3
     client: {
       ...client,
       ...(p3.cnp ? { cnp: p3.cnp } : {}),
-      ...(p3.idDocument ? { idDocument: p3.idDocument } : {}),
+      ...(idDocumentRo(p3) ? { idDocument: idDocumentRo(p3) } : {}),
       ...(p3.domicile ? { domicile: p3.domicile } : {}),
       ...(p3.phone ? { phone: p3.phone } : {}),
       ...(p3.email ? { email: p3.email } : {}),

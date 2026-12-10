@@ -13,8 +13,14 @@ import type { YesNo } from "./types";
 export interface P3DossierPart {
   /** Personal numeric code, 13 digits (printed on F-NOT_01 §2). */
   cnp?: string;
-  /** "seria XX nr. 123456, eliberat de …, la data …". */
+  /** "seria XX nr. 123456, eliberat de …, la data …" (free text; the form composes it from the fields below). */
   idDocument?: string;
+  /** 5.31b: ID document as fields (F-NOT_01 §2): type, series, number, issuer, issue date (ISO). */
+  idType?: IdType;
+  idSeries?: string;
+  idNumber?: string;
+  idIssuedBy?: string;
+  idIssuedOn?: string;
   /** Domicile as on the ID card. */
   domicile?: string;
   phone?: string;
@@ -32,6 +38,27 @@ export interface P3DossierPart {
   /** Land-book extract (≤ 30 days old): placeholder — date the client says they obtained it. */
   landBookExtractDate?: string;
 }
+
+export type IdType = "ci" | "passport";
+const ID_TYPE_RO: Record<IdType, string> = { ci: "carte de identitate", passport: "pașaport" };
+
+/** "carte de identitate seria XX nr. 123456, eliberată de …, la data 01.01.2020" — only the parts given. */
+export function idDocumentRo(p: P3DossierPart | undefined): string | undefined {
+  if (!p) return undefined;
+  if (p.idDocument) return p.idDocument;
+  const date = p.idIssuedOn ? p.idIssuedOn.split("-").reverse().join(".") : "";
+  const parts = [
+    p.idType ? ID_TYPE_RO[p.idType] : "",
+    p.idSeries ? `seria ${p.idSeries}` : "",
+    p.idNumber ? `nr. ${p.idNumber}` : "",
+  ].filter(Boolean).join(" ");
+  const tail = [p.idIssuedBy ? `eliberat(ă) de ${p.idIssuedBy}` : "", date ? `la data ${date}` : ""].filter(Boolean).join(", ");
+  const out = [parts, tail].filter(Boolean).join(", ");
+  return out || undefined;
+}
+
+/** The personal fields of the P3 part (cleared together by "Șterge datele personale"). */
+export const P3_PERSONAL_KEYS = ["cnp", "idDocument", "idType", "idSeries", "idNumber", "idIssuedBy", "idIssuedOn", "domicile", "phone", "email"] as const;
 
 const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const yn = (v: unknown): YesNo => (v === "yes" || v === "no" ? v : "");
@@ -55,6 +82,11 @@ export function normalizeP3Part(raw: unknown): P3DossierPart | undefined {
   const out: P3DossierPart = {
     ...(cnp ? { cnp } : {}),
     ...(str(o.idDocument, 160) ? { idDocument: str(o.idDocument, 160) } : {}),
+    ...(o.idType === "ci" || o.idType === "passport" ? { idType: o.idType } : {}),
+    ...(str(o.idSeries, 4) ? { idSeries: str(o.idSeries, 4).toUpperCase() } : {}),
+    ...(str(o.idNumber, 12) ? { idNumber: str(o.idNumber, 12) } : {}),
+    ...(str(o.idIssuedBy, 80) ? { idIssuedBy: str(o.idIssuedBy, 80) } : {}),
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(str(o.idIssuedOn, 10)) ? { idIssuedOn: str(o.idIssuedOn, 10) } : {}),
     ...(str(o.domicile) ? { domicile: str(o.domicile) } : {}),
     ...(str(o.phone, 30) ? { phone: str(o.phone, 30) } : {}),
     ...(str(o.email, 120) ? { email: str(o.email, 120) } : {}),
