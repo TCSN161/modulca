@@ -45,8 +45,10 @@ export const COMPANY = {
     registered: false,
     /** Required legal note on invoices (Romanian Tax Code art. 310) */
     invoiceNote: "Neplătitor TVA conform art. 310 din Codul Fiscal",
-    /** Threshold in RON — crossing this triggers mandatory VAT registration */
-    mandatoryThresholdRon: 300_000,
+    /** Threshold in RON — crossing this triggers mandatory VAT registration (395,000 since Sept 2025; R12, confirm with the accountant) */
+    mandatoryThresholdRon: 395_000,
+    /** Standard VAT rate if registered (21 % since 1 Aug 2025; R12) */
+    standardRate: 0.21,
   },
 
   /** Primary activity code (Clasificarea Activităților din Economia Națională) */
@@ -67,7 +69,8 @@ export const COMPANY = {
   /** Bank account for invoicing */
   bank: {
     name: "UniCredit Bank S.A.",
-    iban: "RO02BACX0000004111280000",
+    /** Kept out of the public repo (10 Dec 2026): set COMPANY_IBAN in the server env; value in the private company file. */
+    iban: process.env.COMPANY_IBAN ?? "",
     currency: "RON",
     swift: "BACXROBU", // UniCredit Romania SWIFT
   },

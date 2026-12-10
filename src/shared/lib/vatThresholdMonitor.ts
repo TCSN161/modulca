@@ -3,7 +3,8 @@
  *
  * Romanian law (Art. 310 Cod Fiscal):
  *   Companies that are NOT VAT-registered must become VAT-registered within
- *   10 days of the month in which they exceed **300,000 RON / year** in
+ *   10 days of the month in which they exceed **395,000 RON / year** (since
+ *   Sept 2025; was 300,000) in
  *   revenue (cifră de afaceri).
  *
  * Failure to register = penalties + retroactive VAT.
@@ -26,7 +27,7 @@ import { COMPANY } from "@/shared/config/company";
 /** Current BNR EUR→RON rate (update quarterly; overridable via env) */
 const DEFAULT_EUR_TO_RON = 4.97; // April 2026 approx — replace with live BNR API for accuracy
 
-/** Warning thresholds as % of the 300,000 RON ceiling */
+/** Warning thresholds as % of the RON ceiling (COMPANY.vat.mandatoryThresholdRon) */
 export const VAT_WARN_THRESHOLDS = {
   /** 66% — plan VAT registration in 30 days */
   caution: 0.66,
@@ -83,7 +84,7 @@ export function computeVatStatus(
 
   if (percentUsed >= 1.0) {
     level = "exceeded";
-    message = `🚨 THRESHOLD EXCEEDED — You have exceeded the 300,000 RON cap. Register for VAT at ANAF within 10 days of the end of this month. Ongoing sales MUST charge 19% VAT retroactively for this fiscal month.`;
+    message = `🚨 THRESHOLD EXCEEDED — You have exceeded the ${COMPANY.vat.mandatoryThresholdRon.toLocaleString("en-US")} RON cap. Register for VAT at ANAF within 10 days of the end of this month. Ongoing sales MUST charge ${Math.round(COMPANY.vat.standardRate * 100)}% VAT retroactively for this fiscal month.`;
   } else if (percentUsed >= VAT_WARN_THRESHOLDS.critical) {
     level = "critical";
     message = `🔴 CRITICAL — ${Math.round(percentUsed * 100)}% of VAT threshold used (${remainingRon.toLocaleString("ro-RO")} RON remaining). Submit ANAF form 010 for VAT registration THIS WEEK. Projected breach: ${projectedHitMonth ?? "imminent"}.`;
