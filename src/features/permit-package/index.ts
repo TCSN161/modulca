@@ -15,3 +15,9 @@ export { livedInOnLow, lowHeightWarningRo, LOW_HEIGHT_UI } from "./lowHeight";
 export { materialList, GROUP_RO } from "./materials";
 export { montaj, exploatare, intretinere } from "./exploatare";
 export { pvChecks, pvIntro, carteTehnica, ghidRnc } from "./receptie";
+// 5.32 — P4 building permit (CU → avize → D.T.A.C.): documents only, not on sale.
+export { p4Eligibility, buildP4Inputs, type P4Reason, type P4Eligibility } from "./levelsP4";
+export { levelForSite, isPermit, isDesignerSigned } from "./levels";
+export { AVIZE, avizeFor, AVIZ_NEED_UI, type AvizNeed } from "./avize";
+export { feeTable } from "./fees";
+export { P4_REASON_UI } from "./i18n";

@@ -9,7 +9,7 @@ import { roNum } from "../conformity";
 import { exploatare, intretinere, montaj } from "../exploatare";
 import { roDate } from "../projectData";
 import { carteTehnica, CT_NOTES, CT_SOURCE_RO, ghidRnc, pvChecks, pvClosing, pvIntro } from "../receptie";
-import { isNotification } from "../levels";
+import { isDesignerSigned, isPermit } from "../levels";
 import { FIRM, PHASE_RO } from "../titleBlock";
 import type { PackageInputs } from "../types";
 import { Sections } from "./MemoriuPages";
@@ -74,9 +74,9 @@ export function PvReceptiePage({ inp }: { inp: PackageInputs }) {
       ))}
       <View style={{ marginTop: 6 }}>{pvClosing(inp).map((p, i) => <Text key={i} style={[s.p, { textAlign: "left" }]}>{p}</Text>)}</View>
       <View wrap={false} style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 10 }}>
-        <Sign who="Beneficiar" wide={!isNotification(inp.level)} />
-        <Sign who="Constructor / executant" wide={!isNotification(inp.level)} />
-        {isNotification(inp.level) && <Sign who="Reprezentantul primăriei" wide={false} />}
+        <Sign who="Beneficiar" wide={!isDesignerSigned(inp.level)} />
+        <Sign who="Constructor / executant" wide={!isDesignerSigned(inp.level)} />
+        {isDesignerSigned(inp.level) && <Sign who={isPermit(inp.level) ? "Reprezentantul emitentului AC" : "Reprezentantul primăriei"} wide={false} />}
       </View>
     </WrittenPage>
   );

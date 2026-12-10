@@ -9,7 +9,7 @@ import { roNum } from "./conformity";
 import type { TextSection } from "./memoriu";
 import type { PackageInputs } from "./types";
 import { SUNK_MAINTENANCE_ROWS, sunkProject, sunkSupportsStage } from "./sunkText";
-import { isNotification } from "./levels";
+import { isDesignerSigned, isNotification, isPermit } from "./levels";
 
 const SUPPORTS_STAGE: Record<PackageInputs["project"]["foundation"], TextSection> = {
   pads: {
@@ -54,7 +54,7 @@ const P3_SUPPORTS_INTRO: Record<PackageInputs["project"]["foundation"], string> 
 
 function supportsStage(inp: PackageInputs): TextSection {
   const st = SUPPORTS_STAGE[inp.project.foundation];
-  return isNotification(inp.level) ? { ...st, paragraphs: [P3_SUPPORTS_INTRO[inp.project.foundation]] } : st;
+  return isDesignerSigned(inp.level) ? { ...st, paragraphs: [P3_SUPPORTS_INTRO[inp.project.foundation]] } : st;
 }
 
 export function montaj(inp: PackageInputs): TextSection[] {
@@ -74,7 +74,9 @@ export function montaj(inp: PackageInputs): TextSection[] {
       bullets: [
         ...(isNotification(inp.level)
           ? ["Lucrările încep numai după termenele notificării (aprobare tacită după 15 zile lucrătoare de la înregistrare + încă 15 zile calendaristice, art. 296), cu panoul de identificare F=02 montat vizibil din drum."]
-          : []),
+          : isPermit(inp.level)
+            ? ["Lucrările încep numai după emiterea autorizației de construire și după înștiințarea primăriei și a ISC (F_A_08, F_A_09, art. 278), cu panoul de identificare montat (art. 279) și proiectul tehnic de execuție verificat."]
+            : []),
         "Se verifică pe teren distanțele față de limitele de proprietate și față de casă (planul de situație) și că nu trec rețele subterane prin zonă.",
         "Se asigură accesul pentru transport și pentru macara / manipulator; se verifică prognoza meteo (fără vânt puternic sau ploaie la ridicare).",
         "Se pregătesc materialele din lista de materiale și declarațiile lor de performanță.",
@@ -115,7 +117,9 @@ export function montaj(inp: PackageInputs): TextSection[] {
       bullets: [
         "Se verifică ușa și ferestrele (închidere, etanșare), scurgerea apei pe acoperiș, prinderile vizibile.",
         "Se strâng resturile de materiale; terenul din jur se readuce la starea inițială.",
-        isNotification(inp.level)
+        isPermit(inp.level)
+          ? "Titularul autorizației depune înștiințările de terminare F_A_10 (primărie) și F_A_11 (ISC); recepția se face cu procesul-verbal din pachet, cu participarea reprezentantului emitentului autorizației (art. 280)."
+          : isNotification(inp.level)
           ? "Beneficiarul depune anunțul F-NOT_07 (data începerii, a finalizării și data propusă pentru recepție); recepția se face cu procesul-verbal din pachet, de executant, beneficiar și reprezentantul primăriei (art. 298 alin. 6)."
           : "Se face recepția la terminarea lucrărilor cu procesul-verbal din pachet (beneficiar + constructor, art. 299 alin. 5).",
       ],

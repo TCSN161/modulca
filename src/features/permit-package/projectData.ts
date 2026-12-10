@@ -106,6 +106,8 @@ export function sheetsFor(level: PackageLevel, denom = 50, o: { sunk?: boolean; 
       { number: "U-02", titleRo: "Plan de situație existent", scale: `1:${o.siteDenom ?? 500}`, format: "A3" } as SheetInfo,
     ] : []),
     ...(p2up ? [{ number: "A-00", titleRo: p3up ? "Plan de situație propus" : "Plan de situație", scale: `1:${o.siteDenom ?? 500}`, format: "A3" } as SheetInfo] : []),
+    // 5.32: P4 (CATUC Anexa 2 pct. 1.5) adds the plan of the connections to the networks, on the existing site plan.
+    ...(level === "P4" ? [{ number: "U-03", titleRo: "Plan de situație — branșamente și racorduri", scale: `1:${o.siteDenom ?? 500}`, format: "A3" } as SheetInfo] : []),
     plan,
     { number: "A-02", titleRo: "Plan fundare", scale: sc, format: "A3" },
     { number: "A-03", titleRo: "Secțiune transversală A-A", scale: sc, format: "A3" },

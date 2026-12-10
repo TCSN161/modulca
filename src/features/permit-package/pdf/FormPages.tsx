@@ -73,7 +73,7 @@ function FormBody({ doc }: { doc: FormDoc }) {
   );
 }
 
-function FormPage({ inp, doc }: { inp: PackageInputs; doc: FormDoc }) {
+export function FormPage({ inp, doc }: { inp: PackageInputs; doc: FormDoc }) {
   return (
     <Page size="A4" style={[s.page, { fontSize: 9 }]}>
       <Text style={s.draftBar} fixed>{`${DRAFT_STAMP_RO} — machetă, nu formularul oficial`}</Text>

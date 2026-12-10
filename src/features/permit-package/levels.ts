@@ -23,11 +23,15 @@ import type { FoundationVariant, PackageInputs, PackageLevel, ProjectData, SiteD
 
 export { ANNEX_NOTIFICATION_MAX_M2 };
 
-/** The two levels the generator builds today. */
-export type GeneratedLevel = Extract<PackageLevel, "P2" | "P3">;
+/** The levels the generator builds today (5.32: + P4 building permit). */
+export type GeneratedLevel = Extract<PackageLevel, "P2" | "P3" | "P4">;
 
 /** Is the package a notification package (designers sign, town hall at reception)? */
 export const isNotification = (level: PackageLevel) => level === "P3";
+/** 5.32: building permit package (CU → avize → DTAC → AC). */
+export const isPermit = (level: PackageLevel) => level === "P4";
+/** 5.32: designers sign and the authority attends the reception (P3 notification, P4 permit). */
+export const isDesignerSigned = (level: PackageLevel) => level === "P3" || level === "P4";
 
 const bool = (v: TriState): boolean | undefined => (v === "yes" ? true : v === "no" ? false : undefined);
 
@@ -57,6 +61,15 @@ export function annexRoute(project: Pick<ProjectData, "builtAreaM2" | "totalHeig
 export function levelFor(project: Pick<ProjectData, "heightVariant" | "builtAreaM2" | "foundation">, otherAnnexesM2 = 0): GeneratedLevel {
   const small = project.builtAreaM2 + otherAnnexesM2 <= ANNEX_NO_FORMALITIES_MAX_M2;
   return isP2Height(project.heightVariant) && small && project.foundation === "pads" ? "P2" : "P3";
+}
+
+/**
+ * 5.32 — the level switch with the site: P4 when the PermitTracker route is
+ * the building permit (urban, protected zone, metropolitan rural locality,
+ * over 50 m² cumulated, extravilan); otherwise P2 / P3 as levelFor says.
+ */
+export function levelForSite(project: Pick<ProjectData, "heightVariant" | "builtAreaM2" | "foundation" | "totalHeightM" | "annexKind">, site: SiteData): GeneratedLevel {
+  return annexRoute(project, site) === "ac" ? "P4" : levelFor(project, site.otherAnnexesM2 ?? 0);
 }
 
 export type P3BlockReason = "no-modules" | "area" | "urban" | "protected" | "metropolitan" | "fits-p2";

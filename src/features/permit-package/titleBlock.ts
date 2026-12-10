@@ -44,6 +44,16 @@ export const DESIGNERS_LIST_P3: { specialty: string; id: string }[] = [
   { specialty: "Instalații electrice — electrician autorizat ANRE (la execuție)", id: "Nr. autorizație ANRE" },
 ];
 
+/** 5.32: the P4 (D.T.A.C.) designers and checkers: architect (TNA), engineers per specialty, checkers where required. */
+export const DESIGNERS_LIST_P4: { specialty: string; id: string }[] = [
+  { specialty: "Șef de proiect / arhitectură — arhitect cu drept de semnătură", id: "Nr. TNA" },
+  { specialty: "Rezistență și stabilitate — inginer constructor", id: "Atestat / legitimație" },
+  { specialty: "Instalații electrice — inginer de instalații", id: "Atestat / aut. ANRE" },
+  { specialty: "Studiu geotehnic — inginer geotehnician", id: "Atestat" },
+  { specialty: "Verificator de proiecte atestat (cerința A1, după caz)", id: "Nr. certificat MDLPA" },
+  { specialty: "Verificator Af — documentația geotehnică", id: "Nr. certificat MDLPA" },
+];
+
 export interface SignatureRow {
   /** Role, Romanian ("Șef proiect", "Proiectat", "Desenat", "Verificat"). */
   role: string;
@@ -102,7 +112,9 @@ export function titleBlockFields(
     checker: { name: "", requirement: "", reportRef: "" },
     signatureNote: noFormalities
       ? "Semnătura proiectantului nu este cerută (CATUC art. 299)."
-      : "Se semnează de arhitect cu drept de semnătură (TNA) și de inginer (art. 295 alin. 4).",
+      : inp.level === "P4"
+        ? "Se semnează de arhitect (TNA), de inginerii pe specialități și, după caz, de verificatori (D.T.A.C.)."
+        : "Se semnează de arhitect cu drept de semnătură (TNA) și de inginer (art. 295 alin. 4).",
     draft: DRAFT_STAMP_RO,
   };
 }

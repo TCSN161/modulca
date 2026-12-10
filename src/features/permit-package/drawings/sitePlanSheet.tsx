@@ -80,9 +80,14 @@ function Table({ x, y, rows, w = 113 }: { x: number; y: number; rows: [string, s
 
 const OK = (ok: boolean | null) => (ok === null ? "de verificat" : ok ? "respectat" : "NU respectă");
 
-/** 5.31: `mode="existing"` (P3 U-02) draws the plot and the existing buildings only; P3 tables use the art. 294 limit (50 m²) and POT / CUT. */
-export function SitePlanSheet({ inp, mode = "proposed" }: { inp: PackageInputs; mode?: "existing" | "proposed" }) {
+/**
+ * 5.31: `mode="existing"` (P3 U-02) draws the plot and the existing buildings only; P3 tables use the art. 294 limit (50 m²) and POT / CUT.
+ * 5.32 (P4): `mode="networks"` (U-03, CATUC Anexa 2 pct. 1.5) draws the connections in principle; the proposed plan gets the D.T.A.C. data (±0,00, heights, Stereo 70).
+ */
+export function SitePlanSheet({ inp, mode = "proposed" }: { inp: PackageInputs; mode?: "existing" | "proposed" | "networks" }) {
   const existing = mode === "existing";
+  const networks = mode === "networks";
+  const p4 = inp.level === "P4";
   const p3 = inp.level === "P3" || inp.level === "P4";
   const limitM2 = p3 ? ANNEX_NOTIFICATION_MAX_M2 : ANNEX_MAX_M2;
   const art = p3 ? "art. 294" : "art. 299";
@@ -219,7 +224,7 @@ export function SitePlanSheet({ inp, mode = "proposed" }: { inp: PackageInputs; 
       </g>)}
 
       {/* Downpipes → discharge on the own plot. */}
-      {!existing && l.downpipes.map((p, i) => {
+      {!existing && !networks && l.downpipes.map((p, i) => {
         const top = P([p[0], a.y + a.d]), end = P(p);
         return (
           <g key={i}>
@@ -230,14 +235,28 @@ export function SitePlanSheet({ inp, mode = "proposed" }: { inp: PackageInputs; 
         );
       })}
       {/* Distances to the limits and to the house. */}
-      {!existing && dims.map((r, i) => {
+      {!existing && !networks && dims.map((r, i) => {
         const to: Pt = [r.from[0] + r.dir[0] * r.m, r.from[1] + r.dir[1] * r.m];
         return <DimM key={i} a={P(r.from)} b={P(to)} m={r.m} />;
       })}
-      {!existing && hg && hg.m > 0.05 && <DimM a={P(hg.from)} b={P(hg.to)} m={hg.m} offset={1} />}
+      {!existing && !networks && hg && hg.m > 0.05 && <DimM a={P(hg.from)} b={P(hg.to)} m={hg.m} offset={1} />}
+
+      {/* 5.32 (P4, U-03): connections in principle — existing service entry to the house, new feeder house → annex. */}
+      {networks && (() => {
+        const ac = P([a.x + a.w / 2, a.y + a.d / 2]);
+        const hc = l.house ? P([l.house.x + l.house.w / 2, l.house.y + l.house.d / 2]) : null;
+        return (
+          <g>
+            {hc && <line x1={street.ax} y1={street.ay} x2={hc[0]} y2={hc[1]} stroke="#555" strokeWidth={LW.mid} strokeDasharray="3 1.5" />}
+            {hc && <text x={(street.ax + hc[0]) / 2 + 2} y={(street.ay + hc[1]) / 2} fontSize={FS.small} fill="#555">branșamente existente (din topo)</text>}
+            {hc && inp.project.electrical && <line x1={hc[0]} y1={hc[1]} x2={ac[0]} y2={ac[1]} stroke="#B00020" strokeWidth={LW.cut} strokeDasharray="5 1 1 1" />}
+            {hc && inp.project.electrical && <text x={(hc[0] + ac[0]) / 2 + 2} y={(hc[1] + ac[1]) / 2 - 1.5} fontSize={FS.small} fill="#B00020">racord electric nou (IE-01)</text>}
+          </g>
+        );
+      })()}
 
       <NorthArrow x={ZONE.x + ZONE.w + 4} y={ZONE.y + 4} />
-      <Caption x={ZONE.x + ZONE.w / 2} y={Math.min(212, Math.max(oy + H + 18, ZONE.y + ZONE.h + 6))} title={existing ? "PLAN DE SITUAȚIE EXISTENT" : p3 ? "PLAN DE SITUAȚIE PROPUS" : "PLAN DE SITUAȚIE"} scale={`1:${denom}`} />
+      <Caption x={ZONE.x + ZONE.w / 2} y={Math.min(212, Math.max(oy + H + 18, ZONE.y + ZONE.h + 6))} title={existing ? "PLAN DE SITUAȚIE EXISTENT" : networks ? "PLAN BRANȘAMENTE ȘI RACORDURI (DE PRINCIPIU)" : p3 ? "PLAN DE SITUAȚIE PROPUS" : "PLAN DE SITUAȚIE"} scale={`1:${denom}`} />
 
       {anySchematic && (
         <g>
@@ -255,7 +274,7 @@ export function SitePlanSheet({ inp, mode = "proposed" }: { inp: PackageInputs; 
         ["Locuință existentă (Sc)", houseArea !== null && !sch.house ? m2(houseArea) : "de completat"],
         ["Anexe existente (Sc)", others === undefined ? "de declarat" : m2(others)],
         ...(existing ? [] : [["Anexă propusă (Sc)", m2(annexArea)] as [string, string]]),
-        ...(existing ? [] : [[`Total anexe (${art}: ≤ ${limitM2} m²)`, `${m2(cumulated)} ${cumulated <= limitM2 ? "(da)" : "(NU)"}`, true] as [string, string, boolean]]),
+        ...(existing ? [] : [p4 ? ["Total anexe (Sc)", m2(cumulated), true] as [string, string, boolean] : [`Total anexe (${art}: ≤ ${limitM2} m²)`, `${m2(cumulated)} ${cumulated <= limitM2 ? "(da)" : "(NU)"}`, true] as [string, string, boolean]]),
         ...(p3 ? potCut(existing, houseArea !== null && !sch.house && !sch.plot ? plotArea : null, (houseArea ?? 0) + (others ?? 0), annexArea)
           : [["POT rezultat (informativ)", houseArea !== null && !sch.house && !sch.plot ? `${roNum((built / plotArea) * 100, 1)} %` : "—"] as [string, string]]),
       ]} />
@@ -295,13 +314,26 @@ export function SitePlanSheet({ inp, mode = "proposed" }: { inp: PackageInputs; 
           `Distanța minimă adoptată față de limite: ${roNum(MIN_BOUNDARY_M)} m (Codul civil art. 612:`,
           "minimum 0,60 m; art. 615: vederi directe 2,00 m). PUG / RLU poate cere mai mult.",
           "Apele pluviale se descarcă pe terenul propriu (Codul civil art. 611).",
-          p3 ? "Anexa: lemn, parter; fundație conform A-02 (CATUC art. 294 alin. 2 lit. a pct. i)." : "Anexa: provizorie, demontabilă, fără fundație (CATUC art. 299 alin. 2 lit. c).",
-          ...(p3 ? ["Plan cadastral / topografic: de atașat de beneficiar (OCPI); cote teren de verificat."] : []),
+          p4 ? "Anexa: lemn, parter; fundație conform A-02 (autorizație de construire, Anexa 2)." : p3 ? "Anexa: lemn, parter; fundație conform A-02 (CATUC art. 294 alin. 2 lit. a pct. i)." : "Anexa: provizorie, demontabilă, fără fundație (CATUC art. 299 alin. 2 lit. c).",
+          ...(p4 ? ["Se trece pe ridicarea topo în Stereo 70 vizată OCPI (Anexa 2 pct. 1.2–1.3)."] : p3 ? ["Plan cadastral / topografic: de atașat de beneficiar (OCPI); cote teren de verificat."] : []),
+          ...(networks ? ["Trasee de principiu; poziția exactă a rețelelor, căminelor și firidelor", "se preia din ridicarea topo și din avizele operatorilor."] : []),
           ...(l.dish ? ["Dren cu pantă ≥ 1:50 spre puțul de infiltrare sau spre aer liber (A-07)."] : []),
         ].map((t, i) => (
           <text key={i} x={292} y={(l.dish ? 128 : 116) + i * 3.6} fontSize={FS.small} fontWeight={i === 0 ? "bold" : undefined}>{t}</text>
         ))}
       </g>
+      {p4 && !existing && !networks && (
+        <g>
+          <text x={292} y={l.dish ? 168 : 158} fontSize={FS.normal} fontWeight="bold">Date D.T.A.C. (Anexa 2 pct. 1.3)</text>
+          <Table x={292} y={l.dish ? 170 : 160} rows={[
+            ["Regim de înălțime existent / propus", "locuință …… / anexă P"],
+            ["H max anexă (cornișă = coamă, acoperiș plat)", `${roNum(inp.project.totalHeightM)} m`],
+            ["Cota ±0,00 = pardoseala anexei", "……… m (cotă absolută, topo)"],
+            ["Cote teren natural / amenajat", "……… / ……… (topo)"],
+            ["Coordonate Stereo 70 ale colțurilor", "din ridicarea topo vizată OCPI"],
+          ]} />
+        </g>
+      )}
     </g>
   );
 }
