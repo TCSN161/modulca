@@ -1776,6 +1776,23 @@
     }
   },
   "viewer3d": {
+    "saved3d": {
+      "title": "Views saved in 3D",
+      "delete": "Delete",
+      "confirmDelete": "Confirm delete",
+      "previewNote": "This exact frame is sent to the AI render.",
+      "variants": "Variants",
+      "render": "Render {count} variants",
+      "rendering": "Rendering {done} of {total}…",
+      "usesRenders": "Uses {count} renders of your monthly limit.",
+      "quota": "Monthly render limit reached on your plan.",
+      "download": "Download",
+      "stored": {
+        "saved": "Saved to the project",
+        "limit": "Not saved: the project is full of renders",
+        "error": "Not saved to the project"
+      }
+    },
     "views": "3D views",
     "view": {
       "plan": "Plan",

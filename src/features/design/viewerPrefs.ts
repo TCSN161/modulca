@@ -18,8 +18,9 @@ export interface SavedView {
   target: [number, number, number];
   /** Perspective cameras: vertical field of view, degrees. */
   fov?: number;
-  /** Orthographic cameras: pixels per metre at the moment of saving + canvas size. */
+  /** Orthographic cameras: pixels per metre at the moment of saving. */
   zoom?: number;
+  /** Canvas size when saved: the Render step reuses its shape. */
   size?: [number, number];
   side?: Side;
   axis?: SectionAxis;
@@ -27,6 +28,11 @@ export interface SavedView {
   room?: string;
   /** Interior view: walls shown full height instead of cut. */
   fullHeight?: boolean;
+  /** Structure view: face panels / OSB boards shown. */
+  panels?: boolean;
+  boards?: boolean;
+  /** Small JPEG data URI of what was on screen (≤ 240 px), for the list in the Render step. */
+  thumb?: string;
   createdAt: number;
 }
 
@@ -36,6 +42,11 @@ export interface ViewerPrefs {
 }
 
 export const MAX_SAVED_VIEWS = 12;
+export const THUMB_MAX_SIDE = 240;
+/** About 45 KB of image: anything bigger is not a thumbnail and is dropped. */
+const THUMB_MAX_CHARS = 60_000;
+
+const isThumb = (v: unknown): v is string => typeof v === "string" && v.startsWith("data:image/") && v.length <= THUMB_MAX_CHARS;
 
 /** Vertical timber boards in six stains (first = default). */
 export const FACADE_COLORS = [
@@ -64,9 +75,15 @@ export function cleanViewerPrefs(v: unknown): ViewerPrefs {
     const ok = (savedViews as Partial<SavedView>[]).filter(
       (s) => !!s && typeof s.id === "string" && VIEW_IDS.includes(s.view as ViewId) && vec3(s.position) && vec3(s.target),
     ) as SavedView[];
-    if (ok.length) out.savedViews = ok.slice(-MAX_SAVED_VIEWS);
+    if (ok.length) {
+      out.savedViews = ok.slice(-MAX_SAVED_VIEWS).map(({ thumb, ...rest }) => (isThumb(thumb) ? { ...rest, thumb } : rest));
+    }
   }
   return out;
+}
+
+export function removeSavedView(prefs: ViewerPrefs, id: string): ViewerPrefs {
+  return { ...prefs, savedViews: (prefs.savedViews ?? []).filter((s) => s.id !== id) };
 }
 
 /** Newest last; the oldest drops out past the limit. */

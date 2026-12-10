@@ -16,7 +16,7 @@ import { syncDesignWithLand, buildModules, landMap, type LandBaseline } from "./
 import { readScoped, writeScoped, removeScoped } from "@/shared/lib/projectScope";
 import type { HeightVariant } from "./annex/moduleHeight";
 import { normalizeRotation, toPresetFrame, type LayoutRotation } from "./layoutRotation";
-import { addSavedView, cleanViewerPrefs, type SavedView, type ViewerPrefs } from "./viewerPrefs";
+import { addSavedView, removeSavedView, cleanViewerPrefs, type SavedView, type ViewerPrefs } from "./viewerPrefs";
 import { cleanDoorSpec, type DoorSpec } from "./door";
 
 /** 5.29: stored door choices, invalid values dropped (non-destructive load). */
@@ -238,6 +238,7 @@ interface DesignStore {
   viewerPrefs: ViewerPrefs;
   setFacadeColor: (id: string) => void;
   saveViewForRender: (view: SavedView) => void;
+  removeViewForRender: (id: string) => void;
   setModuleFixtures: (row: number, col: number, fixtures: string[]) => void;
 
   // Actions
@@ -417,6 +418,10 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
   },
   saveViewForRender: (view) => {
     set((s) => ({ viewerPrefs: addSavedView(s.viewerPrefs, view) }));
+    get().saveToLocalStorage();
+  },
+  removeViewForRender: (id) => {
+    set((s) => ({ viewerPrefs: removeSavedView(s.viewerPrefs, id) }));
     get().saveToLocalStorage();
   },
 

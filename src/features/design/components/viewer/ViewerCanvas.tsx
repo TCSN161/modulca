@@ -6,8 +6,9 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, OrthographicCamera, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
 import type { SavedView, SectionAxis, Side, ViewId } from "../../viewerPrefs";
+import { captureRgbPng } from "../render/depthCapture";
 import { orbitPropsFor } from "../render/ViewportRig";
-import { cameraFor, ISO_POLAR, orthoZoom, type CameraSpec } from "./cameras";
+import { cameraFor, ISO_POLAR, savedCamera, zoomFor, type CameraSpec } from "./cameras";
 import { houseBounds, sectionAt, sectionCaps, type HouseBounds, type ModuleInfo } from "./houseModel";
 import { InstancedBoxes } from "./InstancedBoxes";
 import { Base, Envelope } from "./layers/Envelope";
@@ -15,6 +16,12 @@ import { Rooms } from "./layers/Rooms";
 import { Structure } from "./layers/Structure";
 
 export type CameraSnapshot = Pick<SavedView, "position" | "target" | "fov" | "zoom" | "size">;
+
+export interface ViewerCapture {
+  camera: () => CameraSnapshot;
+  /** PNG data URI of the current frame. */
+  image: () => string | null;
+}
 
 export interface ViewerCanvasProps {
   house: ModuleInfo[];
@@ -28,10 +35,14 @@ export interface ViewerCanvasProps {
   facade: string;
   /** Changes when the user asks to reset the camera. */
   resetNonce: number;
-  onReady: (capture: () => CameraSnapshot) => void;
+  /** Replay this saved view with a fixed camera (Render step). */
+  saved?: SavedView;
+  onReady: (capture: ViewerCapture) => void;
 }
 
 const BACKGROUND = "#f6f5f1";
+/** Long side of a captured frame: what the render engine gets (≤ 1024). */
+const CAPTURE_SIDE = 1024;
 
 function Lights({ b, shadows }: { b: HouseBounds; shadows: boolean }) {
   const sun = useRef<THREE.DirectionalLight>(null);
@@ -74,18 +85,32 @@ function Rig({ spec, onReady }: { spec: CameraSpec; onReady: ViewerCanvasProps["
   const size = useThree((s) => s.size);
   const get = useThree((s) => s.get);
   useEffect(() => {
-    onReady(() => {
+    const snapshot = (): CameraSnapshot => {
       const { camera, controls, size: now } = get();
       const target = (controls as unknown as { target?: THREE.Vector3 } | null)?.target;
       const round = (v: THREE.Vector3) => v.toArray().map((n) => Math.round(n * 1000) / 1000) as [number, number, number];
       return camera instanceof THREE.OrthographicCamera
-        ? { position: round(camera.position), target: round(target ?? new THREE.Vector3()), zoom: camera.zoom, size: [now.width, now.height] }
-        : { position: round(camera.position), target: round(target ?? new THREE.Vector3()), fov: (camera as THREE.PerspectiveCamera).fov };
+        ? { position: round(camera.position), target: round(target ?? new THREE.Vector3()), zoom: camera.zoom, size: [Math.round(now.width), Math.round(now.height)] }
+        : { position: round(camera.position), target: round(target ?? new THREE.Vector3()), fov: (camera as THREE.PerspectiveCamera).fov, size: [Math.round(now.width), Math.round(now.height)] };
+    };
+    onReady({
+      camera: snapshot,
+      image: () => {
+        const { gl, scene, camera, size: now } = get();
+        // draw this one frame with a 1024 px long side, however small the box on screen is
+        const before = gl.getPixelRatio();
+        gl.setPixelRatio(Math.min(4, CAPTURE_SIDE / Math.max(now.width, now.height)));
+        const url = captureRgbPng(gl, scene, camera);
+        gl.setPixelRatio(before);
+        gl.render(scene, camera);
+        return url;
+      },
     });
   }, [get, onReady]);
 
-  const controls =
-    spec.rotate === "look"
+  const controls = spec.locked
+    ? { enableRotate: false, enableZoom: false, enablePan: false }
+    : spec.rotate === "look"
       ? { ...orbitPropsFor(true, { minDistance: 0, maxDistance: 1, maxPolarAngle: Math.PI }) }
       : spec.rotate === "azimuth"
         ? { enableRotate: true, minPolarAngle: ISO_POLAR, maxPolarAngle: ISO_POLAR }
@@ -96,7 +121,7 @@ function Rig({ spec, onReady }: { spec: CameraSpec; onReady: ViewerCanvasProps["
   return (
     <>
       {spec.ortho ? (
-        <OrthographicCamera makeDefault position={spec.position} zoom={orthoZoom(spec.fit, size.width, size.height)} near={0.1} far={250} />
+        <OrthographicCamera makeDefault position={spec.position} zoom={zoomFor(spec, size.width, size.height)} near={0.1} far={250} />
       ) : (
         <PerspectiveCamera makeDefault position={spec.position} fov={spec.fov} near={0.05} far={300} />
       )}
@@ -122,16 +147,19 @@ function SectionCut({ house, axis }: { house: ModuleInfo[]; axis: SectionAxis })
 }
 
 function Scene(props: ViewerCanvasProps) {
-  const { house, view, side, axis, roomKey, fullHeight, panels, boards, facade, resetNonce, onReady } = props;
+  const { house, view, side, axis, roomKey, fullHeight, panels, boards, facade, resetNonce, saved, onReady } = props;
   const size = useThree((s) => s.size);
   const bounds = useMemo(() => houseBounds(house), [house]);
   const room = house.find((h) => h.key === roomKey) ?? house[0];
   const portrait = size.width < size.height;
   const spec = useMemo(
-    () => cameraFor(view, bounds, { side, axis, room, portrait }),
+    () => {
+      const base = cameraFor(view, bounds, { side, axis, room, portrait });
+      return saved ? savedCamera(base, saved) : base;
+    },
     // the camera moves on view changes only, not on every design edit
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [view, side, axis, room?.key, portrait, resetNonce, bounds.minX, bounds.maxX, bounds.minZ, bounds.maxZ],
+    [view, side, axis, room?.key, portrait, resetNonce, saved?.id, bounds.minX, bounds.maxX, bounds.minZ, bounds.maxZ],
   );
   const cut = view === "plan" || (view === "interior" && !fullHeight);
   const outside = view === "exterior" || view === "facade" || view === "axo" || view === "section";
@@ -142,7 +170,7 @@ function Scene(props: ViewerCanvasProps) {
     <>
       <color attach="background" args={[BACKGROUND]} />
       <Lights b={bounds} shadows={view !== "rooms" && view !== "section" && view !== "plan"} />
-      <Rig key={`${view}-${side}-${axis}-${room?.key}-${resetNonce}-${portrait}`} spec={spec} onReady={onReady} />
+      <Rig key={`${view}-${side}-${axis}-${room?.key}-${resetNonce}-${portrait}-${saved?.id}`} spec={spec} onReady={onReady} />
 
       {elevation ? (
         // ground line instead of a ground plane seen edge-on

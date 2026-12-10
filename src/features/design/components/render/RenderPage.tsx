@@ -20,6 +20,7 @@ import { planBlockFromRender } from "@/features/plan-limits/errors";
 import { useAutoPersistRender } from "./useAutoPersistRender";
 import { authHeaders } from "@/shared/lib/authHeaders";
 import RenderGallery from "./RenderGallery";
+import SavedViewsPanel from "./SavedViewsPanel";
 import RenderInputModeSelector from "./RenderInputModeSelector";
 import RenderEngineBadge from "./RenderEngineBadge";
 import RenderStatusBar from "./RenderStatusBar";
@@ -821,6 +822,9 @@ export default function RenderPage() {
                   </div>
                 </div>
               )}
+
+              {/* 5.20 E2: views saved in the 3D viewer */}
+              <SavedViewsPanel projectId={projectId} resolution={renderResolution} />
 
               <RenderGallery
                 pins={pins}

@@ -2168,6 +2168,23 @@
     }
   },
   "viewer3d": {
+    "saved3d": {
+      "title": "Vederi salvate în 3D",
+      "delete": "Șterge",
+      "confirmDelete": "Confirmă ștergerea",
+      "previewNote": "Exact acest cadru este trimis la randarea AI.",
+      "variants": "Variante",
+      "render": "Randează {count} variante",
+      "rendering": "Randez {done} din {total}…",
+      "usesRenders": "Consumă {count} randări din limita lunară.",
+      "quota": "Ai atins limita lunară de randări a planului.",
+      "download": "Descarcă",
+      "stored": {
+        "saved": "Salvată în proiect",
+        "limit": "Nesalvată: proiectul are numărul maxim de randări",
+        "error": "Nu s-a salvat în proiect"
+      }
+    },
     "views": "Vederi 3D",
     "view": {
       "plan": "Plan",

@@ -4,7 +4,7 @@
  */
 import { getModuleLayout } from "../../layoutRotation";
 import type { ModuleConfig } from "../../store";
-import type { SectionAxis, Side, ViewId } from "../../viewerPrefs";
+import type { SavedView, SectionAxis, Side, ViewId } from "../../viewerPrefs";
 import { EYE_HEIGHT, lookTarget } from "../render/cameraPresets";
 import { freeSpotWorld } from "../walkthrough/spawn";
 import type { HouseBounds, ModuleInfo } from "./houseModel";
@@ -17,6 +17,29 @@ export interface CameraSpec {
   /** Orthographic: metres that must fit on screen (width, height). */
   fit: [number, number];
   rotate: "free" | "azimuth" | "look" | "none";
+  /** A saved view replayed: the camera does not move. */
+  locked?: boolean;
+  /** Orthographic zoom as saved, with the canvas size it belongs to. */
+  saved?: { zoom: number; size: [number, number] };
+}
+
+/** The camera of a saved view, on top of the default camera of that view type. */
+export function savedCamera(base: CameraSpec, view: SavedView): CameraSpec {
+  return {
+    ...base,
+    position: view.position,
+    target: view.target,
+    fov: view.fov ?? base.fov,
+    locked: true,
+    ...(view.zoom && view.size ? { saved: { zoom: view.zoom, size: view.size } } : {}),
+  };
+}
+
+/** Same framing on a canvas of another size. */
+export function zoomFor(spec: CameraSpec, width: number, height: number): number {
+  return spec.saved
+    ? spec.saved.zoom * Math.min(width / spec.saved.size[0], height / spec.saved.size[1])
+    : orthoZoom(spec.fit, width, height);
 }
 
 /**

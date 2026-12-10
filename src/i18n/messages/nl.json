@@ -2168,6 +2168,23 @@
     }
   },
   "viewer3d": {
+    "saved3d": {
+      "title": "Bewaarde 3D-weergaven",
+      "delete": "Verwijderen",
+      "confirmDelete": "Verwijderen bevestigen",
+      "previewNote": "Precies dit beeld gaat naar de AI-render.",
+      "variants": "Varianten",
+      "render": "{count} varianten renderen",
+      "rendering": "Renderen {done} van {total}…",
+      "usesRenders": "Gebruikt {count} renders van je maandlimiet.",
+      "quota": "De maandlimiet voor renders van je abonnement is bereikt.",
+      "download": "Downloaden",
+      "stored": {
+        "saved": "Opgeslagen in het project",
+        "limit": "Niet opgeslagen: het project zit vol met renders",
+        "error": "Niet opgeslagen in het project"
+      }
+    },
     "views": "3D-weergaven",
     "view": {
       "plan": "Plattegrond",
