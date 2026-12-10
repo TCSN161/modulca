@@ -13,12 +13,16 @@ const SENTENCE: Record<ViewId, (house: string) => string> = {
   plan: (h) => `Turn this top-down 3D floor plan of ${h} into a photorealistic furnished floor plan seen straight from above. Keep the exact camera, every wall, door and window opening and every furniture position.`,
   exterior: (h) => `Turn this 3D exterior view of ${h} into a photorealistic architectural photograph in a garden. Keep the exact camera, the building volume, the flat roof, every window and door opening.`,
   interior: (h) => `Turn this 3D cutaway of ${h} into a photorealistic architectural cutaway render seen from above at the same angle. Keep the exact camera, the walls, every opening and every furniture position.`,
-  rooms: (h) => `Turn this 3D view inside ${h} into a photoreal interior photograph; keep the exact camera, walls, openings and furniture positions.`,
+  rooms: (h) => `Turn this 3D view of ${h} into a photoreal interior photograph; keep the exact camera, walls, openings and furniture positions.`,
   facade: (h) => `Turn this straight front elevation of ${h} into a photorealistic facade photograph. Keep the exact flat front view, the proportions, the vertical timber boards, every window and door opening.`,
   section: (h) => `Turn this building section of ${h} into a photorealistic cross-section illustration. Keep the exact flat view, the cut walls, floor and roof, and every furniture position.`,
   axo: (h) => `Turn this axonometric view of ${h} into a photorealistic architectural model render at the same angle. Keep the exact camera, the building volume, the flat roof, every opening.`,
   structure: (h) => `Turn this 3D timber frame of ${h} into a photorealistic photograph of a wooden frame under construction. Keep the exact camera and every post, beam, stud and joist; add no cladding.`,
 };
+
+/** "garden-office" → "garden office", "living" → "living room". */
+const roomName = (moduleType: string) =>
+  moduleType === "living" ? "living room" : moduleType.toLowerCase().replace(/-/g, " ");
 
 const OUTSIDE: ViewId[] = ["exterior", "facade", "axo"];
 
@@ -32,7 +36,7 @@ export function savedViewPrompt(i: {
 }): string {
   const n = i.moduleLabels.length;
   const house = i.view === "rooms"
-    ? `a ${(i.roomLabel || "room").toLowerCase()}`
+    ? `the ${roomName(i.roomLabel || "room")} of a timber module`
     : `a modular house (${n} module${n === 1 ? "" : "s"}: ${summarizeModules(i.moduleLabels)})`;
   const tail = [
     OUTSIDE.includes(i.view) ? `${i.facade} vertical timber cladding` : "",

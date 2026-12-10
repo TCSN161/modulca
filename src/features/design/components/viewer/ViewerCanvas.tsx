@@ -1,7 +1,7 @@
 "use client";
 
 /** 5.20: one <Canvas> for all views: switching a view swaps layers and camera, never the WebGL context. */
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, OrthographicCamera, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
@@ -14,6 +14,8 @@ import { InstancedBoxes } from "./InstancedBoxes";
 import { Base, Envelope } from "./layers/Envelope";
 import { Rooms } from "./layers/Rooms";
 import { Structure } from "./layers/Structure";
+import { WalkControls } from "./WalkControls";
+import type { WalkInput } from "./walkModel";
 
 export type CameraSnapshot = Pick<SavedView, "position" | "target" | "fov" | "zoom" | "size">;
 
@@ -37,6 +39,10 @@ export interface ViewerCanvasProps {
   resetNonce: number;
   /** Replay this saved view with a fixed camera (Render step). */
   saved?: SavedView;
+  /** Rooms view: walk with the keys or this on-screen pad. */
+  pad?: MutableRefObject<WalkInput>;
+  /** Called when walking takes you into another module. */
+  onRoom?: (key: string) => void;
   onReady: (capture: ViewerCapture) => void;
 }
 
@@ -147,7 +153,7 @@ function SectionCut({ house, axis }: { house: ModuleInfo[]; axis: SectionAxis })
 }
 
 function Scene(props: ViewerCanvasProps) {
-  const { house, view, side, axis, roomKey, fullHeight, panels, boards, facade, resetNonce, saved, onReady } = props;
+  const { house, view, side, axis, roomKey, fullHeight, panels, boards, facade, resetNonce, saved, pad, onRoom, onReady } = props;
   const size = useThree((s) => s.size);
   const bounds = useMemo(() => houseBounds(house), [house]);
   const room = house.find((h) => h.key === roomKey) ?? house[0];
@@ -171,6 +177,8 @@ function Scene(props: ViewerCanvasProps) {
       <color attach="background" args={[BACKGROUND]} />
       <Lights b={bounds} shadows={view !== "rooms" && view !== "section" && view !== "plan"} />
       <Rig key={`${view}-${side}-${axis}-${room?.key}-${resetNonce}-${portrait}-${saved?.id}`} spec={spec} onReady={onReady} />
+
+      {view === "rooms" && !saved && pad && onRoom && <WalkControls house={house} pad={pad} onRoom={onRoom} />}
 
       {elevation ? (
         // ground line instead of a ground plane seen edge-on
@@ -201,6 +209,12 @@ function Scene(props: ViewerCanvasProps) {
 }
 
 export default function ViewerCanvas(props: ViewerCanvasProps) {
+  // Opened straight from a link, the canvas can miss its first measurement and
+  // stay at 300 × 150 (seen on a phone-size window); ask for a new one.
+  useEffect(() => {
+    const timer = setTimeout(() => window.dispatchEvent(new Event("resize")), 400);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <Canvas
       shadows={{ type: THREE.PCFShadowMap, enabled: true }}

@@ -28,6 +28,13 @@ export default function VisualizePage() {
   const projectId = useProjectId();
   const { modules, selectedModule, setSelectedModule, selectedFurniture, setSelectedFurniture, updateFurnitureOverride, resetAllFurnitureOverrides, styleDirection } = useDesignStore();
   const [viewMode, setViewMode] = useState<ViewMode>("single");
+  // 5.20 E3: "?view=walk" (from the Walkthrough step) opens the viewer in walking mode
+  const [walk, setWalk] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("view") !== "walk") return;
+    setWalk(true);
+    setViewMode("all");
+  }, []);
   const [mobileSidebar, setMobileSidebar] = useState<"left" | "right" | null>(null);
   // A1 (5.10): items of the rule warning under the pointer, highlighted in 3D
   const [ruleHover, setRuleHover] = useState<string[] | null>(null);
@@ -303,7 +310,7 @@ export default function VisualizePage() {
           {/* 5.20: the whole house, all views */}
           {viewMode === "all" && (
             <div className="absolute inset-0 z-10 bg-[#f6f5f1]">
-              <HouseViewer />
+              <HouseViewer key={walk ? "walk" : "house"} initialView={walk ? "rooms" : "exterior"} />
             </div>
           )}
           <div
