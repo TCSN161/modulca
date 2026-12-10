@@ -11,6 +11,7 @@ import { saveDossier, type DossierSource } from "./storage";
 import { missingFields, type P2Dossier, type YesNo } from "./types";
 import SiteChecklistForm from "./SiteChecklistForm";
 import SitePlanForm from "./SitePlanForm";
+import P3DossierForm from "./P3DossierForm";
 
 type TextField = "fullName" | "siteAddress" | "locality" | "county" | "cadastralNo" | "landBookNo";
 
@@ -24,6 +25,7 @@ export default function DossierForm({
   lang,
   onSaved,
   sunk = false,
+  p3 = false,
 }: {
   projectId: string;
   value: P2Dossier;
@@ -32,6 +34,8 @@ export default function DossierForm({
   onSaved?: (d: P2Dossier) => void;
   /** 5.28: the project uses the sunk low module → the R11 §5 site checklist is asked. */
   sunk?: boolean;
+  /** 5.31b: P3 project (medium / tall module, > 20 m² or a foundation) → the notification part (F-NOT_01 personal data) is asked. */
+  p3?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<DossierSource | "error" | null>(null);
@@ -123,6 +127,8 @@ export default function DossierForm({
       </div>
 
       <SitePlanForm value={value.sitePlan} onChange={(v) => set("sitePlan", v)} lang={lang} />
+
+      {p3 && <P3DossierForm value={value.p3} onChange={(v) => set("p3", v)} lang={lang} />}
 
       {sunk && <SiteChecklistForm value={value.siteChecks ?? {}} onChange={(a) => set("siteChecks", a)} lang={lang} />}
 
