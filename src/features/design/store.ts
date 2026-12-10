@@ -16,6 +16,7 @@ import { syncDesignWithLand, buildModules, landMap, type LandBaseline } from "./
 import { readScoped, writeScoped, removeScoped } from "@/shared/lib/projectScope";
 import type { HeightVariant } from "./annex/moduleHeight";
 import { normalizeRotation, toPresetFrame, type LayoutRotation } from "./layoutRotation";
+import { addSavedView, cleanViewerPrefs, type SavedView, type ViewerPrefs } from "./viewerPrefs";
 import { cleanDoorSpec, type DoorSpec } from "./door";
 
 /** 5.29: stored door choices, invalid values dropped (non-destructive load). */
@@ -232,6 +233,11 @@ interface DesignStore {
 
   // Module fixtures (electrical, plumbing, smart home)
   moduleFixtures: Record<string, string[]>; // "row,col" → fixture ids
+
+  /** 5.20: facade colour + views saved for the Render step (viewerPrefs.ts) */
+  viewerPrefs: ViewerPrefs;
+  setFacadeColor: (id: string) => void;
+  saveViewForRender: (view: SavedView) => void;
   setModuleFixtures: (row: number, col: number, fixtures: string[]) => void;
 
   // Actions
@@ -403,6 +409,16 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
   moodboardPins: [],
   savedRenders: [],
   moduleFixtures: {},
+  viewerPrefs: {},
+
+  setFacadeColor: (id) => {
+    set((s) => ({ viewerPrefs: { ...s.viewerPrefs, facade: id } }));
+    get().saveToLocalStorage();
+  },
+  saveViewForRender: (view) => {
+    set((s) => ({ viewerPrefs: addSavedView(s.viewerPrefs, view) }));
+    get().saveToLocalStorage();
+  },
 
   addMoodboardPin: (pin) => set((s) => ({ moodboardPins: [...s.moodboardPins, pin] })),
   removeMoodboardPin: (id) => set((s) => ({ moodboardPins: s.moodboardPins.filter((p) => p.id !== id) })),
@@ -572,9 +588,9 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
     }),
 
   saveToLocalStorage: () => {
-    const { modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders, moduleFixtures, landBaseline, orientation } = get();
+    const { modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders, moduleFixtures, landBaseline, orientation, viewerPrefs } = get();
     // Renders kept in Storage are written as paths only (session 5.11)
-    const data = { _v: STORE_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders: savedRenders.map(toPersistedRender), moduleFixtures, landBaseline, orientation };
+    const data = { _v: STORE_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders: savedRenders.map(toPersistedRender), moduleFixtures, landBaseline, orientation, viewerPrefs };
     try {
       if (!writeScoped(STORAGE_KEY, JSON.stringify(data))) throw new Error("storage full");
     } catch {
@@ -671,6 +687,7 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
         // Missing key = written without renders (quota): keep what we have
         savedRenders: Array.isArray(data.savedRenders) ? data.savedRenders : get().savedRenders,
         moduleFixtures: data.moduleFixtures ?? {},
+        viewerPrefs: cleanViewerPrefs(data.viewerPrefs),
         landBaseline: data.landBaseline ?? null,
         orientation: data.orientation ?? 1,
       });

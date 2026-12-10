@@ -20,6 +20,7 @@ import {
   clearPendingSelectedProducts,
 } from "./productSelection";
 import { toPersistedRender } from "./renderStorage";
+import { cleanViewerPrefs } from "./viewerPrefs";
 import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
@@ -48,6 +49,7 @@ export function getProjectSnapshot(): ProjectDesignData {
     // Stored renders go out as { storagePath, meta } with no image bytes (5.11)
     savedRenders: d.savedRenders.map(toPersistedRender),
     moduleFixtures: d.moduleFixtures as Record<string, unknown>,
+    viewerPrefs: d.viewerPrefs,
     landBaseline: d.landBaseline,
     orientation: d.orientation,
     ...landToProjectData(useLandStore.getState().getSnapshot()),
@@ -79,6 +81,7 @@ export function applyProjectSnapshot(
   if (Array.isArray(data.moodboardPins)) patch.moodboardPins = data.moodboardPins;
   if (Array.isArray(data.savedRenders)) patch.savedRenders = data.savedRenders;
   if (data.moduleFixtures && typeof data.moduleFixtures === "object") patch.moduleFixtures = data.moduleFixtures;
+  if (data.viewerPrefs) patch.viewerPrefs = cleanViewerPrefs(data.viewerPrefs);
   if (Object.keys(patch).length > 0) useDesignStore.setState(patch);
 
   useLandStore.getState().hydrate(landFromProjectData(data));

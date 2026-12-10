@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { useTranslations } from "next-intl";
 import { useDesignStore } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
 import { MODULE_TYPES } from "@/shared/types";
@@ -21,7 +22,7 @@ import StepSkeleton from "../shared/StepSkeleton";
 type ViewMode = "single" | "all";
 
 const ModuleScene3D = dynamic(() => import("./ModuleScene3D"), { ssr: false });
-const CombinedScene3D = dynamic(() => import("./CombinedScene3D"), { ssr: false });
+const HouseViewer = dynamic(() => import("../viewer/HouseViewer"), { ssr: false });
 
 export default function VisualizePage() {
   const projectId = useProjectId();
@@ -31,6 +32,7 @@ export default function VisualizePage() {
   // A1 (5.10): items of the rule warning under the pointer, highlighted in 3D
   const [ruleHover, setRuleHover] = useState<string[] | null>(null);
   const { saved, handleSave } = useSaveDesign();
+  const t = useTranslations("viewer3d");
 
   useLandDesignSync();
   const projectReady = useProjectReady(); // 1.10: no "No modules" flash
@@ -100,7 +102,7 @@ export default function VisualizePage() {
                 : "text-gray-500 hover:text-gray-700"
             }`}
           >
-            Single Module
+            {t("editRoom")}
           </button>
           <button
             onClick={() => setViewMode("all")}
@@ -110,7 +112,7 @@ export default function VisualizePage() {
                 : "text-gray-500 hover:text-gray-700"
             }`}
           >
-            All Modules
+            {t("house3d")}
           </button>
         </div>
 
@@ -293,34 +295,24 @@ export default function VisualizePage() {
             because display:none destroys the WebGL context and causes the 3D view to disappear. */}
         <main className="flex-1 overflow-hidden relative">
           {/* Mobile touch hint — visible only on small screens */}
-          <div className="md:hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm text-white text-[10px] pointer-events-none">
-            Pinch to zoom &middot; Drag to rotate
-          </div>
-          <div
-            className="absolute inset-0"
-            style={{ visibility: viewMode === "all" ? "visible" : "hidden" }}
-          >
-            <CombinedScene3D />
-            {/* Reset button for all-modules view */}
-            <div className="absolute top-3 left-3 z-10">
-              <button
-                onClick={() => {
-                  resetAllFurnitureOverrides();
-                  useDesignStore.getState().saveToLocalStorage();
-                }}
-                className="rounded-lg border border-red-200 bg-white/90 backdrop-blur-sm px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 shadow-sm transition-colors"
-              >
-                ↺ Reset All Furniture Positions
-              </button>
+          {viewMode === "single" && (
+            <div className="md:hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm text-white text-[10px] pointer-events-none">
+              Pinch to zoom &middot; Drag to rotate
             </div>
-          </div>
+          )}
+          {/* 5.20: the whole house, all views */}
+          {viewMode === "all" && (
+            <div className="absolute inset-0 z-10 bg-[#f6f5f1]">
+              <HouseViewer />
+            </div>
+          )}
           <div
             className="absolute inset-0"
             style={{ visibility: viewMode === "single" ? "visible" : "hidden" }}
           >
             {currentMod && <ModuleScene3D module={currentMod} highlightIds={ruleHover ?? undefined} />}
           </div>
-          {currentMod && (
+          {currentMod && viewMode === "single" && (
             <div className="absolute top-3 left-1/2 z-10 w-max max-w-[95%] -translate-x-1/2">
               <RotateLayoutControl module={currentMod} />
             </div>

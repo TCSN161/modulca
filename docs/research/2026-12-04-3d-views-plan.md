@@ -2,6 +2,7 @@
 
 **Written:** 4 Dec 2026 · **Status:** plan only, no feature code. Effort and performance numbers are estimates, not measurements.
 **Inputs:** current code on `master` (9bb73e2), a quick look at the dev server, [R7 build-ups](2026-11-30-R7-module-build-ups.md).
+**Update 10 Dec 2026 (5.20):** built as `src/features/design/components/viewer/` with eight views (stage E1). Where this plan and the code differ (wall sandwich, four heights, doors, frame dimensions, views, paid Structure), the code and `docs/MCA-DOC-SISTEM-MODUL-DECIZII-2026-12-09.md` are right.
 
 ## 1. Goal
 

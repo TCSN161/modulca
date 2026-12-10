@@ -1,0 +1,106 @@
+"use client";
+
+/** 5.20: what is seen from outside: raised base, deck, vertical timber cladding, window frames, flat roof. */
+import { useMemo } from "react";
+import { FLAT_ROOF_M, FLOOR_CASSETTE_M } from "../../../annex/moduleHeight";
+import { InstancedBoxes } from "../InstancedBoxes";
+import { M, hasWall, sideBox, subtractRect, type Box, type ModuleInfo, type Rect, type SideInfo } from "../houseModel";
+
+const BOARD_PITCH = 0.15;
+const BOARD_W = 0.138;
+const FRAME_COLOR = "#3b3a37";
+
+const shift = (b: Box, x: number, y: number, z: number): Box => ({ s: b.s, p: [b.p[0] + x, b.p[1] + y, b.p[2] + z] });
+
+/** Base of every module: floor cassette on pads (or in a gravel dish when sunk) + terrace boards. */
+export function Base({ house }: { house: ModuleInfo[] }) {
+  const { cassettes, pads, deck, gravel } = useMemo(() => {
+    const cassettes: Box[] = [], pads: Box[] = [], deck: Box[] = [], gravel: Box[] = [];
+    for (const h of house) {
+      const { floorTopM: floor, baseM } = h.heights;
+      cassettes.push({ p: [h.x + M / 2, floor - FLOOR_CASSETTE_M / 2 - 0.003, h.z + M / 2], s: [M - 0.02, FLOOR_CASSETTE_M, M - 0.02] });
+      if (baseM > 0) {
+        for (const dx of [0.25, M - 0.25]) for (const dz of [0.25, M - 0.25]) {
+          pads.push({ p: [h.x + dx, baseM / 2, h.z + dz], s: [0.3, baseM, 0.3] });
+        }
+      } else {
+        gravel.push({ p: [h.x + M / 2, 0.004, h.z + M / 2], s: [M + 0.7, 0.008, M + 0.7] });
+      }
+      if (h.open) {
+        for (let u = 0; u < M - 0.01; u += BOARD_PITCH) {
+          deck.push({ p: [h.x + u + BOARD_W / 2, floor + 0.008, h.z + M / 2], s: [BOARD_W, 0.016, M - 0.04] });
+        }
+      }
+    }
+    return { cassettes, pads, deck, gravel };
+  }, [house]);
+
+  return (
+    <group>
+      <InstancedBoxes boxes={cassettes} color="#7d6650" />
+      <InstancedBoxes boxes={pads} color="#77756f" />
+      <InstancedBoxes boxes={gravel} color="#b9b4a8" />
+      <InstancedBoxes boxes={deck} color="#a97c52" vary={0.02} />
+    </group>
+  );
+}
+
+/** Boards on one side: full height where there is a wall, only the floor and roof bands where open. */
+function boardRects(h: ModuleInfo, s: SideInfo): Rect[] {
+  const clear = h.heights.clearM;
+  const floorBand: Rect = { u0: 0, u1: M, y0: -FLOOR_CASSETTE_M, y1: 0 };
+  const top = clear + FLAT_ROOF_M + 0.01;
+  const areas: Rect[] = !s.exterior
+    ? [{ u0: 0, u1: M, y0: s.showsAbove ?? top, y1: top }]
+    : hasWall(s.type)
+    ? [{ u0: 0, u1: M, y0: -FLOOR_CASSETTE_M, y1: top }]
+    : [floorBand, { u0: 0, u1: M, y0: clear, y1: top }];
+  const out: Rect[] = [];
+  for (const area of areas) {
+    for (let u = 0; u < M - 0.01; u += BOARD_PITCH) {
+      const board = { ...area, u0: u, u1: Math.min(M, u + BOARD_W) };
+      out.push(...(s.opening ? subtractRect(board, s.opening) : [board]));
+    }
+  }
+  return out;
+}
+
+export function Envelope({ house, facade }: { house: ModuleInfo[]; facade: string }) {
+  const { boards, frames, roofs, posts } = useMemo(() => {
+    const boards: Box[] = [], frames: Box[] = [], roofs: Box[] = [], posts: Box[] = [];
+    for (const h of house) {
+      if (h.open) continue;
+      const { floorTopM: floor, clearM: clear } = h.heights;
+      for (const s of h.sides) {
+        if (!s.exterior && s.showsAbove === undefined) continue;
+        for (const r of boardRects(h, s)) boards.push(shift(sideBox(s.side, r, -0.022, 0.004), h.x, floor, h.z));
+        const o = s.opening;
+        if (!o || !s.exterior) continue;
+        const bar = (r: Rect) => frames.push(shift(sideBox(s.side, r, -0.035, 0.06), h.x, floor, h.z));
+        bar({ u0: o.u0 - 0.04, u1: o.u0 + 0.03, y0: o.y0, y1: o.y1 });
+        bar({ u0: o.u1 - 0.03, u1: o.u1 + 0.04, y0: o.y0, y1: o.y1 });
+        bar({ u0: o.u0 - 0.04, u1: o.u1 + 0.04, y0: o.y1 - 0.02, y1: o.y1 + 0.05 });
+        if (o.kind === "window") {
+          bar({ u0: o.u0 - 0.04, u1: o.u1 + 0.04, y0: o.y0 - 0.05, y1: o.y0 + 0.02 });
+          if (o.u1 - o.u0 > 1) bar({ u0: (o.u0 + o.u1) / 2 - 0.02, u1: (o.u0 + o.u1) / 2 + 0.02, y0: o.y0, y1: o.y1 });
+        }
+      }
+      roofs.push({ p: [h.x + M / 2, floor + clear + FLAT_ROOF_M / 2, h.z + M / 2], s: [M, FLAT_ROOF_M, M] });
+      // posts where two open sides meet (gazebo)
+      const open = new Set(h.sides.filter((s) => s.type === "none").map((s) => s.side));
+      for (const [a, b, x, z] of [["north", "west", 0.1, 0.1], ["north", "east", M - 0.1, 0.1], ["south", "west", 0.1, M - 0.1], ["south", "east", M - 0.1, M - 0.1]] as const) {
+        if (open.has(a) && open.has(b)) posts.push({ p: [h.x + x, floor + clear / 2, h.z + z], s: [0.12, clear, 0.12] });
+      }
+    }
+    return { boards, frames, roofs, posts };
+  }, [house]);
+
+  return (
+    <group>
+      <InstancedBoxes boxes={boards} color={facade} vary={0.018} />
+      <InstancedBoxes boxes={frames} color={FRAME_COLOR} />
+      <InstancedBoxes boxes={roofs} color="#4a4c50" />
+      <InstancedBoxes boxes={posts} color={facade} />
+    </group>
+  );
+}
