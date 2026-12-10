@@ -17,6 +17,7 @@ import { MaterialsPage } from "./MaterialsPage";
 import { FNot01Page, FNot07Page, PanelF02Page } from "./FormPages";
 import { Fisa294Page, MemoriuSintezaPages, P3CoverPage } from "./P3Pages";
 import { P2PackageDocument } from "./P2Package";
+import { P4PackageDocument } from "./P4Package";
 import { ImagesPage } from "./PresentationPages";
 import { BorderouPage } from "./WrittenPages";
 
@@ -43,7 +44,8 @@ export function P3PackageDocument({ inp, modules }: { inp: PackageInputs; module
   );
 }
 
-/** One entry point for the generator: the level switch (P2 fără formalități / P3 notificare). */
+/** One entry point for the generator: the level switch (P2 fără formalități / P3 notificare / 5.32: P4 autorizație). */
 export function PermitPackageDocument({ inp, modules }: { inp: PackageInputs; modules: ModuleConfig[] }) {
+  if (inp.level === "P4") return <P4PackageDocument inp={inp} modules={modules} />;
   return inp.level === "P3" ? <P3PackageDocument inp={inp} modules={modules} /> : <P2PackageDocument inp={inp} modules={modules} />;
 }

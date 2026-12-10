@@ -68,6 +68,8 @@ export interface SiteData {
   distanceToHouseM?: number;
   /** PUG / UTR reference if known. */
   utr?: string;
+  /** 5.32 (P4 avize): access from a county / national road needs the road manager and the traffic police. */
+  roadAccess?: "local" | "county-national" | "unknown";
 }
 
 /** C. Project — from the design app (modules, height, foundation, materials). */

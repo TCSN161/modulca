@@ -83,8 +83,9 @@ export function ZoneSheet({ inp }: { inp: PackageInputs }) {
         "Planul de încadrare se face pe extrasul oficial: geoportal ANCPI, planul PUG",
         "sau planul cadastral eliberat de OCPI. Beneficiarul îl atașează; arhitectul",
         "marchează amplasamentul și verifică datele de încadrare.",
-        "Valorile marcate cu roșu se completează înainte de depunerea notificării.",
-        "Încadrarea juridică: CATUC art. 294 alin. (2) lit. a) pct. (i).",
+        ...(inp.level === "P4"
+          ? ["Valorile marcate cu roșu se completează înainte de cererea de CU (F_CU_04).", "Încadrarea: autorizație de construire (CATUC art. 257, Anexa 2 pct. 1.1)."]
+          : ["Valorile marcate cu roșu se completează înainte de depunerea notificării.", "Încadrarea juridică: CATUC art. 294 alin. (2) lit. a) pct. (i)."]),
       ].map((t, i) => (
         <text key={i} x={285} y={92 + i * 4} fontSize={FS.small} fontWeight={i === 0 ? "bold" : undefined}>{t}</text>
       ))}

@@ -41,6 +41,7 @@ export function drawingSheets(inp: PackageInputs, modules: ModuleConfig[]): Shee
     "A-00": <SitePlanSheet inp={inp} />,
     "U-01": <ZoneSheet inp={inp} />,
     "U-02": <SitePlanSheet inp={inp} mode="existing" />,
+    "U-03": <SitePlanSheet inp={inp} mode="networks" />,
     "IE-01": <ElectricalSheet modules={modules} denom={denom} feederM={packageFeederM(inp)} />,
   };
   const siteDenom = sitePlanScale(siteLayoutFor(inp));
@@ -59,8 +60,9 @@ function Frame() {
   );
 }
 
-export function SheetPage({ inp, sheet, index, total }: { inp: PackageInputs; sheet: Sheet; index: number; total: number }) {
-  const f = titleBlockFields(inp, sheet.info, index, total);
+/** 5.32: `phase` overrides the title-block phase (the P4 CU annexes are sheets of the "C.U." request, not of the D.T.A.C.). */
+export function SheetPage({ inp, sheet, index, total, phase }: { inp: PackageInputs; sheet: Sheet; index: number; total: number; phase?: string }) {
+  const f = { ...titleBlockFields(inp, sheet.info, index, total), ...(phase ? { phase } : {}) };
   return (
     <Page size={[A3_W, A3_H]} style={s.sheet}>
       <View style={{ position: "absolute", top: 0, left: 0 }}>

@@ -31,8 +31,11 @@ function Field({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Designers' table: specialty, name, licence / attestation, signature and stamp — all blank. */
-function DesignersTable() {
+type DesignerRow = { specialty: string; id: string };
+const P3_DESIGNERS_NOTE = `Documentație întocmită cu ${FIRM.name} (fără calitate de proiectant semnatar). Proiectul se semnează de arhitectul cu drept de semnătură și de inginerul constructor (CATUC art. 295 alin. 4) după verificarea lor.`;
+
+/** Designers' table: specialty, name, licence / attestation, signature and stamp — all blank (5.32: list and note per level). */
+export function DesignersTable({ list = DESIGNERS_LIST_P3, note = P3_DESIGNERS_NOTE }: { list?: DesignerRow[]; note?: string }) {
   const cols = [62, 42, 30, 40]; // mm = 174
   const head = ["Specialitatea", "Nume și prenume", "Nr. TNA / atestat", "Semnătura și parafa"];
   return (
@@ -42,23 +45,21 @@ function DesignersTable() {
           <Text key={h} style={{ width: cols[i] * MM, fontSize: 7.5, color: MUTED, padding: 1.2 * MM, borderRightWidth: i < 3 ? 0.4 : 0, borderColor: INK }}>{h}</Text>
         ))}
       </View>
-      {DESIGNERS_LIST_P3.map((d) => (
-        <View key={d.specialty} style={{ flexDirection: "row", borderBottomWidth: 0.4, borderColor: INK, height: 13 * MM }}>
+      {list.map((d) => (
+        <View key={d.specialty} style={{ flexDirection: "row", borderBottomWidth: 0.4, borderColor: INK, height: (list.length > 4 ? 10 : 13) * MM }}>
           <Text style={{ width: cols[0] * MM, fontSize: 8, padding: 1.2 * MM, borderRightWidth: 0.4, borderColor: INK }}>{d.specialty}</Text>
           <View style={{ width: cols[1] * MM, borderRightWidth: 0.4, borderColor: INK }} />
           <Text style={{ width: cols[2] * MM, fontSize: 6.5, color: MUTED, padding: 1.2 * MM, borderRightWidth: 0.4, borderColor: INK }}>{d.id}</Text>
           <View style={{ width: cols[3] * MM }} />
         </View>
       ))}
-      <Text style={{ fontSize: 7.5, color: MUTED, padding: 1.2 * MM }}>
-        {`Documentație întocmită cu ${FIRM.name} (fără calitate de proiectant semnatar). Proiectul se semnează de arhitectul cu drept de semnătură și de inginerul constructor (CATUC art. 295 alin. 4) după verificarea lor.`}
-      </Text>
+      <Text style={{ fontSize: 7.5, color: MUTED, padding: 1.2 * MM }}>{note}</Text>
     </View>
   );
 }
 
-/** Foaie de capăt — P3 cover: title, axonometry, project data, designers' list. */
-export function P3CoverPage({ inp, modules }: { inp: PackageInputs; modules: ModuleConfig[] }) {
+/** Foaie de capăt — P3 cover: title, axonometry, project data, designers' list (5.32: P4 passes its subtitle and list). */
+export function P3CoverPage({ inp, modules, subtitle, designers, designersNote }: { inp: PackageInputs; modules: ModuleConfig[]; subtitle?: string; designers?: DesignerRow[]; designersNote?: string }) {
   const { project, client } = inp;
   return (
     <Page size="A4" style={[s.page, { paddingTop: 14 * MM }]}>
@@ -66,7 +67,7 @@ export function P3CoverPage({ inp, modules }: { inp: PackageInputs; modules: Mod
       <Text style={{ fontSize: 9, color: TEAL, fontWeight: 700, letterSpacing: 1 }}>FOAIE DE CAPĂT</Text>
       <Text style={{ fontSize: 24, fontWeight: 700, color: INK, marginTop: 4 * MM, lineHeight: 1.15 }}>{project.projectTitle}</Text>
       <Text style={{ fontSize: 10.5, color: MUTED, marginTop: 2 * MM }}>
-        {`Proiect tehnic de execuție cu conținut simplificat — anexă gospodărească pe bază de notificare, CATUC art. 294 alin. (2) lit. a) pct. (i) · faza ${PHASE_RO[inp.level]}`}
+        {subtitle ?? `Proiect tehnic de execuție cu conținut simplificat — anexă gospodărească pe bază de notificare, CATUC art. 294 alin. (2) lit. a) pct. (i) · faza ${PHASE_RO[inp.level]}`}
       </Text>
       <View style={{ marginTop: 3 * MM, alignItems: "center" }}>
         <Svg width={140 * MM} height={72 * MM} viewBox="0 0 140 72">
@@ -80,7 +81,7 @@ export function P3CoverPage({ inp, modules }: { inp: PackageInputs; modules: Mod
         <Field label="Construcție" value={`${project.useRo} · ${project.moduleCount === 1 ? "un modul" : `${project.moduleCount} module`} din lemn · Sc ${roNum(project.builtAreaM2)} m² · H max ${roNum(project.totalHeightM)} m`} />
       </View>
       <Text style={{ fontSize: 11, fontWeight: 700, marginTop: 4 * MM }}>Lista și semnăturile proiectanților</Text>
-      <DesignersTable />
+      <DesignersTable {...(designers ? { list: designers } : {})} {...(designersNote ? { note: designersNote } : {})} />
       <Text style={{ fontSize: 8, color: DRAFT_RED, marginTop: 3 * MM }}>
         Ciornă generată automat; nu se depune înainte de verificarea și semnarea de către proiectanți. Nu este aviz juridic.
       </Text>

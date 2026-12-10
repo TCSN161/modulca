@@ -9,8 +9,8 @@ const P12: PackageLevel[] = ["P1", "P2"];
 const P2UP: PackageLevel[] = ["P2", "P3", "P4"];
 const P1UP: PackageLevel[] = ["P1", "P2", "P3", "P4"];
 const P3UP: PackageLevel[] = ["P3", "P4"];
-/** 5.31: the P2 hand-over pieces (images, PV recepție, ghid RNC) also go into P3, with level-aware text. */
-const P123: PackageLevel[] = ["P1", "P2", "P3"];
+/** 5.31: the P2 hand-over pieces (images, PV recepție, ghid RNC) also go into P3 — 5.32: and P4 — with level-aware text. */
+const P1234: PackageLevel[] = ["P1", "P2", "P3", "P4"];
 
 export const PACKAGE_DOCUMENTS: PackageDocument[] = [
   // ── P0 concept ──
@@ -23,7 +23,7 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
   { id: "borderou", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Borderou (lista pieselor)", en: "Document list (borderou)", nl: "Stukkenlijst (borderou)" } },
   // 5.27 (architect feedback A10, A11): presentation pages right after the borderou.
-  { id: "images", kind: "written", levels: P123, signer: "none", status: "ready",
+  { id: "images", kind: "written", levels: P1234, signer: "none", status: "ready",
     title: { ro: "Imagini (axonometrii, randare)", en: "Images (axonometric views, render)", nl: "Beelden (axonometrieën, render)" } },
   { id: "cost-estimate", kind: "written", levels: P12, signer: "none", status: "ready",
     title: { ro: "Cost estimativ (orientativ)", en: "Estimated cost (indicative)", nl: "Kostenraming (indicatief)" } },
@@ -36,7 +36,7 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
     title: { ro: "Memoriu-sinteză arhitectură (Anexa 3 CATUC)", en: "Architecture summary report (CATUC Annex 3)", nl: "Samenvattende nota architectuur (CATUC bijlage 3)" } },
   { id: "fisa-art294", kind: "written", levels: ["P3"], signer: "designers", status: "ready",
     title: { ro: "Fișa de încadrare art. 294 alin. (2) lit. a) pct. (i)", en: "Art. 294 (2) a) (i) classification sheet", nl: "Indelingsfiche art. 294 (2) a) (i)" } },
-  { id: "memoriu-structura", kind: "written", levels: P3UP, signer: "designers", status: "planned",
+  { id: "memoriu-structura", kind: "written", levels: ["P3"], signer: "designers", status: "planned",
     title: { ro: "Memoriu structură (inginer: zăpadă / vânt pe zonă, fundație, prinderi)", en: "Structural report (engineer)", nl: "Nota constructie (ingenieur)" } },
   { id: "quality-plan", kind: "written", levels: P3UP, signer: "designers", status: "planned",
     title: { ro: "Program de control al calității pe faze (inginer)", en: "Phase quality control programme (engineer)", nl: "Kwaliteitscontroleprogramma per fase (ingenieur)" } },
@@ -46,11 +46,11 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
     title: { ro: "Instrucțiuni de montaj", en: "Assembly instructions", nl: "Montage-instructies" } },
   { id: "operation", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Instrucțiuni de exploatare și întreținere", en: "Operation and maintenance instructions", nl: "Gebruiks- en onderhoudsinstructies" } },
-  { id: "pv-receptie", kind: "written", levels: P123, signer: "client", status: "ready",
+  { id: "pv-receptie", kind: "written", levels: P1234, signer: "client", status: "ready",
     title: { ro: "Model proces-verbal de recepție la terminarea lucrărilor", en: "Completion acceptance report (template)", nl: "Model proces-verbaal van oplevering" } },
   { id: "carte-tehnica", kind: "written", levels: P1UP, signer: "none", status: "ready",
     title: { ro: "Cartea tehnică a construcției", en: "Building technical book", nl: "Technisch dossier van het bouwwerk" } },
-  { id: "rnc-guide", kind: "written", levels: P123, signer: "none", status: "ready",
+  { id: "rnc-guide", kind: "written", levels: P1234, signer: "none", status: "ready",
     title: { ro: "Ghid: înscrierea în Registrul Național al Construcțiilor", en: "Guide: National Construction Register entry", nl: "Gids: inschrijving in het nationale bouwregister" } },
   { id: "cerere-art295-9", kind: "written", levels: ["P2"], signer: "client", status: "ready", foundation: "screw-piles",
     title: { ro: "Cerere de încadrare a lucrărilor (art. 295 alin. 9)", en: "Request for works classification (art. 295 (9))", nl: "Verzoek om indeling van de werken (art. 295 lid 9)" } },
@@ -86,11 +86,29 @@ export const PACKAGE_DOCUMENTS: PackageDocument[] = [
     title: { ro: "F-NOT_07 — Anunț de finalizare a lucrărilor și invitație la recepție (model)", en: "F-NOT_07 — End-of-works notice and reception invitation (model)", nl: "F-NOT_07 — Melding einde werken en uitnodiging oplevering (model)" } },
   { id: "vicinity", kind: "drawn", levels: P3UP, signer: "none", status: "planned",
     title: { ro: "Încadrare în vecinătate (fotomontaj pe poza terenului)", en: "Fit in the surroundings (photomontage)", nl: "Inpassing in de omgeving (fotomontage)" } },
-  // ── P4 building permit ──
-  { id: "f-cu-04", kind: "form", levels: ["P4"], signer: "client", status: "planned",
-    title: { ro: "Cerere certificat de urbanism (F_CU_04)", en: "Urbanism certificate request (F_CU_04)", nl: "Aanvraag stedenbouwkundig certificaat (F_CU_04)" } },
-  { id: "f-a-01", kind: "form", levels: ["P4"], signer: "client", status: "planned",
-    title: { ro: "Cerere autorizație de construire (F_A_01)", en: "Building permit request (F_A_01)", nl: "Aanvraag bouwvergunning (F_A_01)" } },
+  // ── P4 building permit (5.32): stage 1 CU, stage 2 avize, stage 3 D.T.A.C. (CATUC Anexa 2), then the works notices ──
+  { id: "memoriu-cu", kind: "written", levels: ["P4"], signer: "designers", status: "ready",
+    title: { ro: "Memoriu pentru certificatul de urbanism (descrierea investiției)", en: "Report for the urbanism certificate", nl: "Nota voor het stedenbouwkundig attest" } },
+  { id: "avize-list", kind: "written", levels: ["P4"], signer: "none", status: "ready",
+    title: { ro: "Lista de lucru a avizelor și acordurilor (după amplasament)", en: "Working list of approvals (by location)", nl: "Werklijst van adviezen (volgens ligging)" } },
+  { id: "memoriu-general", kind: "written", levels: ["P4"], signer: "designers", status: "ready",
+    title: { ro: "Memoriu tehnic general — arhitectură (Anexa 2 pct. 1.4.2)", en: "General technical report — architecture (Annex 2)", nl: "Algemene technische nota — architectuur (bijlage 2)" } },
+  { id: "memorii-specialitate", kind: "written", levels: ["P4"], signer: "designers", status: "ready",
+    title: { ro: "Memorii pe specialități (structură, instalații) — de completat de ingineri", en: "Specialty reports (structure, services) — engineers complete", nl: "Specialistische nota's (constructie, installaties) — door ingenieurs aan te vullen" } },
+  { id: "fees", kind: "written", levels: ["P4"], signer: "none", status: "ready",
+    title: { ro: "Taxe și cote (CU, AC, ISC, timbrul de arhitectură)", en: "Fees and quotas (CU, permit, ISC, architecture stamp)", nl: "Leges en bijdragen (CU, vergunning, ISC, architectuurzegel)" } },
+  { id: "networks-plan", kind: "drawn", levels: ["P4"], signer: "none", status: "ready", scale: "1:500",
+    title: { ro: "Plan de situație — branșamente și racorduri", en: "Site plan — utility connections", nl: "Situatieplan — aansluitingen" } },
+  { id: "f-cu-04", kind: "form", levels: ["P4"], signer: "client", status: "ready",
+    title: { ro: "F_CU_04 — Cerere certificat de urbanism (machetă precompletată)", en: "F_CU_04 — Urbanism certificate request (prefilled mock-up)", nl: "F_CU_04 — Aanvraag stedenbouwkundig attest (vooraf ingevuld model)" } },
+  { id: "f-a-01", kind: "form", levels: ["P4"], signer: "client", status: "ready",
+    title: { ro: "F_A_01 — Cerere autorizație de construire (machetă precompletată)", en: "F_A_01 — Building permit request (prefilled mock-up)", nl: "F_A_01 — Aanvraag bouwvergunning (vooraf ingevuld model)" } },
+  { id: "f-a-03", kind: "form", levels: ["P4"], signer: "client", status: "ready",
+    title: { ro: "F_A_03 — Declarație pe propria răspundere (machetă)", en: "F_A_03 — Own-responsibility declaration (mock-up)", nl: "F_A_03 — Verklaring op eigen verantwoordelijkheid (model)" } },
+  { id: "f-a-08-09", kind: "form", levels: ["P4"], signer: "client", status: "ready",
+    title: { ro: "F_A_08 / F_A_09 — Înștiințare începerea lucrărilor (primărie / ISC, model)", en: "F_A_08 / F_A_09 — Start-of-works notices (model)", nl: "F_A_08 / F_A_09 — Meldingen start werken (model)" } },
+  { id: "f-a-10-11", kind: "form", levels: ["P4"], signer: "client", status: "ready",
+    title: { ro: "F_A_10 / F_A_11 — Înștiințare terminarea lucrărilor (primărie / ISC, model)", en: "F_A_10 / F_A_11 — End-of-works notices (model)", nl: "F_A_10 / F_A_11 — Meldingen einde werken (model)" } },
 ];
 
 /**

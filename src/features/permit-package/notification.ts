@@ -35,7 +35,7 @@ export interface FormSection {
 }
 export interface FormDoc { code: string; title: string; subtitle: string; authorityNote: string; sections: FormSection[] }
 
-const DOTS = "……………………………";
+export const DOTS = "……………………………";
 const v = (s: string | number | undefined) => (s === undefined || s === "" ? DOTS : String(s));
 const tri = (t: TriState, want: "yes" | "no"): Tick => (t === "unknown" ? "no" : t === want ? "suggested" : "no");
 
@@ -45,7 +45,7 @@ export function authorityRo(inp: Pick<PackageInputs, "client">): string {
   return locality ? `Primăria ${locality}${county ? `, județul ${county}` : ""}` : DOTS;
 }
 
-function personalRows(inp: PackageInputs): FormRow[] {
+export function personalRows(inp: PackageInputs): FormRow[] {
   const c = inp.client;
   return [
     { label: "Nume și prenume", value: c.fullName || DOTS },
