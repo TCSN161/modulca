@@ -40,3 +40,17 @@ Ritm: **max 2 sesiuni în paralel cât e Blender deschis, 3 fără**. MAIN verif
 - `docs/research/blender-3d/3.15/annex-kit-3.15.blend`: salvat de MAIN pe 9 dec cu modificările nesalvate ale sesiunii 3.15. E modificat față de git și nu e comis; decide 3.15 / 3.18.
 - Worktree-urile `angry-chatelet` (4 fișiere de cod necomise) și `lucid-hodgkin` (un commit nepus pe master): de verificat vineri.
 - Ianuarie: banana-claude (Gemini) + WSL; întrebările pentru arhitectul partener (15 ian).
+
+## 5. Coada de sesiuni (MAIN, vin 11 dec seara)
+
+În lucru: **8.04** Express (verificare pe master + go / no-go) · **6.04** texte marketing pe utilizări (mostră la Costin înainte de unire).
+
+După ele, în ordine (fără input de la Costin; 2 în paralel după repornirea PC-ului):
+1. **Express**: dacă 8.04 spune GO → Costin decide `EXPRESS_ENABLED=1`; MAIN pornește prin conectorul Vercel și verifică pe prod.
+2. **3.19** catalog „tradițional românesc” (golul G2 din Express) + produse pentru noile tipuri de anexe.
+3. **5.35** pagina de vânzare P3 în modul TEST (flag oprit; fără prețuri noi, folosește structura 4.08).
+4. **5.36** restul pereților comuni: desenul combinat din Technical, quiz / showcase `N × 9`, editorul de plan (peretele comun ca o singură linie), varianta 30 cm (pas 2,85 m).
+5. **2.21** variante de izolație pentru acoperiș (B2): PIR 100 / vată 150–200 și efectul pe înălțime (P2 ≤ 2,50 m), pregătit pentru inginer.
+6. **Vin 18**: 9.05 Radar · 1.11 închidere W51 + plan W52 · resurse PC.
+
+Așteaptă input: răspunsurile arhitectului / inginerului (B2, B4, atic, L-shape 2,5 cm), contabilul (R12 §8 → facturare), poza unui teren real (testul 4), exporturile ArchiCAD, exportul Supabase.
