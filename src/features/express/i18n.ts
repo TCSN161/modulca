@@ -38,6 +38,8 @@ export interface ExpressStrings {
   modules: string;
   products: string;
   disclaimer: string;
+  /** 8.04: guard before Express replaces an unsaved draft design */
+  overwrite: { question: string; confirm: string; cancel: string; openDraft: string };
 }
 
 const ro: ExpressStrings = {
@@ -48,7 +50,7 @@ const ro: ExpressStrings = {
   household: "Câte persoane vor locui în casă?",
   office: "Aveți nevoie de birou?",
   area: "Ce suprafață vă doriți (m²)?",
-  areaHint: "1 modul = 9 m² (3×3 m)",
+  areaHint: "suprafața construită (~7,6 m² / modul alăturat)",
   budget: "Ce buget aveți?",
   budgetBands: { tight: "sub 80.000 €", moderate: "80.000–150.000 €", generous: "peste 150.000 €" },
   style: "Ce stil vă place?",
@@ -96,6 +98,12 @@ const ro: ExpressStrings = {
   modules: "module",
   products: "produse",
   disclaimer: "Propunere orientativă, generată automat. Nu înlocuiește proiectul tehnic sau avizele.",
+  overwrite: {
+    question: "Aveți un proiect nesalvat (schiță). Express îl va înlocui cu propunerea nouă.",
+    confirm: "Continuă și înlocuiește schița",
+    cancel: "Anulează",
+    openDraft: "Salvează întâi schița",
+  },
 };
 
 const en: ExpressStrings = {
@@ -106,7 +114,7 @@ const en: ExpressStrings = {
   household: "How many people will live there?",
   office: "Do you need a home office?",
   area: "What floor area do you want (m²)?",
-  areaHint: "1 module = 9 m² (3×3 m)",
+  areaHint: "built area (~7.6 m² per joined module)",
   budget: "What is your budget?",
   budgetBands: { tight: "under €80,000", moderate: "€80,000–150,000", generous: "over €150,000" },
   style: "Which style do you like?",
@@ -154,6 +162,12 @@ const en: ExpressStrings = {
   modules: "modules",
   products: "products",
   disclaimer: "Indicative, automatically generated proposal. It does not replace the technical design or permits.",
+  overwrite: {
+    question: "You have an unsaved project (draft). Express will replace it with the new proposal.",
+    confirm: "Continue and replace the draft",
+    cancel: "Cancel",
+    openDraft: "Save the draft first",
+  },
 };
 
 const nl: ExpressStrings = {
@@ -164,7 +178,7 @@ const nl: ExpressStrings = {
   household: "Hoeveel personen gaan er wonen?",
   office: "Heeft u een thuiskantoor nodig?",
   area: "Welke vloeroppervlakte wilt u (m²)?",
-  areaHint: "1 module = 9 m² (3×3 m)",
+  areaHint: "bebouwde oppervlakte (~7,6 m² per aangrenzende module)",
   budget: "Wat is uw budget?",
   budgetBands: { tight: "onder € 80.000", moderate: "€ 80.000–150.000", generous: "boven € 150.000" },
   style: "Welke stijl spreekt u aan?",
@@ -212,6 +226,12 @@ const nl: ExpressStrings = {
   modules: "modules",
   products: "producten",
   disclaimer: "Indicatief, automatisch gegenereerd voorstel. Vervangt geen technisch ontwerp of vergunningen.",
+  overwrite: {
+    question: "U hebt een niet-opgeslagen project (concept). Express vervangt het door het nieuwe voorstel.",
+    confirm: "Doorgaan en concept vervangen",
+    cancel: "Annuleren",
+    openDraft: "Eerst concept opslaan",
+  },
 };
 
 const STRINGS: Record<ExpressLocale, ExpressStrings> = { ro, en, nl };

@@ -19,7 +19,7 @@
     "finishLevel": "basic"
   },
   "expect": {
-    "modules": 4,
+    "modules": 5,
     "maxModules": 6,
     "minBedrooms": 1,
     "roomTypes": [
@@ -41,6 +41,7 @@
     ]
   },
   "knownGaps": [
-    "Spec §7: \"10 renders requested by a free user → clamped to 3 + a warning\". The MVP form has no render count: it always plans the 3 MVP views, and the free tier allows 3/day, so no renders-clamped-tier warning (that warning fires for guest, 2/day)."
+    "Spec §7: \"10 renders requested by a free user → clamped to 3 + a warning\". The MVP form has no render count: it always plans the 3 MVP views, and the free tier allows 3/day, so no renders-clamped-tier warning (that warning fires for guest, 2/day).",
+    "8.04: 40 m² of built area = 5 modules on the 2.75 m pitch (spec §7 said 4 at 9 m² per module)."
   ]
 }

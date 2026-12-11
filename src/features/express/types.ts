@@ -22,7 +22,7 @@ export interface ExpressAnswers {
   styleId: ExpressStyleId | null;
   finishLevel: FinishLevelId | null;
   terrace: boolean | null;
-  /** Gross floor area wanted, m² (→ modules = round(area / 9)) */
+  /** Built area wanted, m² (→ modules via modulesForArea, 2.75 m pitch) */
   targetAreaSqm: number | null;
   ownLand: boolean | null;
   plotAreaSqm: number | null;
@@ -87,6 +87,8 @@ export interface ExpressJob {
   failedStage?: ExpressStage;
   modules: number;
   productCount: number;
+  /** 8.04: built area of the generated house, m² (footprint on the 2.75 m pitch); absent in older jobs */
+  builtAreaSqm?: number | null;
   estimateEur: number | null;
   renders: ExpressRenderState[];
   startedAt: string;
