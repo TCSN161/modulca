@@ -28,9 +28,14 @@ export const LEVEL_INTRO: Record<"P3" | "P4", LocalText> = {
 export const SOON_UI = {
   badge: { ro: "În curând", en: "Coming soon", nl: "Binnenkort" },
   text: {
-    ro: "Pachetul acesta nu este încă de vânzare. Îl pregătim împreună cu arhitectul partener. Poți completa de pe acum dosarul de mai sus: datele rămân salvate.",
-    en: "This package is not on sale yet. We are preparing it with our partner architect. You can already fill in the dossier above: the data stays saved.",
-    nl: "Dit pakket is nog niet te koop. We bereiden het voor met onze partnerarchitect. Je kunt het dossier hierboven al invullen: de gegevens blijven bewaard.",
+    ro: "Pachetul acesta nu este încă de vânzare. Îl pregătim împreună cu arhitectul partener.",
+    en: "This package is not on sale yet. We are preparing it with our partner architect.",
+    nl: "Dit pakket is nog niet te koop. We bereiden het voor met onze partnerarchitect.",
+  },
+  dossierHint: {
+    ro: "Poți completa de pe acum dosarul de mai sus: datele rămân salvate.",
+    en: "You can already fill in the dossier above: the data stays saved.",
+    nl: "Je kunt het dossier hierboven al invullen: de gegevens blijven bewaard.",
   },
   contains: { ro: "Ce va conține pachetul", en: "What the package will contain", nl: "Wat het pakket zal bevatten" },
   why: { ro: "De ce nu se încadrează la P2", en: "Why it does not fit P2", nl: "Waarom het niet onder P2 valt" },

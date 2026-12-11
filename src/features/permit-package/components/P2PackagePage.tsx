@@ -201,7 +201,7 @@ export default function P2PackagePage() {
             )}
 
             {!forSale && !paid && (
-              <PackageLevelSoon level={level} lang={lang} reasons={hardBlocks} />
+              <PackageLevelSoon level={level} lang={lang} reasons={hardBlocks} dossierShown />
             )}
 
             {forSale && hardBlocks.length > 0 && !paid && (

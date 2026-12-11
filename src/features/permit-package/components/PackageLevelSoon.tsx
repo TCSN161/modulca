@@ -14,9 +14,11 @@ interface Props {
   foundation?: FoundationVariant;
   /** P2 hard blocks that explain why the project needs this level. */
   reasons: P2BlockReason[];
+  /** The dossier form is shown above (sales open): invite to fill it in. */
+  dossierShown?: boolean;
 }
 
-export default function PackageLevelSoon({ level, lang, foundation, reasons }: Props) {
+export default function PackageLevelSoon({ level, lang, foundation, reasons, dossierShown = false }: Props) {
   const docs = documentsFor(level, foundation);
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-5 space-y-4" data-testid="package-soon" data-level={level}>
@@ -25,7 +27,7 @@ export default function PackageLevelSoon({ level, lang, foundation, reasons }: P
         <span className="text-xs font-semibold text-brand-teal-800">{level}</span>
       </div>
       <p className="text-sm text-gray-700">{LEVEL_INTRO[level][lang]}</p>
-      <p className="text-sm text-gray-600">{SOON_UI.text[lang]}</p>
+      <p className="text-sm text-gray-600">{SOON_UI.text[lang]}{dossierShown && ` ${SOON_UI.dossierHint[lang]}`}</p>
 
       {reasons.length > 0 && (
         <div>
