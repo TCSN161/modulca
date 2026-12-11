@@ -13,16 +13,18 @@ Legendă: 🟢 lucrează acum · 🟡 așteaptă (pe cine scrie) · ✅ terminat
 
 | Chat | Ultima sesiune | Stare | Următorul pas | Când |
 |---|---|---|---|---|
-| 1 MAIN | 1.07 (W50, 7 dec →) | 🟢 | PR-uri #18 #19 #16 #14 (Costin) · ciorne Termeni + Confidențialitate · pornește 5.17 + 2.19 | Lun 7 |
-| 2 Neufert | 2.18 R8 tiny houses (3 dec) | ✅ | **2.19** ce utilizări pot fi „anexă” pe fiecare traseu (backlog §5) | Lun 7 |
-| 3 Engines | 3.17 seturi P2 la mărime reală (3 dec) | ✅ | **3.18** modelele E1 lipsă + listă licențe · P3 (spațiu tehnic, garaj, comercial) | Mar 8 |
-| 4 Billing | 4.07 recomandări + downgrade, server (3 dec) | ✅ flag-uri oprite | **4.08** structura de preț pe add-on (fără sume) | Joi 10 |
-| 5 Design + Drawings | 5.16 preseturi spații mici (4 dec) | ✅ | **5.17** intrarea „Vreau o anexă” · 5.18 Specificații reale · 5.19 E1 · 5.20 vizualizator 4 vederi | Lun 7 → Joi 10 |
-| 6 Marketing | 6.03 (nov) | 🟡 pauză | **6.0x** texte pe utilizare E1 (RO/EN/NL, „concept”) | Sâm 12 |
-| 7 Partners | 7.02 ciorne acord + DPA | 🟡 Costin: arhitectul partener amânat la 15 ian 2027 | — | 15 ian |
-| 8 Express | 8.03 golden briefs + E2E (2 dec) | ✅ `EXPRESS_ENABLED` oprit | — (după testul 3) | W51 |
-| 9 Radar | 9.03 Radar W49 (4–5 dec) | ✅ | **9.04** Radar W50 | Vin 11 |
-| 10 Business | 10.04 reguli recomandări aprobate (3 dec) | ✅ | backlog utilizări E1 (privat, 4 dec) → 5.19 | Mie 9 |
+| 1 MAIN | 1.07 (W50, 7–11 dec) | 🟢 | închidere W50 făcută; plan W51 definitivat; regulă nouă: MAIN unește PR-urile verzi verificate (Quality Gate obligatoriu) | W51 |
+| 2 Neufert | 2.20 R10 straturi după furnizori (8 dec) | ✅ | întrebări inginer (`MCA-DOC-INTREBARI-INGINER-2026-12-10.md`) | după răspunsuri |
+| 3 Engines | 3.18 modele E1 + licențe (#37) | ✅ | produse „tradițional românesc” în catalog (golul G2 din Express) | W51 |
+| 4 Billing | 4.10 facturare Oblio + e-Factura (#48, oprită) | ✅ `INVOICING_ENABLED` oprit, migrația 019 neaplicată | răspunsurile contabilului (R12 §8) → pornire | după contabil |
+| 5 Design + Drawings | 5.34 corecturi mici (#52) · 5.33 pereți comuni (#50/#51) · P2/P3/P4 complete | ✅ | a doua trecere a arhitectului; testul 4 pe teren real | W51 |
+| 6 Marketing | 6.03 (nov) | 🟡 pauză | **6.0x** texte pe utilizare E1 | W51 |
+| 7 Partners | 7.02 ciorne acord + DPA | 🟡 arhitectul partener: 15 ian 2027 | — | 15 ian |
+| 8 Express | **8.04** în lucru (11 dec) | 🟡 `EXPRESS_ENABLED` oprit | verificat pe master + go / no-go pentru prod (decide Costin) | Vin 11 → W51 |
+| 9 Radar | 9.04 Radar W50 (10 dec) | ✅ | 9.05 Radar W51 | Vin 18 |
+| 10 Business | 10.04 | ✅ | — | — |
+
+**Pe prod (11 dec):** recomandări pornite (`REFERRAL_ENABLED=1`, recompensele oprite) · `PLAN_LIMITS_ENFORCE=1` (0 conturi afectate) · vânzarea P2 doar în TEST (`PACKAGE_SALES_ENABLED` oprit pe prod) · facturare oprită · Express oprit.
 
 **Bug-uri din testul complet** (detaliu: `MCA-DOC-BETA-SMOKE-TEST.md` §5–§6): **34 ✅ reparate din 39** · 3 🟡 parțial (ST04 MAIN, ST20 Chat 5, ST22 Chat 2) · 2 ❌ low (ST38, ST39 Chat 5). Seara de 27 nov, la cererea lui Costin, au rulat înainte de W49: **2.05** F4+F6 (d7f489f) · **2.09** ST28 (466b1a1) · **3.08** ST29–ST32 PDF în RO (7d2ac43, d27fac2) · **9.02** Radar + Blender (1783873). Testul complet 2 rămâne Vin 4.
 
