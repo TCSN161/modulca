@@ -12,26 +12,50 @@
  */
 import { isOutdoor, OFFSET, cellKey } from "./houseWalls";
 import type { ModuleConfig, WallSide, WallType } from "./store";
+import type { TierId } from "./specs/tierBuildUps";
 
 /** Module outside, m (one module alone). */
 export const MODULE_OUTER_M = 3;
 /** MVP wall (exterior asymmetric, shared symmetric), m. */
 export const WALL_M = 0.25;
+/** 5.36: the 30 cm symmetric wall (10 + 10 + 10, tier T4, after the MVP), m. */
+export const WALL_30_M = 0.3;
+
+const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
+
+/**
+ * 5.36: axis-to-axis pitch for a wall thickness, m. Every module keeps its
+ * 3.00 m box and neighbours overlap by one wall, so pitch = 3.00 − wall:
+ * 0.25 → 2.75; 0.30 → 2.70 (two modules 5.70 m, as in Costin's ArchiCAD plan).
+ */
+export function gridPitchM(wallM: number = WALL_M): number {
+  return r6(MODULE_OUTER_M - wallM);
+}
+
 /** Axis-to-axis pitch between neighbouring modules, m: 3.00 − 0.25 = 2.75. */
-export const GRID_PITCH_M = MODULE_OUTER_M - WALL_M;
+export const GRID_PITCH_M = gridPitchM();
 /** Clear room side, m: 2.50. */
 export const ROOM_INTERIOR_M = MODULE_OUTER_M - 2 * WALL_M;
 
-const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
+/**
+ * 5.36: wall thickness of a build-up tier, m (T4 = 30 cm symmetric, the rest
+ * 25 cm). TODO(30 cm tier): the tier is only a Technical-tab view today
+ * (specs + Wall Detail); once a project stores its tier, pass
+ * `wallMForTier(tier)` to moduleOrigin / rowLength / footprint so the whole
+ * geometry moves to the 30 cm pitch.
+ */
+export function wallMForTier(tier: TierId): number {
+  return tier === "T4" ? WALL_30_M : WALL_M;
+}
 
 /** North-west corner of a module's 3 × 3 m box, m (x west → east, z north → south). */
 export function moduleOrigin(row: number, col: number): { x: number; z: number } {
   return { x: r6(col * GRID_PITCH_M), z: r6(row * GRID_PITCH_M) };
 }
 
-/** Outside length of n modules in a row: n × 2.75 + 0.25 (1 → 3.00, 2 → 5.75, 3 → 8.50). */
-export function rowLength(n: number): number {
-  return n <= 0 ? 0 : r6(n * GRID_PITCH_M + WALL_M);
+/** Outside length of n modules in a row: n × 2.75 + 0.25 (1 → 3.00, 2 → 5.75, 3 → 8.50); 30 cm: n × 2.70 + 0.30. */
+export function rowLength(n: number, wallM: number = WALL_M): number {
+  return n <= 0 ? 0 : r6(n * gridPitchM(wallM) + wallM);
 }
 
 /**
@@ -91,6 +115,17 @@ export function deriveWalls(modules: Placed[]): Map<string, ModuleWalls> {
     out.set(cellKey(m.row, m.col), Object.fromEntries(SIDES.map((s) => [s, sideWall(m, s, byKey)])) as ModuleWalls);
   }
   return out;
+}
+
+/**
+ * 5.36: what a plan draws on one side of a module so that every wall appears
+ * once: an exterior wall as itself, a shared wall only on its owner (resolved
+ * type), an open joint once from the north / west module (its own type,
+ * "shared" = dashed joint); otherwise "none" (the neighbour draws it).
+ */
+export function drawnWallType(w: SideWall, side: WallSide): WallType {
+  if (w.role === "open") return side === "south" || side === "east" ? w.type : "none";
+  return w.draws ? w.type : "none";
 }
 
 /** The wall types a module builds itself: shared sides it does not own → "none" (the neighbour builds them). */
@@ -209,4 +244,15 @@ export function builtAreaM2(cells: { row: number; col: number }[]): number {
     const { x, z } = moduleOrigin(row, col);
     return { x0: x, x1: x + MODULE_OUTER_M, z0: z, z1: z + MODULE_OUTER_M };
   })));
+}
+
+/**
+ * 5.36: built area of n modules when only the count is known (quiz, wizard
+ * text, marketing sizes): the most compact block, filled row by row
+ * (2 → 1 × 2 = 17.25 m², 4 → 2 × 2 = 33.06 m²). One module 9.00.
+ */
+export function estimatedBuiltAreaM2(n: number): number {
+  if (n <= 0) return 0;
+  const cols = Math.ceil(Math.sqrt(n));
+  return builtAreaM2(Array.from({ length: n }, (_, i) => ({ row: Math.floor(i / cols), col: i % cols })));
 }

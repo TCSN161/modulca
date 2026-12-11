@@ -9,6 +9,7 @@
 import { getPreset, type FurnitureItem } from "@/features/design/layouts";
 import type { AnnexKind } from "@/features/design/annex/annexTypes";
 import type { HeightVariant } from "@/features/design/annex/moduleHeight";
+import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
 
 /**
  * Legal route as far as our research goes (R3, docs/research/2026-11-30-R3-annex-permits.md,
@@ -195,11 +196,16 @@ export function moduleItems(m: ShowModule): ShowItem[] {
   return m.extra ? [...preset, ...m.extra] : preset;
 }
 
-/** Exterior size of the composition (modules are 3 × 3 m, side by side). */
+/**
+ * Exterior size of the composition: modules side by side, one shared wall
+ * between neighbours (5.36: 1 → 3.00, 2 → 5.75 m; 9.00 / 17.25 m²).
+ */
 export function sizeOf(u: UseCase) {
   const n = u.modules.length;
-  return { modules: n, widthM: n * 3, depthM: 3, areaM2: n * 9 };
+  return { modules: n, widthM: rowLength(n), depthM: rowLength(1), areaM2: estimatedRowAreaM2(n) };
 }
+
+const estimatedRowAreaM2 = (n: number) => builtAreaM2(Array.from({ length: n }, (_, col) => ({ row: 0, col })));
 
 export const imagePath = (slug: string) => `/images/uses/${slug}.jpg`;
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Footer from "@/features/shared/components/Footer";
+import { estimatedBuiltAreaM2, GRID_PITCH_M, rowLength } from "@/features/design/sharedWalls";
 import { softwareAppSchema, jsonLdScript } from "@/shared/lib/schema";
 import { FEATURED_USES, OTHER_USES } from "../uses";
 import SiteHeader from "./SiteHeader";
@@ -11,11 +12,12 @@ import ContactSection from "./Contact";
 import Faq from "./Faq";
 import { PriceIncludes, Steps } from "./Sections";
 
+/** 5.36: one shared wall between neighbours (2.75 m pitch): 3.00 · 5.75 × 3.00 · 5.75 × 5.75 m. */
 const SIZES = [
-  { modules: 1, width: 3, depth: 3 },
-  { modules: 2, width: 6, depth: 3 },
-  { modules: 4, width: 6, depth: 6 },
-] as const;
+  { modules: 1, cols: 1, rows: 1 },
+  { modules: 2, cols: 2, rows: 1 },
+  { modules: 4, cols: 2, rows: 2 },
+].map((s) => ({ ...s, width: rowLength(s.cols), depth: rowLength(s.rows), area: estimatedBuiltAreaM2(s.modules) }));
 
 export default function HomePage() {
   const t = useTranslations("showcase");
@@ -60,8 +62,8 @@ export default function HomePage() {
                     {Array.from({ length: s.modules }, (_, i) => (
                       <rect
                         key={i}
-                        x={(6 - s.width) / 2 + (i % (s.width / 3)) * 3}
-                        y={(6 - s.depth) / 2 + Math.floor(i / (s.width / 3)) * 3}
+                        x={(6 - s.width) / 2 + (i % s.cols) * GRID_PITCH_M}
+                        y={(6 - s.depth) / 2 + Math.floor(i / s.cols) * GRID_PITCH_M}
                         width={3}
                         height={3}
                         fill="#E5E8D8"
@@ -71,7 +73,7 @@ export default function HomePage() {
                     ))}
                   </svg>
                   <p className="text-2xl font-extrabold tracking-heading text-brand-charcoal">
-                    {t("size.short", { width: s.width, depth: s.depth, area: s.modules * 9 })}
+                    {t("size.short", { width: s.width, depth: s.depth, area: s.area })}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-brand-gray">{t(`sizes.m${s.modules}`)}</p>
                 </div>

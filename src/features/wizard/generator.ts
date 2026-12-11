@@ -30,6 +30,7 @@ import {
   SHARED_WALL_DISCOUNT,
   DESIGN_FEE_PERCENTAGE,
 } from "@/shared/types";
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 
 // ─── 1. Room Allocation ──────────────────────────────────────
 
@@ -538,7 +539,7 @@ export function generateDesign(input: WizardInput): GeneratedDesign {
   const estimatedCost = computeCost(modules, finishLevel);
 
   // 10. Generate description
-  const description = buildDescription(input, rooms, layoutShape, estimatedCost);
+  const description = buildDescription(input, rooms, layoutShape, estimatedCost, modules);
 
   return {
     modules,
@@ -557,10 +558,11 @@ function buildDescription(
   input: WizardInput,
   rooms: RoomAllocation,
   shape: LayoutShape,
-  cost: number
+  cost: number,
+  modules: ModuleConfig[]
 ): string {
   const people = input.householdSize === 1 ? "1 person" : `${input.householdSize} people`;
-  const area = rooms.totalModules * 9;
+  const area = builtAreaM2(modules); // 5.36: real footprint, shared walls once
   const usable = rooms.totalModules * 7;
 
   const roomList: string[] = [];
