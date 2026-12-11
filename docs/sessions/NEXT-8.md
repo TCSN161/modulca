@@ -48,6 +48,15 @@ Checked against what changed on master since 8.03 (#38 door data, #50/#51 shared
 
 Checks: tsc clean, vitest 154 files / 1669 tests, Express E2E 3/3 (local, `PW_CHANNEL=chrome`). `next build` left to CI (low RAM).
 
+### Real run 2026-12-11 (local dev :3200, flag on, demo mode = Supabase blank → no prod writes, real engines)
+
+- Brief: Cluj, 2 BR, 3 people, 45 m², moderate, Scandinavian, standard, terrace yes; demo user tier free (6 modules max).
+- Result: 6 modules · 50 m² · 10 products · €65,508; project `local-…` (localStorage only).
+- Renders: **exterior + overview = `cloudflare-klein-img2img`** from the new capture scene (geometry kept: timber cladding, pads, flat roof, L-shape). **Interior refused by the server quota** (demo = guest, 2/day) → "Daily render limit reached" + retry button, as designed. **2 Cloudflare images in total**, no paid engine.
+- Presentation opened: "AI Renders · 1 of 2", badge "3D+AI (img2img)", Quick stats area 50.25 m².
+- Images: `docs/sessions/8.04-images/real-*.jpg` (screenshots at 800 px).
+- Finding: terrace asked but none generated: on the free cap (6) the generator keeps living, kitchen, 2 bedrooms, 2 bathrooms. Not a bug in Express; consider a warning ("terrace dropped at the plan limit").
+
 ## Manual test 2026-11-28 (local dev, flag on, Costin signed in, prod Supabase)
 
 - Run 1 (**3 live CF renders**, the full Cloudflare budget for this session): G1 (CJ, 600 m², 4 people, 3 BR, 110 m², moderate, Scandinavian) → project `895c8ee9-…` saved, 12 modules, 10 products, €122,874. Renders: overview + interior **img2img from the scene** (`cloudflare-klein-img2img`, base ~39 KB JPEG + depth PNG); exterior went **text2img** (`cloudflare-flux`) because the lazy 3D chunk was not loaded yet (dev compile). Presentation opened with all 3 renders (slide 7, "Text-to-image" badge on the exterior).
