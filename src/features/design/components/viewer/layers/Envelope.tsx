@@ -72,7 +72,8 @@ function boardRects(h: ModuleInfo, s: SideInfo): Rect[] {
   return out;
 }
 
-export function Envelope({ house, facade }: { house: ModuleInfo[]; facade: string }) {
+/** 5.34: `roof` false = cutaway (Render overview): cladding without the roof slab. */
+export function Envelope({ house, facade, roof = true }: { house: ModuleInfo[]; facade: string; roof?: boolean }) {
   const { boards, frames, roofs, posts } = useMemo(() => {
     const boards: Box[] = [], frames: Box[] = [], roofs: Box[] = [], posts: Box[] = [];
     for (const h of house) {
@@ -107,7 +108,7 @@ export function Envelope({ house, facade }: { house: ModuleInfo[]; facade: strin
     <group>
       <InstancedBoxes boxes={boards} color={facade} vary={0.018} />
       <InstancedBoxes boxes={frames} color={FRAME_COLOR} />
-      <InstancedBoxes boxes={roofs} color="#4a4c50" />
+      {roof && <InstancedBoxes boxes={roofs} color="#4a4c50" />}
       <InstancedBoxes boxes={posts} color={facade} />
     </group>
   );

@@ -68,8 +68,6 @@ function Scene({ modules, camera, focalMm, lighting = "daylight", showPlants = f
   const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
   const span = Math.max(b.maxX - b.minX, b.maxZ - b.minZ);
   const radius = Math.hypot(b.maxX - b.minX, b.maxZ - b.minZ) / 2 + 3;
-  // overview = cutaway into the rooms (no roof), as before; exterior / interior show the facade
-  const outside = camera !== "overview";
 
   return (
     <>
@@ -101,7 +99,8 @@ function Scene({ modules, camera, focalMm, lighting = "daylight", showPlants = f
 
       <Base house={house} />
       <Rooms house={house} cut={false} furniture ceilings={camera === "interior"} swing={false} />
-      {outside && <Envelope house={house} facade={facadeColor(facadeId)} />}
+      {/* overview = cutaway into the rooms (no roof, as the prompt says); the timber facade in every view */}
+      <Envelope house={house} facade={facadeColor(facadeId)} roof={camera !== "overview"} />
       {room && (
         <group position={[room.x, room.heights.floorTopM, room.z]}>
           <ScaleFigures showPlants={showPlants} showPeople={showPeople} />
