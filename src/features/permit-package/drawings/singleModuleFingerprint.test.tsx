@@ -18,6 +18,7 @@ import { SAMPLE_MODULES, SAMPLE_P2, SAMPLE_P2_SUNK, SAMPLE_SUNK_MODULES } from "
 import { sampleOrder } from "../samples/sampleInputs";
 import { drawingSheets } from "../pdf/DrawingSet";
 import type { FoundationVariant, PackageInputs, PackageLevel } from "../types";
+import { Axonometry } from "./axonometry";
 import { downpipeCount, facadeWidth, openings, sectionCut, setScale, supports } from "./geometry";
 
 const FILE = join(__dirname, "singleModuleFingerprint.json");
@@ -50,6 +51,9 @@ function fingerprints(): Record<string, Record<string, string>> {
     const f: Record<string, string> = {};
     for (const s of drawingSheets(inp, modules)) {
       f[s.info.number] = hash(`${s.info.scale}|${s.tree ? renderToStaticMarkup(<svg>{s.tree}</svg>) : ""}`);
+    }
+    for (const view of ["se", "nw"] as const) {
+      f[`axo-${view}`] = hash(renderToStaticMarkup(<svg><Axonometry modules={modules} project={inp.project} view={view} x={0} y={0} w={120} h={90} /></svg>));
     }
     const sides: WallSide[] = ["north", "east", "south", "west"];
     f.geometry = hash(JSON.stringify({

@@ -8,6 +8,8 @@
     "A-05": "f29c359fc9ff5922",
     "A-06": "5d2d49313abae5f5",
     "IE-01": "5cf646ff7b3fcb08",
+    "axo-se": "bcca7e13cd6459c4",
+    "axo-nw": "ba4b39119c14e89b",
     "geometry": "ceef7e0cb41c4ca0"
   },
   "p2Sunk": {
@@ -20,10 +22,14 @@
     "A-06": "5d2d49313abae5f5",
     "A-07": "cf87330ef6e25473",
     "IE-01": "5cf646ff7b3fcb08",
+    "axo-se": "71c8d7d91bd821a5",
+    "axo-nw": "6e8167a82af90b2f",
     "geometry": "3b8fefc9dc912f59"
   },
   "p0": {
     "A-01": "65ad1d0766af7487",
+    "axo-se": "bcca7e13cd6459c4",
+    "axo-nw": "ba4b39119c14e89b",
     "geometry": "ceef7e0cb41c4ca0"
   },
   "p3": {
@@ -37,6 +43,8 @@
     "A-05": "b3772005fa89aac8",
     "A-06": "0c25ef819bb749ad",
     "IE-01": "2ee4d8c7951822ba",
+    "axo-se": "ad39775d72ea4793",
+    "axo-nw": "cd75f736427b0757",
     "geometry": "b004663b3ca1e5f7"
   },
   "p4": {
@@ -51,6 +59,8 @@
     "A-05": "54892de23af81f28",
     "A-06": "8d71212d1524c603",
     "IE-01": "2ee4d8c7951822ba",
+    "axo-se": "749929c8cd36881c",
+    "axo-nw": "ab6abf44a699d680",
     "geometry": "b004663b3ca1e5f7"
   },
   "p3Piles": {
@@ -64,6 +74,8 @@
     "A-05": "8800e9c73073a989",
     "A-06": "0c25ef819bb749ad",
     "IE-01": "970f31740c5e855e",
+    "axo-se": "09db01370cf52e1c",
+    "axo-nw": "8e95b7235a2a1d56",
     "geometry": "407de042651019fc"
   },
   "p4DoorNorth": {
@@ -78,6 +90,8 @@
     "A-05": "db5785bc311c5c78",
     "A-06": "8d71212d1524c603",
     "IE-01": "c8c7cbfce25f3bbe",
+    "axo-se": "caab1c1961aac495",
+    "axo-nw": "6ab37d9c1704eaab",
     "geometry": "2691efff3657b377"
   },
   "p2Offset": {
@@ -89,6 +103,8 @@
     "A-05": "3dca3dc0ecd8547e",
     "A-06": "5d2d49313abae5f5",
     "IE-01": "268ace52a2d5a2f3",
+    "axo-se": "646947401e7335bc",
+    "axo-nw": "b5bb83eed4825def",
     "geometry": "d6a4c18985a737ca"
   }
 }
