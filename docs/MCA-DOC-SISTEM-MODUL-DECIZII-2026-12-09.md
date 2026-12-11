@@ -11,8 +11,15 @@ Sursa pentru toate sesiunile care desenează, calculează sau descriu modulul. C
 | Perete MVP | **25 cm asimetric**: ≈ 5 cm spre interior, cadru 10 cm, ≈ 10 cm spre exterior → interior **2,50 m** | ✅ |
 | Perete premium | 30 cm simetric (10 + 10 + 10), mai multă izolație → interior 2,40 m | după MVP |
 | Cadru | 2,60 m între stâlpi; stâlpi de colț 10 × 10; laturi 10 × 5 lipite de stâlpi; șipci 5 × 2,5 pe ambele fețe | ✅ |
-| Între module | două cadre alăturate (fiecare modul stă singur) | ✅ |
+| Între module | ~~două cadre alăturate~~ → **perete comun, un singur perete** (decis Costin, 11 dec; vezi §1a) | ✅ |
 | Modul jos | **același sistem**, stâlpi și cadre mai scurte | ✅ |
+
+## 1a. Pereți comuni și grila (decis Costin, 11 dec 2026)
+
+- **Între două camere alăturate există un singur perete.** La fiecare nod al grilei stă **un stâlp principal de 10 × 10**, centrat pe axă. Cadrele (laturi de 10 × 5) se lipesc de el pe 2, 3 sau 4 fețe (colț / T / cruce), iar grinzile de sus se întâlnesc deasupra stâlpului. Rezultatul: mai puțin material, iar casa costă mai puțin cu fiecare perete comun.
+- **Peretele comun e simetric față de axă**: 30 cm = 15 + 15. La 25 cm (MVP) se ia câte 2,5 cm de pe fiecare față, cadrul rămâne pe axă. Finisaj de interior pe ambele fețe, fără placare exterioară. Varianta de 20 cm, după MVP, cu inginerul.
+- **Un modul singur rămâne 3,00 m la exterior** (transportabil). Module alăturate: **lungime = N × (interior + perete) + perete**. La 25 cm: pasul de ax la ax e **2,75 m** (1 modul = 3,00 · 2 = 5,75 · 3 = 8,50 m), interiorul fiecărei camere rămâne 2,50 m. La 30 cm: pasul e 2,85 m (2 module = 5,70 m, ca în planul ArchiCAD al lui Costin).
+- **Transport / montaj** (variante Costin): (1) **kit** montat pe teren: stâlpi → cadre → panouri → uși / ferestre; (2) **pereți prefabricați cu stâlpi provizorii**, înlocuiți pe teren cu cei finali; (3) **cutii de 3,00 m cu o latură fără perete**, închisă pentru transport de o structură ușoară demontabilă (șuruburi / cleme); modulele mici vin gata montate dacă permite transportul. **MVP**: (3) pentru anexe de 1–2 module, (1) pentru case; (2) opțiune de producție.
 
 ## 2. Înălțimi
 
