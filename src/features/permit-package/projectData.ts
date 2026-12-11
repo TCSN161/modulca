@@ -8,6 +8,8 @@ import type { ModuleConfig } from "@/features/design/store";
 import type { Facing } from "@/features/design/layouts";
 import { resolveDoor } from "@/features/design/door";
 import { livedInOnLow } from "./lowHeight";
+import { footprint } from "@/features/design/sharedWalls";
+import { isOutdoor } from "@/features/design/houseWalls";
 import { MODULE_EXTERIOR_M, MODULE_INTERIOR_M } from "@/features/design/specs/moduleSpec";
 import type { FoundationVariant, PackageLevel, ProjectData, SheetInfo } from "./types";
 
@@ -67,8 +69,11 @@ export function buildProjectData(modules: ModuleConfig[], o: ProjectDataOptions)
     gridRows,
     heightVariant,
     foundation: o.foundation ?? "pads",
-    builtAreaM2: modules.length * MODULE_EXT_M * MODULE_EXT_M,
-    usableAreaM2: modules.length * MODULE_INT_M * MODULE_INT_M,
+    // 5.33: shared walls on the 2.75 m pitch (sharedWalls.ts): one module 9.00 / 6.25 m² as before,
+    // two in a row 17.25 / 12.50 m². Outdoor modules (terrace) keep their 2.50 × 2.50 m as before.
+    builtAreaM2: footprint(modules).builtArea,
+    usableAreaM2: Math.round((footprint(modules).usableArea
+      + modules.filter((m) => isOutdoor(m.moduleType)).length * MODULE_INT_M * MODULE_INT_M) * 100) / 100,
     totalHeightM: h.totalM,
     clearHeightM: h.clearM,
     lowClearanceUsesRo: livedInOnLow(modules),

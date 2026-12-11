@@ -79,3 +79,33 @@ describe("projectCost (BUG-ST12 + ST31)", () => {
     expect(c.productLines).toEqual([]);
   });
 });
+
+/** 5.33: shared walls (sharedWalls.ts): every wall priced once, built area from the real footprint. */
+describe("computeDesignStats with shared walls", () => {
+  const SOLID = { north: "solid", south: "solid", east: "solid", west: "solid" } as const;
+  const m = (row: number, col: number, walls: Partial<Record<keyof typeof SOLID, string>> = {}) =>
+    ({ row, col, moduleType: "bedroom", label: "R", layoutPreset: "sleep", floorFinish: "oak", wallColor: "alabaster",
+      furnitureOverrides: {}, wallConfigs: { ...SOLID, ...walls } }) as never;
+
+  it("single module: 9 m², same price as before 5.33", () => {
+    const s = computeDesignStats([m(0, 0, { south: "door", east: "window" })], "standard");
+    expect(s.totalArea).toBe(9);
+    expect(s.usableArea).toBe(7);
+    expect(s.wallUpgradeCost).toBe(600 + 800);
+    expect(s.sharedWalls).toBe(0);
+  });
+
+  it("two modules: 17.25 m² built (5.75 × 3.00), an interior door on both modules priced once", () => {
+    const s = computeDesignStats([m(0, 0, { east: "door" }), m(0, 1, { west: "door" })], "standard");
+    expect(s.totalArea).toBeCloseTo(17.25);
+    expect(s.sharedWalls).toBe(1);
+    expect(s.wallUpgradeCost).toBe(600); // was 1 200 (two doors in a double wall)
+  });
+
+  it("a 30 cm upgrade on a shared wall is priced once", () => {
+    const thick = { north: 25, south: 25, east: 30, west: 25 } as const;
+    const a = { ...(m(0, 0) as object), wallThicknessConfigs: thick };
+    const b = { ...(m(0, 1) as object), wallThicknessConfigs: { ...thick, east: 25, west: 30 } };
+    expect(computeDesignStats([a, b] as never, "standard").thicknessUpgradeCost).toBe(450);
+  });
+});

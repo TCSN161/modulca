@@ -98,6 +98,28 @@ export function builtWallConfigs(walls: ModuleWalls): Record<WallSide, WallType>
   return Object.fromEntries(SIDES.map((s) => [s, walls[s].draws || walls[s].role === "open" ? walls[s].type : "none"])) as Record<WallSide, WallType>;
 }
 
+/**
+ * 5.33 cost: every wall priced once. Closed modules: an exterior side as
+ * itself; a shared wall only on its owner, with the resolved type (an
+ * interior door written on both modules is one door); an open joint once,
+ * from the north / west module. Outdoor modules keep their own sides as before.
+ */
+export function pricedSides<T extends Placed>(modules: T[]): { module: T; side: WallSide; type: WallType }[] {
+  const walls = deriveWalls(modules);
+  const out: { module: T; side: WallSide; type: WallType }[] = [];
+  for (const m of modules) {
+    const w = walls.get(cellKey(m.row, m.col))!;
+    const outdoor = isOutdoor(m.moduleType);
+    for (const s of SIDES) {
+      const own = m.wallConfigs?.[s];
+      if (outdoor || w[s].role === "exterior") { if (own) out.push({ module: m, side: s, type: own }); continue; }
+      if (w[s].role === "shared" && w[s].draws) out.push({ module: m, side: s, type: w[s].type });
+      if (w[s].role === "open" && (s === "south" || s === "east") && own) out.push({ module: m, side: s, type: own });
+    }
+  }
+  return out;
+}
+
 interface R { x0: number; x1: number; z0: number; z1: number }
 
 /** Exact area of a union of axis-aligned rectangles (coordinate compression). */
