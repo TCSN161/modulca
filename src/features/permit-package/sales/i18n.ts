@@ -65,3 +65,32 @@ export const SALES_UI = {
   entryCta: { ro: "Deschide pachetul P2", en: "Open the P2 package", nl: "P2-pakket openen" },
   back: { ro: "Înapoi la Finalizare", en: "Back to Finalize", nl: "Terug naar Afronden" },
 } satisfies Record<string, LocalText>;
+
+/** 5.35 — P3 (annex by notification) labels on the package page, RO + EN + NL. */
+export const SALES_UI_P3 = {
+  pageIntro: {
+    ro: "Documentația pentru o anexă prin notificare (art. 294 CATUC, până la 50 m² cumulat, intravilan rural): F-NOT_01 precompletat, proiect cu conținut simplificat, fișa de conformitate, planșe cu cartuș, listă de materiale, instrucțiuni, PV de recepție, cartea tehnică.",
+    en: "The documentation for an annex by notification (art. 294 CATUC, up to 50 m² in total, rural built-up area): pre-filled F-NOT_01, simplified project, compliance sheet, drawings with title block, materials list, instructions, handover record, building logbook.",
+    nl: "De documentatie voor een bijgebouw met melding (art. 294 CATUC, tot 50 m² in totaal, bebouwde kom op het platteland): vooraf ingevulde F-NOT_01, vereenvoudigd project, conformiteitsblad, tekeningen met titelblok, materiaallijst, instructies, opleveringsverslag, bouwdossier.",
+  },
+  signNote: {
+    ro: "Documentația se semnează de arhitect înainte de depunere. Pachetul este proiectul gata de semnat; semnătura arhitectului și a inginerului nu este inclusă în preț.",
+    en: "The documentation is signed by an architect before it is filed. The package is the project ready to sign; the architect's and engineer's signature is not included in the price.",
+    nl: "De documentatie wordt door een architect ondertekend voordat ze wordt ingediend. Het pakket is het project klaar om te ondertekenen; de handtekening van architect en ingenieur is niet in de prijs inbegrepen.",
+  },
+  entryTitle: { ro: "Documentația P3 pentru anexă (notificare)", en: "P3 documentation for the annex (notification)", nl: "P3-documentatie voor het bijgebouw (melding)" },
+  entryCta: { ro: "Deschide pachetul P3", en: "Open the P3 package", nl: "P3-pakket openen" },
+  download: { ro: "Descarcă pachetul P3 (PDF)", en: "Download the P3 package (PDF)", nl: "P3-pakket downloaden (PDF)" },
+  blockedTitle: { ro: "Proiectul nu se încadrează (încă) la P3", en: "The project does not fit P3 (yet)", nl: "Het project past (nog) niet bij P3" },
+  credit: { ro: "Credit pachet P2 plătit", en: "Credit for the paid P2 package", nl: "Tegoed voor het betaalde P2-pakket" },
+  creditCovers: {
+    ro: "Creditul P2 acoperă prețul P3: scrie-ne și finalizăm comanda manual.",
+    en: "The P2 credit covers the P3 price: write to us and we will complete the order manually.",
+    nl: "Het P2-tegoed dekt de P3-prijs: schrijf ons en we ronden de bestelling handmatig af.",
+  },
+  draftNote: {
+    ro: "Ciornă generată automat, de verificat și semnat de arhitect. Documentele sunt în limba română (se depun la autorități românești).",
+    en: "Automatically generated draft, to be checked and signed by an architect. The documents are in Romanian (for Romanian authorities).",
+    nl: "Automatisch gegenereerd concept, door een architect na te kijken en te ondertekenen. De documenten zijn in het Roemeens (voor Roemeense overheden).",
+  },
+} satisfies Record<string, LocalText>;

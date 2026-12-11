@@ -10,14 +10,16 @@ import type { ModuleConfig } from "@/features/design/store";
 import type { P2Dossier } from "../dossier/types";
 import type { PackageInputs } from "../types";
 import type { P2Eligibility } from "./eligibility";
-import type { P2Quote } from "./pricing";
+import type { P3SaleEligibility } from "./eligibilityP3";
+import type { PackageQuote } from "./pricing";
 import type { BillingInput } from "@/features/invoicing/types";
 
 export interface QuoteResponse {
   enabled: boolean;
   mode?: "cloud" | "demo";
-  quote?: P2Quote;
-  eligibility?: P2Eligibility;
+  /** 5.35: quote.level = "P3" when the server sells P3 to this project (PACKAGE_SALES_P3_ENABLED). */
+  quote?: PackageQuote;
+  eligibility?: P2Eligibility | P3SaleEligibility;
   paid?: boolean;
   ordersReady?: boolean;
   /** 4.10: invoicing on → the page asks billing data before checkout. */
@@ -74,15 +76,19 @@ export const rememberedSession = (projectId: string): string | null => {
   try { return localStorage.getItem(PAID_KEY + projectId); } catch { return null; }
 };
 
-/** Build the P2 PDF in the browser and save it (watermarked when `inp.watermark` is set). */
-export async function downloadP2Pdf(inp: PackageInputs, modules: ModuleConfig[]): Promise<void> {
-  const [{ pdf }, { registerPdfFonts }, { P2PackageDocument, packageFileName }] = await Promise.all([
+/**
+ * Build the package PDF in the browser and save it (watermarked when `inp.watermark` is set).
+ * 5.35: the level comes from `inp.level` (P2, or the P3 notification package).
+ */
+export async function downloadPackagePdf(inp: PackageInputs, modules: ModuleConfig[]): Promise<void> {
+  const [{ pdf }, { registerPdfFonts }, { packageFileName }, { PermitPackageDocument }] = await Promise.all([
     import("@react-pdf/renderer"),
     import("@/features/presentation/components/pdf/fonts"),
     import("../pdf/P2Package"),
+    import("../pdf/P3Package"),
   ]);
   registerPdfFonts();
-  const blob = await pdf(<P2PackageDocument inp={inp} modules={modules} />).toBlob();
+  const blob = await pdf(<PermitPackageDocument inp={inp} modules={modules} />).toBlob();
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

@@ -57,6 +57,40 @@ export function p2Prices(env: Env = process.env): Record<AnnexGroup, { full: num
   return override ?? P2_PRICES_EUR;
 }
 
+/**
+ * 5.35 — P3 (annex by notification) prices: ⚠️ PLACEHOLDERS, NOT APPROVED.
+ * Costin decides the P3 amounts (docs/research/2026-12-10-addon-price-structure.md
+ * `[€ P3]` per group). Until then these numbers exist only so the TEST checkout
+ * runs; a live P3 payment is refused while they are in force (hasApprovedP3Prices).
+ * Same shape and override rules as P2:
+ * P3_PRICES_EUR_OVERRIDE={"A":{"full":…,"launch":…},"B":{…},"C":{…}}.
+ * The partner architect's signature is NOT in this price (billed by the partner, 4.08 §9 Q4).
+ */
+export const P3_PRICES_EUR_PLACEHOLDER: Record<AnnexGroup, { full: number; launch: number }> = {
+  A: { full: 298, launch: 198 },
+  B: { full: 398, launch: 278 },
+  C: { full: 498, launch: 338 },
+};
+
+/** Flip to true (with the real numbers above) once Costin approves the P3 prices. */
+export const P3_PRICES_APPROVED = false;
+
+/** P3 prices in force: a valid env override, else the placeholders. */
+export function p3Prices(env: Env = process.env): Record<AnnexGroup, { full: number; launch: number }> {
+  const raw = env.P3_PRICES_EUR_OVERRIDE;
+  const override = parseP2PriceOverride(raw);
+  if (raw && !override) console.warn("[packages] P3_PRICES_EUR_OVERRIDE is invalid, using the placeholders");
+  return override ?? P3_PRICES_EUR_PLACEHOLDER;
+}
+
+/**
+ * A live P3 payment needs prices Costin approved: P3_PRICES_APPROVED in code,
+ * or a valid P3_PRICES_EUR_OVERRIDE (his numbers, set in the server env).
+ */
+export function hasApprovedP3Prices(env: Env = process.env): boolean {
+  return P3_PRICES_APPROVED || parseP2PriceOverride(env.P3_PRICES_EUR_OVERRIDE) !== null;
+}
+
 /** Launch price while fewer than this many P2 orders are paid. */
 export const LAUNCH_BUYERS = 20;
 
@@ -70,6 +104,14 @@ const on = (v: string | undefined) => v === "1" || v === "true";
 /** Package sales are OFF unless PACKAGE_SALES_ENABLED=1 (server env). UI hidden when off. */
 export function isPackageSalesEnabled(env: Env = process.env): boolean {
   return on(env.PACKAGE_SALES_ENABLED);
+}
+
+/**
+ * 5.35 — P3 sales: OFF unless package sales are on AND PACKAGE_SALES_P3_ENABLED=1.
+ * Off → the API and the page behave exactly as before (P3 shows "În curând").
+ */
+export function isP3SalesEnabled(env: Env = process.env): boolean {
+  return isPackageSalesEnabled(env) && on(env.PACKAGE_SALES_P3_ENABLED);
 }
 
 /**
