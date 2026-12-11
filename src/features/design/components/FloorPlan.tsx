@@ -7,6 +7,8 @@ import { useModuleText } from "@/i18n/useModuleText";
 import { useDesignStore, type WallType, type WallSide } from "../store";
 import { MODULE_TYPES } from "@/shared/types";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { cellKey } from "../houseWalls";
+import { deriveWalls, drawnWallType } from "../sharedWalls";
 
 const CELL_PX = 140; // pixels per 3m module
 const PADDING = 40;
@@ -60,18 +62,9 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
   const t = useTranslations("design");
   const { typeShort, roomLabel } = useModuleText();
 
-  // Track which walls are interior (between adjacent modules)
-  const interiorWalls = useMemo(() => {
-    const set = new Set<string>();
-    const occupied = new Set(modules.map((m) => `${m.row},${m.col}`));
-    for (const m of modules) {
-      if (occupied.has(`${m.row - 1},${m.col}`)) set.add(`${m.row},${m.col},north`);
-      if (occupied.has(`${m.row + 1},${m.col}`)) set.add(`${m.row},${m.col},south`);
-      if (occupied.has(`${m.row},${m.col - 1}`)) set.add(`${m.row},${m.col},west`);
-      if (occupied.has(`${m.row},${m.col + 1}`)) set.add(`${m.row},${m.col},east`);
-    }
-    return set;
-  }, [modules]);
+  // 5.36: one wall per joint (sharedWalls.ts): a shared wall is drawn once, by its owner,
+  // with the resolved type (door > window > high window > solid > open), as built.
+  const walls = useMemo(() => deriveWalls(modules), [modules]);
 
   const handleWallClick = useCallback(
     (row: number, col: number, side: WallSide, currentType: WallType, isInterior: boolean, e: React.MouseEvent) => {
@@ -162,7 +155,17 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
               selectedModule?.row === mod.row && selectedModule?.col === mod.col;
             const abbrev = typeShort(mod.moduleType);
 
-            const wc = mod.wallConfigs;
+            const w = walls.get(cellKey(mod.row, mod.col))!;
+            // the wall as built on each side (shared: resolved type; open joint: "shared")
+            const wc = { north: w.north.type, south: w.south.type, west: w.west.type, east: w.east.type } as Record<WallSide, WallType>;
+            // what this module draws ("none" = the neighbour draws the one shared wall)
+            const drawn = (s: WallSide) => drawnWallType(w[s], s);
+            // a shared wall / open joint is edited on both modules (A2); a room builds its side towards a terrace
+            const interior = (s: WallSide) => w[s].role !== "exterior";
+            const editable = (s: WallSide) => w[s].role !== "exterior" || w[s].draws;
+            // exterior walls keep their own type ("none" = faint); a joint shows once, as built
+            const shows = (s: WallSide) => (w[s].role === "exterior" ? w[s].draws : drawn(s) !== "none");
+            const stroke = (s: WallSide) => (w[s].role === "exterior" ? w[s].type : drawn(s));
 
             // Wall rendering helper: returns stroke props based on wall type
             const wallStroke = (wt: WallType) => ({
@@ -210,25 +213,25 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
                 {showWalls && (
                   <>
                     {/* North (top) */}
-                    <line
+                    {shows("north") && (<line
                       x1={x} y1={y} x2={x + CELL_PX} y2={y}
-                      {...wallStroke(wc.north)}
-                    />
+                      {...wallStroke(stroke("north"))}
+                    />)}
                     {/* South (bottom) */}
-                    <line
+                    {shows("south") && (<line
                       x1={x} y1={y + CELL_PX} x2={x + CELL_PX} y2={y + CELL_PX}
-                      {...wallStroke(wc.south)}
-                    />
+                      {...wallStroke(stroke("south"))}
+                    />)}
                     {/* West (left) */}
-                    <line
+                    {shows("west") && (<line
                       x1={x} y1={y} x2={x} y2={y + CELL_PX}
-                      {...wallStroke(wc.west)}
-                    />
+                      {...wallStroke(stroke("west"))}
+                    />)}
                     {/* East (right) */}
-                    <line
+                    {shows("east") && (<line
                       x1={x + CELL_PX} y1={y} x2={x + CELL_PX} y2={y + CELL_PX}
-                      {...wallStroke(wc.east)}
-                    />
+                      {...wallStroke(stroke("east"))}
+                    />)}
                   </>
                 )}
 
@@ -236,45 +239,45 @@ export default function FloorPlan({ layers }: FloorPlanProps) {
                 {isSelected && (
                   <>
                     {/* North hit zone */}
-                    <rect
+                    {editable("north") && (<rect
                       x={x} y={y - WALL_HIT_ZONE / 2}
                       width={CELL_PX} height={WALL_HIT_ZONE}
                       fill="transparent"
                       className="cursor-pointer"
-                      onClick={(e) => handleWallClick(mod.row, mod.col, "north", wc.north, interiorWalls.has(`${mod.row},${mod.col},north`), e)}
+                      onClick={(e) => handleWallClick(mod.row, mod.col, "north", wc.north, interior("north"), e)}
                     >
                       <title>{t("wallTitle", { side: t("side_north"), type: t(`wall_${wc.north}`) })}</title>
-                    </rect>
+                    </rect>)}
                     {/* South hit zone */}
-                    <rect
+                    {editable("south") && (<rect
                       x={x} y={y + CELL_PX - WALL_HIT_ZONE / 2}
                       width={CELL_PX} height={WALL_HIT_ZONE}
                       fill="transparent"
                       className="cursor-pointer"
-                      onClick={(e) => handleWallClick(mod.row, mod.col, "south", wc.south, interiorWalls.has(`${mod.row},${mod.col},south`), e)}
+                      onClick={(e) => handleWallClick(mod.row, mod.col, "south", wc.south, interior("south"), e)}
                     >
                       <title>{t("wallTitle", { side: t("side_south"), type: t(`wall_${wc.south}`) })}</title>
-                    </rect>
+                    </rect>)}
                     {/* West hit zone */}
-                    <rect
+                    {editable("west") && (<rect
                       x={x - WALL_HIT_ZONE / 2} y={y}
                       width={WALL_HIT_ZONE} height={CELL_PX}
                       fill="transparent"
                       className="cursor-pointer"
-                      onClick={(e) => handleWallClick(mod.row, mod.col, "west", wc.west, interiorWalls.has(`${mod.row},${mod.col},west`), e)}
+                      onClick={(e) => handleWallClick(mod.row, mod.col, "west", wc.west, interior("west"), e)}
                     >
                       <title>{t("wallTitle", { side: t("side_west"), type: t(`wall_${wc.west}`) })}</title>
-                    </rect>
+                    </rect>)}
                     {/* East hit zone */}
-                    <rect
+                    {editable("east") && (<rect
                       x={x + CELL_PX - WALL_HIT_ZONE / 2} y={y}
                       width={WALL_HIT_ZONE} height={CELL_PX}
                       fill="transparent"
                       className="cursor-pointer"
-                      onClick={(e) => handleWallClick(mod.row, mod.col, "east", wc.east, interiorWalls.has(`${mod.row},${mod.col},east`), e)}
+                      onClick={(e) => handleWallClick(mod.row, mod.col, "east", wc.east, interior("east"), e)}
                     >
                       <title>{t("wallTitle", { side: t("side_east"), type: t(`wall_${wc.east}`) })}</title>
-                    </rect>
+                    </rect>)}
 
                     {/* Wall type indicators (small labels on each edge) */}
                     {HAS_LETTER[wc.north] && (

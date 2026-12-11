@@ -11,8 +11,9 @@ import type { ModuleConfig } from "../../store";
 import { uiLocale } from "../../rules/uiText";
 import type { LocalText } from "../../rules/types";
 import {
-  DIMENSION_ROWS, DRAFT_NOTE, HEIGHT_ROW_TEXT, HEIGHT_STACK_TEXT, HEIGHT_VARIANTS, STANDARD_ROWS, STRUCTURE_ROWS, heightValue,
+  DIMENSION_ROWS, DRAFT_NOTE, HEIGHT_ROW_TEXT, HEIGHT_STACK_TEXT, HEIGHT_VARIANTS, STANDARD_ROWS, STRUCTURE_ROWS, fmtM, heightValue, mm,
 } from "../../specs/moduleSpec";
+import { gridPitchM, rowLength, wallMForTier } from "../../sharedWalls";
 import { TIERS, tierBuildUp, totalMm, type Layer, type TierId } from "../../specs/tierBuildUps";
 
 const UI = {
@@ -34,6 +35,7 @@ const UI = {
   film: { ro: "folie", en: "film", nl: "folie" },
   tbd: { ro: "de stabilit", en: "to set", nl: "te bepalen" },
   estimate: { ro: "estimare", en: "estimate", nl: "schatting" },
+  pitch: { ro: "Pas între module, perete {cm} cm", en: "Module pitch, {cm} cm wall", nl: "Moduleraster, wand {cm} cm" },
 } satisfies Record<string, LocalText>;
 
 type Lang = keyof LocalText;
@@ -92,6 +94,21 @@ interface Props {
   tier?: TierId;
   onTierChange?: (t: TierId) => void;
   compact?: boolean;
+}
+
+/**
+ * 5.36: the shared-wall pitch of the selected tier (25 cm → 2 750 mm, 30 cm →
+ * 2 700 mm; one module stays 3.00 m). Information only: the app geometry
+ * stays on 25 cm until a project stores its tier (TODO in sharedWalls.ts).
+ */
+function TierPitchRow({ tier, lang }: { tier: TierId; lang: Lang }) {
+  const wallM = wallMForTier(tier);
+  const value = `${mm(gridPitchM(wallM))} mm · 2 = ${fmtM(rowLength(2, wallM), lang)} m · 3 = ${fmtM(rowLength(3, wallM), lang)} m`;
+  return (
+    <div data-testid="tier-pitch">
+      <Row label={UI.pitch[lang].replace("{cm}", String(Math.round(wallM * 100)))} value={value} />
+    </div>
+  );
 }
 
 export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: tierProp, onTierChange, compact }: Props) {
@@ -153,6 +170,7 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
               ))}
             </div>
             <div className="text-[10px] text-gray-500">{tier.use[lang]}</div>
+            <TierPitchRow tier={tierId} lang={lang} />
             {tier.status === "after-mvp" && (
               <div className="text-[10px] font-semibold text-brand-amber-700" data-testid="tier-after-mvp">{UI.afterMvp[lang]}</div>
             )}

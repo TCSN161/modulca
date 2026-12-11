@@ -5,6 +5,7 @@
  * cooking habits, WFH needs, etc.), calculates recommended room sizes
  * in m² and maps them to ModulCA module counts.
  */
+import { estimatedBuiltAreaM2 } from "@/features/design/sharedWalls";
 
 /** Room types tracked in the quiz system */
 export const ROOM_IDS = [
@@ -167,11 +168,11 @@ export function estimateModuleCount(rooms: RoomRecommendation[]): {
   usableArea: number;
 } {
   const totalUsable = rooms.reduce((sum, r) => sum + r.recommendedArea, 0);
-  // Each module is 9m² gross, ~7m² usable → ~78% efficiency
+  // One module is 9 m² gross (neighbours share a wall: 2 → 17.25), ~7 m² usable
   const modules = Math.ceil(totalUsable / 7);
   return {
     modules,
-    totalArea: modules * 9,
+    totalArea: estimatedBuiltAreaM2(modules),
     usableArea: totalUsable,
   };
 }
