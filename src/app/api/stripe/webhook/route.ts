@@ -11,6 +11,7 @@ import { decideSubscriptionUpdate, resolveCheckoutTier, tierForPriceId, toDbSubs
 import { syncPlanLimits } from "@/features/plan-limits/server";
 import { markReferralPaid, markReferralRefunded } from "@/features/referral/server";
 import { markOrderPaid, markOrderRefunded, PACKAGE_KIND } from "@/features/permit-package/sales/orders";
+import { invoicePaidOrder, stornoRefund } from "@/features/invoicing/hooks";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +101,14 @@ export async function POST(req: NextRequest) {
         if (supabase && charge.refunded && charge.payment_intent) {
           await markOrderRefunded(supabase, customerIdOf(charge.payment_intent) as string);
         }
+        // 4.10: storno for any refund (full or partial) of an invoiced package. No-op when INVOICING_ENABLED is off.
+        if (supabase && charge.payment_intent && (charge.amount_refunded ?? 0) > 0) {
+          await stornoRefund(supabase, {
+            paymentIntent: customerIdOf(charge.payment_intent) as string,
+            chargeId: charge.id,
+            amountRefundedCents: charge.amount_refunded,
+          }, "stripe-webhook");
+        }
         break;
       }
 
@@ -142,6 +151,10 @@ async function handlePackagePaid(session: Stripe.Checkout.Session) {
   if (!supabase) return;
   const result = await markOrderPaid(supabase, session);
   console.log("[Stripe Webhook] Package order:", { sessionId: session.id, result });
+  // 4.10: invoice once (idempotent with /api/packages/confirm). Never throws; no-op when INVOICING_ENABLED is off.
+  if ((result === "marked" || result === "already-paid") && session.metadata?.orderId) {
+    await invoicePaidOrder(supabase, session.metadata.orderId, "stripe-webhook");
+  }
   if (result === "mismatch") {
     Sentry.captureMessage("P2 package paid but order not matched", {
       level: "warning",

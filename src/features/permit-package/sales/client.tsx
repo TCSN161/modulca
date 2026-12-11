@@ -11,6 +11,7 @@ import type { P2Dossier } from "../dossier/types";
 import type { PackageInputs } from "../types";
 import type { P2Eligibility } from "./eligibility";
 import type { P2Quote } from "./pricing";
+import type { BillingInput } from "@/features/invoicing/types";
 
 export interface QuoteResponse {
   enabled: boolean;
@@ -19,6 +20,8 @@ export interface QuoteResponse {
   eligibility?: P2Eligibility;
   paid?: boolean;
   ordersReady?: boolean;
+  /** 4.10: invoicing on → the page asks billing data before checkout. */
+  invoicing?: boolean;
   projectName?: string;
   modules?: ModuleConfig[];
   dossier?: P2Dossier;
@@ -32,6 +35,8 @@ export interface SaleBody {
   dossier: P2Dossier;
   projectName?: string;
   locale?: string;
+  /** 4.10: sent only when the quote said `invoicing: true`. */
+  billing?: BillingInput;
 }
 
 async function post<T>(path: string, body: unknown): Promise<{ status: number; data: T }> {
@@ -50,8 +55,8 @@ export async function fetchQuote(b: SaleBody): Promise<QuoteResponse> {
   return { ...data, enabled: true };
 }
 
-export async function startCheckout(b: SaleBody): Promise<{ url?: string; code?: string; reasons?: string[] }> {
-  const { data } = await post<{ url?: string; code?: string; reasons?: string[] }>("/api/packages/checkout", b);
+export async function startCheckout(b: SaleBody): Promise<{ url?: string; code?: string; reasons?: string[]; fields?: string[] }> {
+  const { data } = await post<{ url?: string; code?: string; reasons?: string[]; fields?: string[] }>("/api/packages/checkout", b);
   return data;
 }
 
