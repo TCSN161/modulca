@@ -119,6 +119,8 @@ export interface ProductEntry {
   name: string;
   description: string;
   price: number;
+  /** true = indicative price (RO retail range), not a supplier quote */
+  priceIsEstimate?: boolean;
   unit: string;           // "per m²", "per unit", "pack", etc.
   category: "finishing" | "furniture" | "plumbing";
   subcategory: AssetSubcategory;

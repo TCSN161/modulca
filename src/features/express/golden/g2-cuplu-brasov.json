@@ -31,14 +31,10 @@
     "finishLevel": "premium",
     "renders": 3,
     "warnings": [],
-    "minProducts": 0,
+    "minProducts": 12,
     "estimateEur": [
-      90000,
+      100000,
       300000
     ]
-  },
-  "knownGaps": [
-    "PRODUCT_CATALOG has no traditional-romanian products (only scandinavian, warm-contemporary, industrial): 0 products picked. Raise minProducts when the catalog grows.",
-    "Spec §7 expects an estimate > €100k; the 7-module house costs ~€95k with 0 products. Raise estimateEur[0] to 100000 once products exist."
-  ]
+  }
 }
