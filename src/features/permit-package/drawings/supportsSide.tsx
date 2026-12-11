@@ -5,7 +5,7 @@
  * P2 "pads" variant is drawn as an adjustable pedestal on a DPC / EPDM pad,
  * not as a concrete block (no hatch).
  */
-import { paper, type BuildUp } from "./geometry";
+import { paper, spanM, supportLine, type BuildUp } from "./geometry";
 import type { SheetProps } from "./planSheets";
 import { Hatch, LW } from "./svgKit";
 
@@ -23,14 +23,13 @@ export function Pedestal({ cx, yG, yTop, denom }: { cx: number; yG: number; yTop
   );
 }
 
-/** Supports under a run of `n` modules, seen from the side. */
+/** Supports under a run of `n` modules, seen from the side (5.33e: on the 2.75 m pitch, one line under each shared wall). */
 export function SupportsSide({ x, yG, n, bu, denom, f }: { x: number; yG: number; n: number; bu: BuildUp; denom: number; f: SheetProps["project"]["foundation"] }) {
   const p = (m: number) => paper(m, denom);
   if (f === "concrete") {
-    return <g><rect x={x - p(0.1)} y={yG - p(bu.groundGap)} width={p(n * 3 + 0.2)} height={p(bu.groundGap) + p(0.15)} fill="#fff" stroke="#000" strokeWidth={LW.mid} /><Hatch x={x - p(0.1)} y={yG - p(bu.groundGap)} w={p(n * 3 + 0.2)} h={p(bu.groundGap) + p(0.15)} step={1.2} /></g>;
+    return <g><rect x={x - p(0.1)} y={yG - p(bu.groundGap)} width={p(spanM(n) + 0.2)} height={p(bu.groundGap) + p(0.15)} fill="#fff" stroke="#000" strokeWidth={LW.mid} /><Hatch x={x - p(0.1)} y={yG - p(bu.groundGap)} w={p(spanM(n) + 0.2)} h={p(bu.groundGap) + p(0.15)} step={1.2} /></g>;
   }
-  const xs: number[] = [];
-  for (let i = 0; i < n; i++) for (const d of [0.2, 1.5, 2.8]) xs.push(i * 3 + d);
+  const xs = supportLine(n);
   return (
     <g>
       {xs.map((sx, i) => f === "pads" ? (

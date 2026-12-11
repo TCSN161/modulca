@@ -10,7 +10,7 @@
  */
 import type { WallSide } from "@/features/design/store";
 import { roNum } from "../conformity";
-import { buildUp, downpipeCount, entranceSteps, facadeWidth, openings, paper, SIDE_RO, type Opening } from "./geometry";
+import { buildUp, downpipeCount, entranceSteps, facadeWidth, openings, paper, runCount, SIDE_RO, supportLine, type Opening } from "./geometry";
 import { ROOF_FALL_PCT, ROOF_FORM_RO } from "./layers";
 import { AREA, type SheetProps } from "./planSheets";
 import { Boards, Caption, DimH, DimV, FS, Ground, Level, LW } from "./svgKit";
@@ -92,12 +92,12 @@ function Elevation({ modules, project, denom, side, cx, yG }: SheetProps & { sid
   return (
     <g>
       {!bu.sunk && <Ground x1={x0 - 10} x2={x0 + W + 10} y={yG} />}
-      {!bu.sunk && <SupportsSide x={x0} yG={yG} n={Math.round(Wm / 3)} bu={bu} denom={denom} f={project.foundation} />}
+      {!bu.sunk && <SupportsSide x={x0} yG={yG} n={runCount(Wm)} bu={bu} denom={denom} f={project.foundation} />}
       <polygon points={`${x0},${yBodyBot} ${x0 + W},${yBodyBot} ${x0 + W},${yR} ${x0},${yL}`} fill="#fff" stroke="#000" strokeWidth={LW.cut} />
       <Boards x={x0} y={Math.max(yL, yR) + fascia} w={W} h={yBodyBot - Math.max(yL, yR) - fascia} step={p(0.12)} />
       {bu.sunk && (
         <SunkBaseSide x0={x0} W={W} yG={yG} denom={denom} cut={false}
-          supportsX={Array.from({ length: Math.round(Wm / 3) }, (_, i) => [0.2, 1.5, 2.8].map((d) => x0 + p(i * 3 + d))).flat()}
+          supportsX={supportLine(runCount(Wm)).map((d) => x0 + p(d))}
           doors={ops.filter((o) => o.kind === "door").map((o) => ({ x: x0 + p(o.x), w: p(o.width) }))} />
       )}
       <polygon points={`${x0 - 0.3},${yL} ${x0 + W + 0.3},${yR} ${x0 + W + 0.3},${yR + fascia} ${x0 - 0.3},${yL + fascia}`} fill="#6B6B6B" stroke="#000" strokeWidth={LW.mid} />

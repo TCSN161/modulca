@@ -74,6 +74,23 @@ export function wallBandsFit(total = MODULE_WALL_M): Band[] {
   return WALL_BANDS.map((b) => ({ ...b, m: b.m * k }));
 }
 
+/**
+ * 5.33e (Costin, 11 Dec, decision doc §1a): the wall BETWEEN two modules is
+ * one wall, symmetric about the grid axis: panel + finish 7.5 cm | frame
+ * 10 cm on the axis | panel + finish 7.5 cm = 25 cm, no cladding. Each face
+ * = the T3 interior face (board + service battens + OSB, no vapour membrane
+ * between two warm rooms) stretched to 7.5 cm. Orientative, for the engineer.
+ */
+export const SHARED_FACE_M = 0.075;
+export const SHARED_WALL_BANDS: Band[] = (() => {
+  // Room face → frame: board, service battens, OSB (T3 inside layers, membranes dropped).
+  const inner = bands(PACKAGE_TIER.wall.slice(0, FRAME_AT).filter((l) => l.kind !== "membrane"));
+  const k = SHARED_FACE_M / inner.reduce((s, b) => s + b.m, 0);
+  const face: Band[] = inner.map((b) => ({ ...b, m: b.m * k, zone: "interior" }));
+  const frame = bands([PACKAGE_TIER.wall[FRAME_AT]])[0];
+  return [...face, { ...frame, m: MODULE_WALL_M - 2 * SHARED_FACE_M, zone: "cadru" }, ...[...face].reverse()];
+})();
+
 /** Roof bands scaled to the 0,20 m roof of the height stack (moduleHeight.ts). */
 export function roofBandsFit(total = FLAT_ROOF_M): Band[] {
   const sum = ROOF_BANDS.reduce((s, b) => s + b.m, 0);

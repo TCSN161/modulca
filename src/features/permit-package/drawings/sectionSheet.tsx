@@ -12,8 +12,9 @@ import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
 import { roNum } from "../conformity";
 import { MODULE_EXT_M } from "../projectData";
-import { buildUp, entranceSteps, gridBox, paper, sectionCut, WALL_M, type BuildUp } from "./geometry";
-import { bandLinesRo, FLOOR_BANDS, INSULATION_LINE_RO, ROOF_FALL_PCT, roofBandsFit, wallBandsFit } from "./layers";
+import { buildUp, entranceSteps, gridBox, paper, PITCH_M, sectionCut, spanM, supportLine, WALL_M, type BuildUp } from "./geometry";
+import { bandLinesRo, FLOOR_BANDS, INSULATION_LINE_RO, ROOF_FALL_PCT, roofBandsFit, SHARED_WALL_BANDS, wallBandsFit } from "./layers";
+import { planSides } from "./sharedPlan";
 import { LayeredRect, SlopedBands } from "./layerKit";
 import { moduleOpenings } from "./planFloor";
 import type { SheetProps } from "./planSheets";
@@ -56,7 +57,7 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
   const cut = sectionCut(modules);
   const colMods = modules.filter((m) => m.col - b.minCol === cut.col).sort((a, c) => c.row - a.row); // south first
   const n = b.maxRow - b.minRow + 1;
-  const L = n * MODULE_EXT_M;
+  const L = spanM(n); // 5.33e: n × 2.75 + 0.25
   const W = p(L);
   const x0 = AREA.cx - 40 - W / 2;
   const yG = AREA.cy + p(bu.total) / 2 + (bu.sunk ? -10 : 4);
@@ -64,7 +65,7 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
   const yFloorTop = yFloorBot - p(bu.floor);
   const yCeil = yFloorTop - p(bu.clear);
   const t = p(WALL_M);
-  const cutLocal = cut.x - cut.col * MODULE_EXT_M;
+  const cutLocal = cut.x - cut.col * PITCH_M;
   const hs = heightSpec(project.heightVariant);
   const head = { door: hs.doorM, window: hs.windowTopM };
   const south = colMods.find((m) => m.row === b.maxRow);
@@ -89,7 +90,16 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
   }).join(" ");
   const below = bu.sunk ? p(-SUNK_LEVELS.dishBottom) + 2 : project.foundation === "screw-piles" ? p(1.2) : 2;
   const capGap = bu.sunk ? { dir: 3, cap: 10 } : { dir: 5, cap: 14 };
-  const supportsX = Array.from({ length: n }, (_, i) => [0.2, 1.5, 2.8].map((d) => x0 + p(i * 3 + d))).flat();
+  const supportsX = supportLine(n).map((d) => x0 + p(d));
+  // 5.33e: shared walls between the rows of the cut column, drawn once (owner's openings), symmetric bands.
+  const sides = planSides(modules);
+  const sharedCuts = colMods.flatMap((m) => {
+    const ps = sides.get(`${m.row},${m.col}`)!;
+    return (["north", "south"] as const).filter((s) => ps.shared.includes(s)).map((s) => {
+      const fromNorth = (m.row - b.minRow) * PITCH_M + (s === "north" ? 0 : MODULE_EXT_M - WALL_M);
+      return { x: x0 + W - p(fromNorth) - t, ...wallSolid(m, s, s === "south" ? cutLocal : MODULE_EXT_M - cutLocal, bu, head) };
+    });
+  });
   const lx = Math.min(300, x0 + W + 38);
   return (
     <g>
@@ -114,6 +124,9 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       {nw.parts.map(([a, c], i) => (
         <LayeredRect key={`n${i}`} x={x0 + W - t} y={yFloorTop - p(c)} w={t} h={p(c - a)} bands={walls} outside="right" />
       ))}
+      {sharedCuts.flatMap((c, k) => c.parts.map(([a, z], i) => (
+        <LayeredRect key={`c${k}-${i}`} x={c.x} y={yFloorTop - p(z)} w={t} h={p(z - a)} bands={SHARED_WALL_BANDS} outside="left" />
+      )))}
       {doorSouth && (
         <g>
           <rect x={x0 + p(0.12)} y={yFloorTop - p(head.door)} width={p(0.06)} height={p(head.door)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />

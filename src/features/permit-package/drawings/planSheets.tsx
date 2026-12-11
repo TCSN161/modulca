@@ -6,7 +6,7 @@ import type { ModuleConfig } from "@/features/design/store";
 import { roNum } from "../conformity";
 import { MODULE_EXT_M } from "../projectData";
 import type { PackageLevel, ProjectData } from "../types";
-import { buildUp, downpipeCount, gridBox, paper, supports } from "./geometry";
+import { buildUp, downpipeCount, footprintM, gridBox, moduleXY, paper, supports } from "./geometry";
 import { SUNK_PLAN } from "../sunkBase";
 import { bandLinesRo, INSULATION_RO, ROOF_FALL_PCT, ROOF_FORM_RO, roofBandsFit } from "./layers";
 import { FloorPlanSheet } from "./planFloor";
@@ -18,8 +18,9 @@ export { AREA };
 
 function footprint(modules: ModuleConfig[], denom: number) {
   const b = gridBox(modules);
-  const W = paper((b.maxCol - b.minCol + 1) * MODULE_EXT_M, denom);
-  const H = paper((b.maxRow - b.minRow + 1) * MODULE_EXT_M, denom);
+  const f = footprintM(modules); // 5.33e: n × 2.75 + 0.25 (one shared wall between modules)
+  const W = paper(f.w, denom);
+  const H = paper(f.d, denom);
   return { b, W, H, ox: AREA.cx - W / 2, oy: AREA.cy - H / 2 };
 }
 
@@ -116,10 +117,13 @@ export function FoundationSheet({ modules, project, denom, level }: SheetProps) 
           <Hatch x={ox - paper(0.1, denom)} y={oy - paper(0.1, denom)} w={W + paper(0.2, denom)} h={H + paper(0.2, denom)} step={2} />
         </g>
       )}
-      {modules.map((m) => (
-        <rect key={`${m.row},${m.col}`} x={ox + paper((m.col - b.minCol) * 3, denom)} y={oy + paper((m.row - b.minRow) * 3, denom)}
-          width={paper(3, denom)} height={paper(3, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} strokeDasharray="2 1" />
-      ))}
+      {modules.map((m) => {
+        const o = moduleXY(m, b);
+        return (
+          <rect key={`${m.row},${m.col}`} x={ox + paper(o.x, denom)} y={oy + paper(o.y, denom)}
+            width={paper(MODULE_EXT_M, denom)} height={paper(MODULE_EXT_M, denom)} fill="none" stroke="#000" strokeWidth={LW.mid} strokeDasharray="2 1" />
+        );
+      })}
       {sup.map((s, i) => {
         const x = ox + paper(s.x, denom), y = oy + paper(s.y, denom);
         return project.foundation === "pads" ? (

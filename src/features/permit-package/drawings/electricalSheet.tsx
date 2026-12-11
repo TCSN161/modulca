@@ -10,7 +10,8 @@ import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { MODULE_EXT_M } from "../projectData";
 import { roNum } from "../conformity";
 import { ELEC, electricalLayout, electricalQuantities, type ElecPoint } from "../electrical";
-import { gridBox, paper, WALL_M } from "./geometry";
+import { footprintM, gridBox, moduleXY, paper, WALL_M } from "./geometry";
+import { planSides } from "./sharedPlan";
 import { moduleOpenings } from "./planFloor";
 import { Caption, FS, LW } from "./svgKit";
 
@@ -155,17 +156,21 @@ function PlacementPlan({ modules, ox, oy, denom, points }: { modules: ModuleConf
   const p = (m: number) => paper(m, denom);
   const b = gridBox(modules);
   const at = new Set(modules.map((m) => `${m.row},${m.col}`));
+  const sides = planSides(modules);
   const t = p(WALL_M), P = p(MODULE_EXT_M);
   const panel = points.find((q) => q.kind === "panel");
   const X = (q: ElecPoint) => ox + p(q.x), Y = (q: ElecPoint) => oy + p(q.y);
   return (
     <g>
       {modules.map((m) => {
-        const mx = ox + p((m.col - b.minCol) * MODULE_EXT_M), my = oy + p((m.row - b.minRow) * MODULE_EXT_M);
+        const o = moduleXY(m, b);
+        const mx = ox + p(o.x), my = oy + p(o.y);
         const ext = (s: WallSide) => !at.has(`${m.row + STEP[s][0]},${m.col + STEP[s][1]}`);
+        // 5.33e: a shared wall once, on its owner (sharedPlan.ts).
+        const own = sides.get(`${m.row},${m.col}`)!.shared;
         return (
           <g key={`${m.row},${m.col}`}>
-            {SIDES.filter(ext).map((s) => {
+            {SIDES.filter((s) => ext(s) || own.includes(s)).map((s) => {
               const r = s === "north" ? [mx, my, P, t] : s === "south" ? [mx, my + P - t, P, t] : s === "west" ? [mx, my, t, P] : [mx + P - t, my, t, P];
               return <rect key={s} x={r[0]} y={r[1]} width={r[2]} height={r[3]} fill="#DDD" stroke="#000" strokeWidth={LW.mid} />;
             })}
@@ -205,8 +210,8 @@ function PlacementPlan({ modules, ox, oy, denom, points }: { modules: ModuleConf
 export function ElectricalSheet({ modules, denom, feederM }: { modules: ModuleConfig[]; denom: number; feederM: number }) {
   const { points } = electricalLayout(modules);
   const q = electricalQuantities(modules, feederM);
-  const b = gridBox(modules);
-  const W = paper((b.maxCol - b.minCol + 1) * MODULE_EXT_M, denom), H = paper((b.maxRow - b.minRow + 1) * MODULE_EXT_M, denom);
+  const f = footprintM(modules);
+  const W = paper(f.w, denom), H = paper(f.d, denom);
   const ox = 315 - W / 2, oy = 100 - H / 2;
   const notes = [
     "Note",

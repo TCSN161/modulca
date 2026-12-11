@@ -12,7 +12,7 @@
  */
 import type { Facing } from "@/features/design/layouts";
 import { SUNK_PLAN } from "./sunkBase";
-import { MODULE_EXT_M } from "./projectData";
+import { rowLength } from "@/features/design/sharedWalls";
 import { buildUp } from "./drawings/geometry";
 import type { PackageInputs } from "./types";
 
@@ -291,8 +291,9 @@ export function siteChecks(l: SiteLayout): SiteChecks {
 /** Layout of a package: annex footprint from the project grid (bounding box of the modules). */
 export function siteLayoutFor(inp: Pick<PackageInputs, "project" | "sitePlan">): SiteLayout {
   const p = inp.project;
-  const w = p.gridCols * MODULE_EXT_M;
-  return resolveSiteLayout(inp.sitePlan, { widthM: w, depthM: p.gridRows * MODULE_EXT_M, sunk: buildUp(p).sunk, downpipes: w > 6 ? 2 : 1 });
+  // 5.33e: n × 2.75 + 0.25 (one shared wall between modules); one module 3.00.
+  const w = rowLength(p.gridCols);
+  return resolveSiteLayout(inp.sitePlan, { widthM: w, depthM: rowLength(p.gridRows), sunk: buildUp(p).sunk, downpipes: w > 6 ? 2 : 1 });
 }
 
 /** Measured checks, or null when the client has not placed the plot and the annex yet. */

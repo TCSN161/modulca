@@ -45,10 +45,12 @@ describe("geometry", () => {
     // 5.30: the 24 × 50 m sample plot fits A3 at 1:500 (1:200 would need 120 × 250 mm).
     expect(drawingSheets(SAMPLE_P2, SAMPLE_MODULES)[0].info.scale).toBe("1:500");
   });
-  it("9 supports per module, shared lines reused; none for the concrete raft", () => {
+  it("9 supports per module; ONE line under a shared wall, on its axis (5.33e); none for the concrete raft", () => {
     expect(supports(SAMPLE_MODULES, "pads")).toHaveLength(9);
     const two = [SAMPLE_MODULES[0], { ...SAMPLE_MODULES[0], col: 1 } as ModuleConfig];
-    expect(supports(two, "screw-piles")).toHaveLength(18);
+    const s = supports(two, "screw-piles");
+    expect(s).toHaveLength(15);
+    expect([...new Set(s.map((q) => q.x))]).toEqual([0.2, 1.5, 2.875, 4.25, 5.55]);
     expect(supports(two, "concrete")).toHaveLength(0);
   });
   it("door on the south façade (5.27 A8: near the west corner), window east, nothing north", () => {

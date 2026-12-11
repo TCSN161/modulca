@@ -91,3 +91,11 @@ Decisions taken here (to confirm with Costin):
 Next: (e) P2–P4 drawings on the pitch (plan, sections, façades, axonometry, site plan, supports: ~65 uses of `MODULE_EXT_M` / grid size in `permit-package/`) · Technical-tab drawings · the old walkthrough page · land map footprint and the `N × 9` labels (land, wizard, plan limits, presentation) · `FloorPlan.tsx` editor showing a shared wall as one line · 30 cm tier (pitch 2.85).
 
 **Regression rule**: a single module must give the same geometry, the same drawings and the same numbers as before (tests pin 3.00 m, 9 m², 6.25 m², the viewer boxes and the frame member count).
+
+## 6. Status (5.33e, permit drawings)
+
+Done (e): P2–P4 drawings on the 2.75 m pitch (`permit-package/drawings/`): plan A-01 (exterior walls as before and continuous across modules; a shared wall drawn once by its owner, symmetric 7.5 | 10 | 7.5 bands `SHARED_WALL_BANDS`, no cladding; interior door / window from the owner's data, no exterior casing; open joint = dashed axis; 10 × 10 posts at the ends of shared walls; axes at the outer faces and the shared-wall axes; chains 25 | 250 | 25 | 250 | 25 = 575), foundation A-02 (one support line on the shared axis: 15 supports for two modules), section A-03 (shared walls between rows cut once), elevations, roof, axonometry, site plan footprint, electrical plan, `setScale` from n × 2.75 + 0.25. Rule in `drawings/sharedPlan.ts`; helpers `PITCH_M`, `spanM`, `moduleXY`, `footprintM`, `supportLine` in `geometry.ts`. Texts: memoriu dimensions "5,75 × 3,00 m"; materials raft / gutter / perimeter and the sunk dish from the real extent.
+
+Regression: `drawings/singleModuleFingerprint.test.tsx` hashes every sheet, the axonometry and the geometry of 8 single-module packages (P0/P2/P2 sunk/P3/P4 and variants), taken before the change; unchanged.
+
+Still open from (e): elevations of screw piles drawn 1.2 m below ground overlap the caption (pre-existing, single modules too); per-module wall / floor quantities in `materials.ts` still count each module's 4 walls (follow-up with `pricedSides`).

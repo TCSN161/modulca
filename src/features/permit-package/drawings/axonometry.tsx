@@ -8,9 +8,9 @@
  */
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import type { ProjectData } from "../types";
-import { MODULE_EXT_M } from "../projectData";
+import { MODULE_EXT_M as M } from "../projectData";
 import { heightSpec } from "@/features/design/annex/moduleHeight";
-import { buildUp, entranceSteps, gridBox } from "./geometry";
+import { buildUp, entranceSteps, footprintM, gridBox, moduleXY } from "./geometry";
 import { moduleOpenings } from "./planFloor";
 
 export type AxoView = "se" | "nw";
@@ -27,7 +27,7 @@ export function Axonometry({ modules, project, view, x, y, w, h }: {
   modules: ModuleConfig[]; project: ProjectData; view: AxoView; x: number; y: number; w: number; h: number;
 }) {
   const b = gridBox(modules);
-  const Wm = (b.maxCol - b.minCol + 1) * MODULE_EXT_M, Dm = (b.maxRow - b.minRow + 1) * MODULE_EXT_M;
+  const { w: Wm, d: Dm } = footprintM(modules); // 5.33e: 2.75 m pitch, each module keeps its 3.00 m box
   const bu = buildUp(project);
   // 5.28 sunk: the walls are seen from the natural ground up; the gravel dish is drawn around.
   const gap = bu.sunk ? 0 : bu.groundGap, top = bu.total, roofT = bu.roof;
@@ -50,16 +50,16 @@ export function Axonometry({ modules, project, view, x, y, w, h }: {
   const at = new Set(modules.map((m) => `${m.row},${m.col}`));
   const visible: WallSide[] = view === "se" ? ["south", "east"] : ["north", "west"];
   const nb: Record<WallSide, [number, number]> = { north: [-1, 0], south: [1, 0], east: [0, 1], west: [0, -1] };
-  const depth = (m: ModuleConfig) => { const [X, Y] = rot([(m.col - b.minCol + 0.5) * 3, (m.row - b.minRow + 0.5) * 3, 0]); return X + Y; };
+  const depth = (m: ModuleConfig) => { const o = moduleXY(m, b); const [X, Y] = rot([o.x + M / 2, o.y + M / 2, 0]); return X + Y; };
   const sorted = [...modules].sort((a, c) => depth(a) - depth(c));
   const steps = entranceSteps(bu);
 
   /** World point on a face: s along the wall from its west / north end, z height above ground. */
   const face = (m: ModuleConfig, side: WallSide) => {
-    const x0 = (m.col - b.minCol) * 3, y0 = (m.row - b.minRow) * 3;
+    const { x: x0, y: y0 } = moduleXY(m, b);
     return (s: number, z: number, out = 0): V3 =>
-      side === "south" ? [x0 + s, y0 + 3 + out, z] : side === "north" ? [x0 + s, y0 - out, z]
-        : side === "east" ? [x0 + 3 + out, y0 + s, z] : [x0 - out, y0 + s, z];
+      side === "south" ? [x0 + s, y0 + M + out, z] : side === "north" ? [x0 + s, y0 - out, z]
+        : side === "east" ? [x0 + M + out, y0 + s, z] : [x0 - out, y0 + s, z];
   };
 
   return (
@@ -69,7 +69,7 @@ export function Axonometry({ modules, project, view, x, y, w, h }: {
       {poly([[0.1, 0.1, 0], [Wm + 0.35, 0.1, 0], [Wm + 0.35, Dm + 0.35, 0], [0.1, Dm + 0.35, 0]], "#000", "none", 0, { fillOpacity: 0.18 })}
       {sorted.map((m) => {
         const sides = visible.filter((s) => !at.has(`${m.row + nb[s][0]},${m.col + nb[s][1]}`));
-        const x0 = (m.col - b.minCol) * 3, y0 = (m.row - b.minRow) * 3;
+        const { x: x0, y: y0 } = moduleXY(m, b);
         return (
           <g key={`${m.row},${m.col}`}>
             {sides.map((side) => {

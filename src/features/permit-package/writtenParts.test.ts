@@ -58,7 +58,8 @@ describe("materialList", () => {
     expect(materialList(SAMPLE_MODULES, withF("concrete").project).some((l) => /Beton C20\/25/.test(l.nameRo))).toBe(true);
     const two = [SAMPLE_MODULES[0], { ...SAMPLE_MODULES[0], col: 1 } as ModuleConfig];
     const p2 = { ...SAMPLE_P2.project, moduleCount: 2, gridCols: 2, builtAreaM2: 18, usableAreaM2: 12.5 };
-    expect(materialList(two, p2).find((l) => l.nameRo.startsWith("Reazem reglabil"))?.quantity).toBe(18);
+    // 5.33e: one line of supports under the shared wall (on its axis): 5 × 3 = 15.
+    expect(materialList(two, p2).find((l) => l.nameRo.startsWith("Reazem reglabil"))?.quantity).toBe(15);
   });
   it("no electrical lines without installation", () => {
     expect(materialList(SAMPLE_MODULES, { ...SAMPLE_P2.project, electrical: false }).some((l) => l.group === "instalatii")).toBe(false);

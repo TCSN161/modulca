@@ -56,8 +56,10 @@ export type Outside = "top" | "bottom" | "left" | "right";
  * A wall (or floor / roof) of `bands` (outside → inside) filling the rectangle
  * x, y, w, h; `outside` says which edge faces out. Thick outline = cut line.
  */
-export function LayeredRect({ x, y, w, h, bands, outside, outline = true }: {
+export function LayeredRect({ x, y, w, h, bands, outside, outline = true, openEnds }: {
   x: number; y: number; w: number; h: number; bands: Band[]; outside: Outside; outline?: boolean;
+  /** 5.33e: no cut line across the start (west / north) or end of the wall, where it runs on into the next module. */
+  openEnds?: { start?: boolean; end?: boolean };
 }) {
   const horizontal = outside === "top" || outside === "bottom"; // layers stacked in y
   const total = bands.reduce((s, b) => s + b.m, 0);
@@ -78,7 +80,20 @@ export function LayeredRect({ x, y, w, h, bands, outside, outline = true }: {
   return (
     <g>
       {rects}
-      {outline && <rect x={x} y={y} width={w} height={h} fill="none" stroke="#000" strokeWidth={LW.cut} />}
+      {outline && !openEnds && <rect x={x} y={y} width={w} height={h} fill="none" stroke="#000" strokeWidth={LW.cut} />}
+      {outline && openEnds && <OpenOutline x={x} y={y} w={w} h={h} horizontal={horizontal} {...openEnds} />}
+    </g>
+  );
+}
+
+/** Wall outline without the cut line at an open end (5.33e). */
+function OpenOutline({ x, y, w, h, horizontal, start, end }: { x: number; y: number; w: number; h: number; horizontal: boolean; start?: boolean; end?: boolean }) {
+  const l = (x1: number, y1: number, x2: number, y2: number, k: string) => <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#000" strokeWidth={LW.cut} />;
+  return (
+    <g>
+      {horizontal
+        ? [l(x, y, x + w, y, "a"), l(x, y + h, x + w, y + h, "b"), !start && l(x, y, x, y + h, "s"), !end && l(x + w, y, x + w, y + h, "e")]
+        : [l(x, y, x, y + h, "a"), l(x + w, y, x + w, y + h, "b"), !start && l(x, y, x + w, y, "s"), !end && l(x, y + h, x + w, y + h, "e")]}
     </g>
   );
 }

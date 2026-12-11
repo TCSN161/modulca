@@ -4,7 +4,7 @@
  * + sill flashing replace the entrance step. Draft quantities.
  */
 import type { MaterialLine } from "./materials";
-import { MODULE_EXT_M } from "./projectData";
+import { rowLength } from "@/features/design/sharedWalls";
 import { SUNK_LEVELS, SUNK_PLAN, digVolumeM3 } from "./sunkBase";
 import type { ProjectData } from "./types";
 
@@ -12,7 +12,7 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 
 /** Base ("fundare") lines; `supports` = number of support points (geometry.supports, pads grid). */
 export function sunkBaseLines(project: Pick<ProjectData, "gridCols" | "gridRows">, supports: number): MaterialLine[] {
-  const w = project.gridCols * MODULE_EXT_M, d = project.gridRows * MODULE_EXT_M;
+  const w = rowLength(project.gridCols), d = rowLength(project.gridRows); // 5.33e: 2.75 m pitch
   const bw = w + 2 * SUNK_PLAN.overhang, bd = d + 2 * SUNK_PLAN.overhang;
   const area = bw * bd;
   const depth = -SUNK_LEVELS.dishBottom;
