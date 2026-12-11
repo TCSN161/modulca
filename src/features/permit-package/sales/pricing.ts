@@ -1,5 +1,6 @@
 /**
  * 5.24 — P2 price by annex group (pure; the numbers live in config.ts).
+ * 5.35: the same rules for P3 (quotePackage), with the P2 upgrade credit.
  *
  * Groups (Costin, 7–8 Dec 2026):
  *  A open / simple: foișor, terasă, pergolă, magazie;
@@ -10,7 +11,7 @@
 import {
   effectiveTierOf, hasLiveSubscription, isCompAccount, normalizeAccountTier, TIER_RANK, type BillingProfile,
 } from "@/app/api/stripe/billing";
-import { CURRENCY, LAUNCH_BUYERS, p2Prices, PREMIUM_DISCOUNT, type AnnexGroup } from "./config";
+import { CURRENCY, LAUNCH_BUYERS, p2Prices, p3Prices, PREMIUM_DISCOUNT, STRIPE_MIN_CENTS, type AnnexGroup } from "./config";
 
 export type { AnnexGroup };
 
@@ -65,38 +66,74 @@ export function isPremiumSubscriber(profile: BillingProfile | null, now: Date = 
   return TIER_RANK[effectiveTierOf(profile, now)] >= TIER_RANK.premium;
 }
 
-export interface P2Quote {
-  level: "P2";
+export type SoldLevel = "P2" | "P3";
+
+export interface PackageQuote {
+  level: SoldLevel;
   group: AnnexGroup;
   currency: string;
   /** Complet price of the group, cents. */
   fullCents: number;
-  /** Launch price applied (fewer than LAUNCH_BUYERS paid P2 orders). */
+  /** Launch price applied (fewer than LAUNCH_BUYERS paid orders of this level, same Stripe mode). */
   launch: boolean;
   /** Launch places left (0 when over). */
   launchLeft: number;
   premiumDiscount: boolean;
+  /**
+   * 5.35 — upgrade credit (P3 only): the amount paid for this project's P2,
+   * counted once toward P3 (4.08 §9 Q3: full amount, once per order). Absent for P2.
+   */
+  creditCents?: number;
   /** What the buyer pays, cents. */
   amountCents: number;
 }
 
-export function quoteP2(
-  o: { group: AnnexGroup; paidOrders: number; premium: boolean },
-  env: Record<string, string | undefined> = process.env,
-): P2Quote {
-  const price = p2Prices(env)[o.group];
+/** @deprecated name kept for P2 callers; same shape as PackageQuote. */
+export type P2Quote = PackageQuote;
+
+export interface QuoteInput {
+  group: AnnexGroup;
+  /** Paid orders of THIS level in the current Stripe mode (launch places). */
+  paidOrders: number;
+  premium: boolean;
+  /** P3 only: amount_cents of this project's paid P2 order (upgrade credit). */
+  creditCents?: number;
+}
+
+/**
+ * The price of a package: launch price while fewer than LAUNCH_BUYERS orders
+ * of the level are paid, then Complet; Premium −30 % on the price that
+ * applies; then (P3) the P2 amount already paid is deducted. A remainder below
+ * Stripe's minimum (€0.50) is waived: the upgrade is free (amountCents = 0).
+ */
+export function quotePackage(level: SoldLevel, o: QuoteInput, env: Record<string, string | undefined> = process.env): PackageQuote {
+  const price = (level === "P3" ? p3Prices(env) : p2Prices(env))[o.group];
   const paid = Math.max(0, Math.floor(o.paidOrders));
   const launch = paid < LAUNCH_BUYERS;
   const base = (launch ? price.launch : price.full) * 100;
-  const amountCents = o.premium ? Math.round(base * (1 - PREMIUM_DISCOUNT)) : base;
+  const discounted = o.premium ? Math.round(base * (1 - PREMIUM_DISCOUNT)) : base;
+  const credit = level === "P3" ? Math.min(discounted, Math.max(0, Math.floor(o.creditCents ?? 0))) : 0;
+  const rest = discounted - credit;
   return {
-    level: "P2",
+    level,
     group: o.group,
     currency: CURRENCY,
     fullCents: price.full * 100,
     launch,
     launchLeft: Math.max(0, LAUNCH_BUYERS - paid),
     premiumDiscount: o.premium,
-    amountCents,
+    ...(level === "P3" ? { creditCents: credit } : {}),
+    amountCents: credit > 0 && rest < STRIPE_MIN_CENTS ? 0 : rest,
   };
+}
+
+export function quoteP2(
+  o: { group: AnnexGroup; paidOrders: number; premium: boolean },
+  env: Record<string, string | undefined> = process.env,
+): PackageQuote {
+  return quotePackage("P2", o, env);
+}
+
+export function quoteP3(o: QuoteInput, env: Record<string, string | undefined> = process.env): PackageQuote {
+  return quotePackage("P3", o, env);
 }

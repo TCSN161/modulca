@@ -15,10 +15,11 @@ import { getSupabaseServer } from "@/shared/lib/supabase-server";
 import type { BillingProfile } from "@/app/api/stripe/billing";
 import type { ModuleConfig } from "@/features/design/store";
 import { normalizeDossier, type P2Dossier } from "../dossier/types";
-import { isPackageSalesEnabled, isStripeKeyAllowed } from "./config";
-import { annexGroup, isPremiumSubscriber, quoteP2, type P2Quote } from "./pricing";
+import { isP3SalesEnabled, isPackageSalesEnabled, isStripeKeyAllowed } from "./config";
+import { annexGroup, isPremiumSubscriber, quotePackage, type PackageQuote, type SoldLevel } from "./pricing";
 import { p2Eligibility, type P2Eligibility } from "./eligibility";
-import { countPaidOrders, findPaidOrder, isMissingTable, type PackageOrder } from "./orders";
+import { packageLevel, p3SaleEligibility, type P3SaleEligibility } from "./eligibilityP3";
+import { countPaidOrders, findPaidOrder, isCreditUsed, isMissingTable, type PackageOrder } from "./orders";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Sb = any;
@@ -119,22 +120,53 @@ export async function loadSaleContext(
 
 
 export interface SaleState {
-  quote: P2Quote;
-  eligibility: P2Eligibility;
+  /** 5.35: the level sold to this project (always P2 while PACKAGE_SALES_P3_ENABLED is off). */
+  level: SoldLevel;
+  quote: PackageQuote;
+  eligibility: P2Eligibility | P3SaleEligibility;
   /** Paid order of this project (cloud), null otherwise. */
   paidOrder: PackageOrder | null;
   /** false = migration 018 not applied (cloud): no checkout yet. */
   ordersReady: boolean;
+  /** 5.35 P3: id of this project's paid P2 order credited toward P3 (quote.creditCents). */
+  creditFrom?: string;
+}
+
+/**
+ * 5.35 — which level this project buys. P2 unless P3 sales are on and either
+ * a P3 order is already paid (it stays P3, snapshot) or the project needs P3
+ * now (medium / tall module, > 20 m², foundation). A P4 project stays on the
+ * P2 path as before (the page shows "În curând" for P4).
+ */
+export async function saleLevel(ctx: SaleContext): Promise<SoldLevel> {
+  if (!isP3SalesEnabled()) return "P2";
+  if (ctx.sb && ctx.user) {
+    try {
+      if (await findPaidOrder(ctx.sb, ctx.user.id, ctx.projectId, "P3")) return "P3";
+    } catch (e) {
+      if (!isMissingTable(e as { code?: string })) throw e;
+    }
+  }
+  return packageLevel(ctx.modules, ctx.dossier) === "P3" ? "P3" : "P2";
 }
 
 export async function saleState(ctx: SaleContext): Promise<SaleState> {
+  const level = await saleLevel(ctx);
+  const livemode = isLiveKey(process.env.STRIPE_SECRET_KEY);
   let paidOrders = 0;
   let paidOrder: PackageOrder | null = null;
   let ordersReady = true;
+  let credit: PackageOrder | null = null;
   if (ctx.sb && ctx.user) {
     try {
-      paidOrders = await countPaidOrders(ctx.sb, isLiveKey(process.env.STRIPE_SECRET_KEY));
-      paidOrder = await findPaidOrder(ctx.sb, ctx.user.id, ctx.projectId);
+      // Launch places count per level AND per Stripe mode (TEST never uses up live places).
+      paidOrders = await countPaidOrders(ctx.sb, livemode, level);
+      paidOrder = await findPaidOrder(ctx.sb, ctx.user.id, ctx.projectId, level);
+      if (level === "P3" && !paidOrder) {
+        // Upgrade credit: this project's paid P2 (same Stripe mode), once per P2 order (4.08 §9 Q3).
+        const p2 = await findPaidOrder(ctx.sb, ctx.user.id, ctx.projectId, "P2");
+        if (p2 && (p2.livemode ?? false) === livemode && !(await isCreditUsed(ctx.sb, p2.id))) credit = p2;
+      }
     } catch (e) {
       if (!isMissingTable(e as { code?: string })) throw e;
       ordersReady = false;
@@ -142,10 +174,16 @@ export async function saleState(ctx: SaleContext): Promise<SaleState> {
   }
   // A paid project keeps the modules it was priced with (snapshot).
   const modules = paidOrder?.snapshot?.modules ? (paidOrder.snapshot.modules as ModuleConfig[]) : ctx.modules;
+  const base = { group: annexGroup(modules), paidOrders, premium: isPremiumSubscriber(ctx.profile) };
+  if (level === "P2") {
+    return { level, quote: quotePackage("P2", base), eligibility: p2Eligibility(modules, ctx.dossier), paidOrder, ordersReady };
+  }
   return {
-    quote: quoteP2({ group: annexGroup(modules), paidOrders, premium: isPremiumSubscriber(ctx.profile) }),
-    eligibility: p2Eligibility(modules, ctx.dossier),
+    level,
+    quote: quotePackage("P3", { ...base, creditCents: credit?.amount_cents ?? 0 }),
+    eligibility: p3SaleEligibility(modules, ctx.dossier),
     paidOrder,
     ordersReady,
+    ...(credit ? { creditFrom: credit.id } : {}),
   };
 }
