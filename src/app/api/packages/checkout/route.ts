@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getSalesStripe, loadSaleContext, saleState, salesGate } from "@/features/permit-package/sales/server";
 import { attachSession, createPendingOrder, PACKAGE_KIND } from "@/features/permit-package/sales/orders";
+import { hasApprovedP3Prices } from "@/features/permit-package/sales/config";
 import { canInvoiceLive, isInvoicingEnabled } from "@/features/invoicing/config";
 import { billingErrors, normalizeBilling } from "@/features/invoicing/buyer";
 import { isMissing, saveBilling } from "@/features/invoicing/store";
@@ -15,6 +16,7 @@ const STRIPE_LOCALES = new Set(["ro", "en", "nl"]);
  * Body: { projectId, locale?, modules?, dossier?, projectName?, billing? } (modules / dossier: demo mode only;
  * billing: read only when INVOICING_ENABLED=1 — 4.10).
  * One-off Stripe Checkout (TEST key only) for the P2 package of one project.
+ * 5.35: or the P3 package (PACKAGE_SALES_P3_ENABLED=1), level chosen by saleState, with the P2 upgrade credit.
  * Price, group and eligibility are computed here, never taken from the body.
  * Returns { url } of the hosted Checkout page.
  */
@@ -45,15 +47,24 @@ export async function POST(req: NextRequest) {
     }
     if (st.paidOrder) return NextResponse.json({ error: "Already paid", code: "already_paid" }, { status: 409 });
     if (!st.eligibility.ok) {
-      return NextResponse.json({ error: "Not eligible for P2", code: "not_eligible", reasons: st.eligibility.reasons }, { status: 422 });
+      return NextResponse.json({ error: `Not eligible for ${st.level}`, code: "not_eligible", reasons: st.eligibility.reasons }, { status: 422 });
+    }
+    // 5.35: the P3 placeholders are never charged for real; Costin's prices (code or env override) first.
+    if (st.level === "P3" && s.livemode && !hasApprovedP3Prices()) {
+      return NextResponse.json({ error: "P3 prices not approved", code: "p3_prices_not_approved" }, { status: 503 });
     }
 
     const q = st.quote;
+    // Stripe's minimum card charge in EUR is 0.50: an upgrade credit that covers (almost) the whole P3 price
+    // cannot go through Checkout. TODO(Costin): free upgrade or a minimum P3 top-up? Refused until decided.
+    if (q.amountCents < 50) {
+      return NextResponse.json({ error: "Credit covers the price", code: "credit_covers_price" }, { status: 422 });
+    }
     const orderId = ctx.sb && ctx.user
       ? await createPendingOrder(ctx.sb, {
           userId: ctx.user.id,
           projectId: ctx.projectId,
-          level: "P2",
+          level: st.level,
           group: q.group,
           amountCents: q.amountCents,
           currency: q.currency,
@@ -61,6 +72,7 @@ export async function POST(req: NextRequest) {
           premium: q.premiumDiscount,
           livemode: s.livemode,
           modules: ctx.modules,
+          ...(st.creditFrom ? { upgradeFrom: st.creditFrom } : {}),
         })
       : "demo";
 
@@ -83,10 +95,11 @@ export async function POST(req: NextRequest) {
       kind: PACKAGE_KIND,
       orderId,
       projectId: ctx.projectId,
-      level: "P2",
+      level: st.level,
       group: q.group,
       launch: q.launch ? "1" : "0",
       premium: q.premiumDiscount ? "1" : "0",
+      ...(st.creditFrom ? { discount: "upgrade-credit", upgradeFrom: st.creditFrom } : {}),
       ...(ctx.user ? { userId: ctx.user.id } : {}),
     };
     const origin = req.headers.get("origin") || process.env.NEXT_PUBLIC_APP_URL || "https://www.modulca.eu";
@@ -106,10 +119,15 @@ export async function POST(req: NextRequest) {
             price_data: {
               currency: q.currency,
               unit_amount: q.amountCents,
-              product_data: {
-                name: "ModulCA — pachet P2 „anexă fără formalități”",
-                description: `Documentație anexă < 20 m² (art. 299 CATUC) · grupa ${q.group}${q.launch ? " · preț de lansare" : ""}${q.premiumDiscount ? " · −30% Premium" : ""}`,
-              },
+              product_data: st.level === "P3"
+                ? {
+                    name: "ModulCA — pachet P3 „anexă prin notificare”",
+                    description: `Documentație anexă ≤ 50 m² (art. 294 CATUC), de semnat de arhitect înainte de depunere · grupa ${q.group}${q.launch ? " · preț de lansare" : ""}${q.premiumDiscount ? " · −30% Premium" : ""}${q.creditCents ? " · credit P2 plătit" : ""}`,
+                  }
+                : {
+                    name: "ModulCA — pachet P2 „anexă fără formalități”",
+                    description: `Documentație anexă < 20 m² (art. 299 CATUC) · grupa ${q.group}${q.launch ? " · preț de lansare" : ""}${q.premiumDiscount ? " · −30% Premium" : ""}`,
+                  },
             },
           },
         ],

@@ -31,8 +31,10 @@ export interface PackageOrder {
   status: OrderStatus;
   stripe_session_id: string | null;
   stripe_payment_intent: string | null;
-  snapshot: { modules?: unknown[] } | null;
+  /** 5.35: upgradeFrom = id of the paid P2 order credited toward this P3 order. */
+  snapshot: { modules?: unknown[]; upgradeFrom?: string } | null;
   paid_at: string | null;
+  livemode?: boolean;
 }
 
 /** Table or column missing: migration 018 not applied yet. */
@@ -69,10 +71,25 @@ export async function findPaidOrder(sb: Sb, userId: string, projectId: string, l
   return ((data as PackageOrder[] | null) ?? [])[0] ?? null;
 }
 
+/**
+ * 5.35 — has this P2 order already been credited toward a PAID P3 order?
+ * The upgrade credit counts once per order (4.08 §9 Q3). A refunded P3 frees it.
+ */
+export async function isCreditUsed(sb: Sb, p2OrderId: string): Promise<boolean> {
+  const { count, error } = await sb
+    .from("package_orders")
+    .select("id", { count: "exact", head: true })
+    .eq("level", "P3")
+    .eq("status", "paid")
+    .eq("snapshot->>upgradeFrom", p2OrderId);
+  if (error) throw error;
+  return (count ?? 0) > 0;
+}
+
 export interface NewOrder {
   userId: string;
   projectId: string;
-  level: "P2";
+  level: "P2" | "P3";
   group: AnnexGroup;
   amountCents: number;
   currency: string;
@@ -80,6 +97,8 @@ export interface NewOrder {
   premium: boolean;
   livemode: boolean;
   modules: unknown[];
+  /** 5.35: P3 bought with the P2 amount credited (one credit per P2 order). */
+  upgradeFrom?: string;
 }
 
 export async function createPendingOrder(sb: Sb, o: NewOrder): Promise<string> {
@@ -96,7 +115,7 @@ export async function createPendingOrder(sb: Sb, o: NewOrder): Promise<string> {
       premium_discount: o.premium,
       livemode: o.livemode,
       status: "pending",
-      snapshot: { modules: o.modules },
+      snapshot: { modules: o.modules, ...(o.upgradeFrom ? { upgradeFrom: o.upgradeFrom } : {}) },
     })
     .select("id")
     .single();

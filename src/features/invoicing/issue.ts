@@ -49,6 +49,8 @@ export function roDate(d: Date): string {
 
 /** Service line on the invoice (exact wording: R12 §8 q.10, to confirm with the accountant). */
 export function lineName(level: string): string {
+  // 5.35: P3 = annex by notification (art. 294), not "without a building permit".
+  if (level === "P3") return "Documentație tehnică pachet P3 — anexă prin notificare (art. 294 CATUC), proiect de semnat de arhitect, livrată online";
   return `Documentație tehnică pachet ${level} — anexă fără autorizație de construire (art. 299 CATUC), livrată online`;
 }
 
