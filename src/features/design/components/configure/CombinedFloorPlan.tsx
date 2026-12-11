@@ -8,6 +8,8 @@ import { FLOOR_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
 import { resolveDoor, type Door } from "../../door";
 import { DoorPlanSvg } from "../shared/DoorPlanSvg";
+import { cellKey } from "../../houseWalls";
+import { deriveWalls, drawnWallType } from "../../sharedWalls";
 
 const CELL = 300; // px per 3m module
 const WALL = 12;
@@ -86,7 +88,7 @@ function renderWall(
   }
 
   if (wallType === "door") {
-    // Door between two modules (drawn on both): opening + arc
+    // Door between two modules (5.36: drawn once, by the owner of the shared wall): opening + arc
     if (isHorizontal) {
       elements.push(
         <line key={`${key}-l`} x1={x1} y1={y1} x2={midX - OPENING_WIDTH / 2} y2={y1} stroke={color} strokeWidth={WALL} />,
@@ -133,6 +135,10 @@ export default function CombinedFloorPlan({
   /** 5.29: door data for an exterior wall; walls between modules keep the shared symbol. */
   const extDoor = (m: ModuleConfig, s: WallSide) =>
     occupied.has(`${m.row + STEP[s][0]},${m.col + STEP[s][1]}`) ? undefined : resolveDoor(m, s);
+  // 5.36: one wall per joint (sharedWalls.ts): a shared wall drawn once by its owner
+  // (resolved type), an open joint once; "none" = the neighbour draws it
+  const walls = deriveWalls(modules);
+  const wt = (m: ModuleConfig, s: WallSide) => drawnWallType(walls.get(cellKey(m.row, m.col))![s], s);
   // A2: one name per room — the first module of a room of 2+ modules carries it
   const roomSize = new Map<string, number>();
   for (const room of roomGroups(modules)) {
@@ -204,22 +210,22 @@ export default function CombinedFloorPlan({
               {/* Walls — render based on wallConfigs (solid/window/door/none/shared) */}
               {/* North wall (top) */}
               {renderWall(
-                `${mod.row}-${mod.col}-n`, mod.wallConfigs.north,
+                `${mod.row}-${mod.col}-n`, wt(mod, "north"),
                 ox, oy, ox + CELL, oy, color, true, "north", extDoor(mod, "north"),
               )}
               {/* South wall (bottom) */}
               {renderWall(
-                `${mod.row}-${mod.col}-s`, mod.wallConfigs.south,
+                `${mod.row}-${mod.col}-s`, wt(mod, "south"),
                 ox, oy + CELL, ox + CELL, oy + CELL, color, true, "south", extDoor(mod, "south"),
               )}
               {/* West wall (left) */}
               {renderWall(
-                `${mod.row}-${mod.col}-w`, mod.wallConfigs.west,
+                `${mod.row}-${mod.col}-w`, wt(mod, "west"),
                 ox, oy, ox, oy + CELL, color, false, "west", extDoor(mod, "west"),
               )}
               {/* East wall (right) */}
               {renderWall(
-                `${mod.row}-${mod.col}-e`, mod.wallConfigs.east,
+                `${mod.row}-${mod.col}-e`, wt(mod, "east"),
                 ox + CELL, oy, ox + CELL, oy + CELL, color, false, "east", extDoor(mod, "east"),
               )}
 

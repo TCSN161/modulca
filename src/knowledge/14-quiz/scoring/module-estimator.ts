@@ -6,13 +6,14 @@
  */
 
 import type { ArchitecturalProfile } from "../../_types";
+import { estimatedBuiltAreaM2 } from "@/features/design/sharedWalls";
 
 export type LayoutShape = "line" | "L-shape" | "T-shape" | "U-shape" | "courtyard" | "compact";
 
 export interface ModuleEstimate {
   /** Total module count */
   modules: number;
-  /** Gross area (modules × 9m²) */
+  /** Gross (built) area, m²: compact block on the 2.75 m pitch, shared walls once (5.36) */
   grossArea: number;
   /** Estimated usable area (~78% of gross) */
   usableArea: number;
@@ -63,7 +64,7 @@ export function estimateFromProfile(profile: ArchitecturalProfile): ModuleEstima
   const groundFloorModules = floors === 2 ? Math.ceil(modules / 2) : modules;
   const upperFloorModules = floors === 2 ? modules - groundFloorModules : 0;
   const layoutShape = recommendLayout(modules, floors);
-  const grossArea = modules * 9;
+  const grossArea = estimatedBuiltAreaM2(groundFloorModules) + estimatedBuiltAreaM2(upperFloorModules);
   const usableArea = Math.round(modules * 7);
 
   const budgetRef = BUDGET_PER_SQM[profile.primaryStyle] ?? DEFAULT_BUDGET;
@@ -105,7 +106,7 @@ export function quickEstimate(
   if (budgetLevel === "premium") modules += 2;
 
   const layout = recommendLayout(modules, modules > 8 ? 2 : 1);
-  const area = `${modules * 9}m² gross (~${modules * 7}m² usable)`;
+  const area = `${estimatedBuiltAreaM2(modules)}m² gross (~${modules * 7}m² usable)`;
 
   return { modules, layout, area };
 }
