@@ -1,25 +1,25 @@
-# W51 (Lun 14 – Dum 20 dec 2026): plan (ciornă)
+# W51 (Lun 14 – Dum 20 dec 2026): plan
 
-Scris de **1.07 MAIN** joi 10 dec, ca pregătire pentru închiderea W50 de vineri (1.09). Se definitivează vineri după testul 3.
+Scris de **1.07 MAIN**: ciornă joi 10 dec, **definitivat vineri 11 dec** după testul 3 (trecut). Multe puncte din ciornă s-au făcut deja în W50 (5.30 plan de situație + schemă electrică, 4.09 factură / TVA, E2 și E3 în vizualizator, P3 și P4 aduse înainte). Planul de mai jos e ce rămâne.
 Ritm: **max 2 sesiuni în paralel cât e Blender deschis, 3 fără**. MAIN verifică fiecare PR (și în browser) înainte de unire. Costin unește PR-urile cu „bypass rules”.
 
 ## 1. Obiectivele săptămânii
 
-1. **Pachetul P2 complet și verificat**: plan de situație + schemă electrică (5.30), a doua trecere a arhitectului pe PDF-ul corectat, test pe un **teren real** (testul 4).
-2. **P2 se poate cumpăra** în modul TEST de la cap la coadă pe prod. Pornirea plăților reale se decide numai după ce e lămurită factura / TVA (e-Factura).
-3. **Vizualizare și randare, etapa E2**: pasul Render randează vederile salvate în vizualizatorul 5.20 (motorul gratuit Cloudflare klein, 2–4 variante).
-4. **Modelul real al modulului**: exporturile ArchiCAD pe module, comparate cu structura din Blender (`scripts/blender/module_structure.py`).
+1. **Pereții comuni între module** (5.33, decizia din 11 dec): grila de 2,75 m, stâlpi comuni la noduri, cost mai mic; proiectele de un modul neschimbate.
+2. **P2 gata de vânzare**: a doua trecere a arhitectului, testul 4 pe un **teren real**, corecturile găsite la testul 3; plăți reale doar după răspunsul contabilului (R12 §8) și conectarea programului de facturare la e-Factura.
+3. **P3 / P4 verificate** de arhitectul partener (structura, formularele oficiale) și **pagina de vânzare P3** pregătită (fără vânzare reală).
+4. **Modelul real al modulului**: exporturile ArchiCAD pe module comparate cu structura din Blender.
 
 ## 2. Zi cu zi (propunere)
 
 | Zi | Sesiuni | Costin |
 |---|---|---|
-| **Lun 14** | MAIN: verifică pe prod #39 (vizualizatorul, cu „Structură” deblocată pe contul Premium) și PR-ul 5.30 · **5.31** E2: Render citește vederile salvate | Unește PR-urile rămase; export Supabase (înainte de 15 dec) |
-| **Mar 15** | **4.09** factură + TVA + e-Factura pentru plata unică P2 (cercetare + întrebări pentru contabil; fără cod de plată live) · **5.32** P2: verificare cap-coadă pe prod în modul TEST (flag pornit doar pe durata testului) | Trimite PDF-ul P2 corectat arhitectului |
-| **Mie 16** | **5.33** corecturi P2 după a doua trecere a arhitectului · deciziile B2 / B4 / atic, dacă vin răspunsuri | Răspunsuri: izolația acoperișului, reazemul din mijloc, atica |
-| **Joi 17** | **Testul 4**: un teren real → anexă → pachet P2 + fotomontaj pe poza reală (continuarea 5.26) | Poza terenului + anexa dorită |
-| **Vin 18** | **3.19** exporturile ArchiCAD pe module → actualizat modelul de bază din Blender · **9.05** Radar · **1.11** închidere W51 + plan W52 · resurse PC + curățenie worktree-uri | Exporturile ArchiCAD (modulul jos întâi) |
-| **Sâm–Dum** | **6.0x** texte pe utilizare E1, dacă nu le-a făcut 5.10 · **E3** plimbarea ca mod al vizualizatorului (doar dacă E2 e unit) | — |
+| **Lun 14** | MAIN verifică și dă spre unire PR-ul 5.33 (pereți comuni) · **5.34** corecturile testului 3: pagina pachetului arată nivelul corect (P2 / P3 / P4), previzualizarea din Render pe scena nouă, handler-ul care scrie în clipboard | Unește PR-urile; export Supabase (înainte de 15 dec) |
+| **Mar 15** | **4.10** integrarea facturării (numai după răspunsul contabilului; altfel amânat) · **5.35** pagina de vânzare P3 (în modul TEST, flag oprit) | Contabilul: întrebările din R12 §8; PDF-urile P2 / P3 / P4 la arhitect |
+| **Mie 16** | **5.36** corecturi după arhitect (P2 / P3 / P4) · deciziile B2 / B4 / atic, dacă vin răspunsuri | Răspunsuri arhitect / inginer (lista din `MCA-DOC-INTREBARI-INGINER-2026-12-10.md`) |
+| **Joi 17** | **Testul 4**: teren real → anexă → P2 + fotomontaj pe poza reală | Poza terenului + anexa dorită |
+| **Vin 18** | **3.19** exporturi ArchiCAD → modelul din Blender · **9.05** Radar · **1.11** închidere W51 + plan W52 · resurse PC | Exporturile ArchiCAD |
+| **Sâm–Dum** | **6.0x** texte pe utilizare E1 (dacă nu le-a făcut 5.10) · **E4** (unirea pașilor) doar ca plan, după MVP | — |
 
 ## 3. Lista lui Costin
 
