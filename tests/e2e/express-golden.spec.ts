@@ -6,7 +6,11 @@
  * G1 "Familie Cluj" typed into /express → project saved (localStorage) →
  * 3 renders (E2E_MOCK_RENDERS, 0 engine calls) → presentation opens with them.
  * Not run by the mobile config (playwright.config.ts ignores express-*).
+ * 8.04: the img2img base images are attached to the report (and written to
+ * test-results/express/bases/), plus the overwrite guard and the plan-limit stop.
  */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import g1 from "../../src/features/express/golden/g1-familie-cluj.json";
 
@@ -32,6 +36,14 @@ test.describe("Express golden briefs", () => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     const renderCalls: { engine: string | null; mock: string | null; mode: string | null }[] = [];
+    const bases: { view: string; data: string }[] = [];
+    page.on("request", (r) => {
+      if (!r.url().includes("/api/ai-render") || r.method() !== "POST") return;
+      try {
+        const body = r.postDataJSON() as { baseImage?: string };
+        if (body?.baseImage) bases.push({ view: ["exterior", "overview", "interior"][bases.length] ?? `view-${bases.length + 1}`, data: body.baseImage });
+      } catch { /* not JSON */ }
+    });
     page.on("response", (r) => {
       if (r.url().includes("/api/ai-render") && r.request().method() === "POST") {
         const h = r.headers();
@@ -88,6 +100,16 @@ test.describe("Express golden briefs", () => {
       expect(r.engine).toBe("e2e-mock");
     }
     test.info().annotations.push({ type: "render modes", description: job!.renders.map((r) => `${r.view}:${r.mode}`).join(", ") });
+    // 8.04: the base images the scene sent (viewer look) — in the report and on disk for review
+    const dir = test.info().outputPath("bases");
+    mkdirSync(dir, { recursive: true });
+    for (const [i, b] of bases.entries()) {
+      const m = /^data:(image\/\w+);base64,(.*)$/.exec(b.data);
+      if (!m) continue;
+      const file = join(dir, `${i + 1}-${b.view}.${m[1].endsWith("png") ? "png" : "jpg"}`);
+      writeFileSync(file, Buffer.from(m[2], "base64"));
+      await test.info().attach(`base ${b.view}`, { path: file, contentType: m[1] });
+    }
 
     // Every render went to the mock — no engine was called
     expect(renderCalls).toHaveLength(g1.expect.renders);
@@ -120,5 +142,48 @@ test.describe("Express golden briefs", () => {
     await expect(page.locator('img[src^="data:image/"]').first()).toBeVisible();
 
     expect(errors, `page errors: ${errors.join(" | ")}`).toEqual([]);
+  });
+
+  test("8.04 guard: an unsaved draft is not replaced without confirmation", async ({ page }) => {
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem("e2e-draft-seeded")) return;
+      sessionStorage.setItem("e2e-draft-seeded", "1");
+      localStorage.setItem("modulca-design:draft", JSON.stringify({ _v: 1, modules: [{ row: 0, col: 0, moduleType: "living", label: "Draft living" }] }));
+    });
+    await page.goto("/express");
+    const submit = page.getByTestId("express-form").locator("button[type=submit]");
+    await expect(submit).toBeEnabled({ timeout: 60_000 });
+    await submit.click();
+    const ask = page.getByTestId("express-overwrite");
+    await expect(ask).toBeVisible();
+    await expect(page.getByTestId("express-progress")).toHaveCount(0);
+    await ask.getByRole("button").last().click(); // cancel
+    await expect(ask).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("modulca-design:draft"))).toContain("Draft living");
+
+    await submit.click();
+    await page.getByTestId("express-overwrite-confirm").click();
+    await expect(page.getByTestId("express-progress").locator('a[href*="/presentation?express=1"]')).toBeVisible({ timeout: 180_000 });
+  });
+
+  test("8.04 plan limit: no project may be created → approved message, nothing generated", async ({ page }) => {
+    const calls: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/ai-render")) calls.push(r.url()); });
+    await page.addInitScript(() => {
+      localStorage.setItem("mca_plan_mock", JSON.stringify({
+        enforced: true, schemaReady: true, effectiveTier: "free", maxProjects: 2, explorerMaxProjects: 2,
+        activeCount: 2, lockedCount: 0, canCreate: false,
+        swap: { cooldownDays: 30, lastSwapAt: null, nextSwapAt: null, available: true }, projects: [],
+      }));
+    });
+    await page.goto("/express");
+    const submit = page.getByTestId("express-form").locator("button[type=submit]");
+    await expect(submit).toBeEnabled({ timeout: 60_000 });
+    await submit.click();
+    await expect(page.getByTestId("express-plan-blocked")).toBeVisible();
+    await expect(page.getByTestId("express-plan-blocked").getByRole("link", { name: /plan/i })).toBeVisible();
+    await expect(page.getByTestId("express-progress")).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("modulca-express-job"))).toBeNull();
+    expect(calls).toEqual([]);
   });
 });
