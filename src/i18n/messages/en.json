@@ -1334,6 +1334,8 @@
     "sub_plumbing": "plumbing",
     "sub_electrical": "electrical",
     "sub_hvac": "hvac",
+    "sub_outdoor": "outdoor",
+    "sub_countertop": "countertop",
     "model3d": "3D Model",
     "byBrand": "by {brand}",
     "options": "Options:",

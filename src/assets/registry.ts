@@ -14,6 +14,8 @@
 
 import type { ImageAsset, Model3DAsset, ProductEntry } from "./types";
 import { unsplash, model } from "./sources";
+import { TRADITIONAL_ROMANIAN_PRODUCTS } from "./catalog/traditionalRomanian";
+import { ANNEX_PRODUCTS } from "./catalog/annexProducts";
 
 /* ═══════════════════════════════════════════════════════════════
    PRODUCT CATALOG — Finishing, Furniture, Plumbing & Electrical
@@ -967,6 +969,9 @@ export const PRODUCT_CATALOG: ProductEntry[] = [
       tags: ["panel", "distribution", "electrical", "circuit-breaker"],
     },
   },
+  // ── 3.19: traditional-romanian set + annex (E1) set ────────
+  ...TRADITIONAL_ROMANIAN_PRODUCTS,
+  ...ANNEX_PRODUCTS,
 ];
 
 /* ═══════════════════════════════════════════════════════════════
