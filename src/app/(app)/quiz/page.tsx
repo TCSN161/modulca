@@ -8,6 +8,7 @@ import { AuthNav } from "@/features/auth/components/AuthNav";
 import { useQuizStore } from "@/features/quiz/store";
 import { computeStyleScores, STYLE_LABELS, STYLE_MATERIALS, STYLE_ARTICLE_MAP } from "@/knowledge/14-quiz/scoring/style-mapping";
 import { quickEstimate } from "@/knowledge/14-quiz/scoring/module-estimator";
+import { estimatedBuiltAreaM2 } from "@/features/design/sharedWalls";
 import { exportQuizProfilePdf } from "@/features/quiz/exportPdf";
 
 /* ------------------------------------------------------------------ */
@@ -441,7 +442,7 @@ function computeProfile(answers: Answers) {
     secondaryStyles,
     styleScores: styleScores.slice(0, 4),
     totalModules,
-    grossArea: totalModules * 9,
+    grossArea: estimatedBuiltAreaM2(totalModules), // 5.36: shared walls (2.75 m pitch)
     usableArea: totalModules * 7,
     layout: est.layout,
     sustainability,

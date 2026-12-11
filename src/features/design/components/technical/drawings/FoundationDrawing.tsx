@@ -1,4 +1,8 @@
 import type { ModuleConfig } from "../../../store";
+import { cellStartMm, gridLineMm, gridSpanMm } from "./pitchGrid";
+
+/** "3000" → "3 000" (thin grouping, as on the sheet). */
+const fmtMm = (v: number) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 interface Props {
   modules?: ModuleConfig[];
@@ -9,7 +13,8 @@ interface Props {
  *
  * Renders a professional foundation plan with:
  *   - Screw piles (standard symbol: circle with X) at module corners
- *   - Dimension chains for pile spacing (3000 mm grid)
+ *   - Dimension chains for pile spacing (5.36: 2.75 m pitch, piles on the
+ *     outer faces, the shared-wall axes and the module centres)
  *   - Grid reference labels (A/B/C columns, 1/2/3 rows)
  *   - Pile schedule table (mark, type, depth, load)
  *   - Section-through-pile detail (inset bottom-right)
@@ -34,8 +39,8 @@ export default function FoundationDetailDrawing({ modules }: Props) {
   // Plan block geometry — centered in upper half of sheet
   const maxPlanW = 420;
   const maxPlanH = 340;
-  const totalW_mm = cols * 3000;
-  const totalH_mm = rows * 3000;
+  const totalW_mm = gridSpanMm(cols);
+  const totalH_mm = gridSpanMm(rows);
   const S = Math.min(maxPlanW / totalW_mm, maxPlanH / totalH_mm);
   const planW = totalW_mm * S;
   const planH = totalH_mm * S;
@@ -51,8 +56,8 @@ export default function FoundationDetailDrawing({ modules }: Props) {
     if (!pileMap.has(key)) {
       const mark = `P${pileMap.size + 1}`;
       pileMap.set(key, {
-        x: planOx + gx * (planW / cols),
-        y: planOy + gy * (planH / rows),
+        x: planOx + gridLineMm(gx, cols) * S,
+        y: planOy + gridLineMm(gy, rows) * S,
         mark,
       });
     }
@@ -137,10 +142,11 @@ export default function FoundationDetailDrawing({ modules }: Props) {
         ? modules.map((mod, mi) => {
             const c = mod.col - minCol;
             const r = mod.row - minRow;
-            const mx = planOx + c * (planW / cols);
-            const my = planOy + r * (planH / rows);
-            const mw = planW / cols;
-            const mh = planH / rows;
+            // 5.36: each module's 3 m box on the 2.75 m pitch (neighbours overlap by one wall)
+            const mx = planOx + cellStartMm(c) * S;
+            const my = planOy + cellStartMm(r) * S;
+            const mw = 3000 * S;
+            const mh = 3000 * S;
             return (
               <g key={`mod-${mi}`}>
                 <rect x={mx} y={my} width={mw} height={mh} fill="#F5F3EE" stroke="#555" strokeWidth="0.8" />
@@ -161,7 +167,7 @@ export default function FoundationDetailDrawing({ modules }: Props) {
 
       {/* ─── Grid reference markers (A, B, C for columns; 1, 2, 3 for rows) ─── */}
       {Array.from({ length: cols + 1 }).map((_, i) => {
-        const gx = planOx + i * (planW / cols);
+        const gx = planOx + gridLineMm(i, cols) * S;
         return (
           <g key={`gref-c-${i}`}>
             <line x1={gx} y1={planOy - 34} x2={gx} y2={planOy - 4} stroke="#000" strokeWidth="0.3" strokeDasharray="2,2" />
@@ -173,7 +179,7 @@ export default function FoundationDetailDrawing({ modules }: Props) {
         );
       })}
       {Array.from({ length: rows + 1 }).map((_, i) => {
-        const gy = planOy + i * (planH / rows);
+        const gy = planOy + gridLineMm(i, rows) * S;
         return (
           <g key={`gref-r-${i}`}>
             <line x1={planOx - 34} y1={gy} x2={planOx - 4} y2={gy} stroke="#000" strokeWidth="0.3" strokeDasharray="2,2" />
@@ -187,23 +193,23 @@ export default function FoundationDetailDrawing({ modules }: Props) {
 
       {/* ─── Dimension chain (top) — per-bay + overall ─── */}
       {Array.from({ length: cols }).map((_, i) => {
-        const x1 = planOx + i * (planW / cols);
-        const x2 = planOx + (i + 1) * (planW / cols);
+        const x1 = planOx + gridLineMm(i, cols) * S;
+        const x2 = planOx + gridLineMm(i + 1, cols) * S;
         const y = planOy - 14;
         return (
           <g key={`dim-top-${i}`}>
             <line x1={x1} y1={y} x2={x2} y2={y} stroke="#000" strokeWidth="0.4" />
             <line x1={x1 - 3} y1={y - 3} x2={x1 + 3} y2={y + 3} stroke="#000" strokeWidth="0.4" />
             <line x1={x2 - 3} y1={y - 3} x2={x2 + 3} y2={y + 3} stroke="#000" strokeWidth="0.4" />
-            <text x={(x1 + x2) / 2} y={y - 4} fontSize="7" textAnchor="middle" fill="#000">3 000</text>
+            <text x={(x1 + x2) / 2} y={y - 4} fontSize="7" textAnchor="middle" fill="#000">{fmtMm(gridLineMm(i + 1, cols) - gridLineMm(i, cols))}</text>
           </g>
         );
       })}
 
       {/* ─── Dimension chain (right) — per-bay + overall ─── */}
       {Array.from({ length: rows }).map((_, i) => {
-        const y1 = planOy + i * (planH / rows);
-        const y2 = planOy + (i + 1) * (planH / rows);
+        const y1 = planOy + gridLineMm(i, rows) * S;
+        const y2 = planOy + gridLineMm(i + 1, rows) * S;
         const x = planOx + planW + 14;
         return (
           <g key={`dim-right-${i}`}>
@@ -216,7 +222,7 @@ export default function FoundationDetailDrawing({ modules }: Props) {
               transform={`rotate(-90, ${x + 5}, ${(y1 + y2) / 2 + 3})`}
               textAnchor="middle"
             >
-              3 000
+              {fmtMm(gridLineMm(i + 1, rows) - gridLineMm(i, rows))}
             </text>
           </g>
         );

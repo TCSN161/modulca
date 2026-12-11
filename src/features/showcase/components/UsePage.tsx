@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import Footer from "@/features/shared/components/Footer";
 import { FEATURED_USES, imagePath, sizeOf, type UseCase } from "../uses";
 import SiteHeader from "./SiteHeader";
@@ -19,14 +19,15 @@ export default function UsePage({ use }: { use: UseCase }) {
   const name = t(`uses.${use.slug}.name`);
   const annex = !!use.annex;
   const size = sizeOf(use);
+  const fmt = useFormatter(); // 5.36: 5,75 m in RO / NL
   const subject = t("contact.subjectUse", { name });
   const startHref = `/project/new?use=${use.slug}`;
   const related = FEATURED_USES.filter((u) => u.slug !== use.slug).slice(0, 3);
 
   const facts = [
     { label: t("detail.modules"), value: String(size.modules) },
-    { label: t("detail.exterior"), value: `${size.widthM} × ${size.depthM} m` },
-    { label: t("detail.area"), value: `${size.areaM2} m²` },
+    { label: t("detail.exterior"), value: `${fmt.number(size.widthM)} × ${fmt.number(size.depthM)} m` },
+    { label: t("detail.area"), value: `${fmt.number(size.areaM2)} m²` },
     { label: t("detail.height"), value: t("detail.heightValue") },
   ];
 

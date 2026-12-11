@@ -99,3 +99,15 @@ Done (e): P2–P4 drawings on the 2.75 m pitch (`permit-package/drawings/`): pla
 Regression: `drawings/singleModuleFingerprint.test.tsx` hashes every sheet, the axonometry and the geometry of 8 single-module packages (P0/P2/P2 sunk/P3/P4 and variants), taken before the change; unchanged.
 
 Still open from (e): elevations of screw piles drawn 1.2 m below ground overlap the caption (pre-existing, single modules too); per-module wall / floor quantities in `materials.ts` still count each module's 4 walls (follow-up with `pricedSides`).
+
+## 7. Status (5.36, follow-ups)
+
+Done:
+- **Technical tab**: combined floor plan and foundation plan on the 2.75 m pitch (`technical/drawings/pitchGrid.ts`): extents n × 2.75 + 0.25 (two modules 5750), chain to the shared-wall axes (2875 | 2875), every wall once via `sharedWalls.drawnWallType` (an interior door written on both modules = one door), area from `footprint` (17.25 m²); piles on the outer faces, the shared axes and the module centres. The other Technical sheets draw one module and are unchanged. A single module renders byte-identical to master (checked when it landed); `technicalPitch.test.tsx`.
+- **Count-only estimates** (`estimatedBuiltAreaM2(n)`: the most compact block on the pitch): quiz result and quick estimate, `module-estimator`, `space-calculator`; wizard description from the generated modules (`builtAreaM2`); showcase use pages / cards (`rowLength`, 5,75 × 3,00 m · 17,25 m², numbers in the locale) and the home-page sizes (3,00 · 5,75 × 3,00 · 5,75 × 5,75).
+- **Plan editors** (`FloorPlan.tsx`, `configure/CombinedFloorPlan.tsx`): a shared wall is one line, drawn by its owner with the resolved type; an open joint once; editing a shared wall starts from the resolved type and writes both modules (A2), so owner-wins holds; a room's side towards a terrace is edited on the room only.
+- **30 cm tier**: `gridPitchM(wallM)`, `rowLength(n, wallM)`, `WALL_30_M`, `wallMForTier(tier)`; the Technical → Specifications tier picker shows the pitch of the chosen tier. The tier is not project data yet, so the geometry stays on 25 cm (TODO in `sharedWalls.ts`).
+
+**To confirm with Costin**: §1a says "30 cm: pitch 2.85 m (2 modules = 5.70 m)". With 3.00 m modules overlapping by one 30 cm wall the axis pitch is 3.00 − 0.30 = **2.70 m**, which gives exactly 5.70 m for two (2.85 is 5.70 / 2, and n × 2.85 + 0.30 would make two modules 6.00 m). The code follows the formula (2.70, 5.70, 8.40).
+
+Still open: land map footprint (3 m cells), old walkthrough page, `materials.ts` per-module wall quantities, the per-cell "9.0 m²" label in the schematic editor.
