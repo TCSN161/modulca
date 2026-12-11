@@ -8,6 +8,7 @@
  */
 import { roNum } from "./conformity";
 import { FOUNDATION_294_RO } from "./conformity294";
+import { rowLength } from "@/features/design/sharedWalls";
 import type { TextSection } from "./memoriu";
 import type { PackageInputs } from "./types";
 
@@ -22,6 +23,8 @@ export interface SpecialtyReport {
 }
 
 const F = "………";
+/** 5.33e: outside length of n modules in plan (n × 2,75 + 0,25 m; one module "3"). */
+const planM = (n: number) => { const v = rowLength(n); return Number.isInteger(v) ? String(v) : roNum(v); };
 
 export function specialtyReports(inp: PackageInputs): SpecialtyReport[] {
   const p = inp.project;
@@ -36,7 +39,7 @@ export function specialtyReports(inp: PackageInputs): SpecialtyReport[] {
           title: "1. Date de intrare din proiect",
           paragraphs: [],
           bullets: [
-            `Construcție parter, ${p.moduleCount === 1 ? "un modul" : `${p.moduleCount} module`} prefabricate din lemn C24, ${p.gridCols * 3} × ${p.gridRows * 3} m în plan, H max ${roNum(p.totalHeightM)} m, acoperiș plat.`,
+            `Construcție parter, ${p.moduleCount === 1 ? "un modul" : `${p.moduleCount} module`} prefabricate din lemn C24, ${planM(p.gridCols)} × ${planM(p.gridRows)} m în plan, H max ${roNum(p.totalHeightM)} m, acoperiș plat.`,
             "Pereți din cadre de lemn de 25 cm (montanți la max. 62,5 cm) contravântuiți cu OSB; casetă de pardoseală 25 cm; grinzi de acoperiș din lemn; prinderi numai mecanice.",
             `Fundație: ${FOUNDATION_294_RO[p.foundation]} (planșa A-02, de principiu).`,
           ],

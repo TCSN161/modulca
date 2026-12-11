@@ -9,6 +9,47 @@ import { doorCentreM, resolveDoor } from "@/features/design/door";
 import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
 import { MODULE_EXT_M } from "../projectData";
 import { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/features/design/specs/moduleSpec";
+import { GRID_PITCH_M, rowLength } from "@/features/design/sharedWalls";
+
+/**
+ * 5.33e: modules sit on the 2.75 m pitch (one shared wall on the grid axis,
+ * sharedWalls.ts); every module keeps its 3.00 m box, so a single module is
+ * drawn exactly as before. `PITCH_M` = 2.75, `spanM(n)` = n × 2.75 + 0.25.
+ */
+export const PITCH_M = GRID_PITCH_M;
+export const spanM = rowLength;
+/** Centre of a shared wall from the module edge, m (frame on the axis): 0.125. */
+export const SHARED_AXIS_M = MODULE_WALL_M / 2;
+
+/** North-west corner of a module in footprint metres (from the north-west corner of the bounding box). */
+export function moduleXY(m: Pick<ModuleConfig, "row" | "col">, b: { minRow: number; minCol: number }): { x: number; y: number } {
+  return { x: Math.round((m.col - b.minCol) * PITCH_M * 1e6) / 1e6, y: Math.round((m.row - b.minRow) * PITCH_M * 1e6) / 1e6 };
+}
+
+/** Outside size of the footprint (bounding box), m: one module 3.00 × 3.00, two in a row 5.75 × 3.00. */
+export function footprintM(modules: ModuleConfig[]): { w: number; d: number } {
+  if (!modules.length) return { w: 0, d: 0 };
+  const b = gridBox(modules);
+  return { w: spanM(b.maxCol - b.minCol + 1), d: spanM(b.maxRow - b.minRow + 1) };
+}
+
+/** Modules in a run of `lengthM` (façade / section): 3.00 → 1, 5.75 → 2. */
+export const runCount = (lengthM: number) => Math.max(1, Math.round((lengthM - MODULE_WALL_M) / PITCH_M));
+
+/**
+ * Support lines along a run of n modules, m from its start: 0.20 in from an
+ * outer edge, 1.50 in the middle of each module, and ONE line on the axis of
+ * each shared wall (2.875 for two modules). One module: 0.20 · 1.50 · 2.80.
+ */
+export function supportLine(n: number): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const o = i * PITCH_M;
+    out.push(i === 0 ? 0.2 : o + SHARED_AXIS_M, o + MODULE_EXT_M / 2);
+    if (i === n - 1) out.push(o + MODULE_EXT_M - 0.2);
+  }
+  return out.map((v) => Math.round(v * 1000) / 1000);
+}
 
 /**
  * Scale denominator for the whole set.
@@ -20,7 +61,7 @@ import { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/fe
  */
 export function setScale(p: Pick<ProjectData, "gridCols" | "gridRows">, level: PackageLevel = "P2"): number {
   if (level === "P3" || level === "P4") return 50;
-  const extent = Math.max(p.gridCols, p.gridRows) * MODULE_EXT_M;
+  const extent = spanM(Math.max(p.gridCols, p.gridRows));
   if (extent <= 3.5) return 25;
   if (extent <= 7.5) return 50;
   return 100;
@@ -81,7 +122,8 @@ export interface Support {
 
 /**
  * Point supports under every module: a 3 × 3 grid, 0.20 m in from the edge
- * (≤ 1.30 m spacing). Shared edges reuse the same line of supports.
+ * (≤ 1.30 m spacing). 5.33e: under a shared wall ONE line on its axis
+ * (0.125 from the module edge), used by both modules.
  * Concrete variant has no point supports (raft drawn as one slab).
  */
 export function supports(modules: ModuleConfig[], f: FoundationVariant): Support[] {
@@ -89,13 +131,17 @@ export function supports(modules: ModuleConfig[], f: FoundationVariant): Support
   const b = gridBox(modules);
   const seen = new Set<string>();
   const out: Support[] = [];
-  const offs = [0.2, MODULE_EXT_M / 2, MODULE_EXT_M - 0.2];
+  const at = new Set(modules.map((m) => `${m.row},${m.col}`));
+  const has = (r: number, c: number) => at.has(`${r},${c}`);
+  const offs = (before: boolean, after: boolean) =>
+    [before ? SHARED_AXIS_M : 0.2, MODULE_EXT_M / 2, after ? MODULE_EXT_M - SHARED_AXIS_M : MODULE_EXT_M - 0.2];
   for (const m of modules) {
-    const ox = (m.col - b.minCol) * MODULE_EXT_M;
-    const oy = (m.row - b.minRow) * MODULE_EXT_M;
-    for (const dx of offs) for (const dy of offs) {
-      const x = Math.round((ox + dx) * 100) / 100;
-      const y = Math.round((oy + dy) * 100) / 100;
+    const { x: ox, y: oy } = moduleXY(m, b);
+    const xs = offs(has(m.row, m.col - 1), has(m.row, m.col + 1));
+    const ys = offs(has(m.row - 1, m.col), has(m.row + 1, m.col));
+    for (const dx of xs) for (const dy of ys) {
+      const x = Math.round((ox + dx) * 1000) / 1000;
+      const y = Math.round((oy + dy) * 1000) / 1000;
       const k = `${x},${y}`;
       if (!seen.has(k)) { seen.add(k); out.push({ x, y }); }
     }
@@ -138,7 +184,7 @@ export function facadeModules(modules: ModuleConfig[], side: WallSide): ModuleCo
 export function facadeWidth(modules: ModuleConfig[], side: WallSide): number {
   const b = gridBox(modules);
   const n = side === "north" || side === "south" ? b.maxCol - b.minCol + 1 : b.maxRow - b.minRow + 1;
-  return n * MODULE_EXT_M;
+  return spanM(n);
 }
 
 export function openings(modules: ModuleConfig[], side: WallSide, p: Pick<ProjectData, "heightVariant">): Opening[] {
@@ -150,7 +196,7 @@ export function openings(modules: ModuleConfig[], side: WallSide, p: Pick<Projec
     const wt: WallType = m.wallConfigs?.[side] ?? "solid";
     if (wt !== "door" && wt !== "window") continue;
     const idx = horizontal ? m.col - b.minCol : m.row - b.minRow;
-    const fromWestOrNorth = idx * MODULE_EXT_M;
+    const fromWestOrNorth = idx * PITCH_M;
     const width = wt === "door" ? 0.9 : 1.2;
     const off = wt === "door" ? doorOffset(m, side) : 0;
     const centre = fromWestOrNorth + MODULE_EXT_M / 2 + off;
@@ -199,10 +245,10 @@ export function sectionCut(modules: ModuleConfig[]): { col: number; x: number } 
   const door = modules.find((m) => m.row === b.maxRow && m.wallConfigs?.south === "door");
   if (door) {
     const col = door.col - b.minCol;
-    return { col, x: Math.round((col * MODULE_EXT_M + MODULE_EXT_M / 2 + doorOffset(door, "south")) * 100) / 100 };
+    return { col, x: Math.round((col * PITCH_M + MODULE_EXT_M / 2 + doorOffset(door, "south")) * 100) / 100 };
   }
   const col = Math.floor((b.maxCol - b.minCol) / 2);
-  return { col, x: col * MODULE_EXT_M + MODULE_EXT_M / 2 };
+  return { col, x: Math.round((col * PITCH_M + MODULE_EXT_M / 2) * 100) / 100 };
 }
 
 /** 5.27 (A5): downpipes on the north gutter: one up to 6 m of gutter, two beyond (at the ends). */

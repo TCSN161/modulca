@@ -14,7 +14,7 @@
  */
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { MODULE_EXT_M } from "./projectData";
-import { WALL_M, gridBox } from "./drawings/geometry";
+import { WALL_M, gridBox, moduleXY } from "./drawings/geometry";
 import { moduleOpenings, type PlanOpening } from "./drawings/planFloor";
 import { siteChecks, siteLayoutFor } from "./sitePlan";
 import type { PackageInputs } from "./types";
@@ -98,7 +98,7 @@ export function electricalLayout(modules: ModuleConfig[]): ElectricalLayout {
   let exteriorDoors = 0;
   let panelDone = false;
   for (const m of modules) {
-    const mx = (m.col - b.minCol) * MODULE_EXT_M, my = (m.row - b.minRow) * MODULE_EXT_M;
+    const { x: mx, y: my } = moduleXY(m, b); // 5.33e: 2.75 m pitch
     const exterior = (s: WallSide) => !at.has(`${m.row + STEP[s][0]},${m.col + STEP[s][1]}`);
     const ops = moduleOpenings(m);
     const extDoors = ops.filter((o) => o.kind === "door" && exterior(o.side));

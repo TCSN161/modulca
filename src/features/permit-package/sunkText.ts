@@ -6,6 +6,7 @@
  * when the project uses the sunk variant. Orientative, engineer to confirm.
  */
 import { roNum } from "./conformity";
+import { rowLength } from "@/features/design/sharedWalls";
 import { buildUp } from "./drawings/geometry";
 import type { TextSection } from "./memoriu";
 import { SITE_CHECKS } from "./siteChecklist";
@@ -29,7 +30,7 @@ export function sunkEntranceRo(): string {
 
 /** "4. Soluția constructivă" → infrastructure paragraph. */
 export function sunkInfrastructureRo(p: P): string {
-  const vol = digVolumeM3(p.gridCols * 3, p.gridRows * 3);
+  const vol = digVolumeM3(rowLength(p.gridCols), rowLength(p.gridRows));
   return `Infrastructură (modul jos îngropat). Modulul stă într-o cuvă drenată umplută cu pietriș, fără beton și fără fundație: săpătură de ≈ ${roNum(-LV.dishBottom)} m (≈ ${roNum(vol, 1)} m³), cu ${roNum(SUNK_PLAN.overhang)} m în plus pe fiecare latură, geotextil, piatră spartă compactată, pat de pietriș și dren perimetral. Caseta de pardoseală se reazemă pe reazeme reglabile, cu dedesubtul la ${tn(LV.cassetteBottom)} m și pardoseala la ${tn(LV.floorTop)} m față de terenul natural. Lemnul nu stă în pământ: sub casetă rămâne un spațiu ventilat de 15 cm deasupra pietrișului (DIN 68800-2, varianta cu pietriș 16/32), iar caseta rămâne în clasa de utilizare 3.1 (EN 335). La demontare, modulul și reazemele se ridică, pietrișul se poate refolosi, iar groapa se umple. Detaliu: planșa A-07.`;
 }
 

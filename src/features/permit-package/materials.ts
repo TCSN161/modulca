@@ -15,6 +15,7 @@ import { MVP_ROOF_PIR_MM } from "@/features/design/specs/tierBuildUps";
 import { buildUp, downpipeCount, entranceSteps, openings, supports } from "./drawings/geometry";
 import { MODULE_EXT_M, MODULE_INT_M } from "./projectData";
 import type { ProjectData } from "./types";
+import { rowLength } from "@/features/design/sharedWalls";
 import { sunkBaseLines, sunkDoorLines } from "./sunkMaterials";
 import { electricalQuantities } from "./electrical";
 
@@ -103,7 +104,7 @@ export function materialList(modules: ModuleConfig[], project: ProjectData, o: {
   } else if (project.foundation === "screw-piles") {
     out.push({ group: "fundare", nameRo: "Pilot metalic înșurubat, zincat", spec: "Ø76 mm, L 1,0–1,5 m, placă de capăt 15×15 cm", unit: "buc", quantity: sup, dopStandard: "ETA / evaluare tehnică (fără standard armonizat)" });
   } else {
-    const raft = r1(((project.gridCols * MODULE_EXT_M + 0.2) * (project.gridRows * MODULE_EXT_M + 0.2)));
+    const raft = r1(((rowLength(project.gridCols) + 0.2) * (rowLength(project.gridRows) + 0.2)));
     out.push({ group: "fundare", nameRo: "Beton C20/25 pentru radier", spec: "radier 15 cm", unit: "m³", quantity: r1(raft * 0.15), dopStandard: "EN 206 (certificat de conformitate)" });
     out.push({ group: "fundare", nameRo: "Plasă sudată din oțel", spec: "Ø6 / 15×15 cm", unit: "m²", quantity: raft, dopStandard: "SR 438 / EN 10080" });
     out.push({ group: "fundare", nameRo: "Pietriș compactat + folie PE", spec: "pat 15 cm", unit: "m³", quantity: r1(raft * 0.15), dopStandard: "EN 13242" });
@@ -130,14 +131,14 @@ export function materialList(modules: ModuleConfig[], project: ProjectData, o: {
   out.push(fromPrice("anvelopa", "ext-wood-cladding", r1(env.net * 1.1), "EN 14915", "Lambriu exterior din lemn tratat", project.claddingRo));
 
   // ── Acoperiș plat (R10 §6) ──
-  const perim = 2 * (project.gridCols + project.gridRows) * MODULE_EXT_M;
+  const perim = 2 * (rowLength(project.gridCols) + rowLength(project.gridRows)); // 5.33e: 2.75 m pitch
   const pipes = downpipeCount(modules);
   out.push({ group: "acoperis", nameRo: "Barieră de vapori de terasă", spec: "pe platelaj, ridicată pe contur", unit: "m²", quantity: r1(floor * 1.15), dopStandard: "EN 13970 / EN 13984" });
   out.push({ group: "acoperis", nameRo: `Plăci PIR pentru terase ${MVP_ROOF_PIR_MM} mm`, spec: "lipite sau fixate mecanic; grosime de confirmat de inginer", unit: "m²", quantity: r1(floor), dopStandard: "EN 13165" });
   out.push(fromPrice("acoperis", "roof-flat-epdm", r1(floor * 1.15), "EN 13956", "Membrană EPDM", "1,14 mm, lipită, cu întoarceri la atic"));
   out.push({ group: "acoperis", nameRo: "Folie anticondens", spec: "pe aticul din lemn, sub șorțul de tablă", unit: "m²", quantity: r1(perim * 0.5), dopStandard: "EN 13859-1" });
   out.push({ group: "acoperis", nameRo: "Șorț și atic din tablă", spec: "tablă zincată vopsită", unit: "m", quantity: r1(perim), dopStandard: "EN 14782" });
-  out.push({ group: "acoperis", nameRo: "Jgheab semirotund", spec: "Ø125 mm, pe latura de nord, cu cârlige", unit: "m", quantity: r1(project.gridCols * MODULE_EXT_M + 0.2), dopStandard: "EN 612" });
+  out.push({ group: "acoperis", nameRo: "Jgheab semirotund", spec: "Ø125 mm, pe latura de nord, cu cârlige", unit: "m", quantity: r1(rowLength(project.gridCols) + 0.2), dopStandard: "EN 612" });
   out.push({ group: "acoperis", nameRo: "Burlan cu cot de descărcare", spec: `Ø80 mm, ${pipes} buc.`, unit: "m", quantity: r1(pipes * (env.wallH + 0.5)), dopStandard: "EN 612" });
 
   // ── Tâmplărie ──

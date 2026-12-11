@@ -12,6 +12,7 @@ import { INSULATION_LINE_RO, ROOF_FORM_RO } from "./drawings/layers";
 import { MVP_BUILDUP_RO } from "@/features/design/specs/tierBuildUps";
 import { lowHeightWarningRo } from "./lowHeight";
 import { roDate } from "./projectData";
+import { rowLength } from "@/features/design/sharedWalls";
 import { sunkEntranceRo, sunkHeightStackRo, sunkInfrastructureRo, sunkProject, sunkSectionsRo } from "./sunkText";
 import { FIRM, PHASE_RO } from "./titleBlock";
 import type { PackageInputs } from "./types";
@@ -81,7 +82,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
   const items = checkArt299(inp);
   const verdict = ELIGIBILITY_RO[eligibility(items)];
   const modules = project.moduleCount === 1 ? "un modul prefabricat" : `${project.moduleCount} module prefabricate`;
-  const dims = `${roNum(project.gridCols * 3)} × ${roNum(project.gridRows * 3)} m`;
+  const dims = `${roNum(rowLength(project.gridCols))} × ${roNum(rowLength(project.gridRows))} m`; // 5.33e: n × 2.75 + 0.25
   const lowWarning = lowHeightWarningRo(project);
 
   return [

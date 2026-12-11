@@ -14,12 +14,15 @@ import { p4Eligibility, type P4Reason } from "./levelsP4";
 import type { TextSection } from "./memoriu";
 import { areaBalance, memoriuP3 } from "./memoriuP3";
 import { roDate } from "./projectData";
+import { rowLength } from "@/features/design/sharedWalls";
 import { worksRo } from "./notification";
 import { FIRM, PHASE_RO } from "./titleBlock";
 import type { PackageInputs } from "./types";
 
 const m2 = (v?: number) => (v === undefined ? "……… m²" : `${roNum(v)} m²`);
 const pct = (v?: number) => (v === undefined ? "……… %" : `${roNum(v)} %`);
+/** 5.33e: outside length of n modules in plan (n × 2,75 + 0,25 m; one module "3"). */
+const planM = (n: number) => { const v = rowLength(n); return Number.isInteger(v) ? String(v) : roNum(v); };
 
 export const P4_REASON_RO: Record<P4Reason, string> = {
   urban: "terenul este în localitate urbană (art. 294 și 299 privesc doar mediul rural)",
@@ -59,7 +62,7 @@ export function memoriuCu(inp: PackageInputs): TextSection[] {
       paragraphs: [],
       bullets: [
         `Funcțiunea: anexă — ${project.useRo}; regim de înălțime parter; acoperiș plat.`,
-        `${project.moduleCount === 1 ? "Un modul prefabricat" : `${project.moduleCount} module prefabricate`} din lemn, ${project.gridCols * 3} × ${project.gridRows * 3} m în plan; Sc = Sd = ${m2(b.annexScM2)}, Su = ${m2(b.annexSuM2)}; H max = ${roNum(project.totalHeightM)} m de la teren.`,
+        `${project.moduleCount === 1 ? "Un modul prefabricat" : `${project.moduleCount} module prefabricate`} din lemn, ${planM(project.gridCols)} × ${planM(project.gridRows)} m în plan; Sc = Sd = ${m2(b.annexScM2)}, Su = ${m2(b.annexSuM2)}; H max = ${roNum(project.totalHeightM)} m de la teren.`,
         `POT propus: ${pct(b.potProposed)} · CUT propus: ${b.cutProposed === undefined ? "………" : roNum(b.cutProposed, 3)} (locuința socotită cu parter, de corectat de arhitect).`,
         `Utilități: ${project.electrical ? "energie electrică din tabloul locuinței (fără branșament nou)" : "fără instalații"}; fără apă, canalizare sau gaz; apele pluviale pe terenul propriu.`,
       ],
