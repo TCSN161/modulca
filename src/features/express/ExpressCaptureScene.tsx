@@ -1,39 +1,47 @@
 "use client";
 
 /**
- * Hidden 3D scene for Express img2img (8.02 part 2).
+ * Hidden 3D scene for Express img2img (8.02 part 2, rebuilt in 8.04).
  *
  * An off-screen R3F canvas (1024×576, dpr 1) that draws the house from the
- * design store with Chat 5's public pieces (module3d, cameraPresets,
- * depthCapture) and registers a capturer in clientDeps: preset camera → RGB
- * JPEG base + linear depth PNG. Nothing in Chat 5 is modified.
+ * design store and registers a capturer in clientDeps: preset camera → RGB
+ * JPEG base + linear depth PNG.
+ *
+ * 8.04: the house is drawn with the 3D viewer's layers, exactly like the
+ * Render step preview (5.34 RenderHouseScene): base on pads, rooms with
+ * furniture, vertical timber cladding, flat roof, 2.75 m pitch with shared
+ * walls, module heights. So an Express base image looks like the manual one.
+ * Overview = cutaway (no roof); interior = eye height above the raised floor;
+ * exterior = Chat 5's direction and eye height, walked in until the house
+ * fills the frame (captureFraming.ts: wide L / U shapes were small).
  *
  * No WebGL (Linux Chrome without GPU, Sentry "Error creating WebGL context"),
  * a lost context or a crash inside the canvas → the capturer is unregistered
  * and the orchestrator falls back to text2img. It never throws to the page.
  */
-import { Component, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
-import { PerspectiveCamera, type Group } from "three";
-import { useDesignStore, getEffectiveThickness, type ModuleConfig } from "@/features/design/store";
-import { FLOOR_MATERIALS, WALL_MATERIALS } from "@/features/design/layouts";
-import { getModuleLayout } from "@/features/design/layoutRotation";
+import * as THREE from "three";
+import { useDesignStore } from "@/features/design/store";
+import { facadeColor } from "@/features/design/viewerPrefs";
+import { buildHouse, houseBounds, M, type HouseBounds, type ModuleInfo } from "@/features/design/components/viewer/houseModel";
+import { Base, Envelope } from "@/features/design/components/viewer/layers/Envelope";
+import { Rooms } from "@/features/design/components/viewer/layers/Rooms";
 import {
-  MODULE_SIZE, WALL_HEIGHT, ModuleWalls, ModuleFloor, ModuleCeiling, StaticFurniturePiece,
-} from "@/features/design/components/shared/module3d";
-import {
-  computeCameraPose, focalToVerticalFov, gridBounds, PRESET_FOCAL_MM, type FootprintBounds,
+  computeCameraPose, focalToVerticalFov, PRESET_FOCAL_MM, type CameraPose,
 } from "@/features/design/components/render/cameraPresets";
 import { captureDepthPng, captureRgbPng } from "@/features/design/components/render/depthCapture";
 import { toJpegDataUrl, toPngDataUrl, BASE_IMAGE_QUALITY } from "@/features/design/components/render/renderImage";
 import { markSceneCapturePending, registerSceneCapture } from "./clientDeps";
+import { fitExteriorPose } from "./captureFraming";
 import { EXPRESS_RENDER_SIZE } from "./renderPlan";
 import type { ExpressRenderView } from "./types";
 
 /** GLB furniture may still be loading: wait at most this long before capturing anyway. */
 const ASSET_WAIT_MS = 8_000;
 const CAPTURE_TIMEOUT_MS = 20_000;
+const ASPECT = EXPRESS_RENDER_SIZE.width / EXPRESS_RENDER_SIZE.height;
 
 /** True when the browser can create a WebGL context (released right away). */
 export function hasWebGL(): boolean {
@@ -54,45 +62,69 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | null> {
   return Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
 }
 
-function roomBounds(m: ModuleConfig): FootprintBounds {
-  return { minX: m.col * MODULE_SIZE, maxX: (m.col + 1) * MODULE_SIZE, minZ: m.row * MODULE_SIZE, maxZ: (m.row + 1) * MODULE_SIZE };
+/** Camera for a view: the Render step's presets, with Express's tighter exterior. */
+export function expressPose(view: ExpressRenderView, house: ModuleInfo[], b: HouseBounds): CameraPose {
+  if (view === "exterior") return fitExteriorPose(b, focalToVerticalFov(PRESET_FOCAL_MM.exterior), ASPECT);
+  const living = house.find((h) => h.module.moduleType === "living") ?? house[0];
+  const room = { minX: living.x, maxX: living.x + M, minZ: living.z, maxZ: living.z + M };
+  const pose = computeCameraPose(view, b, room);
+  if (view !== "interior") return pose;
+  // interior: eye height above the raised floor, not above the ground (as RenderHouseScene)
+  const lift = living.heights.floorTopM;
+  const up = (v: [number, number, number]): [number, number, number] => [v[0], v[1] + lift, v[2]];
+  return { ...pose, position: up(pose.position), target: up(pose.target) };
 }
 
-function House({ modules, ceilingRef }: { modules: ModuleConfig[]; ceilingRef: React.RefObject<Group | null> }) {
+/** The house as the viewer draws it; roof and ceilings follow the view being captured. */
+function House({ house, view }: { house: ModuleInfo[]; view: ExpressRenderView }) {
+  const facadeId = useDesignStore((s) => s.viewerPrefs.facade);
   return (
     <>
-      {modules.map((mod) => {
-        const ox = mod.col * MODULE_SIZE;
-        const oz = mod.row * MODULE_SIZE;
-        const floorColor = FLOOR_MATERIALS.find((f) => f.id === mod.floorFinish)?.color || "#D4A76A";
-        const wallColor = WALL_MATERIALS.find((w) => w.id === mod.wallColor)?.color || "#F0EDE5";
-        const { furniture, overrides } = getModuleLayout(mod);
-        return (
-          <group key={`m-${mod.row}-${mod.col}`}>
-            <ModuleFloor offsetX={ox} offsetZ={oz} color={floorColor} />
-            <ModuleWalls module={mod} showSwing={false} wallConfigs={mod.wallConfigs} wallColor={wallColor} offsetX={ox} offsetZ={oz} wallThickness={getEffectiveThickness(mod)} />
-            {furniture.map((item) => (
-              <StaticFurniturePiece key={item.id} item={item} override={overrides[item.id]} offsetX={ox} offsetZ={oz} />
-            ))}
-          </group>
-        );
-      })}
-      {/* Ceilings: shown for the interior and the eye-level exterior, hidden for the cutaway overview */}
-      <group ref={ceilingRef}>
-        {modules.map((mod) => (
-          <ModuleCeiling key={`c-${mod.row}-${mod.col}`} offsetX={mod.col * MODULE_SIZE} offsetZ={mod.row * MODULE_SIZE} />
-        ))}
-      </group>
+      <Base house={house} />
+      <Rooms house={house} cut={false} furniture ceilings={view === "interior"} swing={false} />
+      <Envelope house={house} facade={facadeColor(facadeId)} roof={view !== "overview"} />
     </>
   );
 }
 
-function CaptureRig({ modules, ceilingRef }: { modules: ModuleConfig[]; ceilingRef: React.RefObject<Group | null> }) {
+function Lights({ b }: { b: HouseBounds }) {
+  // Daylight of the 3D viewer / Render preview (RenderHouseScene LIGHT.daylight)
+  const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
+  const radius = Math.hypot(b.maxX - b.minX, b.maxZ - b.minZ) / 2 + 3;
+  return (
+    <>
+      <color attach="background" args={["#f6f5f1"]} />
+      <hemisphereLight args={["#ffffff", "#cfc8bb", 1.1]} />
+      <directionalLight
+        position={[cx + radius * 0.5, radius * 1.4 + 4, cz + radius]}
+        intensity={1.5}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-radius}
+        shadow-camera-right={radius}
+        shadow-camera-top={radius}
+        shadow-camera-bottom={-radius}
+        shadow-camera-near={0.5}
+        shadow-camera-far={radius * 4 + 20}
+        shadow-bias={-0.0002}
+        shadow-normalBias={0.03}
+      />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[cx, -0.01, cz]} receiveShadow>
+        <planeGeometry args={[400, 400]} />
+        <shadowMaterial transparent opacity={0.16} />
+      </mesh>
+    </>
+  );
+}
+
+function CaptureRig({ house, b, setView }: { house: ModuleInfo[]; b: HouseBounds; setView: (v: ExpressRenderView) => void }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
-  const modulesRef = useRef(modules);
-  modulesRef.current = modules;
+  const latest = useRef({ house, b });
+  useEffect(() => {
+    latest.current = { house, b };
+  }, [house, b]);
 
   useEffect(() => {
     const canvas = gl.domElement;
@@ -100,29 +132,27 @@ function CaptureRig({ modules, ceilingRef }: { modules: ModuleConfig[]; ceilingR
     canvas.addEventListener("webglcontextlost", onLost);
 
     async function capture(view: ExpressRenderView) {
-      // let React commit the latest modules (applyDesign ran just before)
+      // roof / ceilings follow the view; let React commit it and the latest modules (applyDesign ran just before)
+      setView(view);
       await nextFrame();
       await nextFrame();
-      const mods = modulesRef.current;
-      if (mods.length === 0 || !(camera instanceof PerspectiveCamera)) return null;
+      const { house: h, b: hb } = latest.current;
+      if (h.length === 0 || !(camera instanceof THREE.PerspectiveCamera)) return null;
       const t0 = Date.now();
       while (useProgress.getState().active && Date.now() - t0 < ASSET_WAIT_MS) await nextFrame();
 
-      const house = gridBounds(mods, MODULE_SIZE);
-      const living = mods.find((m) => m.moduleType === "living") ?? mods[0];
-      const pose = computeCameraPose(view, house, roomBounds(living));
+      const pose = expressPose(view, h, hb);
       camera.position.set(...pose.position);
       camera.lookAt(...pose.target);
       camera.fov = focalToVerticalFov(PRESET_FOCAL_MM[view]);
-      camera.aspect = EXPRESS_RENDER_SIZE.width / EXPRESS_RENDER_SIZE.height;
+      camera.aspect = ASPECT;
       camera.updateProjectionMatrix();
-      if (ceilingRef.current) ceilingRef.current.visible = view !== "overview";
 
       const rgb = captureRgbPng(gl, scene, camera);
       if (!rgb || rgb.length < 1000) return null;
-      const cx = (house.minX + house.maxX) / 2, cz = (house.minZ + house.maxZ) / 2;
-      const radius = Math.hypot(house.maxX - house.minX, house.maxZ - house.minZ, WALL_HEIGHT) / 2 + 0.5;
-      const depth = captureDepthPng(gl, scene, camera, [cx, WALL_HEIGHT / 2, cz], radius);
+      const cx = (hb.minX + hb.maxX) / 2, cz = (hb.minZ + hb.maxZ) / 2;
+      const radius = Math.hypot(hb.maxX - hb.minX, hb.maxY - hb.minY, hb.maxZ - hb.minZ) / 2 + 0.5;
+      const depth = captureDepthPng(gl, scene, camera, [cx, (hb.minY + hb.maxY) / 2, cz], radius);
       const baseImage = await toJpegDataUrl(rgb, EXPRESS_RENDER_SIZE.width, BASE_IMAGE_QUALITY);
       const controlImage = depth ? await toPngDataUrl(depth, EXPRESS_RENDER_SIZE.width) : null;
       return { baseImage, controlImage };
@@ -140,7 +170,7 @@ function CaptureRig({ modules, ceilingRef }: { modules: ModuleConfig[]; ceilingR
       canvas.removeEventListener("webglcontextlost", onLost);
       registerSceneCapture(null);
     };
-  }, [gl, scene, camera, ceilingRef]);
+  }, [gl, scene, camera, setView]);
 
   return null;
 }
@@ -161,7 +191,9 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 export default function ExpressCaptureScene() {
   const modules = useDesignStore((s) => s.modules);
-  const ceilingRef = useRef<Group | null>(null);
+  const house = useMemo(() => buildHouse(modules), [modules]);
+  const b = useMemo(() => houseBounds(house), [house]);
+  const [view, setView] = useState<ExpressRenderView>("exterior");
   const webgl = useMemo(() => (typeof document === "undefined" ? false : hasWebGL()), []);
   useEffect(() => {
     if (webgl) markSceneCapturePending();
@@ -176,24 +208,19 @@ export default function ExpressCaptureScene() {
     >
       <SceneBoundary>
         <Canvas
-          shadows
+          shadows={{ type: THREE.PCFShadowMap, enabled: true }}
           dpr={1}
           frameloop="demand"
           gl={{ preserveDrawingBuffer: true, antialias: true }}
-          camera={{ position: [10, 8, 10], fov: 50, near: 0.05, far: 200 }}
+          camera={{ position: [10, 8, 10], fov: 50, near: 0.05, far: 300 }}
+          onCreated={({ gl }) => {
+            gl.localClippingEnabled = true;
+          }}
           style={{ width: EXPRESS_RENDER_SIZE.width, height: EXPRESS_RENDER_SIZE.height }}
         >
-          <color attach="background" args={["#e8f0f8"]} />
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[20, 25, 12]} intensity={1.4} color="#fff8e7" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}
-            shadow-camera-left={-25} shadow-camera-right={25} shadow-camera-top={25} shadow-camera-bottom={-25} shadow-camera-far={80} />
-          <directionalLight position={[-10, 12, -6]} intensity={0.3} />
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
-            <planeGeometry args={[200, 200]} />
-            <meshStandardMaterial color="#cfd8c4" roughness={1} />
-          </mesh>
-          <House modules={modules} ceilingRef={ceilingRef} />
-          <CaptureRig modules={modules} ceilingRef={ceilingRef} />
+          <Lights b={b} />
+          {house.length > 0 && <House house={house} view={view} />}
+          <CaptureRig house={house} b={b} setView={setView} />
         </Canvas>
       </SceneBoundary>
     </div>
