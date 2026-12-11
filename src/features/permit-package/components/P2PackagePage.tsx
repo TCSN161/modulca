@@ -39,7 +39,7 @@ import { billingErrors, EMPTY_BILLING } from "@/features/invoicing/buyer";
 import type { BillingInput } from "@/features/invoicing/types";
 
 type Busy = null | "preview" | "pay" | "download" | "checking";
-type Notice = null | "cancelled" | "notConfirmed" | "error" | "signIn" | "saveProject" | "ordersNotReady" | "creditCovers";
+type Notice = null | "cancelled" | "notConfirmed" | "error" | "signIn" | "saveProject" | "ordersNotReady";
 
 function activeProjectName(): string {
   try {
@@ -143,6 +143,8 @@ export default function P2PackagePage() {
   const routeLevel = useMemo(() => packageLevel(modules, dossier), [modules, dossier]);
   const level = p3Sale ? "P3" : routeLevel;
   const forSale = level === "P2" || p3Sale;
+  // 5.35: the P2 credit covers P3 → no Stripe, no billing data.
+  const freeUpgrade = p3Sale && q?.quote?.amountCents === 0;
   const T = p3Sale ? { ...SALES_UI, ...SALES_UI_P3 } : SALES_UI;
 
   const inputs = (watermark?: string) => ({
@@ -169,7 +171,7 @@ export default function P2PackagePage() {
     setBusy("pay");
     setNotice(null);
     try {
-      if (q?.invoicing && billingErrors(billing).length > 0) {
+      if (q?.invoicing && !freeUpgrade && billingErrors(billing).length > 0) {
         setBillingErr(true);
         setBusy(null);
         return;
@@ -179,11 +181,10 @@ export default function P2PackagePage() {
         window.location.href = r.url;
         return;
       }
-      if (r.code === "already_paid") setPaid(true);
+      if (r.paid || r.code === "already_paid") setPaid(true);
       else if (r.code === "auth_required") setNotice("signIn");
       else if (r.code === "orders_not_ready" || r.code === "invoicing_not_ready" || r.code === "invoicing_required") setNotice("ordersNotReady");
       else if (r.code === "billing_invalid") setBillingErr(true);
-      else if (r.code === "credit_covers_price") setNotice("creditCovers");
       else setNotice("error");
       await refresh();
     } catch {
@@ -230,7 +231,7 @@ export default function P2PackagePage() {
               </section>
             )}
 
-            {forSale && q.invoicing && !paid && (
+            {forSale && q.invoicing && !paid && !freeUpgrade && (
               <BillingForm
                 value={billing}
                 onChange={setBilling}
@@ -288,13 +289,13 @@ export default function P2PackagePage() {
                     onClick={pay}
                     data-testid="p2-pay"
                   >
-                    {busy === "pay" ? SALES_UI.redirecting[lang] : `${SALES_UI.pay[lang]}${quote ? ` · ${money(quote.amountCents, lang)}` : ""}`}
+                    {busy === "pay" ? (freeUpgrade ? SALES_UI.loading : SALES_UI.redirecting)[lang] : freeUpgrade ? SALES_UI_P3.freeUpgrade[lang] : `${SALES_UI.pay[lang]}${quote ? ` · ${money(quote.amountCents, lang)}` : ""}`}
                   </button>
                 </div>
               )}
 
               {busy === "checking" && <p className="text-xs text-gray-600">{SALES_UI.checking[lang]}</p>}
-              {notice && <p className="text-xs text-amber-800" data-testid="p2-notice">{(notice === "creditCovers" ? SALES_UI_P3.creditCovers : SALES_UI[notice])[lang]}</p>}
+              {notice && <p className="text-xs text-amber-800" data-testid="p2-notice">{SALES_UI[notice][lang]}</p>}
               {!paid && blocks.length === 0 && softBlocks.map((r) => (
                 <p key={r} className="text-xs text-gray-600">{blockText(r)}</p>
               ))}

@@ -57,8 +57,8 @@ export async function fetchQuote(b: SaleBody): Promise<QuoteResponse> {
   return { ...data, enabled: true };
 }
 
-export async function startCheckout(b: SaleBody): Promise<{ url?: string; code?: string; reasons?: string[]; fields?: string[] }> {
-  const { data } = await post<{ url?: string; code?: string; reasons?: string[]; fields?: string[] }>("/api/packages/checkout", b);
+export async function startCheckout(b: SaleBody): Promise<{ url?: string; paid?: boolean; code?: string; reasons?: string[]; fields?: string[] }> {
+  const { data } = await post<{ url?: string; paid?: boolean; code?: string; reasons?: string[]; fields?: string[] }>("/api/packages/checkout", b);
   return data;
 }
 

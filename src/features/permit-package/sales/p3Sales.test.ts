@@ -4,11 +4,11 @@ import type { ModuleConfig } from "@/features/design/store";
 import { normalizeDossier } from "../dossier/types";
 import { SAMPLE_MODULES } from "../sample";
 import {
-  hasApprovedP3Prices, isP3SalesEnabled, LAUNCH_BUYERS, P3_PRICES_APPROVED, P3_PRICES_EUR_PLACEHOLDER, p3Prices,
+  isP3SalesEnabled, isStripeKeyAllowed, LAUNCH_BUYERS, P3_PRICES_EUR, p3Prices,
 } from "./config";
 import { quotePackage, quoteP2, quoteP3 } from "./pricing";
 import { packageLevel, p3SaleEligibility, withoutPersonalP3 } from "./eligibilityP3";
-import { countPaidOrders, isCreditUsed } from "./orders";
+import { countPaidOrders, createFreeUpgrade, findPaidOrder, freeUpgradeKey, isCreditUsed, markOrderRefunded } from "./orders";
 import { saleLevel, saleState, type SaleContext } from "./server";
 
 const DOSSIER = normalizeDossier({
@@ -33,19 +33,21 @@ describe("P3 flags", () => {
     expect(isP3SalesEnabled({ PACKAGE_SALES_ENABLED: "1", PACKAGE_SALES_P3_ENABLED: "1" })).toBe(true);
   });
 
-  it("placeholder prices are not approved: a live P3 payment needs Costin's numbers", () => {
-    expect(P3_PRICES_APPROVED).toBe(false);
-    expect(hasApprovedP3Prices({})).toBe(false);
-    const his = JSON.stringify({ A: { full: 300, launch: 200 }, B: { full: 400, launch: 280 }, C: { full: 500, launch: 340 } });
-    expect(hasApprovedP3Prices({ P3_PRICES_EUR_OVERRIDE: his })).toBe(true);
-    expect(p3Prices({ P3_PRICES_EUR_OVERRIDE: his }).A).toEqual({ full: 300, launch: 200 });
-    expect(hasApprovedP3Prices({ P3_PRICES_EUR_OVERRIDE: "{}" })).toBe(false);
-    expect(p3Prices({ P3_PRICES_EUR_OVERRIDE: "{}" })).toEqual(P3_PRICES_EUR_PLACEHOLDER);
+  it("keeps the numbers approved on 12 Dec 2026; a live key still needs PACKAGE_SALES_ALLOW_LIVE", () => {
+    expect(P3_PRICES_EUR).toEqual({ A: { full: 490, launch: 345 }, B: { full: 590, launch: 415 }, C: { full: 690, launch: 485 } });
+    expect(LAUNCH_BUYERS).toBe(20);
+    expect(isStripeKeyAllowed("sk_live_x", { PACKAGE_SALES_ENABLED: "1", PACKAGE_SALES_P3_ENABLED: "1" })).toBe(false);
+  });
+
+  it("a complete, valid override applies; anything else keeps the approved prices", () => {
+    const promo = JSON.stringify({ A: { full: 400, launch: 300 }, B: { full: 500, launch: 380 }, C: { full: 600, launch: 440 } });
+    expect(p3Prices({ P3_PRICES_EUR_OVERRIDE: promo }).A).toEqual({ full: 400, launch: 300 });
+    for (const bad of ["{}", "x", undefined]) expect(p3Prices({ P3_PRICES_EUR_OVERRIDE: bad })).toEqual(P3_PRICES_EUR);
   });
 });
 
 describe("P3 quote", () => {
-  const ph = P3_PRICES_EUR_PLACEHOLDER;
+  const ph = P3_PRICES_EUR;
   it("launch price for the first P3 buyers, then Complet (counted per level)", () => {
     expect(quoteP3({ group: "A", paidOrders: 0, premium: false }, {})).toMatchObject({
       level: "P3", amountCents: ph.A.launch * 100, launch: true, launchLeft: LAUNCH_BUYERS, creditCents: 0,
@@ -63,6 +65,12 @@ describe("P3 quote", () => {
     const all = quoteP3({ group: "A", paidOrders: 0, premium: true, creditCents: 1_000_000 }, {});
     expect(all.amountCents).toBe(0);
     expect(all.creditCents).toBe(Math.round(ph.A.launch * 100 * 0.7));
+  });
+
+  it("a remainder below €0.50 is free, €0.50 is still charged", () => {
+    const rest = (cents: number) => quoteP3({ group: "A", paidOrders: 0, premium: false, creditCents: ph.A.launch * 100 - cents }, {}).amountCents;
+    expect(rest(49)).toBe(0);
+    expect(rest(50)).toBe(50);
   });
 
   it("P2 is unchanged: no credit field, same numbers", () => {
@@ -116,12 +124,23 @@ function fakeSb(rows: Row[]) {
   };
   const from = () => {
     const filters: [string, unknown][] = [];
+    let patch: Row | null = null;
     const run = () => {
       const data = rows.filter((r) => filters.every(([k, v]) => get(r, k) === v));
+      if (patch) for (const r of data) Object.assign(r, patch);
       return { data, count: data.length, error: null };
     };
     const q = {
       select() { return q; },
+      update(p: Row) { patch = p; return q; },
+      insert(r: Row) {
+        // unique (stripe_session_id), like migration 018
+        const dup = rows.some((x) => r.stripe_session_id && x.stripe_session_id === r.stripe_session_id);
+        const row = { id: `new-${rows.length}`, ...r };
+        if (!dup) rows.push(row);
+        const out = dup ? { data: null, error: { code: "23505" } } : { data: row, error: null };
+        return { select: () => ({ single: () => Promise.resolve(out) }) };
+      },
       eq(k: string, v: unknown) { filters.push([k, v]); return q; },
       is() { return q; },
       order() { return q; },
@@ -153,6 +172,30 @@ describe("launch places per level and per Stripe mode", () => {
     const used = fakeSb([paid({ id: "p3", level: "P3", snapshot: { upgradeFrom: "a" } })]);
     expect(await isCreditUsed(used, "a")).toBe(true);
     expect(await isCreditUsed(used, "b")).toBe(false);
+  });
+});
+
+describe("free upgrade (P2 credit covers P3)", () => {
+  const order = {
+    userId: "u1", projectId: "p1", group: "A" as const, currency: "eur", launch: true, premium: true, livemode: false, modules: MEDIUM, upgradeFrom: "a",
+  };
+  it("one paid P3 order of 0, also when asked twice or in parallel", async () => {
+    const rows = [paid({ id: "a", level: "P2" })];
+    const sb = fakeSb(rows);
+    const ids = await Promise.all([createFreeUpgrade(sb, order), createFreeUpgrade(sb, order)]);
+    ids.push(await createFreeUpgrade(sb, order));
+    expect(new Set(ids).size).toBe(1);
+    expect(rows).toHaveLength(2);
+    expect(rows[1]).toMatchObject({ level: "P3", status: "paid", amount_cents: 0, stripe_session_id: freeUpgradeKey("a") });
+    expect(await isCreditUsed(sb, "a")).toBe(true);
+    expect(await findPaidOrder(sb, "u1", "p1", "P3")).not.toBeNull();
+  });
+  it("refunding the P2 afterwards leaves the P3 paid (no recovery)", async () => {
+    const rows = [paid({ id: "a", level: "P2", stripe_payment_intent: "pi_a" })];
+    const sb = fakeSb(rows);
+    await createFreeUpgrade(sb, order);
+    expect(await markOrderRefunded(sb, "pi_a")).toBe(1);
+    expect(rows.map((r) => r.status)).toEqual(["refunded", "paid"]);
   });
 });
 

@@ -83,11 +83,7 @@ export const SALES_UI_P3 = {
   download: { ro: "Descarcă pachetul P3 (PDF)", en: "Download the P3 package (PDF)", nl: "P3-pakket downloaden (PDF)" },
   blockedTitle: { ro: "Proiectul nu se încadrează (încă) la P3", en: "The project does not fit P3 (yet)", nl: "Het project past (nog) niet bij P3" },
   credit: { ro: "Credit pachet P2 plătit", en: "Credit for the paid P2 package", nl: "Tegoed voor het betaalde P2-pakket" },
-  creditCovers: {
-    ro: "Creditul P2 acoperă prețul P3: scrie-ne și finalizăm comanda manual.",
-    en: "The P2 credit covers the P3 price: write to us and we will complete the order manually.",
-    nl: "Het P2-tegoed dekt de P3-prijs: schrijf ons en we ronden de bestelling handmatig af.",
-  },
+  freeUpgrade: { ro: "Treci la P3 gratuit", en: "Upgrade to P3 for free", nl: "Gratis naar P3" },
   draftNote: {
     ro: "Ciornă generată automat, de verificat și semnat de arhitect. Documentele sunt în limba română (se depun la autorități românești).",
     en: "Automatically generated draft, to be checked and signed by an architect. The documents are in Romanian (for Romanian authorities).",

@@ -1,6 +1,6 @@
 /** 5.35 — package page: P3 on sale (server quote level P3) vs flag off ("În curând" as before). */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ModuleConfig } from "@/features/design/store";
 import { normalizeDossier } from "../dossier/types";
 import { SAMPLE_MODULES } from "../sample";
@@ -14,6 +14,7 @@ const DOSSIER = normalizeDossier({
 });
 
 const quote = vi.fn<() => Promise<QuoteResponse>>();
+const checkout = vi.fn();
 
 vi.mock("next-intl", () => ({ useLocale: () => "ro" }));
 vi.mock("@/features/design/store", () => ({ useDesignStore: (sel: (s: unknown) => unknown) => sel({ modules: MEDIUM }) }));
@@ -28,7 +29,7 @@ vi.mock("../sales/client", () => ({
   downloadPackagePdf: vi.fn(),
   rememberedSession: () => null,
   rememberSession: vi.fn(),
-  startCheckout: vi.fn(),
+  startCheckout: (b: unknown) => checkout(b),
 }));
 
 import P2PackagePage from "./P2PackagePage";
@@ -52,6 +53,27 @@ describe("P2PackagePage — P3", () => {
     expect(screen.getByTestId("p3-credit").textContent).toMatch(/Credit pachet P2 plătit/);
     expect(screen.queryByTestId("package-soon")).toBeNull();
     await waitFor(() => expect((screen.getByTestId("p2-pay") as HTMLButtonElement).disabled).toBe(false));
+  });
+
+  it("free upgrade: one click, no billing form, then the P3 download", async () => {
+    quote.mockResolvedValue({
+      enabled: true,
+      mode: "demo",
+      invoicing: true,
+      quote: { level: "P3", group: "A", currency: "eur", fullCents: 49000, launch: true, launchLeft: 20, premiumDiscount: true, creditCents: 24150, amountCents: 0 },
+      eligibility: { ok: true, reasons: [] },
+      paid: false,
+      ordersReady: true,
+    });
+    checkout.mockResolvedValue({ paid: true });
+    render(<P2PackagePage />);
+    const btn = await screen.findByTestId("p2-pay");
+    await waitFor(() => expect((btn as HTMLButtonElement).disabled).toBe(false));
+    expect(btn.textContent).toBe("Treci la P3 gratuit");
+    fireEvent.click(btn);
+    await waitFor(() => expect(screen.getByTestId("p2-paid")).toBeTruthy());
+    expect(checkout).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Descarcă pachetul P3 (PDF)")).toBeTruthy();
   });
 
   it("flag off (server sells P2 only): a P3 project still shows \"În curând\", no checkout", async () => {

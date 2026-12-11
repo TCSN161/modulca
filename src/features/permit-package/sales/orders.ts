@@ -123,6 +123,54 @@ export async function createPendingOrder(sb: Sb, o: NewOrder): Promise<string> {
   return (data as { id: string }).id;
 }
 
+/** Unique key of a free upgrade, kept in stripe_session_id (unique column): one per P2 order. */
+export const freeUpgradeKey = (p2OrderId: string) => `free-upgrade:${p2OrderId}`;
+
+/**
+ * 5.35 — P2 → P3 upgrade whose remainder is below Stripe's minimum: the P3
+ * order is stored paid, amount 0, without Stripe (Costin, 12 Dec 2026).
+ * Idempotent: the unique key lets one insert win; a repeat or a parallel
+ * request finds the paid order and returns its id. No invoice (nothing charged).
+ */
+export async function createFreeUpgrade(
+  sb: Sb,
+  o: Omit<NewOrder, "level" | "amountCents" | "upgradeFrom"> & { upgradeFrom: string },
+  now: Date = new Date(),
+): Promise<string> {
+  const key = freeUpgradeKey(o.upgradeFrom);
+  const { data, error } = await sb
+    .from("package_orders")
+    .insert({
+      user_id: o.userId,
+      project_id: o.projectId,
+      level: "P3",
+      annex_group: o.group,
+      amount_cents: 0,
+      currency: o.currency,
+      launch_price: o.launch,
+      premium_discount: o.premium,
+      livemode: o.livemode,
+      status: "paid",
+      paid_at: now.toISOString(),
+      stripe_session_id: key,
+      snapshot: { modules: o.modules, upgradeFrom: o.upgradeFrom },
+    })
+    .select("id")
+    .single();
+  if (!error) return (data as { id: string }).id;
+  if ((error as { code?: string }).code !== "23505") throw error;
+  const { data: row, error: readErr } = await sb
+    .from("package_orders")
+    .select("id")
+    .eq("stripe_session_id", key)
+    .eq("user_id", o.userId)
+    .eq("status", "paid")
+    .maybeSingle();
+  if (readErr) throw readErr;
+  if (!row) throw error;
+  return (row as { id: string }).id;
+}
+
 export async function attachSession(sb: Sb, orderId: string, sessionId: string): Promise<void> {
   const { error } = await sb.from("package_orders").update({ stripe_session_id: sessionId }).eq("id", orderId);
   if (error) throw error;
@@ -178,7 +226,12 @@ export async function markOrderPaid(
   return "mismatch";
 }
 
-/** charge.refunded (full refund): the order stops unlocking the download. */
+/**
+ * charge.refunded (full refund): the order stops unlocking the download.
+ * 5.35: a P2 refunded AFTER its amount was credited toward a P3 changes only
+ * the P2 order. The P3 stays paid and nothing is recovered (Costin, 12 Dec
+ * 2026). Refunded before the upgrade → no credit (only paid P2 orders count).
+ */
 export async function markOrderRefunded(sb: Sb, paymentIntentId: string): Promise<number> {
   const { data, error } = await sb
     .from("package_orders")

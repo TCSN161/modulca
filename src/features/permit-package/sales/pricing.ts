@@ -11,7 +11,7 @@
 import {
   effectiveTierOf, hasLiveSubscription, isCompAccount, normalizeAccountTier, TIER_RANK, type BillingProfile,
 } from "@/app/api/stripe/billing";
-import { CURRENCY, LAUNCH_BUYERS, p2Prices, p3Prices, PREMIUM_DISCOUNT, type AnnexGroup } from "./config";
+import { CURRENCY, LAUNCH_BUYERS, p2Prices, p3Prices, PREMIUM_DISCOUNT, STRIPE_MIN_CENTS, type AnnexGroup } from "./config";
 
 export type { AnnexGroup };
 
@@ -103,7 +103,8 @@ export interface QuoteInput {
 /**
  * The price of a package: launch price while fewer than LAUNCH_BUYERS orders
  * of the level are paid, then Complet; Premium −30 % on the price that
- * applies; then (P3) the P2 amount already paid is deducted, never below 0.
+ * applies; then (P3) the P2 amount already paid is deducted. A remainder below
+ * Stripe's minimum (€0.50) is waived: the upgrade is free (amountCents = 0).
  */
 export function quotePackage(level: SoldLevel, o: QuoteInput, env: Record<string, string | undefined> = process.env): PackageQuote {
   const price = (level === "P3" ? p3Prices(env) : p2Prices(env))[o.group];
@@ -112,6 +113,7 @@ export function quotePackage(level: SoldLevel, o: QuoteInput, env: Record<string
   const base = (launch ? price.launch : price.full) * 100;
   const discounted = o.premium ? Math.round(base * (1 - PREMIUM_DISCOUNT)) : base;
   const credit = level === "P3" ? Math.min(discounted, Math.max(0, Math.floor(o.creditCents ?? 0))) : 0;
+  const rest = discounted - credit;
   return {
     level,
     group: o.group,
@@ -121,7 +123,7 @@ export function quotePackage(level: SoldLevel, o: QuoteInput, env: Record<string
     launchLeft: Math.max(0, LAUNCH_BUYERS - paid),
     premiumDiscount: o.premium,
     ...(level === "P3" ? { creditCents: credit } : {}),
-    amountCents: discounted - credit,
+    amountCents: credit > 0 && rest < STRIPE_MIN_CENTS ? 0 : rest,
   };
 }
 

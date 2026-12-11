@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getSalesStripe, loadSaleContext, saleState, salesGate } from "@/features/permit-package/sales/server";
-import { attachSession, createPendingOrder, PACKAGE_KIND } from "@/features/permit-package/sales/orders";
-import { hasApprovedP3Prices } from "@/features/permit-package/sales/config";
+import { attachSession, createFreeUpgrade, createPendingOrder, PACKAGE_KIND } from "@/features/permit-package/sales/orders";
 import { canInvoiceLive, isInvoicingEnabled } from "@/features/invoicing/config";
 import { billingErrors, normalizeBilling } from "@/features/invoicing/buyer";
 import { isMissing, saveBilling } from "@/features/invoicing/store";
@@ -18,7 +17,8 @@ const STRIPE_LOCALES = new Set(["ro", "en", "nl"]);
  * One-off Stripe Checkout (TEST key only) for the P2 package of one project.
  * 5.35: or the P3 package (PACKAGE_SALES_P3_ENABLED=1), level chosen by saleState, with the P2 upgrade credit.
  * Price, group and eligibility are computed here, never taken from the body.
- * Returns { url } of the hosted Checkout page.
+ * Returns { url } of the hosted Checkout page, or { paid: true } for a free
+ * P2 → P3 upgrade (remainder below Stripe's minimum: no Stripe, no invoice).
  */
 export async function POST(req: NextRequest) {
   const gate = salesGate();
@@ -33,10 +33,6 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     // 4.10: billing data for the invoice, only when invoicing is on (otherwise ignored, as before).
     const billing = isInvoicingEnabled() ? normalizeBilling(body.billing) : null;
-    if (billing) {
-      const fields = billingErrors(billing);
-      if (fields.length) return NextResponse.json({ error: "Invalid billing data", code: "billing_invalid", fields }, { status: 422 });
-    }
     const loaded = await loadSaleContext(req, body);
     if (!loaded.ok) return NextResponse.json({ error: loaded.error, code: loaded.code }, { status: loaded.status });
     const { ctx } = loaded;
@@ -49,16 +45,27 @@ export async function POST(req: NextRequest) {
     if (!st.eligibility.ok) {
       return NextResponse.json({ error: `Not eligible for ${st.level}`, code: "not_eligible", reasons: st.eligibility.reasons }, { status: 422 });
     }
-    // 5.35: the P3 placeholders are never charged for real; Costin's prices (code or env override) first.
-    if (st.level === "P3" && s.livemode && !hasApprovedP3Prices()) {
-      return NextResponse.json({ error: "P3 prices not approved", code: "p3_prices_not_approved" }, { status: 503 });
-    }
 
     const q = st.quote;
-    // Stripe's minimum card charge in EUR is 0.50: an upgrade credit that covers (almost) the whole P3 price
-    // cannot go through Checkout. TODO(Costin): free upgrade or a minimum P3 top-up? Refused until decided.
-    if (q.amountCents < 50) {
-      return NextResponse.json({ error: "Credit covers the price", code: "credit_covers_price" }, { status: 422 });
+    // 5.35: the P2 credit covers P3 → free upgrade, paid order of 0 (idempotent), download unlocked.
+    if (q.amountCents === 0 && st.creditFrom && ctx.sb && ctx.user) {
+      await createFreeUpgrade(ctx.sb, {
+        userId: ctx.user.id,
+        projectId: ctx.projectId,
+        group: q.group,
+        currency: q.currency,
+        launch: q.launch,
+        premium: q.premiumDiscount,
+        livemode: s.livemode,
+        modules: ctx.modules,
+        upgradeFrom: st.creditFrom,
+      });
+      return NextResponse.json({ paid: true });
+    }
+    // Checked after the free upgrade, which has no invoice and needs no billing data.
+    if (billing) {
+      const fields = billingErrors(billing);
+      if (fields.length) return NextResponse.json({ error: "Invalid billing data", code: "billing_invalid", fields }, { status: 422 });
     }
     const orderId = ctx.sb && ctx.user
       ? await createPendingOrder(ctx.sb, {
