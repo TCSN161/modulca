@@ -7,6 +7,8 @@
  * none yet. Texts live in src/i18n/messages/*.json → showcase.uses.<slug>.
  */
 import { getPreset, type FurnitureItem } from "@/features/design/layouts";
+import type { AnnexKind } from "@/features/design/annex/annexTypes";
+import type { HeightVariant } from "@/features/design/annex/moduleHeight";
 
 /**
  * Legal route as far as our research goes (R3, docs/research/2026-11-30-R3-annex-permits.md,
@@ -38,6 +40,13 @@ export interface UseCase {
   route: RouteClass;
   /** West → east, 3 × 3 m each. */
   modules: ShowModule[];
+  /**
+   * 6.04: E1 annex use (annexTypes.ts). Turns on the marketing sections of the
+   * page: benefits, height, route, package, add-ons, FAQ and "Vreau o anexă".
+   */
+  annex?: AnnexKind;
+  /** 6.04: height we recommend for this use (always the taller option, moduleHeight.ts). */
+  height?: HeightVariant;
 }
 
 const item = (
@@ -80,6 +89,7 @@ const MUSIC: ShowItem[] = [
 export const USE_CASES: UseCase[] = [
   {
     slug: "garden-office", render: true, route: "veryUnclear",
+    annex: "garden-office", height: "medium",
     modules: [
       { type: "garden-office", preset: "desk-sofa", front: "glass" },
       { type: "terrace", items: TERRACE, front: "open" },
@@ -94,6 +104,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     slug: "sauna", render: true, route: "unclear",
+    annex: "sauna", height: "medium",
     modules: [
       { type: "sauna", preset: "cabin", front: "glass" },
       { type: "gazebo", preset: "loungers", front: "open" },
@@ -101,6 +112,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     slug: "art-studio", render: true, route: "veryUnclear",
+    annex: "artist-studio", height: "medium",
     modules: [
       { type: "workshop", items: ATELIER, front: "glass" },
       { type: "garden-office", preset: "writer", front: "glass" },
@@ -115,6 +127,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     slug: "lounge", render: true, route: "possible",
+    annex: "garden-lounge", height: "sunk",
     modules: [
       { type: "summer-kitchen", preset: "line", front: "open" },
       { type: "gazebo", preset: "lounge", front: "open" },
@@ -126,6 +139,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     slug: "craft-workshop", render: true, route: "unclear",
+    annex: "shed-workshop", height: "sunk",
     modules: [{ type: "workshop", preset: "workbench", front: "glass" }],
   },
   {
@@ -148,13 +162,24 @@ export const USE_CASES: UseCase[] = [
   },
   {
     slug: "summer-kitchen", render: true, route: "possible",
+    annex: "summer-kitchen", height: "sunk",
     modules: [{ type: "summer-kitchen", preset: "line", front: "open" }],
   },
   {
     slug: "garden-storage", render: true, route: "possible",
+    annex: "shed-workshop", height: "sunk",
     modules: [{ type: "workshop", preset: "garden-shed", front: "doors" }],
   },
+  {
+    // 6.04: E1 gazebo / covered terrace. No render yet: the page shows the plan.
+    slug: "gazebo", render: false, route: "possible",
+    annex: "gazebo", height: "sunk",
+    modules: [{ type: "gazebo", preset: "picnic", front: "open" }],
+  },
 ];
+
+/** 6.04: the use pages that carry the full marketing copy (E1 annex types). */
+export const ANNEX_USES = USE_CASES.filter((u) => u.annex);
 
 /** The first six lead the home page; the rest follow under "more uses". */
 export const FEATURED_USES = USE_CASES.slice(0, 6);

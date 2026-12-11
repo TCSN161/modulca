@@ -1889,7 +1889,7 @@
     "concept": {
       "badge": "Conceptrender",
       "alt": "Conceptrender: {name}",
-      "caption": "Conceptrender, geen gebouwd project. Getoond is de standaardhoogte (circa 3,0 m totaal); afwerking, meubels en tuin zijn indicatief."
+      "caption": "Conceptrender, geen gebouwd project. Getoond is een module van circa 3,0 m totale hoogte (de middelhoge variant); afwerking, meubels en tuin zijn indicatief."
     },
     "plan": {
       "alt": "Schematische plattegrond: {name}",
@@ -1920,7 +1920,7 @@
         "chip": "Meestal vergunningsplichtig",
         "text": "Slaapruimte geldt als woongebruik. Meestal is een bouwvergunning nodig, met stedenbouwkundig certificaat, project en adviezen."
       },
-      "height": "De vergunningsvrije route vraagt een hoogte van 2,5 m. De lage module heeft binnen maar circa 1,90 m vrij.",
+      "height": "De vergunningsvrije route staat hoogstens 2,50 m hoogte toe. De lage module heeft circa 1,90 m vrij; de lage verzonken module, 15 cm in de grond in een gedraineerde grindbak, heeft circa 2,20 m vrij en blijft 2,50 m boven het maaiveld. De middelhoge (3,00 m) en hoge module (3,30 m) vragen meestal een melding of een vergunning.",
       "disclaimer": "Indicatieve informatie voor Roemenië, nog niet door een architect gecontroleerd. Geen juridisch advies en geen belofte van goedkeuring. In andere landen gelden andere regels."
     },
     "sizes": {
@@ -1929,7 +1929,7 @@
       "m1": "Kantoor voor één, sauna, berging.",
       "m2": "Een kamer met terras of badkamer. Blijft onder 20 m².",
       "m4": "Meerdere functies onder één dak. Boven 20 m², dus een andere vergunningsroute.",
-      "note": "De standaardhoogte is circa 3,0 m totaal; er is ook een lage variant van maximaal 2,5 m. Dit zijn ontwerpmaten, nog niet door een constructeur gecontroleerd."
+      "note": "De hoge module is 3,30 m totaal, de middelhoge 3,00 m; de lage en de lage verzonken variant zijn hoogstens 2,50 m boven het maaiveld. Dit zijn ontwerpmaten, nog niet door een constructeur gecontroleerd."
     },
     "steps": {
       "title": "Kiezen, produceren, leveren, intrekken",
@@ -2030,7 +2030,7 @@
       "exterior": "Buitenmaat",
       "area": "Oppervlakte",
       "height": "Hoogte",
-      "heightValue": "~3,0 m / ≤ 2,5 m",
+      "heightValue": "3,30 / 3,00 / ≤ 2,50 m",
       "start": "Start een project met deze modules",
       "startNote": "Het project start met dezelfde moduletypes in dezelfde volgorde. De inrichting kies je op het platform en kan afwijken van het beeld.",
       "fits": "Wat past erin",
@@ -2047,10 +2047,26 @@
       "garden-office": {
         "name": "Tuinkantoor",
         "tagline": "Werken op een paar stappen van huis.",
-        "intro": "Een dichte module om te werken en een overdekt terras voor pauzes.",
+        "intro": "Een dichte module van 3 × 3 m om te werken, met een deur aan de voorkant en ramen aan de zijkanten, plus een overdekt terras voor pauzes. Je stelt hem samen in de app en ziet meteen welke papieren je nodig hebt.",
         "fit1": "Een bureau van 120 cm met stoel en ladeblok",
         "fit2": "Een kleine bank voor gasten of lezen",
-        "fit3": "Een terras met twee stoelen"
+        "fit3": "Een terras met twee stoelen",
+        "metaTitle": "Tuinkantoor van houten modules van 3 × 3 m",
+        "metaDescription": "Een modulair tuinkantoor: plattegrond, de juiste hoogte voor dagelijks werk, de waarschijnlijke vergunningsroute in Roemenië en de documentatie. Concept.",
+        "headline": "Een rustig kantoor, op een paar stappen van huis",
+        "b1": "Je woon-werkverkeer duurt een minuut, en het huis blijft voor het gezin.",
+        "b2": "Het bureau van 120 cm staat tegen de dichte wand, met licht van opzij en zonder schittering op het scherm.",
+        "b3": "Isolatie en kabelgoten zitten in de wand.",
+        "b4": "Er past ook een kleine bank: het kantoor is ook een leesplek.",
+        "height": "Voor dagelijks werk raden we de middelhoge module aan (3,00 m totaal, circa 2,40 m vrij) of de hoge (3,30 m, circa 2,70 m vrij). De lage module (circa 1,90 m vrij) is te laag voor een kantoor. De lage verzonken module blijft 2,50 m boven het maaiveld, zoals de vergunningsvrije route vraagt, en heeft circa 2,20 m vrij; bij een kantoor moet het gebruik zelf echter nog bevestigd worden, dus reken niet alleen op de hoogte.",
+        "route": "Waarschijnlijk een melding (P3). De wet noemt een kantoor niet bij de vergunningsvrije bijgebouwen, en een ruimte waar je elke dag werkt telt mogelijk niet als bijgebouw. Op het platteland, met de middelhoge of hoge module, is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de middelhoge of hoge module is P3 (melding) het passende pakket. P2 geldt alleen als de gemeente bevestigt dat het kantoor onder de vergunningsvrije bijgebouwen valt.",
+        "q1": "Kan ik 's winters in het tuinkantoor werken?",
+        "a1": "Wanden en dak zijn geïsoleerd, maar we beloven geen energieprestatie: bijgebouwen onder 50 m² hebben geen minimale energie-eisen. De verwarming (bijvoorbeeld een elektrische radiator) kies je met een installateur, afhankelijk van hoeveel je het kantoor gebruikt.",
+        "q2": "Heb ik stroom en internet nodig?",
+        "a2": "De stroom komt van het huis via een ingegraven kabel, gelegd door een erkende elektricien. Internet werkt meestal via uitgebreide wifi of een netwerkkabel in dezelfde sleuf.",
+        "q3": "Kan ik klanten ontvangen in het kantoor?",
+        "a3": "Onze pakketten beschrijven een bijgebouw voor eigen gebruik, naast de woning. Een kantoor met klanten, of met een bedrijf ingeschreven op het adres, kan het vergunningsregime veranderen; vraag het de gemeente via het stedenbouwkundig certificaat."
       },
       "guest-room": {
         "name": "Gastenverblijf",
@@ -2058,23 +2074,57 @@
         "intro": "Een compacte slaapkamer en badkamer in twee modules.",
         "fit1": "Een eenpersoonsbed in een alkoof met plank",
         "fit2": "Een kast en een klaptafel",
-        "fit3": "Een badkamer met douche, wastafel en toilet"
+        "fit3": "Een badkamer met douche, wastafel en toilet",
+        "metaTitle": "Modulair gastenverblijf: slaapkamer en badkamer",
+        "metaDescription": "Een concept voor een gastenverblijf op twee modules van 3 × 3 m: een compacte slaapkamer en een badkamer. Een slaapruimte vraagt meestal een bouwvergunning."
       },
       "sauna": {
         "name": "Sauna en wellness",
         "tagline": "Warmte thuis, met een rustplek.",
-        "intro": "Een saunacabine in de ene module en overdekte ligbedden in de andere.",
+        "intro": "Een afgescheiden saunacabine in de ene module en een prieel met ligstoelen in de tweede. Je begint in de app, met de plattegrond en de waarschijnlijke papieren in beeld.",
         "fit1": "Een cabine met bank op twee niveaus",
         "fit2": "Een elektrische wandkachel",
-        "fit3": "Twee ligbedden onder het dak"
+        "fit3": "Twee ligbedden onder het dak",
+        "metaTitle": "Tuinsauna: een houten module met rustplek",
+        "metaDescription": "Een tuinsauna op modules van 3 × 3 m: cabine met bank op twee niveaus, aanbevolen hoogte, waarschijnlijke vergunningsroute en documentatie. Concept.",
+        "headline": "Een sauna thuis, met een rustplek ernaast",
+        "b1": "Een cabine van circa 7–8 m³, geschikt voor een elektrische kachel van 6 kW.",
+        "b2": "Een bank op twee niveaus: zit laag of hoog, al naargelang hoe warm je het wilt.",
+        "b3": "Het prieel ernaast geeft je een plek om af te koelen en te rusten, beschut tegen zon en regen.",
+        "b4": "De deur aan de voorkant en de dichte wanden houden het privé.",
+        "height": "We raden de middelhoge module aan (3,00 m totaal, circa 2,40 m vrij): de cabine heeft minstens 2,0 m hoogte nodig, en de warme lucht heeft ruimte boven de bank. De lage module is niet geschikt voor een sauna. De lage verzonken module (circa 2,20 m vrij, 2,50 m boven het maaiveld) past technisch, maar voor een sauna blijft de waarschijnlijke route een melding, omdat de wet de sauna niet noemt bij de vergunningsvrije bijgebouwen.",
+        "route": "Waarschijnlijk een melding (P3), nog te bevestigen. De sauna wordt in de wet niet genoemd bij de vergunningsvrije bijgebouwen. Op het platteland is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Het passende pakket is P3 (melding), met de middelhoge module. Een erkende elektricien sluit de kachel aan.",
+        "q1": "Welke kachel past?",
+        "a1": "De cabine is ontworpen voor een elektrische wandkachel van circa 6 kW. De elektricien kiest het exacte model, de zekering en de kabel op basis van de gegevens van de fabrikant.",
+        "q2": "Kan ik een houtkachel gebruiken?",
+        "a2": "Niet in de versie in de app. Een houtkachel vraagt een schoorsteen, afstanden tot hout en andere brandcontroles: dat is een ander project.",
+        "q3": "Hoe wordt de cabine geventileerd?",
+        "a3": "De cabine heeft laag, bij de kachel, verse lucht nodig en hoog een afvoer. De saunafabrikant en de ontwerper bepalen de exacte openingen."
       },
       "art-studio": {
         "name": "Kunstatelier",
         "tagline": "Licht, een werkwand, rust.",
-        "intro": "Eén module om te schilderen en één als bureau of schetsplek.",
+        "intro": "Eén module om te schilderen, met een raam op het noorden en een werkwand, en één om te schetsen of als bureau. Rust, en ruimte voor werk dat nog niet af is.",
         "fit1": "Een ezel en een werktafel",
         "fit2": "Rekken voor materiaal",
-        "fit3": "Een schrijfhoek met breed bureau"
+        "fit3": "Een schrijfhoek met breed bureau",
+        "metaTitle": "Kunstenaarsatelier in de tuin, met noorderlicht",
+        "metaDescription": "Een kunstenaarsatelier op modules van 3 × 3 m: noorderraam, ezel en werktafel. Aanbevolen hoogte, vergunningsroute en documentatie. Concept.",
+        "headline": "Gelijkmatig licht om te schilderen, in je eigen tuin",
+        "b1": "Het raam op het noorden geeft de hele dag gelijkmatig licht, zonder directe zon op het doek.",
+        "b2": "Plaats voor een ezel, een werktafel en planken voor materialen.",
+        "b3": "De tweede module biedt plaats aan het bureau, de schetsen of een bank voor pauzes.",
+        "b4": "Werk droogt in alle rust, en de verflucht blijft buiten het huis.",
+        "height": "We raden de middelhoge module aan (3,00 m totaal, circa 2,40 m vrij) of de hoge (3,30 m, circa 2,70 m vrij): grote doeken en de ezel hebben hoogte nodig. De lage module is niet geschikt. De lage verzonken module (circa 2,20 m vrij) behoudt de hoogte van de vergunningsvrije route, maar bij een atelier waar je elke dag werkt, moet het gebruik zelf nog bevestigd worden.",
+        "route": "Waarschijnlijk een melding (P3), nog te bevestigen. De wet noemt een kunstenaarsatelier niet, en een ruimte waar je urenlang werkt telt mogelijk niet als bijgebouw. Op het platteland, met de middelhoge of hoge module, is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de middelhoge of hoge module is P3 (melding) het passende pakket.",
+        "q1": "Kan ik een daklicht krijgen?",
+        "a1": "Nog niet: een dakraam staat voor later gepland. Nu komt het licht van het raam op het noorden en, als optie, van panoramische beglazing.",
+        "q2": "Hoe groot kan een doek zijn?",
+        "a2": "Binnen is het circa 2,50 × 2,50 m, en de vrije hoogte is circa 2,40 m in de middelhoge module en 2,70 m in de hoge. De deur is 2,10 m hoog, dus heel grote werken moeten zo gepland worden dat ze door de deur naar buiten kunnen.",
+        "q3": "Kan ik verf en oplosmiddelen bewaren?",
+        "a3": "Ja, in kleine hoeveelheden, in een gesloten kast en met ventilatie. Voor dagelijks werk met oplosmiddelen bespreek je de ventilatie met een specialist."
       },
       "home-gym": {
         "name": "Thuisgym",
@@ -2082,15 +2132,33 @@
         "intro": "Eén module voor gewichten en één voor mobiliteit en yoga. Vloerbelasting en ventilatie vragen een specialist.",
         "fit1": "Een rek, een bank en dumbbells",
         "fit2": "Twee yogamatten",
-        "fit3": "Een spiegel en een opbergbank"
+        "fit3": "Een spiegel en een opbergbank",
+        "metaTitle": "Thuisgym in de tuin, op houten modules",
+        "metaDescription": "Een concept voor een privégym op twee modules van 3 × 3 m: gewichten, mobiliteit en yoga. Plattegrond, maten en een indicatie over de vergunning."
       },
       "lounge": {
         "name": "Lounge en poolhouse",
         "tagline": "Zomerkeuken en een zithoek buiten.",
-        "intro": "Twee open modules onder één dak: koken en ontspannen.",
+        "intro": "Twee modules, open aan de voorkant: één met werkblad en spoelbak, de andere met bank en salontafel. Een plek voor avonden bij de tuin of het zwembad.",
         "fit1": "Een aanrecht met spoelbak en koelkast",
         "fit2": "Een kleine tafel bij de keuken",
-        "fit3": "Een buitenbank, stoelen en een lage tafel"
+        "fit3": "Een buitenbank, stoelen en een lage tafel",
+        "metaTitle": "Tuinlounge en zomerkeuken onder één dak",
+        "metaDescription": "Twee open modules van 3 × 3 m: zomerkeuken en zithoek onder één dak. Op het platteland waarschijnlijk vergunningsvrij, met de lage module. Concept.",
+        "headline": "Buiten koken en zitten, onder één dak",
+        "b1": "Wie kookt, blijft in het gesprek.",
+        "b2": "Open naar de tuin of het zwembad: vanaf de bank zie je alles.",
+        "b3": "Twee modules blijven onder 20 m² grondoppervlak; let op: die grens telt samen met de andere bijgebouwen op het perceel.",
+        "b4": "Gevel en verlichting kies je uit de opties hieronder.",
+        "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan het werkblad en blijft op de vergunningsvrije route, als het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is de reserve. De middelhoge module is ruimer, maar vraagt meestal een melding.",
+        "route": "Waarschijnlijk vergunningsvrij (P2), onder voorwaarden. De wet noemt de zomerkeuken; een open lounge lijkt op een overdekt terras, maar dat moet nog bevestigd worden. Met glas gesloten wordt het een kamer, en verandert de route. De voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij). Water en afvoer voor de spoelbak worden apart aangesloten, door een loodgieter.",
+        "q1": "Past het bij een zwembad?",
+        "a1": "Ja, als plek om te zitten en te koken. Een douche, een kleedruimte of de zwembadtechniek vragen andere modules en waarschijnlijk een andere vergunningsroute.",
+        "q2": "Kan ik de lounge met glas sluiten?",
+        "a2": "Dat kan, met panoramische beglazing, maar een gesloten lounge wordt een kamer: de vergunningsroute verandert, waarschijnlijk naar een melding. Beslis het voor je bestelt.",
+        "q3": "Hoeveel gasten passen erin?",
+        "a3": "In de zitmodule passen een bank van circa 1,80 m, twee fauteuils en een salontafel; in de keuken een tafel met twee stoelen. Voor grotere maaltijden zet je er een prieel naast."
       },
       "music-room": {
         "name": "Muziekkamer",
@@ -2098,15 +2166,33 @@
         "intro": "Een module om te luisteren en oefenen. Geluidsisolatie wordt apart ontworpen; de standaardbouw garandeert die niet.",
         "fit1": "Een stagepiano met hoge kruk",
         "fit2": "Een gitaar en twee boxen",
-        "fit3": "Een bank om te luisteren"
+        "fit3": "Een bank om te luisteren",
+        "metaTitle": "Muziekkamer in de tuin, één module van 3 × 3 m",
+        "metaDescription": "Concept voor een muziekkamer in één module van 3 × 3 m, ver van de slaapkamers. Akoestische isolatie wordt apart ontworpen. Plattegrond en vergunning."
       },
       "craft-workshop": {
         "name": "Hobbywerkplaats",
         "tagline": "Een plek waar projecten op tafel mogen blijven.",
-        "intro": "Werkbank, gereedschapswand en rekken in één module.",
+        "intro": "Een werkbank, een gereedschapswand en planken, in één dichte module. Stof en lawaai blijven weg van het huis.",
         "fit1": "Een werkbank van 120 cm",
         "fit2": "Een gereedschapsbord",
-        "fit3": "Rekken en een gereedschapskast"
+        "fit3": "Rekken en een gereedschapskast",
+        "metaTitle": "Werkplaats in de tuin: houten module met werkbank",
+        "metaDescription": "Creatieve werkplaats in één module van 3 × 3 m: werkbank, gereedschapswand en planken. Juiste hoogte, vergunningsroute en documentatie. Concept.",
+        "headline": "Een werkplaats waar projecten op de bank mogen blijven",
+        "b1": "Half af werk blijft op de bank liggen; je hoeft de keukentafel niet meer op te ruimen.",
+        "b2": "Gereedschap hangt in het zicht aan de werkwand, materialen staan op de planken.",
+        "b3": "De deur zit aan de voorkant, de andere drie wanden blijven dicht, voor planken en gereedschap.",
+        "b4": "Dezelfde module heeft ook een indeling als schuur, als je behoeften veranderen.",
+        "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan de bank en blijft op de vergunningsvrije route, als het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is krap om staand te werken. Werk je er urenlang, dan is de middelhoge module (circa 2,40 m vrij) comfortabeler, met een melding.",
+        "route": "Waarschijnlijk vergunningsvrij (P2), nog te bevestigen. De wet noemt de schuur; een werkplaats valt onder „en dergelijke”, wat niet zeker is. Op het platteland, met de lage of lage verzonken module en zonder fundering, is de waarschijnlijke route vergunningsvrij; anders een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij). Met de middelhoge module: P3 (melding).",
+        "q1": "Kan ik groot elektrisch gereedschap gebruiken?",
+        "a1": "Ja, als de elektrische installatie erop berekend is. Een erkende elektricien bepaalt de stopcontacten, de zekeringen en de kabel vanaf het huis.",
+        "q2": "Wat doe ik met stof en zaagsel?",
+        "a2": "Gebruik een werkplaatsstofzuiger en lucht via de deur. Voor dagelijks werk met veel stof bespreek je de ventilatie met een specialist.",
+        "q3": "Kan de werkplaats ook een schuur zijn?",
+        "a3": "Ja. Dezelfde module heeft ook een schuurindeling, met planken en plaats voor tuingereedschap; die kies je in de app."
       },
       "library": {
         "name": "Bibliotheek",
@@ -2114,7 +2200,9 @@
         "intro": "Een stille module om te lezen.",
         "fit1": "Een brede vensterbank",
         "fit2": "Een fauteuil en bijzettafel",
-        "fit3": "Een boekenkast"
+        "fit3": "Een boekenkast",
+        "metaTitle": "Tuinbibliotheek: één module om te lezen",
+        "metaDescription": "Concept voor een bibliotheek in één module van 3 × 3 m: boekenkasten, fauteuil en vensterbank. Plattegrond, maten en een indicatie over de vergunning."
       },
       "playroom": {
         "name": "Speelkamer",
@@ -2122,23 +2210,81 @@
         "intro": "Een module met tafel en bank voor spellen en huiswerk.",
         "fit1": "Een tafel voor vier",
         "fit2": "Een opbergbank",
-        "fit3": "Een dressoir voor spellen"
+        "fit3": "Een dressoir voor spellen",
+        "metaTitle": "Speelkamer in de tuin, één module van 3 × 3 m",
+        "metaDescription": "Een concept voor een speelkamer in één module van 3 × 3 m: een tafel en bank voor spellen en huiswerk. Plattegrond, maten en een indicatie over de vergunning."
       },
       "summer-kitchen": {
         "name": "Zomerkeuken",
         "tagline": "Buiten koken, onder een dak.",
-        "intro": "Een open module met aanrecht, spoelbak en tafel. De barbecue staat buiten de dakrand.",
+        "intro": "Een module van 3 × 3 m, open aan de voorkant, met werkblad, spoelbak en tafel. De barbecue staat buiten, naast de module, op afstand van het hout.",
         "fit1": "Een aanrecht met spoelbak en koelkast",
         "fit2": "Een tafel voor twee tot vier",
-        "fit3": "Een barbecue ernaast, uit de buurt van hout"
+        "fit3": "Een barbecue ernaast, uit de buurt van hout",
+        "metaTitle": "Modulaire houten zomerkeuken onder een dak",
+        "metaDescription": "Zomerkeuken op één module van 3 × 3 m, open aan de voorkant: werkblad, spoelbak en tafel. Op het platteland waarschijnlijk vergunningsvrij. Concept.",
+        "headline": "Buiten koken, in de schaduw en droog",
+        "b1": "Kookgeuren en warmte blijven buiten, niet in huis.",
+        "b2": "Een werkblad met spoelbak en plaats voor een onderbouwkoelkast, langs de achterwand.",
+        "b3": "De wet noemt de zomerkeuken bij de bijgebouwen die op het platteland vergunningsvrij kunnen zijn, als aan de voorwaarden is voldaan.",
+        "b4": "De barbecue staat buiten de dakrand, minstens 61 cm van brandbare materialen.",
+        "height": "We raden de lage verzonken module aan: die blijft 2,50 m boven het maaiveld, zoals de vergunningsvrije route vraagt, en heeft circa 2,20 m vrij, genoeg om rechtop aan het werkblad te staan. Er is een terreincontrole nodig (grondwater, afvoer). De lage module (circa 1,90 m vrij) is de reserve als het terrein verzinken niet toelaat, maar krap voor een lang persoon. Accepteer je een melding, dan is de middelhoge module (circa 2,40 m vrij) het comfortabelst.",
+        "route": "Waarschijnlijk vergunningsvrij (P2), onder voorwaarden. De wet noemt de zomerkeuken. De voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar, van hout of metaal en volgens de lokale regels. Ontbreekt er één, dan volgt een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module is P2 (vergunningsvrij) het passende pakket. Water en afvoer worden apart aangesloten, door een loodgieter.",
+        "q1": "Kan ik stromend water en een afvoer hebben?",
+        "a1": "Ja, maar een loodgieter maakt de aansluitingen apart, en de afvoer moet naar het riool of naar een lokaal toegestane oplossing. 's Winters worden de leidingen afgetapt als ze niet tegen vorst beschermd zijn.",
+        "q2": "Kan ik de keuken 's winters met glas sluiten?",
+        "a2": "Een glazen wand maakt van de open keuken een gesloten ruimte en kan de vergunningsroute veranderen. Vraag het eerst, via het stedenbouwkundig certificaat.",
+        "q3": "Waarom staat de barbecue niet onder het dak?",
+        "a3": "Voor de brandveiligheid: een barbecue heeft afstand tot hout en open lucht erboven nodig. Daarom zetten we hem buiten, minstens 61 cm van brandbare materialen."
       },
       "garden-storage": {
         "name": "Tuinberging",
         "tagline": "Gereedschap en maaier op hun plek.",
-        "intro": "Een dichte module met rekken aan twee wanden.",
+        "intro": "Een dichte module met een dubbele deur en planken op twee wanden. De garage blijft vrij en de tuin opgeruimd.",
         "fit1": "Een plek voor de grasmaaier",
         "fit2": "Stalen rekken",
-        "fit3": "Houten rek aan de achterwand"
+        "fit3": "Houten rek aan de achterwand",
+        "metaTitle": "Houten tuinschuur, één module van 3 × 3 m",
+        "metaDescription": "Modulaire schuur voor gereedschap, fietsen en grasmaaier: planken op twee wanden, dubbele deur. Op het platteland waarschijnlijk vergunningsvrij. Concept.",
+        "headline": "Gereedschap, fietsen en de grasmaaier op hun plek",
+        "b1": "Door de dubbele deur gaan de kruiwagen en de grasmaaier naar binnen zonder manoeuvreren.",
+        "b2": "Planken op twee wanden en vrije vloer in het midden voor de grote spullen.",
+        "b3": "De wet noemt de schuur bij de bijgebouwen die op het platteland vergunningsvrij kunnen zijn, als aan de voorwaarden is voldaan.",
+        "b4": "De gevel kan bij het huis passen: naturel, grijs of zwart hout, of metaal.",
+        "height": "Voor opslag volstaat de lage module (circa 1,90 m vrij), de eenvoudigste optie op de vergunningsvrije route. Toch raden we de lage verzonken module aan (circa 2,20 m vrij, nog steeds 2,50 m boven het maaiveld), zodat je binnenloopt zonder te bukken, als het terrein de controle doorstaat.",
+        "route": "Waarschijnlijk vergunningsvrij (P2), onder voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar en volgens de lokale regels. In de stad is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij).",
+        "q1": "Waarop staat de schuur?",
+        "a1": "Op neergelegde poeren of tegels, zonder gestort beton, zodat hij demonteerbaar en vergunningsvrij blijft. Schroefpalen moeten met de gemeente bevestigd worden. De lage verzonken module staat in een gedraineerde grindbak, ook zonder beton.",
+        "q2": "Kan ik er benzine voor de grasmaaier bewaren?",
+        "a2": "Bewaar kleine hoeveelheden, in goedgekeurde jerrycans, en ventileer. Volg de veiligheidsregels van de fabrikant van het gereedschap.",
+        "q3": "Passen er fietsen in?",
+        "a3": "Ja, aan wandhouders. Meet hun lengte: binnen is het circa 2,50 × 2,50 m."
+      },
+      "gazebo": {
+        "name": "Prieel / overdekt terras",
+        "tagline": "Een schaduwplek voor lange maaltijden.",
+        "metaTitle": "Modulair houten prieel, overdekt terras van 3 × 3 m",
+        "metaDescription": "Tuinprieel op één module van 3 × 3 m, open aan alle kanten: tafel met banken, zithoek of ligstoelen. Op het platteland wellicht vergunningsvrij. Concept.",
+        "headline": "Een schaduwplek voor lange maaltijden in de tuin",
+        "intro": "Een module van 3 × 3 m, open aan alle kanten, met een plat dak. Er past een tafel met twee banken, een zithoek of twee ligstoelen.",
+        "fit1": "Een tafel van 1,83 m met twee banken",
+        "fit2": "Of een hoek met bank, twee fauteuils en een salontafel",
+        "fit3": "Of twee ligstoelen met een bijzettafel",
+        "b1": "Buiten eten, ook bij felle zon of motregen.",
+        "b2": "Open aan alle kanten: je ziet de tuin waar je ook zit.",
+        "b3": "Drie indelingen in de app: tafel met banken, zithoek of ligstoelen.",
+        "b4": "Hij kan onder hetzelfde dak aansluiten op een zomerkeuken of een sauna.",
+        "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld), zodat je zonder bukken onder het dak loopt; er is een terreincontrole nodig. De lage module (circa 1,90 m vrij) is de eenvoudigste optie op de vergunningsvrije route. De middelhoge module geeft meer lucht, maar vraagt meestal een melding.",
+        "route": "Waarschijnlijk vergunningsvrij (P2), nog te bevestigen. De wet noemt overdekte terrassen, maar zegt niet duidelijk waar een vast prieel onder valt. Op het platteland, met de lage of lage verzonken module en zonder fundering, is de waarschijnlijke route vergunningsvrij; anders een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij).",
+        "q1": "Kan ik het prieel later dichtmaken?",
+        "a1": "Een prieel dat met wanden of glas wordt gesloten, wordt een kamer en kan de vergunningsroute veranderen. Beslis het vooraf, en vraag het de gemeente als je het wilt sluiten.",
+        "q2": "Is een open prieel bestand tegen wind?",
+        "a2": "Een dak op palen, open aan de zijkanten, moet tegen wind verankerd worden. Een specialist bepaalt de verbinding met de poeren of palen, afhankelijk van waar je woont.",
+        "q3": "Waar gaat het regenwater heen?",
+        "a3": "Het dak is plat, met een licht afschot en een EPDM-membraan, en het water verzamelt zich aan één rand. De goot en waar het water heen gaat, kies je bij de montage."
       }
     },
     "platform": {
@@ -2166,6 +2312,38 @@
       },
       "demo": "Probeer het in het demoproject, zonder account →",
       "credit": "Kaart © OpenStreetMap-bijdragers"
+    },
+    "annexPage": {
+      "concept": "Concept. ModulCA heeft nog geen gebouwde bijgebouwen: de teksten en beelden beschrijven het ontwerp in de app, geen opgeleverd gebouw.",
+      "benefitsTitle": "Waarom het de moeite waard is",
+      "heightTitle": "Welke hoogte kies je",
+      "recommended": "Aanbevolen",
+      "routeNote": "Dit is de waarschijnlijke route, geen belofte. Het stedenbouwkundig certificaat beslist; je kunt de gemeente ook schriftelijk vragen onder welk regime het werk valt.",
+      "packageTitle": "Wat het documentatiepakket bevat",
+      "p2Title": "P2 · Vergunningsvrij (lage of lage verzonken module)",
+      "p2": {
+        "i1": "Vereenvoudigde technische toelichting en het conformiteitsblad voor art. 299, punt voor punt",
+        "i2": "Gemaatvoerde tekeningen 1:50: plattegrond, doorsnede, gevels en dak, met een titelblok op elk blad",
+        "i3": "Materiaallijst met hoeveelheden",
+        "i4": "Montage-instructies per fase en onderhoudsinstructies",
+        "i5": "Een model van het opleveringsproces-verbaal en het technisch dossier voorbereid: oplevering is ook bij vergunningsvrije werken verplicht",
+        "i6": "Bij de lage verzonken module: de terreinchecklist en het detail van de basis"
+      },
+      "p3Title": "P3 · Melding (middelhoge of hoge module) · binnenkort",
+      "p3": {
+        "i1": "Het meldingsformulier F-NOT_01 vooraf ingevuld en de lijst met in te dienen stukken",
+        "i2": "Een vereenvoudigd technisch project, klaar voor de handtekening van een architect en een ingenieur met tekenbevoegdheid",
+        "i3": "Situatietekening, plattegronden, doorsneden en gevels met materialen",
+        "i4": "Een model van het opleveringsproces-verbaal"
+      },
+      "packageNote": "De pakketten gaan stap voor stap open. De app laat zien welk pakket bij je project past.",
+      "addonsTitle": "Passende opties",
+      "addonsNote": "De opties komen stap voor stap in de configurator. De gemarkeerde opties kunnen de vergunningsroute veranderen.",
+      "addonsRoute": "Kan de route veranderen:",
+      "faqTitle": "Veelgestelde vragen",
+      "ctaTitle": "Ik wil een bijgebouw",
+      "ctaText": "Kies het type, de hoogte en een indeling. De app plaatst de module, toont je de plattegrond in 3D en de waarschijnlijke vergunningsroute, zonder tekenen op een kaart.",
+      "ctaButton": "Ik wil een bijgebouw"
     }
   },
   "viewer3d": {

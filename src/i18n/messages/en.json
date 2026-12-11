@@ -1497,7 +1497,7 @@
     "concept": {
       "badge": "Concept render",
       "alt": "Concept render: {name}",
-      "caption": "Concept render, not a built project. It shows the standard height (about 3.0 m total); finishes, furniture and landscaping are indicative."
+      "caption": "Concept render, not a built project. It shows a module of about 3.0 m total height (the medium variant); finishes, furniture and landscaping are indicative."
     },
     "plan": {
       "alt": "Schematic plan: {name}",
@@ -1528,7 +1528,7 @@
         "chip": "Usually needs a permit",
         "text": "Sleeping space counts as living use. It usually needs a building permit, with an urbanism certificate, a project and approvals."
       },
-      "height": "The no-formalities route requires a height of 2.5 m. The low module has only about 1.90 m clear inside.",
+      "height": "The no-formalities route allows at most 2.50 m in height. The low module has about 1.90 m clear; the low sunk module, set 15 cm into the ground in a drained gravel dish, has about 2.20 m clear and still 2.50 m above ground. The medium (3.00 m) and tall (3.30 m) modules usually need a notification or a permit.",
       "disclaimer": "Indicative information for Romania, not yet reviewed by an architect. It is not legal advice and no approval is promised. Other countries have other rules."
     },
     "sizes": {
@@ -1537,7 +1537,7 @@
       "m1": "One-person office, sauna, storage.",
       "m2": "A room with a terrace or a bathroom. Stays under 20 m².",
       "m4": "Several functions under one roof. Over 20 m², so a different permit route.",
-      "note": "Standard height is about 3.0 m in total; a low variant of at most 2.5 m also exists. These are design dimensions, not yet checked by an engineer."
+      "note": "The tall module is 3.30 m in total, the medium one 3.00 m; the low and low sunk variants are at most 2.50 m above ground. These are design dimensions, not yet checked by an engineer."
     },
     "steps": {
       "title": "Choose, build, deliver, move in",
@@ -1638,7 +1638,7 @@
       "exterior": "Exterior",
       "area": "Footprint",
       "height": "Height",
-      "heightValue": "~3.0 m / ≤ 2.5 m",
+      "heightValue": "3.30 / 3.00 / ≤ 2.50 m",
       "start": "Start a project with these modules",
       "startNote": "The project starts with the same module types in the same order. You pick the furnishing on the platform; it may differ from the picture.",
       "fits": "What fits",
@@ -1655,10 +1655,26 @@
       "garden-office": {
         "name": "Garden office",
         "tagline": "Work a few steps from home.",
-        "intro": "An enclosed module for work and a covered terrace for breaks.",
+        "intro": "An enclosed 3 × 3 m module for work, with a door at the front and windows at the sides, plus a covered terrace for breaks. You configure it in the app and see from the start which documents you need.",
         "fit1": "A 120 cm desk with chair and drawer unit",
         "fit2": "A small sofa for guests or reading",
-        "fit3": "A terrace with two chairs"
+        "fit3": "A terrace with two chairs",
+        "metaTitle": "Garden office built from 3 × 3 m timber modules",
+        "metaDescription": "A modular garden office: the plan, the right height for daily work, the likely permit route in Romania and the documentation package. Concept.",
+        "headline": "A quiet office, a few steps from home",
+        "b1": "Your commute takes a minute, and the house stays for the family.",
+        "b2": "The 120 cm desk sits against the solid wall, with light from the side and no glare on the screen.",
+        "b3": "Insulation and cable routes sit inside the wall.",
+        "b4": "There is room for a small sofa too: the office doubles as a reading spot.",
+        "height": "For daily work we recommend the medium module (3.00 m total, about 2.40 m clear) or the tall one (3.30 m, about 2.70 m clear). The low module (about 1.90 m clear) is too low for an office. The low sunk module keeps 2.50 m above ground, as the no-formalities route requires, and has about 2.20 m clear; for an office, though, the use itself is to be confirmed, so do not rely on the height alone.",
+        "route": "Likely a notification (P3). The law does not name an office among the annexes without formalities, and a room you work in every day may not count as an annex. In rural areas, with the medium or tall module, the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
+        "pkg": "With the medium or tall module, the matching package is P3 (notification). P2 applies only if the town hall confirms that the office counts as an annex without formalities.",
+        "q1": "Can I work in the garden office in winter?",
+        "a1": "The walls and roof are insulated, but we do not promise an energy performance: annexes under 50 m² have no minimum energy requirements. Heating (an electric radiator, for example) is chosen with an installer, based on how much you use the office.",
+        "q2": "Do I need power and internet?",
+        "a2": "Power comes from the house through a buried cable, laid by a licensed electrician. Internet usually works through extended Wi-Fi or a network cable laid in the same trench.",
+        "q3": "Can I receive clients in the office?",
+        "a3": "Our packages describe an annex for your own use, next to the home. An office with clients, or with a company registered at the address, can change the permit regime; ask the town hall through the urbanism certificate."
       },
       "guest-room": {
         "name": "Guest room",
@@ -1666,23 +1682,57 @@
         "intro": "A compact bedroom and a bathroom in two adjoining modules.",
         "fit1": "A single bed in an alcove with a headboard shelf",
         "fit2": "A wardrobe and a fold-down table",
-        "fit3": "A bathroom with shower, basin and toilet"
+        "fit3": "A bathroom with shower, basin and toilet",
+        "metaTitle": "Modular guest house: bedroom and bathroom",
+        "metaDescription": "A guest house concept on two 3 × 3 m modules: a compact bedroom and a bathroom. A room to sleep in usually needs a building permit."
       },
       "sauna": {
         "name": "Sauna and wellness",
         "tagline": "Heat at home, with a place to rest.",
-        "intro": "A sauna cabin in one module and covered loungers in the other.",
+        "intro": "A partitioned sauna cabin in one module and a gazebo with loungers in the second. You start in the app, with the plan and the likely paperwork in view.",
         "fit1": "A cabin with a two-level bench",
         "fit2": "A wall-mounted electric heater",
-        "fit3": "Two loungers under the roof"
+        "fit3": "Two loungers under the roof",
+        "metaTitle": "Garden sauna: a timber module with a place to rest",
+        "metaDescription": "A garden sauna on 3 × 3 m modules: a cabin with a two-level bench, the recommended height, the likely permit route and the documentation. Concept.",
+        "headline": "A sauna at home, with a place to rest next to it",
+        "b1": "A cabin of about 7–8 m³, suited to a 6 kW electric heater.",
+        "b2": "A two-level bench: sit low or high, depending on how warm you like it.",
+        "b3": "The gazebo next door gives you a place to cool down and rest, sheltered from sun and rain.",
+        "b4": "The front door and solid walls keep it private.",
+        "height": "We recommend the medium module (3.00 m total, about 2.40 m clear): the cabin needs at least 2.0 m of height, and the hot air has room above the bench. The low module does not suit a sauna. The low sunk module (about 2.20 m clear, 2.50 m above ground) fits technically, but for a sauna the likely route stays a notification, because the law does not name the sauna among the annexes without formalities.",
+        "route": "Likely a notification (P3), to be confirmed. The sauna is not named in the law among the annexes without formalities. In rural areas the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
+        "pkg": "The matching package is P3 (notification), with the medium module. A licensed electrician connects the heater.",
+        "q1": "Which heater fits?",
+        "a1": "The cabin is designed for a wall-mounted electric heater of about 6 kW. The electrician chooses the exact model, the breaker and the cable from the manufacturer's data.",
+        "q2": "Can I use a wood-burning stove?",
+        "a2": "Not in the version in the app. A wood stove needs a chimney, clearances from timber and other fire checks: that is a different project.",
+        "q3": "How is the cabin ventilated?",
+        "a3": "The cabin needs fresh air low down, near the heater, and an outlet high up. The sauna manufacturer and the designer set the exact openings."
       },
       "art-studio": {
         "name": "Artist studio",
         "tagline": "Light, a working wall, quiet.",
-        "intro": "One module for painting and one for a desk or sketching.",
+        "intro": "One module for painting, with a north window and a work wall, and one for sketching or a desk. Quiet, and room for unfinished work.",
         "fit1": "An easel and a work table",
         "fit2": "Shelves for materials",
-        "fit3": "A writing corner with a wide desk"
+        "fit3": "A writing corner with a wide desk",
+        "metaTitle": "Artist studio in the garden, with north light",
+        "metaDescription": "An artist studio on 3 × 3 m modules: north window, easel and work table. The recommended height, the likely permit route and the documentation. Concept.",
+        "headline": "Even light for painting, in your own garden",
+        "b1": "The north window gives even light all day, with no direct sun on the canvas.",
+        "b2": "Room for an easel, a work table and shelves for materials.",
+        "b3": "The second module holds the desk, the sketches or a sofa for breaks.",
+        "b4": "Work dries in peace, and the smell of paint stays out of the house.",
+        "height": "We recommend the medium module (3.00 m total, about 2.40 m clear) or the tall one (3.30 m, about 2.70 m clear): large canvases and the easel need height. The low module does not suit. The low sunk module (about 2.20 m clear) keeps the height of the no-formalities route, but for a studio you work in every day, the use itself is to be confirmed.",
+        "route": "Likely a notification (P3), to be confirmed. The law does not name an artist studio, and a room you work in for hours may not count as an annex. In rural areas, with the medium or tall module, the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
+        "pkg": "With the medium or tall module, the matching package is P3 (notification).",
+        "q1": "Can I have a roof light?",
+        "a1": "Not yet: a skylight is planned for later. For now the light comes from the north window and, as an option, from panoramic glazing.",
+        "q2": "How large can a canvas be?",
+        "a2": "The inside is about 2.50 × 2.50 m, and the clear height is about 2.40 m in the medium module and 2.70 m in the tall one. The door is 2.10 m high, so very large works must be planned to leave through the door.",
+        "q3": "Can I keep paints and solvents?",
+        "a3": "Yes, in small amounts, in a closed cabinet and with ventilation. For daily work with solvents, discuss ventilation with a specialist."
       },
       "home-gym": {
         "name": "Home gym",
@@ -1690,15 +1740,33 @@
         "intro": "One module for weights and one for mobility and yoga. Floor load and ventilation need a specialist.",
         "fit1": "A rack, a bench and dumbbells",
         "fit2": "Two yoga mats",
-        "fit3": "A mirror and a storage bench"
+        "fit3": "A mirror and a storage bench",
+        "metaTitle": "Home gym in the garden, on timber modules",
+        "metaDescription": "A private gym concept on two 3 × 3 m modules: weights, mobility and yoga. Plan, dimensions and a pointer on permits."
       },
       "lounge": {
         "name": "Lounge and pool house",
         "tagline": "Summer kitchen and an outdoor sitting area.",
-        "intro": "Two open modules under one roof: cooking and relaxing.",
+        "intro": "Two modules open at the front: one with a worktop and sink, the other with a sofa and a coffee table. A place for evenings by the garden or the pool.",
         "fit1": "A counter with sink and fridge",
         "fit2": "A small table by the kitchen",
-        "fit3": "An outdoor sofa, chairs and a low table"
+        "fit3": "An outdoor sofa, chairs and a low table",
+        "metaTitle": "Garden lounge and summer kitchen under one roof",
+        "metaDescription": "Two open 3 × 3 m modules: a summer kitchen and a seating area under the same roof. Likely no formalities in rural areas, with the low module. Concept.",
+        "headline": "Cooking and sitting outdoors, under one roof",
+        "b1": "Whoever cooks stays in the conversation.",
+        "b2": "Open to the garden or the pool: you see everything from the sofa.",
+        "b3": "Two modules stay under 20 m² of footprint; note that the limit adds up with the other annexes on the plot.",
+        "b4": "The facade and the lighting are chosen from the options below.",
+        "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the worktop and stay on the no-formalities route, if the site passes the check. The low module (about 1.90 m clear) is the fallback. The medium module is airier, but usually needs a notification.",
+        "route": "Likely no formalities (P2), with conditions. The law names the summer kitchen; an open lounge resembles a covered terrace, but this is to be confirmed. Closed with glass it becomes a room, and the route changes. The conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module: P2 (no formalities). Water and drainage for the sink are connected separately, by a plumber.",
+        "q1": "Does it work next to a pool?",
+        "a1": "Yes, as a place to sit and cook. A shower, a changing room or the pool equipment need other modules and probably another permit route.",
+        "q2": "Can I close the lounge with glass?",
+        "a2": "You can, with panoramic glazing, but a closed lounge becomes a room: the permit route changes, probably to a notification. Decide before you order.",
+        "q3": "How many guests fit?",
+        "a3": "The seating module holds a sofa of about 1.80 m, two armchairs and a coffee table; the kitchen, a table with two chairs. For bigger meals, add a gazebo next to it."
       },
       "music-room": {
         "name": "Music room",
@@ -1706,15 +1774,33 @@
         "intro": "A module for listening and practising. Sound insulation is designed separately; the standard build does not guarantee it.",
         "fit1": "A stage piano with a high stool",
         "fit2": "A guitar and two speakers",
-        "fit3": "A sofa for listening"
+        "fit3": "A sofa for listening",
+        "metaTitle": "Music room in the garden, one 3 × 3 m module",
+        "metaDescription": "A music room concept in one 3 × 3 m module, away from the bedrooms. Acoustic insulation is designed separately. Plan and a pointer on permits."
       },
       "craft-workshop": {
         "name": "Craft workshop",
         "tagline": "A place where projects can stay on the table.",
-        "intro": "A workbench, tool wall and shelving in one module.",
+        "intro": "A workbench, a tool wall and shelves, in a single enclosed module. Dust and noise stay away from the house.",
         "fit1": "A 120 cm workbench",
         "fit2": "A tool board",
-        "fit3": "Shelving and a tool cabinet"
+        "fit3": "Shelving and a tool cabinet",
+        "metaTitle": "Garden workshop: a timber module with a workbench",
+        "metaDescription": "A craft workshop in one 3 × 3 m module: workbench, tool wall and shelves. The right height, the likely permit route and the documentation. Concept.",
+        "headline": "A workshop where projects can stay on the bench",
+        "b1": "Work in progress stays on the bench; no more clearing the kitchen table.",
+        "b2": "Tools hang in view on the work wall, materials sit on the shelves.",
+        "b3": "The door is at the front, and the other three walls stay solid, for shelves and tools.",
+        "b4": "The same module also has a storage layout, if your needs change.",
+        "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the bench and stay on the no-formalities route, if the site passes the check. The low module (about 1.90 m clear) is cramped for standing work. If you spend hours in the workshop, the medium module (about 2.40 m clear) is more comfortable, with a notification.",
+        "route": "Likely no formalities (P2), to be confirmed. The law names the shed; a workshop falls under \"and the like\", which is not certain. In rural areas, with the low or low sunk module and no foundation, the likely route is the one without formalities; otherwise, a notification or a permit. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module: P2 (no formalities). With the medium module: P3 (notification).",
+        "q1": "Can I use large power tools?",
+        "a1": "Yes, if the electrical installation is sized for them. A licensed electrician sets the sockets, breakers and the cable from the house.",
+        "q2": "What about dust and sawdust?",
+        "a2": "Use a workshop vacuum and air the room through the door. For daily work with a lot of dust, discuss ventilation with a specialist.",
+        "q3": "Can the workshop also be a shed?",
+        "a3": "Yes. The same module also has a storage layout, with shelves and room for garden tools; you choose it in the app."
       },
       "library": {
         "name": "Library",
@@ -1722,7 +1808,9 @@
         "intro": "A quiet module for reading.",
         "fit1": "A wide window seat",
         "fit2": "An armchair and side table",
-        "fit3": "A bookcase"
+        "fit3": "A bookcase",
+        "metaTitle": "Garden library: one module for reading",
+        "metaDescription": "A library concept in one 3 × 3 m module: shelves, an armchair and a window seat. Plan, dimensions and a pointer on permits."
       },
       "playroom": {
         "name": "Games room",
@@ -1730,23 +1818,81 @@
         "intro": "A module with a table and bench for games and homework.",
         "fit1": "A table for four",
         "fit2": "A storage bench",
-        "fit3": "A sideboard for games"
+        "fit3": "A sideboard for games",
+        "metaTitle": "Playroom in the garden, one 3 × 3 m module",
+        "metaDescription": "A playroom concept in one 3 × 3 m module: a table and bench for games and homework. Plan, dimensions and a pointer on permits."
       },
       "summer-kitchen": {
         "name": "Summer kitchen",
         "tagline": "Cook outside, under a roof.",
-        "intro": "An open module with counter, sink and table. The grill stays outside the roof line.",
+        "intro": "A 3 × 3 m module open at the front, with a worktop, a sink and a table. The grill stands outside, next to the module, away from the timber.",
         "fit1": "A counter with sink and fridge",
         "fit2": "A table for two to four",
-        "fit3": "A grill beside it, away from timber"
+        "fit3": "A grill beside it, away from timber",
+        "metaTitle": "Modular timber summer kitchen under a roof",
+        "metaDescription": "A summer kitchen on one 3 × 3 m module, open at the front: worktop, sink and table. Likely no formalities in rural areas, with the low module. Concept.",
+        "headline": "Cook outdoors, in the shade and out of the rain",
+        "b1": "Cooking smells and heat stay outside, not in the house.",
+        "b2": "A worktop with a sink and room for an under-counter fridge, along the back wall.",
+        "b3": "The law names the summer kitchen among the annexes that can go without formalities in rural areas, if the conditions are met.",
+        "b4": "The grill stands outside the roof line, at least 61 cm from combustible materials.",
+        "height": "We recommend the low sunk module: it stays at 2.50 m above ground, as the no-formalities route requires, and has about 2.20 m clear, enough to stand straight at the worktop. It needs a site check (groundwater, drainage). The low module (about 1.90 m clear) is the fallback if the site does not allow sinking, but it is cramped for a tall person. If you accept a notification, the medium module (about 2.40 m clear) is the most comfortable.",
+        "route": "Likely no formalities (P2), with conditions. The law names the summer kitchen. The conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable, timber or metal, and in line with local rules. If one is missing, a notification or a permit follows. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module, the matching package is P2 (no formalities). Water and drainage are connected separately, by a plumber.",
+        "q1": "Can I have running water and a drain?",
+        "a1": "Yes, but a plumber makes the connections separately, and the drain must lead to the sewer or to a solution allowed locally. In winter the pipes are drained unless they are protected from frost.",
+        "q2": "Can I close the kitchen with glass in winter?",
+        "a2": "A glass wall turns the open kitchen into a closed room and can change the permit route. Ask first, through the urbanism certificate.",
+        "q3": "Why is the grill not under the roof?",
+        "a3": "For fire safety: a grill needs distance from timber and open air above it. That is why we place it outside, at least 61 cm from combustible materials."
       },
       "garden-storage": {
         "name": "Garden storage",
         "tagline": "Tools and mower in their place.",
-        "intro": "A closed module with shelving on two walls.",
+        "intro": "An enclosed module with a double door and shelves on two walls. The garage stays free and the garden stays tidy.",
         "fit1": "A bay for the lawn mower",
         "fit2": "Steel shelving",
-        "fit3": "Wood shelving on the back wall"
+        "fit3": "Wood shelving on the back wall",
+        "metaTitle": "Timber garden shed, one 3 × 3 m module",
+        "metaDescription": "A modular shed for tools, bikes and the lawnmower: shelves on two walls and a double door. Likely no formalities in rural areas, with the low module. Concept.",
+        "headline": "Tools, bikes and the lawnmower, in their place",
+        "b1": "The double door lets the wheelbarrow and the lawnmower in without manoeuvring.",
+        "b2": "Shelves on two walls and free floor in the middle for the big things.",
+        "b3": "The law names the shed among the annexes that can go without formalities in rural areas, if the conditions are met.",
+        "b4": "The facade can match the house: natural, grey or black timber, or metal sheet.",
+        "height": "For storage the low module (about 1.90 m clear) is enough, the simplest option on the no-formalities route. We still recommend the low sunk module (about 2.20 m clear, still 2.50 m above ground), so you walk in without stooping, if the site passes the check.",
+        "route": "Likely no formalities (P2), with conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable and in line with local rules. In town it usually needs a permit. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module: P2 (no formalities).",
+        "q1": "What does the shed stand on?",
+        "a1": "On pads or slabs laid on the ground, without poured concrete, so it stays demountable and on the no-formalities route. Screw piles are to be confirmed with the town hall. The low sunk module sits in a drained gravel dish, also without concrete.",
+        "q2": "Can I keep petrol for the lawnmower there?",
+        "a2": "Keep small amounts, in approved containers, and ventilate. Follow the tool manufacturer's safety rules.",
+        "q3": "Do bikes fit?",
+        "a3": "Yes, on wall racks. Measure their length: the inside is about 2.50 × 2.50 m."
+      },
+      "gazebo": {
+        "name": "Gazebo / covered terrace",
+        "tagline": "A shaded spot for long meals.",
+        "metaTitle": "Modular timber gazebo, a 3 × 3 m covered terrace",
+        "metaDescription": "A garden gazebo on one 3 × 3 m module, open on all sides: table with benches, a seating corner or loungers. Likely no formalities in rural areas. Concept.",
+        "headline": "A shaded spot for long meals in the garden",
+        "intro": "A 3 × 3 m module open on all sides, with a flat roof. It holds a table with two benches, a seating corner or two loungers.",
+        "fit1": "A 1.83 m table with two benches",
+        "fit2": "Or a corner with a sofa, two armchairs and a coffee table",
+        "fit3": "Or two loungers with a side table",
+        "b1": "Eat outside even in strong sun or light rain.",
+        "b2": "Open on all sides: you see the garden from wherever you sit.",
+        "b3": "Three layouts in the app: table with benches, seating corner or loungers.",
+        "b4": "It can join a summer kitchen or a sauna under the same roof.",
+        "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground), so you walk under the roof without stooping; it needs a site check. The low module (about 1.90 m clear) is the simplest option on the no-formalities route. The medium module gives more air, but usually needs a notification.",
+        "route": "Likely no formalities (P2), to be confirmed. The law names covered terraces, but does not say clearly where a fixed gazebo belongs. In rural areas, with the low or low sunk module and no foundation, the likely route is the one without formalities; otherwise, a notification or a permit. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module: P2 (no formalities).",
+        "q1": "Can I close the gazebo later?",
+        "a1": "A gazebo closed with walls or glass becomes a room and can change the permit route. Decide beforehand, and ask the town hall if you want to close it.",
+        "q2": "Does an open gazebo stand up to wind?",
+        "a2": "A roof on posts, open at the sides, must be anchored against wind. A specialist sets the connection to the pads or piles, based on where you live.",
+        "q3": "Where does rainwater go?",
+        "a3": "The roof is flat, with a slight slope and an EPDM membrane, and the water collects at one edge. You choose the gutter and where the water goes at assembly."
       }
     },
     "platform": {
@@ -1774,6 +1920,38 @@
       },
       "demo": "Try it in the demo project, no account needed →",
       "credit": "Map © OpenStreetMap contributors"
+    },
+    "annexPage": {
+      "concept": "Concept. ModulCA has no built annexes yet: the texts and images describe the design in the app, not a finished building.",
+      "benefitsTitle": "Why it is worth it",
+      "heightTitle": "Which height to choose",
+      "recommended": "Recommended",
+      "routeNote": "This is the likely route, not a promise. The urbanism certificate decides; you can also ask the town hall in writing which regime the works fall under.",
+      "packageTitle": "What the documentation package contains",
+      "p2Title": "P2 · No formalities (low or low sunk module)",
+      "p2": {
+        "i1": "Simplified technical report and the art. 299 compliance sheet, point by point",
+        "i2": "Dimensioned 1:50 drawings: plan, section, elevations and roof, with a title block on every sheet",
+        "i3": "Bill of materials with quantities",
+        "i4": "Step-by-step assembly instructions and maintenance instructions",
+        "i5": "A reception report template and the building logbook prepared: reception is compulsory even for works without formalities",
+        "i6": "For the low sunk module: the site checklist and the base detail"
+      },
+      "p3Title": "P3 · Notification (medium or tall module) · coming soon",
+      "p3": {
+        "i1": "The F-NOT_01 notification form pre-filled and the list of documents to file",
+        "i2": "A simplified technical project, ready for the signature of an architect and an engineer with signing rights",
+        "i3": "Site plan, plans, sections and elevations with materials",
+        "i4": "A reception report template"
+      },
+      "packageNote": "The packages open step by step. The app shows which package fits your project.",
+      "addonsTitle": "Matching options",
+      "addonsNote": "Options reach the configurator step by step. The marked ones can change the permit route.",
+      "addonsRoute": "May change the route:",
+      "faqTitle": "Frequently asked questions",
+      "ctaTitle": "I want an annex",
+      "ctaText": "Pick the type, the height and a layout. The app places the module, shows you the plan in 3D and the likely permit route, with no drawing on a map.",
+      "ctaButton": "I want an annex"
     }
   },
   "viewer3d": {

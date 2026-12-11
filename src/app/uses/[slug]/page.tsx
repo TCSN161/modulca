@@ -13,8 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const use = findUse(slug);
   if (!use) return {};
   const t = await getTranslations("showcase");
-  const title = t(`uses.${use.slug}.name`);
-  const description = t(`uses.${use.slug}.intro`);
+  // 6.04: a meta title / description of its own per use (fallback: name / intro)
+  const key = (k: string) => `uses.${use.slug}.${k}`;
+  const title = t.has(key("metaTitle")) ? t(key("metaTitle")) : t(key("name"));
+  const description = t.has(key("metaDescription")) ? t(key("metaDescription")) : t(key("intro"));
   return {
     title,
     description,
