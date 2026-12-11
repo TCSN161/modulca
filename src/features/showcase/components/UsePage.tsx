@@ -10,11 +10,14 @@ import UseCard from "./UseCard";
 import ContactSection, { ContactButtons } from "./Contact";
 import Faq from "./Faq";
 import { PriceIncludes, Steps } from "./Sections";
+import AnnexUseSections from "./AnnexUseSections";
+import AnnexUseFaq, { ANNEX_START_HREF } from "./AnnexUseFaq";
 
-/** Template of /uses/[slug]. */
+/** Template of /uses/[slug]. E1 annex uses (use.annex) get the 6.04 marketing sections. */
 export default function UsePage({ use }: { use: UseCase }) {
   const t = useTranslations("showcase");
   const name = t(`uses.${use.slug}.name`);
+  const annex = !!use.annex;
   const size = sizeOf(use);
   const subject = t("contact.subjectUse", { name });
   const startHref = `/project/new?use=${use.slug}`;
@@ -36,7 +39,10 @@ export default function UsePage({ use }: { use: UseCase }) {
             <Link href="/#uses" className="text-sm font-semibold text-brand-olive-700 hover:underline">
               ← {t("detail.back")}
             </Link>
-            <h1 className="mb-3 mt-4 text-3xl font-extrabold tracking-heading text-brand-charcoal sm:text-5xl">{name}</h1>
+            {annex && <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-brand-olive-700">{name}</p>}
+            <h1 className={`mb-3 text-3xl font-extrabold tracking-heading text-brand-charcoal sm:text-5xl ${annex ? "mt-2" : "mt-4"}`}>
+              {annex ? t(`uses.${use.slug}.headline`) : name}
+            </h1>
             <p className="mb-6 max-w-2xl text-base leading-relaxed text-brand-gray sm:text-lg">{t(`uses.${use.slug}.intro`)}</p>
 
             <figure className="overflow-hidden rounded-[16px] border border-brand-bone-300 bg-white">
@@ -63,7 +69,15 @@ export default function UsePage({ use }: { use: UseCase }) {
               ))}
             </dl>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href={startHref} className="btn-primary min-h-[44px] justify-center px-7 py-3 text-center text-sm">
+              {annex && (
+                <Link href={ANNEX_START_HREF} className="btn-primary min-h-[44px] justify-center px-7 py-3 text-center text-sm">
+                  {t("annexPage.ctaButton")}
+                </Link>
+              )}
+              <Link
+                href={startHref}
+                className={`${annex ? "btn-outline" : "btn-primary"} min-h-[44px] justify-center px-7 py-3 text-center text-sm`}
+              >
                 {t("detail.start")}
               </Link>
               <ContactButtons subject={subject} />
@@ -94,16 +108,20 @@ export default function UsePage({ use }: { use: UseCase }) {
             <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
               <h2 className="mb-3 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.route")}</h2>
               <RouteChip route={use.route} />
-              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t(`route.${use.route}.text`)}</p>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">
+                {annex ? t(`uses.${use.slug}.route`) : t(`route.${use.route}.text`)}
+              </p>
               <p className="mt-3 text-sm leading-relaxed text-brand-gray">{t("route.height")}</p>
+              {annex && <p className="mt-3 text-sm leading-relaxed text-brand-gray">{t("annexPage.routeNote")}</p>}
               <p className="mt-3 text-xs leading-relaxed text-brand-gray">{t("route.disclaimer")}</p>
             </div>
           </div>
         </section>
 
+        <AnnexUseSections use={use} />
         <Steps />
         <PriceIncludes />
-        <Faq keys={["permit", "foundation", "time", "price", "included"]} />
+        {annex ? <AnnexUseFaq use={use} /> : <Faq keys={["permit", "foundation", "time", "price", "included"]} />}
 
         <section className="px-4 py-16">
           <div className="mx-auto max-w-6xl">
