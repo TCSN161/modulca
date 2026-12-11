@@ -29,6 +29,13 @@
 ## C. Anvelopă și fizica clădirii
 
 12. **Izolația acoperișului** (decizia B2): pe acoperiș vrem 15–20 cm, nu PIR 60 mm. Ce alcătuire recomandați fără să depășim 2,50 m la P2? Acoperișul se îngroașă cu 4–10 cm.
+12a. **Acoperiș cald cu PIR 100 (jos / jos îngropat) și PIR 120 (mediu / înalt)**, barieră de vapori pe platelaj: sunteți de acord ca alcătuire de bază? Golul de 120 între grinzi rămâne gol sau îl umplem cu vată? (R13: [2026-12-11-R13-izolatie-acoperis-variante.md](research/2026-12-11-R13-izolatie-acoperis-variante.md))
+12b. **Hibrid** (vată 120 între grinzi + PIR 60 deasupra, aceeași grosime de 199 mm, U ≈ 0,19): faceți calculul higrotermic (EN ISO 13788 / EN 15026) la −15 și −21 °C, UR 50–60 %? Peste 1/3 din rezistență e sub platelaj.
+12c. **Unde se măsoară 2,50 m**: la cel mai înalt punct al hidroizolației, cu panta 1:80 (≈ 3,5 cm) și cu atic? Panta se face din grinzi înclinate sau din pene de PIR?
+12d. Cu PIR 100 modulul jos pierde 4 cm de liber (1,90 → 1,86). Putem lua din altă parte: podea 25 → 20 cm (grinzi ≈ 150) sau spațiu sub modul 0,15 → 0,10 m?
+12e. Grinzi 80×120 pe ≈ 2,75 m, cu PIR 100–120 și zăpadă: ajung? Grinzi mai înalte consumă și mai mult din înălțime.
+12f. Prinderea PIR 100–120 în OSB 18: lipit sau mecanic (șuruburi, smulgere)?
+12g. La mediu / înalt: păstrăm totalul 3,00 / 3,30 (liber −6 cm) sau creștem cu 6 cm? Există limită de transport?
 13. Calcul higrotermic (EN ISO 13788) pentru peretele de 25 cm și pentru acoperiș; sd-ul real al OSB-ului și al membranei.
 14. Baie și saună: bariera de vapori și hidroizolația (la saună, folie de aluminiu).
 15. Foc:
