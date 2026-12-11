@@ -26,19 +26,19 @@ const pageCount = (buf: Buffer) => (buf.toString("latin1").match(/\/Type\s*\/Pag
 const text = (secs: { title: string; paragraphs: string[]; bullets?: string[] }[]) => secs.flatMap((s) => [s.title, ...s.paragraphs, ...(s.bullets ?? [])]).join("\n");
 
 describe("P3 sample data", () => {
-  it("medium modules, 18 m², screw piles, level P3", () => {
+  it("medium modules, 17.25 m² (2 modules, 5.33 shared wall), screw piles, level P3", () => {
     expect(SAMPLE_P3.level).toBe("P3");
     expect(SAMPLE_P3.project.heightVariant).toBe("medium");
-    expect(SAMPLE_P3.project.builtAreaM2).toBe(18);
+    expect(SAMPLE_P3.project.builtAreaM2).toBe(17.25); // 5.75 × 3.00
     expect(SAMPLE_P3.project.totalHeightM).toBe(3);
     expect(SAMPLE_P3.project.foundation).toBe("screw-piles");
     expect(SAMPLE_P3.client.cnp).toBeUndefined();
   });
-  it("art. 294 sheet: 24 m² cumulated ≤ 50, metropolitan no, foundation allowed; PUG left to confirm", () => {
+  it("art. 294 sheet: 23.25 m² cumulated ≤ 50, metropolitan no, foundation allowed; PUG left to confirm", () => {
     const items = checkArt294(SAMPLE_P3);
     const by = Object.fromEntries(items.map((i) => [i.id, i]));
     expect(by.area.status).toBe("ok");
-    expect(by.area.valueRo).toContain("24,00 m²");
+    expect(by.area.valueRo).toContain("23,25 m²");
     expect(by["not-metropolitan"].status).toBe("ok");
     expect(by.foundation.status).toBe("ok");
     expect(by["next-to-house"].status).toBe("ok");
@@ -53,8 +53,8 @@ describe("memoriu-sinteză (Anexa 3)", () => {
   it("has areas, POT / CUT existing and proposed, structure, fire, energy", () => {
     const t = text(memoriuP3(SAMPLE_P3));
     expect(t).toContain("art. 294 alin. (2) lit. a) pct. (i)");
-    expect(t).toMatch(/POT existent: 10,61 % · POT propus: 12,42 %/);
-    expect(t).toContain("CUT propus: 0,124");
+    expect(t).toMatch(/POT existent: 10,61 % · POT propus: 12,35 %/);
+    expect(t).toContain("CUT propus: 0,123");
     expect(t).toContain("piloți metalici înșurubați");
     expect(t).toContain("Securitatea la incendiu");
     expect(t).toContain("Performanța energetică");

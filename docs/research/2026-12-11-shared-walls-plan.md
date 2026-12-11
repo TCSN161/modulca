@@ -79,4 +79,15 @@ Modules are stored as `row` / `col` grid indices, never metres, in the design st
 
 If (e)–(f) do not fit in this session, the PR ships (a)–(d) and lists them as next steps.
 
+## 5. Status (end of 5.33)
+
+Done: (a) `sharedWalls.ts` + tests · (b) pitch in the viewer, no migration · (c) viewer plan / 3D / Structure (posts per node, shared wall framed once, floors and roofs cut on the axis) · (d) cost (each wall priced once: an interior door on both modules = one door; 30 cm upgrade once) and built area from the footprint; permit `projectData` areas · (f) Blender `build_grid(cells)` / `build_row(n)` (compiled in Blender, not yet run on a scene).
+
+Decisions taken here (to confirm with Costin):
+- `computeDesignStats.usableArea` stays the per-m² product coverage estimate (7 m² per module) so single-module prices do not move; the permit package uses the real net area.
+- The €1 500 shared-wall discount stays per adjacency, as before (terraces included), so no existing price goes up.
+- Terraces stay on the pitch and keep 2.50 × 2.50 m in the permit usable area, as before.
+
+Next: (e) P2–P4 drawings on the pitch (plan, sections, façades, axonometry, site plan, supports: ~65 uses of `MODULE_EXT_M` / grid size in `permit-package/`) · Technical-tab drawings · the old walkthrough page · land map footprint and the `N × 9` labels (land, wizard, plan limits, presentation) · `FloorPlan.tsx` editor showing a shared wall as one line · 30 cm tier (pitch 2.85).
+
 **Regression rule**: a single module must give the same geometry, the same drawings and the same numbers as before (tests pin 3.00 m, 9 m², 6.25 m², the viewer boxes and the frame member count).
