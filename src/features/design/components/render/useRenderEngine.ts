@@ -10,6 +10,8 @@ import { buildImg2ImgBody, sanitizePrompt } from "./renderRequest";
 import { isCloudProjectId } from "../../renderSync";
 import { planBlockFromRender } from "@/features/plan-limits/errors";
 import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
+import { RENDER_HTTP_ERRORS, toLocale } from "@/shared/i18n/quotaText";
+import type { Locale } from "@/i18n/config";
 
 interface UseRenderEngineParams {
   /** Sent with POST renders so a plan-locked project is refused (423) before quota is used */
@@ -50,14 +52,12 @@ export interface AiErrorInfo {
   retryAfterSec?: number;
 }
 
-const DEFAULT_ERRORS: Record<number, string> = {
-  429: "Render limit reached for your plan. Try again tomorrow or upgrade.",
-  503: "All AI engines are busy right now. Please try again in a minute.",
-};
+/** 5.34: UI locale from <html lang> (set by the root layout); en outside the browser. */
+const pageLocale = (): Locale => toLocale(typeof document !== "undefined" ? document.documentElement.lang : undefined);
 
-/** Contract §3: body { error, code }, 503 also Retry-After. */
-export async function readApiError(response: Response): Promise<{ message: string; code?: string; retryAfterSec?: number }> {
-  let message = DEFAULT_ERRORS[response.status] ?? `AI generation failed (${response.status}). Please try again.`;
+/** Contract §3: body { error, code }, 503 also Retry-After. The server sends the 429 reason in the request locale (5.34). */
+export async function readApiError(response: Response, lang: Locale = pageLocale()): Promise<{ message: string; code?: string; retryAfterSec?: number }> {
+  let message = RENDER_HTTP_ERRORS[response.status]?.[lang] ?? `AI generation failed (${response.status}). Please try again.`;
   let code: string | undefined;
   try {
     const body = await response.json();

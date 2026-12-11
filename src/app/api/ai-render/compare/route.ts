@@ -113,7 +113,7 @@ export async function GET(req: NextRequest) {
 
   // One render unit per engine, all-or-nothing → 429 before any engine runs.
   const quota = await consumeRenderUnits(ctx, selectedEngines.length);
-  if (!quota.allowed) return quotaExceededResponse(quota.result);
+  if (!quota.allowed) return quotaExceededResponse(quota.result, req);
 
   const renderReq: AiRenderRequest = {
     prompt,

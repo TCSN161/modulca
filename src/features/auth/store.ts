@@ -8,6 +8,8 @@ import { setUser as setSentryUser } from "@/shared/lib/monitoring";
 import { authHeaders } from "@/shared/lib/authHeaders";
 import { INVITE_CODE_STORAGE_KEY } from "@/features/beta/claim";
 import { REFERRAL_CODE_STORAGE_KEY, readStoredReferralCode, encodeStoredReferralCode } from "@/features/referral/client";
+import { projectLimitText } from "@/shared/i18n/quotaText";
+import type { Locale } from "@/i18n/config";
 
 /**
  * Auth store — Supabase-backed with localStorage demo fallback.
@@ -60,7 +62,8 @@ interface AuthStore {
   // Helpers
   getEffectiveTier: () => AccountTier;
   canAccess: (feature: string) => boolean;
-  canCreateProject: () => { allowed: boolean; reason?: string };
+  /** 5.34: reason in the given UI language (default en). */
+  canCreateProject: (lang?: Locale) => { allowed: boolean; reason?: string };
   canUseAiCall: () => { allowed: boolean; reason?: string };
   canUseMonthlyRender: () => { allowed: boolean; reason?: string };
   incrementAiCalls: () => Promise<void>;
@@ -331,7 +334,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     return true;
   },
 
-  canCreateProject: () => {
+  canCreateProject: (lang = "en") => {
     const { userTier, betaInvitedAt, bonusPremiumUntil, projectCount, lockedProjectCount } = get();
     const effectiveTier = getEffectiveTier(userTier, betaInvitedAt, bonusPremiumUntil);
     const config = getTierConfig(effectiveTier);
@@ -340,7 +343,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     // 4.07: only ACTIVE projects count; locked ones (over the plan limit) stay saved but read-only.
     const active = Math.max(0, projectCount - lockedProjectCount);
     if (active >= max) {
-      return { allowed: false, reason: `You have ${max} active projects, the limit of the ${config.label} plan. Delete one or upgrade to add more; locked projects stay saved.` };
+      return { allowed: false, reason: projectLimitText(max, config.label, lang) };
     }
     return { allowed: true };
   },

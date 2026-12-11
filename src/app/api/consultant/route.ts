@@ -551,7 +551,7 @@ export async function POST(req: NextRequest) {
 
     // BUG-E08: one ai_call per user message. Fails safe (in-memory limits) if the RPC is down.
     const quota = await consumeAiCallQuota(ctx);
-    if (!quota.allowed) return quotaExceededResponse(quota);
+    if (!quota.allowed) return quotaExceededResponse(quota, req);
 
     // Tier-aware context depth
     const tierCfg = getConsultantConfig(tier);

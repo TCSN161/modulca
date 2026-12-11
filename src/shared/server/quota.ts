@@ -18,6 +18,7 @@
 import { getSupabaseServer } from "@/shared/lib/supabase-server";
 import { getTierConfig, type AccountTier } from "@/features/auth/types";
 import type { ServerTierContext } from "./serverTier";
+import { quotaReasonText, requestLocale } from "@/shared/i18n/quotaText";
 
 export type QuotaKind = "render" | "ai_call";
 
@@ -36,6 +37,8 @@ export interface QuotaResult {
   /** Set when allowed=false: which window is exhausted. */
   exceeded?: "day" | "month";
   reason?: string;
+  /** 5.34: plan label for the localized reason (quotaExceededResponse). */
+  tierLabel?: string;
   source: "db" | "memory";
 }
 
@@ -91,12 +94,9 @@ interface RpcRow {
   exceeded: "day" | "month" | null;
 }
 
+/** English reason (logs, callers without a request); quotaExceededResponse localizes it. */
 function reasonFor(kind: QuotaKind, exceeded: "day" | "month", limits: QuotaLimits, tier: AccountTier): string {
-  const what = kind === "render" ? "AI render" : "AI assistant";
-  const label = getTierConfig(tier).label;
-  return exceeded === "day"
-    ? `Daily ${what} limit reached (${limits.day}/day on ${label}). Resets at 00:00 UTC.`
-    : `Monthly ${what} limit reached (${limits.month}/month on ${label}). Upgrade for more.`;
+  return quotaReasonText(kind, exceeded, limits, getTierConfig(tier).label, "en");
 }
 
 /**
@@ -106,7 +106,7 @@ function reasonFor(kind: QuotaKind, exceeded: "day" | "month", limits: QuotaLimi
  */
 export async function checkAndConsumeQuota(ctx: ServerTierContext, kind: QuotaKind): Promise<QuotaResult> {
   const limits = getQuotaLimits(ctx.effectiveTier, kind);
-  const base = { kind, limits };
+  const base = { kind, limits, tierLabel: getTierConfig(ctx.effectiveTier).label };
 
   if (limits.day === -1 && limits.month === -1) {
     return { ...base, allowed: true, used: { day: 0, month: 0 }, source: "memory" };
@@ -165,10 +165,13 @@ export async function refundQuota(ctx: ServerTierContext, kind: QuotaKind, sourc
   }
 }
 
-/** Standard 429 body + headers for routes. */
-export function quotaExceededResponse(result: QuotaResult): Response {
+/** Standard 429 body + headers for routes. 5.34: pass the request for a RO / EN / NL reason. */
+export function quotaExceededResponse(result: QuotaResult, req?: { headers: Headers }): Response {
+  const reason = req && result.exceeded && result.tierLabel
+    ? quotaReasonText(result.kind, result.exceeded, result.limits, result.tierLabel, requestLocale(req))
+    : result.reason;
   return new Response(
-    JSON.stringify({ error: result.reason ?? "Quota exceeded", code: "QUOTA_EXCEEDED", quota: { limits: result.limits, used: result.used, exceeded: result.exceeded } }),
+    JSON.stringify({ error: reason ?? "Quota exceeded", code: "QUOTA_EXCEEDED", quota: { limits: result.limits, used: result.used, exceeded: result.exceeded } }),
     {
       status: 429,
       headers: {

@@ -419,7 +419,7 @@ export async function GET(req: NextRequest) {
 
     // NEVER trust ?tier= (BUG-SEC-02) — the verified session decides.
     const st = await startRender(req, searchParams.get("maxCostUsd"));
-    if (!st.quota.allowed) return quotaExceededResponse(st.quota);
+    if (!st.quota.allowed) return quotaExceededResponse(st.quota, req);
     const { tier, maxCost } = st;
 
     const renderReq: AiRenderRequest = {
@@ -503,7 +503,7 @@ export async function POST(req: NextRequest) {
 
     // NEVER trust body.tier (BUG-SEC-02) — the verified session decides.
     const st = await startRender(req, maxCostUsd);
-    if (!st.quota.allowed) return quotaExceededResponse(st.quota);
+    if (!st.quota.allowed) return quotaExceededResponse(st.quota, req);
     const tier = st.tier;
 
     const renderReq: AiRenderRequest = {
