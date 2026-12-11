@@ -1,8 +1,8 @@
 # NEXT-8 — Chat 8 Express: resume point
 
-**Last session:** `8.03` golden briefs + E2E (2026-12-02, done); before: `8.02.Express_MVP_20261128`
+**Last session:** `8.04` Express ready-to-switch-on (2026-12-11); before: `8.03` golden briefs + E2E (2026-12-02)
 **Spec:** `docs/MCA-SPEC-EXPRESS-MODE-v1.md` (§4 orchestrator, §6 MVP cut)
-**Next:** 8.04 (see Next)
+**Next:** 8.05 (see Next) · go / no-go: `docs/research/2026-12-11-express-go-no-go.md`
 
 ## Done in 8.02
 
@@ -32,6 +32,22 @@ Golden findings (asserted as today, `knownGaps` in the JSON — raise when fixed
 - `briefToWizardInput` does not pass `finishLevel`: the generator derives it from the budget band, so an explicit finish different from the band is ignored (goldens use matching pairs).
 - E2E gotcha: answers typed before React hydration are lost; the test waits for the enabled submit first.
 
+## Done in 8.04 (2026-12-11)
+
+Checked against what changed on master since 8.03 (#38 door data, #50/#51 shared walls on the 2.75 m pitch, 4 heights, #52 Render preview on the viewer, plan limits, quota texts RO/EN/NL). On master before any change: unit 193/193 and the Express E2E green, so nothing was broken outright.
+
+| What | Where |
+|---|---|
+| **Area → modules on the 2.75 m pitch**: the wanted area is a built area (footprint, shared walls), so `modulesForArea` inverts a compact block (side 2.75·√n + 0.25). 110 m² → 14 modules (12 make ~96 m²); 40 m² → 5. G1 now warns `modules-clamped-tier` on Premium (12), G3 has 5 modules. Plot cap stays at 9 m²/module (safe side for L / U shapes). The progress line shows the built area (`builtAreaM2`). Area hint RO/EN/NL updated | `normalize.ts`, `orchestrator.ts`, `types.ts` (`builtAreaSqm`), `i18n.ts`, goldens G1/G3 |
+| **(1) Explicit finish level → WizardInput**: optional `finishLevel` in `WizardInput`, the generator uses it before the budget band (additive, wizard behaviour unchanged) | `wizard/types.ts`, `wizard/generator.ts` (1 line), `briefToWizardInput.ts` |
+| **(2) Overwrite guard**: an unsaved draft (draft scope with modules, in memory or localStorage) → inline confirm: Continue and replace / Save the draft first (`/project/new` keeps the draft) / Cancel. Saved projects keep their own local copy, so they are not asked about | `clientDeps.draftHasDesign`, `ExpressPage.tsx` |
+| **Plan limits**: before anything runs, `GET /api/plan/projects`; enforced + `canCreate: false` → the approved `plan.limit.createBlocked` message with "Choose active projects" / "See plans", nothing generated, no draft wiped, no render. A save refused by the DB trigger (race) → job error `save: plan-limit` → same message. Demo / signed out / flag off → no check | `clientDeps.canCreateExpressProject`, `ExpressPage.tsx` |
+| **Capture scene on the viewer layers**: `ExpressCaptureScene` now draws `Base` + `Rooms` + `Envelope` (timber facade, flat roof, pads, module heights, shared walls) with the Render preview's daylight, like 5.34 `RenderHouseScene`. Overview = cutaway, interior = eye height above the raised floor. **Exterior framing**: Chat 5 direction + eye height, walked in until the bounding box fits (`captureFraming.ts`, unit-tested on 1, line, L, U) | `ExpressCaptureScene.tsx`, `captureFraming.ts(+test)` |
+| **E2E**: base images attached to the report + `test-results/express/.../bases/`; 2 new tests: overwrite guard, plan-limit stop (via the dev-only `mca_plan_mock`) | `tests/e2e/express-golden.spec.ts` (3 tests, ~23 s) |
+| **(5) CI**: workflow written but **not installed**: this session could not write `.github/` (permission). Copy `docs/sessions/8.04-express-e2e.workflow.yml` → `.github/workflows/express-e2e.yml` (no package.json change; uses the existing `@playwright/test`) | MAIN |
+
+Checks: tsc clean, vitest 154 files / 1669 tests, Express E2E 3/3 (local, `PW_CHANNEL=chrome`). `next build` left to CI (low RAM).
+
 ## Manual test 2026-11-28 (local dev, flag on, Costin signed in, prod Supabase)
 
 - Run 1 (**3 live CF renders**, the full Cloudflare budget for this session): G1 (CJ, 600 m², 4 people, 3 BR, 110 m², moderate, Scandinavian) → project `895c8ee9-…` saved, 12 modules, 10 products, €122,874. Renders: overview + interior **img2img from the scene** (`cloudflare-klein-img2img`, base ~39 KB JPEG + depth PNG); exterior went **text2img** (`cloudflare-flux`) because the lazy 3D chunk was not loaded yet (dev compile). Presentation opened with all 3 renders (slide 7, "Text-to-image" badge on the exterior).
@@ -46,14 +62,14 @@ Golden findings (asserted as today, `knownGaps` in the JSON — raise when fixed
 - Exterior capture: the house is small in frame on wide L-shapes (Chat 5 `computeCameraPose("exterior")` distance = span × 1.3 + 4). If renders look weak, ask Chat 5 for a tighter exterior framing, or Express can pass its own pose.
 - Text2img exterior came back two-storey although the prompt says single-storey (engine drift).
 
-## Next (8.04+)
+## Next (8.05+)
 
-1. Explicit finish level → WizardInput (or the design store after generate), so `finishLevel` ≠ budget band works.
-2. Guard: confirm before overwriting an unsaved current design (spec §9 risk 3).
+1. ~~Explicit finish level~~ (8.04). 2. ~~Overwrite guard~~ (8.04). 5. CI: install the workflow file above (MAIN).
 3. Optional: server-side Express run counter (needs a `QuotaKind` from Chat 4).
 4. Post-MVP: `/api/express/brief` (Claude, free prompt), 5–10 renders.
-5. CI: run the Express E2E on GitHub Actions (`npx playwright install chromium` + the config above); not wired yet.
 6. Catalog: traditional-romanian products (→ asset library owner), then tighten G2.
+7. Entry point: nothing links to `/express` yet (URL only). Decide where (landing / dashboard / wizard) when the flag goes on.
+8. Exterior from the corner hides the L's inner corner (it reads as a box): consider a second exterior angle when renders go to 5–10.
 
 ## Not covered by 8.03 tests
 
