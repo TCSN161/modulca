@@ -1,0 +1,57 @@
+# PROPOSED GitHub Actions workflow — copy to .github/workflows/express-e2e.yml
+# (session 8.04 could not write .github/: denied by the session's permission settings).
+name: Express E2E (mocked renders)
+
+# 8.04 — Express golden E2E (tests/e2e/express-golden.spec.ts) on every PR / push.
+# Cheap: demo mode (Supabase env blank), E2E_MOCK_RENDERS=1 → /api/ai-render answers a
+# generated PNG, so no engine, no quota, no secrets. Its own `next dev` on :3100.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+concurrency:
+  group: express-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  express-e2e:
+    name: Express E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium (existing devDependency)
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Express E2E
+        run: npx playwright test -c playwright.express.config.ts
+        env:
+          CI: "1"
+
+      - name: Upload report (base images + traces)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: express-e2e-report
+          path: |
+            playwright-report/express
+            test-results/express
+          retention-days: 7
+          if-no-files-found: ignore

@@ -509,7 +509,8 @@ export function generateDesign(input: WizardInput): GeneratedDesign {
   const wallConfigs = computeAllWallConfigs(modulePlacements);
 
   // 7. Determine finish & style materials
-  const finishLevel = budgetToFinish(input.budgetLevel);
+  // 8.04: an explicit finish (Express) wins over the one derived from the budget band
+  const finishLevel = input.finishLevel ?? budgetToFinish(input.budgetLevel);
   const styleDirection = input.stylePreference ?? "warm-contemporary";
   const styleMaterials = STYLE_FLOOR_WALL[styleDirection] ?? STYLE_FLOOR_WALL["warm-contemporary"];
 

@@ -19,6 +19,9 @@ import { persistSavedRender } from "@/features/design/renderPersistence";
 import { readApiError } from "@/features/design/components/render/useRenderEngine";
 import { STYLE_DIRECTIONS } from "@/features/design/styles";
 import { authHeaders } from "@/shared/lib/authHeaders";
+import { DRAFT_SCOPE, getProjectScope, scopedKey } from "@/shared/lib/projectScope";
+import { planBlockFromSaveError } from "@/features/plan-limits/errors";
+import { fetchPlanProjects, planUiActive } from "@/features/plan-limits/client";
 import { PRODUCT_CATALOG } from "@/assets";
 import type { ExpressDeps } from "./orchestrator";
 import type { ExpressJob, ExpressRenderView } from "./types";
@@ -51,6 +54,34 @@ async function waitForScene(): Promise<SceneCapture | null> {
   }
   return sceneCapture;
 }
+
+/**
+ * 8.04 guard (spec §9 risk 3): true when an unsaved draft design exists, which
+ * applyDesign → startDraftProject would wipe. Saved projects keep their own
+ * local copy, so only the draft scope counts.
+ */
+export function draftHasDesign(): boolean {
+  if (getProjectScope() === DRAFT_SCOPE && useDesignStore.getState().modules.length > 0) return true;
+  try {
+    const raw = localStorage.getItem(scopedKey("modulca-design", DRAFT_SCOPE));
+    const modules = raw ? (JSON.parse(raw) as { modules?: unknown[] }).modules : null;
+    return Array.isArray(modules) && modules.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 8.04: plan limits (PLAN_LIMITS_ENFORCE=1) — false when the server says no new
+ * project may be created (Explorer: 2 active). Demo / signed out / flag off → true.
+ */
+export async function canCreateExpressProject(): Promise<boolean> {
+  const p = await fetchPlanProjects();
+  return !(planUiActive(p) && !p.canCreate);
+}
+
+/** Job error for a save refused by the plan limit (the page shows the approved message). */
+export const PLAN_LIMIT_ERROR = "save: plan-limit";
 
 export function loadExpressJob(): ExpressJob | null {
   try {
@@ -92,7 +123,9 @@ export function createClientDeps(): ExpressDeps {
       if (!userId) return { ok: false, error: "auth" };
       // id "" → always a NEW project (never overwrite the active one)
       const r = await saveActiveProject(userId, name, "");
-      return r.ok ? { ok: true, id: r.value.id } : { ok: false, error: r.error.message || r.error.code };
+      if (r.ok) return { ok: true, id: r.value.id };
+      if (planBlockFromSaveError(r.error)) return { ok: false, error: "plan-limit" };
+      return { ok: false, error: r.error.message || r.error.code };
     },
     estimateEur() {
       const d = useDesignStore.getState();

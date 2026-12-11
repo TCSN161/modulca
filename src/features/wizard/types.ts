@@ -31,6 +31,8 @@ export interface WizardInput {
   targetModuleCount?: number;
   /** Optional: exact number of bedrooms wanted (clamped to [1, 6]). */
   bedroomsRequested?: number;
+  /** Optional: finish level chosen explicitly (Express); default = derived from budgetLevel. */
+  finishLevel?: FinishLevelId;
 }
 
 /** Room allocation computed from WizardInput */

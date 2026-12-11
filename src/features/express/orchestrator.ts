@@ -10,6 +10,7 @@ import type { SavedRender } from "@/features/design/store";
 import type { SelectedProduct } from "@/features/design/productSelection";
 import type { LatLng } from "@/features/land/store";
 import { PRESET_FOCAL_MM } from "@/features/design/components/render/cameraPresets";
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 import { briefToWizardInput } from "./briefToWizardInput";
 import { COUNTY_CENTROIDS, squarePlot } from "./countyCentroids";
 import { pickProducts, type PickableProduct } from "./pickProducts";
@@ -95,7 +96,7 @@ export async function runExpress(
   if (!design || design.modules.length === 0) return fail("design");
 
   // land (step 2)
-  commit({ stage: "land", modules: design.modules.length });
+  commit({ stage: "land", modules: design.modules.length, builtAreaSqm: builtAreaM2(design.modules) });
   const center = COUNTY_CENTROIDS[brief.county].center;
   deps.applyLand({ center, polygon: squarePlot(center, brief.plotAreaSqm) });
 

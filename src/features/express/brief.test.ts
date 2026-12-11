@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { normalizeBrief, plotModuleCap, type NormalizeContext } from "./normalize";
+import { modulesForArea, normalizeBrief, plotModuleCap, type NormalizeContext } from "./normalize";
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 import { briefToWizardInput } from "./briefToWizardInput";
 import { pickProducts } from "./pickProducts";
 import { squarePlot, COUNTY_CENTROIDS } from "./countyCentroids";
@@ -21,14 +22,26 @@ describe("normalizeBrief", () => {
     expect(b.warnings).toEqual([]);
   });
 
-  it("G1 Familie Cluj on premium: 110 m² → 12 modules, scandinavian, standard", () => {
+  it("G1 Familie Cluj on premium: 110 m² → 14 wanted, 12 on the plan (warning), scandinavian, standard", () => {
     const b = normalizeBrief({
       county: "cj", plotAreaSqm: 600, householdSize: 4, wantsOffice: false, targetAreaSqm: 110,
       budgetBand: "moderate", styleId: "scandinavian", terrace: true, finishLevel: "standard", bedrooms: 3,
     }, premium);
     expect(b.county).toBe("CJ");
     expect(b.targetModuleCount).toBe(12);
-    expect(b.warnings).toEqual([]);
+    // 2.75 m pitch: 12 modules build ~96 m², so 110 m² needs 14 → above the Premium cap
+    expect(b.warnings).toEqual(["modules-clamped-tier"]);
+  });
+
+  it("8.04: converts the built area on the 2.75 m pitch (shared walls)", () => {
+    expect(modulesForArea(9)).toBe(1);
+    expect(modulesForArea(40)).toBe(5);
+    expect(modulesForArea(110)).toBe(14);
+    // the conversion is the inverse of a compact block's footprint
+    const block = (r: number, c: number) => builtAreaM2(Array.from({ length: r * c }, (_, i) => ({ row: Math.floor(i / c), col: i % c })));
+    expect(modulesForArea(block(3, 4))).toBe(12);
+    expect(modulesForArea(block(2, 2))).toBe(4);
+    expect(modulesForArea(block(4, 4))).toBe(16);
   });
 
   it("clamps the wanted area to the tier cap with a warning", () => {
@@ -76,8 +89,16 @@ describe("briefToWizardInput", () => {
     const b = normalizeBrief({ bedrooms: 3, targetAreaSqm: 110, styleId: "scandinavian" }, premium);
     expect(briefToWizardInput(b)).toEqual({
       householdSize: 4, budgetLevel: "moderate", stylePreference: "scandinavian", floors: 1,
-      wantsTerrace: true, wantsOffice: false, bedroomsRequested: 3, targetModuleCount: 12,
+      wantsTerrace: true, wantsOffice: false, bedroomsRequested: 3, targetModuleCount: 12, finishLevel: "standard",
     });
+  });
+
+  it("8.04: an explicit finish level reaches the generator, even against the budget band", () => {
+    const b = normalizeBrief({ budgetBand: "tight", finishLevel: "premium", bedrooms: 1 }, premium);
+    expect(briefToWizardInput(b).finishLevel).toBe("premium");
+    expect(generateDesign(briefToWizardInput(b)).finishLevel).toBe("premium");
+    const derived = normalizeBrief({ budgetBand: "tight", bedrooms: 1 }, premium);
+    expect(generateDesign(briefToWizardInput(derived)).finishLevel).toBe("basic");
   });
 
   it("G1 generates 12 modules with ≥3 bedrooms, bathroom, kitchen, living, terrace", () => {

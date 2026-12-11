@@ -4,11 +4,13 @@
  * still enforces the real tier and quota on every render (SEC-02).
  */
 import type { FinishLevelId } from "@/features/design/store";
+import { GRID_PITCH_M, WALL_M } from "@/features/design/sharedWalls";
 import { COUNTY_CENTROIDS, DEFAULT_COUNTY } from "./countyCentroids";
 import type {
   BudgetBand, ExpressAnswers, ExpressBrief, ExpressLocale, ExpressRenderView, ExpressWarning,
 } from "./types";
 
+/** One module alone, outside (3×3 m). Joined modules share a wall: see modulesForArea. */
 export const MODULE_GROSS_SQM = 9;
 export const MIN_MODULES = 4; // living + kitchen + bedroom + bathroom
 export const MAX_FOOTPRINT_RATIO = 0.4; // CATUC-style placeholder until Chat 2's checkFootprint
@@ -44,7 +46,19 @@ function bandFromEur(eur: number): BudgetBand {
   return "generous";
 }
 
-/** Max modules the plot allows (footprint ≤ 40% of the plot), never below MIN_MODULES. */
+/**
+ * 8.04: modules whose built area (outside footprint, 2.75 m pitch, shared walls) is about `areaSqm`,
+ * counted as a compact block: side = 2.75·√n + 0.25. 110 m² → 14 modules (12 make ~96 m²), 40 m² → 5.
+ */
+export function modulesForArea(areaSqm: number): number {
+  return Math.round(((Math.sqrt(Math.max(0, areaSqm)) - WALL_M) / GRID_PITCH_M) ** 2);
+}
+
+/**
+ * Max modules the plot allows (footprint ≤ 40% of the plot), never below MIN_MODULES.
+ * Kept at 9 m² per module on purpose: the generator also makes L / U shapes, whose footprint is
+ * larger than a compact block's, so the cap stays on the safe side.
+ */
 export function plotModuleCap(plotAreaSqm: number): number {
   return Math.max(MIN_MODULES, Math.floor((plotAreaSqm * MAX_FOOTPRINT_RATIO) / MODULE_GROSS_SQM));
 }
@@ -86,7 +100,7 @@ export function normalizeBrief(
   const moduleCap = Math.min(tierCap, plotCap);
   let targetModuleCount: number | null = null;
   if (finite(a.targetAreaSqm) && a.targetAreaSqm > 0) {
-    const wanted = Math.max(MIN_MODULES, Math.round(a.targetAreaSqm / MODULE_GROSS_SQM));
+    const wanted = Math.max(MIN_MODULES, modulesForArea(a.targetAreaSqm));
     targetModuleCount = Math.min(wanted, moduleCap);
     if (wanted > tierCap) warnings.push("modules-clamped-tier");
     else if (wanted > plotCap) warnings.push("modules-clamped-plot");

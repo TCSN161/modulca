@@ -3,7 +3,7 @@
 /**
  * /express — short brief form + live progress (MVP, behind EXPRESS_ENABLED).
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useLocale } from "next-intl";
@@ -13,9 +13,11 @@ import { getTierConfig } from "@/features/auth/types";
 import { STYLE_DIRECTIONS } from "@/features/design/styles";
 import { COUNTY_CENTROIDS } from "./countyCentroids";
 import { EMPTY_ANSWERS, normalizeBrief } from "./normalize";
-import { PlanBlockedNotice } from "@/features/plan-limits/components/PlanBlockedNotice";
+import { PlanBlockedMessage, PlanBlockedNotice } from "@/features/plan-limits/components/PlanBlockedNotice";
 import { runExpress, retryFailedRenders, presentationUrl } from "./orchestrator";
-import { createClientDeps, loadExpressJob, markSceneCapturePending } from "./clientDeps";
+import {
+  canCreateExpressProject, createClientDeps, draftHasDesign, loadExpressJob, markSceneCapturePending, PLAN_LIMIT_ERROR,
+} from "./clientDeps";
 import { expressT, toExpressLocale } from "./i18n";
 import type { BudgetBand, ExpressAnswers, ExpressJob, ExpressStage, ExpressStyleId } from "./types";
 import type { FinishLevelId } from "@/features/design/store";
@@ -44,6 +46,11 @@ export default function ExpressPage() {
   const [a, setA] = useState<ExpressAnswers>(EMPTY_ANSWERS);
   const [job, setJob] = useState<ExpressJob | null>(null);
   const [busy, setBusy] = useState(false);
+  /** 8.04: an unsaved draft would be replaced → ask first */
+  const [askOverwrite, setAskOverwrite] = useState(false);
+  /** 8.04: plan limit reached before anything ran */
+  const [planBlocked, setPlanBlocked] = useState(false);
+  const starting = useRef(false);
 
   useEffect(() => {
     const last = loadExpressJob();
@@ -53,15 +60,28 @@ export default function ExpressPage() {
 
   const set = <K extends keyof ExpressAnswers>(k: K, v: ExpressAnswers[K]) => setA((p) => ({ ...p, [k]: v }));
 
-  async function start() {
-    if (busy) return;
-    setBusy(true);
+  async function start(confirmed = false) {
+    if (busy || starting.current) return;
+    setPlanBlocked(false);
+    if (!confirmed && draftHasDesign()) {
+      setAskOverwrite(true);
+      return;
+    }
+    setAskOverwrite(false);
+    starting.current = true;
     try {
+      // Plan limits first: nothing is generated (or wiped) when no project may be created
+      if (!(await canCreateExpressProject())) {
+        setPlanBlocked(true);
+        return;
+      }
+      setBusy(true);
       const f = getTierConfig(userTier).features;
       const brief = normalizeBrief(a, { locale, maxModules: f.maxModules, rendersPerDay: f.aiRendersPerDay });
       markSceneCapturePending(); // the hidden scene mounts now: renders wait for it, not text2img
       await runExpress(brief, createClientDeps(), setJob);
     } finally {
+      starting.current = false;
       setBusy(false);
     }
   }
@@ -174,6 +194,22 @@ export default function ExpressPage() {
             {busy ? t.running : t.start}
           </button>
         </div>
+        {askOverwrite && (
+          <div role="alertdialog" data-testid="express-overwrite" className="sm:col-span-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-gray-800">
+            <p>{t.overwrite.question}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button type="button" onClick={() => void start(true)} data-testid="express-overwrite-confirm"
+                className="rounded-lg bg-brand-teal-800 px-3 py-1.5 text-xs font-semibold text-white">{t.overwrite.confirm}</button>
+              <Link href="/project/new" className="rounded-lg border border-brand-teal-800 px-3 py-1.5 text-xs font-semibold text-brand-teal-800">{t.overwrite.openDraft}</Link>
+              <button type="button" onClick={() => setAskOverwrite(false)} className="px-3 py-1.5 text-xs font-semibold text-gray-600 underline">{t.overwrite.cancel}</button>
+            </div>
+          </div>
+        )}
+        {planBlocked && (
+          <div className="sm:col-span-2" data-testid="express-plan-blocked">
+            <PlanBlockedMessage block="createBlocked" onClose={() => setPlanBlocked(false)} />
+          </div>
+        )}
       </form>
 
       {job && (
@@ -203,10 +239,14 @@ export default function ExpressPage() {
               </li>
             ))}
           </ul>
-          {job.stage === "failed" && <p className="mt-3 text-sm text-red-700">{t.stages.failed}: {job.error}</p>}
+          {job.stage === "failed" && (job.error === PLAN_LIMIT_ERROR
+            ? <div className="mt-3"><PlanBlockedMessage block="createBlocked" /></div>
+            : <p className="mt-3 text-sm text-red-700">{t.stages.failed}: {job.error}</p>)}
           {job.modules > 0 && (
             <p className="mt-3 text-sm text-gray-700">
-              {job.modules} {t.modules} · {job.productCount} {t.products}
+              {job.modules} {t.modules}
+              {job.builtAreaSqm ? <> · {Math.round(job.builtAreaSqm)} m²</> : null}
+              {" · "}{job.productCount} {t.products}
               {job.estimateEur !== null && <> · {t.estimate}: €{Math.round(job.estimateEur).toLocaleString(locale)}</>}
             </p>
           )}
