@@ -8,6 +8,7 @@ import { heightSpec, FLAT_ROOF_M, FLOOR_CASSETTE_M, type HeightSpec } from "../.
 import { DOOR_WIDTH_M, doorPlan, resolveDoor } from "../../door";
 import { getEffectiveThickness, type ModuleConfig, type WallType } from "../../store";
 import { HIGH_WINDOW_M } from "../shared/highWindow3d";
+import { WALL_M, deriveWalls, moduleOrigin, type WallRole } from "../../sharedWalls";
 import type { Side, SectionAxis } from "../../viewerPrefs";
 
 export const M = 3;
@@ -22,7 +23,12 @@ export interface Box { p: [number, number, number]; s: [number, number, number] 
 
 export interface SideInfo {
   side: Side;
+  /** 5.33: the type built here (shared wall: the resolved type of both modules). */
   type: WallType;
+  /** 5.33 (sharedWalls.ts): exterior / shared (one wall, built once) / open (same room). */
+  role: WallRole;
+  /** This module builds the wall (a shared wall: its owner only). */
+  draws: boolean;
   /** No closed module on that side: gets cladding. */
   exterior: boolean;
   /** Lower closed neighbour: height (above this floor) from which the wall shows over its roof. */
@@ -80,32 +86,46 @@ export function openingOf(module: ModuleConfig, side: Side, heights: HeightSpec)
 
 const NEIGHBOUR: Record<Side, [number, number]> = { north: [-1, 0], south: [1, 0], west: [0, -1], east: [0, 1] };
 
+/**
+ * 5.33: modules on the 2.75 m pitch (sharedWalls.ts). Each keeps its 3 × 3 m
+ * box, so neighbours overlap by one wall: a shared wall is built once, by its
+ * owner, symmetric and 25 cm; the other module has no pieces on that side.
+ */
 export function buildHouse(modules: ModuleConfig[]): ModuleInfo[] {
   const byKey = new Map(modules.map((m) => [`${m.row},${m.col}`, m]));
+  const walls = deriveWalls(modules);
   return modules.map((module) => {
     const heights = heightSpec(module.heightVariant);
     const thick = getEffectiveThickness(module);
+    const key = `${module.row},${module.col}`;
     const sides = SIDES.map((side): SideInfo => {
-      const type = module.wallConfigs[side];
+      const w = walls.get(key)![side];
       const [dr, dc] = NEIGHBOUR[side];
       const next = byKey.get(`${module.row + dr},${module.col + dc}`);
-      const opening = openingOf(module, side, heights);
+      const opening = w.draws ? openingOf(module, side, heights) : undefined;
       const full: Rect = { u0: 0, u1: M, y0: 0, y1: heights.clearM };
-      const exterior = !next || isOpenType(next.moduleType);
-      const roofNext = next && !exterior ? heightSpec(next.heightVariant).totalM : null;
+      const exterior = w.role === "exterior" && w.draws;
+      const roofNext = next && w.role !== "exterior" ? heightSpec(next.heightVariant).totalM : null;
       return {
-        side, type, opening, exterior,
+        side, type: w.type, role: w.role, draws: w.draws, opening, exterior,
         ...(roofNext !== null && roofNext < heights.totalM - 0.01 ? { showsAbove: roofNext - heights.floorTopM } : {}),
-        thickness: thick[side] / 100,
-        pieces: !hasWall(type) ? [] : opening ? subtractRect(full, opening) : [full],
+        thickness: w.role === "exterior" ? thick[side] / 100 : WALL_M,
+        pieces: !w.draws || !hasWall(w.type) ? [] : opening ? subtractRect(full, opening) : [full],
       };
     });
-    return {
-      key: `${module.row},${module.col}`, module, heights,
-      x: module.col * M, z: module.row * M,
-      open: isOpenType(module.moduleType), sides,
-    };
+    const { x, z } = moduleOrigin(module.row, module.col);
+    return { key, module, heights, x, z, open: isOpenType(module.moduleType), sides };
   });
+}
+
+/**
+ * 5.33: floor / ceiling / deck of a module in its own coordinates, stopping on
+ * the axis of shared and open sides (the neighbour covers the other half), so
+ * overlapping modules never draw the same strip twice. One module: 0..3.
+ */
+export function slabRect(info: ModuleInfo): { x0: number; x1: number; z0: number; z1: number } {
+  const cut = (side: Side) => (info.sides.find((s) => s.side === side)!.role === "exterior" ? 0 : WALL_M / 2);
+  return { x0: cut("west"), x1: M - cut("east"), z0: cut("north"), z1: M - cut("south") };
 }
 
 export interface HouseBounds { minX: number; maxX: number; minZ: number; maxZ: number; minY: number; maxY: number }

@@ -4,7 +4,7 @@
 import { useMemo } from "react";
 import { FLAT_ROOF_M, FLOOR_CASSETTE_M } from "../../../annex/moduleHeight";
 import { InstancedBoxes } from "../InstancedBoxes";
-import { M, hasWall, sideBox, subtractRect, type Box, type ModuleInfo, type Rect, type SideInfo } from "../houseModel";
+import { M, hasWall, sideBox, slabRect, subtractRect, type Box, type ModuleInfo, type Rect, type SideInfo } from "../houseModel";
 
 const BOARD_PITCH = 0.15;
 const BOARD_W = 0.138;
@@ -18,7 +18,11 @@ export function Base({ house }: { house: ModuleInfo[] }) {
     const cassettes: Box[] = [], pads: Box[] = [], deck: Box[] = [], gravel: Box[] = [];
     for (const h of house) {
       const { floorTopM: floor, baseM } = h.heights;
-      cassettes.push({ p: [h.x + M / 2, floor - FLOOR_CASSETTE_M / 2 - 0.003, h.z + M / 2], s: [M - 0.02, FLOOR_CASSETTE_M, M - 0.02] });
+      // 5.33: up to the axis of shared sides (slabRect), so neighbours do not overlap
+      const sl = slabRect(h);
+      const inset = (v: number, edge: number) => (v === edge ? v + (edge === 0 ? 0.01 : -0.01) : v);
+      const [cx0, cx1, cz0, cz1] = [inset(sl.x0, 0), inset(sl.x1, M), inset(sl.z0, 0), inset(sl.z1, M)];
+      cassettes.push({ p: [h.x + (cx0 + cx1) / 2, floor - FLOOR_CASSETTE_M / 2 - 0.003, h.z + (cz0 + cz1) / 2], s: [cx1 - cx0, FLOOR_CASSETTE_M, cz1 - cz0] });
       if (baseM > 0) {
         for (const dx of [0.25, M - 0.25]) for (const dz of [0.25, M - 0.25]) {
           pads.push({ p: [h.x + dx, baseM / 2, h.z + dz], s: [0.3, baseM, 0.3] });
@@ -55,10 +59,13 @@ function boardRects(h: ModuleInfo, s: SideInfo): Rect[] {
     : hasWall(s.type)
     ? [{ u0: 0, u1: M, y0: -FLOOR_CASSETTE_M, y1: top }]
     : [floorBand, { u0: 0, u1: M, y0: clear, y1: top }];
+  // 5.33: along a façade, stop on the axis of a shared joint (the neighbour clads the rest)
+  const sl = slabRect(h);
+  const [ua, ub] = s.side === "north" || s.side === "south" ? [sl.x0, sl.x1] : [sl.z0, sl.z1];
   const out: Rect[] = [];
   for (const area of areas) {
-    for (let u = 0; u < M - 0.01; u += BOARD_PITCH) {
-      const board = { ...area, u0: u, u1: Math.min(M, u + BOARD_W) };
+    for (let u = ua; u < ub - 0.01; u += BOARD_PITCH) {
+      const board = { ...area, u0: u, u1: Math.min(ub, u + BOARD_W) };
       out.push(...(s.opening ? subtractRect(board, s.opening) : [board]));
     }
   }
@@ -85,7 +92,8 @@ export function Envelope({ house, facade }: { house: ModuleInfo[]; facade: strin
           if (o.u1 - o.u0 > 1) bar({ u0: (o.u0 + o.u1) / 2 - 0.02, u1: (o.u0 + o.u1) / 2 + 0.02, y0: o.y0, y1: o.y1 });
         }
       }
-      roofs.push({ p: [h.x + M / 2, floor + clear + FLAT_ROOF_M / 2, h.z + M / 2], s: [M, FLAT_ROOF_M, M] });
+      const sl = slabRect(h);
+      roofs.push({ p: [h.x + (sl.x0 + sl.x1) / 2, floor + clear + FLAT_ROOF_M / 2, h.z + (sl.z0 + sl.z1) / 2], s: [sl.x1 - sl.x0, FLAT_ROOF_M, sl.z1 - sl.z0] });
       // posts where two open sides meet (gazebo)
       const open = new Set(h.sides.filter((s) => s.type === "none").map((s) => s.side));
       for (const [a, b, x, z] of [["north", "west", 0.1, 0.1], ["north", "east", M - 0.1, 0.1], ["south", "west", 0.1, M - 0.1], ["south", "east", M - 0.1, M - 0.1]] as const) {
