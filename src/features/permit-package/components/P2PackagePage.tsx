@@ -24,6 +24,9 @@ import { SALES_UI } from "../sales/i18n";
 import {
   confirmPayment, downloadP2Pdf, fetchQuote, rememberedSession, rememberSession, startCheckout, type QuoteResponse,
 } from "../sales/client";
+import BillingForm from "@/features/invoicing/components/BillingForm";
+import { billingErrors, EMPTY_BILLING } from "@/features/invoicing/buyer";
+import type { BillingInput } from "@/features/invoicing/types";
 
 type Busy = null | "preview" | "pay" | "download" | "checking";
 type Notice = null | "cancelled" | "notConfirmed" | "error" | "signIn" | "saveProject" | "ordersNotReady";
@@ -51,6 +54,9 @@ export default function P2PackagePage() {
   const [paid, setPaid] = useState(false);
   const [busy, setBusy] = useState<Busy>(null);
   const [notice, setNotice] = useState<Notice>(null);
+  // 4.10: billing data, asked only when the server has invoicing on (q.invoicing).
+  const [billing, setBilling] = useState<BillingInput>(EMPTY_BILLING);
+  const [billingErr, setBillingErr] = useState(false);
 
   const cloud = q?.mode === "cloud";
   const modules = cloud && q?.modules ? q.modules : localModules;
@@ -83,6 +89,7 @@ export default function P2PackagePage() {
       }
       if (!alive) return;
       setDossier(d);
+      setBilling((b) => (b.name ? b : { ...b, name: d.fullName })); // 4.10: billing name prefilled from the dossier
       const r = await refresh(d);
       if (!alive || !r.enabled) return;
       const url = new URL(window.location.href);
@@ -135,14 +142,20 @@ export default function P2PackagePage() {
     setBusy("pay");
     setNotice(null);
     try {
-      const r = await startCheckout(body());
+      if (q?.invoicing && billingErrors(billing).length > 0) {
+        setBillingErr(true);
+        setBusy(null);
+        return;
+      }
+      const r = await startCheckout(q?.invoicing ? { ...body(), billing } : body());
       if (r.url) {
         window.location.href = r.url;
         return;
       }
       if (r.code === "already_paid") setPaid(true);
       else if (r.code === "auth_required") setNotice("signIn");
-      else if (r.code === "orders_not_ready") setNotice("ordersNotReady");
+      else if (r.code === "orders_not_ready" || r.code === "invoicing_not_ready" || r.code === "invoicing_required") setNotice("ordersNotReady");
+      else if (r.code === "billing_invalid") setBillingErr(true);
       else setNotice("error");
       await refresh();
     } catch {
@@ -182,6 +195,16 @@ export default function P2PackagePage() {
                   {hardBlocks.map((r) => <li key={r}>{BLOCK_UI[r][lang]}</li>)}
                 </ul>
               </section>
+            )}
+
+            {q.invoicing && !paid && (
+              <BillingForm
+                value={billing}
+                onChange={setBilling}
+                lang={lang}
+                showErrors={billingErr}
+                disabled={busy !== null}
+              />
             )}
 
             <section className="rounded-xl border border-gray-200 bg-white p-5 space-y-3" data-testid="p2-buy">

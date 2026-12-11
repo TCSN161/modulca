@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { loadSaleContext, saleState, salesGate } from "@/features/permit-package/sales/server";
+import { isInvoicingEnabled } from "@/features/invoicing/config";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,8 @@ export async function POST(req: NextRequest) {
       eligibility: st.eligibility,
       paid: !!st.paidOrder,
       ordersReady: st.ordersReady,
+      // 4.10: the page shows the billing form only when invoicing is on (field absent otherwise).
+      ...(isInvoicingEnabled() ? { invoicing: true } : {}),
       // Cloud: what the PDF is built from (the paid snapshot, else the saved project).
       ...(ctx.mode === "cloud"
         ? { projectName: ctx.projectName, modules: st.paidOrder?.snapshot?.modules ?? ctx.modules, dossier: ctx.dossier }

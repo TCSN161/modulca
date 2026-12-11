@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getSalesStripe, loadSaleContext, salesGate } from "@/features/permit-package/sales/server";
 import { decideOrderPaid, markOrderPaid } from "@/features/permit-package/sales/orders";
+import { invoicePaidOrder } from "@/features/invoicing/hooks";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,14 @@ export async function POST(req: NextRequest) {
         extra: { sessionId, orderId: d.orderId },
       });
     }
-    return NextResponse.json({ paid: r === "marked" || r === "already-paid" });
+    const paid = r === "marked" || r === "already-paid";
+    // 4.10: issue the invoice after the answer (never blocks the download). Also on "already-paid":
+    // if the webhook's attempt failed, this one repairs it; a done invoice is never issued twice.
+    if (paid) {
+      const sb = ctx.sb;
+      after(() => invoicePaidOrder(sb, d.orderId, "packages-confirm"));
+    }
+    return NextResponse.json({ paid });
   } catch (err) {
     console.error("[packages/confirm]", err);
     Sentry.captureException(err, { tags: { source: "packages-confirm" } });

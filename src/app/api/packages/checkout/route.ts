@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getSalesStripe, loadSaleContext, saleState, salesGate } from "@/features/permit-package/sales/server";
 import { attachSession, createPendingOrder, PACKAGE_KIND } from "@/features/permit-package/sales/orders";
+import { canInvoiceLive, isInvoicingEnabled } from "@/features/invoicing/config";
+import { billingErrors, normalizeBilling } from "@/features/invoicing/buyer";
+import { isMissing, saveBilling } from "@/features/invoicing/store";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +12,8 @@ const STRIPE_LOCALES = new Set(["ro", "en", "nl"]);
 
 /**
  * POST /api/packages/checkout (5.24)
- * Body: { projectId, locale?, modules?, dossier?, projectName? } (modules / dossier: demo mode only).
+ * Body: { projectId, locale?, modules?, dossier?, projectName?, billing? } (modules / dossier: demo mode only;
+ * billing: read only when INVOICING_ENABLED=1 — 4.10).
  * One-off Stripe Checkout (TEST key only) for the P2 package of one project.
  * Price, group and eligibility are computed here, never taken from the body.
  * Returns { url } of the hosted Checkout page.
@@ -19,8 +23,18 @@ export async function POST(req: NextRequest) {
   if (gate) return NextResponse.json({ error: gate.error, code: gate.code }, { status: gate.status });
   const s = getSalesStripe();
   if (!s.ok) return NextResponse.json({ error: s.error, code: s.code }, { status: s.status });
+  // 4.10 / R12 §9.4: never take a live payment we could not invoice.
+  if (s.livemode && !canInvoiceLive()) {
+    return NextResponse.json({ error: "Live payments need invoicing configured", code: "invoicing_required" }, { status: 503 });
+  }
   try {
     const body = await req.json().catch(() => ({}));
+    // 4.10: billing data for the invoice, only when invoicing is on (otherwise ignored, as before).
+    const billing = isInvoicingEnabled() ? normalizeBilling(body.billing) : null;
+    if (billing) {
+      const fields = billingErrors(billing);
+      if (fields.length) return NextResponse.json({ error: "Invalid billing data", code: "billing_invalid", fields }, { status: 422 });
+    }
     const loaded = await loadSaleContext(req, body);
     if (!loaded.ok) return NextResponse.json({ error: loaded.error, code: loaded.code }, { status: loaded.status });
     const { ctx } = loaded;
@@ -49,6 +63,21 @@ export async function POST(req: NextRequest) {
           modules: ctx.modules,
         })
       : "demo";
+
+    if (billing && ctx.sb && ctx.user && orderId !== "demo") {
+      try {
+        await saveBilling(ctx.sb, {
+          orderId,
+          userId: ctx.user.id,
+          buyer: billing,
+          email: ctx.user.email ?? "",
+          consentAt: billing.buyerType === "person" ? new Date().toISOString() : null,
+        });
+      } catch (e) {
+        if (!isMissing(e as { code?: string })) throw e;
+        return NextResponse.json({ error: "Billing table missing (migration 019)", code: "invoicing_not_ready" }, { status: 503 });
+      }
+    }
 
     const metadata = {
       kind: PACKAGE_KIND,
