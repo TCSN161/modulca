@@ -7,15 +7,20 @@
  * supplier's DoP number. Draft quantities and layer choices — to be checked
  * by the architect / engineer. 5.23: layers from R10 (supplier documentation,
  * §9 missing lines), orientative until the engineer checks them (Jan 2027).
+ * 5.34: shared-wall model (design/sharedWalls.ts): floor and usable areas
+ * from the footprint on the 2.75 m pitch, exterior walls by their real
+ * length, and each wall between two modules counted ONCE (own lines).
+ * One module: identical to before (materialsSharedWalls.test.ts snapshot).
  */
 import { FALLBACK_PRICES } from "@/features/pricing/fallback-prices";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import { MVP_ROOF_PIR_MM } from "@/features/design/specs/tierBuildUps";
 import { buildUp, downpipeCount, entranceSteps, openings, supports } from "./drawings/geometry";
-import { MODULE_EXT_M, MODULE_INT_M } from "./projectData";
+import { MODULE_EXT_M } from "./projectData";
 import type { ProjectData } from "./types";
-import { rowLength } from "@/features/design/sharedWalls";
+import { deriveWalls, footprint, rowLength, ROOM_INTERIOR_M, WALL_M } from "@/features/design/sharedWalls";
+import { cellKey, isOutdoor } from "@/features/design/houseWalls";
 import { sunkBaseLines, sunkDoorLines } from "./sunkMaterials";
 import { electricalQuantities } from "./electrical";
 
@@ -62,22 +67,63 @@ function fromPrice(group: MaterialGroup, id: string, quantity: number, dopStanda
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const SIDES: WallSide[] = ["north", "south", "east", "west"];
 
-/** Exterior wall sides (no neighbouring module) and the openings on them. */
-function envelope(modules: ModuleConfig[], project: Pick<ProjectData, "heightVariant" | "foundation">) {
-  const at = new Set(modules.map((m) => `${m.row},${m.col}`));
-  const step: Record<WallSide, [number, number]> = { north: [-1, 0], south: [1, 0], east: [0, 1], west: [0, -1] };
-  let sides = 0;
-  for (const m of modules) for (const s of SIDES) {
-    const [dr, dc] = step[s];
-    if (!at.has(`${m.row + dr},${m.col + dc}`)) sides++;
+/**
+ * 5.34 — walls on the shared-wall model. Exterior: the closed modules' sides
+ * with no closed neighbour, by outside length on the 2.75 m pitch (each side
+ * 3.00 m, minus the 0.25 m overlap of two collinear sides and 2 × 0.25 m at
+ * an inner corner): a row of two = 2 × (5.75 + 3.00) = 17.50 m. Inside face:
+ * 2.50 m per side, + 0.25 m where an open joint meets the facade. Shared:
+ * each wall between two modules once (5.33 owner rule), doors on them.
+ */
+export function wallRuns(modules: ModuleConfig[]) {
+  const walls = deriveWalls(modules);
+  const closed = (r: number, c: number) => modules.some((m) => m.row === r && m.col === c && !isOutdoor(m.moduleType));
+  const extAt = (r: number, c: number, s: WallSide) => closed(r, c) && walls.get(cellKey(r, c))?.[s].role === "exterior";
+  let sides = 0, collinear = 0, openEnds = 0, shared = 0, sharedDoors = 0;
+  for (const m of modules) {
+    if (!closed(m.row, m.col)) continue;
+    const w = walls.get(cellKey(m.row, m.col))!;
+    for (const s of SIDES) {
+      if (w[s].role === "exterior") {
+        sides++;
+        const [dr, dc] = s === "north" || s === "south" ? [0, 1] : [1, 0];
+        if (extAt(m.row + dr, m.col + dc, s)) collinear++;
+      }
+      if (s !== "south" && s !== "east") continue; // each joint once, from the north / west module
+      if (w[s].role === "shared") { shared++; if (w[s].type === "door") sharedDoors++; }
+      if (w[s].role === "open") {
+        const [nr, nc] = s === "east" ? [m.row, m.col + 1] : [m.row + 1, m.col];
+        const ends: WallSide[] = s === "east" ? ["north", "south"] : ["west", "east"];
+        for (const e of ends) if (extAt(m.row, m.col, e) && extAt(nr, nc, e)) openEnds++;
+      }
+    }
   }
+  // inner corners: 2 × 2 cells with exactly three closed modules
+  const windows = new Set(modules.flatMap((m) => [[0, 0], [-1, 0], [0, -1], [-1, -1]].map(([dr, dc]) => cellKey(m.row + dr, m.col + dc))));
+  let inner = 0;
+  for (const k of windows) {
+    const [r, c] = k.split(",").map(Number);
+    if ([closed(r, c), closed(r, c + 1), closed(r + 1, c), closed(r + 1, c + 1)].filter(Boolean).length === 3) inner++;
+  }
+  return {
+    sides,
+    outerLengthM: Math.round((sides * MODULE_EXT_M - collinear * WALL_M - inner * 2 * WALL_M) * 1e6) / 1e6,
+    innerLengthM: sides * ROOM_INTERIOR_M + openEnds * WALL_M,
+    shared, sharedDoors,
+  };
+}
+
+/** Exterior walls (shared-wall model) and the openings on them. */
+function envelope(modules: ModuleConfig[], project: Pick<ProjectData, "heightVariant" | "foundation">) {
+  const runs = wallRuns(modules);
+  const sides = runs.sides;
   const ops = SIDES.flatMap((s) => openings(modules, s, project));
   const b = buildUp(project);
   const wallH = b.total - b.groundGap;
-  const gross = sides * MODULE_EXT_M * wallH;
+  const gross = runs.outerLengthM * wallH;
   const openArea = ops.reduce((a, o) => a + o.width * (o.head - o.sill), 0);
   return {
-    sides, wallH, gross, net: gross - openArea,
+    sides, runs, wallH, gross, net: gross - openArea,
     windows: ops.filter((o) => o.kind === "window").length,
     doors: ops.filter((o) => o.kind === "door").length,
   };
@@ -87,9 +133,16 @@ function envelope(modules: ModuleConfig[], project: Pick<ProjectData, "heightVar
 export function materialList(modules: ModuleConfig[], project: ProjectData, o: { feederM?: number } = {}): MaterialLine[] {
   const n = Math.max(1, modules.length);
   const env = envelope(modules, project);
-  const floor = n * MODULE_EXT_M * MODULE_EXT_M;
-  const usable = n * MODULE_INT_M * MODULE_INT_M;
-  const innerFace = Math.max(0, r1(env.sides * MODULE_INT_M * project.clearHeightM - (env.gross - env.net)));
+  // 5.34: footprint on the 2.75 m pitch (one module 9.00 / 6.25 m², two in a row 17.25 / 12.50 m²).
+  const fp = footprint(modules);
+  const outdoor = modules.filter((m) => isOutdoor(m.moduleType)).length;
+  const floor = fp.builtArea;
+  const usable = fp.usableArea + outdoor * ROOM_INTERIOR_M * ROOM_INTERIOR_M;
+  const innerFace = Math.max(0, r1(env.runs.innerLengthM * project.clearHeightM - (env.gross - env.net)));
+  // 5.34: walls between two modules, each once: 2.50 m between the facades, both faces finished.
+  const doorH = heightSpec(project.heightVariant).doorM;
+  const sharedGross = env.runs.shared * ROOM_INTERIOR_M * env.wallH;
+  const sharedFace = Math.max(0, r1(2 * (env.runs.shared * ROOM_INTERIOR_M * project.clearHeightM - env.runs.sharedDoors * 0.8 * doorH)));
   const sup = supports(modules, project.foundation).length;
   const out: MaterialLine[] = [];
 
@@ -111,9 +164,10 @@ export function materialList(modules: ModuleConfig[], project: ProjectData, o: {
   }
 
   // ── Structură ──
-  out.push(fromPrice("structura", "str-timber-frame", r1(env.gross + 2 * floor), "EN 14081-1 (C24)", "Cadre din lemn de construcție C24", "pereți 25 cm, casetă pardoseală, grinzi acoperiș"));
+  out.push(fromPrice("structura", "str-timber-frame", r1(env.gross + sharedGross + 2 * floor), "EN 14081-1 (C24)", "Cadre din lemn de construcție C24", "pereți 25 cm, casetă pardoseală, grinzi acoperiș"));
   // 5.23: OSB per thickness (R10 §3, §5, §6) — walls 12, floor 22, roof 18.
   out.push({ group: "structura", nameRo: "Plăci OSB/3 12 mm, îmbinări bandate", spec: "pereți, spre interior de cadru (contravântuire + etanșare)", unit: "m²", quantity: r1(env.net), dopStandard: "EN 13986 / EN 300 (OSB/3)" });
+  if (env.runs.shared) out.push({ group: "structura", nameRo: "Plăci OSB/3 12 mm, pereți comuni între module", spec: `${env.runs.shared} ${env.runs.shared === 1 ? "perete comun" : "pereți comuni"} (fiecare o singură dată), pe ambele fețe`, unit: "m²", quantity: sharedFace, dopStandard: "EN 13986 / EN 300 (OSB/3)" });
   out.push(fromPrice("structura", "str-osb-22", r1(floor), "EN 13986 / EN 300 (OSB/3)", "Plăci OSB/3 22 mm nut-feder", "pardoseală, îmbinări bandate"));
   out.push(fromPrice("structura", "str-osb-18", r1(floor), "EN 13986 / EN 300 (OSB/3)", "Plăci OSB/3 18 mm", "platelaj acoperiș, cu pantă"));
   // Battens 50×25 on both faces (service cavity inside, ventilated gap outside), at ~0.5 m.
@@ -121,6 +175,7 @@ export function materialList(modules: ModuleConfig[], project: ProjectData, o: {
 
   // ── Anvelopă (R10 §3, §5) ──
   out.push(fromPrice("anvelopa", "ins-mineral-wool-100", r1(env.net), "EN 13162", "Vată minerală 100 mm", "pereți, între montanți"));
+  if (env.runs.shared) out.push(fromPrice("anvelopa", "ins-mineral-wool-100", r1(sharedGross), "EN 13162", "Vată minerală 100 mm, pereți comuni", "fonică, între montanții pereților dintre module"));
   out.push(fromPrice("anvelopa", "ins-mineral-wool-200", r1(floor), "EN 13162", "Vată minerală 200 mm", "casetă de pardoseală, între grinzi"));
   out.push({ group: "anvelopa", nameRo: "Placă de fibră de lemn pentru exterior", spec: "≈ 55–60 mm, continuă peste montanți, deschisă la vapori", unit: "m²", quantity: r1(env.net * 1.05), dopStandard: "EN 13171" });
   out.push(fromPrice("anvelopa", "fast-vapour-barrier", r1(env.net * 1.1), "EN 13984", "Membrană de control al vaporilor, sd variabil", "pereți, spre interior, bandată"));
@@ -149,11 +204,12 @@ export function materialList(modules: ModuleConfig[], project: ProjectData, o: {
   }
   if (env.doors + env.windows) out.push({ group: "tamplarie", nameRo: "Ancadramente exterioare din lemn", spec: "uși și ferestre, 6 cm lățime", unit: "m", quantity: r1(env.doors * (2 * 1.9 + 1.1) + env.windows * (2 * 1.1 + 1.4)), dopStandard: "EN 14915" });
   if (env.windows) out.push(fromPrice("tamplarie", "win-pvc-double", env.windows, "EN 14351-1", "Fereastră termoizolantă", "120 cm lățime, geam dublu"));
+  if (env.runs.sharedDoors) out.push(fromPrice("tamplarie", "door-interior-std", env.runs.sharedDoors, "— (fișă tehnică)", "Ușă interioară", "80 cm lățime, în peretele comun dintre module"));
   if (env.doors) out.push(fromPrice("tamplarie", "door-exterior-wood", env.doors, "EN 14351-1", "Ușă exterioară din lemn", `90 cm lățime, înălțime ${Math.round(heightSpec(project.heightVariant).doorM * 100)} cm`));
 
   // ── Finisaje ──
   out.push(fromPrice("finisaje", "floor-vinyl-lvt", r1(usable), "EN 14041", "Pardoseală vinilică LVT", "pe OSB"));
-  out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
+  out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + sharedFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
 
   // ── Instalație electrică (5.30: same data as the IE-01 scheme, electrical.ts) ──
   if (project.electrical) {
