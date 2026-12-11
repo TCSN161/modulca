@@ -32,6 +32,7 @@ function cleanDoors(v: unknown): ModuleConfig["doors"] {
 import { getPreset, getPresetsForType } from "./layouts";
 import { withInteriorWall, joinModules as joinRooms, separateModules as separateRooms } from "./rooms";
 import { upgradeAutomaticWalls } from "./defaultLayout";
+import { footprint, pricedSides } from "./sharedWalls";
 
 /**
  * Bump this when the localStorage schema changes.
@@ -302,7 +303,9 @@ export interface DesignStats {
  */
 export function computeDesignStats(modules: ModuleConfig[], finishLevel: string): DesignStats {
   const totalModules = modules.length;
-  const totalArea = totalModules * 9;
+  // 5.33: built area = real footprint on the 2.75 m pitch (sharedWalls.ts; one module 9 m², two 17.25 m²).
+  // usableArea stays the coverage estimate for per-m² products (7 m² per module), unchanged.
+  const totalArea = footprint(modules).builtArea;
   const usableArea = totalModules * 7;
   const sharedWalls = countSharedWalls(modules);
   const finish = FINISH_LEVELS.find((f) => f.id === finishLevel) || FINISH_LEVELS[1];
@@ -352,13 +355,10 @@ export function getEffectiveThickness(mod: ModuleConfig): WallThicknessConfigs {
 
 /** Compute thickness upgrade cost for all modules */
 function computeThicknessUpgradeCost(modules: ModuleConfig[]): number {
+  // 5.33: one price per wall (a shared wall on its owner only)
   let cost = 0;
-  for (const mod of modules) {
-    const tc = getEffectiveThickness(mod);
-    for (const side of ["north", "south", "east", "west"] as WallSide[]) {
-      const t = tc[side];
-      cost += WALL_THICKNESS_SPECS[t]?.costPerWall ?? 0;
-    }
+  for (const { module, side } of pricedSides(modules)) {
+    cost += WALL_THICKNESS_SPECS[getEffectiveThickness(module)[side]]?.costPerWall ?? 0;
   }
   return cost;
 }
@@ -374,13 +374,9 @@ const WALL_UPGRADE_PRICES: Record<WallType, number> = {
 };
 
 function computeWallUpgradeCost(modules: ModuleConfig[]): number {
+  // 5.33: one price per wall: an interior door written on both modules is one door
   let cost = 0;
-  for (const mod of modules) {
-    for (const side of ["north", "south", "east", "west"] as WallSide[]) {
-      const wt = mod.wallConfigs?.[side];
-      cost += (wt && WALL_UPGRADE_PRICES[wt]) ?? 0;
-    }
-  }
+  for (const { type } of pricedSides(modules)) cost += WALL_UPGRADE_PRICES[type] ?? 0;
   return cost;
 }
 

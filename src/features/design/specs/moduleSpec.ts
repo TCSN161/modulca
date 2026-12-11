@@ -20,6 +20,8 @@ export const MODULE_EXTERIOR_M = 3;
 export const MODULE_WALL_M = INTERIOR_MIN;
 /** Clear interior side, m: 3.00 − 2 × 0.25 = 2.50. */
 export const MODULE_INTERIOR_M = Math.round((INTERIOR_MAX - INTERIOR_MIN) * 100) / 100;
+/** 5.33: axis-to-axis pitch of neighbouring modules (one shared wall), m: 3.00 − 0.25 = 2.75. Same as sharedWalls.ts GRID_PITCH_M. */
+export const MODULE_GRID_PITCH_M = Math.round((MODULE_EXTERIOR_M - MODULE_WALL_M) * 100) / 100;
 /** 5.23: the vertical stack lives in annex/moduleHeight.ts (totals computed there); re-exported here. */
 export { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, SUNK_DEPTH_M };
 /** Stud spacing, cm (max). */
@@ -48,6 +50,15 @@ export const DIMENSION_ROWS: SpecRow[] = [
   {
     label: { ro: "Perete (în aplicație)", en: "Wall (in the app)", nl: "Wand (in de app)" },
     value: () => `${mm(MODULE_WALL_M)} mm`,
+  },
+  {
+    // 5.33: one shared wall between neighbours (sharedWalls.ts): N modules = N × 2.75 + 0.25 m
+    label: { ro: "Pas între module (perete comun)", en: "Module pitch (shared wall)", nl: "Moduleraster (gedeelde wand)" },
+    value: (l) => {
+      const pitch = MODULE_GRID_PITCH_M;
+      const two = fmtM(2 * pitch + MODULE_WALL_M, l), three = fmtM(3 * pitch + MODULE_WALL_M, l);
+      return `${mm(pitch)} mm · 2 = ${two} m · 3 = ${three} m`;
+    },
   },
   {
     label: { ro: "Casetă pardoseală", en: "Floor cassette", nl: "Vloercassette" },

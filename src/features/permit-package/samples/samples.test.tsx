@@ -36,10 +36,10 @@ describe("5.25 skeleton catalog", () => {
       expect(l.items.length).toBeGreaterThan(5);
     }
   });
-  it("house sample is 6 modules, 54 m², standard height", () => {
+  it("house sample is 6 modules, 48.88 m² (5.75 × 8.50, shared walls), standard height", () => {
     const p = sampleOrder("P3-CASA").inp.project;
     expect(p.moduleCount).toBe(6);
-    expect(p.builtAreaM2).toBe(54);
+    expect(p.builtAreaM2).toBe(48.88);
     expect(p.totalHeightM).toBe(3.3);
   });
 });

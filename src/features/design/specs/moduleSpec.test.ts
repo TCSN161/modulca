@@ -18,6 +18,8 @@ describe("5.18 module spec — one source of truth", () => {
     expect(MODULE_INTERIOR_M).toBe(2.5);
     expect(DIMENSION_ROWS[1].value("en")).toBe("2500 × 2500 mm (6.25 m²)");
     expect(DIMENSION_ROWS[1].value("ro")).toBe("2500 × 2500 mm (6,25 m²)");
+    // 5.33: pitch row (shared wall)
+    expect(DIMENSION_ROWS[3].value("ro")).toBe("2750 mm · 2 = 5,75 m · 3 = 8,50 m");
   });
 
   it("drawings and the P2 package read the same numbers", () => {

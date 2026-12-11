@@ -2,7 +2,7 @@
 
 /** 5.20: the schematic timber frame (frameModel.ts), one instanced mesh per member kind. */
 import { useMemo } from "react";
-import { buildFrame, type FrameKind } from "../frameModel";
+import { buildHouseFrame, type FrameKind } from "../frameModel";
 import { InstancedBoxes } from "../InstancedBoxes";
 import type { Box, ModuleInfo } from "../houseModel";
 
@@ -25,12 +25,11 @@ export function Structure({ house, panels, boards }: {
 }) {
   const byKind = useMemo(() => {
     const out = new Map<FrameKind, Box[]>();
-    for (const h of house) {
-      for (const m of buildFrame(h)) {
-        const list = out.get(m.kind) ?? [];
-        list.push({ s: m.s, p: [m.p[0] + h.x, m.p[1] + h.heights.baseM, m.p[2] + h.z] });
-        out.set(m.kind, list);
-      }
+    // 5.33: one post per grid node, shared walls framed once
+    for (const m of buildHouseFrame(house)) {
+      const list = out.get(m.kind) ?? [];
+      list.push({ s: m.s, p: m.p });
+      out.set(m.kind, list);
     }
     return out;
   }, [house]);

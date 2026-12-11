@@ -10,7 +10,19 @@ import { getEffectiveThickness } from "../../../store";
 import { StaticFurniturePiece } from "../../shared/module3d";
 import { Walls } from "../../visualize/scene/WallBuilder";
 import { InstancedBoxes } from "../InstancedBoxes";
-import { CUT_HEIGHT, M, planCaps, type ModuleInfo } from "../houseModel";
+import { CUT_HEIGHT, planCaps, slabRect, type ModuleInfo } from "../houseModel";
+import type { WallConfigs, WallThicknessConfigs } from "../../../store";
+
+/** 5.33: what this module builds itself: shared walls it does not own → none; shared walls 25 cm. */
+function builtWalls(h: ModuleInfo): { walls: WallConfigs; thick: WallThicknessConfigs } {
+  const own = getEffectiveThickness(h.module);
+  const walls = {} as WallConfigs, thick = { ...own };
+  for (const s of h.sides) {
+    walls[s.side] = s.draws || s.role === "open" ? s.type : "none";
+    if (s.role !== "exterior") thick[s.side] = 25;
+  }
+  return { walls, thick };
+}
 
 /** Cuts everything inside at a world height (needs renderer.localClippingEnabled). */
 function ClipAbove({ y, children }: { y: number | null; children: ReactNode }) {
@@ -47,19 +59,22 @@ export function Rooms({ house, cut, furniture, ceilings, swing }: {
         const wallColor = WALL_MATERIALS.find((w) => w.id === mod.wallColor)?.color || "#F0EDE5";
         const layout = furniture ? getModuleLayout(mod) : null;
         const caps = cut ? planCaps(h) : null;
+        const built = builtWalls(h);
+        const slab = slabRect(h);
+        const [sw, sd, sx, sz] = [slab.x1 - slab.x0, slab.z1 - slab.z0, (slab.x0 + slab.x1) / 2, (slab.z0 + slab.z1) / 2];
         return (
           <group key={h.key} position={[h.x, floor, h.z]}>
             {!h.open && (
-              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[M / 2, 0.002, M / 2]} receiveShadow>
-                <planeGeometry args={[M, M]} />
+              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[sx, 0.002, sz]} receiveShadow>
+                <planeGeometry args={[sw, sd]} />
                 <meshStandardMaterial color={floorColor} roughness={0.8} />
               </mesh>
             )}
             <ClipAbove y={cut ? floor + CUT_HEIGHT : null}>
               <Walls
                 color={wallColor}
-                wallConfigs={mod.wallConfigs}
-                wallThickness={getEffectiveThickness(mod)}
+                wallConfigs={built.walls}
+                wallThickness={built.thick}
                 heights={wallHeights(mod.heightVariant)}
                 module={mod}
                 showSwing={swing}
@@ -72,8 +87,8 @@ export function Rooms({ house, cut, furniture, ceilings, swing }: {
               </>
             )}
             {ceilings && !h.open && (
-              <mesh rotation={[Math.PI / 2, 0, 0]} position={[M / 2, h.heights.clearM - 0.002, M / 2]}>
-                <planeGeometry args={[M, M]} />
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[sx, h.heights.clearM - 0.002, sz]}>
+                <planeGeometry args={[sw, sd]} />
                 <meshStandardMaterial color="#f8f7f4" roughness={0.9} />
               </mesh>
             )}

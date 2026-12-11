@@ -6,7 +6,8 @@ import { getModuleLayout } from "../../layoutRotation";
 import type { ModuleConfig } from "../../store";
 import type { SavedView, SectionAxis, Side, ViewId } from "../../viewerPrefs";
 import { EYE_HEIGHT, lookTarget } from "../render/cameraPresets";
-import { freeSpotWorld } from "../walkthrough/spawn";
+import { freeSpot } from "../walkthrough/spawn";
+import { moduleOrigin } from "../../sharedWalls";
 import type { HouseBounds, ModuleInfo } from "./houseModel";
 
 export interface CameraSpec {
@@ -51,13 +52,14 @@ export function roomEye(mod: ModuleConfig): [number, number] {
   const tall = furniture
     .filter((f) => (f.mountY ?? 0) + f.height > 1.35)
     .map((f) => ({ x: overrides[f.id]?.x ?? f.x, z: overrides[f.id]?.z ?? f.z, w: f.width, d: f.depth }));
-  const ox = mod.col * 3, oz = mod.row * 3;
+  const { x: ox, z: oz } = moduleOrigin(mod.row, mod.col); // 5.33: 2.75 m pitch
   /** Distance from a point to the nearest tall piece. */
   const room = (x: number, z: number) =>
     Math.min(9, ...tall.map((b) => Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.z - z, 0, z - b.z - b.d))));
   const corners: [number, number][] = [[2.55, 2.55], [0.45, 2.55], [2.55, 0.45], [0.45, 0.45]];
   const [best, gap] = corners.map((c) => [c, room(...c)] as const).sort((a, b) => b[1] - a[1])[0];
-  return gap >= 0.25 ? [ox + best[0], oz + best[1]] : freeSpotWorld(mod);
+  const free = freeSpot(mod);
+  return gap >= 0.25 ? [ox + best[0], oz + best[1]] : [ox + free[0], oz + free[1]];
 }
 
 /** Polar angle of an isometric view (from the vertical axis). */
@@ -103,7 +105,8 @@ export function cameraFor(
       if (!room) break;
       const mod: ModuleConfig = room.module;
       const [x, z] = roomEye(mod);
-      const [lx, lz] = [mod.col * 3 + 1.5, mod.row * 3 + 1.5];
+      const o = moduleOrigin(mod.row, mod.col);
+      const [lx, lz] = [o.x + 1.5, o.z + 1.5];
       const floor = room.heights.floorTopM;
       const eye: [number, number, number] = [x, floor + EYE_HEIGHT, z];
       return {
