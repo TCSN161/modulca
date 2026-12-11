@@ -5,6 +5,8 @@
  * Dossier form (A) → server quote (price by group, eligibility) → free
  * watermarked preview → Stripe TEST Checkout → download with the dossier data.
  * Hidden ("not open yet") while PACKAGE_SALES_ENABLED is off on the server.
+ * 5.34: the title follows the level the project needs (levels.ts
+ * levelForSite); P3 / P4 are not on sale → a "coming soon" card with contents.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -21,6 +23,9 @@ import { PREVIEW_WATERMARK_RO } from "../pdf/Watermark";
 import { BLOCK_UI, SOFT_REASONS, buildP2Inputs, p2Eligibility } from "../sales/eligibility";
 import { isP2Height, isSunk, tallestVariant } from "@/features/design/annex/moduleHeight";
 import { SALES_UI } from "../sales/i18n";
+import { LEVEL_TITLE } from "../sales/levelUi";
+import { levelForSite } from "../levels";
+import PackageLevelSoon from "./PackageLevelSoon";
 import {
   confirmPayment, downloadP2Pdf, fetchQuote, rememberedSession, rememberSession, startCheckout, type QuoteResponse,
 } from "../sales/client";
@@ -119,6 +124,13 @@ export default function P2PackagePage() {
   // 5.31b: medium / tall module → P3 route; the dossier asks the notification data (P3 itself is not on sale yet).
   const p3 = modules.length > 0 && !isP2Height(tallestVariant(modules.map((m) => m.heightVariant)));
   const serverOk = q?.eligibility?.ok ?? false;
+  // 5.34: the level from the same route logic as the generator (P2 / P3 / P4); P3 / P4 are not sold yet.
+  const level = useMemo(() => {
+    if (!modules.length) return "P2" as const;
+    const { project, site } = buildP2Inputs(modules, dossier, { projectId: "level" });
+    return levelForSite(project, site);
+  }, [modules, dossier]);
+  const forSale = level === "P2";
 
   const inputs = (watermark?: string) => ({
     ...buildP2Inputs(modules, dossier, { projectId, projectName }),
@@ -173,12 +185,12 @@ export default function P2PackagePage() {
       <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
         <div>
           <Link href={`/project/${projectId}/finalize`} className="text-xs text-brand-teal-800 hover:underline">← {SALES_UI.back[lang]}</Link>
-          <h1 className="mt-2 text-xl font-bold text-brand-teal-800">{SALES_UI.pageTitle[lang]}</h1>
-          <p className="mt-1 text-sm text-gray-600">{SALES_UI.pageIntro[lang]}</p>
+          <h1 className="mt-2 text-xl font-bold text-brand-teal-800" data-testid="package-title" data-level={level}>{LEVEL_TITLE[level][lang]}</h1>
+          {forSale && <p className="mt-1 text-sm text-gray-600">{SALES_UI.pageIntro[lang]}</p>}
         </div>
 
         {!q && <p className="text-sm text-gray-500">{SALES_UI.loading[lang]}</p>}
-        {q && !q.enabled && (
+        {q && !q.enabled && forSale && (
           <p className="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-600" data-testid="p2-not-open">{SALES_UI.notAvailable[lang]}</p>
         )}
 
@@ -188,7 +200,11 @@ export default function P2PackagePage() {
               <DossierForm projectId={projectId} value={dossier} onChange={setDossier} lang={lang} sunk={sunk} p3={p3} onSaved={(d) => void refresh(d)} />
             )}
 
-            {hardBlocks.length > 0 && !paid && (
+            {!forSale && !paid && (
+              <PackageLevelSoon level={level} lang={lang} reasons={hardBlocks} />
+            )}
+
+            {forSale && hardBlocks.length > 0 && !paid && (
               <section className="rounded-xl border border-red-200 bg-red-50 p-4" data-testid="p2-blocked">
                 <h2 className="text-sm font-bold text-red-800">{SALES_UI.blockedTitle[lang]}</h2>
                 <ul className="mt-2 list-disc pl-5 text-sm text-red-800 space-y-1">
@@ -197,7 +213,7 @@ export default function P2PackagePage() {
               </section>
             )}
 
-            {q.invoicing && !paid && (
+            {forSale && q.invoicing && !paid && (
               <BillingForm
                 value={billing}
                 onChange={setBilling}
@@ -207,7 +223,7 @@ export default function P2PackagePage() {
               />
             )}
 
-            <section className="rounded-xl border border-gray-200 bg-white p-5 space-y-3" data-testid="p2-buy">
+            {(forSale || paid) && <section className="rounded-xl border border-gray-200 bg-white p-5 space-y-3" data-testid="p2-buy">
               {quote && !paid && (
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-xs uppercase tracking-wide text-gray-500">{SALES_UI.price[lang]}</span>
@@ -262,9 +278,10 @@ export default function P2PackagePage() {
               ))}
               <p className="text-[11px] text-gray-500">{SALES_UI.testMode[lang]}</p>
               <p className="text-[11px] text-gray-500">{SALES_UI.draftNote[lang]}</p>
-            </section>
+            </section>}
           </>
         )}
+        {q && !q.enabled && !forSale && <PackageLevelSoon level={level} lang={lang} reasons={hardBlocks} />}
       </main>
     </div>
   );
