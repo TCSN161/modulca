@@ -111,6 +111,10 @@ export default function RenderPage() {
   const canRender = useAuthStore((s) => s.canUseMonthlyRender().allowed);
   const atRenderLimit = !canRender;
   const incrementMonthlyRenders = useAuthStore((s) => s.incrementMonthlyRenders);
+  // 1.10: "Share with Friends" only where the Web Share API exists. Before, browsers without it (desktop
+  // Firefox, embedded browsers) silently copied the private project URL to the clipboard on this click.
+  const [canWebShare, setCanWebShare] = useState(false);
+  useEffect(() => setCanWebShare(typeof navigator !== "undefined" && typeof navigator.share === "function"), []);
 
   const handleGenerateAiRender = useCallback(async () => {
     if (atRenderLimit) return;
@@ -608,9 +612,11 @@ export default function RenderPage() {
                   >
                     {"💾 Save Image"}
                   </a>
-                  <button
-                    onClick={() => {
-                      if (navigator.share && aiImageUrl) {
+                  {canWebShare && (
+                    <button
+                      data-testid="render-share"
+                      onClick={() => {
+                        if (!aiImageUrl) return;
                         fetch(aiImageUrl)
                           .then((r) => r.blob())
                           .then((blob) => {
@@ -618,14 +624,12 @@ export default function RenderPage() {
                             navigator.share({ title: "ModulCA AI Render", text: "Check out my modular home design!", files: [file] }).catch(() => {});
                           })
                           .catch(() => {});
-                      } else if (aiImageUrl) {
-                        navigator.clipboard.writeText(window.location.href).then(() => alert("Link copied to clipboard!")).catch(() => {});
-                      }
-                    }}
-                    className="block w-full rounded-lg border border-brand-amber-500 px-4 py-2 text-center text-xs font-semibold text-brand-amber-600 hover:bg-brand-amber-50 transition-colors"
-                  >
-                    {"📤 Share with Friends"}
-                  </button>
+                      }}
+                      className="block w-full rounded-lg border border-brand-amber-500 px-4 py-2 text-center text-xs font-semibold text-brand-amber-600 hover:bg-brand-amber-50 transition-colors"
+                    >
+                      {"📤 Share with Friends"}
+                    </button>
+                  )}
                   {/* BUG-ST36: saved automatically; this line reports it */}
                   <div className="rounded-lg bg-brand-teal-50 px-3 py-2 text-center text-[11px] text-brand-teal-800" data-testid="render-autosave-status">
                     {autoSave.state === "saving" && "Se salvează în prezentare… / Saving to presentation…"}

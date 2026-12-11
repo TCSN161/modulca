@@ -939,7 +939,8 @@
     "tierFeature": "Funcție {tier}",
     "premiumFeature": "Funcție Premium",
     "upgrade": "Treci la {tier} ca să deblochezi această funcție.",
-    "startingAt": "De la €{price}/lună"
+    "startingAt": "De la €{price}/lună",
+    "seePlans": "Vezi planurile"
   },
   "moduleTypes": {
     "bedroom": "Dormitor",

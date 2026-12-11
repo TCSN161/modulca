@@ -939,7 +939,8 @@
     "tierFeature": "{tier} Feature",
     "premiumFeature": "Premium Feature",
     "upgrade": "Upgrade to {tier} to unlock this feature.",
-    "startingAt": "Starting at €{price}/month"
+    "startingAt": "Starting at €{price}/month",
+    "seePlans": "See plans"
   },
   "moduleTypes": {
     "bedroom": "Bedroom",
