@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     // BUG-SEC-02: verified session decides; one render unit per upscale/remove-bg.
     const ctx = await getServerTier(req);
     const quota = await checkAndConsumeQuota(ctx, "render");
-    if (!quota.allowed) return quotaExceededResponse(quota);
+    if (!quota.allowed) return quotaExceededResponse(quota, req);
 
     devLog(`[upscale] Processing ${mode}, input: ${imageBuffer.length} bytes`);
 

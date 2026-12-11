@@ -36,8 +36,8 @@ import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 import { useProjectReady } from "../../hooks/useProjectReady";
 import StepSkeleton from "../shared/StepSkeleton";
 
-const RenderScene3D = dynamic(() => import("./RenderScene3D"), { ssr: false });
-const CombinedScene3D = dynamic(() => import("../visualize/CombinedScene3D"), { ssr: false });
+// 5.34: the live preview has the 3D viewer's look (timber facade, 2.75 m pitch) for both views
+const RenderHouseScene = dynamic(() => import("./RenderHouseScene"), { ssr: false });
 
 export default function RenderPage() {
   const projectId = useProjectId();
@@ -145,10 +145,6 @@ export default function RenderPage() {
     depthCaptureRef.current = null;
   }, [viewMode]);
 
-  const combinedViewport = useMemo(
-    () => ({ camera, focalMm, onReady: handleSceneReady }),
-    [camera, focalMm, handleSceneReady],
-  );
 
   // Engines that can serve the chosen input; reset a choice that no longer fits
   const engineKeys = useMemo(
@@ -181,6 +177,11 @@ export default function RenderPage() {
       ? modules.find((m) => m.row === selectedModule.row && m.col === selectedModule.col) ?? null
       : null),
     [selectedModule, modules],
+  );
+
+  const previewModules = useMemo(
+    () => (viewMode === "all" ? modules : currentMod ? [currentMod] : []),
+    [viewMode, modules, currentMod],
   );
 
   const style = useMemo(
@@ -755,16 +756,15 @@ export default function RenderPage() {
                 <div style={{ aspectRatio: "16/9", position: "relative" }}>
                   {renderedImage ? (
                     <img src={renderedImage} alt="Generated render" className="h-full w-full object-contain bg-gray-900 rounded-2xl" />
-                  ) : viewMode === "all" ? (
-                    <CombinedScene3D viewport={combinedViewport} />
                   ) : (
-                    <RenderScene3D
-                      module={currentMod}
+                    <RenderHouseScene
+                      key={viewMode}
+                      modules={previewModules}
                       lighting={lighting}
                       camera={camera}
                       focalMm={focalMm}
-                      showPlants={atmosphere.plants}
-                      showPeople={atmosphere.people || includePeople}
+                      showPlants={viewMode === "single" && atmosphere.plants}
+                      showPeople={viewMode === "single" && (atmosphere.people || includePeople)}
                       onReady={handleSceneReady}
                     />
                   )}

@@ -16,6 +16,7 @@ import { PlanBlockedMessage } from "@/features/plan-limits/components/PlanBlocke
 import { useLocale } from "next-intl";
 import { uiLocale } from "@/features/design/rules/uiText";
 import { ANNEX_ENTRY_TEXT } from "@/features/design/annex/annexEntryText";
+import { PROJECT_LIMIT_FALLBACK } from "@/shared/i18n/quotaText";
 
 /**
  * New Project page — wrapped in Suspense because useSearchParams() needs it.
@@ -63,14 +64,14 @@ function NewProjectForm() {
     }
 
     // Respect tier limits — prevents silent failure when user hits cap
-    const permission = canCreateProject();
+    const permission = canCreateProject(lang);
     if (!permission.allowed) {
       // 5.15: with plan limits enforced, the translated text with the ways out
       if (await isPlanUiActive()) {
         setLimitBlocked(true);
         return;
       }
-      setError(permission.reason || "You have reached your project limit. Upgrade your plan to create more.");
+      setError(permission.reason || PROJECT_LIMIT_FALLBACK[lang]);
       return;
     }
 

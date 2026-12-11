@@ -198,3 +198,15 @@ export function footprint(modules: Placed[]): Footprint {
     depth: boxes.length ? r6(Math.max(...zs) - Math.min(...zs)) : 0,
   };
 }
+
+/**
+ * 5.34 — built area (outside footprint) of modules at these grid cells, m²,
+ * for labels that only know positions (land grid, wizard, locked summary).
+ * One module 9.00, two in a row 17.25. Same number as footprint().builtArea.
+ */
+export function builtAreaM2(cells: { row: number; col: number }[]): number {
+  return round2(unionArea(cells.map(({ row, col }) => {
+    const { x, z } = moduleOrigin(row, col);
+    return { x0: x, x1: x + MODULE_OUTER_M, z0: z, z1: z + MODULE_OUTER_M };
+  })));
+}

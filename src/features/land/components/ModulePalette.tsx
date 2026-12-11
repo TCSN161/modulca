@@ -9,6 +9,7 @@ import { MODULE_TYPES, BUILDING_PRESETS } from "@/shared/types";
 import type { BuildingPreset } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 
 type Tab = "modules" | "presets";
 
@@ -235,7 +236,7 @@ export default function ModulePalette() {
             </button>
           </div>
           <div className="text-xs text-brand-teal-600 mt-1">
-            {t("totalArea", { total: String(placedModules.length * 9), usable: String(placedModules.length * 7) })}
+            {t("totalArea", { total: String(builtAreaM2(placedModules)), usable: String(placedModules.length * 7) })}
           </div>
         </div>
       )}

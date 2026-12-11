@@ -20,6 +20,7 @@ import { getTierConfig } from "@/features/auth/types";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useQuizStore } from "@/features/quiz/store";
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 
 /* ------------------------------------------------------------------ */
 /*  Predefined building layouts                                        */
@@ -383,7 +384,7 @@ export default function LandDesigner() {
                 {placedModules.length}{maxModules !== -1 ? `/${maxModules}` : ""} {t("moduleCount", { count: placedModules.length })}
               </div>
               <div className="mt-1 text-sm text-brand-teal-600">
-                {t("totalUsable", { total: String(placedModules.length * 9), usable: String(placedModules.length * 7) })}
+                {t("totalUsable", { total: String(builtAreaM2(placedModules)), usable: String(placedModules.length * 7) })}
               </div>
               {/* Mini breakdown */}
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -445,7 +446,7 @@ export default function LandDesigner() {
 
       <MobileStepFooter
         activeStep={1}
-        info={placedModules.length > 0 ? `${placedModules.length} ${t("modShort")} · ${placedModules.length * 9}m²` : undefined}
+        info={placedModules.length > 0 ? `${placedModules.length} ${t("modShort")} · ${builtAreaM2(placedModules)}m²` : undefined}
       />
     </div>
   );
