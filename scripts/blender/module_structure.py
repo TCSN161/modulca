@@ -256,6 +256,145 @@ def build_module(variant, offset_x=0.0, root=None, ground_ref=False):
     return mod
 
 
+# ---- 5.33: several modules with shared walls (Costin, 11 Dec 2026) ----------------
+# One wall between neighbours, symmetric on the grid axis (frame on the axis,
+# thin panel + finish on both faces, no cladding); one 10 x 10 post per grid node.
+# Modules keep their 3.00 m box on a 2.75 m pitch, so neighbours overlap by one
+# wall: a single module = build_module, two in a row = 5.75 m, three = 8.50 m.
+WALL = OUT_LAYER + FRAME_D + IN_LAYER      # 0.25
+PITCH = EXT - WALL                          # 2.75
+AXIS_IN = (WALL - FRAME_D) / 2              # 0.075: shared frame, from the module edge
+
+
+def _place_at(coll, side, pieces, z0, kind, section, ox, oy, inset, start):
+    """Like _place, for a module at (ox, oy) with its own frame inset and start along the wall."""
+    for (nm, u0, d0, h0, u1, d1, h1) in pieces:
+        a, b = inset + min(d0, d1), inset + max(d0, d1)
+        if side == "S":
+            x0, x1, y0, y1 = ox + start + u0, ox + start + u1, oy + a, oy + b
+        elif side == "N":
+            x0, x1, y0, y1 = ox + start + u0, ox + start + u1, oy + EXT - b, oy + EXT - a
+        elif side == "W":
+            x0, x1, y0, y1 = ox + a, ox + b, oy + start + u0, oy + start + u1
+        else:
+            x0, x1, y0, y1 = ox + EXT - b, ox + EXT - a, oy + start + u0, oy + start + u1
+        box(f"{side}_{nm}", coll, x0, y0, z0 + h0, x1, y1, z0 + h1, kind, section)
+
+
+def _wall_at(coll, side, z0, H, ox, oy, inset, start, L, shared):
+    """One wall: frame + panels. Exterior = outer panel + thin inner panel; shared = thin panel on both faces."""
+    def put(c, pieces, kind, section):
+        _place_at(c, side, pieces, z0, kind, section, ox, oy, inset, start)
+    cadru = collection(f"{coll.name}_Cadru", coll)
+    put(cadru, [
+        ("Cadru_latura_1", 0, 0, 0, MEMBER_W, FRAME_D, H),
+        ("Cadru_latura_2", L - MEMBER_W, 0, 0, L, FRAME_D, H),
+        ("Cadru_grinda_sus", MEMBER_W, 0, H - 0.10, L - MEMBER_W, FRAME_D, H),
+        ("Cadru_grinda_jos", MEMBER_W, 0, 0, L - MEMBER_W, FRAME_D, 0.10),
+    ], "Cadre", "100x50")
+    n = int((H - BATTEN_TOP - 0.10) // BATTEN_PITCH) + 1
+    tops = [H - BATTEN_TOP - i * BATTEN_PITCH for i in range(n)]
+
+    def thin_panel(name, d0, d1):
+        c = collection(f"{coll.name}_{name}", coll)
+        c["mca_removable"] = True
+        put(c, [(f"{name}_montant_{i+1}", u0, d0, 0, u1, d1, H) for i, (u0, u1) in enumerate(PANEL_VERTICALS)], "Montanti", None)
+        segs = []
+        for i, t in enumerate(tops):
+            for j in range(len(PANEL_VERTICALS) - 1):
+                segs.append((f"{name}_sipca_{i+1}_{j+1}", PANEL_VERTICALS[j][1], d0, t - BATTEN_W, PANEL_VERTICALS[j + 1][0], d1, t))
+        put(c, segs, "Sipci", "50x25")
+
+    if shared:
+        thin_panel("Panou_int_A", -PANEL_INNER_D, 0)
+    else:
+        ext = collection(f"{coll.name}_Panou_ext", coll)
+        ext["mca_removable"] = True
+        put(ext, [(f"Panou_ext_montant_{i+1}", u0, -PANEL_STUD_D, 0, u1, 0, H)
+                  for i, (u0, u1) in enumerate(PANEL_VERTICALS)], "Montanti", None)
+        d0 = -PANEL_STUD_D - PANEL_BATTEN_T
+        put(ext, [(f"Panou_ext_sipca_{i+1}", PANEL_VERTICALS[0][0], d0, t - BATTEN_W, PANEL_VERTICALS[-1][1], -PANEL_STUD_D, t)
+                  for i, t in enumerate(tops)], "Sipci", "50x25")
+    thin_panel("Panou_int" if not shared else "Panou_int_B", FRAME_D, FRAME_D + PANEL_INNER_D)
+
+
+def build_grid(cells, variant="inalt", root=None, name=None):
+    """Modules at grid cells [(row, col), ...] (row 0 = north) with shared walls and one post per node."""
+    total, base = HEIGHTS[variant], BASE[variant]
+    clear = clear_of(total, base)
+    cells = sorted(set(cells))
+    occupied = set(cells)
+    max_row = max(r for r, _ in cells)
+    root = root or bpy.context.scene.collection
+    grp = collection(name or f"Casa_{len(cells)}_module_{variant}", root)
+    grp["mca_pitch_m"] = PITCH
+    grp["mca_note"] = "Pereti comuni pe axa, stalp 10x10 la fiecare nod (orientativ, neverificat de inginer)"
+    posts, walls = collection(f"{grp.name}_Stalpi", grp), collection(f"{grp.name}_Pereti", grp)
+    floor, roof, boards = collection(f"{grp.name}_Pardoseala", grp), collection(f"{grp.name}_Acoperis", grp), collection(f"{grp.name}_Placi", grp)
+    top_floor, top_wall = FLOOR, FLOOR + clear
+    seen = set()
+
+    def once(nm, coll, x0, y0, z0, x1, y1, z1, kind, section):
+        key = (kind, round(x0, 3), round(y0, 3), round(z0, 3), round(x1, 3), round(y1, 3), round(z1, 3))
+        if key not in seen:
+            seen.add(key)
+            box(nm, coll, x0, y0, z0, x1, y1, z1, kind, section)
+
+    # neighbour of (row, col) on a side; Blender y points north, so north = row - 1
+    step = {"N": (-1, 0), "S": (1, 0), "W": (0, -1), "E": (0, 1)}
+    for (row, col) in cells:
+        ox, oy = col * PITCH, (max_row - row) * PITCH
+        nb = {s: (row + dr, col + dc) in occupied for s, (dr, dc) in step.items()}
+        ins = {s: AXIS_IN if nb[s] else OUT_LAYER for s in step}
+        tag = f"r{row}c{col}"
+        # posts at the four nodes (deduplicated: neighbours share them)
+        xs = (ox + ins["W"], ox + EXT - ins["E"] - POST)
+        ys = (oy + ins["S"], oy + EXT - ins["N"] - POST)
+        for x in xs:
+            for y in ys:
+                once(f"Stalp_{tag}", posts, x, y, 0, x + POST, y + POST, top_wall + ROOF_JOIST_H, "Stalpi", "100x100")
+        # floor and roof: rim beams on the frame lines (shared ones once) + joists + decks
+        ax, bx = xs[0] + POST, xs[1]
+        ay, by = ys[0] + POST, ys[1]
+        bays = math.ceil((bx - ax) / STUD_SPACING)
+        for part, coll, z0, z1, sec, jsec in (("Pardoseala", floor, 0.0, FLOOR_JOIST_H, "100x200", "50x200"),
+                                               ("Acoperis", roof, top_wall, top_wall + ROOF_JOIST_H, "100x120", "50x120")):
+            once(f"{part}_rim_S_{tag}", coll, ax, ys[0], z0, bx, ay, z1, part, sec)
+            once(f"{part}_rim_N_{tag}", coll, ax, by, z0, bx, by + POST, z1, part, sec)
+            once(f"{part}_rim_V_{tag}", coll, xs[0], ay, z0, ax, by, z1, part, sec)
+            once(f"{part}_rim_E_{tag}", coll, bx, ay, z0, bx + POST, by, z1, part, sec)
+            for i in range(1, bays):
+                x = ax + i * (bx - ax) / bays
+                once(f"{part}_grinda_{tag}_{i}", coll, x - 0.025, ay, z0, x + 0.025, by, z1, part, jsec)
+        # decks: to the outside of the frame on exterior sides, to the axis on shared sides
+        e = {s: WALL / 2 if nb[s] else None for s in step}
+        fx0, fx1 = ox + (e["W"] or FRAME_IN), ox + EXT - (e["E"] or OUT_LAYER)
+        fy0, fy1 = oy + (e["S"] or FRAME_IN), oy + EXT - (e["N"] or OUT_LAYER)
+        once(f"Pardoseala_OSB_{tag}", boards, fx0, fy0, FLOOR - DECK, fx1, fy1, FLOOR, "Placi", "OSB 22")
+        rx0, rx1 = ox + (e["W"] or 0), ox + EXT - (e["E"] or 0)
+        ry0, ry1 = oy + (e["S"] or 0), oy + EXT - (e["N"] or 0)
+        once(f"Acoperis_OSB_{tag}", boards, rx0, ry0, top_wall + ROOF_JOIST_H, rx1, ry1, top_wall + ROOF_JOIST_H + 0.018, "Placi", "OSB 18")
+        # walls: exterior sides always; a shared wall once, by the north / west module (as in the app)
+        for side in ("S", "E", "N", "W"):
+            if nb[side] and side in ("N", "W"):
+                continue
+            along = side in ("S", "N")
+            start = (ins["W"] if along else ins["S"]) + POST
+            L = EXT - (ins["E"] if along else ins["N"]) - POST - start
+            c = collection(f"{grp.name}_{tag}_Perete_{side}", walls)
+            c["mca_family"] = "comun" if nb[side] else "plin"
+            _wall_at(c, side, top_floor, clear, ox, oy, ins[side], start, L, nb[side])
+
+    grp["mca_base_m"] = base  # z = 0 at the underside of the floor cassette, as build_module
+    bpy.context.scene.unit_settings.system = "METRIC"
+    return grp
+
+
+def build_row(n, variant="inalt", root=None):
+    """n modules in a row: n x 2.75 + 0.25 m (2 = 5.75, 3 = 8.50)."""
+    return build_grid([(0, c) for c in range(n)], variant, root, name=f"Casa_{n}_in_linie_{variant}")
+
+
 def build_all(spacing=4.5, ground_ref=False):
     root = bpy.data.collections.get("MCA_Structura_Baza") or collection("MCA_Structura_Baza", bpy.context.scene.collection)
     for i, v in enumerate(VARIANTS):
