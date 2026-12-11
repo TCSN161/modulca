@@ -939,7 +939,8 @@
     "tierFeature": "{tier}-functie",
     "premiumFeature": "Premium-functie",
     "upgrade": "Upgrade naar {tier} om deze functie te ontgrendelen.",
-    "startingAt": "Vanaf €{price}/maand"
+    "startingAt": "Vanaf €{price}/maand",
+    "seePlans": "Bekijk abonnementen"
   },
   "moduleTypes": {
     "bedroom": "Slaapkamer",

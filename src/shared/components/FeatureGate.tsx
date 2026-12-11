@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import type { FeatureAccess } from "@/features/auth/types";
@@ -82,6 +83,14 @@ export default function FeatureGate({
           {t("startingAt", { price: String(tierConfig.priceMonthly) })}
         </p>
       )}
+      {/* 1.10 QA: the prompt had no way to the upgrade page */}
+      <Link
+        href="/pricing"
+        className="mt-3 inline-block rounded-full bg-brand-amber-500 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-amber-600"
+        data-testid="feature-gate-upgrade"
+      >
+        {t("seePlans")} →
+      </Link>
     </div>
   );
 }
