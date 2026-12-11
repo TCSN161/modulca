@@ -10,6 +10,7 @@ import { STYLE_DIRECTIONS } from "@/features/design/styles";
 import type { WizardInput } from "@/features/wizard/types";
 import type { StyleDirectionId } from "@/features/design/store";
 import { startDraftProject } from "@/features/design/switchProject";
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 
 /* ------------------------------------------------------------------ */
 /*  Step definitions                                                    */
@@ -334,7 +335,7 @@ export default function WizardPage() {
                 <div className="text-[10px] text-gray-500 uppercase tracking-wide">Modules</div>
               </div>
               <div className="rounded-xl bg-white border border-gray-100 p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-brand-teal-800">{generatedDesign.modules.length * 9}m²</div>
+                <div className="text-2xl font-bold text-brand-teal-800">{builtAreaM2(generatedDesign.modules)}m²</div>
                 <div className="text-[10px] text-gray-500 uppercase tracking-wide">Total Area</div>
               </div>
               <div className="rounded-xl bg-white border border-gray-100 p-4 text-center shadow-sm">

@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useLandStore, type MapLayer } from "../store";
 import { generateGrid } from "../utils/grid";
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 
 // Names: messages `land.layer_<id>`
 const MAP_LAYERS: MapLayer[] = ["satellite", "hybrid", "streets"];
@@ -164,7 +165,7 @@ export default function Toolbar() {
               count: gridCells.length,
             })}
             <span className="block mt-0.5 text-xs">
-              {t("buildable", { area: String(gridCells.length * 9) })}
+              {t("buildable", { area: String(builtAreaM2(gridCells)) })}
             </span>
           </div>
 

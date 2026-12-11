@@ -1,7 +1,10 @@
 /**
  * Read-only summary of a (locked) project — 5.14. Pure, so the view, the JSON export and the tests share it.
- * Area = modules × 9 m² (3 × 3 m exterior), the same rule as the design store's `totalArea`.
+ * Area = the built footprint on the 2.75 m pitch (5.34, sharedWalls builtAreaM2), the same rule as the
+ * design store's `totalArea`; modules saved without a position count 9 m² each (3 × 3 m exterior).
  */
+
+import { builtAreaM2 } from "@/features/design/sharedWalls";
 
 export const MODULE_FOOTPRINT_M2 = 9;
 
@@ -63,7 +66,9 @@ export function buildLockedSummary(p: {
     id: p.id,
     name: p.name,
     modules: modules.length,
-    areaM2: modules.length * MODULE_FOOTPRINT_M2,
+    areaM2: modules.every((m) => Number.isFinite(m.row) && Number.isFinite(m.col))
+      ? builtAreaM2(modules as { row: number; col: number }[])
+      : modules.length * MODULE_FOOTPRINT_M2,
     moduleTypes: [...types].map(([type, count]) => ({ type, count })),
     finishLevel: str(data.finishLevel),
     styleDirection: str(data.styleDirection),
