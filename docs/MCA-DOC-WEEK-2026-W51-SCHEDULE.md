@@ -54,3 +54,12 @@ După ele, în ordine (fără input de la Costin; 2 în paralel după repornirea
 6. **Vin 18**: 9.05 Radar · 1.11 închidere W51 + plan W52 · resurse PC.
 
 Așteaptă input: răspunsurile arhitectului / inginerului (B2, B4, atic, L-shape 2,5 cm), contabilul (R12 §8 → facturare), poza unui teren real (testul 4), exporturile ArchiCAD, exportul Supabase.
+
+### 2.23 (după PR-ul de plan al lui 8.05): mobilarea și golurile, împreună
+
+Baza: R14 §10–§12 și ordinea 16 → 2 → 3 → 4 → 1 → 5. Cerința lui Costin (12 dec): poziția ușii și a geamului se alege **împreună cu mobilierul**.
+- **PR 1:** reparațiile R14 de prioritatea 1.
+- **PR 2:** pentru camerele propuse automat, motorul încearcă pozițiile ușii (stânga / mijloc / dreapta, balamale, deschidere înăuntru / în afară; datele există din 5.29), variantele de geam permise și mobilarea rotită sau oglindită, apoi păstrează combinația cu scorul cel mai bun. Verifică: ușa nu lovește mobila, drum liber, capul patului pe perete plin, birou și ecran perpendicular pe geam, plita nu lângă ușă. Ce a ales omul manual **nu se mută**: primește doar o sugestie cu motivul.
+- Ușa comună a două camere se judecă pentru amândouă. Geamurile doar pe pereți exteriori.
+
+**Decis de Costin (12 dec): terasa în limita planului.** O terasă gratuită la fiecare 3 module închise: `numărate = închise + max(0, terase − ⌊închise / 3⌋)`. Cifrele planurilor (4 / 6 / 12 / 50 / 200) rămân. Foișorul / pergola de sine stătătoare se numără normal. Costul, suprafața și traseul legal includ terasa ca înainte. Implementare: 8.05 (generator + Express, apoi editorul de teren).
