@@ -4,6 +4,7 @@ import { heightSpec } from "@/features/design/annex/moduleHeight";
 import { computeProjectCost } from "@/features/design/projectCost";
 import { buildChoice, changeUse, layoutOptions, layoutScore, priceOf, startChoice, type Choice } from "./build";
 import { isConfiguratorEnabled } from "./flag";
+import { UI } from "./i18n";
 import { START_SITE, routeOf, simplerChoice, type Site } from "./route";
 import { SETUPS, findSetup } from "./setups";
 
@@ -111,5 +112,14 @@ describe("flag", () => {
     expect(isConfiguratorEnabled({ NODE_ENV: "development" })).toBe(true);
     expect(isConfiguratorEnabled({ NODE_ENV: "production", CONFIGURATOR_ENABLED: "1" })).toBe(true);
     expect(isConfiguratorEnabled({ VERCEL_ENV: "preview", CONFIGURATOR_ENABLED: "0" })).toBe(false);
+  });
+});
+
+describe("what the price covers", () => {
+  it("is the module only: assembly is agreed separately (Costin, 12 Dec)", () => {
+    for (const [lang, word] of [["ro", /montaj/i], ["en", /assembly/i], ["nl", /montage/i]] as const) {
+      expect(UI.notCoversText[lang]).toMatch(word);
+      expect(UI.coversText[lang]).not.toMatch(word);
+    }
   });
 });

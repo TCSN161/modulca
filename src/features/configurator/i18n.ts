@@ -56,9 +56,9 @@ export const UI = {
   ),
   notCovers: t("Se stabilesc separat", "Agreed separately", "Apart af te spreken"),
   notCoversText: t(
-    "Mobilierul, pregătirea terenului, transportul și macaraua, racordurile, actele și taxele, TVA.",
-    "Furniture, ground works, transport and crane, utility connections, paperwork and fees, VAT.",
-    "Meubels, grondwerk, transport en kraan, aansluitingen, papierwerk en leges, btw.",
+    "Mobilierul, pregătirea terenului, transportul și macaraua, montajul, racordurile, actele și taxele, TVA.",
+    "Furniture, ground works, transport and crane, assembly on site, utility connections, paperwork and fees, VAT.",
+    "Meubels, grondwerk, transport en kraan, montage, aansluitingen, papierwerk en leges, btw.",
   ),
   priceNote: t(
     "Estimare calculată de platformă, nu o ofertă. Prețul final îl dă producătorul. Înălțimea nu schimbă deocamdată estimarea.",
