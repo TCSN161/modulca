@@ -123,9 +123,9 @@ export const LEADS_UI = {
   confirmed: { ro: "Gata, abonarea este confirmată.", en: "Done, your subscription is confirmed.", nl: "Klaar, je aanmelding is bevestigd." },
   unsubTitle: { ro: "Dezabonare", en: "Unsubscribe", nl: "Afmelden" },
   unsubText: {
-    ro: "Adresa ta se șterge din lista de noutăți.",
-    en: "Your address is deleted from the news list.",
-    nl: "Je adres wordt van de nieuwslijst verwijderd.",
+    ro: "Apasă butonul și îți ștergem adresa din lista de noutăți.",
+    en: "Press the button and we will delete your address from the news list.",
+    nl: "Druk op de knop en we verwijderen je adres van de nieuwslijst.",
   },
   unsubCta: { ro: "Mă dezabonez", en: "Unsubscribe", nl: "Afmelden" },
   unsubscribed: { ro: "Gata, adresa ta a fost ștearsă din listă.", en: "Done, your address was deleted from the list.", nl: "Klaar, je adres is van de lijst verwijderd." },
