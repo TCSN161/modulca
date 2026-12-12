@@ -59,16 +59,18 @@ export interface BuildingPreset {
   cells: [number, number, string][];
 }
 
+// 8.05: every template follows the placement principles
+// (features/design/placement, checked in templates.test.ts). Row 0 is north.
 export const BUILDING_PRESETS: BuildingPreset[] = [
   // ─── Houses ────────────────────────────────────────────
   {
     id: "house-compact",
     label: "Compact House",
-    description: "2BR, 1BA — Perfect starter home",
+    description: "1BR, 1BA — Perfect starter home",
     category: "house",
     cells: [
-      [0, 0, "living"],  [0, 1, "kitchen"],
-      [1, 0, "bedroom"], [1, 1, "bathroom"],
+      [0, 0, "bathroom"], [0, 1, "bedroom"],
+      [1, 0, "kitchen"],  [1, 1, "living"],
     ],
   },
   {
@@ -77,21 +79,21 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     description: "3BR, 2BA + hallway — Comfortable family living",
     category: "house",
     cells: [
-      [0, 0, "living"],  [0, 1, "kitchen"],  [0, 2, "terrace"],
-      [1, 0, "hallway"], [1, 1, "bathroom"], [1, 2, "bedroom"],
-      [2, 0, "bedroom"], [2, 1, "bedroom"],  [2, 2, "bathroom"],
+      [0, 0, "bedroom"],  [0, 1, "hallway"], [0, 2, "bedroom"],
+      [1, 0, "bathroom"], [1, 1, "hallway"], [1, 2, "bedroom"],
+      [2, 0, "kitchen"],  [2, 1, "living"],  [2, 2, "bathroom"],
     ],
   },
   {
     id: "house-lshape",
     label: "L-Shape Villa",
-    description: "3BR, 2BA + office — Open plan L-layout with terrace",
+    description: "3BR, 1BA — Open plan L-layout with terrace",
     category: "house",
     cells: [
-      [0, 0, "terrace"], [0, 1, "living"],  [0, 2, "kitchen"],
-                          [1, 1, "hallway"], [1, 2, "bathroom"],
-                          [2, 1, "bedroom"], [2, 2, "bedroom"],
-                          [3, 1, "office"],  [3, 2, "bedroom"],
+      [0, 0, "bedroom"],  [0, 1, "hallway"], [0, 2, "bedroom"],
+      [1, 0, "bathroom"], [1, 1, "hallway"], [1, 2, "bedroom"],
+      [2, 0, "kitchen"],  [2, 1, "living"],
+                          [3, 1, "terrace"],
     ],
   },
   // ─── Studios ───────────────────────────────────────────
@@ -110,8 +112,8 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     description: "Open plan with office — Work from home",
     category: "studio",
     cells: [
-      [0, 0, "office"],  [0, 1, "living"],
-      [1, 0, "kitchen"], [1, 1, "bathroom"],
+      [0, 0, "bathroom"], [0, 1, "office"],
+      [1, 0, "living"],   [1, 1, "kitchen"],
     ],
   },
   {
@@ -130,9 +132,9 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     description: "1BR cabin with terrace — Weekend getaway",
     category: "cabin",
     cells: [
-      [0, 0, "terrace"],
+      [0, 0, "bedroom"],
       [1, 0, "living"],
-      [2, 0, "bedroom"],
+      [2, 0, "terrace"],
     ],
   },
   {
@@ -150,9 +152,9 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     description: "2BR with terrace — Waterside retreat",
     category: "cabin",
     cells: [
-      [0, 0, "terrace"], [0, 1, "terrace"],
-      [1, 0, "living"],  [1, 1, "kitchen"],
-      [2, 0, "bedroom"], [2, 1, "bedroom"],
+      [0, 0, "bedroom"], [0, 1, "bedroom"],
+      [1, 0, "kitchen"], [1, 1, "living"],
+      [2, 0, "terrace"], [2, 1, "terrace"],
     ],
   },
 ];

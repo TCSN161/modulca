@@ -7,7 +7,7 @@
  */
 import { getPresetsForType } from "./layouts";
 import { LAYOUT_ROTATIONS, normalizeRotation } from "./layoutRotation";
-import { bestLayout } from "./rules/suggestRotation";
+import { bestLayout, layoutPenalty } from "./rules/suggestRotation";
 import { checkLayout } from "./rules/check";
 import { houseRoomCheckInput } from "./rules/houseRoom";
 import { roomGroups } from "./rooms";
@@ -110,6 +110,67 @@ export function fitRoomLayouts(modules: ModuleConfig[], free: (m: ModuleConfig) 
         if (score === 0) break;
       }
     }
+  }
+  return next;
+}
+
+/**
+ * 8.05: an open day zone has one sofa corner, then a dining table, then a
+ * reading corner, never the same furniture twice (two sofas + two TVs before).
+ * The "-open" presets keep a passage free: tried first in a module with a door.
+ */
+const LIVING_ROLES: { free: string[]; withDoor: string[] }[] = [
+  { free: ["lounge", "lounge-open"], withDoor: ["lounge-open", "lounge"] },
+  { free: ["dining-six", "dining", "dining-open"], withDoor: ["dining-open", "dining-six", "dining-nook"] },
+  { free: ["window-seat", "lounge-open"], withDoor: ["lounge-open", "window-seat"] },
+];
+/** Room checks per day zone, so a big open space stays fast (about 30 ms each). */
+const MAX_TRIALS = 14;
+
+/** Presets + turns of one living module for a role, cleanest first on its own walls. */
+function roleOptions(m: ModuleConfig, role: number): ModuleConfig[] {
+  const hasDoor = SIDES.some((s) => m.wallConfigs[s] === "door");
+  const presets = LIVING_ROLES[role % LIVING_ROLES.length][hasDoor ? "withDoor" : "free"];
+  return presets
+    .filter((id) => getPresetsForType(m.moduleType).some((p) => p.id === id))
+    .flatMap((layoutPreset, order) => LAYOUT_ROTATIONS.map((layoutRotation) => {
+      const option = { ...m, layoutPreset, layoutRotation };
+      return { option, rank: layoutPenalty(option) + order * 0.1 };
+    }))
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, 4)
+    .map((o) => o.option);
+}
+
+/**
+ * Furnish the living modules of every joined day zone as one room: which module
+ * gets the sofa, which the table, and how they are turned. Stops at the first
+ * arrangement without findings, else keeps the best of MAX_TRIALS.
+ */
+export function furnishDayZones(modules: ModuleConfig[]): ModuleConfig[] {
+  let next = modules;
+  for (const room of roomGroups(modules)) {
+    const living = room.filter((m) => m.moduleType === "living");
+    if (living.length === 0 || room.length < 2) continue;
+    const trials: { cost: number; picks: ModuleConfig[] }[] = [];
+    for (let turn = 0; turn < living.length; turn++) {
+      const options = living.map((m, i) => roleOptions(m, (i + turn) % living.length));
+      // every module at its best option, then one module at a time at its next ones
+      const first = options.map((o) => o[0]);
+      trials.push({ cost: turn * 0.1, picks: first });
+      options.forEach((o, i) => o.slice(1).forEach((alt, k) =>
+        trials.push({ cost: k + 1 + turn * 0.1, picks: first.map((f, j) => (j === i ? alt : f)) })));
+    }
+    trials.sort((a, b) => a.cost - b.cost);
+    let best: { modules: ModuleConfig[]; penalty: number } | null = null;
+    for (const { picks } of trials.slice(0, MAX_TRIALS)) {
+      const byKey = new Map(picks.map((m) => [cellKey(m.row, m.col), m]));
+      const trial = next.map((m) => byKey.get(cellKey(m.row, m.col)) ?? m);
+      const penalty = roomPenalty(trial, living[0].row, living[0].col);
+      if (!best || penalty < best.penalty) best = { modules: trial, penalty };
+      if (penalty === 0) break;
+    }
+    if (best) next = best.modules;
   }
   return next;
 }

@@ -4,6 +4,7 @@
 import { describe, it, expect, vi, beforeAll } from "vitest";
 import { runExpress, retryFailedRenders, presentationUrl, type ExpressDeps, type RenderResponse } from "./orchestrator";
 import { normalizeBrief } from "./normalize";
+import { DRY_ROOMS } from "./productRoles";
 import { generateDesign } from "@/features/wizard/generator";
 import type { ExpressRenderBody } from "./renderPlan";
 import type { ExpressJob } from "./types";
@@ -24,8 +25,8 @@ function makeDeps(over: Partial<ExpressDeps> = {}) {
     applyLand: vi.fn(),
     applyProducts: vi.fn(),
     catalog: [
-      { id: "p1", price: 10, subcategory: "flooring", styles: ["scandinavian"], roomTypes: ["living"] },
-      { id: "p2", price: 99, subcategory: "sofa", styles: ["scandinavian"], roomTypes: ["living"] },
+      { id: "fin-01", price: 10, subcategory: "flooring", styles: ["scandinavian"], roomTypes: ["living"] },
+      { id: "fur-01", price: 99, subcategory: "sofa", styles: ["scandinavian"], roomTypes: ["living"] },
     ],
     styleName: () => "Scandinavian Minimal",
     saveProject: vi.fn(async () => ({ ok: true as const, id: "proj-1" })),
@@ -48,7 +49,13 @@ const g1 = normalizeBrief(
   { locale: "ro", maxModules: 12, rendersPerDay: 5 },
 );
 
-describe("runExpress", () => {
+describe("runExpress", { timeout: 30_000 }, () => {
+  it("says so when the terrace the client wanted does not fit", async () => {
+    const small = normalizeBrief({ county: "CJ", bedrooms: 3, terrace: true }, { locale: "ro", maxModules: 6, rendersPerDay: 5 });
+    const job = await runExpress(small, makeDeps().deps);
+    expect(job.brief.warnings).toContain("terrace-dropped");
+  });
+
   it("G1 end to end: design → land → products → save → 3 img2img renders → done", async () => {
     const { deps, jobs, bodies } = makeDeps();
     const job = await runExpress(g1, deps);
@@ -64,7 +71,7 @@ describe("runExpress", () => {
     expect(presentationUrl(job.projectId!)).toBe("/project/proj-1/presentation?express=1");
 
     expect(deps.applyLand).toHaveBeenCalledWith(expect.objectContaining({ polygon: expect.any(Array) }));
-    expect(deps.applyProducts).toHaveBeenCalledWith([{ productId: "p1", quantity: 1 }, { productId: "p2", quantity: 1 }]);
+    expect(deps.applyProducts).toHaveBeenCalledWith([{ productId: "fin-01", quantity: 1, coverRooms: DRY_ROOMS }, { productId: "fur-01", quantity: 1 }]);
     expect(deps.persistRender).toHaveBeenCalledTimes(3);
 
     // img2img contract: base + depth, engine null (server chain, klein first), no client tier
@@ -80,6 +87,7 @@ describe("runExpress", () => {
     expect(bodies[2].prompt).toMatch(/^Turn this 3D view of a living/i);
 
     // progress persisted at every stage
+    expect(job.brief.warnings).not.toContain("terrace-dropped");
     const stages = jobs.map((j) => j.stage);
     for (const s of ["design", "land", "products", "save", "renders", "done"]) expect(stages).toContain(s);
   });

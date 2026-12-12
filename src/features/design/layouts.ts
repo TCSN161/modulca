@@ -16,6 +16,7 @@
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
+import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
 import type { DoorSpec } from "./door";
 
 export type Facing = "south" | "north" | "east" | "west";
@@ -509,6 +510,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
   presets: [
     ...r.presets,
     ...SMALL_SPACE_LAYOUTS.filter((x) => x.moduleType === r.moduleType).flatMap((x) => x.presets),
+    ...(OPEN_DAY_LAYOUTS[r.moduleType] ?? []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
   ],
 }));
