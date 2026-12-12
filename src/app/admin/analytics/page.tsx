@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import FunnelTable from "@/features/funnel/components/FunnelTable";
 
 interface EngineStats {
   total: number;
@@ -88,6 +89,8 @@ export default function AnalyticsPage() {
           </a>
         </div>
       </div>
+
+      <FunnelTable />
 
       {error && (
         <div style={{ background: "#1a1010", border: "1px solid #3a1a1a", borderRadius: "8px", padding: "12px 16px", marginBottom: "16px", color: "#fca5a5", fontSize: "14px" }}>
