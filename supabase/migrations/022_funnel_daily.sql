@@ -1,4 +1,4 @@
--- Migration 021: funnel counters (session 6.05, 2026-12-12).
+-- Migration 022: funnel counters (session 6.05, 2026-12-12).
 --
 -- Safe to run twice. Apply in Supabase → SQL Editor (MAIN, after Costin's OK). NOT applied by the session that wrote it.
 -- Before it is applied the site works the same; /admin/analytics shows "no data" for the two steps below.

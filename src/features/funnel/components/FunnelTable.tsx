@@ -70,7 +70,7 @@ export default function FunnelTable() {
                       </td>
                     )) : (
                       <td colSpan={report.weeks.length} style={{ ...td, textAlign: "left", color: "#888" }}>
-                        No data: the table is missing (migrations 020 / 021) or cannot be read
+                        No data: the table is missing (migrations 020 / 022) or cannot be read
                       </td>
                     )}
                   </tr>

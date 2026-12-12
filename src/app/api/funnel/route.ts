@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 const schema = z.strictObject({ event: z.enum(FUNNEL_EVENTS) });
 
 /**
- * POST /api/funnel { event } — 6.05. Adds 1 to today's counter (migration 021).
+ * POST /api/funnel { event } — 6.05. Adds 1 to today's counter (migration 022).
  * The hashed IP is used only for the in-memory rate limit and is not stored.
  * Always 204 for a valid event: the browser does not need to know whether the counter exists yet.
  */
