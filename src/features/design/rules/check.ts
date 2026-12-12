@@ -4,7 +4,7 @@
  */
 import {
   depthProfile, faceOf, getSides, isFlat, longSides, maxSide, minSide, opposite,
-  openingSpan, overlap1D, rectInPolygon, rectOverlap, zoneFromSide, type Rect, type Side,
+  openingSpan, outsideRects, overlap1D, rectInPolygon, rectOverlap, zoneFromSide, type Rect, type Side,
 } from "./geometry";
 import { FLAT_HEIGHT, FLOOR_OBSTACLE_MAX_BASE, LAYOUT_RULES } from "./rules";
 import type {
@@ -312,6 +312,7 @@ function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
   const g = s.grid;
   const nx = Math.floor((maxX - minX) / g) + 1, nz = Math.floor((maxZ - minZ) / g) + 1;
   const obs = obstacles(c.items);
+  const holes = outsideRects(c.room.polygon);
   const widths: number[] = [];
   for (let w = s.width.pass; w >= 30; w -= 5) widths.push(w);
   const near = (cx: number, cz: number, face: Face, w: number) => {
@@ -333,9 +334,10 @@ function checkPath(c: Ctx, s: Extract<CheckSpec, { type: "path" }>) {
     const walk = new Uint8Array(nx * nz);
     for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) {
       const cx = minX + i * g, cz = minZ + k * g;
-      const body = { x0: cx - w / 2, x1: cx + w / 2, z0: cz - w / 2, z1: cz + w / 2 };
-      if (!rectInPolygon(body, c.room.polygon, c.sides)) continue;
-      if (obs.some((o) => { const r = rectOverlap(o, body); return r.dx > 0.5 && r.dz > 0.5; })) continue;
+      const x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - w / 2, z1 = cz + w / 2;
+      if (x0 < minX || x1 > maxX || z0 < minZ || z1 > maxZ) continue;
+      const hits = (o: Rect, by: number) => Math.min(o.x1, x1) - Math.max(o.x0, x0) > by && Math.min(o.z1, z1) - Math.max(o.z0, z0) > by;
+      if (holes.some((h) => hits(h, 0)) || obs.some((o) => hits(o, 0.5))) continue;
       walk[i * nz + k] = 1;
     }
     const seen = entries.map((group) => {

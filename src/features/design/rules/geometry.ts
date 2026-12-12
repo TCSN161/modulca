@@ -61,6 +61,23 @@ export function rectInPolygon(r: Rect, poly: Vec2[], sides?: Side[]): boolean {
   });
 }
 
+/**
+ * 8.05: the parts of the bounding box outside a rectilinear polygon, as rects.
+ * A rect in the bounding box is inside the polygon when it overlaps none of
+ * them: same answer as rectInPolygon, much faster for the GEN-05 grid.
+ */
+export function outsideRects(poly: Vec2[]): Rect[] {
+  const xs = [...new Set(poly.map((v) => v.x))].sort((a, b) => a - b);
+  const zs = [...new Set(poly.map((v) => v.z))].sort((a, b) => a - b);
+  const out: Rect[] = [];
+  for (let i = 0; i < xs.length - 1; i++) for (let k = 0; k < zs.length - 1; k++) {
+    if (!pointInPolygon({ x: (xs[i] + xs[i + 1]) / 2, z: (zs[k] + zs[k + 1]) / 2 }, poly)) {
+      out.push({ x0: xs[i], x1: xs[i + 1], z0: zs[k], z1: zs[k + 1] });
+    }
+  }
+  return out;
+}
+
 export function getSides(poly: Vec2[]): Side[] {
   return poly.map((a, index) => {
     const b = poly[(index + 1) % poly.length];

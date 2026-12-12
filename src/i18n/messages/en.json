@@ -987,7 +987,7 @@
     },
     "house-lshape": {
       "label": "L-Shape Villa",
-      "description": "3BR, 2BA + office — Open plan L-layout with terrace"
+      "description": "3BR, 1BA — Open plan L-layout with terrace"
     },
     "studio-mini": {
       "label": "Mini Studio",
@@ -1033,7 +1033,7 @@
     },
     "villa": {
       "label": "Villa",
-      "description": "4 bed, office, 2 bath, living, dining, kitchen, storage"
+      "description": "4 bed, office, 2 bath, living, dining, kitchen"
     }
   },
   "choose": {

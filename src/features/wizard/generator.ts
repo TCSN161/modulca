@@ -6,31 +6,17 @@
  *
  * Algorithm:
  *   1. Compute room allocation from household size + preferences
- *   2. Choose layout shape from module count
- *   3. Place modules on grid following architectural logic
- *   4. Assign room types with adjacency rules
- *   5. Compute wall configs (uses existing smart defaults)
- *   6. Calculate cost estimate
+ *   2. Place the rooms (design/placement: principles + search, compact footprint, day / night zones)
+ *   3. Build the modules (landSync.buildModules: shared walls, A2 doors, furniture)
+ *   4. Cost estimate (computeDesignStats, same as the design steps)
  */
 
-import type {
-  WizardInput,
-  RoomAllocation,
-  LayoutShape,
-  GeneratedDesign,
-} from "./types";
-import type {
-  ModuleConfig,
-  WallConfigs,
-  WallType,
-  FinishLevelId,
-} from "@/features/design/store";
-import {
-  FINISH_LEVELS,
-  SHARED_WALL_DISCOUNT,
-  DESIGN_FEE_PERCENTAGE,
-} from "@/shared/types";
+import type { WizardInput, RoomAllocation, LayoutShape, GeneratedDesign } from "./types";
+import { computeDesignStats, type ModuleConfig, type FinishLevelId } from "@/features/design/store";
+import { STYLE_DEFAULTS } from "@/features/design/moduleDefaults";
+import { buildModules } from "@/features/design/landSync";
 import { builtAreaM2 } from "@/features/design/sharedWalls";
+import { planHouse } from "@/features/design/placement/planHouse";
 
 // ─── 1. Room Allocation ──────────────────────────────────────
 
@@ -53,16 +39,15 @@ export function computeRoomAllocation(input: WizardInput): RoomAllocation {
   } else if (householdSize <= 4) {
     bedrooms = householdSize <= 3 ? 2 : 3;
     bathrooms = budgetLevel === "tight" ? 1 : 2;
-    hallway = 1;
+    hallway = hallwaysNeeded(bedrooms);
   } else {
     bedrooms = Math.min(householdSize - 1, 4);
     bathrooms = 2;
-    hallway = 1;
-    storage = budgetLevel !== "tight" ? 1 : 0;
+    hallway = hallwaysNeeded(bedrooms);
   }
 
-  // Always 1 living + 1 kitchen
-  const living = 1;
+  // A bigger day zone before a storage room (R14 §6): living + dining for 5 and more
+  const living = householdSize > 4 && budgetLevel !== "tight" ? 2 : 1;
   const kitchen = 1;
 
   // Optional rooms
@@ -81,12 +66,13 @@ export function computeRoomAllocation(input: WizardInput): RoomAllocation {
   // Explicit bedroom count (Express Q: "câte dormitoare?")
   if (input.bedroomsRequested !== undefined && Number.isFinite(input.bedroomsRequested)) {
     bedrooms = clampInt(input.bedroomsRequested, 1, 6);
-    bathrooms = Math.max(bathrooms, bedrooms >= 3 ? 2 : 1);
+    bathrooms = bedrooms >= 3 ? 2 : 1;
+    hallway = hallwaysNeeded(bedrooms);
   }
 
   const alloc = { bedrooms, bathrooms, living, kitchen, office, hallway, terrace, storage, totalModules: 0 };
   if (input.targetModuleCount !== undefined && Number.isFinite(input.targetModuleCount)) {
-    fitToModuleCount(alloc, clampInt(input.targetModuleCount, 4, 20), input.bedroomsRequested !== undefined);
+    fitToModuleCount(alloc, clampInt(input.targetModuleCount, 4, 20), input);
   }
   alloc.totalModules = sumRooms(alloc);
   return alloc;
@@ -101,356 +87,64 @@ function sumRooms(r: Omit<RoomAllocation, "totalModules">): number {
 }
 
 /**
+ * R14 PLC-09: n hallway modules in a row have 2n + 2 sides. One goes to the
+ * front door, one to the living room, the rest to bedrooms and bathrooms.
+ */
+function hallwaysFor(nightRooms: number): number {
+  return Math.min(4, Math.ceil(nightRooms / 2));
+}
+
+/** R14 §3: a hallway is a must from 3 bedrooms on, long enough for all of them; one is enough below that. */
+function hallwaysNeeded(bedrooms: number): number {
+  return bedrooms >= 3 ? Math.floor((bedrooms + 1) / 2) : 1;
+}
+
+/**
  * Grow or shrink an allocation to hit an exact module count.
  * Living + kitchen are fixed; a requested bedroom count is kept whenever possible.
+ * Order from R14 §6, except that a terrace the user asked for stays longer than
+ * the second bathroom (and than the hallway of a small house).
  */
-function fitToModuleCount(r: RoomAllocation, target: number, lockBedrooms: boolean): void {
+function fitToModuleCount(r: RoomAllocation, target: number, input: WizardInput): void {
+  const lockBedrooms = input.bedroomsRequested !== undefined;
   // Shrink: drop extras first, private rooms last
   const shrinkOrder: (() => boolean)[] = [
     () => r.storage > 0 && !!r.storage--,
     () => r.office > 0 && !!r.office--,
+    () => r.bathrooms > 1 && !!r.bathrooms--,
+    () => r.bedrooms <= 2 && r.hallway > 0 && !!r.hallway--,
+    () => r.living > 1 && !!r.living--,
     () => r.terrace > 0 && !!r.terrace--,
     () => r.hallway > 0 && !!r.hallway--,
-    () => r.bathrooms > 1 && !!r.bathrooms--,
     () => !lockBedrooms && r.bedrooms > 1 && !!r.bedrooms--,
     () => r.bedrooms > 1 && !!r.bedrooms--,
   ];
   while (sumRooms(r) > target && shrinkOrder.some((step) => step())) { /* loop */ }
+  // Too small for a hallway that reaches 3+ bedrooms: they open onto the day zone instead.
+  if (target < 6 || (r.bedrooms >= 3 && r.hallway < hallwaysNeeded(r.bedrooms))) r.hallway = 0;
+  const wantsHall = r.hallway > 0 || r.bedrooms <= 2;
 
-  // Grow: circulation + wet rooms first, then bedrooms (if free) / storage
-  while (sumRooms(r) < target) {
-    if (r.hallway === 0 && target >= 6) r.hallway++;
-    else if (r.bathrooms < Math.ceil(r.bedrooms / 2)) r.bathrooms++;
-    else if (!lockBedrooms && r.bedrooms < 6) r.bedrooms++;
-    else if (r.office === 0) r.office++;
-    else if (r.terrace === 0) r.terrace++;
-    else r.storage++;
-  }
+  // Grow (8.05, R14 §6): a hallway, bathrooms, a real day zone, a comfortable
+  // hallway, at most one storage room; what is left makes the day zone bigger. A room the user said no to (office, terrace) is never added.
+  const growOrder: (() => boolean)[] = [
+    () => target >= 6 && wantsHall && r.hallway < hallwaysNeeded(r.bedrooms) && !!++r.hallway,
+    () => r.bathrooms < Math.ceil(r.bedrooms / 2) && !!++r.bathrooms,
+    () => r.living < 2 && !!++r.living, // living + dining
+    () => wantsHall && r.hallway < hallwaysFor(r.bedrooms + r.bathrooms) && !!++r.hallway,
+    () => r.storage < 1 && !!++r.storage,
+    () => r.living < 3 && !!++r.living,
+    () => !lockBedrooms && r.bedrooms < Math.min(6, Math.floor(target / 4)) && !!++r.bedrooms,
+    () => r.office < 1 && input.wantsOffice !== false && !!++r.office,
+    () => r.terrace > 0 && r.terrace < 2 && !!++r.terrace,
+    () => r.living < 4 && !!++r.living,
+    () => !lockBedrooms && r.bedrooms < 6 && !!++r.bedrooms,
+    () => r.bathrooms < r.bedrooms && !!++r.bathrooms,
+    () => !!++r.living,
+  ];
+  while (sumRooms(r) < target && growOrder.some((step) => step())) { /* loop */ }
 }
 
-// ─── 2. Layout Shape Selection ───────────────────────────────
-
-/** Choose the best layout shape based on module count */
-export function chooseLayoutShape(totalModules: number): LayoutShape {
-  if (totalModules <= 3) return "line";
-  if (totalModules <= 5) return "L-shape";
-  if (totalModules <= 8) return "L-shape";
-  if (totalModules <= 10) return "T-shape";
-  return "U-shape";
-}
-
-// ─── 3. Grid Placement ──────────────────────────────────────
-
-interface GridPosition {
-  row: number;
-  col: number;
-}
-
-/**
- * Generate grid positions for a given layout shape.
- * Returns positions in placement order (entry → living → bedrooms → etc.)
- */
-export function generateGridPositions(
-  totalModules: number,
-  shape: LayoutShape
-): GridPosition[] {
-  const positions: GridPosition[] = [];
-
-  switch (shape) {
-    case "line": {
-      // Single row: [0,0] [0,1] [0,2] ...
-      for (let c = 0; c < totalModules; c++) {
-        positions.push({ row: 0, col: c });
-      }
-      break;
-    }
-
-    case "L-shape": {
-      // Horizontal arm (top), then vertical arm (right side going down)
-      const armH = Math.ceil(totalModules / 2);
-      const armV = totalModules - armH;
-      // Top row
-      for (let c = 0; c < armH; c++) {
-        positions.push({ row: 0, col: c });
-      }
-      // Right column going down
-      for (let r = 1; r <= armV; r++) {
-        positions.push({ row: r, col: armH - 1 });
-      }
-      break;
-    }
-
-    case "T-shape": {
-      // Top row (full width), center column going down
-      const topWidth = Math.ceil(totalModules * 0.5);
-      const stem = totalModules - topWidth;
-      const centerCol = Math.floor(topWidth / 2);
-      // Top row
-      for (let c = 0; c < topWidth; c++) {
-        positions.push({ row: 0, col: c });
-      }
-      // Stem going down from center
-      for (let r = 1; r <= stem; r++) {
-        positions.push({ row: r, col: centerCol });
-      }
-      break;
-    }
-
-    case "U-shape": {
-      // Left column + bottom row + right column
-      const sideLen = Math.ceil(totalModules / 3);
-      const bottomLen = totalModules - 2 * sideLen;
-      const maxRow = sideLen - 1;
-      // Left column (top to bottom)
-      for (let r = 0; r < sideLen; r++) {
-        positions.push({ row: r, col: 0 });
-      }
-      // Bottom row (left to right, skip corner)
-      for (let c = 1; c <= bottomLen; c++) {
-        positions.push({ row: maxRow, col: c });
-      }
-      // Right column (bottom to top)
-      const rightCol = bottomLen + 1;
-      for (let r = maxRow; r >= 0 && positions.length < totalModules; r--) {
-        positions.push({ row: r, col: rightCol });
-      }
-      break;
-    }
-
-    case "compact":
-    default: {
-      // Rectangular grid, fill row by row
-      const cols = Math.ceil(Math.sqrt(totalModules));
-      let placed = 0;
-      for (let r = 0; placed < totalModules; r++) {
-        for (let c = 0; c < cols && placed < totalModules; c++) {
-          positions.push({ row: r, col: c });
-          placed++;
-        }
-      }
-    }
-  }
-
-  return positions;
-}
-
-// ─── 4. Room Type Assignment ─────────────────────────────────
-
-/**
- * Assign room types to grid positions following architectural logic:
- * - Entry/living near the front (first positions)
- * - Kitchen adjacent to living
- * - Bedrooms grouped together (rear)
- * - Bathrooms adjacent to bedrooms
- * - Terrace at corner or end
- * - Hallway connects zones when > 6 modules
- */
-export function assignRoomTypes(
-  positions: GridPosition[],
-  rooms: RoomAllocation
-): string[] {
-  const n = positions.length;
-  const assignment: string[] = new Array(n).fill("");
-
-  // Build a flat room list in placement priority order
-  const roomList: string[] = [];
-
-  // Zone 1: Social (front of house)
-  roomList.push("living");
-  roomList.push("kitchen");
-  if (rooms.terrace > 0) roomList.push("terrace");
-
-  // Zone 2: Transition
-  for (let i = 0; i < rooms.hallway; i++) roomList.push("hallway");
-
-  // Zone 3: Private (rear)
-  for (let i = 0; i < rooms.bedrooms; i++) roomList.push("bedroom");
-  for (let i = 0; i < rooms.bathrooms; i++) roomList.push("bathroom");
-
-  // Zone 4: Utility
-  for (let i = 0; i < rooms.office; i++) roomList.push("office");
-  for (let i = 0; i < rooms.storage; i++) roomList.push("storage");
-
-  // Assign rooms to positions (1:1 mapping)
-  for (let i = 0; i < n && i < roomList.length; i++) {
-    assignment[i] = roomList[i];
-  }
-
-  // Fill any remaining positions with extra bedrooms or storage
-  for (let i = roomList.length; i < n; i++) {
-    assignment[i] = "storage";
-  }
-
-  // Optimization: place bathrooms adjacent to bedrooms
-  // Swap bathroom positions to be next to bedroom clusters
-  const bedroomIndices = assignment
-    .map((t, i) => (t === "bedroom" ? i : -1))
-    .filter((i) => i >= 0);
-  const bathroomIndices = assignment
-    .map((t, i) => (t === "bathroom" ? i : -1))
-    .filter((i) => i >= 0);
-
-  for (const bathIdx of bathroomIndices) {
-    // Check if already adjacent to a bedroom
-    const bathPos = positions[bathIdx];
-    const isAdjacent = bedroomIndices.some((bedIdx) => {
-      const bedPos = positions[bedIdx];
-      const dr = Math.abs(bathPos.row - bedPos.row);
-      const dc = Math.abs(bathPos.col - bedPos.col);
-      return (dr === 1 && dc === 0) || (dr === 0 && dc === 1);
-    });
-
-    if (!isAdjacent && bedroomIndices.length > 0) {
-      // Find the position adjacent to first bedroom that isn't a bedroom or living
-      const targetBed = positions[bedroomIndices[0]];
-      const candidates = positions
-        .map((p, i) => ({ ...p, idx: i }))
-        .filter((p) => {
-          const dr = Math.abs(p.row - targetBed.row);
-          const dc = Math.abs(p.col - targetBed.col);
-          const adj = (dr === 1 && dc === 0) || (dr === 0 && dc === 1);
-          return (
-            adj &&
-            assignment[p.idx] !== "bedroom" &&
-            assignment[p.idx] !== "living" &&
-            assignment[p.idx] !== "kitchen" &&
-            p.idx !== bathIdx
-          );
-        });
-
-      if (candidates.length > 0) {
-        // Swap bathroom with the candidate
-        const swapIdx = candidates[0].idx;
-        const temp = assignment[swapIdx];
-        assignment[swapIdx] = assignment[bathIdx];
-        assignment[bathIdx] = temp;
-      }
-    }
-  }
-
-  return assignment;
-}
-
-// ─── 5. Wall Config Computation ──────────────────────────────
-
-/** Compute wall configs for all modules (reuses same logic as design store) */
-function computeAllWallConfigs(
-  modules: Array<{ row: number; col: number; moduleType: string }>
-): WallConfigs[] {
-  const occupiedSet = new Set(modules.map((m) => `${m.row},${m.col}`));
-  type WallSide = "north" | "south" | "east" | "west";
-
-  return modules.map((mod) => {
-    const sides: WallSide[] = ["north", "south", "east", "west"];
-    const deltas: Record<WallSide, string> = {
-      north: `${mod.row - 1},${mod.col}`,
-      south: `${mod.row + 1},${mod.col}`,
-      west: `${mod.row},${mod.col - 1}`,
-      east: `${mod.row},${mod.col + 1}`,
-    };
-
-    const cfg: WallConfigs = {
-      north: occupiedSet.has(deltas.north) ? "shared" : "solid",
-      south: occupiedSet.has(deltas.south) ? "shared" : "solid",
-      west: occupiedSet.has(deltas.west) ? "shared" : "solid",
-      east: occupiedSet.has(deltas.east) ? "shared" : "solid",
-    };
-
-    const exteriorSides = sides.filter((s) => cfg[s] === "solid");
-    if (exteriorSides.length === 0) return cfg;
-
-    const noExteriorDoor = ["bathroom", "storage"];
-    const prefersWindows = ["bedroom", "living", "office", "kitchen"];
-    const isOpenType = mod.moduleType === "terrace";
-
-    if (isOpenType) {
-      for (const s of exteriorSides) cfg[s] = "none";
-      return cfg;
-    }
-
-    const doorPriority: WallSide[] = ["south", "east", "west", "north"];
-    if (!noExteriorDoor.includes(mod.moduleType)) {
-      for (const s of doorPriority) {
-        if (cfg[s] === "solid") {
-          cfg[s] = "door";
-          break;
-        }
-      }
-    }
-
-    if (prefersWindows.includes(mod.moduleType)) {
-      for (const s of exteriorSides) {
-        if (cfg[s] === "solid") cfg[s] = "window";
-      }
-    }
-
-    if (mod.moduleType === "bathroom") {
-      for (const s of exteriorSides) {
-        if (cfg[s] === "solid") {
-          cfg[s] = "window";
-          break;
-        }
-      }
-    }
-
-    return cfg;
-  });
-}
-
-// ─── 6. Cost Calculation ─────────────────────────────────────
-
-const WALL_UPGRADE_PRICES: Record<WallType, number> = {
-  solid: 0,
-  window: 800,
-  "window-high": 350,
-  door: 600,
-  none: -200,
-  shared: 0,
-};
-
-function computeCost(
-  modules: ModuleConfig[],
-  finishLevel: FinishLevelId
-): number {
-  const finish = FINISH_LEVELS.find((f) => f.id === finishLevel) ?? FINISH_LEVELS[1];
-  const moduleCost = modules.length * finish.pricePerModule;
-
-  // Count shared walls
-  let sharedWalls = 0;
-  for (let i = 0; i < modules.length; i++) {
-    for (let j = i + 1; j < modules.length; j++) {
-      const dr = Math.abs(modules[i].row - modules[j].row);
-      const dc = Math.abs(modules[i].col - modules[j].col);
-      if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) sharedWalls++;
-    }
-  }
-  const sharedDiscount = sharedWalls * SHARED_WALL_DISCOUNT;
-
-  // Wall upgrades
-  let wallUpgradeCost = 0;
-  for (const mod of modules) {
-    for (const side of ["north", "south", "east", "west"] as const) {
-      wallUpgradeCost += WALL_UPGRADE_PRICES[mod.wallConfigs[side]];
-    }
-  }
-
-  const subtotal = moduleCost - sharedDiscount + wallUpgradeCost;
-  const designFee = Math.round(subtotal * DESIGN_FEE_PERCENTAGE);
-  return subtotal + designFee;
-}
-
-// ─── 7. Style ↔ Finish Mapping ──────────────────────────────
-
-const STYLE_FLOOR_WALL: Record<string, { floor: string; wall: string }> = {
-  scandinavian: { floor: "oak", wall: "alabaster" },
-  industrial: { floor: "concrete", wall: "slate" },
-  "warm-contemporary": { floor: "walnut", wall: "sage" },
-  mediterranean: { floor: "terracotta", wall: "cream" },
-  "japanese-wabi-sabi": { floor: "bamboo", wall: "parchment" },
-  "traditional-romanian": { floor: "oak", wall: "ivory" },
-  "biophilic-organic": { floor: "oak", wall: "moss" },
-  "eclectic-mixed": { floor: "walnut", wall: "sand" },
-};
+// ─── 2. Finish ───────────────────────────────────────────────
 
 function budgetToFinish(budget: WizardInput["budgetLevel"]): FinishLevelId {
   switch (budget) {
@@ -463,23 +157,6 @@ function budgetToFinish(budget: WizardInput["budgetLevel"]): FinishLevelId {
   }
 }
 
-// ─── 8. Label Generator ──────────────────────────────────────
-
-function generateLabel(moduleType: string, index: number): string {
-  const labels: Record<string, string> = {
-    bedroom: "BEDROOM",
-    bathroom: "BATHROOM",
-    living: "LIVINGROOM",
-    kitchen: "KITCHEN",
-    office: "OFFICE",
-    storage: "STORAGE",
-    hallway: "HALLWAY",
-    terrace: "TERRACE",
-  };
-  const base = labels[moduleType] ?? moduleType.toUpperCase();
-  return index > 0 ? `${base}${String(index + 1).padStart(2, "0")}` : base;
-}
-
 // ─── MAIN GENERATOR ─────────────────────────────────────────
 
 /**
@@ -490,55 +167,21 @@ export function generateDesign(input: WizardInput): GeneratedDesign {
   // 1. Compute room allocation
   const rooms = computeRoomAllocation(input);
 
-  // 2. Choose layout shape
-  const layoutShape = chooseLayoutShape(rooms.totalModules);
+  // 2. Place the rooms: compact footprint, day / night zones, terrace outside
+  const { cells, shape: layoutShape } = planHouse(rooms);
 
-  // 3. Generate grid positions
-  const positions = generateGridPositions(rooms.totalModules, layoutShape);
-
-  // 4. Assign room types
-  const roomTypes = assignRoomTypes(positions, rooms);
-
-  // 5. Build module placement data for wall configs
-  const modulePlacements = positions.map((pos, i) => ({
-    row: pos.row,
-    col: pos.col,
-    moduleType: roomTypes[i],
-  }));
-
-  // 6. Compute wall configs
-  const wallConfigs = computeAllWallConfigs(modulePlacements);
-
-  // 7. Determine finish & style materials
+  // 3. Finish and style materials
   // 8.04: an explicit finish (Express) wins over the one derived from the budget band
   const finishLevel = input.finishLevel ?? budgetToFinish(input.budgetLevel);
   const styleDirection = input.stylePreference ?? "warm-contemporary";
-  const styleMaterials = STYLE_FLOOR_WALL[styleDirection] ?? STYLE_FLOOR_WALL["warm-contemporary"];
+  const materials = STYLE_DEFAULTS[styleDirection] ?? STYLE_DEFAULTS["warm-contemporary"];
 
-  // 8. Build ModuleConfig array
-  const typeCounts: Record<string, number> = {};
-  const modules: ModuleConfig[] = positions.map((pos, i) => {
-    const moduleType = roomTypes[i];
-    const count = typeCounts[moduleType] ?? 0;
-    typeCounts[moduleType] = count + 1;
+  // 4. Walls, doors, furniture: the same builder applyToProject uses, so the
+  //    preview (and its cost) is the house the user gets
+  const modules = buildModules(cells, materials);
+  const estimatedCost = Math.round(computeDesignStats(modules, finishLevel).totalEstimate);
 
-    return {
-      row: pos.row,
-      col: pos.col,
-      moduleType,
-      label: generateLabel(moduleType, count),
-      layoutPreset: "default",
-      floorFinish: styleMaterials.floor,
-      wallColor: styleMaterials.wall,
-      furnitureOverrides: {},
-      wallConfigs: wallConfigs[i],
-    };
-  });
-
-  // 9. Calculate cost
-  const estimatedCost = computeCost(modules, finishLevel);
-
-  // 10. Generate description
+  // 5. Generate description
   const description = buildDescription(input, rooms, layoutShape, estimatedCost, modules);
 
   return {

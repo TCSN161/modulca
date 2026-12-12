@@ -12,6 +12,8 @@ import { generateDesign } from "@/features/wizard/generator";
 import { computeProjectCost } from "@/features/design/projectCost";
 import { getTierConfig } from "@/features/auth/types";
 import { PRODUCT_CATALOG } from "@/assets";
+import { brokenPrinciples } from "@/features/design/placement/planChecks";
+import { PRODUCT_ROLES, type ProductRole } from "./productRoles";
 
 function run(g: (typeof GOLDEN_BRIEFS)[number]) {
   const f = getTierConfig(g.tier).features;
@@ -64,12 +66,35 @@ describe("golden briefs (spec §7)", () => {
         expect(r.design.finishLevel).toBe(g.expect.finishLevel);
       });
 
-      it("picks real catalog products, one per subcategory", () => {
+      it("8.05 the house makes sense: day zone, hallway, terrace outside, bedrooms reached from inside", () => {
+        const { modules } = r.design;
+        const at = (type: string) => modules.filter((m) => m.moduleType === type);
+        const touching = (a: { row: number; col: number }, b: { row: number; col: number }) =>
+          Math.abs(a.row - b.row) + Math.abs(a.col - b.col) === 1;
+        expect(brokenPrinciples(modules, new Map(modules.map((m) => [`${m.row},${m.col}`, m.wallConfigs])))).toEqual([]);
+        expect(at("living").some((l) => at("kitchen").some((k) => touching(l, k)))).toBe(true);
+        for (const t of at("terrace")) {
+          expect(at("living").some((l) => touching(l, t))).toBe(true);
+          expect(modules.filter((m) => touching(m, t)).length).toBeLessThanOrEqual(2);
+        }
+        expect(at("storage").length).toBeLessThanOrEqual(1);
+      });
+
+      it("8.05 products follow the rooms: a bed per bedroom, chairs for the table, floors split by room", () => {
+        const pick = (role: ProductRole) => r.picks.filter((p) => PRODUCT_ROLES[p.productId] === role);
+        const beds = r.types.filter((t) => t === "bedroom").length;
+        for (const p of pick("bed")) expect(p.quantity).toBe(beds);
+        if (pick("dining-chairs").length) expect(pick("dining-chairs")[0].quantity * 2).toBeGreaterThanOrEqual(4);
+        const floors = r.picks.filter((p) => p.coverRooms).flatMap((p) => p.coverRooms!);
+        expect(new Set(floors).size).toBe(floors.length);
+      });
+
+      it("picks real catalog products, one per role", () => {
         expect(r.picks.length).toBeGreaterThanOrEqual(g.expect.minProducts);
         const byId = new Map(PRODUCT_CATALOG.map((p) => [p.id, p]));
-        const subs = r.picks.map((p) => byId.get(p.productId)?.subcategory);
-        expect(subs.every(Boolean)).toBe(true);
-        expect(new Set(subs).size).toBe(subs.length);
+        const roles = r.picks.map((p) => PRODUCT_ROLES[p.productId]);
+        expect(roles.every(Boolean)).toBe(true);
+        expect(new Set(roles).size).toBe(roles.length);
         for (const p of r.picks) expect(byId.get(p.productId)?.styles).toContain(g.expect.styleDirection);
       });
 

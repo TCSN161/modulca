@@ -987,7 +987,7 @@
     },
     "house-lshape": {
       "label": "Vilă în L",
-      "description": "Plan deschis în L cu birou și terasă"
+      "description": "3 dormitoare, baie — plan deschis în L, cu terasă"
     },
     "studio-mini": {
       "label": "Mini garsonieră",
@@ -1033,7 +1033,7 @@
     },
     "villa": {
       "label": "Vilă",
-      "description": "4 dormitoare, birou, 2 băi, living, dining, bucătărie, depozitare"
+      "description": "4 dormitoare, birou, 2 băi, living, dining, bucătărie"
     }
   },
   "choose": {

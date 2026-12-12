@@ -23,6 +23,11 @@ describe("productSelection (BUG-X03)", () => {
     expect(getSelectedProducts()).toEqual([{ productId: "a", quantity: 2 }]);
   });
 
+  it("8.05: keeps the rooms a floor covers", () => {
+    const items = [{ productId: "oak", quantity: 1, coverRooms: ["living"] }];
+    expect(parseSelectedProducts(items)).toEqual(items);
+  });
+
   it("returns [] for missing or corrupt storage", () => {
     expect(getSelectedProducts()).toEqual([]);
     localStorage.setItem(SELECTED_PRODUCTS_KEY, "nope{");

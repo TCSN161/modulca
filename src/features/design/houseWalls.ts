@@ -18,7 +18,8 @@
  * - Bathroom: closed, one small high window ("window-high") on an exterior wall.
  * - Living / office / bedroom / kitchen: windows on the free exterior walls,
  *   but enough of them stay solid for the furniture (checker again).
- * - A terrace (or gazebo) next to a room counts as outside for that room.
+ * - A terrace (or gazebo) next to a room counts as outside for that room; the
+ *   living room (else the kitchen) gets a door onto the terrace (8.05).
  */
 import { ANNEX_DEFAULT_WALLS } from "./annex/annexTypes";
 import { getPresetsForType } from "./layouts";
@@ -43,6 +44,8 @@ const RANK: Record<string, number> = { hallway: 0, living: 1, kitchen: 2, office
 const rank = (type: string) => (type === "bathroom" ? 9 : RANK[type] ?? 6);
 /** Where a bathroom door may lead, best first. */
 const BATH_TARGETS = ["hallway", "living", "bedroom", "office"];
+/** 8.05: a storage room opens to the hallway, else the kitchen (pantry), before the living room's last free wall. */
+const STORAGE_TARGETS = ["hallway", "kitchen", "living"];
 /** Rooms entered from inside whenever an interior route exists (Costin, 8 Dec). */
 const INSIDE_ONLY = ["bedroom", "bathroom"];
 /** Rooms that are never one space with a neighbour of the same type. */
@@ -182,7 +185,8 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
           if (score < 0 || !connected.has(ng)) continue;
         } else {
           if (roomRank(ng) >= roomRank(g)) continue;
-          score = rank(typeOf(nk));
+          const pantry = typeOf(k) === "storage" ? STORAGE_TARGETS.indexOf(typeOf(nk)) : -1;
+          score = pantry >= 0 ? pantry : rank(typeOf(nk));
         }
         candidates.push({ score, door: { k, s, nk, room: g } });
       }
@@ -212,7 +216,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
 
   // 4. Rooms without an interior route get an exterior door, once every interior
   //    door is known: access side first, where the room still fits.
-  for (const g of entrances) {
+  const exteriorDoor = (g: string) => {
     const ordered = [...rooms.get(g)!].sort((a, b) => rank(typeOf(a)) - rank(typeOf(b)) || a.localeCompare(b));
     const options: [string, WallSide][] = [];
     for (const s of doorOrder(access)) for (const k of ordered) if (exterior.get(k)!.includes(s)) options.push([k, s]);
@@ -230,6 +234,15 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
       if (score === 0) break;
     }
     if (fits) out.get(fits[0])![fits[1]] = "door";
+  };
+  entrances.forEach(exteriorDoor);
+  // 8.05: a hallway closed in on all sides has no wall for the front door: then
+  // the next circulation room (living, kitchen) is the way in.
+  const circulation = order.filter((g) => !isAnnex(g) && roomRank(g) <= RANK.kitchen);
+  const hasExteriorDoor = (g: string) => rooms.get(g)!.some((k) => exterior.get(k)!.some((s) => out.get(k)![s] === "door"));
+  if (circulation.length > 0 && !circulation.some(hasExteriorDoor)) {
+    const g = circulation.find((c) => rooms.get(c)!.some((k) => exterior.get(k)!.length > 0));
+    if (g) exteriorDoor(g);
   }
 
   // 5. Move an exterior door to another exterior side of the same module when
@@ -254,7 +267,25 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
     if (best.side !== at) { cfg[at] = "solid"; cfg[best.side] = "door"; }
   }
 
-  // 6. Windows
+  // 6. 8.05: the terrace is entered from the living room (else the kitchen):
+  //    one door on the side they share, unless that room already has one there.
+  for (const type of ["living", "kitchen"]) {
+    const sides = keys.filter((k) => typeOf(k) === type)
+      .flatMap((k) => SIDES.filter((s) => { const nk = nbKey(k, s); return !!nk && typeOf(nk) === "terrace"; }).map((s) => ({ k, s })));
+    if (sides.length === 0) continue;
+    if (!sides.some(({ k, s }) => out.get(k)![s] === "door")) {
+      const scored = sides.map(({ k, s }) => {
+        const cfg = { ...out.get(k)!, [s]: "door" as WallType };
+        applyWindows(type, cfg, exterior.get(k)!);
+        return { k, s, penalty: fitPenalty(type, cfg) };
+      });
+      const { k, s } = scored.reduce((a, b) => (b.penalty < a.penalty ? b : a));
+      out.get(k)![s] = "door";
+    }
+    break;
+  }
+
+  // 7. Windows
   for (const k of keys) {
     if (isOutdoor(typeOf(k)) || isAnnexType(typeOf(k))) continue;
     applyWindows(typeOf(k), out.get(k)!, exterior.get(k)!);

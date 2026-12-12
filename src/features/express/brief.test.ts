@@ -3,6 +3,7 @@ import { modulesForArea, normalizeBrief, plotModuleCap, type NormalizeContext } 
 import { builtAreaM2 } from "@/features/design/sharedWalls";
 import { briefToWizardInput } from "./briefToWizardInput";
 import { pickProducts } from "./pickProducts";
+import { DRY_ROOMS, PRODUCT_ROLES } from "./productRoles";
 import { squarePlot, COUNTY_CENTROIDS } from "./countyCentroids";
 import { generateDesign } from "@/features/wizard/generator";
 import { PRODUCT_CATALOG } from "@/assets";
@@ -126,15 +127,25 @@ describe("briefToWizardInput", () => {
 
 describe("pickProducts", () => {
   const cat = [
-    { id: "a", price: 10, subcategory: "flooring", styles: ["s"], roomTypes: ["living"] },
-    { id: "b", price: 30, subcategory: "flooring", styles: ["s"], roomTypes: ["living"] },
-    { id: "c", price: 20, subcategory: "flooring", styles: ["s"], roomTypes: ["living"] },
-    { id: "d", price: 5, subcategory: "sofa", styles: ["x"], roomTypes: ["living"] },
+    { id: "fin-01", price: 10, subcategory: "flooring", styles: ["s"], roomTypes: ["living"] },
+    { id: "trd-01", price: 30, subcategory: "flooring", styles: ["s"], roomTypes: ["living"] },
+    { id: "trd-02", price: 20, subcategory: "flooring", styles: ["s"], roomTypes: ["living"] },
+    { id: "fur-01", price: 5, subcategory: "sofa", styles: ["x"], roomTypes: ["living"] },
+    { id: "no-role", price: 5, subcategory: "sofa", styles: ["s"], roomTypes: ["living"] },
   ];
-  it("one per subcategory, by finish level, style-matched", () => {
-    expect(pickProducts(cat, "s", ["living"], "basic")).toEqual([{ productId: "a", quantity: 1 }]);
-    expect(pickProducts(cat, "s", ["living"], "standard")).toEqual([{ productId: "c", quantity: 1 }]);
-    expect(pickProducts(cat, "s", ["living", "living"], "premium")).toEqual([{ productId: "b", quantity: 1 }]);
+  const floor = (productId: string) => [{ productId, quantity: 1, coverRooms: DRY_ROOMS }];
+  it("one per role, by finish level, style-matched", () => {
+    expect(pickProducts(cat, "s", ["living"], "basic")).toEqual(floor("fin-01"));
+    expect(pickProducts(cat, "s", ["living"], "standard")).toEqual(floor("trd-02"));
+    expect(pickProducts(cat, "s", ["living", "living"], "premium")).toEqual(floor("trd-01"));
+  });
+  it("every furniture / floor product of the catalog has a role, or is left out on purpose", () => {
+    const known = new Set(PRODUCT_CATALOG.map((p) => p.id));
+    for (const id of Object.keys(PRODUCT_ROLES)) expect(known.has(id), id).toBe(true);
+    // part of the finish level (walls, insulation, windows, doors, paint, wall tiles) or pure decor
+    const finishLevel = ["fin-02", "fin-03", "fin-04", "fin-05", "fin-06", "fin-07", "fin-10", "fin-11", "trd-03", "trd-05", "fur-04"];
+    const rest = PRODUCT_CATALOG.filter((p) => p.styles?.length && !PRODUCT_ROLES[p.id]).map((p) => p.id);
+    expect(rest.filter((id) => !finishLevel.includes(id))).toEqual([]);
   });
   it("picks real catalog products for a scandinavian house", () => {
     const picked = pickProducts(PRODUCT_CATALOG, "scandinavian", ["living", "kitchen", "bedroom", "bathroom"], "standard");

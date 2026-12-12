@@ -4,7 +4,7 @@
  * Fixes BUG-X03 (MCA-SPEC-EXPRESS-MODE-v1 §8): the selection used to be
  * private to ProductsPage and never reached projects.data.
  *
- * Stored shape is FIXED: `{ productId, quantity }[]` in
+ * Stored shape is FIXED: `{ productId, quantity, coverRooms? }[]` in
  * localStorage["modulca-selected-products:<projectId>"] and projects.data.selectedProducts.
  * Presentation / PDF (Chat 3, BUG-X01) read this exact shape.
  * Per-project keys and the old global keys: see shared/lib/projectScope.
@@ -22,6 +22,11 @@ import {
 export interface SelectedProduct {
   productId: string;
   quantity: number;
+  /**
+   * 8.05, per-m² products only: module types this product covers (Express: tiles
+   * in the wet rooms, wood in the others). Missing = the whole usable floor.
+   */
+  coverRooms?: string[];
 }
 
 export const SELECTED_PRODUCTS_KEY = "modulca-selected-products";
@@ -39,7 +44,10 @@ export function parseSelectedProducts(raw: unknown): SelectedProduct[] {
         Number.isFinite((s as SelectedProduct).quantity) &&
         (s as SelectedProduct).quantity > 0,
     )
-    .map((s) => ({ productId: s.productId, quantity: Math.floor(s.quantity) }))
+    .map((s) => {
+      const rooms = Array.isArray(s.coverRooms) ? s.coverRooms.filter((r) => typeof r === "string") : [];
+      return { productId: s.productId, quantity: Math.floor(s.quantity), ...(rooms.length ? { coverRooms: rooms } : {}) };
+    })
     .filter((s) => s.quantity > 0);
 }
 
