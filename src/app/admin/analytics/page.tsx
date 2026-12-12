@@ -54,12 +54,12 @@ export default function AnalyticsPage() {
 
   return (
     <div style={{ padding: "24px", maxWidth: "1400px", margin: "0 auto", fontFamily: "system-ui, sans-serif", background: "#0a0a0a", color: "#e0e0e0", minHeight: "100vh" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
         <div>
           <h1 style={{ fontSize: "28px", fontWeight: 700, marginBottom: "4px" }}>Render Analytics</h1>
           <p style={{ color: "#888", fontSize: "14px" }}>Per-render cost tracking, engine performance, and cache efficiency.</p>
         </div>
-        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
           <select
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
