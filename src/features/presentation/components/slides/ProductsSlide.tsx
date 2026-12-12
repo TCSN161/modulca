@@ -19,7 +19,6 @@ export default function ProductsSlide(props: ProductsSlideProps) {
 
   const itemBg =
     tmpl.bg === "#FFFFFF" ? "#f8f8f8" : tmpl.bg === "#111111" ? "#1a1a1a" : "#f0ede8";
-  const unit = (u: ProductLine["unit"]) => (u === "m2" ? t("products.unitM2") : t("products.unitPcs"));
 
   return (
     <SlideCard bg={tmpl.bg} text={tmpl.text}>
@@ -44,7 +43,7 @@ export default function ProductsSlide(props: ProductsSlideProps) {
                     {t.data(l.name)}
                   </span>
                   <span className="block text-[10px]" style={{ color: tmpl.text, opacity: 0.4 }}>
-                    {t.num(l.quantity)} {unit(l.unit)} × {t("products.perUnit", { price: t.eurPrice(l.unitPrice), unit: unit(l.unit) })}
+                    {t.sale(l).quantity} × {t.sale(l).price}
                   </span>
                 </div>
                 <span className="text-sm font-bold" style={{ color: tmpl.accent }}>

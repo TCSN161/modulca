@@ -13,7 +13,7 @@ import { dataText, loadDataText, type DataText } from "./dataText";
 const texts = [...new Set([
   ...STYLE_DIRECTIONS.flatMap((s) => [s.label, s.tagline, s.description, ...s.palette.map((x) => x.label), ...s.materials.map((x) => x.label)]),
   ...FLOOR_MATERIALS.map((m) => m.label), ...WALL_MATERIALS.map((m) => m.label),
-  ...PRODUCT_CATALOG.map((p) => p.name),
+  ...PRODUCT_CATALOG.flatMap((p) => [p.name, p.unit]),
 ])];
 
 describe.each(["ro", "nl"] as const)("catalogue texts in %s", (locale) => {
@@ -46,6 +46,12 @@ describe("names from the project", () => {
     expect(t.layout("kitchen", "l-shape")).toBe("Bucătărie în L");
     expect(t.floor("walnut")).toBe("Nuc");
     expect(t.data("Text scris de om")).toBe("Text scris de om");
+  });
+  it("products show the unit they are sold in", async () => {
+    const t = presentationT("ro", await loadDataText("ro"));
+    const plain = (s: { quantity: string; price: string }) => `${s.quantity} × ${s.price}`.replace(/\s/g, " ");
+    expect(plain(t.sale({ productId: "fur-08", unit: "pcs", quantity: 3, unitPrice: 195 }))).toBe("3 × 195 € pe set de 2");
+    expect(plain(t.sale({ productId: "fin-01", unit: "m2", quantity: 63, unitPrice: 42 }))).toBe("63 m² × 42 € / m²");
   });
   it("English keeps the source texts", () => {
     const t = presentationT("en");

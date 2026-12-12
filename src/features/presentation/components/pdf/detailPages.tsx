@@ -91,7 +91,6 @@ export function materialPages(c: PdfCtx): Pages {
 export function productPages(c: PdfCtx): Pages {
   const { props: p, t, s } = c;
   const lines = p.cost.productLines;
-  const unit = (u: "m2" | "pcs") => (u === "m2" ? t("products.unitM2") : t("products.unitPcs"));
   const head = (k: string, w: string, align: "left" | "center" | "right") => (
     <Text style={{ ...s.label, fontWeight: "bold", width: w, textAlign: align }}>{k}</Text>
   );
@@ -102,17 +101,17 @@ export function productPages(c: PdfCtx): Pages {
       {lines.length > 0 ? (
         <>
           <View style={{ ...s.row, borderBottomWidth: 1, marginBottom: 4 }}>
-            {head(t("products.colProduct"), "45%", "left")}
+            {head(t("products.colProduct"), "40%", "left")}
             {head(t("products.colQty"), "17%", "center")}
-            {head(t("products.colUnit"), "18%", "right")}
+            {head(t("products.colUnit"), "23%", "right")}
             {head(t("products.colTotal"), "20%", "right")}
           </View>
           {lines.map((l) => (
             <View key={l.productId} style={s.row}>
-              <Text style={{ ...s.body, width: "45%" }}>{t.data(l.name)}</Text>
-              <Text style={{ ...s.body, width: "17%", textAlign: "center" }}>{`${t.num(l.quantity)} ${unit(l.unit)}`}</Text>
-              <Text style={{ ...s.body, width: "18%", textAlign: "right" }}>
-                {t("products.perUnit", { price: t.eurPrice(l.unitPrice), unit: unit(l.unit) })}
+              <Text style={{ ...s.body, width: "40%" }}>{t.data(l.name)}</Text>
+              <Text style={{ ...s.body, width: "17%", textAlign: "center" }}>{t.sale(l).quantity}</Text>
+              <Text style={{ ...s.body, width: "23%", textAlign: "right" }}>
+                {t.sale(l).price}
               </Text>
               <Text style={{ ...s.body, width: "20%", textAlign: "right" }}>{t.eur(l.total)}</Text>
             </View>

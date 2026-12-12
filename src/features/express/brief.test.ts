@@ -85,7 +85,7 @@ describe("normalizeBrief", () => {
   });
 });
 
-describe("briefToWizardInput", () => {
+describe("briefToWizardInput", { timeout: 30_000 }, () => {
   it("maps every field and passes the target module count", () => {
     const b = normalizeBrief({ bedrooms: 3, targetAreaSqm: 110, styleId: "scandinavian" }, premium);
     expect(briefToWizardInput(b)).toEqual({

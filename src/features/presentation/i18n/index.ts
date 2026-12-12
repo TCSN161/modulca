@@ -10,6 +10,8 @@
 import { createTranslator } from "next-intl";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { AI_ENGINES, type AiEngine } from "@/features/design/components/render/renderConstants";
+import { PRODUCT_CATALOG } from "@/assets";
+import type { ProductLine } from "@/features/design/projectCost";
 import { FLOOR_MATERIALS, WALL_MATERIALS, getPreset, getPresetsForType, presetText } from "@/features/design/layouts";
 import { generateLabel } from "@/features/design/moduleDefaults";
 import { dataText, type DataText } from "./dataText";
@@ -56,6 +58,11 @@ export interface PresentationT {
   /** 8.05: floor / wall material id → name */
   floor: (id: string) => string;
   wall: (id: string) => string;
+  /**
+   * 8.05: quantity and unit price of a product line as sold: "63 m²" and
+   * "42 € / m²", "3 buc." and "650 € / buc.", but "3" and "195 € pe set de 2".
+   */
+  sale: (l: Pick<ProductLine, "productId" | "unit" | "quantity" | "unitPrice">) => { quantity: string; price: string };
   /** Engine id → human label */
   engine: (id: string) => string;
 }
@@ -107,6 +114,14 @@ export function presentationT(localeInput: string | null | undefined, data: Data
   };
   t.floor = (id) => t.data(FLOOR_MATERIALS.find((f) => f.id === id)?.label ?? id);
   t.wall = (id) => t.data(WALL_MATERIALS.find((w) => w.id === id)?.label ?? id);
+  t.sale = (l) => {
+    const sold = PRODUCT_CATALOG.find((p) => p.id === l.productId)?.unit;
+    if (l.unit === "pcs" && sold && sold !== "per unit") {
+      return { quantity: t.num(l.quantity), price: `${t.eurPrice(l.unitPrice)} ${t.data(sold)}` };
+    }
+    const unit = t(l.unit === "m2" ? "products.unitM2" : "products.unitPcs");
+    return { quantity: `${t.num(l.quantity)} ${unit}`, price: t("products.perUnit", { price: t.eurPrice(l.unitPrice), unit }) };
+  };
   t.engine = (id) => AI_ENGINES[id.replace(/-img2img$/, "") as AiEngine]?.label ?? id;
   return t;
 }
