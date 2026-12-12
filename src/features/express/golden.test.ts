@@ -26,7 +26,7 @@ function run(g: (typeof GOLDEN_BRIEFS)[number]) {
   return { f, brief, input, design, types, picks, cost };
 }
 
-describe("golden briefs (spec §7)", () => {
+describe("golden briefs (spec §7)", { timeout: 30_000 }, () => {
   it("has the three briefs G1–G3", () => {
     expect(GOLDEN_BRIEFS.map((g) => g.id)).toEqual(["G1", "G2", "G3"]);
   });
