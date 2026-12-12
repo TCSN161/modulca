@@ -91,11 +91,7 @@ export async function allowRequest(req: Request): Promise<boolean> {
 
 /* ── email ── */
 
-/** Local checks without Resend: LEADS_DRY_RUN=1, ignored in production. */
-const dryRun = () => process.env.NODE_ENV !== "production" && process.env.LEADS_DRY_RUN === "1";
-
 async function deliver(mail: { to: string; subject: string; html: string; replyTo?: string }): Promise<boolean> {
-  if (dryRun()) return true;
   if (!(await dailyAllow("lead:emails", EMAILS_PER_DAY))) {
     report(new Error("lead emails: daily cap reached"), "email-cap");
     return false;

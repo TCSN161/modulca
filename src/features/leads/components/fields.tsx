@@ -3,7 +3,7 @@
 /** 6.05 — small parts shared by the lead forms. */
 import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import Link from "next/link";
-import { COMPANY } from "@/shared/config/company";
+import { CONTACT_EMAIL } from "@/features/showcase/uses"; // not COMPANY: it would put the phone and bank data in the browser bundle
 import type { Locale } from "@/i18n/config";
 import type { SendOutcome } from "../client";
 import { LEADS_UI as T } from "../i18n";
@@ -70,7 +70,7 @@ export function NewsConsent({ checked, onChange, lang, required }: { checked: bo
 }
 
 export const MailLink = () => (
-  <a href={`mailto:${COMPANY.contact.email}`} className="font-semibold underline">{COMPANY.contact.email}</a>
+  <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">{CONTACT_EMAIL}</a>
 );
 
 export function SendError({ outcome, lang }: { outcome: SendOutcome | null; lang: Locale }) {

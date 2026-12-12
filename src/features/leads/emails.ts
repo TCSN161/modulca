@@ -101,8 +101,8 @@ export function confirmSubscriptionEmail(locale: Locale, confirmToken: string, u
   return {
     subject: t.subject,
     html: layout(locale, `<p>${t.text}</p>
-<p><a href="${APP_URL}/newsletter/confirm?token=${encodeURIComponent(confirmToken)}" style="display:inline-block;background:${TEAL};color:#fff;font-weight:600;padding:12px 24px;border-radius:8px;text-decoration:none;">${t.cta}</a></p>
+<p><a href="${APP_URL}/newsletter/confirm#${encodeURIComponent(confirmToken)}" style="display:inline-block;background:${TEAL};color:#fff;font-weight:600;padding:12px 24px;border-radius:8px;text-decoration:none;">${t.cta}</a></p>
 <p style="font-size:12px;color:#6b7280;">${t.ignore}</p>
-<p style="font-size:12px;"><a href="${APP_URL}/newsletter/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}" style="color:#6b7280;">${t.unsub}</a></p>`),
+<p style="font-size:12px;"><a href="${APP_URL}/newsletter/unsubscribe#${encodeURIComponent(unsubscribeToken)}" style="color:#6b7280;">${t.unsub}</a></p>`),
   };
 }

@@ -2114,8 +2114,8 @@
     },
     "contact": {
       "title": "Spune-ne ce vrei în grădină",
-      "text": "Scrie-ne utilizarea, localitatea și mărimea dorită. Poți atașa și o poză cu locul.",
-      "email": "Scrie-ne pe e-mail",
+      "text": "Scrie-ne utilizarea, localitatea și mărimea dorită. O poză cu locul ne ajută: o poți trimite pe e-mail.",
+      "email": "Scrie-ne",
       "subjectGeneral": "Întrebare despre un modul de grădină",
       "subjectUse": "Întrebare: {name}"
     },

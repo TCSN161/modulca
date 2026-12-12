@@ -1623,8 +1623,8 @@
     },
     "contact": {
       "title": "Tell us what you want in your garden",
-      "text": "Send us the use, the town and the size you have in mind. A photo of the spot helps.",
-      "email": "Email us",
+      "text": "Send us the use, the town and the size you have in mind. A photo of the spot helps: you can send it by email.",
+      "email": "Write to us",
       "subjectGeneral": "Question about a garden module",
       "subjectUse": "Question: {name}"
     },

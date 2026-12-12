@@ -50,7 +50,7 @@ create table if not exists public.newsletter_subscribers (
 );
 
 comment on table public.newsletter_subscribers is
-  'Email list with double opt-in (6.05). Write only to status = confirmed; every email must link /newsletter/unsubscribe?token=<unsubscribe_token>.';
+  'Email list with double opt-in (6.05). Write only to status = confirmed; every email must link /newsletter/unsubscribe#<unsubscribe_token>.';
 
 create index if not exists newsletter_pending_idx
   on public.newsletter_subscribers(consent_at) where status = 'pending';
