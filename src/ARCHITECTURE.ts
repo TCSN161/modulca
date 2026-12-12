@@ -57,6 +57,7 @@ export const SHARED = {
   types:      "shared/types/index.ts — MODULE_TYPES, FINISH_LEVELS, BUILDING_PRESETS, SHARED_WALL_DISCOUNT, DESIGN_FEE_PERCENTAGE",
   layouts:    "features/design/layouts.ts — getPresetsForType(), FLOOR_MATERIALS, WALL_MATERIALS, getPreset()",
   placement:  "features/design/placement/ — where rooms go in a house: principles.ts (data + weights, R14 PLC-xx), planHouse() (search, used by wizard + Express), brokenPrinciples() (checks, also on the templates)",
+  presentationPlans: "features/presentation/plan/ — floor plan + site sketch as plain shapes (floorPlan.ts, sitePlan.ts), drawn by PlanSvg (slides) and pdf/PlanPdf (PDF)",
   styles:     "features/design/styles.ts — getStyleDirection(), FURNITURE_COLORS",
   module3d:   "features/design/components/shared/module3d.tsx — StaticFurniturePiece, ModuleBox, getPresetOverrides()",
   stepNav:    "features/design/components/shared/StepNav.tsx — step navigation bar",

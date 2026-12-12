@@ -40,7 +40,16 @@ function centroid(pts: [number, number][]): [number, number] {
   return [x / (6 * a), y / (6 * a)];
 }
 
-/** No plot → a square around the house four times its area is NOT invented: only the house is drawn. */
+/** y of the plot's upper edge at a given x (slanted edges: the label must clear them). */
+function topEdgeAt(pts: [number, number][], x: number): number {
+  const ys = pts.flatMap(([ax, ay], i) => {
+    const [bx, by] = pts[(i + 1) % pts.length];
+    return ax !== bx && x >= Math.min(ax, bx) && x <= Math.max(ax, bx) ? [ay + ((x - ax) / (bx - ax)) * (by - ay)] : [];
+  });
+  return ys.length ? Math.min(...ys) : Math.min(...pts.map((p) => p[1]));
+}
+
+/** Without a plot only the house is drawn: no plot is invented. */
 export function sitePlanDrawing(modules: ModuleConfig[], polygon: LatLng[], rotationDeg: number, t: SiteText): Drawing {
   const shapes: Shape[] = [];
   const plot = polygon.length >= 3 ? plotMetres(polygon) : [];
@@ -75,7 +84,7 @@ export function sitePlanDrawing(modules: ModuleConfig[], polygon: LatLng[], rota
       if (deg > 90 || deg <= -90) deg += 180;
       shapes.push({ k: "text", x: (p[0] + q[0]) / 2 + nx * 3.2 * u, y: (p[1] + q[1]) / 2 + ny * 3.2 * u + 1.1 * u, text: t.metres(len), size: 3.2 * u, color: "#2F6B33", anchor: "middle", rotate: Math.abs(deg) < 0.5 ? undefined : deg });
     });
-    shapes.push({ k: "text", x: cx, y: y0 + 6 * u, text: t.plot, size: 3.4 * u, bold: true, color: "#2F6B33", anchor: "middle" });
+    shapes.push({ k: "text", x: cx, y: topEdgeAt(plot, cx) + 6 * u, text: t.plot, size: 3.4 * u, bold: true, color: "#2F6B33", anchor: "middle" });
   }
   for (const b of boxes) if (b.outdoor) shapes.push({ k: "poly", pts: b.pts, fill: "#FFFFFF", stroke: INK, width: 0.25 * u, dash: `${u} ${0.7 * u}` });
   for (const b of boxes) if (!b.outdoor) shapes.push({ k: "poly", pts: b.pts, fill: "#C8956C", stroke: "#C8956C", width: 0.2 * u });
