@@ -41,7 +41,7 @@ export default function ProductsSlide(props: ProductsSlideProps) {
               >
                 <div>
                   <span className="text-sm font-medium" style={{ color: tmpl.text }}>
-                    {l.name}
+                    {t.data(l.name)}
                   </span>
                   <span className="block text-[10px]" style={{ color: tmpl.text, opacity: 0.4 }}>
                     {t.num(l.quantity)} {unit(l.unit)} × {t("products.perUnit", { price: t.eurPrice(l.unitPrice), unit: unit(l.unit) })}

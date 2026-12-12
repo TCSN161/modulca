@@ -2,6 +2,7 @@
 import { Image, Text, View } from "@react-pdf/renderer";
 import { chunk, pageLabel, curateRenders, truncateWords, RENDERS_PER_PAGE } from "../../hooks/pdfPlan";
 import { renderEngineCaption, renderModeLabel, defaultNextSteps } from "../../i18n";
+import { countOpenings } from "../../hooks/openings";
 import { SlidePage } from "./SlidePage";
 import type { PdfCtx } from "./types";
 
@@ -44,7 +45,7 @@ export function renderPages(c: PdfCtx): Pages {
               <View key={i} style={{ width: "48%", marginBottom: 8 }}>
                 <Image src={render.imageUrl} style={{ width: "100%", height: 160, objectFit: "cover", borderRadius: 4 }} />
                 <Text style={{ fontSize: 8, fontWeight: "bold", color: theme.text, marginTop: 4 }}>
-                  {truncateWords(render.label, CAPTION_LABEL_MAX)}
+                  {truncateWords(t.room(render), CAPTION_LABEL_MAX)}
                 </Text>
                 {render.description ? (
                   <Text style={{ fontSize: 7, color: theme.text, opacity: 0.6, marginTop: 2, lineHeight: 1.4 }}>
@@ -77,9 +78,9 @@ export function materialPages(c: PdfCtx): Pages {
       <Text style={{ ...s.body, fontWeight: "bold", marginTop: 16, marginBottom: 8 }}>{t("materials.moduleFinishes")}</Text>
       {rows.map((m, i) => (
         <View key={i} style={s.row}>
-          <Text style={{ ...s.body, width: "30%" }}>{m.label}</Text>
-          <Text style={{ ...s.body, width: "35%" }}>{t("materials.floor")}: {m.floorFinish}</Text>
-          <Text style={{ ...s.body, width: "35%" }}>{t("materials.wall")}: {m.wallColor}</Text>
+          <Text style={{ ...s.body, width: "30%" }}>{t.room(m)}</Text>
+          <Text style={{ ...s.body, width: "35%" }}>{t("materials.floor")}: {t.floor(m.floorFinish)}</Text>
+          <Text style={{ ...s.body, width: "35%" }}>{t("materials.wall")}: {t.wall(m.wallColor)}</Text>
         </View>
       ))}
     </SlidePage>
@@ -108,7 +109,7 @@ export function productPages(c: PdfCtx): Pages {
           </View>
           {lines.map((l) => (
             <View key={l.productId} style={s.row}>
-              <Text style={{ ...s.body, width: "45%" }}>{l.name}</Text>
+              <Text style={{ ...s.body, width: "45%" }}>{t.data(l.name)}</Text>
               <Text style={{ ...s.body, width: "17%", textAlign: "center" }}>{`${t.num(l.quantity)} ${unit(l.unit)}`}</Text>
               <Text style={{ ...s.body, width: "18%", textAlign: "right" }}>
                 {t("products.perUnit", { price: t.eurPrice(l.unitPrice), unit: unit(l.unit) })}
@@ -145,7 +146,10 @@ export function costPages(c: PdfCtx): Pages {
       <View style={{ marginTop: 12 }}>
         {row(t("cost.modules", { count: k.totalModules, finish: c.finishName }), t.eur(k.moduleCost))}
         {k.sharedWallDiscount > 0 && row(t("cost.sharedWall", { count: k.sharedWalls }), `-${t.eur(k.sharedWallDiscount)}`, true)}
-        {k.wallUpgradeCost !== 0 && row(t("cost.wallUpgrades"), signed(k.wallUpgradeCost))}
+        {k.wallUpgradeCost !== 0 && row(t("cost.wallUpgrades", countOpenings(p.modules)), signed(k.wallUpgradeCost))}
+        {k.wallUpgradeCost !== 0 && (
+          <Text style={{ fontSize: 8, color: theme.text, opacity: 0.6, marginTop: 2, marginBottom: 4 }}>{t("cost.wallUpgradesNote")}</Text>
+        )}
         {k.thicknessUpgradeCost !== 0 && row(t("cost.thicknessUpgrades"), signed(k.thicknessUpgradeCost))}
         {row(t("cost.designFee"), t.eur(k.designFee))}
         {k.productCost > 0 && row(t("cost.designSubtotal"), t.eur(k.totalEstimate))}

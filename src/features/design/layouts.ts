@@ -17,6 +17,7 @@ import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
+import { PRESET_NAMES } from "./presetNames";
 import type { DoorSpec } from "./door";
 
 export type Facing = "south" | "north" | "east" | "west";
@@ -74,10 +75,11 @@ export interface LayoutPreset {
 
 export interface PresetText { ro: string; en: string; nl: string }
 
-/** Picker text in the UI language (5.16); older presets are English only. */
-export function presetText(p: LayoutPreset, lang: string): { name: string; about: string; note?: string } {
+/** Picker text in the UI language (5.16); names of the older presets come from presetNames.ts when the room type is given (8.05). */
+export function presetText(p: LayoutPreset, lang: string, moduleType?: string): { name: string; about: string; note?: string } {
   const l = lang === "ro" || lang === "nl" ? lang : "en";
-  return { name: p.name?.[l] ?? p.label, about: p.about?.[l] ?? p.description, note: p.note?.[l] };
+  const older = moduleType && l !== "en" ? PRESET_NAMES[`${moduleType}/${p.id}`]?.[l] : undefined;
+  return { name: p.name?.[l] ?? older ?? p.label, about: p.about?.[l] ?? p.description, note: p.note?.[l] };
 }
 
 export interface RoomLayouts {
