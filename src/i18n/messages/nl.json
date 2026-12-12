@@ -2117,8 +2117,8 @@
     },
     "contact": {
       "title": "Vertel ons wat je in je tuin wilt",
-      "text": "Stuur ons het gebruik, de plaats en de gewenste maat. Een foto van de plek helpt.",
-      "email": "Mail ons",
+      "text": "Stuur ons het gebruik, de plaats en de gewenste maat. Een foto van de plek helpt: die kun je per e-mail sturen.",
+      "email": "Schrijf ons",
       "subjectGeneral": "Vraag over een tuinmodule",
       "subjectUse": "Vraag: {name}"
     },
