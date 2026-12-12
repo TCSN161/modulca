@@ -57,7 +57,26 @@ export function p2Prices(env: Env = process.env): Record<AnnexGroup, { full: num
   return override ?? P2_PRICES_EUR;
 }
 
-/** Launch price while fewer than this many P2 orders are paid. */
+/**
+ * 5.35 — P3 (annex by notification) prices, approved by Costin on 12 Dec 2026.
+ * Same groups and launch rule as P2 (first LAUNCH_BUYERS paid P3 orders).
+ * The architect's signature is NOT in this price (billed by the partner, 4.08 §9 Q4).
+ */
+export const P3_PRICES_EUR: Record<AnnexGroup, { full: number; launch: number }> = {
+  A: { full: 490, launch: 345 },
+  B: { full: 590, launch: 415 },
+  C: { full: 690, launch: 485 },
+};
+
+/** P3 prices in force: a valid P3_PRICES_EUR_OVERRIDE (same format and rules as P2), else the approved code prices. */
+export function p3Prices(env: Env = process.env): Record<AnnexGroup, { full: number; launch: number }> {
+  const raw = env.P3_PRICES_EUR_OVERRIDE;
+  const override = parseP2PriceOverride(raw);
+  if (raw && !override) console.warn("[packages] P3_PRICES_EUR_OVERRIDE is invalid, using the approved prices");
+  return override ?? P3_PRICES_EUR;
+}
+
+/** Launch price while fewer than this many orders are paid, counted per level (P2, P3) and per Stripe mode. */
 export const LAUNCH_BUYERS = 20;
 
 /** Premium subscribers' discount (0.30 = −30 %). */
@@ -65,11 +84,22 @@ export const PREMIUM_DISCOUNT = 0.3;
 
 export const CURRENCY = "eur";
 
+/** Stripe's minimum charge in EUR, cents. An upgrade remainder below it is free (Costin, 12 Dec 2026). */
+export const STRIPE_MIN_CENTS = 50;
+
 const on = (v: string | undefined) => v === "1" || v === "true";
 
 /** Package sales are OFF unless PACKAGE_SALES_ENABLED=1 (server env). UI hidden when off. */
 export function isPackageSalesEnabled(env: Env = process.env): boolean {
   return on(env.PACKAGE_SALES_ENABLED);
+}
+
+/**
+ * 5.35 — P3 sales: OFF unless package sales are on AND PACKAGE_SALES_P3_ENABLED=1.
+ * Off → the API and the page behave exactly as before (P3 shows "În curând").
+ */
+export function isP3SalesEnabled(env: Env = process.env): boolean {
+  return isPackageSalesEnabled(env) && on(env.PACKAGE_SALES_P3_ENABLED);
 }
 
 /**

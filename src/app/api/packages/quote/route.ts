@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
  * POST /api/packages/quote (5.24)
  * Body: { projectId, modules?, dossier?, projectName? } (modules / dossier used only in demo mode).
  * Returns the P2 price (server-side), eligibility and whether this project is paid.
+ * 5.35: with PACKAGE_SALES_P3_ENABLED=1 a project that needs P3 gets the P3 quote (quote.level = "P3").
  * 404 { enabled: false } while PACKAGE_SALES_ENABLED is off (the UI then shows nothing).
  */
 export async function POST(req: NextRequest) {

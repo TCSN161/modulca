@@ -1,6 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
-import { getSalesStripe, loadSaleContext, salesGate } from "@/features/permit-package/sales/server";
+import { getSalesStripe, loadSaleContext, saleLevel, salesGate } from "@/features/permit-package/sales/server";
 import { decideOrderPaid, markOrderPaid } from "@/features/permit-package/sales/orders";
 import { invoicePaidOrder } from "@/features/invoicing/hooks";
 
@@ -31,13 +31,15 @@ export async function POST(req: NextRequest) {
     const md = session.metadata ?? {};
     const sameProject = md.projectId === ctx.projectId;
     const sameUser = ctx.mode === "demo" ? !md.userId : md.userId === ctx.user?.id;
+    // 5.35: a P2 session never unlocks P3 (and back): the session must pay the level this project buys.
+    const sameLevel = (md.level ?? "P2") === (await saleLevel(ctx));
     const d = decideOrderPaid(session);
-    if (!sameProject || !sameUser || !d.ok) return NextResponse.json({ paid: false });
+    if (!sameProject || !sameUser || !sameLevel || !d.ok) return NextResponse.json({ paid: false });
 
     if (ctx.mode === "demo") return NextResponse.json({ paid: true });
     const r = await markOrderPaid(ctx.sb, session);
     if (r === "mismatch") {
-      Sentry.captureMessage("P2 order paid in Stripe but not matched", {
+      Sentry.captureMessage("Package order paid in Stripe but not matched", {
         level: "warning",
         tags: { source: "packages-confirm" },
         extra: { sessionId, orderId: d.orderId },
