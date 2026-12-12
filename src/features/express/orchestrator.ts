@@ -95,6 +95,10 @@ export async function runExpress(
   const design = deps.applyDesign(briefToWizardInput(brief));
   if (!design || design.modules.length === 0) return fail("design");
 
+  if (brief.terrace && design.rooms.terrace === 0) { // 8.05: never drop a wish in silence
+    commit({ brief: { ...brief, warnings: [...brief.warnings, "terrace-dropped"] } });
+  }
+
   // land (step 2)
   commit({ stage: "land", modules: design.modules.length, builtAreaSqm: builtAreaM2(design.modules) });
   const center = COUNTY_CENTROIDS[brief.county].center;

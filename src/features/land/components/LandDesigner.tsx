@@ -13,7 +13,7 @@ import AddressSearch from "./AddressSearch";
 import StepNav from "@/features/design/components/shared/StepNav";
 import MobileStepFooter from "@/features/design/components/shared/MobileStepFooter";
 import { useLandStore } from "../store";
-import type { GridCell } from "../store";
+import { QUICK_PRESETS, type QuickPreset } from "../quickPresets";
 import { MODULE_TYPES } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
@@ -21,95 +21,6 @@ import { AuthNav } from "@/features/auth/components/AuthNav";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useQuizStore } from "@/features/quiz/store";
 import { builtAreaM2 } from "@/features/design/sharedWalls";
-
-/* ------------------------------------------------------------------ */
-/*  Predefined building layouts                                        */
-/* ------------------------------------------------------------------ */
-
-// Names and descriptions: messages `quickPresets.<id>`
-interface PresetLayout {
-  id: string;
-  icon: string;
-  modules: number;
-  area: string;
-  cells: GridCell[];
-}
-
-const PRESET_LAYOUTS: PresetLayout[] = [
-  {
-    id: "studio",
-    icon: "🏠",
-    modules: 2,
-    area: "18m²",
-    cells: [
-      { row: 0, col: 0, moduleType: "living" },
-      { row: 0, col: 1, moduleType: "bathroom" },
-    ],
-  },
-  {
-    id: "small-house",
-    icon: "🏡",
-    modules: 4,
-    area: "36m²",
-    cells: [
-      { row: 0, col: 0, moduleType: "bedroom" },
-      { row: 0, col: 1, moduleType: "bathroom" },
-      { row: 1, col: 0, moduleType: "living" },
-      { row: 1, col: 1, moduleType: "kitchen" },
-    ],
-  },
-  {
-    id: "family-home",
-    icon: "🏘️",
-    modules: 6,
-    area: "54m²",
-    cells: [
-      { row: 0, col: 0, moduleType: "bedroom" },
-      { row: 0, col: 1, moduleType: "bedroom" },
-      { row: 0, col: 2, moduleType: "bathroom" },
-      { row: 1, col: 0, moduleType: "living" },
-      { row: 1, col: 1, moduleType: "kitchen" },
-      { row: 1, col: 2, moduleType: "storage" },
-    ],
-  },
-  {
-    id: "large-home",
-    icon: "🏛️",
-    modules: 9,
-    area: "81m²",
-    cells: [
-      { row: 0, col: 0, moduleType: "bedroom" },
-      { row: 0, col: 1, moduleType: "bedroom" },
-      { row: 0, col: 2, moduleType: "bedroom" },
-      { row: 1, col: 0, moduleType: "bathroom" },
-      { row: 1, col: 1, moduleType: "living" },
-      { row: 1, col: 2, moduleType: "bathroom" },
-      { row: 2, col: 0, moduleType: "office" },
-      { row: 2, col: 1, moduleType: "kitchen" },
-      { row: 2, col: 2, moduleType: "storage" },
-    ],
-  },
-  {
-    id: "villa",
-    icon: "🏰",
-    modules: 12,
-    area: "108m²",
-    cells: [
-      { row: 0, col: 0, moduleType: "bedroom" },
-      { row: 0, col: 1, moduleType: "bedroom" },
-      { row: 0, col: 2, moduleType: "bathroom" },
-      { row: 0, col: 3, moduleType: "storage" },
-      { row: 1, col: 0, moduleType: "bedroom" },
-      { row: 1, col: 1, moduleType: "living" },
-      { row: 1, col: 2, moduleType: "living" },
-      { row: 1, col: 3, moduleType: "office" },
-      { row: 2, col: 0, moduleType: "bedroom" },
-      { row: 2, col: 1, moduleType: "kitchen" },
-      { row: 2, col: 2, moduleType: "kitchen" },
-      { row: 2, col: 3, moduleType: "bathroom" },
-    ],
-  },
-];
 
 function MapLoading() {
   const t = useTranslations("land");
@@ -140,9 +51,9 @@ export default function LandDesigner() {
 
   // Find best matching preset for quiz profile
   const quizRecommendedPreset = quizProfile
-    ? PRESET_LAYOUTS.reduce((best, p) =>
+    ? QUICK_PRESETS.reduce((best, p) =>
         Math.abs(p.modules - quizProfile.totalModules) < Math.abs(best.modules - quizProfile.totalModules) ? p : best
-      , PRESET_LAYOUTS[0])
+      , QUICK_PRESETS[0])
     : null;
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -188,7 +99,7 @@ export default function LandDesigner() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Apply a preset layout — sets grid cells and skips to modules phase */
-  const applyPreset = (preset: PresetLayout) => {
+  const applyPreset = (preset: QuickPreset) => {
     setGridCells(preset.cells);
     setPhase("modules");
     setShowPresets(false);
@@ -295,7 +206,7 @@ export default function LandDesigner() {
                 {t("quickStartText")}
               </p>
               <div className="space-y-2">
-                {PRESET_LAYOUTS.map((preset) => {
+                {QUICK_PRESETS.map((preset) => {
                   const exceedsLimit = maxModules !== -1 && preset.modules > maxModules;
                   return (
                     <button

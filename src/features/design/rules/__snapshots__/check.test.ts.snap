@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`56 presets (26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`58 presets (26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "artist-studio/drawing": [],
   "artist-studio/easel": [],
@@ -75,11 +75,13 @@ exports[`56 presets (26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/
   "kitchen/u-shape": [],
   "living/dining": [],
   "living/dining-nook": [],
+  "living/dining-open": [],
   "living/dining-six": [],
   "living/lounge": [
     "GEN-07 block [tv] top 155 cm within 40 cm of the window on side 3",
     "GEN-13 block [tv] backed onto a window on side 3, not a solid wall",
   ],
+  "living/lounge-open": [],
   "living/media": [
     "GEN-07 block [screen] top 180 cm within 40 cm of the window on side 3",
     "GEN-13 block [screen] backed onto a window on side 3, not a solid wall",

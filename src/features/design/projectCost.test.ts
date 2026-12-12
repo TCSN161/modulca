@@ -6,6 +6,7 @@ import {
   computeProjectCost,
   computeProjectCostFromData,
 } from "./projectCost";
+import { PRODUCT_CATALOG } from "@/assets";
 
 const designInitial = useDesignStore.getState();
 
@@ -44,6 +45,20 @@ describe("projectCost (BUG-ST12 + ST31)", () => {
     );
     expect(lines[0]).toMatchObject({ unit: "m2", quantity: 14, total: 168 });
     expect(lines[1]).toMatchObject({ unit: "pcs", quantity: 3, total: 54 });
+  });
+
+  it("8.05: a floor with coverRooms covers only those rooms", () => {
+    const types = ["living", "bedroom", "bathroom", "terrace"];
+    const [wood, tiles] = productLines(
+      [
+        { productId: "fin-03", quantity: 1, coverRooms: ["living", "bedroom"] },
+        { productId: "fin-03", quantity: 1, coverRooms: ["bathroom"] },
+      ],
+      28,
+      PRODUCT_CATALOG,
+      types,
+    );
+    expect([wood.quantity, tiles.quantity]).toEqual([14, 7]);
   });
 
   it("grand total = design estimate + products", () => {

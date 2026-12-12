@@ -36,7 +36,8 @@ export type ExpressWarning =
   | "modules-clamped-plot"
   | "renders-clamped-tier"
   | "county-unknown"
-  | "bedrooms-clamped";
+  | "bedrooms-clamped"
+  | "terrace-dropped";
 
 /** Normalised brief: every field resolved. */
 export interface ExpressBrief {

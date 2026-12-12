@@ -987,7 +987,7 @@
     },
     "house-lshape": {
       "label": "L-vormige villa",
-      "description": "Open L-indeling met kantoor en terras"
+      "description": "3 slaapkamers, badkamer — open L-indeling met terras"
     },
     "studio-mini": {
       "label": "Ministudio",
@@ -1033,7 +1033,7 @@
     },
     "villa": {
       "label": "Villa",
-      "description": "4 slaapkamers, kantoor, 2 badkamers, woonkamer, eetkamer, keuken, berging"
+      "description": "4 slaapkamers, kantoor, 2 badkamers, woonkamer, eetkamer, keuken"
     }
   },
   "choose": {

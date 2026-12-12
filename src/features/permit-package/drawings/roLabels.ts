@@ -34,7 +34,7 @@ export const FURNITURE_RO: Record<string, string> = {
   "Sauna Heater": "Sobă saună", "Sauna Partition": "Perete saună", "Shared Shelf": "Raft comun",
   "Shoe Bench": "Bancă încălțăminte", "Shoe Cabinet": "Pantofar", "Shower": "Duș",
   "Side Counter": "Blat lateral", "Side Table": "Măsuță laterală", "Sideboard": "Bufet",
-  "Single Bed": "Pat simplu", "Sink Cabinet": "Lavoar cu dulap", "Steel Shelving": "Rafturi metalice",
+  "Single Bed": "Pat simplu", "Sofa": "Canapea", "Sink Cabinet": "Lavoar cu dulap", "Steel Shelving": "Rafturi metalice",
   "Storage Bench": "Bancă depozitare", "Storage Cabinet": "Dulap depozitare", "Stove": "Aragaz",
   "Sun Lounger": "Șezlong", "TV Unit": "Comodă TV", "Toilet": "WC", "Tool Cabinet": "Dulap scule",
   "Tool Wall": "Panou scule", "Under-counter Fridge": "Frigider sub blat", "Utility Sink": "Chiuvetă utilitară",

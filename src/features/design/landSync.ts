@@ -18,7 +18,7 @@ import {
   houseWallConfigs,
   defaultThicknessForWallType,
 } from "./moduleDefaults";
-import { bestLayout, fitRoomLayouts } from "./defaultLayout";
+import { bestLayout, fitRoomLayouts, furnishDayZones } from "./defaultLayout";
 import type { ModuleConfig, WallConfigs, WallSide } from "./store";
 
 export type LandBaseline = Record<string, string>;
@@ -87,16 +87,30 @@ function freeLabel(type: string, used: Set<string>): string {
   return label;
 }
 
+/** Last house built, without materials: the wizard builds it for the preview, then again when applied. */
+let lastBuilt: { key: string; modules: ModuleConfig[] } | null = null;
+
 /** A whole new design from the land grid */
 export function buildModules(cells: GridCell[], materials: ModuleMaterials): ModuleConfig[] {
   const placed = cells.filter((c) => c.moduleType !== null);
-  const house = houseWallConfigs(new Map(placed.map((c) => [keyOf(c), c.moduleType!])));
-  const used = new Set<string>();
-  const modules = placed.map((c) =>
-    newModule(c.row, c.col, c.moduleType!, freeLabel(c.moduleType!, used), house, materials),
-  );
-  // A2: a room of 2+ modules is furnished as one room
-  return fitRoomLayouts(modules, () => true);
+  const key = placed.map((c) => `${keyOf(c)}:${c.moduleType}`).join("|");
+  if (lastBuilt?.key !== key) {
+    const house = houseWallConfigs(new Map(placed.map((c) => [keyOf(c), c.moduleType!])));
+    const used = new Set<string>();
+    const modules = placed.map((c) =>
+      newModule(c.row, c.col, c.moduleType!, freeLabel(c.moduleType!, used), house, materials),
+    );
+    // A2: a room of 2+ modules is furnished as one room (8.05: the day zone gets one sofa corner + one table)
+    lastBuilt = { key, modules: fitRoomLayouts(furnishDayZones(modules), (m) => m.moduleType !== "living") };
+  }
+  return lastBuilt.modules.map((m) => ({
+    ...m,
+    floorFinish: materials.floor,
+    wallColor: materials.wall,
+    furnitureOverrides: {},
+    wallConfigs: { ...m.wallConfigs },
+    ...(m.wallThicknessConfigs ? { wallThicknessConfigs: { ...m.wallThicknessConfigs } } : {}),
+  }));
 }
 
 /** Adjust a kept module's walls for neighbours that appeared or disappeared */

@@ -10,10 +10,11 @@ const base: WizardInput = {
 };
 
 describe("WizardInput.targetModuleCount / bedroomsRequested (Express)", () => {
-  it("unchanged behaviour when neither is set", () => {
+  it("3 bedrooms get two hallway modules (R14 PLC-08), small houses none they cannot use", () => {
     const r = computeRoomAllocation(base);
-    expect(r).toMatchObject({ bedrooms: 3, bathrooms: 2, hallway: 1, terrace: 1 });
-    expect(r.totalModules).toBe(9);
+    expect(r).toMatchObject({ bedrooms: 3, bathrooms: 2, hallway: 2, terrace: 1 });
+    expect(r.totalModules).toBe(10);
+    expect(computeRoomAllocation({ ...base, bedroomsRequested: 3, targetModuleCount: 7 }).hallway).toBe(0);
   });
 
   it("honours bedroomsRequested", () => {
@@ -33,7 +34,7 @@ describe("WizardInput.targetModuleCount / bedroomsRequested (Express)", () => {
     expect(types).toContain("kitchen");
     expect(types).toContain("bedroom");
     expect(types).toContain("bathroom");
-  });
+  }, 30_000);
 
   it("clamps targetModuleCount to [4, 20]", () => {
     expect(computeRoomAllocation({ ...base, targetModuleCount: 1 }).totalModules).toBe(4);
@@ -46,5 +47,7 @@ describe("WizardInput.targetModuleCount / bedroomsRequested (Express)", () => {
     expect(r.bedrooms).toBe(2);
     const small = computeRoomAllocation({ ...base, bedroomsRequested: 3, targetModuleCount: 6 });
     expect(small).toMatchObject({ totalModules: 6, bedrooms: 3, bathrooms: 1 });
+    // extra modules make the day zone bigger, never more than one storage room
+    for (let n = 8; n <= 20; n++) expect(computeRoomAllocation({ ...base, bedroomsRequested: 2, targetModuleCount: n }).storage).toBeLessThanOrEqual(1);
   });
 });

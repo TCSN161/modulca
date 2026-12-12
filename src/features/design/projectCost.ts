@@ -8,11 +8,11 @@
  * Now every screen calls computeProjectCost():
  *   design cost  = computeDesignStats(modules, finishLevel)   (same as getStats)
  *   product cost = Σ lines, where a per-m² product covers the usable floor area
- *                  (stored quantity = number of coverages, normally 1)
+ *                  (stored quantity = number of coverages, normally 1), or only
+ *                  the modules of its `coverRooms` (8.05, Express floors)
  *   grandTotal   = design totalEstimate + product cost
  *
- * The stored selection shape `{ productId, quantity }` is unchanged
- * (presentation / PDF read it); the unit is derived from the catalog.
+ * The unit is derived from the catalog, not stored.
  */
 
 import { PRODUCT_CATALOG } from "@/assets";
@@ -50,6 +50,8 @@ export function productLines(
   selected: SelectedProduct[],
   usableArea: number,
   catalog: CatalogProduct[] = PRODUCT_CATALOG,
+  /** One entry per module; needed for products with `coverRooms` */
+  moduleTypes: string[] = [],
 ): ProductLine[] {
   const lines: ProductLine[] = [];
   for (const s of selected) {
@@ -57,7 +59,10 @@ export function productLines(
     if (!p) continue;
     const unit = productUnit(p);
     // No modules yet → no area to cover: price the picked quantity as m²
-    const quantity = unit === "m2" && usableArea > 0 ? s.quantity * usableArea : s.quantity;
+    const covered = s.coverRooms && moduleTypes.length > 0
+      ? (usableArea * moduleTypes.filter((m) => s.coverRooms!.includes(m)).length) / moduleTypes.length
+      : usableArea;
+    const quantity = unit === "m2" && usableArea > 0 ? s.quantity * covered : s.quantity;
     lines.push({
       productId: p.id,
       name: p.name,
@@ -85,7 +90,7 @@ export function computeProjectCost(input: {
   catalog?: CatalogProduct[];
 }): ProjectCost {
   const design = computeDesignStats(input.modules, input.finishLevel);
-  const lines = productLines(input.selectedProducts ?? [], design.usableArea, input.catalog);
+  const lines = productLines(input.selectedProducts ?? [], design.usableArea, input.catalog, input.modules.map((m) => m.moduleType));
   const productCost = lines.reduce((sum, l) => sum + l.total, 0);
   return { ...design, productLines: lines, productCost, grandTotal: design.totalEstimate + productCost };
 }
