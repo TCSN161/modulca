@@ -1553,7 +1553,7 @@
     },
     "usesSection": {
       "title": "What kind of annex do you want?",
-      "subtitle": "Choose a size and see examples. The images are concept renders; we have no built projects yet.",
+      "subtitle": "Choose a size and see examples. The images are concept renders or AI-generated images, each with its own label; we have no built projects yet.",
       "tab": "{count, plural, one {# module} other {# modules}}",
       "examples": "{count, plural, one {# example} other {# examples}}"
     },
@@ -2093,6 +2093,50 @@
       "notification": "Likely a notification · file {price}, estimated signatures included",
       "ac": "Building permit · file from {price}, plus signatures",
       "note": "The route and the file price are the likely ones for a village plot, next to a house. In a town or at its edge you usually need a building permit. “No formalities” means all the conditions of the law are met, among them at most 20 m² together with your other annexes and at most 2.5 m high; the module in the images is about 3 m. The files are not on sale yet."
+    },
+    "life": {
+      "title": "How it could look at your place",
+      "badge": "AI-generated image, for guidance only",
+      "alt": "AI-generated image, for guidance only: {name}, {scene}",
+      "prev": "Previous image",
+      "next": "Next image",
+      "set": "View {n}",
+      "house": "Small house: on request, usually a building permit",
+      "more": "See a similar example",
+      "ask": "Write to us about the house",
+      "scenes": {
+        "day": "by day",
+        "morning": "in the morning",
+        "sunset": "at sunset",
+        "evening": "in the evening",
+        "night": "at night",
+        "spring": "in spring",
+        "autumn": "in autumn",
+        "winter": "in winter",
+        "rain": "in the rain",
+        "fog": "in the fog",
+        "friends": "with friends",
+        "dogs": "with the dogs",
+        "balloons": "with the children"
+      },
+      "items": {
+        "garden-office": {
+          "name": "Garden office: 1 module",
+          "text": "One closed module, in every season. The pergola in the garden is not included."
+        },
+        "two-terrace": {
+          "name": "Garden studio: 2 modules + covered terrace",
+          "text": "The covered terrace is a module too, so it counts: 3 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+        },
+        "three-terrace": {
+          "name": "Large studio: 3 modules + covered terrace",
+          "text": "The covered terrace is a module too, so it counts: 4 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+        },
+        "l-house": {
+          "name": "L-shaped house: 4 modules + covered terrace",
+          "text": "The covered terrace is a module too, so it counts: 5 modules in total. This is a small house, not an annex. See it from two angles."
+        }
+      }
     }
   },
   "viewer3d": {

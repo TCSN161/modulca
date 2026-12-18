@@ -1,0 +1,106 @@
+/** 18 Dec 2026: AI picture galleries on the home page, the use pages and "Concepte". */
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import ro from "@/i18n/messages/ro.json";
+import en from "@/i18n/messages/en.json";
+import nl from "@/i18n/messages/nl.json";
+import LifeCard from "./components/LifeCard";
+import UseGroups from "./components/UseGroups";
+import { LIFE_GALLERIES, findGallery, gallerySize, lifeImagePath } from "./galleries";
+import { likelyRoute } from "./packageLine";
+import { findUse } from "./uses";
+
+const LANGS = [["ro", ro], ["en", en], ["nl", nl]] as const;
+const files = LIFE_GALLERIES.flatMap((g) => g.sets.flat().map((p) => lifeImagePath(g.slug, p.file)));
+const show = (slug: string) => render(
+  <NextIntlClientProvider locale="ro" messages={ro}><LifeCard gallery={findGallery(slug)!} /></NextIntlClientProvider>,
+);
+
+afterEach(cleanup);
+
+describe("gallery data", () => {
+  it("lists every picture file once, and no file is left over", () => {
+    const onDisk = LIFE_GALLERIES.flatMap((g) => readdirSync(`public/images/life/${g.slug}`).map((f) => `/images/life/${g.slug}/${f}`));
+    expect([...files].sort()).toEqual(onDisk.sort());
+  });
+
+  it("keeps the web copies under 200 KB and without metadata", () => {
+    for (const f of files) {
+      expect(statSync(`public${f}`).size, f).toBeLessThan(200_000);
+      const head = readFileSync(`public${f}`).toString("latin1");
+      expect(/EXIF[\s\S]{4}Exif|XMP [\s\S]{4}<|ICCP/.test(head), f).toBe(false);
+    }
+  });
+
+  it("has texts for every gallery and scene in all languages", () => {
+    for (const [lang, m] of LANGS) {
+      for (const g of LIFE_GALLERIES) {
+        expect(m.showcase.life.items, lang).toHaveProperty(g.slug);
+        for (const p of g.sets.flat()) expect(m.showcase.life.scenes, lang).toHaveProperty(p.scene);
+      }
+    }
+  });
+
+  it("counts the covered terrace as a module", () => {
+    expect(LIFE_GALLERIES.map((g) => [g.slug, g.cells.length, gallerySize(g).areaM2])).toEqual([
+      ["garden-office", 1, 9], ["two-terrace", 3, 25.5], ["three-terrace", 4, 33.75], ["l-house", 5, 41.31],
+    ]);
+  });
+
+  it("is never 'no formalities', and only the house has no package", () => {
+    for (const g of LIFE_GALLERIES) {
+      if (g.use) expect(likelyRoute(findUse(g.use)!), g.slug).toBe("notification");
+      else expect(g.slug).toBe("l-house");
+    }
+  });
+});
+
+describe("gallery card", () => {
+  it("loads one picture, then the next one on request, always with the AI label", () => {
+    const { container } = show("l-house");
+    const badge = ro.showcase.life.badge;
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+    expect(screen.getByText(badge)).toBeTruthy();
+    expect(container.querySelector("img")!.alt).toContain(badge);
+    expect(container.textContent).not.toContain(ro.showcase.concept.badge);
+    expect(screen.getByText(/1 \/ 16$/)).toBeTruthy();
+
+    fireEvent.click(screen.getByLabelText(ro.showcase.life.next));
+    expect(screen.getByText(/2 \/ 16$/)).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole("group"), { key: "ArrowLeft" });
+    fireEvent.click(screen.getByLabelText(ro.showcase.life.prev));
+    expect(screen.getByText(/16 \/ 16$/)).toBeTruthy();
+    expect(screen.getByText(badge)).toBeTruthy();
+  });
+
+  it("swipes, and the second angle has its own button", () => {
+    show("l-house");
+    const frame = screen.getByRole("group").firstElementChild!;
+    fireEvent.touchStart(frame, { touches: [{ clientX: 300, clientY: 100 }] });
+    fireEvent.touchEnd(frame, { changedTouches: [{ clientX: 200, clientY: 110 }] });
+    expect(screen.getByText(/2 \/ 16$/)).toBeTruthy();
+    const second = screen.getByRole("button", { name: "Unghiul 2" });
+    fireEvent.click(second);
+    expect(second.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText(/11 \/ 16$/)).toBeTruthy();
+  });
+
+  it("says the pergola is not included and calls the L house a small house", () => {
+    expect(show("garden-office").container.textContent).toContain("Pergola din grădină nu e inclusă");
+    cleanup();
+    show("l-house");
+    expect(screen.getByTestId("package-life-l-house").textContent).toBe("Casă mică: la cerere, de regulă autorizație");
+  });
+
+  it("home page: one gallery in groups 1, 3 and 4, the L house after the tabs", () => {
+    render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
+    const panels = screen.getAllByRole("tabpanel", { hidden: true });
+    expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
+      ["life-garden-office"], [], ["life-two-terrace"], ["life-three-terrace"],
+    ]);
+    const house = screen.getByTestId("life-l-house");
+    expect(house.closest("[role=tabpanel]")).toBeNull();
+  });
+});

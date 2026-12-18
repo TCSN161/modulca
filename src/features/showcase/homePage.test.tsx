@@ -76,7 +76,9 @@ describe("examples section", () => {
         <UseGroups />
       </NextIntlClientProvider>,
     );
-    expect(container.querySelectorAll("a[href^='/uses/']")).toHaveLength(USE_CASES.length);
+    // every example, plus the three galleries that lead to a use page
+    expect(new Set([...container.querySelectorAll("a[href^='/uses/']")].map((a) => a.getAttribute("href")))).toEqual(new Set(USE_CASES.map((u) => `/uses/${u.slug}`)));
+    expect(container.querySelectorAll("a[href^='/uses/']")).toHaveLength(USE_CASES.length + 3);
     expect(container.textContent).not.toMatch(/showcase\.|pricing\./);
     const tabs = screen.getAllByRole("tab");
     const shown = () => [...container.querySelectorAll("[role=tabpanel]")].map((p) => !p.hasAttribute("hidden"));

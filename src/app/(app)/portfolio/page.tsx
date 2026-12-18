@@ -9,8 +9,10 @@ import { getTranslations } from "next-intl/server";
 import Footer from "@/features/shared/components/Footer";
 import SiteHeader from "@/features/showcase/components/SiteHeader";
 import UseCard, { USE_GRID } from "@/features/showcase/components/UseCard";
+import LifeCard from "@/features/showcase/components/LifeCard";
 import { PackageNote } from "@/features/showcase/components/UseGroups";
 import ContactSection from "@/features/showcase/components/Contact";
+import { LIFE_GALLERIES } from "@/features/showcase/galleries";
 import { USE_CASES } from "@/features/showcase/uses";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,6 +37,10 @@ export default function ConceptsPage() {
             {USE_CASES.map((u) => (
               <UseCard key={u.slug} use={u} />
             ))}
+          </div>
+          <h2 className="mb-6 mt-12 text-2xl font-bold tracking-heading text-brand-charcoal">{t("life.title")}</h2>
+          <div className="space-y-6">
+            {LIFE_GALLERIES.map((g) => <LifeCard key={g.slug} gallery={g} />)}
           </div>
           <PackageNote />
         </section>

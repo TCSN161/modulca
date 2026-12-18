@@ -2044,7 +2044,7 @@
     },
     "usesSection": {
       "title": "Wat voor bijgebouw wil je?",
-      "subtitle": "Kies een maat en bekijk voorbeelden. De beelden zijn conceptrenders; we hebben nog geen gebouwde projecten.",
+      "subtitle": "Kies een maat en bekijk voorbeelden. De beelden zijn conceptrenders of AI-beelden, elk met een eigen label; we hebben nog geen gebouwde projecten.",
       "tab": "{count, plural, one {# module} other {# modules}}",
       "examples": "{count, plural, one {# voorbeeld} other {# voorbeelden}}"
     },
@@ -2584,6 +2584,50 @@
       "notification": "Waarschijnlijk een melding · dossier {price}, met geschatte handtekeningen",
       "ac": "Vergunning · dossier vanaf {price}, plus handtekeningen",
       "note": "De route en de dossierprijs zijn de waarschijnlijke voor een perceel in een dorp, naast een huis. In een stad of aan de rand ervan is meestal een vergunning nodig. “Vergunningsvrij” betekent dat aan alle voorwaarden van de wet is voldaan, waaronder hoogstens 20 m² samen met je andere bijgebouwen en hoogstens 2,5 m hoog; de module in de beelden is circa 3 m. De dossiers zijn nog niet te koop."
+    },
+    "life": {
+      "title": "Zo zou het er bij jou uit kunnen zien",
+      "badge": "AI-beeld, ter indicatie",
+      "alt": "AI-beeld, ter indicatie: {name}, {scene}",
+      "prev": "Vorige afbeelding",
+      "next": "Volgende afbeelding",
+      "set": "Hoek {n}",
+      "house": "Klein huis: op aanvraag, meestal een bouwvergunning",
+      "more": "Bekijk een vergelijkbaar voorbeeld",
+      "ask": "Schrijf ons over het huis",
+      "scenes": {
+        "day": "overdag",
+        "morning": "in de ochtend",
+        "sunset": "bij zonsondergang",
+        "evening": "in de avond",
+        "night": "in de nacht",
+        "spring": "in de lente",
+        "autumn": "in de herfst",
+        "winter": "in de winter",
+        "rain": "in de regen",
+        "fog": "in de mist",
+        "friends": "met vrienden",
+        "dogs": "met de honden",
+        "balloons": "met de kinderen"
+      },
+      "items": {
+        "garden-office": {
+          "name": "Tuinkantoor: 1 module",
+          "text": "Eén gesloten module, in elk seizoen. De pergola in de tuin is niet inbegrepen."
+        },
+        "two-terrace": {
+          "name": "Tuinstudio: 2 modules + overdekt terras",
+          "text": "Het overdekte terras is ook een module en telt dus mee: 3 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+        },
+        "three-terrace": {
+          "name": "Grote studio: 3 modules + overdekt terras",
+          "text": "Het overdekte terras is ook een module en telt dus mee: 4 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+        },
+        "l-house": {
+          "name": "L-vormig huis: 4 modules + overdekt terras",
+          "text": "Het overdekte terras is ook een module en telt dus mee: 5 modules in totaal. Dit is een klein huis, geen bijgebouw. Bekijk het vanuit twee hoeken."
+        }
+      }
     }
   },
   "viewer3d": {

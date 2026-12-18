@@ -1,29 +1,38 @@
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
+import { findGallery, galleriesOfSize } from "../galleries";
 import { USE_GROUPS, sizeOf } from "../uses";
+import LifeCard from "./LifeCard";
 import UseCard, { USE_GRID } from "./UseCard";
 import UseTabs from "./UseTabs";
 
-/** Home page: every example, grouped by the number of modules. The first group is open. */
+/**
+ * Home page: every example, grouped by the number of modules, then the AI
+ * gallery of that size. The first group is open. The L-shaped house comes right
+ * after the groups, outside the tabs, so that nobody misses it.
+ */
 export default function UseGroups() {
   const t = useTranslations("showcase");
   const fmt = useFormatter();
+  const house = findGallery("l-house");
 
   const tabs = USE_GROUPS.map(({ modules, uses }) => {
     const sizes = new Set(uses.map((u) => {
       const s = sizeOf(u);
       return t("size.short", { width: fmt.number(s.widthM), depth: fmt.number(s.depthM), area: fmt.number(s.areaM2) });
     }));
+    const galleries = galleriesOfSize(modules);
     return {
       id: `m${modules}`,
       label: t("usesSection.tab", { count: modules }),
-      count: t("usesSection.examples", { count: uses.length }),
+      count: t("usesSection.examples", { count: uses.length + galleries.length }),
       panel: (
         <>
           <p className="mb-4 text-sm font-semibold text-brand-charcoal">{fmt.list(sizes, { type: "disjunction" })}</p>
           <div className={uses.length > 2 ? USE_GRID : "grid gap-4 sm:grid-cols-2 sm:gap-6"}>
             {uses.map((u) => <UseCard key={u.slug} use={u} />)}
           </div>
+          {galleries.map((g) => <div key={g.slug} className="mt-4 sm:mt-6"><LifeCard gallery={g} /></div>)}
         </>
       ),
     };
@@ -32,6 +41,7 @@ export default function UseGroups() {
   return (
     <>
       <UseTabs tabs={tabs} label={t("usesSection.title")} />
+      {house && <div className="mt-8 sm:mt-10"><LifeCard gallery={house} /></div>}
       <PackageNote />
     </>
   );

@@ -2044,7 +2044,7 @@
     },
     "usesSection": {
       "title": "Ce fel de anexă vrei?",
-      "subtitle": "Alege mărimea și vezi exemple. Imaginile sunt randări concept; nu avem încă proiecte construite.",
+      "subtitle": "Alege mărimea și vezi exemple. Imaginile sunt randări concept sau imagini generate cu AI, fiecare cu eticheta ei; nu avem încă proiecte construite.",
       "tab": "{count, plural, one {# modul} few {# module} other {# de module}}",
       "examples": "{count, plural, one {# exemplu} few {# exemple} other {# de exemple}}"
     },
@@ -2584,6 +2584,50 @@
       "notification": "Probabil notificare · dosar {price}, cu semnături estimate",
       "ac": "Autorizație · dosar de la {price}, plus semnături",
       "note": "Traseul și prețul dosarului sunt cele probabile pentru un teren la sat, lângă o casă. La marginea unui oraș sau în oraș e de regulă nevoie de autorizație. „Fără formalități” înseamnă că sunt îndeplinite toate condițiile legii, printre care cel mult 20 m² împreună cu celelalte anexe și cel mult 2,5 m înălțime; în imagini modulul are circa 3 m. Dosarele nu sunt încă în vânzare."
+    },
+    "life": {
+      "title": "Cum ar putea arăta la tine acasă",
+      "badge": "Imagine generată cu AI, orientativă",
+      "alt": "Imagine generată cu AI, orientativă: {name}, {scene}",
+      "prev": "Imaginea anterioară",
+      "next": "Imaginea următoare",
+      "set": "Unghiul {n}",
+      "house": "Casă mică: la cerere, de regulă autorizație",
+      "more": "Vezi un exemplu asemănător",
+      "ask": "Scrie-ne despre casă",
+      "scenes": {
+        "day": "ziua",
+        "morning": "dimineața",
+        "sunset": "la apus",
+        "evening": "seara",
+        "night": "noaptea",
+        "spring": "primăvara",
+        "autumn": "toamna",
+        "winter": "iarna",
+        "rain": "pe ploaie",
+        "fog": "pe ceață",
+        "friends": "cu prietenii",
+        "dogs": "cu câinii",
+        "balloons": "cu copiii"
+      },
+      "items": {
+        "garden-office": {
+          "name": "Birou în grădină: 1 modul",
+          "text": "Un modul închis, în toate anotimpurile. Pergola din grădină nu e inclusă."
+        },
+        "two-terrace": {
+          "name": "Studio de grădină: 2 module + terasă acoperită",
+          "text": "Terasa acoperită este tot un modul, deci se numără: 3 module în total. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
+        },
+        "three-terrace": {
+          "name": "Studio mare: 3 module + terasă acoperită",
+          "text": "Terasa acoperită este tot un modul, deci se numără: 4 module în total. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
+        },
+        "l-house": {
+          "name": "Casă în L: 4 module + terasă acoperită",
+          "text": "Terasa acoperită este tot un modul, deci se numără: 5 module în total. Este o casă mică, nu o anexă. Vezi casa din două unghiuri."
+        }
+      }
     }
   },
   "viewer3d": {
