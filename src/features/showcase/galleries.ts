@@ -1,0 +1,109 @@
+/**
+ * AI picture galleries on the public site (Costin, 18 Dec 2026).
+ *
+ * One line = one picture. To remove a picture, delete its line; to add one, put
+ * the file in public/images/life/<slug>/<file>.webp (about 1400 px wide, under
+ * 200 KB, no metadata) and add a line. `scene` is the short caption and the alt
+ * text: showcase.life.scenes.<scene> in src/i18n/messages. The first line of a
+ * gallery is the picture on the card; the others load when the visitor opens them.
+ *
+ * These pictures are AI generated and always carry the AI label. The Blender
+ * renders of uses.ts carry "Randare concept". Never mix the two.
+ */
+import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
+
+export interface LifePicture { file: string; scene: string }
+
+export interface LifeGallery {
+  slug: string;
+  /** Grid cells of the modules. A covered terrace is one of our modules, so it counts (USE_CASES does the same). */
+  cells: { row: number; col: number }[];
+  /** The use with the same build: its package line, and the /uses page that shows this gallery. Left out = small house. */
+  use?: string;
+  /** One set per camera angle. */
+  sets: LifePicture[][];
+}
+
+const row = (n: number) => Array.from({ length: n }, (_, col) => ({ row: 0, col }));
+
+export const LIFE_GALLERIES: LifeGallery[] = [
+  {
+    slug: "garden-office", use: "garden-office", cells: row(1),
+    sets: [[
+      { file: "life-coffee", scene: "friends" },
+      { file: "life-friends", scene: "evening" },
+      { file: "life-dogs", scene: "dogs" },
+      { file: "life-balloons", scene: "balloons" },
+      { file: "life-autumn", scene: "autumn" },
+      { file: "life-snowman", scene: "winter" },
+      { file: "life-umbrella", scene: "rain" },
+      { file: "people", scene: "friends" },
+      { file: "natural", scene: "day" },
+      { file: "modern", scene: "day" },
+      { file: "family", scene: "day" },
+      { file: "evening", scene: "evening" },
+      { file: "night", scene: "night" },
+      { file: "spring", scene: "spring" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "rain", scene: "rain" },
+      { file: "fog", scene: "fog" },
+    ]],
+  },
+  {
+    slug: "two-terrace", use: "office-bath-terrace", cells: row(3),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "evening", scene: "evening" },
+      { file: "winter", scene: "winter" },
+    ]],
+  },
+  {
+    slug: "three-terrace", use: "office-gym-bath", cells: row(4),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "evening", scene: "evening" },
+      { file: "autumn", scene: "autumn" },
+    ]],
+  },
+  {
+    // Three modules at the back, the covered terrace and one module in front.
+    slug: "l-house", cells: [...row(3), { row: 1, col: 1 }, { row: 1, col: 2 }],
+    sets: [
+      [
+        { file: "a-day", scene: "friends" },
+        { file: "a-sunset", scene: "sunset" },
+        { file: "a-balloons", scene: "balloons" },
+        { file: "a-morning", scene: "morning" },
+        { file: "a-evening", scene: "evening" },
+        { file: "a-night", scene: "night" },
+        { file: "a-winter", scene: "winter" },
+        { file: "a-autumn", scene: "autumn" },
+        { file: "a-spring", scene: "spring" },
+        { file: "a-fog", scene: "fog" },
+      ],
+      [
+        { file: "b-sunset", scene: "sunset" },
+        { file: "b-evening", scene: "evening" },
+        { file: "b-night", scene: "night" },
+        { file: "b-autumn", scene: "autumn" },
+        { file: "b-rain", scene: "rain" },
+        { file: "b-fog", scene: "fog" },
+      ],
+    ],
+  },
+];
+
+export const lifeImagePath = (slug: string, file: string) => `/images/life/${slug}/${file}.webp`;
+
+export const findGallery = (slug: string) => LIFE_GALLERIES.find((g) => g.slug === slug);
+
+/** Galleries with a package line of their own, by number of modules. The small house stands alone. */
+export const galleriesOfSize = (modules: number) => LIFE_GALLERIES.filter((g) => g.use && g.cells.length === modules);
+
+export const galleriesOfUse = (use: string) => LIFE_GALLERIES.filter((g) => g.use === use);
+
+export function gallerySize({ cells }: LifeGallery) {
+  const span = (k: "row" | "col") => Math.max(...cells.map((c) => c[k])) + 1;
+  return { widthM: rowLength(span("col")), depthM: rowLength(span("row")), areaM2: builtAreaM2(cells) };
+}
