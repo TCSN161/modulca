@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { COUNTY_CENTROIDS } from "@/features/express/countyCentroids";
 import { ROUTE_STEPS_DISCLAIMER } from "@/features/design/permits/routeSteps";

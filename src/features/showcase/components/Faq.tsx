@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 
 export const HOME_FAQ_KEYS = ["permit", "foundation", "time", "price", "included", "built"] as const;

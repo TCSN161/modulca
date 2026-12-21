@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 
 const STEPS = ["configure", "price", "dossier", "track"] as const;

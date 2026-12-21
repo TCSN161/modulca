@@ -460,29 +460,41 @@ function checkGit() {
 async function checkDomain() {
   if (!JSON_OUT) console.log("\n\x1b[1m🌐 Domain & DNS\x1b[0m");
 
-  // Check if modulca.eu resolves
-  try {
-    const res = await fetch("https://www.modulca.eu", { method: "HEAD", redirect: "follow" });
-    check("domain", "modulca.eu", "pass", `HTTP ${res.status}`);
-  } catch (e) {
-    check("domain", "modulca.eu", "warn", `Not reachable: ${e.message}`);
-  }
+  // A site that does not answer is a FAILURE, so the cron workflow opens an issue and GitHub sends an email.
+  // On 20 Dec 2026 the site answered 402 for days and this check only logged a warning.
+  const home = await fetchWithRetry("https://www.modulca.eu");
+  check("domain", "modulca.eu", home.res?.ok ? "pass" : "fail", home.res ? `HTTP ${home.res.status}` : `Not reachable: ${home.error}`);
 
   // Check health endpoint
+  const health = await fetchWithRetry("https://www.modulca.eu/api/health");
+  if (!health.res?.ok) {
+    check("domain", "Health endpoint", "fail", health.res ? `HTTP ${health.res.status}` : `Not reachable: ${health.error}`);
+    return;
+  }
   try {
-    const res = await fetch("https://www.modulca.eu/api/health");
-    if (res.ok) {
-      const data = await res.json();
-      check("domain", "Health endpoint", "pass", `Status: ${data.status}`);
-      if (data.env && !data.env.ok) {
-        check("domain", "Production env vars", "warn", `Missing: ${data.env.missingCritical?.join(", ")}`);
-      }
-    } else {
-      check("domain", "Health endpoint", "warn", `HTTP ${res.status}`);
+    const data = await health.res.json();
+    check("domain", "Health endpoint", "pass", `Status: ${data.status}`);
+    if (data.env && !data.env.ok) {
+      check("domain", "Production env vars", "warn", `Missing: ${data.env.missingCritical?.join(", ")}`);
     }
   } catch (e) {
-    check("domain", "Health endpoint", "skip", e.message);
+    check("domain", "Health endpoint", "fail", `Unreadable answer: ${e.message}`);
   }
+}
+
+/** One retry after 10 s, so a single dropped connection does not raise an alarm. */
+async function fetchWithRetry(url) {
+  let last = {};
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 10_000));
+    try {
+      last = { res: await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(20_000) }) };
+      if (last.res.ok) return last;
+    } catch (e) {
+      last = { error: e.message };
+    }
+  }
+  return last;
 }
 
 /* ══════════════════════════════════════════

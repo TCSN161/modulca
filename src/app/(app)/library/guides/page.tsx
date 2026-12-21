@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import { ARTICLES } from "@/knowledge/_index";
 

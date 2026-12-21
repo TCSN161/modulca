@@ -6,7 +6,7 @@
  * by Next.js) and hover transitions in CSS.
  */
 
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import Image from "next/image";
 import type { PortfolioProject } from "../types";
 import ProjectStats from "./ProjectStats";

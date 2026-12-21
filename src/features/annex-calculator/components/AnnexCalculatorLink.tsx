@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { CALC_TEXT as T, type Lang } from "../text";
 
 /**

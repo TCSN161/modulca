@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import { useProjectId } from "@/shared/hooks/useProjectId";
