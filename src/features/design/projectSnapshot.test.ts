@@ -9,6 +9,7 @@ import { useDesignStore } from "./store";
 import { useLandStore } from "@/features/land/store";
 import { setSelectedProducts, getSelectedProducts } from "./productSelection";
 import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
+import { setProjectScope } from "@/shared/lib/projectScope";
 import {
   ACTIVE_PROJECT_KEY,
   getProjectSnapshot,
@@ -81,6 +82,7 @@ describe("saveActiveProject", () => {
   });
 
   it("updates the active project by default; explicit id wins", async () => {
+    setProjectScope("act-1"); // on the project's own pages; the demo is in demoOverwrite.test.tsx
     localStorage.setItem(ACTIVE_PROJECT_KEY, JSON.stringify({ id: "act-1", name: "A" }));
     mockSaveProject.mockResolvedValue(record("act-1", "A"));
     await saveActiveProject("u1", "A");

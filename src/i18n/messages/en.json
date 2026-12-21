@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Do I need architectural training?",
-          "answer": "No. The 13-step guided flow walks you from site selection to final construction drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
+          "answer": "No. The 13-step guided flow walks you from site selection to indicative drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
         },
         "q4": {
           "question": "What browsers are supported?",
@@ -588,7 +588,7 @@
         },
         "q4": {
           "question": "Can I have multiple floors?",
-          "answer": "Yes — up to 2 floors are fully supported in the current release. Stair modules and structural reinforcement are handled by the configurator. Three-story designs are on the roadmap."
+          "answer": "Not now. The configurator works only with ground-floor buildings, without stairs or an upper floor."
         }
       },
       "pricing": {
@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Can I export to CAD?",
-          "answer": "PDF export is available on all paid tiers. DWG export (for AutoCAD/Revit) is included in the Architect tier and above. SketchUp and IFC exports are on the roadmap."
+          "answer": "PDF export is available on all paid tiers. There is no export for CAD programs (DWG, SketchUp, IFC)."
         }
       }
     }
@@ -784,8 +784,8 @@
     },
     "glance": {
       "title": "At a glance",
-      "launchedLabel": "Launched",
-      "launchedValue": "Beta: May 1, 2026",
+      "launchedLabel": "Status",
+      "launchedValue": "Beta in preparation",
       "marketsLabel": "Markets",
       "marketsValue": "Romania, Netherlands",
       "moduleLabel": "Module system",
@@ -836,7 +836,7 @@
       "screenshots": "Product screenshots",
       "founderPhoto": "Founder photo + bio",
       "pitchDeck": "Pitch deck (PDF)",
-      "statusComing": "Coming May 1, 2026",
+      "statusComing": "In preparation",
       "statusOnRequest": "Available on request",
       "statusInvestors": "For accredited investors — request via email"
     },
@@ -847,6 +847,7 @@
     }
   },
   "render": {
+    "aiImage": "AI-generated image",
     "engineUsed": "Rendered with {engine}",
     "fallback": "(fallback: {failed} unavailable)",
     "baseNotKept": "The 3D view was not kept: this engine works from text only."

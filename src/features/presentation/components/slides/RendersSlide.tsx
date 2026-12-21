@@ -14,6 +14,7 @@ import { useState, useEffect, useCallback } from "react";
 import { SlideCard, SlideHeader } from "./shared";
 import type { SlideContext } from "./types";
 import { renderEngineCaption, renderModeLabel } from "../../i18n";
+import { AiImagePill } from "@/shared/components/AiImageLabel";
 
 export interface RenderEntry {
   id: string;
@@ -102,6 +103,7 @@ export default function RendersSlide(props: RendersSlideProps) {
           alt={current.label}
           className="w-full aspect-[16/10] object-cover"
         />
+        <AiImagePill text={t("renders.aiImage")} />
 
         {/* Prev/Next controls overlay (only if >1 render) */}
         {total > 1 && (

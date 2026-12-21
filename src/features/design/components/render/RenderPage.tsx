@@ -45,6 +45,7 @@ import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 import { useProjectReady } from "../../hooks/useProjectReady";
 import StepSkeleton from "../shared/StepSkeleton";
 import { useUiText } from "@/i18n/useUiText";
+import AiImageLabel from "@/shared/components/AiImageLabel";
 import { useModuleText } from "@/i18n/useModuleText";
 import { useMoney } from "@/i18n/useMoney";
 
@@ -819,6 +820,7 @@ export default function RenderPage() {
                     <div className="absolute inset-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={shownSaved.imageUrl} alt={shownSaved.label} className="h-full w-full object-cover rounded-2xl" />
+                      <AiImageLabel className="bottom-3 left-3" />
                       <button type="button" onClick={() => setShownSavedId(null)} className="absolute right-3 top-3 rounded-full bg-black/50 px-3 py-1 text-xs text-white">
                         ✕ 3D
                       </button>
@@ -830,6 +832,7 @@ export default function RenderPage() {
                     <div className="absolute inset-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={aiImageUrl} alt={tx("AI generated render")} className="h-full w-full object-cover rounded-2xl" />
+                      <AiImageLabel className="bottom-3 left-3" />
                     </div>
                   )}
                   {/* Camera badge */}

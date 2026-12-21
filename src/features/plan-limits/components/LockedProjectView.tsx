@@ -11,6 +11,7 @@ import { useAuthReady } from "@/features/design/hooks/useAuthReady";
 import { signRenderPaths } from "@/features/design/renderStorage";
 import { getSupabase } from "@/shared/lib/supabase";
 import { useModuleText } from "@/i18n/useModuleText";
+import AiImageLabel from "@/shared/components/AiImageLabel";
 import { buildLockedSummary, buildProjectExport, exportFileStem } from "../lockedSummary";
 import { formatPlanDate, usePlanProjects } from "../usePlanProjects";
 import { LockIcon, ProjectThumb } from "./ProjectThumb";
@@ -197,8 +198,11 @@ export function LockedProjectView({ projectId }: { projectId: string }) {
                 {renders.map((r, i) => (
                   <figure key={r.id} className="rounded-[12px] overflow-hidden bg-white border border-brand-bone-300/60">
                     {r.url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={r.url} alt={r.label} className="aspect-[4/3] w-full object-cover" />
+                      <div className="relative">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={r.url} alt={r.label} className="aspect-[4/3] w-full object-cover" />
+                        <AiImageLabel />
+                      </div>
                     ) : (
                       <div className="aspect-[4/3] w-full bg-brand-bone-200 animate-pulse" />
                     )}
