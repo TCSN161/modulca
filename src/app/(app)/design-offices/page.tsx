@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { getLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import Footer from "@/features/shared/components/Footer";

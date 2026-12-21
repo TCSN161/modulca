@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { BetaPromoNotice } from "@/features/beta/components/BetaPromoNotice";

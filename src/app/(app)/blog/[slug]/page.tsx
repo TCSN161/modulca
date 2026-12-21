@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";

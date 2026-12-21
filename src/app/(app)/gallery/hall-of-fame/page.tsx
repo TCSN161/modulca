@@ -3,7 +3,7 @@
  * FIFO queue. Ordered by score_weighted desc.
  */
 
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import Footer from "@/features/shared/components/Footer";

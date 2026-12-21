@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import Footer from "@/features/shared/components/Footer";
 import { FEATURED_USES, OTHER_USES, imagePath, sizeOf, type UseCase } from "../uses";

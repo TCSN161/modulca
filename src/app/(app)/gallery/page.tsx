@@ -3,7 +3,7 @@
  * ISR revalidate every 5 min so new opt-in renders appear quickly.
  */
 
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import Footer from "@/features/shared/components/Footer";

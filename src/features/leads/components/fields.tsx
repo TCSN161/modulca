@@ -2,7 +2,7 @@
 
 /** 6.05 — small parts shared by the lead forms. */
 import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { CONTACT_EMAIL } from "@/features/showcase/uses"; // not COMPANY: it would put the phone and bank data in the browser bundle
 import type { Locale } from "@/i18n/config";
 import type { SendOutcome } from "../client";
