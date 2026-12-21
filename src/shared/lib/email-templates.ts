@@ -95,16 +95,18 @@ export function upgradeEmailHtml(tier: string, displayName?: string): string {
   const known = tier === "architect" || tier === "constructor" ? tier : "premium";
   const cfg = getTierConfig(known).features;
   const tierLabel = known === "architect" ? "Architect" : known === "constructor" ? "Constructor" : "Premium";
-  const renders = cfg.aiRendersPerMonth === -1 ? "Unlimited AI renders" : `${cfg.aiRendersPerMonth} AI renders/month`;
-  const res = cfg.renderResolution.toUpperCase();
+  const renders = cfg.aiRendersPerMonth === -1
+    ? `AI images with no monthly limit, at most ${cfg.aiRendersPerDay} a day`
+    : `${cfg.aiRendersPerMonth} AI images a month`;
+  // Only what runs in the app: same facts as the pricing page (features/pricing/planFeatures.ts)
   const features = known === "premium"
-    ? [`Up to ${cfg.maxModules} modules per project`, `${renders} (${res})`, "All 6 drawing types + PDF export", "Product catalog with real pricing", "Email support"]
+    ? [`Up to ${cfg.maxModules} modules per project`, `${renders}, at a higher resolution`, "PDF export of the drawings", "Catalog of example products, with indicative prices", "Email support"]
     : [
-        `Up to ${cfg.maxModules} modules with custom sizes`,
-        `${renders} (${res})`,
-        "DWG/DXF export for CAD",
-        known === "constructor" ? "White-label branding + unlimited team" : "Team collaboration + client dashboard",
-        known === "constructor" ? "Dedicated account manager" : "Priority support",
+        `Up to ${cfg.maxModules} modules per project`,
+        renders,
+        `AI consultant: ${cfg.aiConsultantMessagesPerDay} questions a day`,
+        "Regulations from every country in the library",
+        "Unlimited projects",
       ];
 
   return layout(`
