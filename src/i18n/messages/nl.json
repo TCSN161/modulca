@@ -847,6 +847,7 @@
     }
   },
   "render": {
+    "aiImage": "AI-gegenereerde afbeelding",
     "engineUsed": "Gerenderd met {engine}",
     "fallback": "(alternatief: {failed} niet beschikbaar)",
     "baseNotKept": "De 3D-weergave is niet behouden: deze engine werkt alleen met tekst."

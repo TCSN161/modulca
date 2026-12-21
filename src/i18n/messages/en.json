@@ -847,6 +847,7 @@
     }
   },
   "render": {
+    "aiImage": "AI-generated image",
     "engineUsed": "Rendered with {engine}",
     "fallback": "(fallback: {failed} unavailable)",
     "baseNotKept": "The 3D view was not kept: this engine works from text only."

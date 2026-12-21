@@ -847,6 +847,7 @@
     }
   },
   "render": {
+    "aiImage": "Imagine generată cu AI",
     "engineUsed": "Randat cu {engine}",
     "fallback": "(alternativă: {failed} indisponibil)",
     "baseNotKept": "Vederea 3D nu a fost păstrată: acest motor lucrează doar din text."

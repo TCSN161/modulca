@@ -167,6 +167,7 @@ export const en = {
     areaValue: "9 m² (6.25 m² usable)",
   },
   renders: {
+    aiImage: "AI-generated image",
     title: "AI Renders",
     ofCount: "AI Renders · {i} of {n}",
     emptyTitle: "No AI renders saved yet.",

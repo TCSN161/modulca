@@ -43,7 +43,13 @@ export function renderPages(c: PdfCtx): Pages {
             const meta = [cap.engine, render.resolution, renderModeLabel(t, render)].filter(Boolean).join(" | ");
             return (
               <View key={i} style={{ width: "48%", marginBottom: 8 }}>
-                <Image src={render.imageUrl} style={{ width: "100%", height: 160, objectFit: "cover", borderRadius: 4 }} />
+                <View>
+                  <Image src={render.imageUrl} style={{ width: "100%", height: 160, objectFit: "cover", borderRadius: 4 }} />
+                  {/* On the picture, so the page keeps its height */}
+                  <Text style={{ position: "absolute", left: 6, bottom: 6, fontSize: 7, color: "#ffffff", backgroundColor: "#333333", paddingVertical: 2, paddingHorizontal: 5, borderRadius: 6 }}>
+                    {t("renders.aiImage")}
+                  </Text>
+                </View>
                 <Text style={{ fontSize: 8, fontWeight: "bold", color: theme.text, marginTop: 4 }}>
                   {truncateWords(t.room(render), CAPTION_LABEL_MAX)}
                 </Text>
