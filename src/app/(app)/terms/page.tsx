@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { WITHDRAWAL_PATH } from "@/features/withdrawal/contracts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("legal.terms");
@@ -91,9 +92,13 @@ export default function TermsPage() {
               <strong>Right of withdrawal (consumer purchases, EU Directive 2011/83).</strong> If you
               are an EU consumer, you have the right to withdraw from a paid subscription within
               <strong> 14 days</strong> of purchase without giving any reason. To exercise this right,
-              email{" "}
+              use the online withdrawal function at{" "}
+              <Link href={WITHDRAWAL_PATH} className="text-brand-olive-700 underline">modulca.eu{WITHDRAWAL_PATH}</Link>
+              {" "}(no account needed) or send any clear statement to{" "}
               <a href="mailto:billing@modulca.eu" className="text-brand-olive-700 underline">billing@modulca.eu</a>
-              {" "}within 14 days. Refunds are issued within 14 days of receipt of your withdrawal
+              {" "}within 14 days. If you use the online function, we send you without undue delay an
+              acknowledgement of receipt by email, with the content of your statement and the date and time
+              it was sent. Refunds are issued within 14 days of receipt of your withdrawal
               request using the original payment method.
             </p>
             <p className="mt-2">
@@ -104,11 +109,7 @@ export default function TermsPage() {
               permitted under Article 16(m) of Directive 2011/83/EU.
             </p>
             <p className="mt-2">
-              <strong>Online dispute resolution.</strong> The EU Commission provides an online
-              dispute resolution platform at{" "}
-              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-brand-olive-700 underline">
-                ec.europa.eu/consumers/odr
-              </a>. We do not commit to using alternative dispute resolution bodies unless required by law.
+              <strong>Out-of-court dispute resolution.</strong> We do not commit to using alternative dispute resolution bodies unless required by law.
             </p>
           </Section>
 
