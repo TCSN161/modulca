@@ -6,7 +6,7 @@ import { useAuthStore } from "@/features/auth/store";
 import { loadProject } from "@/features/auth/projectService";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { planBlockFromSaveError } from "@/features/plan-limits/errors";
-import { applyProjectSnapshot, saveActiveProject, getActiveProject } from "../projectSnapshot";
+import { applyProjectSnapshot, saveActiveProject, knownProjectName, rememberLoadedProject } from "../projectSnapshot";
 
 /**
  * Hook that provides save-button state and handler.
@@ -39,10 +39,12 @@ export function useSaveDesign() {
       try {
         // Single save path: snapshot (design + land + products) + active-project binding
         const state = useDesignStore.getState();
+        const targetId = cloudProjectIdRef.current ?? (projectId !== "demo" ? projectId : undefined);
         const result = await saveActiveProject(
           userId,
-          getActiveProject().name ?? `Project ${state.modules.length} modules`,
-          cloudProjectIdRef.current ?? (projectId !== "demo" ? projectId : undefined),
+          // An existing project keeps its name; only a new one gets this
+          targetId ? knownProjectName(targetId) : `Project ${state.modules.length} modules`,
+          targetId,
         );
 
         if (result.ok) {
@@ -107,6 +109,7 @@ export function useCloudLoad() {
           const d = result.value.data as Record<string, unknown>;
           // Hydrate design + land + products (single restore path)
           applyProjectSnapshot(d, { projectId });
+          rememberLoadedProject(result.value);
         } else {
           // No cloud data — fall back to localStorage
           loadFromLocalStorage();

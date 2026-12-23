@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Am nevoie de pregătire în arhitectură?",
-          "answer": "Nu. Fluxul ghidat în 13 pași te conduce de la selectarea terenului până la desenele finale de construcție. Consultantul AI îți explică reglementările, dimensiunile și compromisurile într-un limbaj accesibil. Arhitecții profesioniști primesc instrumente avansate în planul Arhitect."
+          "answer": "Nu. Fluxul ghidat în 13 pași te conduce de la selectarea terenului până la planșe orientative. Consultantul AI îți explică reglementările, dimensiunile și compromisurile într-un limbaj accesibil. Arhitecții profesioniști primesc instrumente avansate în planul Arhitect."
         },
         "q4": {
           "question": "Ce browsere sunt acceptate?",
@@ -588,7 +588,7 @@
         },
         "q4": {
           "question": "Pot avea mai multe etaje?",
-          "answer": "Da — până la 2 etaje sunt pe deplin susținute în versiunea curentă. Modulele cu scări și consolidarea structurală sunt gestionate de configurator. Design-urile cu trei etaje sunt pe foaia de parcurs."
+          "answer": "Nu acum. Configuratorul lucrează doar cu clădiri pe parter, fără scări și fără etaj."
         }
       },
       "pricing": {
@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Pot exporta în CAD?",
-          "answer": "Exportul PDF este disponibil pentru toate planurile plătite. Exportul DWG (pentru AutoCAD/Revit) este inclus în planul Arhitect și superior. Exporturile SketchUp și IFC sunt pe foaia de parcurs."
+          "answer": "Exportul PDF este disponibil pentru toate planurile plătite. Nu avem export pentru programe CAD (DWG, SketchUp, IFC)."
         }
       }
     }
@@ -784,8 +784,8 @@
     },
     "glance": {
       "title": "Pe scurt",
-      "launchedLabel": "Lansare",
-      "launchedValue": "Beta: 1 mai 2026",
+      "launchedLabel": "Stadiu",
+      "launchedValue": "Beta în pregătire",
       "marketsLabel": "Piețe",
       "marketsValue": "România, Olanda",
       "moduleLabel": "Sistem modular",
@@ -836,7 +836,7 @@
       "screenshots": "Capturi de ecran produs",
       "founderPhoto": "Fotografie + biografie fondator",
       "pitchDeck": "Pitch deck (PDF)",
-      "statusComing": "Disponibil din 1 mai 2026",
+      "statusComing": "În pregătire",
       "statusOnRequest": "Disponibil la cerere",
       "statusInvestors": "Pentru investitori acreditați — cerere pe email"
     },
@@ -847,6 +847,7 @@
     }
   },
   "render": {
+    "aiImage": "Imagine generată cu AI",
     "engineUsed": "Randat cu {engine}",
     "fallback": "(alternativă: {failed} indisponibil)",
     "baseNotKept": "Vederea 3D nu a fost păstrată: acest motor lucrează doar din text."
@@ -971,7 +972,9 @@
     "saving": "Se salvează...",
     "saved": "Salvat",
     "error": "Eroare",
-    "save": "Salvează"
+    "save": "Salvează",
+    "conflict": "Acest proiect a fost salvat între timp în alt tab. Ca să nu se piardă nimic, aici nu mai salvăm. Reîncarcă pagina ca să vezi ultima versiune.",
+    "reload": "Reîncarcă"
   },
   "featureGate": {
     "tierFeature": "Funcție {tier}",

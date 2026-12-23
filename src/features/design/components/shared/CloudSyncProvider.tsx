@@ -3,12 +3,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "../../store";
-import { applyProjectSnapshot, saveActiveProject } from "../../projectSnapshot";
+import { applyProjectSnapshot, knownProjectName, rememberLoadedProject, saveActiveProject } from "../../projectSnapshot";
 import { switchProjectScope } from "../../switchProject";
 import { useLandStore } from "@/features/land/store";
 import { hasPendingSelectedProducts, subscribeSelectedProducts } from "../../productSelection";
 import { loadProject, saveProject, listProjects } from "@/features/auth/projectService";
 import { PlanBlockedNotice } from "@/features/plan-limits/components/PlanBlockedNotice";
+import SaveConflictNotice from "./SaveConflictNotice";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { ProjectLoadingContext } from "../../hooks/useProjectReady";
 
@@ -74,6 +75,8 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
 
         // Hydrate design + land + products (single restore path)
         applyProjectSnapshot(d, { projectId });
+        // The version this tab edits: a save never writes over a newer one from another tab
+        rememberLoadedProject(result.value);
         // BUG-ST06: local product edits newer than the cloud copy were kept; send them up.
         if (hasPendingSelectedProducts(projectId)) setProductsVersion((v) => v + 1);
 
@@ -165,18 +168,10 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
 
     // Debounced save
     saveTimerRef.current = setTimeout(() => {
-      // Get project name from localStorage
-      let projectName = "Untitled Project";
-      try {
-        const raw = localStorage.getItem("modulca-active-project");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed?.name) projectName = parsed.name;
-        }
-      } catch { /* */ }
-
+      // This project's own name; unknown → the row keeps its name (the shared
+      // active-project key may belong to a project open in another tab)
       // Single save path: snapshot (design + land + products) + active-project binding
-      saveActiveProject(userId, projectName, projectId).catch((err) => {
+      saveActiveProject(userId, knownProjectName(projectId), projectId).catch((err) => {
         console.warn("[CloudSync] Auto-save failed:", err);
       });
     }, DEBOUNCE_MS);
@@ -190,6 +185,7 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
     <ProjectLoadingContext.Provider value={cloudLoading}>
       {children}
       <PlanBlockedNotice />
+      <SaveConflictNotice />
     </ProjectLoadingContext.Provider>
   );
 }
