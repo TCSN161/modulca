@@ -10,6 +10,7 @@ import { sendEmail } from "@/shared/lib/email";
 import { getSupabaseServer } from "@/shared/lib/supabase-server";
 import { dailyAllow, isMissingTable } from "@/features/leads/server";
 import { ackFailedEmail, acknowledgementEmail, teamWithdrawalEmail, type Receipt } from "./emails";
+import { isoDay } from "./format";
 import type { Withdrawal } from "./schema";
 
 /** All visitors together. Apart from the lead forms' cap: their traffic must not stop an acknowledgement. */
@@ -22,8 +23,9 @@ function report(err: unknown, action: string) {
   Sentry.captureException(e, { tags: { source: "withdrawal", action } });
 }
 
+/** The day is the Romanian one, the same as the date shown to the consumer. */
 const newReference = (now: Date) =>
-  `RET-${now.toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+  `RET-${isoDay(now).replace(/-/g, "")}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
 
 const send = async (mail: Parameters<typeof sendEmail>[0]) => !!(await sendEmail(mail)).success;
 

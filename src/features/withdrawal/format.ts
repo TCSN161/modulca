@@ -12,6 +12,9 @@ export function formatMoment(iso: string, lang: Locale): string {
   }).format(new Date(iso));
 }
 
+/** YYYY-MM-DD in Romanian time. */
+export const isoDay = (d: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bucharest" }).format(d);
+
 export function formatDay(iso: string, lang: Locale): string {
   return new Intl.DateTimeFormat(TAG[lang], { timeZone: "Europe/Bucharest", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 }

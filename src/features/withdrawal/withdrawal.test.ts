@@ -50,6 +50,7 @@ import { __resetLeadLimits } from "@/features/leads/server";
 import { LOCALES } from "@/i18n/config";
 import { acknowledgementEmail } from "./emails";
 import { formatMoment } from "./format";
+import { receiveWithdrawal } from "./server";
 import { ACK_EMAIL, WITHDRAWAL_UI } from "./i18n";
 import { withdrawalSchema } from "./schema";
 
@@ -98,6 +99,11 @@ describe("POST /api/withdrawal", () => {
     expect((await post(valid)).status).toBe(200);
     expect(to(TEAM)[0].html).toContain("singura copie");
     expect(to("ana@example.com")).toHaveLength(1);
+  });
+
+  it("just after midnight the reference carries the Romanian day, like the date shown", async () => {
+    const r = await receiveWithdrawal(withdrawalSchema.parse(valid), null, new Date("2026-12-23T22:20:06.000Z"));
+    expect(r?.reference).toMatch(/^RET-20261224-/);
   });
 
   it("neither stored nor emailed: 503 and no acknowledgement", async () => {
