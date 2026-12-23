@@ -1,18 +1,15 @@
 import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS } from "../../../layouts";
 import { getModuleLayout } from "../../../layoutRotation";
-import { resolveDoor } from "../../../door";
 import { withHouseDoors } from "../../../houseDoors";
 import { applyOverride } from "../../../rules/adapt";
-import type { ModuleConfig, WallSide } from "../../../store";
-import { cellKey } from "../../../houseWalls";
-import { deriveWalls, drawnWallType, footprint, moduleOrigin, ROOM_INTERIOR_M } from "../../../sharedWalls";
+import type { ModuleConfig } from "../../../store";
+import { footprint, moduleOrigin, ROOM_INTERIOR_M } from "../../../sharedWalls";
 import { coverOf, isCoveredTerrace } from "../../../terraceRoof";
-import { portalPlan } from "../../viewer/frameModel";
-import { buildHouse } from "../../viewer/houseModel";
 import { WALL_THICKNESS } from "../drawingConstants";
-import CombinedWall from "./CombinedWall";
 import { DIM_HALO } from "./dimensionText";
+import { PlanFurniture } from "./PlanTexts";
+import TimberPlan, { doorSwings } from "./TimberPlan";
 import { cellCentreMm, gridAxesMm, gridSpanMm } from "./pitchGrid";
 
 /**
@@ -26,15 +23,16 @@ const GRID_R = 10;
 
 interface CombinedFloorPlanProps {
   modules: ModuleConfig[];
+  tx?: (s: string) => string;
 }
 
 /**
  * Combined Floor Plan — renders ALL modules as a complete house layout.
  * Dynamically scales to fit any grid size within the 800x900 SVG viewBox.
- * Uses proper architectural conventions: cut-line walls, insulation patterns,
- * dimension chains, grid references, and standard symbols.
+ * Walls with their timber structure and layers (TimberPlan.tsx), dimension
+ * chains, grid references, and standard symbols.
  */
-export default function CombinedFloorPlanDrawing({ modules: rawModules }: CombinedFloorPlanProps) {
+export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s) => s }: CombinedFloorPlanProps) {
   const modules = withHouseDoors(rawModules);
   if (modules.length === 0) {
     return (
@@ -72,26 +70,14 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
 
   const WT = WALL_THICKNESS * 1000 * S;
 
-  // 5.36: every wall once (exterior as itself, shared by its owner, open joint dashed)
-  const walls = deriveWalls(modules);
-  // covered terraces and gazebos: posts with their frame sides, and the roof edge above (dashed)
-  const posts = new Map(buildHouse(rawModules).filter((h) => coverOf(h.module) === "posts").map((h) => [h.key, portalPlan(h)]));
-
   // Total area: outside footprint (one module 9, two in a row 17.25)
   const totalArea = footprint(modules).builtArea;
   const single = modules.length === 1;
+  const px = 1000 * S;
+  const swings = doorSwings(modules).map((r) => ({ x: originX + r.x * px, y: originY + r.y * px, w: r.w * px, h: r.h * px }));
 
   return (
     <g>
-      {/* ═══ SVG Defs ═══ */}
-      <defs>
-        {/* Insulation zigzag for walls */}
-        <pattern id="cp-insulation" width="6" height="6" patternUnits="userSpaceOnUse">
-          <path d="M0,3 L1.5,0 L3,3 L4.5,0 L6,3" fill="none" stroke="#555" strokeWidth="0.3" />
-          <path d="M0,6 L1.5,3 L3,6 L4.5,3 L6,6" fill="none" stroke="#555" strokeWidth="0.3" />
-        </pattern>
-      </defs>
-
       {/* ═══ GRID REFERENCE LABELS (first, so the dimension texts stay on top of the grid lines) ═══ */}
       {/* Columns (A, B, C...) */}
       {Array.from({ length: gridCols }, (_, i) => {
@@ -216,140 +202,41 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
         const floorMat = FLOOR_MATERIALS.find((f) => f.id === mod.floorFinish);
         const floorColor = floorMat?.color || "#D4A76A";
         const moduleType = MODULE_TYPES.find((mt) => mt.id === mod.moduleType);
-        const mtColor = moduleType?.color || "#888";
 
         const { furniture, overrides } = getModuleLayout(mod);
 
-        // 5.36: one wall per joint — the type this module draws on each side
-        const w = walls.get(cellKey(mod.row, mod.col))!;
-        const wt = (s: WallSide) => drawnWallType(w[s], s);
-        const door = (s: WallSide) => resolveDoor(mod, s);
-
         return (
           <g key={`mod-${mod.row}-${mod.col}`}>
-            {/* Floor fill — subtle tile pattern */}
+            {/* Floor, up to the wall axes: an open joint has floor, a wall covers it */}
             <rect
-              x={mx + WT}
-              y={my + WT}
-              width={modW - WT * 2}
-              height={modW - WT * 2}
+              x={mx + WT / 2}
+              y={my + WT / 2}
+              width={modW - WT}
+              height={modW - WT}
               fill={floorColor}
               opacity="0.12"
             />
 
-            {/* ─── WALLS ─── */}
-            {/* NORTH */}
-            <CombinedWall wt={wt("north")}
-              x={mx} y={my} len={modW} thick={WT} orient="h" S={S}
-              side="north" door={door("north")} />
-            {/* SOUTH */}
-            <CombinedWall wt={wt("south")}
-              x={mx} y={my + modW - WT} len={modW} thick={WT} orient="h" S={S}
-              side="south" door={door("south")} />
-            {/* WEST */}
-            <CombinedWall wt={wt("west")}
-              x={mx} y={my} len={modW} thick={WT} orient="v" S={S}
-              side="west" door={door("west")} />
-            {/* EAST */}
-            <CombinedWall wt={wt("east")}
-              x={mx + modW - WT} y={my} len={modW} thick={WT} orient="v" S={S}
-              side="east" door={door("east")} />
-
-            {posts.has(cellKey(mod.row, mod.col)) && (
-              <g data-testid="covered-terrace">
-                <rect x={mx} y={my} width={modW} height={modW} fill="none" stroke="#000" strokeWidth="0.6" strokeDasharray="8,3" />
-                {posts.get(cellKey(mod.row, mod.col))!.map((t) => (
-                  <rect key={`${t.kind}-${t.x0}-${t.z0}`} x={mx + t.x0 * 1000 * S} y={my + t.z0 * 1000 * S} width={(t.x1 - t.x0) * 1000 * S} height={(t.z1 - t.z0) * 1000 * S}
-                    fill={t.kind === "post" ? "#000" : "#999"} stroke="#000" strokeWidth="0.3" />
-                ))}
-              </g>
+            {coverOf(mod) === "posts" && (
+              <rect data-testid="covered-terrace" x={mx} y={my} width={modW} height={modW} fill="none" stroke="#000" strokeWidth="0.6" strokeDasharray="8,3" />
             )}
 
-            {/* Furniture */}
-            {furniture.map((raw) => {
-              // x / z count from the module's outer corner, the wall included
-              const item = applyOverride(raw, overrides[raw.id]);
-              const fx = mx + item.x * 1000 * S;
-              const fy = my + item.z * 1000 * S;
-              const fw = item.width * 1000 * S;
-              const fd = item.depth * 1000 * S;
-              const patId = `ch-${mod.row}-${mod.col}-${item.id}`;
-              return (
-                <g key={item.id}>
-                  <defs>
-                    <pattern id={patId} width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                      <line x1="0" y1="0" x2="0" y2="3" stroke={item.color} strokeWidth="0.4" opacity="0.5" />
-                    </pattern>
-                  </defs>
-                  <rect x={fx} y={fy} width={fw} height={fd} fill={`url(#${patId})`} stroke="#666" strokeWidth="0.3" />
-                  {fw > 20 && fd > 10 && (
-                    <text x={fx + fw / 2} y={fy + fd / 2 + 2} fontSize={Math.min(5, fw / 7)} textAnchor="middle" fill="#555">
-                      {item.label}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
-
-            {/* Room type label (watermark style) */}
-            <text
-              x={mx + modW / 2}
-              y={my + modW / 2 - 2}
-              fontSize={Math.min(7, modW / 16)}
-              fontWeight="bold"
-              textAnchor="middle"
-              fill="#000"
-              opacity="0.18"
-              letterSpacing="1"
-            >
-              {`${isCoveredTerrace(mod) ? "COVERED " : ""}${(moduleType?.label || mod.moduleType).toUpperCase()}`}
-            </text>
-
-            {/* Area label */}
-            <text
-              x={mx + modW / 2}
-              y={my + modW / 2 + 8}
-              fontSize={Math.min(5, modW / 22)}
-              textAnchor="middle"
-              fill="#555"
-              opacity="0.3"
-            >
-              {single ? "9.00 m²" : `${(ROOM_INTERIOR_M * ROOM_INTERIOR_M).toFixed(2)} m² net`}
-            </text>
-
-            {/* Module ID badge — colored accent strip at bottom */}
-            <rect
-              x={mx + modW / 2 - 24}
-              y={my + modW - 17}
-              width={48}
-              height={10}
-              rx="1.5"
-              fill="white"
-              fillOpacity="0.9"
-              stroke={mtColor}
-              strokeWidth="0.6"
+            <PlanFurniture
+              items={furniture.map((raw) => applyOverride(raw, overrides[raw.id]))}
+              room={[
+                `${isCoveredTerrace(mod) ? "COVERED " : ""}${tx(moduleType?.label || mod.moduleType).toUpperCase()}`,
+                single ? "9.00 m²" : `${(ROOM_INTERIOR_M * ROOM_INTERIOR_M).toFixed(2)} m² net`,
+                mod.label,
+              ]}
+              x={mx} y={my} pxPerM={1000 * S} size={Math.min(8, modW / 24)}
+              keepClear={[...swings, { x: originX, y: originY + drawH / 2 - 2, w: drawW, h: 4 }]}
+              patternId={`ch-${mod.row}-${mod.col}`} tx={tx}
             />
-            <rect
-              x={mx + modW / 2 - 24}
-              y={my + modW - 17}
-              width={3}
-              height={10}
-              rx="1.5"
-              fill={mtColor}
-            />
-            <text
-              x={mx + modW / 2 + 2}
-              y={my + modW - 10}
-              fontSize="5.5"
-              fontWeight="bold"
-              textAnchor="middle"
-              fill="#333"
-            >
-              {mod.label}
-            </text>
           </g>
         );
       })}
+
+      <TimberPlan modules={modules} x={originX} y={originY} pxPerM={1000 * S} />
 
       {/* ═══ NORTH ARROW ═══ */}
       {(() => {
@@ -374,7 +261,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
         return (
           <g>
             {/* Legend box */}
-            <rect x={lx - 4} y={ly - 14} width={75} height={usedTypes.length * 14 + 42} rx="2" fill="none" stroke="#000" strokeWidth="0.3" />
+            <rect x={lx - 4} y={ly - 14} width={75} height={usedTypes.length * 14 + 54} rx="2" fill="none" stroke="#000" strokeWidth="0.3" />
             <text x={lx} y={ly - 3} fontSize="6" fontWeight="bold" fill="#333" letterSpacing="0.5">LEGEND</text>
             <line x1={lx - 4} y1={ly + 2} x2={lx + 71} y2={ly + 2} stroke="#000" strokeWidth="0.3" />
 
@@ -385,7 +272,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
                 <g key={typeId}>
                   <rect x={lx} y={ly + 8 + i * 14} width={8} height={8} rx="1" fill={mt?.color || "#888"} stroke="#000" strokeWidth="0.2" />
                   <text x={lx + 12} y={ly + 14 + i * 14} fontSize="5.5" fill="#555">
-                    {mt?.label || typeId} ({count})
+                    {tx(mt?.label || typeId)} ({count})
                   </text>
                 </g>
               );

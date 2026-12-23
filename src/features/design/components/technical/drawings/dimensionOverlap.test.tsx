@@ -28,6 +28,22 @@ function textBox(t: Element): Box {
   return { x0: cx + y - fs * 0.65 - cy, y0: cy + cx - left - w, x1: cx + y - cy, y1: cy + cx - left, what: s };
 }
 
+/** The timber plan is drawn in paper mm inside a scaled group: back to sheet px. */
+function onSheet(el: Element, b: Box): Box {
+  for (let g = el.parentElement; g; g = g.parentElement) {
+    const clip = /url\(#(.+)\)/.exec(g.getAttribute("clip-path") ?? "");
+    if (clip) { // only what shows: a neighbour's wall ends at the module's box
+      const c = shapeBox(g.parentElement!.querySelector(`[id="${clip[1]}"] > rect`)!);
+      b = { ...b, x0: Math.max(b.x0, c.x0), x1: Math.min(b.x1, c.x1), y0: Math.max(b.y0, c.y0), y1: Math.min(b.y1, c.y1) };
+    }
+    for (const [, fn, args] of [...(g.getAttribute("transform") ?? "").matchAll(/(translate|scale)\(([^)]+)\)/g)].reverse()) {
+      const [a, c = fn === "scale" ? a : 0] = args.split(/[ ,]+/).map(Number);
+      b = fn === "scale" ? { ...b, x0: b.x0 * a, x1: b.x1 * a, y0: b.y0 * c, y1: b.y1 * c } : { ...b, x0: b.x0 + a, x1: b.x1 + a, y0: b.y0 + c, y1: b.y1 + c };
+    }
+  }
+  return b;
+}
+
 function shapeBox(el: Element): Box {
   const what = `<${el.tagName} ${el.getAttribute("fill")}>`;
   if (el.tagName === "circle") {
@@ -53,12 +69,12 @@ function dimensions(svg: Element) {
   const dims = texts.filter((t) => isDim(t.textContent ?? ""));
   const obstacles = [
     ...texts.map((t) => ({ el: t as Element, box: textBox(t) })),
-    ...[...svg.querySelectorAll("circle, polygon, rect[fill='#000']")].map((el) => ({ el, box: shapeBox(el) })),
+    ...[...svg.querySelectorAll("circle, polygon, rect[fill='#000']")].map((el) => ({ el, box: onSheet(el, shapeBox(el)) })),
   ];
   const problems: string[] = [];
   for (const d of dims) {
     const b = textBox(d);
-    for (const o of obstacles) if (o.el !== d && hit(b, o.box)) problems.push(`${b.what} × ${o.box.what}`);
+    for (const o of obstacles) if (o.el !== d && o.box.x0 < o.box.x1 && o.box.y0 < o.box.y1 && hit(b, o.box)) problems.push(`${b.what} × ${o.box.what}`);
     if (b.x0 < 15 || b.x1 > 785 || b.y0 < 15) problems.push(`${b.what} outside the sheet frame`);
   }
   return { texts: dims.map((d) => d.textContent), problems };

@@ -6,6 +6,8 @@ import { MODULE_TYPES } from "@/shared/types";
 import TechnicalDrawing from "./TechnicalDrawing";
 import { findDrawingSvg, downloadPdf } from "./exportDrawing";
 import { useUiText } from "@/i18n/useUiText";
+import { useLocale } from "next-intl";
+import { uiLocale } from "../../rules/uiText";
 
 /**
  * Full-screen slideshow of all technical drawings for all modules.
@@ -54,6 +56,7 @@ export default function DrawingPresentation({
   onClose: () => void;
 }) {
   const tx = useUiText();
+  const lang = uiLocale(useLocale());
   const modules = useDesignStore((s) => s.modules);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(false);
@@ -237,6 +240,8 @@ export default function DrawingPresentation({
             allModules={modules}
             drawingType={slide.drawingType}
             projectName="ModulCA Project"
+            lang={lang}
+            tx={tx}
           />
         </div>
 

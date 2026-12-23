@@ -27,6 +27,8 @@ import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 import { useProjectReady } from "../../hooks/useProjectReady";
 import StepSkeleton from "../shared/StepSkeleton";
 import { useUiText } from "@/i18n/useUiText";
+import { useLocale } from "next-intl";
+import { uiLocale } from "../../rules/uiText";
 import { useModuleText } from "@/i18n/useModuleText";
 
 
@@ -45,6 +47,7 @@ const permitInUrl = () => new URLSearchParams(window.location.search).get("permi
 
 export default function TechnicalPage() {
   const tx = useUiText();
+  const lang = uiLocale(useLocale());
   const { roomLabel } = useModuleText();
   const projectId = useProjectId();
   const { modules, selectedModule, setSelectedModule } = useDesignStore();
@@ -411,6 +414,8 @@ export default function TechnicalPage() {
                   drawingType={activeDrawing}
                   projectName="ModulCA Project"
                   wallTier={wallTier}
+                  lang={lang}
+                  tx={tx}
                 />
               )}
             </div>

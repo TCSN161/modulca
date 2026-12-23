@@ -52,7 +52,7 @@ export function moduleOpenings(m: ModuleConfig): PlanOpening[] {
 type Pt = [number, number];
 
 /** Paper point on a wall: s along it (from the west / north end), d inwards from the outer face, m. */
-function wallFrame(side: WallSide, mx: number, my: number, P: number, denom: number) {
+export function wallFrame(side: WallSide, mx: number, my: number, P: number, denom: number) {
   const p = (m: number) => paper(m, denom);
   return (s: number, d: number): Pt =>
     side === "north" ? [mx + p(s), my + p(d)]
@@ -65,7 +65,7 @@ const poly = (pts: Pt[]) => pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}
 const quad = (at: (s: number, d: number) => Pt, s0: number, s1: number, d0: number, d1: number) =>
   poly([at(s0, d0), at(s1, d0), at(s1, d1), at(s0, d1)]);
 
-function OpeningSymbol({ o, at, steps, interior }: { o: PlanOpening; at: (s: number, d: number) => Pt; steps?: ReturnType<typeof entranceSteps>; interior?: boolean }) {
+export function OpeningSymbol({ o, at, steps, interior }: { o: PlanOpening; at: (s: number, d: number) => Pt; steps?: ReturnType<typeof entranceSteps>; interior?: boolean }) {
   const t = WALL_M;
   const { a, w } = o;
   const line = (p1: Pt, p2: Pt, sw: number, dash?: string) => (

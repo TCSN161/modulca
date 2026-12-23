@@ -9,13 +9,12 @@ import { DRAWING_LABELS, DRAWING_SCALES } from "./drawingConstants";
 import CombinedFloorPlanDrawing from "./drawings/CombinedFloorPlanDrawing";
 import FloorPlanDrawing from "./drawings/FloorPlanDrawing";
 import { coverOf } from "../../terraceRoof";
-import { portalPlan } from "../viewer/frameModel";
-import { buildHouse } from "../viewer/houseModel";
-import { moduleWithHouseDoors } from "../../houseDoors";
+import { moduleWithHouseDoors, withHouseDoors } from "../../houseDoors";
 import { applyOverride, moduleDoors } from "../../rules/adapt";
 import SectionAADrawing from "./drawings/SectionDrawing";
 import FrontElevationDrawing from "./drawings/ElevationDrawing";
-import WallDetailDrawing from "./drawings/WallDetailDrawing";
+import WallDetailDrawing, { DETAIL_PX_PER_MM } from "./drawings/WallDetailDrawing";
+import { SHEET_TITLE, type Lang } from "./drawings/wallTexts";
 import MEPPlanDrawing from "./drawings/MepDrawing";
 import FoundationDetailDrawing from "./drawings/FoundationDrawing";
 
@@ -26,10 +25,10 @@ interface Props {
   projectName?: string;
   /** 5.23: R10 tier for the Wall Detail drawing (default T3 = MVP 25 cm wall). */
   wallTier?: TierId;
+  /** Language of the wall texts, and the catalogue names (rooms, furniture, finishes) in it. */
+  lang?: Lang;
+  tx?: (s: string) => string;
 }
-
-const portalOf = (house: ModuleConfig[], m: ModuleConfig) =>
-  buildHouse(house).filter((h) => h.module.row === m.row && h.module.col === m.col).flatMap(portalPlan);
 
 export default function TechnicalDrawing({
   module,
@@ -37,11 +36,15 @@ export default function TechnicalDrawing({
   drawingType,
   projectName = "ModulCA Project",
   wallTier,
+  lang = "en",
+  tx,
 }: Props) {
   const { preset: base, furniture, overrides } = getModuleLayout(module);
   // furniture where the user left it
   const preset = base && { ...base, furniture: furniture.map((f) => applyOverride(f, overrides[f.id])) };
-  const doors = moduleDoors(moduleWithHouseDoors(allModules ?? [module], module));
+  const house = withHouseDoors(allModules ?? [module]);
+  const placed = moduleWithHouseDoors(allModules ?? [module], module);
+  const doors = moduleDoors(placed);
   const moduleType = MODULE_TYPES.find((mt) => mt.id === module.moduleType);
   const floorMat = FLOOR_MATERIALS.find((f) => f.id === module.floorFinish);
   const wallMat = WALL_MATERIALS.find((w) => w.id === module.wallColor);
@@ -49,7 +52,7 @@ export default function TechnicalDrawing({
   const wallColor = wallMat?.color || "#F0EDE5";
 
   const today = new Date().toISOString().split("T")[0];
-  const drawingLabel = DRAWING_LABELS[drawingType] || "FLOOR PLAN";
+  const drawingLabel = SHEET_TITLE[drawingType]?.[lang] || DRAWING_LABELS[drawingType] || "FLOOR PLAN";
   const scaleLabel = DRAWING_SCALES[drawingType] || "1:25";
 
   return (
@@ -92,7 +95,7 @@ export default function TechnicalDrawing({
 
       {/* ─── Render one drawing based on drawingType ─── */}
       {drawingType === "combined-plan" && allModules && (
-        <CombinedFloorPlanDrawing modules={allModules} />
+        <CombinedFloorPlanDrawing modules={allModules} tx={tx} />
       )}
       {drawingType === "floor-plan" && (
         <FloorPlanDrawing
@@ -101,11 +104,12 @@ export default function TechnicalDrawing({
           floorMat={floorMat}
           wallMat={wallMat}
           preset={preset}
-          wallConfigs={module.wallConfigs}
-          doors={doors}
+          module={placed}
+          house={house}
+          lang={lang}
+          tx={tx}
           moduleTypeLabel={moduleType?.label}
           moduleLabel={module.label}
-          portal={coverOf(module) === "posts" ? portalOf(allModules ?? [module], module) : undefined}
         />
       )}
       {drawingType === "section-aa" && (
@@ -121,13 +125,13 @@ export default function TechnicalDrawing({
         <FrontElevationDrawing wallColor={wallColor} wallMat={wallMat} wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} />
       )}
       {drawingType === "wall-detail" && (
-        <WallDetailDrawing wallColor={wallColor} tier={wallTier} />
+        <WallDetailDrawing tier={wallTier} lang={lang} />
       )}
       {drawingType === "mep-plan" && <MEPPlanDrawing moduleType={module.moduleType} />}
       {drawingType === "foundation-detail" && <FoundationDetailDrawing modules={allModules} />}
 
       {/* ═══════════ GRAPHICAL SCALE BAR ═══════════ */}
-      <ScaleBar scaleLabel={scaleLabel} />
+      <ScaleBar scaleLabel={scaleLabel} pxPerPaperMm={drawingType === "wall-detail" ? DETAIL_PX_PER_MM : undefined} />
 
       {/* ═══════════ TITLE BLOCK (bottom) ═══════════ */}
       <g>
@@ -188,7 +192,7 @@ export default function TechnicalDrawing({
 
         {/* Drawing type & scale */}
         <text x="578" y="854" fontSize="7" fill="#555">
-          {drawingLabel} — Scale: {scaleLabel}
+          {scaleLabel}
         </text>
         <text x="688" y="854" fontSize="7" fill="#555">
           Sheet: A3
@@ -214,12 +218,11 @@ const SCALE_BAR_CONFIGS: Record<string, { segMm: number; segments: number }> = {
   "1:50": { segMm: 1000, segments: 4 },
 };
 
-function ScaleBar({ scaleLabel }: { scaleLabel: string }) {
+function ScaleBar({ scaleLabel, pxPerPaperMm = 800 / 420 }: { scaleLabel: string; pxPerPaperMm?: number }) {
   const config = SCALE_BAR_CONFIGS[scaleLabel];
   if (!config) return null;
 
   const scaleDenom = parseInt(scaleLabel.split(":")[1], 10);
-  const pxPerPaperMm = 800 / 420; // SVG viewBox width / A3 width in mm
   const segPx = (config.segMm * pxPerPaperMm) / scaleDenom;
   const barX = 30;
   const barY = 855;
