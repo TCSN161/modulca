@@ -3,7 +3,7 @@ id: "contractor-selection"
 title: "Selecting Contractors for Modular Home Projects"
 category: "project-management"
 tags: ["contractor", "hiring", "labor", "insurance", "partner-network"]
-sources: ["ModulCA Partner Network Guidelines", "Romanian Chamber of Commerce", "Dutch SBR Guidelines"]
+sources: ["Romanian Chamber of Commerce", "Dutch SBR Guidelines"]
 difficulty: "intermediate"
 lastUpdated: "2026-04-11"
 proOnly: true
@@ -90,11 +90,10 @@ Retain 5-10% for 30-90 days after handover to cover any snagging items discovere
 
 ## ModulCA Application
 
-ModulCA is building a vetted partner network of contractors experienced with the 3x3m module system. Partners receive training on ModulCA connection details, tolerances, and assembly sequences. The platform provides contractor matching based on project location, with verified insurance and quality ratings from previous ModulCA projects. This reduces the homeowner's risk of hiring an inexperienced team and ensures consistent assembly quality across all installations.
+ModulCA has no partner contractors yet and no finished projects. Until it does, use the checks in this article: licences, insurance, references you can visit, and a written contract.
 
 ## References
 
-- ModulCA Partner Network Guidelines (2025)
 - Romanian Chamber of Commerce: contractor licensing requirements
 - Dutch SBR (Stichting Bouwresearch): quality guidelines for prefab construction
 - EU Framework Directive 89/391/EEC on workplace safety

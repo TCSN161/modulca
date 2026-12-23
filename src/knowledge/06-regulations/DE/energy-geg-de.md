@@ -70,7 +70,7 @@ Germany replaced the EnEV (Energieeinsparverordnung) with the GEG (Gebäudeenerg
 
 ## ModulCA Application
 - **KfW 40 ready**: ModulCA wall U-value (0.18) + heat pump + PV = KfW 40 achievable
-- **No gas by default**: ModulCA's all-electric design (heat pump) already complies with GEG 65% renewable
+- **No gas by default**: an all-electric design (heat pump) meets the GEG 65% renewable rule
 - **Factory airtightness**: Controlled manufacturing ensures n50 ≤ 1.5 easily
 - **KfW subsidies**: Clients can access up to €150,000 in favorable KfW loans — strong sales argument
 - **Energieausweis**: Energy certificate calculation can be standardized for ModulCA configurations

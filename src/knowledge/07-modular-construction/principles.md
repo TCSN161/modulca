@@ -65,7 +65,7 @@ Modular construction is a method where buildings are produced in discrete three-
 | 10-12 modules | 70-84m² | 3-bedroom family home |
 
 ## ModulCA Application
-ModulCA embodies all five principles: standardized 3×3m grid, factory production with CLT/SIP, transport-optimized dimensions, quick-connect assembly, and reversible screw pile foundations.
+The ModulCA module system is designed around all five principles: standardized 3×3m grid, factory production with CLT/SIP, transport-optimized dimensions, quick-connect assembly, and reversible screw pile foundations. No ModulCA module has been built yet.
 
 ## References
 - ModulCA Technical Specification

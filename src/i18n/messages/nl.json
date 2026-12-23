@@ -734,8 +734,8 @@
     "metaTitle": "Portfolio",
     "hero": {
       "label": "Portfolio",
-      "title": "Gebouwd met ModulCA",
-      "subtitle": "Echte modulaire woningen ontworpen met ons 3×3m precisieraster. Van compacte studio's tot gezinspatio's — filter op land, grootte of kosten om inspiratie te vinden voor je eigen project."
+      "title": "ModulCA-concepten",
+      "subtitle": "Modulaire concepten op ons raster van 3×3 m. ModulCA heeft nog geen gebouwde gebouwen: de beelden zijn renders en AI-beelden."
     },
     "stats": {
       "featuredProjects": "Uitgelichte projecten",
@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Klaar om je modulaire woning te ontwerpen?",
-      "description": "Begin met onze gratis designer — plaats modules op je land, kies afwerkingen, krijg directe kostenramingen en verbind met gecertificeerde bouwers.",
+      "description": "Begin met onze gratis designer — plaats modules op je land, kies afwerkingen, en zie een indicatieve prijs.",
       "startFree": "Begin met ontwerpen — gratis",
       "askAi": "Vraag de AI-architect"
     }

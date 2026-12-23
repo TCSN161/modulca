@@ -734,8 +734,8 @@
     "metaTitle": "Portfolio",
     "hero": {
       "label": "Portfolio",
-      "title": "Built with ModulCA",
-      "subtitle": "Real modular homes designed using our 3×3m precision grid. From compact studios to family courtyards — filter by country, size, or cost to find inspiration for your own project."
+      "title": "ModulCA concepts",
+      "subtitle": "Modular concepts on our 3×3 m grid. ModulCA has no built buildings yet: the images are renders and AI images."
     },
     "stats": {
       "featuredProjects": "Featured Projects",
@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Ready to design your modular home?",
-      "description": "Start with our free designer — place modules on your land, choose finishes, get instant cost estimates, and connect with certified builders.",
+      "description": "Start with our free designer — place modules on your land, choose finishes, and see an indicative cost.",
       "startFree": "Start Designing — Free",
       "askAi": "Ask AI Architect"
     }

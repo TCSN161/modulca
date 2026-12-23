@@ -3,7 +3,7 @@ id: "site-preparation"
 title: "Site Preparation for Modular Home Installation"
 category: "project-management"
 tags: ["site-prep", "foundation", "crane", "delivery", "utilities", "soil-testing"]
-sources: ["ModulCA Installation Manual", "Eurocode 7 (Geotechnical Design)", "Romanian NP 112/2014"]
+sources: ["Eurocode 7 (Geotechnical Design)", "Romanian NP 112/2014"]
 difficulty: "intermediate"
 lastUpdated: "2026-04-11"
 proOnly: true
@@ -122,11 +122,10 @@ During the assembly period (typically 1-2 weeks), the site needs:
 
 ## ModulCA Application
 
-ModulCA provides a site preparation checklist integrated into the project timeline. After the homeowner inputs their plot address, the platform generates a preliminary site assessment highlighting likely soil conditions (based on geological maps), access constraints (based on road network data), and recommended foundation type. The delivery logistics team plans the transport route and crane position as part of the standard project management workflow. All site readiness criteria must be confirmed before modules are dispatched from the factory.
+ModulCA does not assess the site for you: it does not read soil maps or road data, and it has no delivery team. Use the checklist in this article with your builder, a geotechnical study and a site visit. Confirm every point before modules leave the factory.
 
 ## References
 
-- ModulCA Installation Manual (2025)
 - Eurocode 7 (EN 1997) -- Geotechnical design
 - Romanian NP 112/2014 -- Geotechnical design of shallow foundations
 - Dutch NEN 9997 -- Geotechnical design (national annex to Eurocode 7)

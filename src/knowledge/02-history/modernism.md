@@ -61,9 +61,9 @@ Modernism and modular construction share DNA:
 | Minimal ornament | Clean lines, no decoration | Simple, functional design |
 
 ## ModulCA Connection
-- **Le Corbusier's 5 Points**: ModulCA literally implements all five — pilotis (piles), free plan, free facade, ribbon windows, roof garden
+- **Le Corbusier's 5 Points**: ModulCA designs can echo all five — pilotis (piles), free plan, free facade, ribbon windows, roof garden
 - **The Modulor**: Le Corbusier's proportional system based on human body → ModulCA's 3m module width is close to his proportional grid
-- **Bauhaus standardization**: Gropius dreamed of factory-built housing — ModulCA achieves it
+- **Bauhaus standardization**: Gropius dreamed of factory-built housing — ModulCA designs toward it
 - **Aalto's warmth**: Timber construction adds the humanism that brutalist concrete modernism lacked
 
 ## References

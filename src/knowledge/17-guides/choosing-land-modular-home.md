@@ -98,7 +98,7 @@ Before committing to a plot, trace the delivery route from the nearest modular f
 
 - Use Google Street View to pre-check road conditions and turning points.
 - Ask the modular manufacturer to do a delivery feasibility assessment. Most will do this for free.
-- ModulCA's site analysis tool (Step 2) evaluates delivery logistics automatically based on your plot location.
+- ModulCA does not check delivery access: ask the builder to visit the plot.
 
 ---
 
