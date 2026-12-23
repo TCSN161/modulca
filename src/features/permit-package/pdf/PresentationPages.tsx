@@ -87,7 +87,7 @@ export function ImagesPage({ inp, modules }: { inp: PackageInputs; modules: Modu
         <View style={{ marginTop: 6 * MM, alignItems: "center" }} wrap={false}>
           {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt */}
           <Image src={inp.renderImage} style={{ width: 172 * MM, maxHeight: 115 * MM, objectFit: "contain" }} />
-          <Text style={{ fontSize: 8, color: MUTED, marginTop: 1 * MM }}>Randare a proiectului (imagine generată, orientativă)</Text>
+          <Text style={{ fontSize: 8, color: MUTED, marginTop: 1 * MM }}>Randare a proiectului (imagine generată cu AI, orientativă)</Text>
         </View>
       ) : (
         <Text style={[s.small, { marginTop: 6 * MM }]}>

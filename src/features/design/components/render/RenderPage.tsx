@@ -39,12 +39,14 @@ import type { SceneCapture } from "./ViewportRig";
 import { useAuthStore } from "@/features/auth/store";
 import PublishButton from "@/features/gallery/components/PublishButton";
 import SavedRenderDownload from "./SavedRenderDownload";
+import { downloadAiImage, stampedAiFile } from "@/shared/lib/aiImageStamp";
 import { getTierConfig } from "@/features/auth/types";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 import { useProjectReady } from "../../hooks/useProjectReady";
 import StepSkeleton from "../shared/StepSkeleton";
 import { useUiText } from "@/i18n/useUiText";
+import AiImageLabel from "@/shared/components/AiImageLabel";
 import { useModuleText } from "@/i18n/useModuleText";
 import { useMoney } from "@/i18n/useMoney";
 
@@ -645,22 +647,26 @@ export default function RenderPage() {
                   {aiEngineMeta && (
                     <RenderEngineBadge engine={aiEngineMeta.engine} fallbackFrom={aiEngineMeta.fallbackFrom} baseNotKept={aiEngineMeta.baseNotKept} />
                   )}
-                  <a
-                    href={aiImageUrl}
-                    download={`modulca-render-${currentMod?.label || "module"}-${Date.now()}.png`}
+                  {/* The saved file carries the visible "AI-generated image" mark (aiImageStamp.ts) */}
+                  <button
+                    type="button"
+                    data-testid="render-save-image"
+                    onClick={() => {
+                      downloadAiImage(aiImageUrl, `modulca-render-${currentMod?.label || "module"}-${Date.now()}.png`, lang)
+                        .catch(() => alert(tx("Download failed, try again")));
+                    }}
                     className="block w-full rounded-lg border border-brand-teal-800 px-4 py-2 text-center text-xs font-semibold text-brand-teal-800 hover:bg-brand-teal-50 transition-colors"
                   >
                     {"💾 " + tx("Save Image")}
-                  </a>
+                  </button>
                   {canWebShare && (
                     <button
                       data-testid="render-share"
                       onClick={() => {
                         if (!aiImageUrl) return;
-                        fetch(aiImageUrl)
-                          .then((r) => r.blob())
-                          .then((blob) => {
-                            const file = new File([blob], `modulca-render.png`, { type: blob.type });
+                        stampedAiFile(aiImageUrl, "modulca-render.png", lang)
+                          .then(({ blob, filename }) => {
+                            const file = new File([blob], filename, { type: blob.type });
                             navigator.share({ title: "ModulCA AI Render", text: tx("Check out my modular home design!"), files: [file] }).catch(() => {});
                           })
                           .catch(() => {});
@@ -716,11 +722,7 @@ export default function RenderPage() {
                             });
                             if (!upRes.ok) { alert((await readApiError(upRes)).message); return; }
                             const upBlob = await upRes.blob();
-                            const url = URL.createObjectURL(upBlob);
-                            const a = document.createElement("a");
-                            a.href = url; a.download = `modulca-upscaled-${Date.now()}.png`;
-                            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                            URL.revokeObjectURL(url);
+                            await downloadAiImage(upBlob, `modulca-upscaled-${Date.now()}.png`, lang);
                           };
                           reader.readAsDataURL(blob);
                         } catch { alert(tx("Upscale failed.")); }
@@ -744,11 +746,7 @@ export default function RenderPage() {
                             });
                             if (!bgRes.ok) { alert((await readApiError(bgRes)).message); return; }
                             const bgBlob = await bgRes.blob();
-                            const url = URL.createObjectURL(bgBlob);
-                            const a = document.createElement("a");
-                            a.href = url; a.download = `modulca-nobg-${Date.now()}.png`;
-                            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                            URL.revokeObjectURL(url);
+                            await downloadAiImage(bgBlob, `modulca-nobg-${Date.now()}.png`, lang);
                           };
                           reader.readAsDataURL(blob);
                         } catch { alert(tx("Background removal failed.")); }
@@ -819,6 +817,7 @@ export default function RenderPage() {
                     <div className="absolute inset-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={shownSaved.imageUrl} alt={shownSaved.label} className="h-full w-full object-cover rounded-2xl" />
+                      <AiImageLabel className="bottom-3 left-3" />
                       <button type="button" onClick={() => setShownSavedId(null)} className="absolute right-3 top-3 rounded-full bg-black/50 px-3 py-1 text-xs text-white">
                         ✕ 3D
                       </button>
@@ -830,6 +829,7 @@ export default function RenderPage() {
                     <div className="absolute inset-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={aiImageUrl} alt={tx("AI generated render")} className="h-full w-full object-cover rounded-2xl" />
+                      <AiImageLabel className="bottom-3 left-3" />
                     </div>
                   )}
                   {/* Camera badge */}

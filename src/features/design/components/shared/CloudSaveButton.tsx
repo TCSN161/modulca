@@ -3,7 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
-import { saveActiveProject } from "../../projectSnapshot";
+import { DEMO_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
+import { getSaveTarget, saveActiveProject } from "../../projectSnapshot";
 import { useDesignStore } from "../../store";
 import { Cloud, CloudOff, Check, Loader2 } from "lucide-react";
 import { useAuthReady } from "../../hooks/useAuthReady";
@@ -13,7 +14,7 @@ const DEFAULT_NAME = "Untitled Project";
 
 /**
  * Cloud Save Button — shows in the design flow header.
- * Auto-saves to cloud every 60 seconds when user is authenticated.
+ * Auto-saves to cloud every 60 seconds when user is authenticated (not in the demo).
  * Shows save status: saved, saving, unsaved, offline.
  */
 
@@ -31,16 +32,11 @@ export default function CloudSaveButton() {
   const [showNameInput, setShowNameInput] = useState(false);
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
 
-  // Load active project info from localStorage
+  // Load active project info (in the demo: none, or the copy already saved from it)
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("modulca-active-project");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.id) setProjectId(parsed.id);
-        if (parsed.name) setProjectName(parsed.name);
-      }
-    } catch { /* */ }
+    const active = getSaveTarget();
+    if (active.id) setProjectId(active.id);
+    if (active.name) setProjectName(active.name);
   }, []);
 
   const doSave = useCallback(async () => {
@@ -71,7 +67,8 @@ export default function CloudSaveButton() {
   useEffect(() => {
     if (!isAuthenticated || !userId) return;
     const interval = setInterval(() => {
-      if (designStore.modules.length > 0) {
+      // The demo is saved only when the user asks for it
+      if (designStore.modules.length > 0 && getProjectScope() !== DEMO_SCOPE) {
         doSave();
       }
     }, 60000);
