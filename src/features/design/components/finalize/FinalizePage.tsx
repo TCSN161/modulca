@@ -11,7 +11,7 @@ import { listProjectsSettled } from "@/features/auth/projectService";
 import { computeProjectCost } from "../../projectCost";
 import { getSelectedProducts, subscribeSelectedProducts, type SelectedProduct } from "../../productSelection";
 import FinalizeProducts from "./FinalizeProducts";
-import { saveActiveProject, getActiveProject } from "../../projectSnapshot";
+import { saveActiveProject, getSaveTarget } from "../../projectSnapshot";
 import { MODULE_TYPES, FINISH_LEVELS } from "@/shared/types";
 import DesignHeader from "../shared/DesignHeader";
 import MobileStepFooter from "../shared/MobileStepFooter";
@@ -67,15 +67,10 @@ export default function FinalizePage() {
     })();
   }, [userId]);
 
-  // Check if resuming an existing project
+  // Resuming an existing project: this tab's project, not the last one opened in any tab
   useEffect(() => {
-    try {
-      const active = localStorage.getItem("modulca-active-project");
-      if (active) {
-        const parsed = JSON.parse(active);
-        if (parsed?.name) setProjectName(parsed.name);
-      }
-    } catch { /* ignore */ }
+    const name = getSaveTarget().name;
+    if (name) setProjectName(name);
   }, []);
 
   const handleSaveProject = useCallback(async () => {
@@ -88,7 +83,7 @@ export default function FinalizePage() {
         setShowUpgrade(true);
         return;
       }
-      if (!isCloudProjectId(getActiveProject().id)) {
+      if (!isCloudProjectId(getSaveTarget().id)) {
         usePlanBlockStore.getState().report("createBlocked");
         return;
       }
@@ -97,7 +92,7 @@ export default function FinalizePage() {
     setSaving(true);
 
     // Single save path: snapshot (design + land + products) + active-project binding
-    const existingId = getActiveProject().id;
+    const existingId = getSaveTarget().id;
     const result = await saveActiveProject(userId ?? "", projectName);
 
     if (result.ok) {

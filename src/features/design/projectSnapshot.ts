@@ -20,7 +20,8 @@ import {
   clearPendingSelectedProducts,
 } from "./productSelection";
 import { toPersistedRender } from "./renderStorage";
-import { DEMO_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
+import { DEMO_SCOPE, DRAFT_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
+import { hasSaveConflict, useSaveConflictStore } from "./saveConflict";
 import { cleanViewerPrefs } from "./viewerPrefs";
 import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
@@ -28,6 +29,7 @@ import { useLandStore } from "@/features/land/store";
 import { planBlockFromSaveError } from "@/features/plan-limits/errors";
 import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
 import { landToProjectData, landFromProjectData } from "@/features/land/persistence";
+import { revOf, REV_KEY } from "./projectRev";
 import {
   saveProject,
   type ProjectDesignData,
@@ -115,27 +117,79 @@ export function getActiveProject(): ActiveProjectRef {
 let demoCopyId: string | null = null;
 
 /**
- * The project a save without an id may update. In the demo the active project is
- * still the last one the user opened, so there only the demo's own copy counts.
+ * What this tab knows of each project's row: the revision it loaded or last saved, and the name.
+ * Module memory, so every tab has its own; the active-project key in localStorage is shared by all.
  */
-export function getSaveTarget(): ActiveProjectRef {
+const known = new Map<string, { rev: string | null; name?: string; record?: ProjectRecord; baseline?: string }>();
+
+/** Call with the row a page loaded, right after applying it to the stores. */
+export function rememberLoadedProject(record: ProjectRecord): void {
+  known.set(record.id, { rev: revOf(record.data), name: record.name, record, baseline: JSON.stringify(getProjectSnapshot()) });
+}
+
+/** Only for tests: a fresh tab (module state otherwise lives as long as the test file) */
+export function forgetLoadedProjects(): void {
+  known.clear();
+  useSaveConflictStore.setState({ projectIds: [] });
+}
+
+/** The project's name as this tab knows it; the shared active-project key only when it is the same project. */
+export function knownProjectName(id: string | undefined): string | undefined {
+  if (!id) return undefined;
   const active = getActiveProject();
-  if (getProjectScope() !== DEMO_SCOPE) return active;
-  return active.id && active.id === demoCopyId ? active : {};
+  return known.get(id)?.name ?? (active.id === id ? active.name : undefined);
 }
 
 /**
- * Save the current snapshot and bind it as the active project.
- * `id` defaults to the active project (update); none → insert. In the demo the
- * first save makes a new project, never an update of the user's own one.
+ * The project a save without an id may update: the one this tab has open. Another tab
+ * may have changed the active-project key since, so it counts only in the demo (for the
+ * demo's own copy). A draft has no project yet: its first save makes one.
  */
-export async function saveActiveProject(
+export function getSaveTarget(): ActiveProjectRef {
+  const scope = getProjectScope();
+  if (scope === DEMO_SCOPE) {
+    const active = getActiveProject();
+    return active.id && active.id === demoCopyId ? active : {};
+  }
+  if (scope === DRAFT_SCOPE) return {};
+  return { id: scope, name: knownProjectName(scope) };
+}
+
+const newRev = () =>
+  typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+
+/** One save at a time in a tab, so its own saves never look like another tab's. */
+let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Save the current snapshot and bind it as the active project.
+ * `id` defaults to the project this tab has open (update); none → insert. In the demo the
+ * first save makes a new project, never an update of the user's own one.
+ * `name` left out keeps the row's name. A project another tab saved after this tab
+ * loaded it is not written (error CONFLICT), and this tab saves it no more.
+ */
+export function saveActiveProject(
   userId: string,
-  name: string,
+  name: string | undefined,
+  id?: string,
+): Promise<ProjectResult<ProjectRecord>> {
+  const run = queue.then(() => saveNow(userId, name, id));
+  queue = run.catch(() => undefined);
+  return run;
+}
+
+async function saveNow(
+  userId: string,
+  name: string | undefined,
   id?: string,
 ): Promise<ProjectResult<ProjectRecord>> {
   const startedAt = Date.now();
   const targetId = id ?? getSaveTarget().id;
+  if (targetId && hasSaveConflict(targetId)) {
+    return { ok: false, error: { code: "CONFLICT", message: "Saved in another tab; reload to continue" } };
+  }
   // Lazy migration (5.11): old inline renders move to Storage before the row is written.
   if (isCloudProjectId(targetId)) {
     try {
@@ -144,15 +198,34 @@ export async function saveActiveProject(
       /* best effort: the row keeps the inline image */
     }
   }
+  const rev = newRev();
+  const seen = targetId ? known.get(targetId) : undefined;
+  const snapshot = getProjectSnapshot();
+  const baseline = JSON.stringify(snapshot);
+  // Nothing changed since this tab loaded or saved it (e.g. the auto-save right after opening):
+  // writing would only turn a second open tab into a conflict
+  if (
+    targetId && seen?.record && seen.baseline === baseline &&
+    (name === undefined || name === seen.name) && !hasPendingSelectedProducts(targetId)
+  ) {
+    return { ok: true, value: seen.record };
+  }
   const result = await saveProject(userId, {
     id: targetId,
     name,
-    data: getProjectSnapshot(),
+    data: { ...snapshot, [REV_KEY]: rev },
+    // A row this tab never loaded is written as before
+    expectedRev: seen ? seen.rev : undefined,
   });
+  if (!result.ok && result.error.code === "CONFLICT" && targetId) {
+    useSaveConflictStore.getState().report(targetId);
+    return result;
+  }
   // 5.15: every editor save passes here, so a plan refusal is reported once for all of them
   const planBlock = result.ok ? null : planBlockFromSaveError(result.error);
   if (planBlock) usePlanBlockStore.getState().report(planBlock, targetId || undefined);
   else if (result.ok && usePlanBlockStore.getState().block !== "renderBlocked") usePlanBlockStore.getState().clear();
+  if (result.ok) known.set(result.value.id, { rev, name: result.value.name ?? name, record: result.value, baseline });
   if (result.ok && typeof window !== "undefined") {
     // A newly created project gets its own local copy before we navigate to it
     if (result.value.id !== targetId) copyStoresToProject(result.value.id);

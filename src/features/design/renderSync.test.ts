@@ -31,7 +31,7 @@ import { useDesignStore, type SavedRender } from "./store";
 import { useAuthStore } from "@/features/auth/store";
 import { migrateInlineRenders, ensureRenderUrls, deleteSavedRender, _resetRenderSync, isCloudProjectId, fullRenderUrl } from "./renderSync";
 import { persistSavedRender } from "./renderPersistence";
-import { saveActiveProject } from "./projectSnapshot";
+import { forgetLoadedProjects, saveActiveProject } from "./projectSnapshot";
 import { _resetRenderStorageFlag } from "./renderStorage";
 
 const UID = "6f1c2d3e-0000-4000-8000-000000000001";
@@ -52,6 +52,7 @@ const render = (id: string, extra: Partial<SavedRender> = {}): SavedRender => ({
 });
 
 beforeEach(() => {
+  forgetLoadedProjects();
   state.demo = false;
   useDesignStore.setState(designInitial, true);
   useAuthStore.setState({ ...authInitial, isAuthenticated: true, userId: UID, userTier: "premium" } as never, true);

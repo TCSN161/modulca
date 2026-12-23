@@ -46,10 +46,12 @@ export default function CloudSaveButton() {
 
     try {
       // Single save path: snapshot (design + land + products) + active-project binding
-      const result = await saveActiveProject(userId, projectName, projectId ?? undefined);
+      // Not renamed here → the row keeps its own name
+      const result = await saveActiveProject(userId, projectName === DEFAULT_NAME ? undefined : projectName, projectId ?? undefined);
 
       if (result.ok) {
         setProjectId(result.value.id);
+        if (result.value.name) setProjectName(result.value.name);
         setStatus("saved");
         setLastSaved(new Date());
       } else {

@@ -972,7 +972,9 @@
     "saving": "Saving...",
     "saved": "Saved",
     "error": "Error",
-    "save": "Save"
+    "save": "Save",
+    "conflict": "This project was saved in another tab in the meantime. To lose nothing, this tab no longer saves. Reload the page to see the latest version.",
+    "reload": "Reload"
   },
   "featureGate": {
     "tierFeature": "{tier} Feature",

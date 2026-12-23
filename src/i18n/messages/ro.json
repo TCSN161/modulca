@@ -972,7 +972,9 @@
     "saving": "Se salvează...",
     "saved": "Salvat",
     "error": "Eroare",
-    "save": "Salvează"
+    "save": "Salvează",
+    "conflict": "Acest proiect a fost salvat între timp în alt tab. Ca să nu se piardă nimic, aici nu mai salvăm. Reîncarcă pagina ca să vezi ultima versiune.",
+    "reload": "Reîncarcă"
   },
   "featureGate": {
     "tierFeature": "Funcție {tier}",
