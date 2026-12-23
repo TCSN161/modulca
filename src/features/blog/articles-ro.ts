@@ -161,6 +161,7 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
     readMinutes: 8,
     tags: ["cost-casa-modulara", "pret", "buget", "romania", "2026"],
     sections: [
+      CATUC_BANNER_RO, // BUG-ST22: remove when the CATUC version goes live
       {
         body: "La cheie este o expresie care ascunde mai mult decat arata. Doua case anuntate la 1.200 EUR/mp pot ajunge, la final, la 80.000 euro diferenta pentru beneficiar, daca nu intelegi ce intra si ce nu in pret. Acest articol desface costul total al unei case modulare in Romania, pe categorii, cu cifre actualizate pentru 2026 si trei scenarii de buget pentru o casa de 120 mp.",
       },
@@ -174,7 +175,7 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
       },
       {
         heading: "Componenta 2: Studii si documentatie preliminara",
-        body: "Inainte de a comanda orice modul, ai de facut:\n\n- Studiu geotehnic - 1.500-4.000 euro\n- Studiu topografic - 400-1.200 euro\n- Certificat de Urbanism + avize - 2.000-4.000 euro (taxe + tarife)\n- Proiectare arhitectura + rezistenta + instalatii - 4.000-12.000 euro (redus cu 30-50% pe case modulare cu configuratii standard)\n- Verificator de proiecte - 500-2.500 euro\n\nTotal: 2.000-6.000 euro pentru o casa modulara cu proiect standard, 8.000-25.000 euro pentru proiect custom complex. Plansele orientative din ModulCA te ajuta sa discuti cu arhitectul, dar nu inlocuiesc proiectul.",
+        body: "Inainte de a comanda orice modul, ai de facut:\n\n- Studiu geotehnic - 1.500-4.000 euro\n- Studiu topografic - 400-1.200 euro\n- Certificat de Urbanism + avize - orientativ 2.000-4.000 euro (taxe si tarifele emitentilor)\n- Proiectare arhitectura + rezistenta + instalatii - 4.000-12.000 euro (poate fi mai mic pentru configuratii standard)\n- Verificator de proiecte - 500-2.500 euro\n\nTaxele de autorizare dupa CATUC (Legea 169/2026): taxa pentru autorizatia de construire se calculeaza dupa art. 474 din Codul fiscal (Legea 227/2015), plus timbrul de arhitectura, daca este cazul (art. 313 alin. 1). Pentru lucrarile pe procedura simplificata de notificare, taxa este jumatate (art. 313 alin. 4). Autorizatia se emite in cel mult 30 de zile calendaristice de la dosarul complet; la cerere, in regim de urgenta, in 7 zile lucratoare, cu o taxa speciala (art. 273). Proiectul pentru autorizare se numeste acum PAC (fostul DTAC). Suma exacta o afli de la primarie.\n\nTotalul depinde mult de teren si de proiect: aduna liniile de mai sus pentru cazul tau. Plansele orientative din ModulCA te ajuta sa discuti cu arhitectul, dar nu inlocuiesc proiectul.",
       },
       {
         heading: "Componenta 3: Fundatia",

@@ -10,6 +10,7 @@ import { BLOG_ARTICLES_RO } from "./articles-ro";
 import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
+import { FALLBACK_PROJECTS } from "@/features/portfolio/service";
 
 const INVENTED = new RegExp(
   [
@@ -49,5 +50,11 @@ describe("no invented claims", () => {
 
   it.each([["ro", ro], ["en", en], ["nl", nl]])("%s: portfolio texts", (_l, m) => {
     expect(JSON.stringify(m.portfolio)).not.toMatch(INVENTED);
+  });
+
+  it("portfolio fallback: concepts only, no place, cost, build time or highlights", () => {
+    for (const p of FALLBACK_PROJECTS) {
+      expect([p.location, p.estimatedCostEur, p.assemblyDurationDays, p.highlights.length, p.heroImageUrl]).toEqual(["", 0, 0, 0, ""]);
+    }
   });
 });
