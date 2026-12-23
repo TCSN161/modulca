@@ -10,6 +10,15 @@ import type { PortalTimber } from "../../viewer/frameModel";
 import type { WallConfigs, WallSide, WallType } from "../../../store";
 import type { Door } from "../../../door";
 import { DoorTechSvg } from "../../shared/DoorPlanSvg";
+import { DIM_HALO } from "./dimensionText";
+
+/**
+ * Distances from the outer wall face, px, in bands that do not touch: opening
+ * width / section marker → wall | room | wall chain → overall size → grid
+ * circle. dimensionOverlap.test.tsx measures them.
+ */
+const TOP = { chain: 20, overall: 38, circle: 64 };
+const LEFT = { overall: 34, circle: 62 };
 
 interface FloorPlanProps {
   floorColor: string;
@@ -40,7 +49,7 @@ export default function FloorPlanDrawing({
 }: FloorPlanProps) {
   const S = 550 / 3000;
   const fpX = (800 - EXT * S) / 2;
-  const fpY = 100;
+  const fpY = 120;
   const w = EXT * S;
   const wt = WALL_THICKNESS * 1000 * S;
 
@@ -75,15 +84,15 @@ export default function FloorPlanDrawing({
       </defs>
 
       {/* Grid reference markers — architectural style with circles */}
-      <GridRef x={fpX - 28} y={fpY + w / 2} label="A" />
-      <GridRef x={fpX + w + 28} y={fpY + w / 2} label="B" />
-      <GridRef x={fpX + w / 2} y={fpY - 32} label="1" />
+      <GridRef x={fpX - LEFT.circle} y={fpY + w / 2} label="A" />
+      <GridRef x={fpX + w + 42} y={fpY + w / 2} label="B" />
+      <GridRef x={fpX + w / 2} y={fpY - TOP.circle} label="1" />
       <GridRef x={fpX + w / 2} y={fpY + w + 38} label="2" />
 
       {/* Grid lines — thin dashed lines connecting grid refs to the building */}
-      <line x1={fpX - 18} y1={fpY + w / 2} x2={fpX} y2={fpY + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
-      <line x1={fpX + w} y1={fpY + w / 2} x2={fpX + w + 18} y2={fpY + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
-      <line x1={fpX + w / 2} y1={fpY - 22} x2={fpX + w / 2} y2={fpY} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
+      <line x1={fpX - LEFT.circle + 10} y1={fpY + w / 2} x2={fpX} y2={fpY + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
+      <line x1={fpX + w} y1={fpY + w / 2} x2={fpX + w + 32} y2={fpY + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
+      <line x1={fpX + w / 2} y1={fpY - TOP.circle + 10} x2={fpX + w / 2} y2={fpY} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
       <line x1={fpX + w / 2} y1={fpY + w} x2={fpX + w / 2} y2={fpY + w + 28} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
 
       {/* Floor fill with tile pattern */}
@@ -201,28 +210,23 @@ export default function FloorPlanDrawing({
 
       {/* ═══ DIMENSION ANNOTATIONS — architectural style with oblique ticks ═══ */}
 
-      {/* Exterior horizontal dimension (top) — with proper tick marks */}
+      {/* Top: overall size, and under it wall | room | wall (outside, clear of the furniture) */}
       <DimensionLine
-        x1={fpX} y1={fpY - 14} x2={fpX + w} y2={fpY - 14}
+        x1={fpX} y1={fpY - TOP.overall} x2={fpX + w} y2={fpY - TOP.overall}
         label="3 000" offset={-6} fontSize={9}
       />
+      {([
+        [fpX, fpX + wt, WALL_THICKNESS * 1000],
+        [fpX + wt, fpX + w - wt, INT],
+        [fpX + w - wt, fpX + w, WALL_THICKNESS * 1000],
+      ] as const).map(([x1, x2, mm]) => (
+        <DimensionLine key={x1} x1={x1} y1={fpY - TOP.chain} x2={x2} y2={fpY - TOP.chain} label={String(mm)} offset={-4} fontSize={8} thin />
+      ))}
 
-      {/* Interior horizontal dimension */}
+      {/* Exterior vertical dimension (left), outside the section marker */}
       <DimensionLine
-        x1={fpX + wt} y1={fpY + wt + 14} x2={fpX + w - wt} y2={fpY + wt + 14}
-        label={String(INT)} offset={12} fontSize={8} thin
-      />
-
-      {/* Exterior vertical dimension (left) */}
-      <DimensionLine
-        x1={fpX - 14} y1={fpY} x2={fpX - 14} y2={fpY + w}
+        x1={fpX - LEFT.overall} y1={fpY} x2={fpX - LEFT.overall} y2={fpY + w}
         label="3 000" offset={-6} fontSize={9} vertical
-      />
-
-      {/* Wall thickness dimension — short callout on north wall */}
-      <DimensionLine
-        x1={fpX + w + 10} y1={fpY} x2={fpX + w + 10} y2={fpY + wt}
-        label={`${WALL_THICKNESS * 1000}`} offset={6} fontSize={7} thin
       />
 
       {/* North arrow — proper architectural symbol */}
@@ -326,7 +330,7 @@ function DimensionLine({
         {/* Label */}
         <text
           x={x1 + offset} y={(y1 + y2) / 2}
-          fontSize={fontSize} textAnchor="middle" fill="#000"
+          fontSize={fontSize} textAnchor="middle" fill="#000" {...DIM_HALO}
           transform={`rotate(-90, ${x1 + offset}, ${(y1 + y2) / 2})`}
         >
           {label}
@@ -342,7 +346,7 @@ function DimensionLine({
       <line x1={x1 - tickLen} y1={y1 - tickLen} x2={x1 + tickLen} y2={y1 + tickLen} stroke="#000" strokeWidth={sw} />
       <line x1={x2 - tickLen} y1={y1 - tickLen} x2={x2 + tickLen} y2={y1 + tickLen} stroke="#000" strokeWidth={sw} />
       {/* Label */}
-      <text x={(x1 + x2) / 2} y={y1 + offset} fontSize={fontSize} textAnchor="middle" fill="#000">
+      <text x={(x1 + x2) / 2} y={y1 + offset} fontSize={fontSize} textAnchor="middle" fill="#000" {...DIM_HALO}>
         {label}
       </text>
     </g>
@@ -484,8 +488,8 @@ function WallSegment2D({
               swingDir={doorSwingSide === "top" ? "up" : "down"}
               orientation="horizontal"
             />
-            {/* Opening dimension */}
-            <text x={x + gapStart + openingW / 2} y={y + thickness + 10} fontSize="6" textAnchor="middle" fill="#555">900</text>
+            {/* Opening dimension — outside the wall, so it never meets furniture */}
+            <text x={x + gapStart + openingW / 2} y={side === "north" ? y - 5 : y + thickness + 10} fontSize="6" textAnchor="middle" fill="#555" {...DIM_HALO}>900</text>
           </>
         ) : (
           <>
@@ -535,8 +539,8 @@ function WallSegment2D({
             <line x1={x + gapStart + 2} y1={y + thickness * 0.65} x2={x + gapEnd - 2} y2={y + thickness * 0.65} stroke="#4DA6FF" strokeWidth="1.2" />
             {/* Center mullion */}
             <line x1={x + gapStart + openingW / 2} y1={y + thickness * 0.25} x2={x + gapStart + openingW / 2} y2={y + thickness * 0.75} stroke="#000" strokeWidth="0.3" />
-            {/* Opening dimension */}
-            <text x={x + gapStart + openingW / 2} y={y + thickness + 10} fontSize="6" textAnchor="middle" fill="#555">1200</text>
+            {/* Opening dimension — outside the wall, so it never meets furniture */}
+            <text x={x + gapStart + openingW / 2} y={side === "north" ? y - 5 : y + thickness + 10} fontSize="6" textAnchor="middle" fill="#555" {...DIM_HALO}>{wallType === "window-high" ? 600 : 1200}</text>
           </>
         ) : (
           <>
