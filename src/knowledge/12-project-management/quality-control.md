@@ -63,7 +63,7 @@ Modular construction offers inherent quality advantages: factory-controlled envi
 - Quality management system certification is the baseline for any modular factory
 - Covers design control, procurement, production, inspection, and corrective actions
 - Annual surveillance audits by accredited certification body
-- ModulCA requires all partner factories to hold valid ISO 9001 certification
+- Ask the factory for a valid ISO 9001 certificate (ModulCA works with no factory yet)
 
 ### CE Marking for Structural Elements
 - Structural timber products: EN 14081 (solid timber), EN 14080 (glulam)
@@ -99,7 +99,7 @@ For every ModulCA project, the following documents must be produced:
 
 ## ModulCA Application
 
-ModulCA implements a dual-layer QC system. In the factory, each module receives a digital quality passport with dimensional checks, photo documentation, and material certificates before dispatch. On site, the assembly team follows a standardized checklist that must be completed and photographed at each phase before the next phase begins. The platform stores all QC documentation linked to the specific project, creating a permanent quality record accessible to the homeowner. This digital trail supports warranty claims and future resale due diligence.
+ModulCA does not run quality control yet: it has no factory and no built project. A good practice to ask from your builder: a quality record for each module before dispatch (dimensions, photos, material certificates) and a photographed checklist at each site phase. Keep these records for warranty claims and resale.
 
 ## References
 

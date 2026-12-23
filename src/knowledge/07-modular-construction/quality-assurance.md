@@ -117,11 +117,7 @@ ISC oversees construction quality in Romania:
 
 ## ModulCA Application
 
-ModulCA's module specifications are designed for factory quality control. Each module type has a standardized bill of materials and inspection checklist. The platform generates:
-- Material quantity takeoffs per module
-- Quality inspection checklists (printable PDF)
-- Photo documentation templates for concealed works
-- ISC-ready documentation packages
+ModulCA's module specifications are designed for factory quality control. The aim is a standard bill of materials and inspection checklist for each module type. The platform does not generate these documents yet; the builder and the site supervisor keep them.
 
 ## References
 

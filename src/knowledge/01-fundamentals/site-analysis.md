@@ -69,11 +69,11 @@ Before designing, you must understand the site. Site analysis examines the physi
 **Design implication**: South-facing windows receive sun year-round. Overhangs of ~0.6m on south windows block summer sun (68°) but admit winter sun (22°).
 
 ## ModulCA Application
-ModulCA's design platform includes site analysis tools:
+ModulCA's design platform includes simple site tools:
 - **Land selection step**: Map-based site identification
-- **Orientation tool**: Place modules based on sun path
-- **Module rotation**: Optimize for views, sun, and access
-- **Setback visualization**: Show building envelope from CU constraints
+- **Module rotation**: Turn the layout for views, sun, and access
+
+It does not read the CU or check setbacks for you: an architect checks these.
 
 ## References
 - Neufert Architects' Data — Site planning

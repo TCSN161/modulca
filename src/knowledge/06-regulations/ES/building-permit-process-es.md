@@ -82,7 +82,7 @@ Spain's building system is governed by the LOE (Building Regulation Act) and the
 | Permit cost | 2-4% of budget | Free (but taxes) | Varies | Low |
 
 ## ModulCA Application
-- **CTE compliance**: ModulCA modules can be pre-certified for CTE structural, thermal, and fire requirements
+- **CTE compliance**: a module type could be certified once for CTE structural, thermal, and fire requirements (ModulCA has no certified modules yet)
 - **Aparejador partner**: Need local aparejador in each market region — construction management is a separate profession
 - **Seguro decenal**: Factory-built quality helps negotiate better insurance rates — documented QA process
 - **Climate advantage**: Southern Spain benefits from passive solar design — ModulCA orientation optimization

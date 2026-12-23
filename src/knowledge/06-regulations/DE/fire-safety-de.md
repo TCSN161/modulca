@@ -120,7 +120,7 @@ All 16 German states now mandate smoke detectors in residential buildings:
 - **GK 1-2 simplicity**: Single-family ModulCA homes face minimal fire requirements — no encapsulation, no fire safety concept
 - **Factory fire sealing**: Module-to-module fire-rated joints can be quality-controlled in the factory — consistent Brandschutz
 - **CLT fire performance**: CLT chars predictably at ~0.7mm/min — inherent fire resistance simplifies REI calculations
-- **Smoke detectors included**: ModulCA modules can be delivered with DIN 14676 smoke detectors pre-installed
+- **Smoke detectors included**: ModulCA module designs can specify DIN 14676 smoke detectors, fitted by the builder
 - **Scalable to GK 4**: Multi-family modular buildings achievable with K260 encapsulation — pre-applied in factory
 
 ## References

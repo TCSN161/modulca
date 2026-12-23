@@ -69,5 +69,5 @@ Italy has two parallel systems: the **Catasto** (cadastre — physical/fiscal de
 For Italy market entry:
 - **Category A/7 (Villini)**: Most ModulCA homes classified here
 - **Rendita catastale**: Determines IMU property tax — modular may benefit from lower rendita
-- **DOCFA filing**: ModulCA provides standardized floor plans compatible with DOCFA submission
+- **DOCFA filing**: ModulCA indicative floor plans can be a starting point; a surveyor draws the DOCFA plans
 - **Cadastral maps**: Free via Sister — integrate into land analysis step

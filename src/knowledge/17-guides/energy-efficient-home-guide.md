@@ -329,7 +329,7 @@ Energy-efficient homes command a 5–15% premium in the Romanian real estate mar
 
 ## How ModulCA Helps with Energy Efficiency
 
-Modular homes built in factory conditions inherently achieve better air tightness and insulation consistency than site-built alternatives. ModulCA's Step 6 (Structure & Materials) and Step 8 (Energy & Sustainability) help you compare insulation packages, HVAC options, and renewable energy systems with real cost and performance data, ensuring your home meets or exceeds nZEB requirements within your budget.
+Modular homes built in factory conditions inherently achieve better air tightness and insulation consistency than site-built alternatives. ModulCA lets you choose finishes and see an indicative cost. It does not calculate energy performance: an energy auditor checks nZEB.
 
 ---
 

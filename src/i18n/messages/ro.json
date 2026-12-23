@@ -734,8 +734,8 @@
     "metaTitle": "Portofoliu",
     "hero": {
       "label": "Portofoliu",
-      "title": "Construit cu ModulCA",
-      "subtitle": "Case modulare reale designate folosind grila noastră de precizie 3×3m. De la studiouri compacte până la curți familiale — filtrează după țară, dimensiune sau cost pentru a găsi inspirație pentru propriul proiect."
+      "title": "Concepte ModulCA",
+      "subtitle": "Concepte modulare pe grila noastră de 3×3 m. ModulCA nu are încă nicio clădire construită: imaginile sunt randări și imagini AI."
     },
     "stats": {
       "featuredProjects": "Proiecte recomandate",
@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Gata să-ți designezi casa modulară?",
-      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje, obține estimări instant de cost și conectează-te cu constructori certificați.",
+      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje, vezi un cost orientativ.",
       "startFree": "Începe designul — gratuit",
       "askAi": "Întreabă arhitectul AI"
     }

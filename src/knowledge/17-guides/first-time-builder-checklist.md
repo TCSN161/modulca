@@ -318,7 +318,7 @@ Update this weekly. If any category exceeds budget, reduce another category or u
 
 ## How ModulCA Supports First-Time Builders
 
-ModulCA was designed specifically for people building their first home. The platform's 13-step process mirrors this checklist, guiding you from initial exploration through to move-in. Each step provides the information, tools, and checklists you need at that specific moment, so you never feel lost in the complexity of the building process.
+ModulCA was designed specifically for people building their first home. The platform's 13-step process follows the design part of this checklist, from first ideas to a presentation you can discuss with an architect. The permit, the build and the move-in are done with an architect and a builder.
 
 ---
 

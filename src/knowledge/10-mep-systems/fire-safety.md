@@ -29,7 +29,7 @@ Fire ratings, detection, and escape requirements for modular dwellings.
 | Cladding reaction | Class B-s2, d0 | Euroclass minimum |
 
 ## ModulCA Application
-Each ModulCA module achieves REI 60 fire rating through factory-installed gypsum board lining. Smoke detectors and emergency lighting are pre-wired during factory assembly. Module-to-module connections include fire stops at all penetrations.
+Each ModulCA module is designed for an REI 60 fire rating through factory-installed gypsum board lining (not tested yet). Smoke detectors and emergency lighting would be pre-wired during factory assembly. Module-to-module connections include fire stops at all penetrations.
 
 ## References
 - EN 13501 — Fire classification of construction products

@@ -3,7 +3,7 @@ id: "timeline-planning"
 title: "Construction Timeline for Modular Homes"
 category: "project-management"
 tags: ["timeline", "schedule", "planning", "gantt", "construction-speed"]
-sources: ["ModulCA Project Data 2024-2026", "European Modular Building Institute", "Romanian Building Authority (ISC)"]
+sources: ["European Modular Building Institute", "Romanian Building Authority (ISC)"]
 difficulty: "beginner"
 lastUpdated: "2026-04-11"
 proOnly: true
@@ -70,11 +70,10 @@ Modular construction compresses total project time by 40-60% compared to traditi
 
 ## ModulCA Application
 
-ModulCA's platform provides automated timeline generation based on the configured home design, selected location, and local permit requirements. The configurator outputs a milestone schedule at the end of the design phase. Factory production scheduling is integrated, and customers receive real-time updates on module fabrication progress. The parallel workflow (factory + site prep) is the core efficiency advantage of the ModulCA system.
+ModulCA does not make a project schedule and has no factory, so it gives no production updates. The parallel workflow (factory + site prep) is the main time advantage of modular building: ask your builder for a milestone schedule.
 
 ## References
 
-- ModulCA Project Data 2024-2026
 - European Modular Building Institute: "Offsite Construction Timelines" (2024)
 - Romanian ISC permit processing statistics (2024-2025)
 - Dutch Omgevingsloket processing time reports (2024-2025)

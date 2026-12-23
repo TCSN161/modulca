@@ -128,8 +128,8 @@ Check servitudes via: PLU annexes, mairie, géoportail-urbanisme.gouv.fr, and th
 | 6 | Request CUb for certainty | Mairie (Cerfa 13410) |
 
 ## ModulCA Application
-- **PLU appearance rules**: Module facade materials and colors must match PLU Art. 11 — ModulCA offers configurable finishes
-- **Height compliance**: ModulCA 2-story homes typically 6-7m — well within most PLU height limits of 9-12m
+- **PLU appearance rules**: Module facade materials and colors must match PLU Art. 11 — ModulCA lets you choose finishes in the design
+- **Height compliance**: a 2-storey modular home is typically 6-7m — well within most PLU height limits of 9-12m (the ModulCA configurator does ground-floor buildings only)
 - **Emprise au sol**: Compact modular footprint allows efficient CES use on smaller plots
 - **Setback compliance**: Module placement plan respects Art. 6 and Art. 7 boundary setbacks
 - **CUb recommended**: Always request a CUb before committing to a ModulCA project on a new plot
