@@ -27,6 +27,7 @@ const PUBLIC_PATHS = [
   "/quiz",
   "/privacy",
   "/terms",
+  "/retragere", // withdrawal function: must work without an account (OUG 34/2014 art. 11^1)
   "/wizard",
   "/faq",
   "/press",

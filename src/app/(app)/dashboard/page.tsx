@@ -11,6 +11,7 @@ import { getBetaPromoDaysLeft, getEffectiveTier, getTierConfig, isBonusPremiumAc
 import { getStyleDirection } from "@/features/design/styles";
 import { useUiText } from "@/i18n/useUiText";
 import { openCustomerPortal, portalFallbackMessage } from "@/shared/lib/stripe";
+import WithdrawalLink from "@/features/withdrawal/components/WithdrawalLink";
 import { BUILDING_PRESETS } from "@/shared/types";
 import { useTranslations } from "next-intl";
 import { usePlanProjects } from "@/features/plan-limits/usePlanProjects";
@@ -532,6 +533,7 @@ export default function DashboardPage() {
                   {portalMsg}
                 </p>
               )}
+              <WithdrawalLink className="mt-3 inline-block text-xs text-brand-olive-700 underline" />
             </div>
           )}
         </div>
