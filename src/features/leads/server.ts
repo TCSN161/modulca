@@ -30,7 +30,7 @@ const EMAILS_PER_DAY = 40;
 const db = () => getSupabaseServer() as any;
 
 type DbError = { code?: string; message?: string } | null;
-const isMissingTable = (e: DbError) => !!e && ["42P01", "PGRST205"].includes(e.code ?? "");
+export const isMissingTable = (e: DbError) => !!e && ["42P01", "PGRST205"].includes(e.code ?? "");
 
 function report(err: unknown, action: string) {
   Sentry.captureException(err instanceof Error ? err : new Error((err as DbError)?.message ?? String(err)), { tags: { source: "leads", action } });
@@ -74,7 +74,7 @@ export function memoryAllow(key: string, max: number, windowMs: number): boolean
 }
 
 /** Daily cap in the database (012 counters); in memory per instance before migration 020. */
-async function dailyAllow(subject: string, max: number): Promise<boolean> {
+export async function dailyAllow(subject: string, max: number): Promise<boolean> {
   const sb = db();
   if (sb) {
     const { data, error } = await sb.rpc("consume_quota", { p_subject: subject, p_kind: "lead", p_day_limit: max, p_month_limit: -1 });
@@ -84,9 +84,10 @@ async function dailyAllow(subject: string, max: number): Promise<boolean> {
   return memoryAllow(`day|${subject}`, max, DAY);
 }
 
-export async function allowRequest(req: Request): Promise<boolean> {
+/** Each scope counts apart: contact messages never use up the withdrawal form's limit. */
+export async function allowRequest(req: Request, scope: "lead" | "withdrawal" = "lead"): Promise<boolean> {
   const subject = getGuestSubject(req); // hashed IP, never the raw one
-  return memoryAllow(`burst|${subject}`, BURST.max, BURST.windowMs) && dailyAllow(`lead:${subject}`, PER_DAY);
+  return memoryAllow(`burst|${scope}|${subject}`, BURST.max, BURST.windowMs) && dailyAllow(`${scope}:${subject}`, PER_DAY);
 }
 
 /* ── email ── */

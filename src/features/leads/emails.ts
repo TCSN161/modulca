@@ -12,14 +12,14 @@ export function esc(v: unknown): string {
   return String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
-function layout(lang: Locale, body: string): string {
+export function layout(lang: Locale, body: string): string {
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:24px;background:#f9fafb;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.6;color:#374151;">
 <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;">
 <p style="margin:0 0 20px;font-size:20px;font-weight:bold;color:${TEAL};">ModulCA</p>${body}</div></body></html>`;
 }
 
-const row = (k: string, v: unknown) =>
+export const row = (k: string, v: unknown) =>
   v === undefined || v === null || v === "" ? "" : `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;vertical-align:top;">${k}</td><td style="padding:4px 0;">${esc(v)}</td></tr>`;
 
 /* ── To the team (always Romanian) ── */

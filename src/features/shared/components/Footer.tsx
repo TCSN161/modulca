@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import WithdrawalLink from "@/features/withdrawal/components/WithdrawalLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 /**
@@ -114,6 +115,9 @@ export default function Footer() {
                 <Link href="/terms" className="text-xs text-brand-gray hover:text-brand-charcoal transition-colors">
                   {t("legal.terms")}
                 </Link>
+              </li>
+              <li>
+                <WithdrawalLink className="text-xs font-semibold text-brand-charcoal underline hover:text-brand-olive-700 transition-colors" />
               </li>
               <li>
                 <Link href="/cookies" className="text-xs text-brand-gray hover:text-brand-charcoal transition-colors">
