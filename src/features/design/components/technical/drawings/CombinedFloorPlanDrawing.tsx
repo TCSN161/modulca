@@ -12,7 +12,17 @@ import { portalPlan } from "../../viewer/frameModel";
 import { buildHouse } from "../../viewer/houseModel";
 import { WALL_THICKNESS } from "../drawingConstants";
 import CombinedWall from "./CombinedWall";
+import { DIM_HALO } from "./dimensionText";
 import { cellCentreMm, gridAxesMm, gridSpanMm } from "./pitchGrid";
+
+/**
+ * Distances from the outer wall face, px, in bands that do not touch:
+ * section marker (left only) → module chain → overall size → grid circles.
+ * dimensionOverlap.test.tsx measures them.
+ */
+const TOP = { chain: 20, overall: 36, circle: 60 };
+const LEFT = { chain: 34, overall: 50, circle: 74 };
+const GRID_R = 10;
 
 interface CombinedFloorPlanProps {
   modules: ModuleConfig[];
@@ -51,13 +61,14 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
   const rowAxes = gridAxesMm(gridRows);
 
   // Scale to fit in drawing area
-  const maxDrawW = 680;
+  // left: grid circles; right: north arrow + legend; top: title, then grid circles
+  const maxDrawW = 590;
   const maxDrawH = 600;
   const S = Math.min(maxDrawW / totalW_mm, maxDrawH / totalH_mm);
   const drawW = totalW_mm * S;
   const drawH = totalH_mm * S;
-  const originX = (800 - drawW) / 2;
-  const originY = 95 + (maxDrawH - drawH) / 2;
+  const originX = 100 + (maxDrawW - drawW) / 2;
+  const originY = 135 + (maxDrawH - drawH) / 2;
 
   const WT = WALL_THICKNESS * 1000 * S;
 
@@ -81,18 +92,50 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
         </pattern>
       </defs>
 
+      {/* ═══ GRID REFERENCE LABELS (first, so the dimension texts stay on top of the grid lines) ═══ */}
+      {/* Columns (A, B, C...) */}
+      {Array.from({ length: gridCols }, (_, i) => {
+        const cx = originX + cellCentreMm(i) * S;
+        const letter = String.fromCharCode(65 + i);
+        return (
+          <g key={`col-${i}`}>
+            <circle cx={cx} cy={originY - TOP.circle} r={GRID_R} fill="none" stroke="#000" strokeWidth="0.7" />
+            <text x={cx} y={originY - TOP.circle + 4} fontSize="10" fontWeight="bold" textAnchor="middle" fill="#000">
+              {letter}
+            </text>
+            {/* Grid line extending down */}
+            <line x1={cx} y1={originY - TOP.circle + GRID_R} x2={cx} y2={originY} stroke="#000" strokeWidth="0.15" strokeDasharray="1,3" />
+          </g>
+        );
+      })}
+
+      {/* Rows (1, 2, 3...) */}
+      {Array.from({ length: gridRows }, (_, i) => {
+        const cy = originY + cellCentreMm(i) * S;
+        return (
+          <g key={`row-${i}`}>
+            <circle cx={originX - LEFT.circle} cy={cy} r={GRID_R} fill="none" stroke="#000" strokeWidth="0.7" />
+            <text x={originX - LEFT.circle} y={cy + 4} fontSize="10" fontWeight="bold" textAnchor="middle" fill="#000">
+              {i + 1}
+            </text>
+            {/* Grid line extending right */}
+            <line x1={originX - LEFT.circle + GRID_R} y1={cy} x2={originX} y2={cy} stroke="#000" strokeWidth="0.15" strokeDasharray="1,3" />
+          </g>
+        );
+      })}
+
       {/* ═══ DIMENSION CHAINS ═══ */}
       {/* Top — overall width with per-module breakdown */}
       {(() => {
-        const dy = originY - 20;
-        const chainDy = originY - 36;
+        const dy = originY - TOP.chain;
+        const chainDy = originY - TOP.overall;
         return (
           <g>
             {/* Overall dimension */}
             <line x1={originX} y1={chainDy} x2={originX + drawW} y2={chainDy} stroke="#000" strokeWidth="0.5" />
             <line x1={originX - 3} y1={chainDy - 3} x2={originX + 3} y2={chainDy + 3} stroke="#000" strokeWidth="0.5" />
             <line x1={originX + drawW - 3} y1={chainDy - 3} x2={originX + drawW + 3} y2={chainDy + 3} stroke="#000" strokeWidth="0.5" />
-            <text x={originX + drawW / 2} y={chainDy - 5} fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold">
+            <text x={originX + drawW / 2} y={chainDy - 5} fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold" {...DIM_HALO}>
               {totalW_mm}
             </text>
 
@@ -105,7 +148,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
                   <line x1={x1} y1={dy} x2={x2} y2={dy} stroke="#000" strokeWidth="0.3" />
                   <line x1={x1 - 2} y1={dy - 2} x2={x1 + 2} y2={dy + 2} stroke="#000" strokeWidth="0.3" />
                   <line x1={x2 - 2} y1={dy - 2} x2={x2 + 2} y2={dy + 2} stroke="#000" strokeWidth="0.3" />
-                  <text x={(x1 + x2) / 2} y={dy - 3} fontSize="7" textAnchor="middle" fill="#555">{a - colAxes[i]}</text>
+                  <text x={(x1 + x2) / 2} y={dy - 3} fontSize="7" textAnchor="middle" fill="#555" {...DIM_HALO}>{a - colAxes[i]}</text>
                 </g>
               );
             })}
@@ -119,8 +162,8 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
 
       {/* Left — overall height */}
       {(() => {
-        const dx = originX - 20;
-        const chainDx = originX - 36;
+        const dx = originX - LEFT.chain;
+        const chainDx = originX - LEFT.overall;
         return (
           <g>
             {/* Overall dimension */}
@@ -129,7 +172,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
             <line x1={chainDx - 3} y1={originY + drawH - 3} x2={chainDx + 3} y2={originY + drawH + 3} stroke="#000" strokeWidth="0.5" />
             <text
               x={chainDx - 5} y={originY + drawH / 2}
-              fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold"
+              fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold" {...DIM_HALO}
               transform={`rotate(-90, ${chainDx - 5}, ${originY + drawH / 2})`}
             >
               {totalH_mm}
@@ -146,7 +189,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
                   <line x1={dx - 2} y1={y2 - 2} x2={dx + 2} y2={y2 + 2} stroke="#000" strokeWidth="0.3" />
                   <text
                     x={dx - 3} y={(y1 + y2) / 2}
-                    fontSize="7" textAnchor="middle" fill="#555"
+                    fontSize="7" textAnchor="middle" fill="#555" {...DIM_HALO}
                     transform={`rotate(-90, ${dx - 3}, ${(y1 + y2) / 2})`}
                   >
                     {a - rowAxes[i]}
@@ -161,38 +204,6 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules }: Combin
           </g>
         );
       })()}
-
-      {/* ═══ GRID REFERENCE LABELS ═══ */}
-      {/* Columns (A, B, C...) */}
-      {Array.from({ length: gridCols }, (_, i) => {
-        const cx = originX + cellCentreMm(i) * S;
-        const letter = String.fromCharCode(65 + i);
-        return (
-          <g key={`col-${i}`}>
-            <circle cx={cx} cy={originY - 48} r="10" fill="none" stroke="#000" strokeWidth="0.7" />
-            <text x={cx} y={originY - 44} fontSize="10" fontWeight="bold" textAnchor="middle" fill="#000">
-              {letter}
-            </text>
-            {/* Grid line extending down */}
-            <line x1={cx} y1={originY - 38} x2={cx} y2={originY} stroke="#000" strokeWidth="0.15" strokeDasharray="1,3" />
-          </g>
-        );
-      })}
-
-      {/* Rows (1, 2, 3...) */}
-      {Array.from({ length: gridRows }, (_, i) => {
-        const cy = originY + cellCentreMm(i) * S;
-        return (
-          <g key={`row-${i}`}>
-            <circle cx={originX - 48} cy={cy} r="10" fill="none" stroke="#000" strokeWidth="0.7" />
-            <text x={originX - 48} y={cy + 4} fontSize="10" fontWeight="bold" textAnchor="middle" fill="#000">
-              {i + 1}
-            </text>
-            {/* Grid line extending right */}
-            <line x1={originX - 38} y1={cy} x2={originX} y2={cy} stroke="#000" strokeWidth="0.15" strokeDasharray="1,3" />
-          </g>
-        );
-      })}
 
       {/* ═══ RENDER EACH MODULE ═══ */}
       {modules.map((mod) => {
