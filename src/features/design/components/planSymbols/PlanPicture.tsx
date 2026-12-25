@@ -1,6 +1,7 @@
 /**
  * A whole house in plan with real furniture symbols, in two looks:
- *  - "line": technical, black on white, timber walls, axes and dimensions;
+ *  - "line": technical, with timber walls, axes and dimensions. `ink` "material" (screen, PDF, colour
+ *    print) keeps the wood coloured and the axes red; "grey" is the same drawing for a black and white print;
  *  - "color": for the site and presentations, wood floor, shadows, garden, people.
  */
 import { gridBox, moduleXY } from "@/features/permit-package/drawings/geometry";
@@ -40,7 +41,7 @@ function Floor({ x, y, w, h, wet }: { x: number; y: number; w: number; h: number
   return <g>{out}</g>;
 }
 
-export default function PlanPicture({ modules: raw, look, title, tx = (s) => s }: { modules: ModuleConfig[]; look: PlanLook; title?: string; tx?: (s: string) => string }) {
+export default function PlanPicture({ modules: raw, look, ink = "material", title, tx = (s) => s }: { modules: ModuleConfig[]; look: PlanLook; ink?: "material" | "grey"; title?: string; tx?: (s: string) => string }) {
   const modules = withHouseDoors(raw), built = modules.map(openJoints);
   const minRow = Math.min(...modules.map((m) => m.row)), minCol = Math.min(...modules.map((m) => m.col));
   const at = (m: ModuleConfig) => { const o = moduleOrigin(m.row - minRow, m.col - minCol); return { x: o.x * PX, y: o.z * PX }; };
@@ -123,7 +124,7 @@ export default function PlanPicture({ modules: raw, look, title, tx = (s) => s }
           </g>
           {person()}
         </g>
-      ) : <g filter="url(#plan-grey)"><TimberPlan modules={modules} x={0} y={0} pxPerM={PX} /></g>}
+      ) : <g filter={ink === "grey" ? "url(#plan-grey)" : undefined}><TimberPlan modules={modules} x={0} y={0} pxPerM={PX} /></g>}
       {modules.map((m) => {
         const { furniture, overrides } = getModuleLayout(m), c = at(m);
         const name = tx(MODULE_TYPES.find((t) => t.id === m.moduleType)?.label ?? m.moduleType), area = `${(ROOM_INTERIOR_M ** 2).toFixed(2).replace(".", ",")} m²`;
@@ -138,7 +139,7 @@ export default function PlanPicture({ modules: raw, look, title, tx = (s) => s }
         return null;
       })}
       {!color && <>
-        <PlanAxes axes={axes} x={0} y={0} w={W} h={H} pxPerM={PX} top={92} left={92} />
+        <PlanAxes axes={axes} x={0} y={0} w={W} h={H} pxPerM={PX} top={92} left={92} color={ink === "grey" ? "#000" : "#C0391F"} />
         <AxisChain stops={[0, ...axes.x.map((a) => a.m), W / PX]} at={-28} from={0} pxPerM={PX} size={11} />
         <AxisChain stops={[0, W / PX]} at={-54} from={0} pxPerM={PX} size={11} />
         <AxisChain vertical stops={[0, ...axes.y.map((a) => a.m), H / PX]} at={-28} from={0} pxPerM={PX} size={11} />

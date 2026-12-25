@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- a plain node script */
 // Room names (RO) on a render of plan_topview.py: on the floor, clear of furniture and door swings.
 //   node scripts/blender/plan_labels.cjs <house.json> <render.png> <out.png>
 const sharp=require("sharp"),fs=require("fs");const [,,json,png,out]=process.argv;

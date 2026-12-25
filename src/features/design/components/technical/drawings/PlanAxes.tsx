@@ -3,18 +3,20 @@ import { DIM_HALO } from "./dimensionText";
 import type { Axis } from "./TimberPlan";
 
 /** Bubbles above and to the left of the plan; the lines run across it, through the posts. */
-export function PlanAxes({ axes, x, y, w, h, pxPerM, top, left, r = 10 }: {
+export function PlanAxes({ axes, x, y, w, h, pxPerM, top, left, r = 10, color = "#000" }: {
   axes: { x: Axis[]; y: Axis[] };
   /** The drawing on the sheet, px. */
   x: number; y: number; w: number; h: number; pxPerM: number;
   /** Distance of the bubble centres from the plan, px. */
   top: number; left: number; r?: number;
+  /** Red on a coloured plan, so an axis is never read as a wall or a dimension. */
+  color?: string;
 }) {
-  const line = { stroke: "#000", strokeWidth: 0.35, strokeDasharray: "9,2.5,1.5,2.5" };
+  const line = { stroke: color, strokeWidth: color === "#000" ? 0.35 : 0.6, strokeDasharray: "9,2.5,1.5,2.5" };
   const bubble = (cx: number, cy: number, label: string) => (
     <g>
-      <circle cx={cx} cy={cy} r={r} fill="#fff" stroke="#000" strokeWidth="0.7" />
-      <text x={cx} y={cy + 4} fontSize="11" fontWeight="bold" textAnchor="middle" fill="#000">{label}</text>
+      <circle cx={cx} cy={cy} r={r} fill="#fff" stroke={color} strokeWidth="0.7" />
+      <text x={cx} y={cy + 4} fontSize="11" fontWeight="bold" textAnchor="middle" fill={color}>{label}</text>
     </g>
   );
   return (
