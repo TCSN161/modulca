@@ -9,7 +9,7 @@
 import { gridBox, moduleXY } from "@/features/permit-package/drawings/geometry";
 import { moduleOpenings, OpeningSymbol, wallFrame, type PlanOpening } from "@/features/permit-package/drawings/planFloor";
 import { planSides, type PlanSides } from "@/features/permit-package/drawings/sharedPlan";
-import { HousePlan } from "@/features/permit-package/drawings/structure";
+import { frameLines, HousePlan } from "@/features/permit-package/drawings/structure";
 import { cellKey } from "../../../houseWalls";
 import { MODULE_EXTERIOR_M, MODULE_WALL_M } from "../../../specs/moduleSpec";
 import type { ModuleConfig, WallSide } from "../../../store";
@@ -68,7 +68,6 @@ export default function TimberPlan({ modules, x, y, pxPerM, only }: {
       return o ? [{ m, side, o, interior: ps.shared.includes(side) }] : [];
     });
   });
-  const joints = built.flatMap((m) => sides.get(cellKey(m.row, m.col))!.open.map((side) => ({ m, side })));
   const clip = onlyKey && `timber-clip-${only.row}-${only.col}`;
   const line = 0.01 * MM;
   return (
@@ -84,11 +83,6 @@ export default function TimberPlan({ modules, x, y, pxPerM, only }: {
             const o = planOpening(m, side, sides.get(cellKey(m.row, m.col))!);
             return o ? [o] : [];
           }} />
-        {joints.map(({ m, side }) => {
-          const at = wallAt(m, side);
-          const [a, z] = [at(0, MODULE_WALL_M / 2), at(MODULE_EXTERIOR_M, MODULE_WALL_M / 2)];
-          return <line key={`${m.row},${m.col},${side}`} x1={a[0]} y1={a[1]} x2={z[0]} y2={z[1]} stroke="#000" strokeWidth={0.13} strokeDasharray="3 1.5" />;
-        })}
       </g>
       {openings.map(({ m, side, o, interior }) => (
         <g key={`${m.row},${m.col},${side}`} data-opening={o.kind}>
@@ -97,6 +91,24 @@ export default function TimberPlan({ modules, x, y, pxPerM, only }: {
       ))}
     </g>
   );
+}
+
+export interface Axis { label: string; m: number }
+
+/**
+ * Structural axes, through the middle of the 10 × 10 posts (Costin, 26 Dec
+ * 2026): letters west → east, numbers north → south, m from the house's outer
+ * north-west corner. A deck without a roof has no posts, so no axis.
+ */
+export function structuralAxes(modules: ModuleConfig[]): { x: Axis[]; y: Axis[] } {
+  const built = modules.filter((m) => !isUncovered(m)).map(openJoints);
+  if (!built.length) return { x: [], y: [] };
+  const o = moduleXY(gridOrigin(built), gridBox(modules)), lines = frameLines(built);
+  const at = (v: number) => Math.round(v * 1000) / 1000;
+  return {
+    x: lines.x.map((v, i) => ({ label: String.fromCharCode(65 + i), m: at(v + o.x) })),
+    y: lines.y.map((v, i) => ({ label: String(i + 1), m: at(v + o.y) })),
+  };
 }
 
 /** Floor swept by every inward or outward door leaf, m from the house's outer north-west corner: a room name stays off it. */

@@ -9,8 +9,9 @@ import { coverOf, isCoveredTerrace } from "../../../terraceRoof";
 import { WALL_THICKNESS } from "../drawingConstants";
 import { DIM_HALO } from "./dimensionText";
 import { PlanFurniture } from "./PlanTexts";
-import TimberPlan, { doorSwings } from "./TimberPlan";
-import { cellCentreMm, gridAxesMm, gridSpanMm } from "./pitchGrid";
+import { AxisChain, PlanAxes } from "./PlanAxes";
+import TimberPlan, { doorSwings, structuralAxes } from "./TimberPlan";
+import { cellCentreMm, gridSpanMm } from "./pitchGrid";
 
 /**
  * Distances from the outer wall face, px, in bands that do not touch:
@@ -19,7 +20,6 @@ import { cellCentreMm, gridAxesMm, gridSpanMm } from "./pitchGrid";
  */
 const TOP = { chain: 20, overall: 36, circle: 60 };
 const LEFT = { chain: 34, overall: 50, circle: 74 };
-const GRID_R = 10;
 
 interface CombinedFloorPlanProps {
   modules: ModuleConfig[];
@@ -55,8 +55,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
   // 5.36: modules on the 2.75 m pitch, one shared wall (sharedWalls.ts): n × 2750 + 250
   const totalW_mm = gridSpanMm(gridCols);
   const totalH_mm = gridSpanMm(gridRows);
-  const colAxes = gridAxesMm(gridCols);
-  const rowAxes = gridAxesMm(gridRows);
+  const axes = structuralAxes(rawModules);
 
   // Scale to fit in drawing area
   // left: grid circles; right: north arrow + legend; top: title, then grid circles
@@ -74,123 +73,11 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
   const totalArea = footprint(modules).builtArea;
   const single = modules.length === 1;
   const px = 1000 * S;
+  const cutY = originY + cellCentreMm(Math.floor((gridRows - 1) / 2)) * S;
   const swings = doorSwings(modules).map((r) => ({ x: originX + r.x * px, y: originY + r.y * px, w: r.w * px, h: r.h * px }));
 
   return (
     <g>
-      {/* ═══ GRID REFERENCE LABELS (first, so the dimension texts stay on top of the grid lines) ═══ */}
-      {/* Columns (A, B, C...) */}
-      {Array.from({ length: gridCols }, (_, i) => {
-        const cx = originX + cellCentreMm(i) * S;
-        const letter = String.fromCharCode(65 + i);
-        return (
-          <g key={`col-${i}`}>
-            <circle cx={cx} cy={originY - TOP.circle} r={GRID_R} fill="none" stroke="#000" strokeWidth="0.7" />
-            <text x={cx} y={originY - TOP.circle + 4} fontSize="10" fontWeight="bold" textAnchor="middle" fill="#000">
-              {letter}
-            </text>
-            {/* Grid line extending down */}
-            <line x1={cx} y1={originY - TOP.circle + GRID_R} x2={cx} y2={originY} stroke="#000" strokeWidth="0.15" strokeDasharray="1,3" />
-          </g>
-        );
-      })}
-
-      {/* Rows (1, 2, 3...) */}
-      {Array.from({ length: gridRows }, (_, i) => {
-        const cy = originY + cellCentreMm(i) * S;
-        return (
-          <g key={`row-${i}`}>
-            <circle cx={originX - LEFT.circle} cy={cy} r={GRID_R} fill="none" stroke="#000" strokeWidth="0.7" />
-            <text x={originX - LEFT.circle} y={cy + 4} fontSize="10" fontWeight="bold" textAnchor="middle" fill="#000">
-              {i + 1}
-            </text>
-            {/* Grid line extending right */}
-            <line x1={originX - LEFT.circle + GRID_R} y1={cy} x2={originX} y2={cy} stroke="#000" strokeWidth="0.15" strokeDasharray="1,3" />
-          </g>
-        );
-      })}
-
-      {/* ═══ DIMENSION CHAINS ═══ */}
-      {/* Top — overall width with per-module breakdown */}
-      {(() => {
-        const dy = originY - TOP.chain;
-        const chainDy = originY - TOP.overall;
-        return (
-          <g>
-            {/* Overall dimension */}
-            <line x1={originX} y1={chainDy} x2={originX + drawW} y2={chainDy} stroke="#000" strokeWidth="0.5" />
-            <line x1={originX - 3} y1={chainDy - 3} x2={originX + 3} y2={chainDy + 3} stroke="#000" strokeWidth="0.5" />
-            <line x1={originX + drawW - 3} y1={chainDy - 3} x2={originX + drawW + 3} y2={chainDy + 3} stroke="#000" strokeWidth="0.5" />
-            <text x={originX + drawW / 2} y={chainDy - 5} fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold" {...DIM_HALO}>
-              {totalW_mm}
-            </text>
-
-            {/* Per-module dimension chain: outer face → shared-wall axes → outer face (2875 | 2875) */}
-            {gridCols > 1 && colAxes.slice(1).map((a, i) => {
-              const x1 = originX + colAxes[i] * S;
-              const x2 = originX + a * S;
-              return (
-                <g key={`dim-col-${i}`}>
-                  <line x1={x1} y1={dy} x2={x2} y2={dy} stroke="#000" strokeWidth="0.3" />
-                  <line x1={x1 - 2} y1={dy - 2} x2={x1 + 2} y2={dy + 2} stroke="#000" strokeWidth="0.3" />
-                  <line x1={x2 - 2} y1={dy - 2} x2={x2 + 2} y2={dy + 2} stroke="#000" strokeWidth="0.3" />
-                  <text x={(x1 + x2) / 2} y={dy - 3} fontSize="7" textAnchor="middle" fill="#555" {...DIM_HALO}>{a - colAxes[i]}</text>
-                </g>
-              );
-            })}
-
-            {/* Extension lines */}
-            <line x1={originX} y1={originY - 5} x2={originX} y2={chainDy - 2} stroke="#000" strokeWidth="0.2" />
-            <line x1={originX + drawW} y1={originY - 5} x2={originX + drawW} y2={chainDy - 2} stroke="#000" strokeWidth="0.2" />
-          </g>
-        );
-      })()}
-
-      {/* Left — overall height */}
-      {(() => {
-        const dx = originX - LEFT.chain;
-        const chainDx = originX - LEFT.overall;
-        return (
-          <g>
-            {/* Overall dimension */}
-            <line x1={chainDx} y1={originY} x2={chainDx} y2={originY + drawH} stroke="#000" strokeWidth="0.5" />
-            <line x1={chainDx - 3} y1={originY - 3} x2={chainDx + 3} y2={originY + 3} stroke="#000" strokeWidth="0.5" />
-            <line x1={chainDx - 3} y1={originY + drawH - 3} x2={chainDx + 3} y2={originY + drawH + 3} stroke="#000" strokeWidth="0.5" />
-            <text
-              x={chainDx - 5} y={originY + drawH / 2}
-              fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold" {...DIM_HALO}
-              transform={`rotate(-90, ${chainDx - 5}, ${originY + drawH / 2})`}
-            >
-              {totalH_mm}
-            </text>
-
-            {/* Per-module vertical chain */}
-            {gridRows > 1 && rowAxes.slice(1).map((a, i) => {
-              const y1 = originY + rowAxes[i] * S;
-              const y2 = originY + a * S;
-              return (
-                <g key={`dim-row-${i}`}>
-                  <line x1={dx} y1={y1} x2={dx} y2={y2} stroke="#000" strokeWidth="0.3" />
-                  <line x1={dx - 2} y1={y1 - 2} x2={dx + 2} y2={y1 + 2} stroke="#000" strokeWidth="0.3" />
-                  <line x1={dx - 2} y1={y2 - 2} x2={dx + 2} y2={y2 + 2} stroke="#000" strokeWidth="0.3" />
-                  <text
-                    x={dx - 3} y={(y1 + y2) / 2}
-                    fontSize="7" textAnchor="middle" fill="#555" {...DIM_HALO}
-                    transform={`rotate(-90, ${dx - 3}, ${(y1 + y2) / 2})`}
-                  >
-                    {a - rowAxes[i]}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Extension lines */}
-            <line x1={originX - 5} y1={originY} x2={chainDx - 2} y2={originY} stroke="#000" strokeWidth="0.2" />
-            <line x1={originX - 5} y1={originY + drawH} x2={chainDx - 2} y2={originY + drawH} stroke="#000" strokeWidth="0.2" />
-          </g>
-        );
-      })()}
-
       {/* ═══ RENDER EACH MODULE ═══ */}
       {modules.map((mod) => {
         // 5.36: the module's 3 m box on the 2.75 m pitch (overlaps its neighbour by one wall)
@@ -229,14 +116,67 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
                 mod.label,
               ]}
               x={mx} y={my} pxPerM={1000 * S} size={Math.min(8, modW / 24)}
-              keepClear={[...swings, { x: originX, y: originY + drawH / 2 - 2, w: drawW, h: 4 }]}
+              keepClear={[...swings, { x: originX, y: cutY - 2, w: drawW, h: 4 }]}
               patternId={`ch-${mod.row}-${mod.col}`} tx={tx}
             />
           </g>
         );
       })}
 
-      <TimberPlan modules={modules} x={originX} y={originY} pxPerM={1000 * S} />
+      <TimberPlan modules={modules} x={originX} y={originY} pxPerM={px} />
+      <PlanAxes axes={axes} x={originX} y={originY} w={drawW} h={drawH} pxPerM={px} top={TOP.circle} left={LEFT.circle} />
+
+      {/* ═══ DIMENSION CHAINS ═══ */}
+      {/* Top — overall width with per-module breakdown */}
+      {(() => {
+        const dy = originY - TOP.chain;
+        const chainDy = originY - TOP.overall;
+        return (
+          <g>
+            {/* Overall dimension */}
+            <line x1={originX} y1={chainDy} x2={originX + drawW} y2={chainDy} stroke="#000" strokeWidth="0.5" />
+            <line x1={originX - 3} y1={chainDy - 3} x2={originX + 3} y2={chainDy + 3} stroke="#000" strokeWidth="0.5" />
+            <line x1={originX + drawW - 3} y1={chainDy - 3} x2={originX + drawW + 3} y2={chainDy + 3} stroke="#000" strokeWidth="0.5" />
+            <text x={originX + drawW / 2} y={chainDy - 5} fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold" {...DIM_HALO}>
+              {totalW_mm}
+            </text>
+
+            {/* Outer face | axes of the posts | outer face */}
+            <AxisChain stops={[0, ...axes.x.map((a) => a.m), totalW_mm / 1000]} at={dy} from={originX} pxPerM={px} />
+
+            {/* Extension lines */}
+            <line x1={originX} y1={originY - 5} x2={originX} y2={chainDy - 2} stroke="#000" strokeWidth="0.2" />
+            <line x1={originX + drawW} y1={originY - 5} x2={originX + drawW} y2={chainDy - 2} stroke="#000" strokeWidth="0.2" />
+          </g>
+        );
+      })()}
+
+      {/* Left — overall height */}
+      {(() => {
+        const dx = originX - LEFT.chain;
+        const chainDx = originX - LEFT.overall;
+        return (
+          <g>
+            {/* Overall dimension */}
+            <line x1={chainDx} y1={originY} x2={chainDx} y2={originY + drawH} stroke="#000" strokeWidth="0.5" />
+            <line x1={chainDx - 3} y1={originY - 3} x2={chainDx + 3} y2={originY + 3} stroke="#000" strokeWidth="0.5" />
+            <line x1={chainDx - 3} y1={originY + drawH - 3} x2={chainDx + 3} y2={originY + drawH + 3} stroke="#000" strokeWidth="0.5" />
+            <text
+              x={chainDx - 5} y={originY + drawH / 2}
+              fontSize="8" textAnchor="middle" fill="#000" fontWeight="bold" {...DIM_HALO}
+              transform={`rotate(-90, ${chainDx - 5}, ${originY + drawH / 2})`}
+            >
+              {totalH_mm}
+            </text>
+
+            <AxisChain vertical stops={[0, ...axes.y.map((a) => a.m), totalH_mm / 1000]} at={dx} from={originY} pxPerM={px} />
+
+            {/* Extension lines */}
+            <line x1={originX - 5} y1={originY} x2={chainDx - 2} y2={originY} stroke="#000" strokeWidth="0.2" />
+            <line x1={originX - 5} y1={originY + drawH} x2={chainDx - 2} y2={originY + drawH} stroke="#000" strokeWidth="0.2" />
+          </g>
+        );
+      })()}
 
       {/* ═══ NORTH ARROW ═══ */}
       {(() => {
@@ -290,9 +230,8 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
         );
       })()}
 
-      {/* ═══ SECTION CUT LINE A-A (across the middle row) ═══ */}
+      {/* ═══ SECTION CUT LINE A-A (through the rooms of the middle row, not along a wall) ═══ */}
       {(() => {
-        const cutY = originY + drawH / 2;
         return (
           <g>
             <line x1={originX - 12} y1={cutY} x2={originX + drawW + 12} y2={cutY}

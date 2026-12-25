@@ -25,6 +25,8 @@ interface Props {
   projectName?: string;
   /** 5.23: R10 tier for the Wall Detail drawing (default T3 = MVP 25 cm wall). */
   wallTier?: TierId;
+  /** Wall of the project's price level: named under the module plan when it is not the 25 cm wall drawn there. */
+  levelTier?: TierId;
   /** Language of the wall texts, and the catalogue names (rooms, furniture, finishes) in it. */
   lang?: Lang;
   tx?: (s: string) => string;
@@ -36,6 +38,7 @@ export default function TechnicalDrawing({
   drawingType,
   projectName = "ModulCA Project",
   wallTier,
+  levelTier,
   lang = "en",
   tx,
 }: Props) {
@@ -106,6 +109,7 @@ export default function TechnicalDrawing({
           preset={preset}
           module={placed}
           house={house}
+          levelTier={levelTier}
           lang={lang}
           tx={tx}
           moduleTypeLabel={moduleType?.label}

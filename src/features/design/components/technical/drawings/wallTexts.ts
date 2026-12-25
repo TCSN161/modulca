@@ -31,6 +31,7 @@ export const WALL_TEXT = {
   inner: { ro: "Montant pe panoul interior, în golul de instalații", en: "Upright of the inner panel, in the service cavity", nl: "Stijl van het binnenpaneel, in de installatiezone" },
   one: { ro: "Un singur perete între două module: panou și finisaj 7,5 | cadru 10 | panou și finisaj 7,5 cm.", en: "One wall between two modules: panel and finish 7.5 | frame 10 | panel and finish 7.5 cm.", nl: "Eén wand tussen twee modules: paneel en afwerking 7,5 | frame 10 | paneel en afwerking 7,5 cm." },
   note: { ro: "Orientativ. De confirmat de inginer și de arhitect.", en: "Orientative. To be confirmed by the engineer and the architect.", nl: "Indicatief. Te bevestigen door de constructeur en de architect." },
+  levelWall: { ro: "Nivelul ales: perete de {cm} cm, vezi Detaliu perete.", en: "Chosen level: {cm} cm wall, see Wall detail.", nl: "Gekozen niveau: wand van {cm} cm, zie Wanddetail." },
   u: { ro: "U estimat al peretelui", en: "Estimated wall U value", nl: "Geschatte U-waarde van de wand" },
   uNote: { ro: "nu este o valoare garantată", en: "not a guaranteed value", nl: "geen gegarandeerde waarde" },
   floorFinish: { ro: "Pardoseală", en: "Floor", nl: "Vloer" },

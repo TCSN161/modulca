@@ -9,7 +9,8 @@ import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import StepNav from "../shared/StepNav";
 import TechnicalDrawing from "./TechnicalDrawing";
 import TechSpecsPanel from "./TechSpecsPanel";
-import { DEFAULT_TIER, type TierId } from "../../specs/tierBuildUps";
+import type { TierId } from "../../specs/tierBuildUps";
+import { wallTierOf } from "../../specs/finishWall";
 import {
   findDrawingSvg,
   downloadPdf,
@@ -54,6 +55,7 @@ export default function TechnicalPage() {
 
 
   const { saved, handleSave } = useSaveDesign();
+  const levelTier = wallTierOf(useDesignStore((s) => s.finishLevel));
   const [activeDrawing, setActiveDrawing] = useState("combined-plan");
   const [zoom, setZoom] = useState(100);
   const [kbOpen, setKbOpen] = useState(false);
@@ -63,7 +65,8 @@ export default function TechnicalPage() {
   const permitOpen = permitChoice ?? permitFromUrl;
   const [presentationOpen, setPresentationOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"none" | "drawings" | "specs">("none");
-  const [wallTier, setWallTier] = useState<TierId>(DEFAULT_TIER); // 5.23: R10 tier for specs + Wall Detail
+  const [tierChoice, setWallTier] = useState<TierId | null>(null); // 5.23: R10 tier for specs + Wall Detail
+  const wallTier = tierChoice ?? levelTier; // the wall of the price level, until another is picked
   const drawingRef = useRef<HTMLDivElement>(null);
 
   useLandDesignSync();
@@ -414,6 +417,7 @@ export default function TechnicalPage() {
                   drawingType={activeDrawing}
                   projectName="ModulCA Project"
                   wallTier={wallTier}
+                  levelTier={levelTier}
                   lang={lang}
                   tx={tx}
                 />

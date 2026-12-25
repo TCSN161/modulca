@@ -11,7 +11,9 @@ import { doorCentreM, resolveDoor } from "../../../door";
 import { moduleOrigin } from "../../../sharedWalls";
 import { DIM_HALO } from "./dimensionText";
 import { PlanFurniture } from "./PlanTexts";
-import TimberPlan, { doorSwings } from "./TimberPlan";
+import { AxisChain, PlanAxes } from "./PlanAxes";
+import TimberPlan, { doorSwings, structuralAxes, type Axis } from "./TimberPlan";
+import type { TierId } from "../../../specs/tierBuildUps";
 import WallLegend from "./WallLegend";
 import type { Lang } from "./wallTexts";
 
@@ -21,7 +23,7 @@ import type { Lang } from "./wallTexts";
  * circle. dimensionOverlap.test.tsx measures them.
  */
 const TOP = { chain: 20, overall: 38, circle: 64 };
-const LEFT = { overall: 34, circle: 62 };
+const LEFT = { axes: 34, overall: 50, circle: 80 };
 
 interface FloorPlanProps {
   floorColor: string;
@@ -32,6 +34,7 @@ interface FloorPlanProps {
   /** The module drawn, and the house it stands in (doors resolved): shared walls look as they are built. */
   module: ModuleConfig;
   house: ModuleConfig[];
+  levelTier?: TierId;
   moduleTypeLabel?: string;
   moduleLabel?: string;
   lang?: Lang;
@@ -46,6 +49,7 @@ export default function FloorPlanDrawing({
   preset,
   module: mod,
   house,
+  levelTier,
   moduleTypeLabel,
   moduleLabel,
   lang = "en",
@@ -53,11 +57,15 @@ export default function FloorPlanDrawing({
 }: FloorPlanProps) {
   const S = 550 / 3000;
   const fpX = (800 - EXT * S) / 2;
-  const fpY = 120;
+  const fpY = 132;
   const w = EXT * S;
   const wt = WALL_THICKNESS * 1000 * S;
   const px = 1000 * S;
   const o = moduleOrigin(mod.row - Math.min(...house.map((m) => m.row)), mod.col - Math.min(...house.map((m) => m.col)));
+  // the house's axes that pass through this module
+  const own = (list: Axis[], from: number) => list.map((a) => ({ label: a.label, m: Math.round((a.m - from) * 1000) / 1000 })).filter((a) => a.m > 0 && a.m < EXT / 1000);
+  const all = structuralAxes(house);
+  const axes = { x: own(all.x, o.x), y: own(all.y, o.z) };
   const swings = doorSwings(house).map((r) => ({ x: fpX + (r.x - o.x) * px, y: fpY + (r.y - o.z) * px, w: r.w * px, h: r.h * px }));
 
   return (
@@ -72,18 +80,6 @@ export default function FloorPlanDrawing({
         </pattern>
       </defs>
 
-      {/* Grid reference markers — architectural style with circles */}
-      <GridRef x={fpX - LEFT.circle} y={fpY + w / 2} label="A" />
-      <GridRef x={fpX + w + 42} y={fpY + w / 2} label="B" />
-      <GridRef x={fpX + w / 2} y={fpY - TOP.circle} label="1" />
-      <GridRef x={fpX + w / 2} y={fpY + w + 38} label="2" />
-
-      {/* Grid lines — thin dashed lines connecting grid refs to the building */}
-      <line x1={fpX - LEFT.circle + 10} y1={fpY + w / 2} x2={fpX} y2={fpY + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
-      <line x1={fpX + w} y1={fpY + w / 2} x2={fpX + w + 32} y2={fpY + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
-      <line x1={fpX + w / 2} y1={fpY - TOP.circle + 10} x2={fpX + w / 2} y2={fpY} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
-      <line x1={fpX + w / 2} y1={fpY + w} x2={fpX + w / 2} y2={fpY + w + 28} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
-
       {/* Floor fill with tile pattern */}
       <rect x={fpX + wt / 2} y={fpY + wt / 2} width={w - wt} height={w - wt} fill="url(#fp-floor-tile)" />
 
@@ -95,6 +91,7 @@ export default function FloorPlanDrawing({
         keepClear={[...swings, { x: fpX, y: fpY + w / 2 - 3, w, h: 6 }]}
         patternId="hatch" tx={tx}
       />
+      <PlanAxes axes={axes} x={fpX} y={fpY} w={w} h={w} pxPerM={px} top={TOP.circle} left={LEFT.circle} />
       <OpeningWidth module={mod} side="north" x={fpX} y={fpY - 11} S={S} />
       <OpeningWidth module={mod} side="south" x={fpX} y={fpY + w + 18} S={S} />
 
@@ -119,10 +116,12 @@ export default function FloorPlanDrawing({
         label="3 000" offset={-6} fontSize={9} vertical
       />
 
+      {axes.y.length > 0 && <AxisChain vertical stops={[0, ...axes.y.map((a) => a.m), EXT / 1000]} at={fpX - LEFT.axes} from={fpY} pxPerM={px} />}
+
       {/* North arrow — proper architectural symbol */}
       <NorthArrow cx={fpX + w + 45} cy={fpY + 20} />
 
-      <WallLegend x={40} y={fpY + w + 52} lang={lang} floor={tx(floorMat?.label || "Oak")} wall={tx(wallMat?.label || "Alabaster")} wallColor={wallColor} />
+      <WallLegend x={40} y={fpY + w + 46} lang={lang} levelTier={levelTier} floor={tx(floorMat?.label || "Oak")} wall={tx(wallMat?.label || "Alabaster")} wallColor={wallColor} />
 
       {/* Section cut line A-A — standard chain-dot pattern */}
       <line
@@ -143,21 +142,6 @@ export default function FloorPlanDrawing({
         />
         <text x={fpX + w + 20} y={fpY + w / 2 + 4} fontSize="10" fontWeight="bold" fill="#000" textAnchor="middle">A</text>
       </g>
-    </g>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════ */
-/*  Grid Reference Marker — circle with label                        */
-/* ═══════════════════════════════════════════════════════════════════ */
-
-function GridRef({ x, y, label }: { x: number; y: number; label: string }) {
-  return (
-    <g>
-      <circle cx={x} cy={y} r="10" fill="none" stroke="#000" strokeWidth="0.7" />
-      <text x={x} y={y + 4} fontSize="11" fontWeight="bold" fill="#000" textAnchor="middle">
-        {label}
-      </text>
     </g>
   );
 }

@@ -16,11 +16,11 @@ import { SUNK_PLAN } from "../sunkBase";
 import { MODULE_EXT_M, MODULE_INT_M } from "../projectData";
 import type { PackageLevel, ProjectData } from "../types";
 import { buildUp, doorOffset, entranceSteps, gridBox, moduleXY, paper, PITCH_M, sectionCut, spanM, WALL_M } from "./geometry";
-import { axisPositions, planSides, wallBreaks, type PlanSides } from "./sharedPlan";
+import { planSides, wallBreaks, type PlanSides } from "./sharedPlan";
 import { hingeAtLowEnd, resolveDoor } from "@/features/design/door";
 import { bandLinesRo, SHARED_FACE_M, wallBandsFit } from "./layers";
 import { hasOpenModules, hasRooms, openModulesShortRo } from "./openModules";
-import { HousePlan, sharedOffAxis } from "./structure";
+import { frameLines, HousePlan, sharedOffAxis, type FrameLines } from "./structure";
 import { FURNITURE_RO } from "./roLabels";
 import { AREA, Caption, DimH, DimV, FS, levelRo, LW } from "./svgKit";
 
@@ -141,12 +141,6 @@ function ModulePlan({ m, mx, my, denom, sides, steps }: {
           </g>
         );
       })}
-      {/* Open joint (same room, no wall): the grid axis, dashed. */}
-      {sides.open.map((s) => {
-        const at = wallFrame(s, mx, my, P, denom);
-        const [x1, y1] = at(0, WALL_M / 2), [x2, y2] = at(MODULE_EXT_M, WALL_M / 2);
-        return <line key={s} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#000" strokeWidth={LW.thin} strokeDasharray="3 1.5" />;
-      })}
       {ops.map((o, i) => (
         <OpeningSymbol key={i} o={o} at={wallFrame(o.side, mx, my, P, denom)} steps={o.kind === "door" ? steps : undefined} />
       ))}
@@ -181,31 +175,32 @@ function Chain({ pts, at, horizontal, denom, o }: { pts: number[]; at: number; h
   return (
     <g>
       {pts.slice(1).map((v, i) => horizontal
-        ? <DimH key={i} x1={o + p(pts[i])} x2={o + p(v)} y={at} cm={(v - pts[i]) * 100} />
-        : <DimV key={i} x={at} y1={o + p(pts[i])} y2={o + p(v)} cm={(v - pts[i]) * 100} />)}
+        ? <DimH clear key={i} x1={o + p(pts[i])} x2={o + p(v)} y={at} cm={(v - pts[i]) * 100} />
+        : <DimV clear key={i} x={at} y1={o + p(pts[i])} y2={o + p(v)} cm={(v - pts[i]) * 100} />)}
     </g>
   );
 }
 
-function Axes({ ox, oy, cols, rows, denom }: { ox: number; oy: number; cols: number; rows: number; denom: number }) {
+/** Axes through the middle of the 10 × 10 posts (Costin, 26 Dec 2026), both ways, with the distances between them. */
+function Axes({ ox, oy, W, H, lines, denom }: { ox: number; oy: number; W: number; H: number; lines: FrameLines; denom: number }) {
   const p = (v: number) => paper(v, denom);
   return (
     <g>
-      {axisPositions(cols).map((v, i) => {
+      {lines.x.map((v, i) => {
         const x = ox + p(v);
         return (
           <g key={`c${i}`}>
-            <line x1={x} y1={oy - 25} x2={x} y2={oy} stroke="#000" strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
+            <line x1={x} y1={oy - 25} x2={x} y2={oy + H + 3} stroke="#000" strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
             <circle cx={x} cy={oy - 28.5} r={3.5} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
             <text x={x} y={oy - 27.5} fontSize={FS.normal} textAnchor="middle" fontWeight="bold">{String.fromCharCode(65 + i)}</text>
           </g>
         );
       })}
-      {axisPositions(rows).map((v, i) => {
+      {lines.y.map((v, i) => {
         const y = oy + p(v);
         return (
           <g key={`r${i}`}>
-            <line x1={ox - 25} y1={y} x2={ox} y2={y} stroke="#000" strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
+            <line x1={ox - 25} y1={y} x2={ox + W + 3} y2={y} stroke="#000" strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
             <circle cx={ox - 28.5} cy={y} r={3.5} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
             <text x={ox - 28.5} y={y + 1} fontSize={FS.normal} textAnchor="middle" fontWeight="bold">{String(i + 1)}</text>
           </g>
@@ -257,10 +252,11 @@ export function sharedNoteRo(offAxis = false): string[] {
   const f = roNum(SHARED_FACE_M * 100, 1);
   return [
     "",
+    "Axele trec prin mijlocul stâlpilor 10×10.",
     "Perete comun între module 25 cm (unul singur),",
-    `simetric față de ax: ${f} panou + finisaj | 10 cadru C24`,
-    `pe ax | ${f} panou + finisaj; fără placare exterioară.`,
-    ...(offAxis ? ["La colțul interior al casei cadrul trece cu 2,5 cm", "de pe ax pe linia fațadei, în linie cu stâlpii."] : []),
+    `simetric: ${f} panou + finisaj | 10 cadru C24`,
+    `| ${f} panou + finisaj; fără placare exterioară.`,
+    ...(offAxis ? ["La colțul interior al casei cadrul stă cu 2,5 cm", "lângă mijlocul peretelui, în linie cu fațada."] : []),
     `Pas între module ${roNum(PITCH_M)} m: L = N × ${roNum(PITCH_M)} + ${roNum(WALL_M)} m.`,
   ];
 }
@@ -293,10 +289,10 @@ export function FloorPlanSheet({ modules, project, denom, level }: { modules: Mo
     west: sideChain(modules, "west"), east: sideChain(modules, "east"),
   };
   const cut = sectionCut(modules);
+  const axes = frameLines(modules);
   const t = WALL_M, P = MODULE_EXT_M;
   return (
     <g>
-      <Axes ox={ox} oy={oy} cols={cols} rows={rows} denom={denom} />
       <HousePlan modules={modules} at={(x, y) => [ox + p(x), oy + p(y)]}
         wallAt={(m, s) => { const o = moduleXY(m, b); return wallFrame(s, ox + p(o.x), oy + p(o.y), p(MODULE_EXT_M), denom); }}
         openings={(m, s) => moduleOpenings(m).filter((o) => o.side === s)} />
@@ -312,15 +308,18 @@ export function FloorPlanSheet({ modules, project, denom, level }: { modules: Mo
           </g>
         );
       })}
+      <Axes ox={ox} oy={oy} W={W} H={H} lines={axes} denom={denom} />
+      {axes.x.slice(1).map((v, i) => <DimH key={`ax${i}`} x1={ox + p(axes.x[i])} x2={ox + p(v)} y={oy - 21} cm={(v - axes.x[i]) * 100} />)}
+      {axes.y.slice(1).map((v, i) => <DimV key={`ay${i}`} x={ox - 21} y1={oy + p(axes.y[i])} y2={oy + p(v)} cm={(v - axes.y[i]) * 100} />)}
       {/* Outer chains: openings + overall (A6). */}
       {<Chain pts={chains.north} at={oy - 8} horizontal denom={denom} o={ox} />}
-      <DimH x1={ox} x2={ox + W} y={oy - 15} cm={Wm * 100} />
+      <DimH clear x1={ox} x2={ox + W} y={oy - 15} cm={Wm * 100} />
       {<Chain pts={chains.south} at={oy + H + out("south") + 8} horizontal denom={denom} o={ox} />}
-      <DimH x1={ox} x2={ox + W} y={oy + H + out("south") + 15} cm={Wm * 100} />
+      <DimH clear x1={ox} x2={ox + W} y={oy + H + out("south") + 15} cm={Wm * 100} />
       {<Chain pts={chains.west} at={ox - 8} horizontal={false} denom={denom} o={oy} />}
-      <DimV x={ox - 15} y1={oy} y2={oy + H} cm={Hm * 100} />
+      <DimV clear x={ox - 15} y1={oy} y2={oy + H} cm={Hm * 100} />
       {<Chain pts={chains.east} at={ox + W + 9} horizontal={false} denom={denom} o={oy} />}
-      <DimV x={ox + W + 17} y1={oy} y2={oy + H} cm={Hm * 100} />
+      <DimV clear x={ox + W + 17} y1={oy} y2={oy + H} cm={Hm * 100} />
       {doorOn("south") && steps.treads.map((lv, i) => (
         <text key={i} x={ox + W + 3} y={oy + H + p((i + 0.6) * steps.depth)} fontSize={FS.small}>{`treaptă ${levelRo(lv)}`}</text>
       ))}
