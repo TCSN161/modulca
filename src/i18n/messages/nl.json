@@ -2633,6 +2633,16 @@
     "house3d": "Huis in 3D"
   },
   "ui": {
+    "living-room": "Woonkamer",
+    "hallway": "Gang",
+    "terrace": "Terras",
+    "gazebo": "Prieel",
+    "summer-kitchen": "Zomerkeuken",
+    "sauna": "Sauna",
+    "workshop": "Werkplaats",
+    "garden-office": "Tuinkantoor",
+    "artist-studio": "Kunstenaarsatelier",
+    "garden-lounge": "Tuinlounge",
     "with-garden": "Met tuin",
     "save-image": "Afbeelding opslaan",
     "download": "Downloaden",

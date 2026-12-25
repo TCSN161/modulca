@@ -2633,6 +2633,16 @@
     "house3d": "Casa în 3D"
   },
   "ui": {
+    "living-room": "Living",
+    "hallway": "Hol",
+    "terrace": "Terasă",
+    "gazebo": "Foișor",
+    "summer-kitchen": "Bucătărie de vară",
+    "sauna": "Saună",
+    "workshop": "Atelier",
+    "garden-office": "Birou de grădină",
+    "artist-studio": "Atelier de artist",
+    "garden-lounge": "Lounge de grădină",
     "with-garden": "Cu grădina",
     "save-image": "Salvează imaginea",
     "download": "Descarcă",

@@ -32,7 +32,7 @@ export function planOpening(m: ModuleConfig, side: WallSide, ps: PlanSides): Pla
 }
 
 /** "shared" on a side = no wall there, as "none" (sharedWalls.ts reads both as open). */
-const openJoints = (m: ModuleConfig): ModuleConfig => ({
+export const openJoints = (m: ModuleConfig): ModuleConfig => ({
   ...m,
   wallConfigs: Object.fromEntries(SIDES.map((s) => {
     const t = m.wallConfigs?.[s] ?? "solid";
