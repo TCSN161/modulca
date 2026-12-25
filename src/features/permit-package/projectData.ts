@@ -2,6 +2,7 @@
  * C. Project data from the design app (modules) + the drawing set's sheet
  * list. Pure functions: no store access, so the PDF can be built in Node.
  */
+import { isTimberLined } from "@/features/design/specs/lining";
 import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
 import { heightSpec, tallestVariant, type HeightVariant } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
@@ -52,6 +53,11 @@ export function entranceDoorsRo(modules: ModuleConfig[]): string[] {
   return out;
 }
 
+/** Rooms lined with timber, each named once: "birou de grădină". */
+export function timberLinedRo(modules: ModuleConfig[]): string[] {
+  return [...new Set(modules.filter(isTimberLined).map((m) => (ANNEX_TYPES.find((a) => a.roomType === m.moduleType)?.label.ro ?? m.label ?? m.moduleType).toLowerCase()))];
+}
+
 export function buildProjectData(modules: ModuleConfig[], o: ProjectDataOptions): ProjectData {
   const rows = modules.map((m) => m.row);
   const cols = modules.map((m) => m.col);
@@ -79,6 +85,7 @@ export function buildProjectData(modules: ModuleConfig[], o: ProjectDataOptions)
     clearHeightM: h.clearM,
     lowClearanceUsesRo: livedInOnLow(modules),
     entranceDoorsRo: entranceDoorsRo(modules),
+    ...(modules.some(isTimberLined) ? { timberLinedRo: timberLinedRo(modules) } : {}),
     structure: "timber",
     roof: "flat",
     claddingRo: o.claddingRo ?? "lambriu exterior din lemn tratat",

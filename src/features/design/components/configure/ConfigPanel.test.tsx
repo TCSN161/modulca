@@ -33,4 +33,19 @@ describe("ConfigPanel preset list", () => {
     fireEvent.click(rest);
     expect(useDesignStore.getState().modules[0].layoutPreset).toBe("rest");
   });
+
+  it("timber panelling can be picked for a room and says where it must not go", () => {
+    useDesignStore.setState({ modules: [bedroom] });
+    render(
+      <NextIntlClientProvider locale="ro" messages={ro}>
+        <ConfigPanel moduleRow={0} moduleCol={0} />
+      </NextIntlClientProvider>,
+    );
+    const pick = () => screen.queryByRole("button", { name: /lambriu din lemn/i });
+    if (!pick()) for (const b of screen.getAllByRole("button")) { if (pick()) break; if (/finisaj|material/i.test(b.textContent ?? "")) fireEvent.click(b); }
+    expect(screen.queryByTestId("lining-note")).toBeNull();
+    fireEvent.click(pick()!);
+    expect(useDesignStore.getState().modules[0].wallColor).toBe("timber-panelling");
+    expect(screen.getByTestId("lining-note").textContent).toContain("duș");
+  });
 });

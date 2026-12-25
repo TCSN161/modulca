@@ -38,7 +38,7 @@ export const STORES = {
 /* ── Split Files (completed refactors) ─────────────────────── */
 
 export const SPLIT_FILES = {
-  "TechnicalDrawing": { shell: "technical/TechnicalDrawing.tsx (173 lines)", parts: "technical/drawings/{FloorPlan,Section,Elevation,WallDetail,Mep,Foundation}Drawing.tsx + drawingConstants.ts" },
+  "TechnicalDrawing": { shell: "technical/TechnicalDrawing.tsx (173 lines)", parts: "technical/drawings/{FloorPlan,Section,Elevation,WallDetail,Mep,Foundation}Drawing.tsx + TimberPlan.tsx (walls as built, from permit-package/drawings/structure.tsx) + drawingConstants.ts" },
   "ModuleScene3D":    { shell: "visualize/ModuleScene3D.tsx (310 lines)",    parts: "visualize/scene/{WallBuilder,FurnitureRenderer,SceneHelpers}.tsx + constants.ts" },
   "RenderPage":       { shell: "render/RenderPage.tsx (860 lines)",          parts: "render/{renderConstants.ts, useRenderEngine.ts, RenderGallery.tsx}" },
 } as const;

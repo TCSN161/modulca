@@ -15,6 +15,7 @@ import {
 } from "../../specs/moduleSpec";
 import { gridPitchM, rowLength, wallMForTier } from "../../sharedWalls";
 import { TIERS, tierBuildUp, totalMm, type Layer, type TierId } from "../../specs/tierBuildUps";
+import { isTimberLined, wallLayers } from "../../specs/lining";
 
 const UI = {
   title: { ro: "Specificații", en: "Specifications", nl: "Specificaties" },
@@ -174,7 +175,7 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
             {tier.status === "after-mvp" && (
               <div className="text-[10px] font-semibold text-brand-amber-700" data-testid="tier-after-mvp">{UI.afterMvp[lang]}</div>
             )}
-            <LayerTable title={UI.wall[lang]} layers={tier.wall} u={tier.u.wall} lang={lang} />
+            <LayerTable title={UI.wall[lang]} layers={wallLayers(tierId, isTimberLined(module))} u={tier.u.wall} lang={lang} />
             <LayerTable title={UI.floor[lang]} layers={tier.floor} u={tier.u.floor} lang={lang} />
             <LayerTable title={UI.roof[lang]} layers={tier.roof} u={tier.u.roof} lang={lang} />
           </Box>

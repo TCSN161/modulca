@@ -17,7 +17,7 @@ const two = [
 ] as ModuleConfig[];
 
 const texts = (html: string) => [...html.matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter((t) => /\d/.test(t));
-const arcs = (html: string) => (html.match(/ A /g) ?? []).length;
+const doors = (html: string) => (html.match(/data-opening="door"/g) ?? []).length;
 const svg = (el: React.ReactElement) => renderToStaticMarkup(<svg>{el}</svg>);
 
 describe("pitchGrid", () => {
@@ -40,15 +40,16 @@ describe("Combined floor plan (Technical tab)", () => {
     expect(t).toContain("9 m² total");
   });
 
-  it("two modules: 5750 = 2875 | 2875, 17.25 m², the interior door drawn once", () => {
+  it("two modules: 5750 = 150 | 2725 | 2725 | 150 (axes of the posts), 17.25 m², the interior door drawn once", () => {
     const html = svg(<CombinedFloorPlanDrawing modules={two} />);
     const t = texts(html);
     expect(t).toContain("5750");
-    expect(t.filter((x) => x === "2875")).toHaveLength(2);
+    expect(t.filter((x) => x === "2725")).toHaveLength(2);
+    expect(t.filter((x) => x === "150")).toHaveLength(4); // both ways
     expect(t).not.toContain("6000");
     expect(t).toContain("17.25 m² total");
     // exterior door (south of M1) + ONE door in the shared wall (was two)
-    expect(arcs(html)).toBe(2);
+    expect(doors(html)).toBe(2);
   });
 });
 

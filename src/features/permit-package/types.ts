@@ -99,6 +99,8 @@ export interface ProjectData {
   lowClearanceUsesRo?: string[];
   /** 5.29: exterior doors in Romanian, from the door data (projectData entranceDoorsRo). */
   entranceDoorsRo?: string[];
+  /** Rooms with timber panelling instead of gypsum fibre, in Romanian (design/specs/lining.ts). */
+  timberLinedRo?: string[];
   structure: "timber";
   roof: "flat";
   claddingRo: string;
