@@ -9,6 +9,7 @@ import { placePreset, type LayoutRotation } from "../../layoutRotation";
 import { roomGroups } from "../../rooms";
 import { bestRotation } from "../../rules/suggestRotation";
 import { DIR_TEXT, RULE_UI, uiLocale } from "../../rules/uiText";
+import { isTimberLined, LINING_NOTE } from "../../specs/lining";
 import ModuleHeightPicker from "./ModuleHeightPicker";
 import TerraceRoofPicker from "./TerraceRoofPicker";
 import { moduleEstimate } from "./moduleEstimate";
@@ -224,7 +225,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
             {/* Wall Color */}
             <div>
               <h4 className="mb-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
-                {tx("Wall Color")}
+                {tx("Wall Finish")}
               </h4>
               <div className="flex flex-wrap gap-3">
                 {WALL_MATERIALS.map((w) => (
@@ -251,6 +252,9 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                   </button>
                 ))}
               </div>
+              {isTimberLined(mod) && (
+                <p className="mt-2 text-[11px] text-gray-500" data-testid="lining-note">{LINING_NOTE[lang]}</p>
+              )}
             </div>
           </div>
         )}

@@ -10,6 +10,7 @@ import { SHARED_WALL_BANDS, type Band } from "@/features/permit-package/drawings
 import { FILL } from "@/features/permit-package/drawings/layerKit";
 import { bandDepths, FRAME_LEN_M, POST_M, TimberMark, WallLayers, wallTimbers, type At, type Timber } from "@/features/permit-package/drawings/structure";
 import { DEFAULT_TIER, tierBuildUp, totalMm as layersTotalMm, type Layer, type LayerKind, type TierId } from "../../../specs/tierBuildUps";
+import { wallLayers } from "../../../specs/lining";
 import { decimal, shortName, WALL_TEXT, wrap, type Lang } from "./wallTexts";
 
 /** The sheet is an A3 upright, 297 mm wide, on 800 px: px per paper mm. */
@@ -20,9 +21,9 @@ const OUT = "#1F6FB2", IN = "#C0392B"; // membranes: wind side, room side
 interface Part { n: number; layer: Layer; d0: number; d1: number }
 
 /** Layers from outside to inside, numbered, with their depth in metres (a film has none). */
-export function wallParts(tier: TierId): Part[] {
+export function wallParts(tier: TierId, timber = false): Part[] {
   let d = 0;
-  return [...tierBuildUp(tier).wall].reverse().map((layer, i) => {
+  return [...wallLayers(tier, timber)].reverse().map((layer, i) => {
     const d0 = d;
     d += (layer.mm ?? 0) / 1000;
     return { n: i + 1, layer, d0, d1: d };
@@ -219,9 +220,9 @@ function LayerList({ x, y, w, parts, lang }: { x: number; y: number; w: number; 
   );
 }
 
-export default function WallDetailDrawing({ tier = DEFAULT_TIER, lang = "en" }: { tier?: TierId; lang?: Lang }) {
+export default function WallDetailDrawing({ tier = DEFAULT_TIER, lang = "en", timber }: { tier?: TierId; lang?: Lang; /** The room is lined with timber. */ timber?: boolean }) {
   const t = (k: keyof typeof WALL_TEXT) => WALL_TEXT[k][lang];
-  const spec = tierBuildUp(tier), parts = wallParts(tier);
+  const spec = tierBuildUp(tier), parts = wallParts(tier, timber);
   const x2 = 440, w2 = 320;
   const head = (x: number, y: number, s: string) => <text x={x} y={y} fontSize="9" fontWeight="bold">{s}</text>;
   const shared = spec.wall.length > 0 && (tier === "T2" || tier === "T3"); // the 25 cm shared wall belongs to the heated MVP walls

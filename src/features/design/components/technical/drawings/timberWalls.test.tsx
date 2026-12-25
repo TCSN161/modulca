@@ -82,6 +82,15 @@ describe("the wall of the price level", () => {
   });
 });
 
+describe("timber panelling inside", () => {
+  it("is named in the layer list of the detail and under the plan, instead of the board", () => {
+    const m = M(0, 0, { wallColor: "timber-panelling" });
+    const list = draw([m], "wall-detail", { wallTier: "T3", lang: "ro" }).querySelector("[data-testid='layer-list']")!.textContent!;
+    const legend = draw([m], "floor-plan", { lang: "ro" }).querySelector("[data-testid='wall-legend']")!.textContent!;
+    for (const t of [list, legend]) { expect(t).toContain("Lambriu interior"); expect(t).not.toContain("gips"); }
+  });
+});
+
 describe("wall detail", () => {
   it.each(TIERS.flatMap((t) => (["ro", "en", "nl"] as const).map((lang) => [t, lang] as const)))("$id: every layer named with its thickness", (tier, lang) => {
     const list = draw([M(0, 0)], "wall-detail", { wallTier: tier.id, lang }).querySelector("[data-testid='layer-list']")!.textContent!;

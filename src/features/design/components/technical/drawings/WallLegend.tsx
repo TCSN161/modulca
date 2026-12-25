@@ -1,13 +1,14 @@
 /** Under the module plan (1.09): the layers of the wall drawn above, its timber and the finishes. */
 import { wallCm } from "../../../specs/finishWall";
-import { DEFAULT_TIER, tierBuildUp, type TierId } from "../../../specs/tierBuildUps";
+import { wallLayers } from "../../../specs/lining";
+import { DEFAULT_TIER, type TierId } from "../../../specs/tierBuildUps";
 import { decimal, shortName, WALL_TEXT, type Lang } from "./wallTexts";
 
-export default function WallLegend({ x, y, lang, levelTier = DEFAULT_TIER, floor, wall, wallColor }: {
-  x: number; y: number; lang: Lang; levelTier?: TierId; floor: string; wall: string; wallColor: string;
+export default function WallLegend({ x, y, lang, levelTier = DEFAULT_TIER, floor, wall, wallColor, timber }: {
+  x: number; y: number; lang: Lang; levelTier?: TierId; floor: string; wall: string; wallColor: string; timber?: boolean;
 }) {
   const t = (k: keyof typeof WALL_TEXT) => WALL_TEXT[k][lang];
-  const layers = [...tierBuildUp(DEFAULT_TIER).wall].reverse();
+  const layers = [...wallLayers(DEFAULT_TIER, timber)].reverse();
   const row = 9.5;
   const x2 = x + 375;
   const right = [t("structure"), t("post"), t("side"), t("upright"), t("note")];

@@ -14,6 +14,7 @@ import { PlanFurniture } from "./PlanTexts";
 import { AxisChain, PlanAxes } from "./PlanAxes";
 import TimberPlan, { doorSwings, structuralAxes, type Axis } from "./TimberPlan";
 import type { TierId } from "../../../specs/tierBuildUps";
+import { isTimberLined } from "../../../specs/lining";
 import WallLegend from "./WallLegend";
 import type { Lang } from "./wallTexts";
 
@@ -121,7 +122,7 @@ export default function FloorPlanDrawing({
       {/* North arrow — proper architectural symbol */}
       <NorthArrow cx={fpX + w + 45} cy={fpY + 20} />
 
-      <WallLegend x={40} y={fpY + w + 46} lang={lang} levelTier={levelTier} floor={tx(floorMat?.label || "Oak")} wall={tx(wallMat?.label || "Alabaster")} wallColor={wallColor} />
+      <WallLegend x={40} y={fpY + w + 46} lang={lang} levelTier={levelTier} floor={tx(floorMat?.label || "Oak")} wall={tx(wallMat?.label || "Alabaster")} wallColor={wallColor} timber={isTimberLined(mod)} />
 
       {/* Section cut line A-A — standard chain-dot pattern */}
       <line

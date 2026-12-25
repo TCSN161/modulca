@@ -4,6 +4,7 @@ import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
 import type { ModuleConfig } from "../../store";
+import { isTimberLined } from "../../specs/lining";
 import type { TierId } from "../../specs/tierBuildUps";
 import { DRAWING_LABELS, DRAWING_SCALES } from "./drawingConstants";
 import CombinedFloorPlanDrawing from "./drawings/CombinedFloorPlanDrawing";
@@ -126,10 +127,10 @@ export default function TechnicalDrawing({
         />
       )}
       {drawingType === "front-elevation" && (
-        <FrontElevationDrawing wallColor={wallColor} wallMat={wallMat} wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} />
+        <FrontElevationDrawing wallColor={wallColor} wallMat={isTimberLined(module) ? undefined : wallMat} wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} />
       )}
       {drawingType === "wall-detail" && (
-        <WallDetailDrawing tier={wallTier} lang={lang} />
+        <WallDetailDrawing tier={wallTier} lang={lang} timber={isTimberLined(module)} />
       )}
       {drawingType === "mep-plan" && <MEPPlanDrawing moduleType={module.moduleType} />}
       {drawingType === "foundation-detail" && <FoundationDetailDrawing modules={allModules} />}

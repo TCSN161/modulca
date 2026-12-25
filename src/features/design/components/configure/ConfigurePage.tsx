@@ -112,7 +112,7 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
             <span className="font-medium text-brand-teal-800">{tx(floorMat?.label ?? mod.floorFinish)}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-500">{tx("Wall Color")}</span>
+            <span className="text-gray-500">{tx("Wall Finish")}</span>
             <span className="font-medium text-brand-teal-800">{tx(wallMat?.label ?? mod.wallColor)}</span>
           </div>
           <div className="flex justify-between">

@@ -356,6 +356,7 @@ export function FloorPlanSheet({ modules, project, denom, level }: { modules: Mo
         "laturi 5×10 între stâlpi, montanți 5 și 10 cm pe panouri.",
         ...(level === "P0" || level === "P1" ? [] : ["Detalii 1:5: planșele A-08 și A-09."]),
         "Alcătuire orientativă (R10), de confirmat de inginer.",
+        ...(project.timberLinedRo ? ["", "Lambriu interior 12,5 mm în loc de gips-fibră:", ...splitNote(`${project.timberLinedRo.join(", ")}; nu în zona de duș, nici lângă plită sau sobă.`)] : []),
         ...(modules.length > 1 ? sharedNoteRo(sharedOffAxis(modules)) : []),
         ...(hasOpenModules(modules) ? ["", ...openModulesShortRo(modules)] : []),
       ]} />}
