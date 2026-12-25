@@ -17,6 +17,7 @@ import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
+import { OFFICE_PRESETS } from "./officeLayouts";
 import { PRESET_NAMES } from "./presetNames";
 import { RETIRED_PRESETS, ROOM_PRESETS } from "./roomPresets";
 import type { DoorSpec } from "./door";
@@ -522,6 +523,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(OPEN_DAY_LAYOUTS[r.moduleType] ?? []),
     ...(r.moduleType === "living" ? ROOM_PRESETS.living : []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
+    ...(r.moduleType === "office" ? OFFICE_PRESETS : []),
   ],
 }));
 
@@ -535,10 +537,10 @@ export function getPresetsForType(moduleType: string): LayoutPreset[] {
 
 /**
  * The presets the walls of a house are chosen with (houseWalls.ts): the ones
- * from before 2.23, so the same house keeps the same walls, windows and price.
+ * from before 2.23 (and the office ones from before officeLayouts.ts), so the same house keeps the same walls, windows and price.
  */
 export function getWallPresets(moduleType: string): LayoutPreset[] {
-  const added = ROOM_PRESETS[moduleType] ?? [];
+  const added = moduleType === "office" ? OFFICE_PRESETS : ROOM_PRESETS[moduleType] ?? [];
   return allPresets(moduleType).filter((p) => !added.includes(p));
 }
 

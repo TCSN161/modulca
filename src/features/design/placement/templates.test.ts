@@ -6,7 +6,8 @@ import { computeHouseWalls } from "../houseWalls";
 import { brokenPrinciples } from "./planChecks";
 
 const houses = [
-  ...BUILDING_PRESETS.map((p) => ({ id: p.id, cells: p.cells.map(([row, col, moduleType]) => ({ row, col, moduleType })) })),
+  // offices are not homes: officeHouses.test.ts checks them
+  ...BUILDING_PRESETS.filter((p) => p.category !== "office").map((p) => ({ id: p.id, cells: p.cells.map(([row, col, moduleType]) => ({ row, col, moduleType })) })),
   ...QUICK_PRESETS.map((p) => ({ id: p.id, cells: p.cells.map((c) => ({ ...c, moduleType: c.moduleType! })) })),
 ];
 

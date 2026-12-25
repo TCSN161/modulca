@@ -1050,6 +1050,26 @@
     "cabin-lakehouse": {
       "label": "Huis aan het meer",
       "description": "2 slaapkamers met terras — retraite aan het water"
+    },
+    "office-hallway": {
+      "label": "Twee kantoren en een hal",
+      "description": "Hal met de ingang in het midden, aan elke kant een apart kantoor"
+    },
+    "office-practice": {
+      "label": "Praktijk met hal en badkamer",
+      "description": "Apart kantoor, hal bij de ingang en badkamer, om klanten te ontvangen"
+    },
+    "office-meeting": {
+      "label": "Kantoor en vergaderen, met badkamer",
+      "description": "Werkplek en vergadertafel in één ruimte, plus een badkamer"
+    },
+    "office-kitchen": {
+      "label": "Kantoor met keuken",
+      "description": "Keuken bij de ingang, daarna het kantoor en een badkamer"
+    },
+    "office-team": {
+      "label": "Open teamkantoor, L-vorm",
+      "description": "Eén open ruimte van drie modules, elk anders ingericht"
     }
   },
   "quickPresets": {
@@ -1207,6 +1227,7 @@
     "cat_house": "huis",
     "cat_studio": "studio",
     "cat_cabin": "hut",
+    "cat_office": "kantoor",
     "presetModules": "{count, plural, one {# module} other {# modules}}",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} geplaatst",
     "clearAll": "Alles wissen",

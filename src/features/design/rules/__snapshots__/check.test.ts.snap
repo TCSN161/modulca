@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`67 presets (26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`71 presets (4 offices 26 Dec + 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "artist-studio/drawing": [],
   "artist-studio/easel": [],
@@ -168,15 +168,23 @@ exports[`67 presets (26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/
     "GEN-07 block [bookshelf] top 180 cm within 40 cm of the window on side 1",
     "GEN-13 block [bookshelf] backed onto a window on side 1, not a solid wall",
   ],
+  "office/break-area": [],
   "office/dual": [
     "GEN-07 warn [chair2] top 100 cm within 40 cm of the window on side 1",
     "GEN-07 block [shelf] top 150 cm within 40 cm of the window on side 3",
     "GEN-13 block [shelf] backed onto a window on side 3, not a solid wall",
   ],
+  "office/large-desk": [],
   "office/long-worktop": [],
   "office/meeting": [
     "GEN-07 block [whiteboard] top 190 cm within 40 cm of the window on side 3",
     "GEN-13 block [whiteboard] backed onto a window on side 3, not a solid wall",
+  ],
+  "office/meeting-low": [],
+  "office/reception": [
+    "GEN-07 warn [chair] top 100 cm within 40 cm of the window on side 0",
+    "GEN-07 warn [chair] top 100 cm within 40 cm of the window on side 3",
+    "OFF-05 recommend [desk] free area in front 1.2 m²",
   ],
   "office/single": [
     "GEN-07 block [shelf] top 180 cm within 40 cm of the window on side 0",
