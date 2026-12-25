@@ -1050,6 +1050,26 @@
     "cabin-lakehouse": {
       "label": "Casă la lac",
       "description": "2 dormitoare cu terasă — refugiu la malul apei"
+    },
+    "office-hallway": {
+      "label": "Două birouri și un hol",
+      "description": "Hol cu intrarea la mijloc, câte un birou separat de fiecare parte"
+    },
+    "office-practice": {
+      "label": "Cabinet cu hol și baie",
+      "description": "Birou separat, hol la intrare și baie, bun când primești clienți"
+    },
+    "office-meeting": {
+      "label": "Birou și ședințe, cu baie",
+      "description": "Loc de lucru și masă de ședințe în aceeași cameră, plus o baie"
+    },
+    "office-kitchen": {
+      "label": "Birou cu bucătărie",
+      "description": "Bucătăria la intrare, apoi biroul și baia"
+    },
+    "office-team": {
+      "label": "Birou de echipă, în L",
+      "description": "Un spațiu deschis din trei module, fiecare mobilat altfel"
     }
   },
   "quickPresets": {
@@ -1207,6 +1227,7 @@
     "cat_house": "case",
     "cat_studio": "garsoniere",
     "cat_cabin": "cabane",
+    "cat_office": "birouri",
     "presetModules": "{count, plural, one {# modul} few {# module} other {# de module}}",
     "modulesPlaced": "{count, plural, one {# modul așezat} few {# module așezate} other {# de module așezate}}",
     "clearAll": "Șterge tot",
