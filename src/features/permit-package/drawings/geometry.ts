@@ -7,6 +7,7 @@ import { heightSpec, isSunk } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig, WallSide, WallType } from "@/features/design/store";
 import { doorCentreM, resolveDoor } from "@/features/design/door";
 import { withHouseDoors } from "@/features/design/houseDoors";
+import { HIGH_WINDOW_M, highWindowSpan } from "@/features/design/components/shared/highWindow3d";
 import type { FoundationVariant, PackageLevel, ProjectData } from "../types";
 import { MODULE_EXT_M } from "../projectData";
 import { FLAT_ROOF_M, FLOOR_CASSETTE_M, GROUND_GAP_M, MODULE_WALL_M } from "@/features/design/specs/moduleSpec";
@@ -150,8 +151,31 @@ export function supports(modules: ModuleConfig[], f: FoundationVariant): Support
   return out;
 }
 
+/** A door, a 1.20 m window or the 60 × 40 cm high window (`high`), m above the finished floor. */
+export interface OpeningSize { kind: "door" | "window"; high?: true; width: number; sill: number; head: number }
+
+const cm2 = (v: number) => Math.round(v * 100) / 100;
+
+/** One source for every sheet: size and height of the opening a wall type makes; null = no opening. */
+export function openingSize(type: WallType | undefined, heightVariant: ProjectData["heightVariant"]): OpeningSize | null {
+  const h = heightSpec(heightVariant);
+  if (type === "door") return { kind: "door", width: 0.9, sill: 0, head: h.doorM };
+  if (type === "window") return { kind: "window", width: 1.2, sill: Math.max(0.6, cm2(h.windowTopM - 1.0)), head: h.windowTopM };
+  if (type === "window-high") {
+    const { sill, head } = highWindowSpan(h.clearM);
+    return { kind: "window", high: true, width: HIGH_WINDOW_M.width, sill: cm2(sill), head: cm2(head) };
+  }
+  return null;
+}
+
+/** "60 × 40, parapet 170" (cm). */
+export const highWindowRo = (o: Pick<OpeningSize, "width" | "sill" | "head">, unit = "") =>
+  `${Math.round(o.width * 100)} × ${Math.round((o.head - o.sill) * 100)}${unit}, parapet ${Math.round(o.sill * 100)}${unit}`;
+
 export interface Opening {
   kind: "door" | "window";
+  /** The small high window (bathroom), one sash. */
+  high?: true;
   /** Left edge from the façade's left end as seen from outside, m. */
   x: number;
   width: number;
@@ -200,11 +224,11 @@ export function openings(modules: ModuleConfig[], side: WallSide, p: Pick<Projec
 
 /** The door or window of one module's side, seen from outside; `idx` = its place along a façade `total` m long. */
 export function openingOf(m: ModuleConfig, side: WallSide, idx: number, total: number, p: Pick<ProjectData, "heightVariant">): Opening | null {
-  const h = heightSpec(p.heightVariant);
   const wt: WallType = m.wallConfigs?.[side] ?? "solid";
-  if (wt !== "door" && wt !== "window") return null;
+  const size = openingSize(wt, p.heightVariant);
+  if (!size) return null;
+  const { kind, high, width, sill, head } = size;
   const fromWestOrNorth = idx * PITCH_M;
-  const width = wt === "door" ? 0.9 : 1.2;
   const off = wt === "door" ? doorOffset(m, side) : 0;
   const centre = fromWestOrNorth + MODULE_EXT_M / 2 + off;
   // Seen from outside: south and west run with the grid, north and east mirrored.
@@ -213,11 +237,12 @@ export function openingOf(m: ModuleConfig, side: WallSide, idx: number, total: n
   // Doors: the door data's hinge (already seen from outside); windows: grid-start side.
   const hinge: Opening["hinge"] = wt === "door" ? resolveDoor(m, side).hinge : withGrid ? "left" : "right";
   return {
-    kind: wt,
+    kind,
+    ...(high ? { high } : {}),
     x: Math.round((c - width / 2) * 100) / 100,
     width,
-    sill: wt === "door" ? 0 : Math.max(0.6, Math.round((h.windowTopM - 1.0) * 100) / 100),
-    head: wt === "door" ? h.doorM : h.windowTopM,
+    sill,
+    head,
     hinge,
   };
 }

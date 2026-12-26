@@ -6,6 +6,7 @@
  */
 import type { ModuleConfig } from "@/features/design/store";
 import type { HeightVariant } from "@/features/design/annex/moduleHeight";
+import { buildModules } from "@/features/design/landSync";
 import { buildProjectData } from "../projectData";
 import { SAMPLE_MODULES, SAMPLE_P2 } from "../sample";
 import type { FoundationVariant, PackageInputs, SiteData } from "../types";
@@ -17,19 +18,20 @@ export const SAMPLE_LEVELS: SampleLevel[] = [LEVEL_P0, LEVEL_P3, LEVEL_P3_CASA, 
 
 const withHeight = (mods: ModuleConfig[], h: HeightVariant) => mods.map((m) => ({ ...m, heightVariant: h }) as ModuleConfig);
 
-type Walls = ModuleConfig["wallConfigs"];
-const mod = (row: number, col: number, moduleType: string, layoutPreset: string, label: string, wallConfigs: Walls) =>
-  ({ row, col, moduleType, label, layoutPreset, floorFinish: "oak", wallColor: "white", furnitureOverrides: {}, wallConfigs, heightVariant: "standard" }) as ModuleConfig;
-
-/** 3 × 2 modules: living, kitchen, bath / bedroom, hallway, bedroom. Shared walls between neighbours. */
-export const HOUSE_MODULES: ModuleConfig[] = [
-  mod(0, 0, "living", "lounge", "M1", { north: "window", south: "shared", east: "shared", west: "window" }),
-  mod(0, 1, "kitchen", "galley", "M2", { north: "window", south: "shared", east: "shared", west: "shared" }),
-  mod(0, 2, "bathroom", "standard", "M3", { north: "window-high", south: "shared", east: "solid", west: "shared" }),
-  mod(1, 0, "bedroom", "rest", "M4", { north: "shared", south: "window", east: "shared", west: "solid" }),
-  mod(1, 1, "hallway", "entry", "M5", { north: "shared", south: "door", east: "shared", west: "shared" }),
-  mod(1, 2, "bedroom", "workspace", "M6", { north: "shared", south: "window", east: "window", west: "shared" }),
+/**
+ * 3 × 2 modules, seen from above (north up): kitchen + living (one room), bedroom /
+ * bathroom, hallway, bedroom. Walls, doors, windows and furniture are the ones the
+ * app gives this house (landSync buildModules → computeHouseWalls): the bathroom
+ * and one bedroom open to the hallway, the other bedroom to the living room.
+ */
+const HOUSE_ROOMS = [
+  ["kitchen", "living", "bedroom"],
+  ["bathroom", "hallway", "bedroom"],
 ];
+export const HOUSE_MODULES: ModuleConfig[] = withHeight(
+  buildModules(HOUSE_ROOMS.flatMap((r, row) => r.map((moduleType, col) => ({ row, col, moduleType }))), { floor: "oak", wall: "white" }),
+  "standard",
+).map((m, i) => ({ ...m, label: `M${i + 1}` }));
 
 const URBAN: SiteData = { ...SAMPLE_P2.site, rural: "no", intravilan: "yes" };
 
