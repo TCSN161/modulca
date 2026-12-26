@@ -51,7 +51,7 @@ The DIT is the standard path for innovative construction systems:
 | Length | ≤13.60m (semi-trailer) | Extended permits available |
 | Weight | ≤24t (3-axle) / 40t (5-axle) | >40t requires special route |
 
-ModulCA's 3×3m modules: **3.3m wide × 3.3m long × 3.2m high** (with transport frame) — standard transport, no special permits.
+ModulCA modules are 3 × 3 m outside, wider than the 2.55 m standard limit above. A whole module needs special transport; the carrier confirms the permits and escort.
 
 ## Factory Inspection
 
