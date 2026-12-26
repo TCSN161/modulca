@@ -17,7 +17,7 @@ import { useLandStore, type MapLayer } from "../store";
 import { createCellCornersFn, getPolygonCenter } from "../utils/grid";
 import { MODULE_TYPES } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
-import { getTierConfig } from "@/features/auth/types";
+import { getEffectiveTier, getTierConfig } from "@/features/auth/types";
 import { canAddModule } from "@/features/auth/moduleLimit";
 
 const TILE_LAYERS: Record<
@@ -47,8 +47,11 @@ const TILE_LAYERS: Record<
 
 /* Street labels overlay for satellite/hybrid modes */
 const LABELS_OVERLAY = {
-  url: "https://stamen-tiles.a.ssl.fastly.net/toner-labels/{z}/{x}/{y}.png",
-  attribution: "Labels &copy; Stamen Design",
+  urls: [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+  ],
+  attribution: "Labels &copy; Esri",
   maxZoom: 22,
   maxNativeZoom: 18,
 };
@@ -80,7 +83,7 @@ function GridOverlay() {
     removeModule,
   } = useLandStore();
 
-  const userTier = useAuthStore((s) => s.getEffectiveTier());
+  const userTier = useAuthStore((s) => getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil));
   const maxModules = getTierConfig(userTier).features.maxModules;
 
   // Precompute the corner function (avoids recalculating bbox per cell)
@@ -182,16 +185,16 @@ export default function MapView() {
       />
 
       {/* Street/city labels on top of satellite and hybrid views */}
-      {(mapLayer === "satellite" || mapLayer === "hybrid") && (
+      {(mapLayer === "satellite" || mapLayer === "hybrid") && LABELS_OVERLAY.urls.map((url) => (
         <TileLayer
-          key={`${mapLayer}-labels`}
-          url={LABELS_OVERLAY.url}
+          key={`${mapLayer}-${url}`}
+          url={url}
           attribution={LABELS_OVERLAY.attribution}
           maxZoom={LABELS_OVERLAY.maxZoom}
           maxNativeZoom={LABELS_OVERLAY.maxNativeZoom}
           pane="overlayPane"
         />
-      )}
+      ))}
 
       <MapSync />
       <DrawHandler />

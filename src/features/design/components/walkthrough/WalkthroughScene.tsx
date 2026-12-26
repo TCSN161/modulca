@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { PointerLockControls, Environment } from "@react-three/drei";
+import { PointerLockControls } from "@react-three/drei";
 import {
   EffectComposer,
   Bloom,
@@ -24,6 +24,7 @@ import { WalkRooms } from "./WalkRooms";
 import { buildWallBoxes, resolveCollision, type WallBox } from "./wallBoxes";
 
 import * as THREE from "three";
+import LocalEnvironment from "@/shared/components/LocalEnvironment";
 import { freeSpotWorld, lookTargetWorld } from "./spawn";
 
 /** Element (in WalkthroughPage) whose clicks lock the pointer. Kept as a literal attribute there so the page does not import this 3D module. */
@@ -473,8 +474,8 @@ export default function WalkthroughScene({
       }}
     >
       <XR store={xrStore}>
-        {/* Cinematic mode uses HDRI environment for reflections + realistic lighting */}
-        {cinematic && <Environment preset="apartment" background={false} environmentIntensity={0.35} />}
+        {/* Cinematic mode uses an environment light for reflections + realistic lighting */}
+        {cinematic && <LocalEnvironment look="indoor" intensity={0.35} />}
         <StaticShadows modules={modules} />
         <SceneContent
           modules={modules}

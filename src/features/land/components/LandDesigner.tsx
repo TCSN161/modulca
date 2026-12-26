@@ -16,7 +16,7 @@ import { useLandStore } from "../store";
 import { QUICK_PRESETS, type QuickPreset } from "../quickPresets";
 import { MODULE_TYPES, MODULE_INTERIOR_AREA } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
-import { getTierConfig } from "@/features/auth/types";
+import { getEffectiveTier, getTierConfig } from "@/features/auth/types";
 import { fitsModuleLimit, moduleUsage } from "@/features/auth/moduleLimit";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -44,7 +44,7 @@ export default function LandDesigner() {
   const d = useDataText();
   const { typeName } = useModuleText();
   const { phase, gridCells, setGridCells, setPhase } = useLandStore();
-  const userTier = useAuthStore((s) => s.getEffectiveTier());
+  const userTier = useAuthStore((s) => getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil));
   const maxModules = getTierConfig(userTier).features.maxModules;
   const placedModules = gridCells.filter((c) => c.moduleType !== null);
   const usage = moduleUsage(placedModules); // 8.05: one terrace free per 3 rooms

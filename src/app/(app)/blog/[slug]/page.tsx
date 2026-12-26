@@ -163,7 +163,7 @@ export default async function BlogArticlePage({ params }: Props) {
         </div>
 
         {/* Tags */}
-        <div className="flex gap-2 mt-10 pt-6 border-t border-gray-100">
+        <div className="flex flex-wrap gap-2 mt-10 pt-6 border-t border-gray-100">
           {article.tags.map((tag) => (
             <span
               key={tag}
