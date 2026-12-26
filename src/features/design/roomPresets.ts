@@ -24,6 +24,25 @@ export const RETIRED_PRESETS = ["kitchen/l-shape", "kitchen/galley", "kitchen/is
 
 export const ROOM_PRESETS: Record<string, LayoutPreset[]> = {
   living: [
+    {
+      ...preset("dining-way",
+        { ro: "Loc de masă lângă trecere", en: "Dining Beside the Way Through", nl: "Eethoek naast de doorloop" },
+        {
+          ro: "Banchetă la perete, masă de 120 cm și două scaune, cu 90 cm liberi pe lângă ele",
+          en: "Bench on the wall, 120 cm table and two chairs, with 90 cm free beside them",
+          nl: "Bank tegen de muur, tafel van 120 cm en twee stoelen, met 90 cm vrije ruimte ernaast",
+        },
+        {
+          furniture: [
+            // way through 0–95 from north to south, and 160–250 toward the open side
+            { id: "bench", label: "Storage Bench", x: 1.25, z: 0.25, width: 1.2, depth: 0.45, height: 0.45, color: WOOD },
+            { id: "table", label: "Dining Table", x: 1.25, z: 0.7, width: 1.2, depth: 0.75, height: 0.75, color: "#8B7355" },
+            { id: "chair-1", label: "Chair", x: 1.38, z: 1.45, width: 0.4, depth: 0.4, height: 0.82, color: "#555555", facing: "north" },
+            { id: "chair-2", label: "Chair", x: 1.92, z: 1.45, width: 0.4, depth: 0.4, height: 0.82, color: "#555555", facing: "north" },
+          ],
+        }),
+      companion: true,
+    },
     preset("lounge-corner",
       { ro: "Canapea de 2 în colț", en: "Two-Seat Sofa in the Corner", nl: "Tweezitsbank in de hoek" },
       {

@@ -133,8 +133,8 @@ describe("A1: real walls, user moves, defaults (5.10)", () => {
 
 const cases = ROOM_LAYOUTS.flatMap((r) => r.presets.map((p) => ({ name: `${r.moduleType}/${p.id}`, type: r.moduleType, furniture: p.furniture, door: p.door, companion: p.companion })));
 
-describe("72 presets (4 offices 26 Dec + 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules", () => {
-  it("has 72 presets (26 Dec: + 4 offices, 1 studio; 2.23: + 5 kitchens, 3 bedrooms, 1 living)", () => expect(cases.length).toBe(72));
+describe("73 presets (4 offices 26 Dec + 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules", () => {
+  it("has 73 presets (26 Dec: + 4 offices, 1 studio, 1 dining; 2.23: + 5 kitchens, 3 bedrooms, 1 living)", () => expect(cases.length).toBe(73));
 
   it.each(cases)("$name: GEN-01/02/03 clean", ({ type, furniture, door, companion }) => {
     const { room, items } = presetToCheckInput(type, furniture);
