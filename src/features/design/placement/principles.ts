@@ -24,6 +24,8 @@ export interface PlanView {
   ext: WallSide[][];
   /** Closed modules per room type. */
   at: Record<string, number>;
+  /** Bathrooms with their own small hall (halfBathLayouts.ts). */
+  ownHall?: number;
   /** Terrace modules: the closed modules they touch (side seen from the closed module) and their free sides. */
   terraces: { touches: { i: number; side: WallSide }[]; free: number }[];
 }
@@ -44,6 +46,8 @@ export const bits = (m: number) => { let n = 0; for (; m; m &= m - 1) n++; retur
 const of = (v: PlanView, type: string) => v.at[type] ?? 0;
 const day = (v: PlanView) => of(v, "living") | of(v, "kitchen");
 const near = (v: PlanView, i: number, mask: number) => (v.nb[i] & mask) !== 0;
+/** The kitchen, for a bathroom whose own hall keeps the two apart. */
+const hallDoor = (v: PlanView, i: number) => ((v.ownHall ?? 0) & (1 << i) ? of(v, "kitchen") : 0);
 
 /** Sum over the modules in a mask. */
 function sum(mask: number, f: (i: number) => number): number {
@@ -100,11 +104,11 @@ export const PLACEMENT_PRINCIPLES: PlacementPrinciple[] = [
   { id: "PLC-05", kind: "hard", weight: HARD, text: "every room people stay in has an outside wall",
     cost: (v) => count(of(v, "bedroom") | of(v, "office"), (i) => v.ext[i].length === 0)
       + (day(v) && !count(day(v), (i) => v.ext[i].length > 0) ? 1 : 0) },
-  { id: "PLC-06", kind: "hard", weight: HARD, text: "one bathroom for everybody: off the hallway or the living room (free with one bedroom)",
+  { id: "PLC-06", kind: "hard", weight: HARD, text: "one bathroom for everybody: off the hallway or the living room, or off the kitchen through its own small hall (free with one bedroom)",
     cost: (v) => (bits(of(v, "bedroom")) > 1 && of(v, "bathroom")
-      && !count(of(v, "bathroom"), (i) => near(v, i, of(v, "hallway") | of(v, "living"))) ? 1 : 0) },
-  { id: "PLC-06b", kind: "hard", weight: HARD, text: "a bathroom can be entered: off the hallway, the living room or a bedroom, never only the kitchen",
-    cost: (v) => count(of(v, "bathroom"), (i) => !near(v, i, of(v, "hallway") | of(v, "living") | of(v, "bedroom"))) },
+      && !count(of(v, "bathroom"), (i) => near(v, i, of(v, "hallway") | of(v, "living") | hallDoor(v, i))) ? 1 : 0) },
+  { id: "PLC-06b", kind: "hard", weight: HARD, text: "a bathroom can be entered: off the hallway, the living room or a bedroom, never only the kitchen (unless it has its own small hall)",
+    cost: (v) => count(of(v, "bathroom"), (i) => !near(v, i, of(v, "hallway") | of(v, "living") | of(v, "bedroom") | hallDoor(v, i))) },
   { id: "PLC-08", kind: "hard", weight: HARD, text: "from 3 bedrooms on, every bedroom is on one hallway; below that (or with no room for a hallway), on the hallway or the day zone",
     cost: (v) => {
       const halls = of(v, "hallway");

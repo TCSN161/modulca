@@ -28,7 +28,7 @@ const offices = (modules: ModuleConfig[]) => modules.filter((m) => m.moduleType.
 const hasDesk = (m: ModuleConfig) => getModuleLayout(m).furniture.some((f) => /desk/i.test(f.label));
 
 const houses: [string, [number, number, string][]][] = [
-  ...BUILDING_PRESETS.filter((p) => p.category === "office").map((p): [string, [number, number, string][]] => [p.id, p.cells]),
+  ...BUILDING_PRESETS.filter((p) => p.category === "office").map((p): [string, [number, number, string][]] => [p.id, p.cells.map(([r, c, t]) => [r, c, t])]),
   ...["office", "garden-office"].flatMap((t) => ([["L", L], ["row", ROW]] as const)
     .map(([n, cells]): [string, [number, number, string][]] => [`3 × ${t}, ${n}`, cells.map(([r, c]) => [r, c, t])])),
 ];
@@ -85,8 +85,9 @@ describe("offices of 3 modules", () => {
 
   it("the meeting design has a table to meet at", () => {
     const p = BUILDING_PRESETS.find((x) => x.id === "office-meeting")!;
-    expect(offices(build(p.cells)).some((m) => m.layoutPreset.startsWith("meeting"))).toBe(true);
-    expect(hasDiningTable(build(p.cells))).toBe(false); // not counted as a place to eat
+    const house = build(p.cells.map(([r, c, t]) => [r, c, t]));
+    expect(offices(house).some((m) => m.layoutPreset.startsWith("meeting"))).toBe(true);
+    expect(hasDiningTable(house)).toBe(false); // not counted as a place to eat
   });
 
   it("the new office rooms do not change the walls of a house", () => {
@@ -95,7 +96,7 @@ describe("offices of 3 modules", () => {
 });
 
 it("square house: the table stands between the kitchen and the sitting area (Costin, 26 Dec 2026)", () => {
-  const day = build(BUILDING_PRESETS.find((p) => p.id === "house-square")!.cells).filter((m) => m.row === 2).sort((a, b) => a.col - b.col);
+  const day = build(BUILDING_PRESETS.find((p) => p.id === "house-square")!.cells.map(([r, c, t]) => [r, c, t])).filter((m) => m.row === 2).sort((a, b) => a.col - b.col);
   const has = (m: ModuleConfig, label: RegExp) => getModuleLayout(m).furniture.some((f) => label.test(f.label));
   expect(day.map((m) => m.moduleType)).toEqual(["kitchen", "living", "living"]);
   expect(day.map((m) => has(m, /dining table/i))).toEqual([false, true, false]);

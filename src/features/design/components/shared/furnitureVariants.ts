@@ -307,6 +307,11 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
     }),
   ],
   shower: [
+    v("shower-90x80", "shower", "Duș 90×80 cu paravan", "Shower 90×80 with screen", "Douche 90×80 met wand", 0.9, 0.8, 2.1, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: entered over its long side; screen on the right`,
+    }),
     v("shower-80x80", "shower", "Duș 80×80 cu paravan", "Shower 80×80 with screen", "Douche 80×80 met wand", 0.8, 0.8, 2.1, {
       use: 0.6,
       needsSolidWall: true,
@@ -319,10 +324,20 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
     }),
   ],
   "shower-left": [
+    v("shower-90x80-left", "shower-left", "Duș 90×80, paravan stânga", "Shower 90×80, screen left", "Douche 90×80, wand links", 0.9, 0.8, 2.1, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: entered over its long side, for the bathroom beside a hall (halfBathLayouts.ts)`,
+    }),
     v("shower-80x90-left", "shower-left", "Duș 80×90, paravan stânga", "Shower 80×90, screen left", "Douche 80×90, wand links", 0.8, 0.9, 2.1, {
       use: 0.6,
       needsSolidWall: true,
       src: `${B0} §1.6: mirrored version for a right-hand corner`,
+    }),
+    v("shower-80x80-left", "shower-left", "Duș 80×80, paravan stânga", "Shower 80×80, screen left", "Douche 80×80, wand links", 0.8, 0.8, 2.1, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: the 80×80 tray mirrored, for the bathroom behind a hall (halfBathLayouts.ts)`,
     }),
   ],
   "shower-rollin": [

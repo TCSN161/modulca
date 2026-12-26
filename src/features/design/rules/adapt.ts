@@ -19,6 +19,7 @@ import { doorCentreM, resolveDoor, type Door, type DoorSpec } from "../door";
 import type { Dir, ItemTag, Opening, RoomInput, RoomType, RuleItem, Vec2 } from "./types";
 import { ANNEX_DEFAULT_WALLS } from "../annex/annexTypes";
 import { ceilingCm, type HeightVariant } from "../annex/moduleHeight";
+import { isInnerDoor } from "../halfBathLayouts";
 
 export const MODULE_INTERIOR = 250;
 export const CEILING = 270;
@@ -168,8 +169,8 @@ export function moduleRoom(type: RoomType, walls: ModuleWalls, ceiling: number =
   return { type, polygon: modulePolygon(), openings, ceiling, modules: 1 };
 }
 
-/** 5.12: items drawn outside the module (summer-kitchen grill) are not in the room. */
-const indoor = (f: FurnitureItem) => !f.outside;
+/** 5.12: items drawn outside the module (summer-kitchen grill) are not in the room; the leaf of an inner door moves out of the way. */
+const indoor = (f: FurnitureItem) => !f.outside && !isInnerDoor(f.label);
 
 export function defaultModuleRoom(type: RoomType): RoomInput {
   return moduleRoom(type, standaloneWalls(type));

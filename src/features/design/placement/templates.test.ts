@@ -7,7 +7,7 @@ import { brokenPrinciples } from "./planChecks";
 
 const houses = [
   // offices are not homes: officeHouses.test.ts checks them
-  ...BUILDING_PRESETS.filter((p) => p.category !== "office").map((p) => ({ id: p.id, cells: p.cells.map(([row, col, moduleType]) => ({ row, col, moduleType })) })),
+  ...BUILDING_PRESETS.filter((p) => p.category !== "office").map((p) => ({ id: p.id, cells: p.cells.map(([row, col, moduleType, layoutPreset]) => ({ row, col, moduleType, layoutPreset })) })),
   ...QUICK_PRESETS.map((p) => ({ id: p.id, cells: p.cells.map((c) => ({ ...c, moduleType: c.moduleType! })) })),
 ];
 

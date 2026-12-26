@@ -1019,6 +1019,10 @@
       "label": "Compact House",
       "description": "2BR, 1BA — Perfect starter home"
     },
+    "house-compact-hall": {
+      "label": "Compact House, Bathroom with Hall",
+      "description": "1BR, 1BA — Small hall with a wardrobe before the bathroom, bathroom right next to the kitchen"
+    },
     "house-family": {
       "label": "Family House",
       "description": "3BR, 2BA + hallway — Comfortable family living"
@@ -1038,6 +1042,10 @@
     "studio-artist": {
       "label": "Artist Studio",
       "description": "Open plan with office — Work from home"
+    },
+    "studio-artist-hall": {
+      "label": "Artist Studio, Bathroom with Hall",
+      "description": "Open plan with office — Small hall with coat hooks and a bench before the bathroom, bathroom right next to the kitchen"
     },
     "studio-loft": {
       "label": "Loft Studio",

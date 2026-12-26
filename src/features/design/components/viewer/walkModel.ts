@@ -5,6 +5,7 @@
  * room never traps you.
  */
 import { getModuleLayout } from "../../layoutRotation";
+import { isInnerDoor } from "../../halfBathLayouts";
 import { M, planCaps, type ModuleInfo } from "./houseModel";
 
 export const WALK_SPEED = 1.4; // m/s, an indoor pace
@@ -24,7 +25,8 @@ const HEAD = 1.7;
 function tallFurniture(h: ModuleInfo): Obstacle[] {
   const { furniture, overrides } = getModuleLayout(h.module);
   return furniture
-    .filter((f) => (f.mountY ?? 0) < HEAD && (f.mountY ?? 0) + f.height > TALL)
+    // an inner door is drawn open; you walk through it like through the other doors
+    .filter((f) => !isInnerDoor(f.label) && (f.mountY ?? 0) < HEAD && (f.mountY ?? 0) + f.height > TALL)
     .map((f) => {
       const x = h.x + (overrides[f.id]?.x ?? f.x), z = h.z + (overrides[f.id]?.z ?? f.z);
       return { x0: x, x1: x + f.width, z0: z, z1: z + f.depth };

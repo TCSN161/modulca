@@ -10,6 +10,7 @@
  * A single module is therefore exactly as before (origin 0, 3.00 m).
  * Positions stay row / col indices in the saved data: no migration.
  */
+import { hasOwnHall, INNER_WALL_AREA } from "./halfBathLayouts";
 import { isOutdoor, OFFSET, cellKey } from "./houseWalls";
 import type { ModuleConfig, WallSide, WallType } from "./store";
 import type { TierId } from "./specs/tierBuildUps";
@@ -190,10 +191,10 @@ export interface Footprint {
 
 const round2 = (v: number) => Math.round(v * 100) / 100;
 
-export function footprint(modules: Placed[]): Footprint {
+export function footprint(modules: (Placed & { layoutPreset?: string })[]): Footprint {
   const walls = deriveWalls(modules);
   const boxes: R[] = [], floors: R[] = [];
-  let exteriorSides = 0, sharedWalls = 0, openJoints = 0;
+  let exteriorSides = 0, sharedWalls = 0, openJoints = 0, innerWalls = 0;
   const closed = new Set(modules.filter((m) => !isOutdoor(m.moduleType)).map((m) => cellKey(m.row, m.col)));
   for (const m of modules) {
     const { x, z } = moduleOrigin(m.row, m.col);
@@ -201,6 +202,7 @@ export function footprint(modules: Placed[]): Footprint {
     if (!closed.has(cellKey(m.row, m.col))) continue;
     const w = walls.get(cellKey(m.row, m.col))!;
     floors.push({ x0: x + WALL_M, x1: x + MODULE_OUTER_M - WALL_M, z0: z + WALL_M, z1: z + MODULE_OUTER_M - WALL_M });
+    if (hasOwnHall(m)) innerWalls += INNER_WALL_AREA;
     for (const s of SIDES) {
       if (w[s].role === "exterior") exteriorSides++;
       // each joint once: from the north / west module
@@ -227,7 +229,7 @@ export function footprint(modules: Placed[]): Footprint {
   const xs = boxes.flatMap((b) => [b.x0, b.x1]), zs = boxes.flatMap((b) => [b.z0, b.z1]);
   return {
     builtArea: round2(unionArea(boxes)),
-    usableArea: round2(unionArea(floors)),
+    usableArea: round2(unionArea(floors) - innerWalls),
     exteriorSides, sharedWalls, openJoints,
     width: boxes.length ? r6(Math.max(...xs) - Math.min(...xs)) : 0,
     depth: boxes.length ? r6(Math.max(...zs) - Math.min(...zs)) : 0,

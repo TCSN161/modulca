@@ -6,6 +6,7 @@ import type { ModuleConfig, WallSide, WallType } from "../../store";
 import { roomGroups } from "../../rooms";
 import { FLOOR_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
+import { isInnerWall } from "../../halfBathLayouts";
 import { resolveDoor, type Door } from "../../door";
 import { houseDoors, withHouseDoors } from "../../houseDoors";
 import { applyOverride } from "../../rules/adapt";
@@ -219,7 +220,7 @@ export default function CombinedFloorPlan({
               )}
 
               {/* Furniture */}
-              {furniture.map((raw) => {
+              {furniture.filter((f) => !(isInnerWall(f.label) && f.mountY)).map((raw) => {
                 const item = applyOverride(raw, overrides[raw.id]);
                 const px = ox + item.x * SCALE;
                 const py = oy + item.z * SCALE;
@@ -232,8 +233,8 @@ export default function CombinedFloorPlan({
                       y={py}
                       width={pw}
                       height={ph}
-                      fill={item.color}
-                      fillOpacity={0.3}
+                      fill={isInnerWall(item.label) ? color : item.color}
+                      fillOpacity={isInnerWall(item.label) ? 0.8 : 0.3}
                       stroke={item.color}
                       strokeWidth={1}
                       rx={3}
@@ -245,7 +246,7 @@ export default function CombinedFloorPlan({
                       className="text-[6px] font-bold uppercase"
                       fill="#555"
                     >
-                      {tx(item.label)}
+                      {isInnerWall(item.label) ? null : tx(item.label)}
                     </text>
                   </g>
                 );

@@ -1,22 +1,12 @@
 import type { ReactElement } from "react";
+import { hasOwnHall, isInnerWall } from "../../../halfBathLayouts";
+import { ownHallElements, type MepElement } from "./mepOwnHall";
+import { getModuleLayout, type LayoutModule } from "../../../layoutRotation";
 import { WALL_THICKNESS, EXT, INT } from "../drawingConstants";
 
 /* ═══════════════════════════════════════════════════════════════════ */
 /*  MEP config per module type                                         */
 /* ═══════════════════════════════════════════════════════════════════ */
-
-type MepType =
-  | "outlet" | "light" | "switch"
-  | "plumbing-cold" | "plumbing-hot" | "drain"
-  | "hvac-supply" | "hvac-return" | "thermostat"
-  | "fixture-wc" | "fixture-sink" | "fixture-bath" | "fixture-shower";
-
-interface MepElement {
-  type: MepType;
-  x: number; y: number;
-  x2?: number; y2?: number;
-  label?: string;
-}
 
 const MEP_CONFIGS: Record<string, MepElement[]> = {
   kitchen: [
@@ -125,6 +115,9 @@ const MEP_CONFIGS: Record<string, MepElement[]> = {
 
 const DEFAULT_CONFIG = MEP_CONFIGS.living;
 
+const mepElements = (moduleType: string, layout?: LayoutModule): MepElement[] =>
+  (layout && hasOwnHall(layout) ? ownHallElements(layout) : MEP_CONFIGS[moduleType] || DEFAULT_CONFIG);
+
 /* ── Colour palette for MEP overlay ── */
 const COL = {
   electrical: "#2196F3",   // blue
@@ -142,9 +135,11 @@ const COL = {
 
 interface Props {
   moduleType: string;
+  /** The module: a bathroom with its own hall has its points elsewhere, and its inner wall is drawn. */
+  layout?: LayoutModule;
 }
 
-export default function MEPPlanDrawing({ moduleType }: Props) {
+export default function MEPPlanDrawing({ moduleType, layout }: Props) {
   // Scale: keep room area compact on left so legend + load table fit on the right
   const S = 420 / 3000;
   const ox = 80;
@@ -153,7 +148,8 @@ export default function MEPPlanDrawing({ moduleType }: Props) {
   const h = EXT * S;
   const wt = WALL_THICKNESS * 1000 * S;
 
-  const elements = MEP_CONFIGS[moduleType] || DEFAULT_CONFIG;
+  const elements = mepElements(moduleType, layout);
+  const innerWalls = layout ? getModuleLayout(layout).furniture.filter((f) => isInnerWall(f.label) && !f.mountY) : [];
 
   // Interior origin
   const ix = ox + wt;
@@ -232,6 +228,8 @@ export default function MEPPlanDrawing({ moduleType }: Props) {
       {/* East wall */}
       <rect x={ox + w - wt} y={oy} width={wt} height={w} fill={COL.wall} />
       <rect x={ox + w - wt + 1} y={oy + 1} width={wt - 2} height={w - 2} fill="url(#mep-insulation)" />
+
+      {innerWalls.map((f) => <rect key={f.id} x={ox + f.x * 1000 * S} y={oy + f.z * 1000 * S} width={f.width * 1000 * S} height={f.depth * 1000 * S} fill={COL.wall} />)}
 
       {/* ═══ Dimension line (top) ═══ */}
       <DimensionLine
