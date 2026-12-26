@@ -325,12 +325,16 @@ export function FloorPlanSheet({ modules, project, denom, level }: { modules: Mo
       {modules.map((m) => {
         const o = moduleXY(m, b);
         const mx = ox + p(o.x), my = oy + p(o.y);
+        // one clear dimension across the room, or one for each part where an inner wall crosses it
+        const parts = roomParts(getModuleLayout(m).furniture);
+        const spans = (at: "x" | "z", size: "width" | "depth"): [number, number][] =>
+          parts && parts[0][at] !== parts[1][at] ? parts.map((r) => [r[at], r[at] + r[size]]) : [[t, P - t]];
         return (
           <g key={`${m.row},${m.col}`}>
             <ModulePlan m={m} mx={mx} my={my} denom={denom} sides={sides.get(`${m.row},${m.col}`)!} steps={steps} />
             {/* Interior clear dimensions (A6). */}
-            <DimH x1={mx + p(t)} x2={mx + p(P - t)} y={my + p(1.86)} cm={(P - 2 * t) * 100} />
-            <DimV x={mx + p(2.6)} y1={my + p(t)} y2={my + p(P - t)} cm={(P - 2 * t) * 100} />
+            {spans("x", "width").map(([a, b]) => <DimH key={`h${a}`} x1={mx + p(a)} x2={mx + p(b)} y={my + p(1.86)} cm={Math.round((b - a) * 100)} />)}
+            {spans("z", "depth").map(([a, b]) => <DimV key={`v${a}`} x={mx + p(2.6)} y1={my + p(a)} y2={my + p(b)} cm={Math.round((b - a) * 100)} />)}
           </g>
         );
       })}
