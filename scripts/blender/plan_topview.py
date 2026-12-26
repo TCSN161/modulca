@@ -223,6 +223,12 @@ def furniture(m, it):
             p.box(.06 + i * w * .3, .02, -.75, .06 + i * w * .3 + w * .2, .14, .06, c, .04)
     elif "shoe cabinet" in l or "cabinet" in l or "sideboard" in l:
         p.box(0, 0, .06, w, d, h, WOOD, .006)
+    elif "rug" in l:
+        p.box(0, 0, .001, w, d, .012, RUG, .004)
+    elif "wall tv" in l:
+        p.box(0, .01, 0, w, .05, h, BLACK, .004)
+    elif "tv unit" in l:
+        p.box(0, 0, .1, w, d, h, WOOD, .006)
     elif "grab bar" in l:
         p.box(0, .03, 0, w, .06, .03, STEEL, .01)
     elif "sofa" in l:
@@ -282,7 +288,7 @@ def decor(m):
             plant(x + w - .13, y + .13, h, .09)
     if m["type"] == "living":
         s = next((i for i in m["items"] if "sofa" in i["label"].lower()), None)
-        if s:
+        if s and not any("rug" in i["label"].lower() for i in m["items"]):
             box(m["x"] + .45, m["z"] + 1.0, .001, m["x"] + 2.55, m["z"] + 2.3, .012, RUG, .004)
     if m["type"] == "bathroom":
         s = next((i for i in m["items"] if "shower" in i["label"].lower()), None)

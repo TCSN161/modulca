@@ -93,3 +93,11 @@ describe("offices of 3 modules", () => {
     expect(getWallPresets("office").some((p) => OFFICE_PRESETS.includes(p))).toBe(false);
   });
 });
+
+it("square house: the table stands between the kitchen and the sitting area (Costin, 26 Dec 2026)", () => {
+  const day = build(BUILDING_PRESETS.find((p) => p.id === "house-square")!.cells).filter((m) => m.row === 2).sort((a, b) => a.col - b.col);
+  const has = (m: ModuleConfig, label: RegExp) => getModuleLayout(m).furniture.some((f) => label.test(f.label));
+  expect(day.map((m) => m.moduleType)).toEqual(["kitchen", "living", "living"]);
+  expect(day.map((m) => has(m, /dining table/i))).toEqual([false, true, false]);
+  expect(has(day[2], /sofa/i)).toBe(true);
+});

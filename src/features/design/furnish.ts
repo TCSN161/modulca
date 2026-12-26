@@ -58,6 +58,8 @@ const COST = {
   noLargeTable: 15,
   /** A second table in the same room. */
   extraTable: 5,
+  /** Open kitchen and living: the table stands further from the kitchen than it could; the sofa is on the way to it. */
+  diningFar: 14,
   /** A bedroom for one only (R14 §10: two adults ≥ 140). */
   noDoubleBed: 25,
   /** Window moved to another wall; a south window of the living room moved away (R14 §8 PLC-21). */
@@ -178,6 +180,16 @@ function sameOfficeCost(picks: { module: ModuleConfig }[], taken: string[]): num
   return (used.length - new Set(used).size) * COST.sameOffice;
 }
 
+/** Dining between the kitchen and the sitting area (Costin, 26 Dec 2026): plates travel a short way, the sofa stands in the quiet end. */
+function diningFar(picks: { module: ModuleConfig; items: RuleItem[] }[]): boolean {
+  const kitchens = picks.filter((p) => p.module.moduleType === "kitchen");
+  const far = (p: { module: ModuleConfig }) => Math.min(...kitchens.map((k) => Math.abs(k.module.row - p.module.row) + Math.abs(k.module.col - p.module.col)));
+  // the table for the family; a breakfast table in the kitchen does not count
+  const tables = picks.filter((p) => diningTables(p.items).some((t) => maxSide(t) >= 119.9));
+  const nearest = Math.min(...picks.filter((p) => p.module.moduleType === "living").map(far));
+  return tables.length > 0 && Math.min(...tables.map(far)) > nearest;
+}
+
 /** What the room has to have, once: counted over all its modules. */
 function setCost(picks: { module: ModuleConfig; items: RuleItem[] }[], needsTable: boolean, taken: string[]): number {
   const type = (t: string) => picks.filter((p) => p.module.moduleType === t).length;
@@ -200,6 +212,7 @@ function setCost(picks: { module: ModuleConfig; items: RuleItem[] }[], needsTabl
   cost += Math.max(0, tables.length - 1) * COST.extraTable;
   if (type("living") > 0 && !has("sofa")) cost += COST.noSofa;
   if (type("living") > 1 && !tables.some((t) => maxSide(t) >= 119.9)) cost += COST.noLargeTable;
+  if (type("living") > 1 && type("kitchen") > 0 && diningFar(picks)) cost += COST.diningFar;
   return cost;
 }
 
