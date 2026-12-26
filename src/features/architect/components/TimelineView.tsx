@@ -1,9 +1,11 @@
 "use client";
 
 import { useArchitectStore } from "../store";
+import { useArchitectText } from "../i18n/useArchitectText";
 import { PHASE_DEFINITIONS } from "../phases";
 
 export default function TimelineView() {
+  const tx = useArchitectText();
   const project = useArchitectStore((s) => s.project);
   const updateMilestone = useArchitectStore((s) => s.updateMilestone);
   const toggleMilestoneComplete = useArchitectStore((s) => s.toggleMilestoneComplete);
@@ -23,17 +25,17 @@ export default function TimelineView() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-brand-teal-800">Project Timeline</h2>
+          <h2 className="text-lg font-bold text-brand-teal-800">{tx("Project Timeline")}</h2>
           <p className="text-xs text-gray-400">
-            Track key milestones across all project phases
+            {tx("Track key milestones across all project phases")}
           </p>
         </div>
         <div className="text-right">
           <div className="text-sm font-bold text-brand-teal-700">
-            {completedCount}/{totalCount} milestones
+            {tx("Milestones: {n}", { n: `${completedCount}/${totalCount}` })}
           </div>
           <div className="text-[10px] text-gray-400">
-            {totalCount - completedCount} remaining
+            {tx("Remaining: {n}", { n: totalCount - completedCount })}
           </div>
         </div>
       </div>
@@ -60,7 +62,7 @@ export default function TimelineView() {
                     {def.number}
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-gray-700">{def.label}</span>
+                    <span className="text-xs font-bold text-gray-700">{tx(def.label)}</span>
                     <span className="ml-2 text-[10px] text-gray-400">{def.ribaStage}</span>
                   </div>
                 </div>
@@ -94,10 +96,10 @@ export default function TimelineView() {
                       {/* Content */}
                       <div className="flex-1 min-w-0">
                         <div className={`text-xs font-medium ${ms.completed ? "text-green-700 line-through" : "text-gray-800"}`}>
-                          {ms.label}
+                          {tx(ms.label)}
                         </div>
                         {ms.description && (
-                          <div className="text-[10px] text-gray-500">{ms.description}</div>
+                          <div className="text-[10px] text-gray-500">{tx(ms.description)}</div>
                         )}
                       </div>
 
@@ -113,7 +115,7 @@ export default function TimelineView() {
                           <span className={`text-[9px] font-bold ${
                             new Date(ms.actualDate) > new Date(ms.date) ? "text-red-500" : "text-green-600"
                           }`}>
-                            {new Date(ms.actualDate) > new Date(ms.date) ? "Late" : "Early"}
+                            {new Date(ms.actualDate) > new Date(ms.date) ? tx("Late") : tx("Early")}
                           </span>
                         )}
                       </div>

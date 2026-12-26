@@ -1,6 +1,7 @@
 "use client";
 
 import { useArchitectStore } from "../store";
+import { useArchitectText } from "../i18n/useArchitectText";
 import PhaseTracker from "./PhaseTracker";
 import ClientBrief from "./ClientBrief";
 import FeeTracker from "./FeeTracker";
@@ -24,6 +25,7 @@ const TABS: { id: TabId; label: string; icon: string }[] = [
 ];
 
 export default function ArchitectWorkspace() {
+  const tx = useArchitectText();
   const activeTab = useArchitectStore((s) => s.activeTab);
   const setActiveTab = useArchitectStore((s) => s.setActiveTab);
   const project = useArchitectStore((s) => s.project);
@@ -31,7 +33,7 @@ export default function ArchitectWorkspace() {
   if (!project) {
     return (
       <div className="flex items-center justify-center h-64">
-        <p className="text-gray-400">Loading project...</p>
+        <p className="text-gray-400">{tx("Loading project...")}</p>
       </div>
     );
   }
@@ -50,8 +52,8 @@ export default function ArchitectWorkspace() {
                 : "text-gray-500 hover:text-brand-teal-600 hover:bg-gray-50"
             }`}
           >
-            <span>{tab.icon}</span>
-            <span className="hidden sm:inline">{tab.label}</span>
+            <span role="img" aria-label={tx(tab.label)}>{tab.icon}</span>
+            <span className="hidden sm:inline" aria-hidden="true">{tx(tab.label)}</span>
           </button>
         ))}
       </nav>

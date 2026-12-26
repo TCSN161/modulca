@@ -1,11 +1,11 @@
 import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { getLocalizedArticles, LANGUAGE_BADGE } from "@/features/blog/locale";
 import type { Locale } from "@/i18n/config";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Blog — ModulCA",
   description:
     "Insights on modular construction, AI architecture, building regulations, costs, and sustainable design in Romania and Europe.",
@@ -34,7 +34,13 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("blogPage");
+  return { ...metadata, description: t("metaDescription") };
+}
+
 export default async function BlogPage() {
+  const t = await getTranslations("blogPage");
   // Server-side locale detection via next-intl (cookie → domain → Accept-Language).
   // Listing is RO-first when the user is on the RO locale, EN-first otherwise;
   // articles without a version in the active locale still appear (with a badge)
@@ -42,6 +48,10 @@ export default async function BlogPage() {
   const locale = (await getLocale()) as Locale;
   const sortedArticles = getLocalizedArticles(locale);
   const dateLocale = locale === "ro" ? "ro-RO" : locale === "nl" ? "nl-NL" : "en-US";
+  const formatDate = (date: string | number) =>
+    new Date(date).toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric" });
+  const times = sortedArticles.map((a) => new Date(a.date).getTime()).filter(Number.isFinite);
+  const latest = times.length > 0 ? formatDate(Math.max(...times)) : null;
   const allTags = Array.from(new Set(sortedArticles.flatMap((a) => a.tags))).sort();
 
   return (
@@ -58,13 +68,15 @@ export default async function BlogPage() {
 
       <div className="mx-auto max-w-4xl px-4 py-16">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-brand-teal-800 mb-3">ModulCA Blog</h1>
+          <h1 className="text-3xl font-bold text-brand-teal-800 mb-3">{t("title")}</h1>
           <p className="text-gray-500">
-            Insights on modular construction, AI-powered design, and building in Romania &amp; Europe.
+            {t("subtitle")}
           </p>
-          <p className="mt-2 text-xs text-gray-400">
-            {sortedArticles.length} articles · Updated weekly
-          </p>
+          {latest && (
+            <p className="mt-2 text-xs text-gray-400">
+              {t("count", { count: sortedArticles.length, date: latest })}
+            </p>
+          )}
         </div>
 
         {/* Tag cloud */}
@@ -90,18 +102,14 @@ export default async function BlogPage() {
               >
                 <div className="flex items-center gap-3 mb-2">
                   <span className="text-xs text-gray-400">
-                    {new Date(article.date).toLocaleDateString(dateLocale, {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                    {formatDate(article.date)}
                   </span>
                   <span className="text-xs text-gray-300">&middot;</span>
-                  <span className="text-xs text-gray-400">{article.readMinutes} min read</span>
+                  <span className="text-xs text-gray-400">{t("minRead", { min: article.readMinutes })}</span>
                   <span
                     className="ml-auto inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-gray-500"
                     title={badge.title}
-                    aria-label={`Language: ${badge.title}`}
+                    aria-label={t("language", { name: badge.title })}
                   >
                     <span aria-hidden="true">{badge.flag}</span>
                     <span>{badge.label}</span>
@@ -131,30 +139,30 @@ export default async function BlogPage() {
             className="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-2xl">📚</span>
-            <h3 className="mt-2 text-sm font-bold text-gray-800">Knowledge Library</h3>
-            <p className="mt-1 text-xs text-gray-500">200+ articles on architecture, regulations &amp; standards</p>
+            <h3 className="mt-2 text-sm font-bold text-gray-800">{t("libraryTitle")}</h3>
+            <p className="mt-1 text-xs text-gray-500">{t("libraryText")}</p>
           </Link>
           <Link
             href="/library/guides"
             className="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-2xl">🗺️</span>
-            <h3 className="mt-2 text-sm font-bold text-gray-800">Practical Guides</h3>
-            <p className="mt-1 text-xs text-gray-500">Step-by-step guides with checklists &amp; real costs</p>
+            <h3 className="mt-2 text-sm font-bold text-gray-800">{t("guidesTitle")}</h3>
+            <p className="mt-1 text-xs text-gray-500">{t("guidesText")}</p>
           </Link>
         </div>
 
         {/* CTA */}
         <div className="mt-12 rounded-xl bg-brand-teal-800 p-8 text-center text-white">
-          <h2 className="text-xl font-bold mb-2">Ready to Design Your Modular Home?</h2>
+          <h2 className="text-xl font-bold mb-2">{t("ctaTitle")}</h2>
           <p className="text-brand-teal-200 text-sm mb-5">
-            Start with our free demo — no account needed.
+            {t("ctaText")}
           </p>
           <Link
             href="/project/demo/land"
             className="inline-flex rounded-lg bg-brand-amber-500 px-6 py-3 text-sm font-bold text-white hover:bg-brand-amber-600 transition-colors"
           >
-            Start Designing
+            {t("ctaButton")}
           </Link>
         </div>
       </div>

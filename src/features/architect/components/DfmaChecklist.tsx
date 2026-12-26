@@ -2,12 +2,14 @@
 
 import { useState, useMemo } from "react";
 import { useArchitectStore } from "../store";
+import { useArchitectText } from "../i18n/useArchitectText";
 import { DFMA_CATEGORY_LABELS, PHASE_DEFINITIONS } from "../phases";
 import type { DfmaCategory } from "../types";
 
 const CATEGORIES = Object.keys(DFMA_CATEGORY_LABELS) as DfmaCategory[];
 
 export default function DfmaChecklist() {
+  const tx = useArchitectText();
   const project = useArchitectStore((s) => s.project);
   const toggleDfmaItem = useArchitectStore((s) => s.toggleDfmaItem);
   const setDfmaItemNotes = useArchitectStore((s) => s.setDfmaItemNotes);
@@ -47,17 +49,17 @@ export default function DfmaChecklist() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-brand-teal-800">DfMA Checklist</h2>
+          <h2 className="text-lg font-bold text-brand-teal-800">{tx("DfMA Checklist")}</h2>
           <p className="text-xs text-gray-400">
-            Design for Manufacture and Assembly — modular-specific quality gates
+            {tx("Design for Manufacture and Assembly — modular-specific quality gates")}
           </p>
         </div>
         <div className="text-right">
           <div className="text-sm font-bold text-brand-teal-700">
-            {dfmaProgress.checked}/{dfmaProgress.total} items
+            {tx("Items: {n}", { n: `${dfmaProgress.checked}/${dfmaProgress.total}` })}
           </div>
           <div className={`text-[10px] font-bold ${dfmaProgress.criticalDone < dfmaProgress.critical ? "text-red-500" : "text-green-600"}`}>
-            {dfmaProgress.criticalDone}/{dfmaProgress.critical} critical
+            {tx("Critical: {n}", { n: `${dfmaProgress.criticalDone}/${dfmaProgress.critical}` })}
           </div>
         </div>
       </div>
@@ -76,7 +78,7 @@ export default function DfmaChecklist() {
           onClick={() => setFilterCategory("all")}
           className={`rounded-full px-2 py-0.5 text-[9px] font-bold transition-colors ${filterCategory === "all" ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
         >
-          All
+          {tx("All")}
         </button>
         {CATEGORIES.map((cat) => {
           const cfg = DFMA_CATEGORY_LABELS[cat];
@@ -88,7 +90,7 @@ export default function DfmaChecklist() {
               onClick={() => setFilterCategory(filterCategory === cat ? "all" : cat)}
               className={`rounded-full px-2 py-0.5 text-[9px] font-bold transition-colors ${filterCategory === cat ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
             >
-              {cfg.icon} {cfg.label} ({done}/{count})
+              {cfg.icon} {tx(cfg.label)} ({done}/{count})
             </button>
           );
         })}
@@ -99,7 +101,7 @@ export default function DfmaChecklist() {
             onChange={(e) => setShowOnlyUnchecked(e.target.checked)}
             className="h-3 w-3 rounded border-gray-300"
           />
-          Show remaining only
+          {tx("Show remaining only")}
         </label>
       </div>
 
@@ -111,7 +113,7 @@ export default function DfmaChecklist() {
             <div key={category} className="rounded-xl border border-gray-200 bg-white">
               <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-2">
                 <span className="text-sm">{cfg.icon}</span>
-                <span className="text-xs font-bold text-gray-700">{cfg.label}</span>
+                <span className="text-xs font-bold text-gray-700">{tx(cfg.label)}</span>
                 <span className="text-[10px] text-gray-400">
                   {items.filter((i) => i.checked).length}/{items.length}
                 </span>
@@ -129,22 +131,22 @@ export default function DfmaChecklist() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
                           <span className={`text-xs font-medium ${item.checked ? "text-gray-400 line-through" : "text-gray-800"}`}>
-                            {item.label}
+                            {tx(item.label)}
                           </span>
                           {item.critical && (
                             <span className="rounded bg-red-100 px-1 py-0.5 text-[8px] font-bold text-red-600 uppercase">
-                              Critical
+                              {tx("Critical")}
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-gray-500 mt-0.5">{item.description}</div>
-                        <div className="flex items-center gap-1 mt-0.5">
-                          <span className="text-[9px] text-gray-400">Phases:</span>
+                        <div className="text-[10px] text-gray-500 mt-0.5">{tx(item.description)}</div>
+                        <div className="flex flex-wrap items-center gap-1 mt-0.5">
+                          <span className="text-[9px] text-gray-400">{tx("Phases:")}</span>
                           {item.phaseRelevant.map((pid) => {
                             const def = PHASE_DEFINITIONS.find((d) => d.id === pid);
                             return (
                               <span key={pid} className="rounded bg-gray-100 px-1 py-0.5 text-[8px] text-gray-500">
-                                {def?.number}. {def?.label}
+                                {def && `${def.number}. ${tx(def.label)}`}
                               </span>
                             );
                           })}
@@ -154,7 +156,7 @@ export default function DfmaChecklist() {
                           <input
                             value={item.notes || ""}
                             onChange={(e) => setDfmaItemNotes(item.id, e.target.value)}
-                            placeholder="Notes..."
+                            placeholder={tx("Notes...")}
                             className="mt-1 w-full rounded border border-gray-100 px-2 py-0.5 text-[10px] text-gray-600 placeholder:text-gray-300 focus:outline-none focus:border-brand-teal-300"
                           />
                         )}

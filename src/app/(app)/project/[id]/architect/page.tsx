@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
+import { useArchitectText } from "@/features/architect/i18n/useArchitectText";
 import { useArchitectStore } from "@/features/architect/store";
 import ArchitectWorkspace from "@/features/architect/components/ArchitectWorkspace";
 import FeatureGate from "@/shared/components/FeatureGate";
@@ -14,6 +15,7 @@ import { loadProject } from "@/features/auth/projectService";
 import { getActiveProject } from "@/features/design/projectSnapshot";
 
 export default function ArchitectPage() {
+  const tx = useArchitectText();
   const params = useParams();
   const projectId = (params?.id as string) || "demo";
   const initProject = useArchitectStore((s) => s.initProject);
@@ -49,24 +51,24 @@ export default function ArchitectPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2">
           <div className="flex items-center gap-3">
             <Link
               href={`/project/${projectId}/presentation`}
               className="text-xs text-gray-400 hover:text-brand-teal-700 transition-colors"
             >
-              &larr; Back to Project
+              &larr; {tx("Back to Project")}
             </Link>
             <div className="h-4 w-px bg-gray-200" />
             <h1 className="text-sm font-bold text-brand-teal-800">
-              Architect Workspace
+              {tx("Architect Workspace")}
             </h1>
             {projectName && (
               <span className="hidden sm:inline max-w-[16rem] truncate text-xs text-gray-500" data-testid="architect-project-name">
-                {projectName}
+                {tx(projectName)}
               </span>
             )}
-            <span className="rounded-full bg-brand-teal-100 px-2 py-0.5 text-[9px] font-bold text-brand-teal-700 uppercase tracking-wider">
+            <span className="hidden sm:inline rounded-full bg-brand-teal-100 px-2 py-0.5 text-[9px] font-bold text-brand-teal-700 uppercase tracking-wider">
               Pro
             </span>
           </div>

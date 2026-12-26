@@ -13,6 +13,7 @@ import {
   getOpenLibraryUrl,
   getBooksByType,
 } from "@/knowledge/15-books/_registry";
+import { useUiText } from "@/i18n/useUiText";
 import type { KBSource } from "@/knowledge/_types";
 
 /* ------------------------------------------------------------------ */
@@ -20,6 +21,8 @@ import type { KBSource } from "@/knowledge/_types";
 /* ------------------------------------------------------------------ */
 
 function BookCard({ book }: { book: KBSource }) {
+  const tx = useUiText();
+  const cost = book.cost?.replace("/yr", tx("/yr"));
   const coverUrl = getBookCoverUrl(book, "M");
   const openLibraryUrl = getOpenLibraryUrl(book);
   const [imgError, setImgError] = useState(false);
@@ -45,7 +48,7 @@ function BookCard({ book }: { book: KBSource }) {
         )}
         {book.free && (
           <div className="absolute top-1 left-1 rounded-full bg-green-500 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
-            FREE
+            {tx("FREE")}
           </div>
         )}
       </div>
@@ -59,14 +62,14 @@ function BookCard({ book }: { book: KBSource }) {
           <p className="mt-0.5 text-xs text-gray-500 truncate">{book.author}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500">
-              {book.year}
+              {tx(String(book.year))}
             </span>
             <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500 capitalize">
-              {book.type}
+              {tx(book.type)}
             </span>
             {book.cost && (
               <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">
-                {book.cost}
+                {cost}
               </span>
             )}
           </div>
@@ -84,7 +87,7 @@ function BookCard({ book }: { book: KBSource }) {
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
-              Read Free
+              {tx("Read Free")}
             </a>
           )}
           {openLibraryUrl && (
@@ -110,7 +113,7 @@ function BookCard({ book }: { book: KBSource }) {
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
               </svg>
-              {book.url.includes("wikipedia.org") ? "Wikipedia" : `Buy ${book.cost || ""}`}
+              {book.url.includes("wikipedia.org") ? "Wikipedia" : `${tx("Buy")} ${cost || ""}`}
             </a>
           )}
         </div>
@@ -139,6 +142,7 @@ const TABS: { id: FilterTab; label: string; icon: string }[] = [
 /* ------------------------------------------------------------------ */
 
 export default function BooksPage() {
+  const tx = useUiText();
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
   const [search, setSearch] = useState("");
 
@@ -175,9 +179,9 @@ export default function BooksPage() {
           <div className="flex items-center gap-4">
             <Link href="/" className="text-lg font-bold text-brand-charcoal">ModulCA</Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">|</span>
-            <Link href="/library" className="hidden sm:inline-block text-sm text-gray-500 hover:text-brand-teal-800">Library</Link>
+            <Link href="/library" className="hidden sm:inline-block text-sm text-gray-500 hover:text-brand-teal-800">{tx("Library")}</Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">›</span>
-            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">Books & References</h1>
+            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">{tx("Books & References")}</h1>
           </div>
           <AuthNav />
         </div>
@@ -186,12 +190,13 @@ export default function BooksPage() {
       {/* Hero */}
       <div className="border-b border-gray-100 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-8">
-          <h2 className="text-2xl font-bold text-gray-900">📕 Architecture Books & References</h2>
+          <h2 className="text-2xl font-bold text-gray-900">📕 {tx("Architecture Books & References")}</h2>
           <p className="mt-2 text-sm text-gray-600">
-            {totalBooks} books ({freeBookCount} free to read online) plus standards, courses, and curated resources.
-            Free books via{" "}
+            {tx("Books: {total}, of which {free} are free to read online, plus standards, courses, and curated resources.")
+              .replace("{total}", String(totalBooks)).replace("{free}", String(freeBookCount))}{" "}
+            {tx("Free books via")}{" "}
             <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer" className="text-brand-teal-700 underline">Open Library</a>,{" "}
-            <a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer" className="text-brand-teal-700 underline">Project Gutenberg</a>, and{" "}
+            <a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer" className="text-brand-teal-700 underline">Project Gutenberg</a> {tx("and")}{" "}
             <a href="https://archive.org/" target="_blank" rel="noopener noreferrer" className="text-brand-teal-700 underline">Internet Archive</a>.
           </p>
 
@@ -205,7 +210,7 @@ export default function BooksPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search books by title or author..."
+                placeholder={tx("Search books by title or author...")}
                 className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-4 text-sm text-gray-700 placeholder:text-gray-400 focus:border-brand-teal-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-teal-800"
               />
             </div>
@@ -228,7 +233,7 @@ export default function BooksPage() {
                 }`}
               >
                 <span>{tab.icon}</span>
-                {tab.label}
+                {tx(tab.label)}
               </button>
             ))}
           </div>
@@ -243,11 +248,9 @@ export default function BooksPage() {
             <div className="flex items-start gap-3">
               <span className="text-xl">📖</span>
               <div>
-                <h3 className="text-sm font-bold text-green-800">Free Architecture Classics</h3>
+                <h3 className="text-sm font-bold text-green-800">{tx("Free Architecture Classics")}</h3>
                 <p className="mt-1 text-xs text-green-700">
-                  These books are in the public domain and can be read for free online.
-                  Click &quot;Read Free&quot; to open in Project Gutenberg, Internet Archive, or Open Library.
-                  No account needed — zero cost.
+                  {tx("These books are in the public domain and can be read for free online. Click \"Read Free\" to open in Project Gutenberg, Internet Archive, or Open Library. No account needed — zero cost.")}
                 </p>
               </div>
             </div>
@@ -259,11 +262,9 @@ export default function BooksPage() {
             <div className="flex items-start gap-3">
               <span className="text-xl">⭐</span>
               <div>
-                <h3 className="text-sm font-bold text-amber-800">Essential Reference Books</h3>
+                <h3 className="text-sm font-bold text-amber-800">{tx("Essential Reference Books")}</h3>
                 <p className="mt-1 text-xs text-amber-700">
-                  These are the must-have books for architects and builders. Links go to Amazon
-                  where you can buy them. ModulCA&apos;s knowledge articles distill their key insights — read our
-                  summaries first, then buy the ones most relevant to your project.
+                  {tx("These are the must-have books for architects and builders. Links go to Amazon where you can buy them. ModulCA's knowledge articles distill their key insights — read our summaries first, then buy the ones most relevant to your project.")}
                 </p>
               </div>
             </div>
@@ -272,8 +273,8 @@ export default function BooksPage() {
 
         {/* Results count */}
         <p className="mb-4 text-xs text-gray-500">
-          {filteredBooks.length} resource{filteredBooks.length !== 1 ? "s" : ""}
-          {search && ` matching "${search}"`}
+          {tx("Resources: {n}").replace("{n}", String(filteredBooks.length))}
+          {search && ` ${tx("for \"{q}\"").replace("{q}", () => search)}`}
         </p>
 
         {/* Book grid */}
@@ -285,7 +286,7 @@ export default function BooksPage() {
 
         {filteredBooks.length === 0 && (
           <div className="py-12 text-center text-sm text-gray-400">
-            No resources found{search ? ` for "${search}"` : ""}.
+            {tx("No resources found")}{search ? ` ${tx("for \"{q}\"").replace("{q}", () => search)}` : ""}.
           </div>
         )}
       </div>
@@ -293,22 +294,22 @@ export default function BooksPage() {
       {/* CTA */}
       <div className="mx-auto max-w-6xl px-4 pb-8">
         <div className="rounded-2xl bg-gradient-to-r from-brand-teal-800 to-brand-teal-700 p-8 text-center text-white">
-          <h3 className="text-lg font-bold">Want AI-powered answers from these books?</h3>
+          <h3 className="text-lg font-bold">{tx("Want AI-powered answers from these books?")}</h3>
           <p className="mt-2 text-sm text-teal-100">
-            Our Neufert AI consultant draws from all these references to answer your architecture questions instantly.
+            {tx("Our Neufert AI consultant draws from all these references to answer your architecture questions instantly.")}
           </p>
           <div className="mt-4 flex justify-center gap-3">
             <Link
               href="/project/demo/consultant"
               className="rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-brand-teal-800 hover:bg-teal-50 transition-colors"
             >
-              Ask AI Consultant
+              {tx("Ask AI Consultant")}
             </Link>
             <Link
               href="/library"
               className="rounded-xl border border-white/30 px-6 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              Browse Library
+              {tx("Browse Library")}
             </Link>
           </div>
         </div>
@@ -317,15 +318,15 @@ export default function BooksPage() {
       {/* Footer */}
       <footer className="border-t border-gray-100 bg-white py-6 text-center">
         <p className="text-xs text-gray-400">
-          Book covers and metadata provided by{" "}
+          {tx("Book covers and metadata provided by")}{" "}
           <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-teal-800">
             Open Library
           </a>
-          . Free books hosted by{" "}
+          . {tx("Free books hosted by")}{" "}
           <a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-teal-800">
             Project Gutenberg
           </a>
-          {" "}and{" "}
+          {" "}{tx("and")}{" "}
           <a href="https://archive.org/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-teal-800">
             Internet Archive
           </a>.
