@@ -76,8 +76,9 @@ describe("annex calculator", () => {
     expect(two.execution.typical).toBeLessThan(2 * one.execution.typical);
   });
 
-  it("clear area is a range of 6.3–7.3 m² per module", () => {
-    expect(calculate({ kind: "gazebo", place: "rural", modules: 3 }).clearM2).toEqual({ min: 18.9, max: 21.9 });
+  it("clear area follows the wall of each price level: 5.8–6.8 m² per module", () => {
+    expect(calculate({ kind: "gazebo", place: "rural", modules: 1 }).clearM2).toEqual({ min: 5.8, max: 6.8 });
+    expect(calculate({ kind: "gazebo", place: "rural", modules: 3 }).clearM2).toEqual({ min: 17.3, max: 20.4 });
   });
 
   it("village, 2 low modules (≤ 20 m²): no formalities, as the usual case", () => {
@@ -116,7 +117,7 @@ describe("annex calculator", () => {
   });
 
   it("clamps the module count and falls back to a known type", () => {
-    expect(calculate({ kind: "summer-kitchen", place: "rural", modules: 99 }).clearM2.min).toBe(37.8);
+    expect(calculate({ kind: "summer-kitchen", place: "rural", modules: 99 }).clearM2.min).toBe(34.6);
     expect(calculate({ kind: "garage", place: "rural", modules: 1 }).type.kind).toBe(CALC_TYPES[0].kind);
   });
 
