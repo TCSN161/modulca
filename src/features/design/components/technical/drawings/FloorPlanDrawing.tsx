@@ -11,7 +11,7 @@ import { doorCentreM, resolveDoor } from "../../../door";
 import { moduleOrigin } from "../../../sharedWalls";
 import { DIM_HALO } from "./dimensionText";
 import { PlanFurniture } from "./PlanTexts";
-import { AxisChain, PlanAxes } from "./PlanAxes";
+import { AXIS_RED, AxisChain, PlanAxes } from "./PlanAxes";
 import TimberPlan, { doorSwings, structuralAxes, type Axis } from "./TimberPlan";
 import type { TierId } from "../../../specs/tierBuildUps";
 import { isTimberLined } from "../../../specs/lining";
@@ -90,9 +90,9 @@ export default function FloorPlanDrawing({
         room={[tx(moduleTypeLabel ?? "").toUpperCase(), `${((INT / 1000) * (INT / 1000)).toFixed(2)} m²`, moduleLabel ? `[${moduleLabel}]` : ""].filter(Boolean)}
         x={fpX} y={fpY} pxPerM={1000 * S} size={8}
         keepClear={[...swings, { x: fpX, y: fpY + w / 2 - 3, w, h: 6 }]}
-        patternId="hatch" tx={tx}
+        tx={tx}
       />
-      <PlanAxes axes={axes} x={fpX} y={fpY} w={w} h={w} pxPerM={px} top={TOP.circle} left={LEFT.circle} />
+      <PlanAxes axes={axes} x={fpX} y={fpY} w={w} h={w} pxPerM={px} top={TOP.circle} left={LEFT.circle} color={AXIS_RED} />
       <OpeningWidth module={mod} side="north" x={fpX} y={fpY - 11} S={S} />
       <OpeningWidth module={mod} side="south" x={fpX} y={fpY + w + 18} S={S} />
 

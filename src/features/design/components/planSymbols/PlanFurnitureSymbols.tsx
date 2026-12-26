@@ -20,7 +20,7 @@ function frontOf(f: FurnitureItem, all: FurnitureItem[]): Facing {
 }
 
 /** Items in metres from the module's outer corner, drawn in cm. */
-export default function PlanFurnitureSymbols({ items, look, people = 0 }: { items: FurnitureItem[]; look: PlanLook; people?: number }) {
+export default function PlanFurnitureSymbols({ items, look, people = 0, weight }: { items: FurnitureItem[]; look: PlanLook; people?: number; weight?: number }) {
   const low = (f: FurnitureItem) => /rug|runner|mat\b/i.test(f.label) ? 0 : (f.mountY ?? 0) >= CUT_M ? 3 : /chair|stool/i.test(f.label) ? 1 : 2;
   const seats = items.filter((f) => /office chair/i.test(f.label)).slice(0, people);
   return (
@@ -28,7 +28,7 @@ export default function PlanFurnitureSymbols({ items, look, people = 0 }: { item
       {[...items].sort((a, b) => low(a) - low(b)).map((f) => {
         const x = f.x * 100, z = f.z * 100, w = f.width * 100, d = f.depth * 100;
         const front = frontOf(f, items), side = front === "east" || front === "west";
-        const p = new Pen(look);
+        const p = new Pen(look, weight);
         drawFurniture(p, f.label, side ? d : w, side ? w : d, low(f) === 3);
         const at = { south: `translate(${x} ${z})`, north: `translate(${x + w} ${z + d}) rotate(180)`, east: `translate(${x} ${z + d}) rotate(-90)`, west: `translate(${x + w} ${z}) rotate(90)` }[front];
         return <g key={f.id} data-symbol={f.label} transform={at}>{p.out}</g>;

@@ -36,9 +36,8 @@ import type { ModuleConfig, WallConfigs } from "./store";
 const FURNISHED = ["kitchen", "living", "bedroom"];
 export const isFurnishedHere = (type: string) => FURNISHED.includes(type);
 /**
- * Two or more of these in one house are furnished together, so they are not copies
- * of each other; so is the office of a building made for work (nobody lives in it).
- * The one office of a house keeps bestLayout.
+ * Furnished together, so they are not copies of each other, and at least one has a
+ * desk: the office of a house is for work too, not a second dining room.
  */
 const OFFICES = ["office", "garden-office"];
 const isOffice = (m: ModuleConfig) => OFFICES.includes(m.moduleType);
@@ -277,10 +276,10 @@ function furnishRoom(
 
 /**
  * Furnish every kitchen, living room and bedroom whose modules are `free`, and the
- * offices when there are two or more; the rest of the house stays as it is.
+ * offices; the rest of the house stays as it is.
  */
 export function furnishRooms(modules: ModuleConfig[], free: (m: ModuleConfig) => boolean): ModuleConfig[] {
-  const offices = modules.filter(isOffice).length > 1 || !modules.some((m) => m.moduleType === "living" || m.moduleType === "bedroom");
+  const offices = modules.some(isOffice);
   const rooms = roomGroups(modules).filter((r) => r.some((m) => free(m) && byDesign(m, offices)));
   const done = new Set(modules.filter((m) => !free(m)).map((m) => cellKey(m.row, m.col)));
   // the room with the kitchen first: the place to eat belongs there

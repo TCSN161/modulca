@@ -23,14 +23,15 @@ const LINE = { 1: 1.5, 2: 0.9, 3: 0.5 } as const;
 
 export class Pen {
   readonly out: ReactElement[] = [];
-  constructor(readonly look: PlanLook) {}
+  /** `weight` thins the lines of a plan drawn large. */
+  constructor(readonly look: PlanLook, readonly weight = 1) {}
   get color() { return this.look === "color"; }
 
   private style(m: Material | null, level: Level) {
     return {
       fill: m === null ? "none" : this.color ? COLORS[m] : COLORS.paper,
       stroke: this.color ? "#3A3029" : "#111111",
-      strokeWidth: LINE[level],
+      strokeWidth: LINE[level] * this.weight,
       strokeOpacity: this.color ? { 1: 0.7, 2: 0.45, 3: 0.3 }[level] : 1,
       strokeLinejoin: "round" as const, strokeLinecap: "round" as const,
     };

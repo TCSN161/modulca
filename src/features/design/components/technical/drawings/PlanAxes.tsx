@@ -2,6 +2,9 @@
 import { DIM_HALO } from "./dimensionText";
 import type { Axis } from "./TimberPlan";
 
+/** Axes of a coloured plan. */
+export const AXIS_RED = "#C0391F";
+
 /** Bubbles above and to the left of the plan; the lines run across it, through the posts. */
 export function PlanAxes({ axes, x, y, w, h, pxPerM, top, left, r = 10, color = "#000" }: {
   axes: { x: Axis[]; y: Axis[] };

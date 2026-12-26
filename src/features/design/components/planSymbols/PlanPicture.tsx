@@ -14,7 +14,7 @@ import { withHouseDoors } from "../../houseDoors";
 import { cellKey } from "../../houseWalls";
 import { moduleOrigin, ROOM_INTERIOR_M } from "../../sharedWalls";
 import type { ModuleConfig } from "../../store";
-import { AxisChain, PlanAxes } from "../technical/drawings/PlanAxes";
+import { AXIS_RED, AxisChain, PlanAxes } from "../technical/drawings/PlanAxes";
 import { freeSpot, type Rect } from "../technical/drawings/planLabels";
 import TimberPlan, { doorSwings, openJoints, planOpening, structuralAxes } from "../technical/drawings/TimberPlan";
 import { conifer, grass, hedge, tree, walker } from "./nature";
@@ -139,7 +139,7 @@ export default function PlanPicture({ modules: raw, look, ink = "material", titl
         return null;
       })}
       {!color && <>
-        <PlanAxes axes={axes} x={0} y={0} w={W} h={H} pxPerM={PX} top={92} left={92} color={ink === "grey" ? "#000" : "#C0391F"} />
+        <PlanAxes axes={axes} x={0} y={0} w={W} h={H} pxPerM={PX} top={92} left={92} color={ink === "grey" ? "#000" : AXIS_RED} />
         <AxisChain stops={[0, ...axes.x.map((a) => a.m), W / PX]} at={-28} from={0} pxPerM={PX} size={11} />
         <AxisChain stops={[0, W / PX]} at={-54} from={0} pxPerM={PX} size={11} />
         <AxisChain vertical stops={[0, ...axes.y.map((a) => a.m), H / PX]} at={-28} from={0} pxPerM={PX} size={11} />

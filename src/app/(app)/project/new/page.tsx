@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useAuthStore } from "@/features/auth/store";
 import { saveProject } from "@/features/auth/projectService";
 import { BUILDING_PRESETS } from "@/shared/types";
+import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import { applyCells, applyTemplate } from "@/features/design/projectTemplate";
 import { findUse } from "@/features/showcase/uses";
 import { startDraftProject, hasDraftProject, switchProjectScope, copyStoresToProject } from "@/features/design/switchProject";
@@ -199,14 +200,17 @@ function NewProjectForm() {
                     setPreset(preset === bp.id ? null : bp.id);
                     if (error) setError(null);
                   }}
-                  className={`rounded-lg border-2 px-2 py-2 text-left transition-colors ${
+                  className={`overflow-hidden rounded-lg border-2 text-left transition-colors ${
                     preset === bp.id
                       ? "border-brand-amber-500 bg-brand-amber-50"
                       : "border-gray-100 hover:border-gray-200"
                   }`}
                 >
-                  <div className="text-xs font-semibold text-gray-700">{tPreset(`${bp.id}.label`)}</div>
-                  <div className="text-[10px] text-gray-400">{bp.cells.length} {tx("modules")}</div>
+                  <PresetPlanImage id={bp.id} />
+                  <div className="px-2 py-1.5">
+                    <div className="text-xs font-semibold text-gray-700">{tPreset(`${bp.id}.label`)}</div>
+                    <div className="text-[10px] text-gray-500">{bp.cells.length} {tx("modules")}</div>
+                  </div>
                 </button>
               ))}
             </div>

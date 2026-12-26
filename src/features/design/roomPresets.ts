@@ -38,6 +38,25 @@ export const ROOM_PRESETS: Record<string, LayoutPreset[]> = {
           { id: "coffee-table", label: "Coffee Table", x: 1.65, z: 1.4, width: 0.7, depth: 0.4, height: 0.4, color: WOOD },
         ],
       }),
+    {
+      // one-room studio (Costin, 26 Dec 2026): somewhere to sleep and to eat, the middle stays free
+      id: "studio-sofa-bed",
+      label: "Studio with Sofa Bed",
+      description: "Sofa bed on the side wall, table for two in the corner, free middle",
+      name: { ro: "Garsonieră cu canapea extensibilă", en: "Studio with sofa bed", nl: "Studio met slaapbank" },
+      about: {
+        ro: "Canapea extensibilă de 160 pe perete, masă de două persoane în colț, mijlocul camerei liber",
+        en: "160 sofa bed on the wall, table for two in the corner, the middle of the room stays free",
+        nl: "Slaapbank van 160 tegen de muur, tafel voor twee in de hoek, het midden van de kamer blijft vrij",
+      },
+      tier: "free",
+      furniture: [
+        { id: "sofa", label: "Sofa", x: 0.25, z: 0.25, width: 0.85, depth: 1.6, height: 0.8, color: "#7A8B8B", facing: "east" },
+        { id: "table", label: "Dining Table", x: 1.95, z: 0.25, width: 0.8, depth: 0.8, height: 0.75, color: "#8B7355" },
+        { id: "chair-1", label: "Chair", x: 1.5, z: 0.44, width: 0.41, depth: 0.41, height: 0.82, color: "#555555", facing: "east" },
+        { id: "chair-2", label: "Chair", x: 2.14, z: 1.1, width: 0.41, depth: 0.41, height: 0.82, color: "#555555", facing: "north" },
+      ],
+    },
   ],
   kitchen: [
     preset("one-wall",

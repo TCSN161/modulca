@@ -1027,6 +1027,10 @@
       "label": "L-vormige villa",
       "description": "3 slaapkamers, badkamer — open L-indeling met terras"
     },
+    "house-square": {
+      "label": "Vierkante woning",
+      "description": "3 slaapkamers, badkamer — grote open woonkamer met terras"
+    },
     "studio-mini": {
       "label": "Ministudio",
       "description": "Alles in één — klein wonen"
@@ -2918,6 +2922,7 @@
     "ai-architect-consultant": "AI-adviseur",
     "neufert-based-planning-advice": "Inrichtingsadvies volgens Neufert",
     "fit": "Passend",
+    "black-and-white": "Zwart-wit",
     "mep-summary": "Overzicht installaties",
     "outlets-1-switch-panel": "stopcontacten, 1 groepenkast",
     "lighting-led-recessed": "Verlichting: LED-inbouw,",

@@ -1,6 +1,6 @@
 # A house plan as a real 3D render seen from above (Cycles), from the same data as the 2D plans.
 #   blender --background --factory-startup --python plan_topview.py -- <house.json> <out.png>
-# Env: SAMPLES (64), PX (1400, long side), GARDEN (1).
+# Env: SAMPLES (64), PX (1400, long side), GARDEN (1), ASPECT (none, width / height).
 # Plan frame: x west->east, z north->south, metres. Blender: X = x, Y = -z, Z up.
 import bpy, json, math, os, random, sys
 from mathutils import Vector
@@ -296,7 +296,7 @@ def decor(m):
 box(-.02, -.02, -.12, 0, 0, -.11, PLASTER)
 front, TOPS = None, []
 for m in mods:
-    box(m["x"] + .12, m["z"] + .12, -.1, m["x"] + 2.88, m["z"] + 2.88, 0, TILE if m["type"] == "bathroom" else OAK)
+    box(m["x"] + .12, m["z"] + .12, -.1, m["x"] + 2.88, m["z"] + 2.88, 0, TILE if m["type"] == "bathroom" else DECK if m["type"] == "terrace" else OAK)
     for wl in m["walls"]:
         side, o = wl["side"], wl["opening"]
         spans = [(0, 3, 0, WALL_H)]
@@ -368,6 +368,8 @@ scene.world.use_nodes = True
 bg = scene.world.node_tree.nodes["Background"]
 bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (.86, .92, 1, 1), 0.95
 vw, vh = W + 2 * MARGIN, H + 2 * MARGIN
+if os.environ.get("ASPECT"):  # e.g. 1.333: widen the garden until the picture has this shape
+    vw, vh = max(vw, vh * float(os.environ["ASPECT"])), max(vh, vw / float(os.environ["ASPECT"]))
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 cam.location, cam.data.sensor_fit, cam.data.sensor_width = (W / 2, -H / 2, CAM_H), "HORIZONTAL", 36
 cam.data.lens = 36 * CAM_H / vw
