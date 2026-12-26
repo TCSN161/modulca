@@ -1021,7 +1021,7 @@
     },
     "house-compact-hall": {
       "label": "Casă compactă, baie cu hol",
-      "description": "Living, bucătărie, dormitor, baie — hol mic cu dulap înainte de baie, țevi comune cu bucătăria"
+      "description": "Living, bucătărie, dormitor, baie — hol mic cu dulap înainte de baie, baia chiar lângă bucătărie"
     },
     "house-family": {
       "label": "Casă de familie",
@@ -1045,7 +1045,7 @@
     },
     "studio-artist-hall": {
       "label": "Atelier de artist, baie cu hol",
-      "description": "Plan deschis cu birou — hol mic cu dulap înainte de baie, țevi comune cu bucătăria"
+      "description": "Plan deschis cu birou — hol mic cu cuiere și bancă înainte de baie, baia chiar lângă bucătărie"
     },
     "studio-loft": {
       "label": "Garsonieră loft",
@@ -2645,6 +2645,8 @@
     "house3d": "Casa în 3D"
   },
   "ui": {
+    "partition-wall": "Perete interior",
+    "inner-door": "Ușă interioară",
     "living-room": "Living",
     "hallway": "Hol",
     "terrace": "Terasă",

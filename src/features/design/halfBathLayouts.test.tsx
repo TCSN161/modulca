@@ -1,0 +1,113 @@
+// @vitest-environment node
+/** "Bathroom with Hall": one module split into a small hall and a bathroom, and the two houses that use it. */
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { BUILDING_PRESETS } from "@/shared/types";
+import { moduleCheckInput } from "./rules/adapt";
+import { checkLayout } from "./rules/check";
+import { houseRoomCheckInput } from "./rules/houseRoom";
+import { endAtInnerWall, fitInnerWalls, HALF_BATH_PRESETS, hasOwnHall, INNER_WALL_AREA, isInnerDoor, isInnerWall, roomParts } from "./halfBathLayouts";
+import { withHouseDoors } from "./houseDoors";
+import { buildModules } from "./landSync";
+import { getAutoPresets, getPresetsForType } from "./layouts";
+import { getModuleLayout } from "./layoutRotation";
+import { presetCells } from "./projectTemplate";
+import { walkObstacles } from "./components/viewer/walkModel";
+import { buildHouse } from "./components/viewer/houseModel";
+import PlanFurnitureSymbols from "./components/planSymbols/PlanFurnitureSymbols";
+
+const TURNS = [0, 90, 180, 270].flatMap((layoutRotation) => [false, true].map((layoutMirrored) => ({ layoutRotation, layoutMirrored })));
+const ids = HALF_BATH_PRESETS.map((p) => p.id);
+const layout = (id: string, turn = TURNS[0], heightVariant?: "low") =>
+  getModuleLayout({ moduleType: "bathroom", layoutPreset: id, ...turn, ...(heightVariant ? { heightVariant } : {}) } as Parameters<typeof getModuleLayout>[0]).furniture;
+const house = (id: string) => buildModules(presetCells(BUILDING_PRESETS.find((p) => p.id === id)!), { floor: "oak", wall: "alabaster" });
+
+describe("bathroom with hall: the layouts", () => {
+  it("four of them, offered for the ordinary bathroom, never picked by the automatic furnishing", () => {
+    expect(ids).toHaveLength(4);
+    expect(getPresetsForType("bathroom").map((p) => p.id)).toEqual(expect.arrayContaining(ids));
+    expect(getAutoPresets("bathroom").filter((p) => ids.includes(p.id))).toEqual([]);
+    expect(hasOwnHall({ moduleType: "bathroom", layoutPreset: "accessible" })).toBe(false);
+    expect(hasOwnHall({ moduleType: "bedroom", layoutPreset: ids[0] })).toBe(false);
+  });
+
+  it.each(ids)("%s: the same bathroom, and nothing in the way of its door", (id) => {
+    const f = layout(id);
+    const [door] = f.filter((i) => isInnerDoor(i.label));
+    expect(f.filter((i) => /toilet|vanity|shower|mirror/i.test(i.label))).toEqual(layout(ids[0]).filter((i) => /toilet|vanity|shower|mirror/i.test(i.label)));
+    // the leaf swings over 80 × 80 cm in the hall, from its open place towards the entrance
+    const inSwing = f.filter((i) => !isInnerWall(i.label) && !isInnerDoor(i.label)
+      && i.x < door.x + door.width - 0.01 && i.x + i.width > door.x + 0.01 && i.z < door.z + door.width - 0.01 && i.z + i.depth > door.z + 0.01);
+    expect(inSwing).toEqual([]);
+  });
+
+  it.each(ids)("%s: no finding with its own door, a high window at the basin, mirrored too", (id) => {
+    const base = { north: "solid", south: "door", east: "window-high", west: "solid" } as const;
+    const { room, items } = moduleCheckInput({ moduleType: "bathroom", layoutPreset: id, wallConfigs: base });
+    expect(checkLayout(room, items).map((v) => `${v.severity} ${v.ruleId} ${v.items}`)).toEqual([]);
+    const mirrored = moduleCheckInput({ moduleType: "bathroom", layoutPreset: id, layoutMirrored: true, wallConfigs: { ...base, east: "solid", west: "window-high" } });
+    expect(checkLayout(mirrored.room, mirrored.items).map((v) => `${v.severity} ${v.ruleId} ${v.items}`)).toEqual([]);
+  });
+
+  it.each(ids)("%s: two rooms however it is turned, the door leaf on the inner wall", (id) => {
+    for (const turn of TURNS) {
+      const f = layout(id, turn), parts = roomParts(f)!;
+      expect(parts.map((p) => [p.type, p.area]).sort()).toEqual([["bathroom", 3.5], ["hallway", 2.5]]);
+      const [door] = f.filter((i) => isInnerDoor(i.label));
+      expect(endAtInnerWall(door, f, "left")).toBe(!endAtInnerWall(door, f, "right"));
+      for (const i of f) {
+        expect(Math.min(i.x, i.z), `${i.id} ${JSON.stringify(turn)}`).toBeGreaterThanOrEqual(0.249);
+        expect(Math.max(i.x + i.width, i.z + i.depth), i.id).toBeLessThanOrEqual(2.751);
+      }
+      // the shower's screen stands on the open side, never against the inner wall
+      const [shower] = f.filter((i) => /shower/i.test(i.label));
+      expect(shower.label).toBe(endAtInnerWall(shower, f, "left") ? "Shower" : "Rain Shower");
+    }
+  });
+
+  it("walls and door leaf end at the ceiling of a low module, without a lintel", () => {
+    const f = fitInnerWalls(HALF_BATH_PRESETS[0].furniture, 1.9);
+    expect(f.filter((i) => isInnerWall(i.label)).map((i) => i.height)).toEqual([1.9, 1.9]);
+    expect(f.find((i) => isInnerDoor(i.label))!.height).toBe(1.9);
+  });
+
+  it("other layouts stay one room", () => {
+    for (const p of getPresetsForType("bathroom")) if (!ids.includes(p.id)) expect(roomParts(p.furniture), p.id).toBeNull();
+    expect(INNER_WALL_AREA).toBeCloseTo(0.1 * (2.5 - 0.8), 5);
+  });
+
+  it("the plan shows two pieces of inner wall and the door's quarter circle, not the wall over the door", () => {
+    const f = layout(ids[0]);
+    const all = renderToStaticMarkup(<svg><PlanFurnitureSymbols items={f} look="color" /></svg>);
+    expect(all.match(/fill="#4A453F"/g)).toHaveLength(2);
+    expect(all).toMatch(/A80 80/);
+  });
+});
+
+describe("bathroom with hall: the two houses", () => {
+  it.each([["house-compact-hall", "half-hall"], ["studio-artist-hall", "half-hall-hooks"]])("%s", (id, asked) => {
+    const modules = house(id), built = withHouseDoors(modules);
+    const bath = modules.find((m) => m.moduleType === "bathroom")!;
+    expect(bath.layoutPreset).toBe(asked);
+    const doors = (["north", "south", "east", "west"] as const).filter((s) => bath.wallConfigs[s] === "door");
+    expect(doors).toEqual(["south"]);
+    expect(modules.find((m) => m.row === bath.row + 1 && m.col === bath.col)!.moduleType).toBe("kitchen");
+    for (const m of built) {
+      const { room, items } = houseRoomCheckInput(built, m.row, m.col)!;
+      expect(checkLayout(room, items).map((v) => `${v.severity} ${v.ruleId}`), m.moduleType).toEqual([]);
+    }
+  });
+
+  it("you can walk from the hall into the bathroom", () => {
+    const info = buildHouse(house("studio-artist-hall")).find((h) => h.module.moduleType === "bathroom")!;
+    const [y, x0, x1] = [info.z + 1.35, info.x + 0.9, info.x + 1.7]; // through the opening, along its middle
+    for (const o of walkObstacles([info])) for (let x = x0; x <= x1; x += 0.1) {
+      const d = Math.hypot(x - Math.max(o.x0, Math.min(x, o.x1)), y - Math.max(o.z0, Math.min(y, o.z1)));
+      expect(d).toBeGreaterThan(0.2);
+    }
+  });
+
+  it("the houses they come from keep their bathroom", () => {
+    for (const id of ["house-compact", "studio-artist"]) expect(house(id).some((m) => hasOwnHall(m))).toBe(false);
+  });
+});

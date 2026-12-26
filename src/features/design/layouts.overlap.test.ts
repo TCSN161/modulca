@@ -45,8 +45,8 @@ const cases = ROOM_LAYOUTS.flatMap((r) =>
 );
 
 describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () => {
-  it("has all 73 presets (26 Dec: + 4 offices, 1 studio, 1 dining; 2.23: + 9; before: 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05)", () => {
-    expect(cases.length).toBe(73);
+  it("has all 77 presets (26 Dec: + 4 offices, 1 studio, 1 dining, 4 bathrooms with hall; 2.23: + 9; before: 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05)", () => {
+    expect(cases.length).toBe(77);
   });
 
   it.each(cases)("$name: rendered footprint equals the authored footprint", ({ furniture }) => {
@@ -83,7 +83,7 @@ describe("furniture presets (5.06: rendered size, wall bounds, door zone)", () =
   });
 
   // 2.23: kitchens / bedrooms drawn around a corner door are checked with it below; half of a 2-module room has its door in the other half
-  it.each(cases.filter((c) => !NO_DOOR_TYPES.includes(c.type) && !c.companion && !["kitchen/one-wall", "bedroom/couple"].includes(c.name)))("$name: door swing zone is free", ({ furniture }) => {
+  it.each(cases.filter((c) => !NO_DOOR_TYPES.includes(c.type) && !c.companion && !["kitchen/one-wall", "bedroom/couple"].includes(c.name) && !c.name.startsWith("bathroom/half-hall")))("$name: door swing zone is free", ({ furniture }) => {
     const blocking = furniture.filter((f) => !isFlat(f)).map(renderedBox)
       .filter((b) => b.y0 < 2.1 && ov(b.x0, b.x1, DOOR_ZONE.x0, DOOR_ZONE.x1) > TOLERANCE && ov(b.z0, b.z1, DOOR_ZONE.z0, DOOR_ZONE.z1) > TOLERANCE)
       .map((b) => b.id);

@@ -84,7 +84,7 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     // the bathroom is half a module, behind its own small hall, against the kitchen (Costin, 26 Dec 2026)
     id: "house-compact-hall",
     label: "Compact House, Bathroom with Hall",
-    description: "1BR, 1BA — Small hall with a wardrobe before the bathroom, kitchen and bathroom share the pipes",
+    description: "1BR, 1BA — Small hall with a wardrobe before the bathroom, bathroom right next to the kitchen",
     category: "house",
     cells: [
       [0, 0, "bathroom", "half-hall"], [0, 1, "bedroom"],
@@ -150,10 +150,10 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
   {
     id: "studio-artist-hall",
     label: "Artist Studio, Bathroom with Hall",
-    description: "Open plan with office — Small hall with a wardrobe before the bathroom, kitchen and bathroom share the pipes",
+    description: "Open plan with office — Small hall with coat hooks and a bench before the bathroom, bathroom right next to the kitchen",
     category: "studio",
     cells: [
-      [0, 0, "office"], [0, 1, "bathroom", "half-hall"],
+      [0, 0, "office"], [0, 1, "bathroom", "half-hall-hooks"],
       [1, 0, "living"], [1, 1, "kitchen"],
     ],
   },

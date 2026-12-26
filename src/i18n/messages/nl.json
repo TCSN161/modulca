@@ -1021,7 +1021,7 @@
     },
     "house-compact-hall": {
       "label": "Compact huis, badkamer met hal",
-      "description": "Woonkamer, keuken, slaapkamer, badkamer — kleine hal met kast vóór de badkamer, leidingen gedeeld met de keuken"
+      "description": "Woonkamer, keuken, slaapkamer, badkamer — kleine hal met kast vóór de badkamer, badkamer direct naast de keuken"
     },
     "house-family": {
       "label": "Gezinswoning",
@@ -1045,7 +1045,7 @@
     },
     "studio-artist-hall": {
       "label": "Atelierstudio, badkamer met hal",
-      "description": "Open indeling met kantoor — kleine hal met kast vóór de badkamer, leidingen gedeeld met de keuken"
+      "description": "Open indeling met kantoor — kleine hal met kapstok en bank vóór de badkamer, badkamer direct naast de keuken"
     },
     "studio-loft": {
       "label": "Loftstudio",
@@ -2645,6 +2645,8 @@
     "house3d": "Huis in 3D"
   },
   "ui": {
+    "partition-wall": "Binnenwand",
+    "inner-door": "Binnendeur",
     "living-room": "Woonkamer",
     "hallway": "Gang",
     "terrace": "Terras",

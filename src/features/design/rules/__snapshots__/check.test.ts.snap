@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`73 presets (4 offices 26 Dec + 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`77 presets (4 offices + 4 bathrooms with hall 26 Dec + 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "artist-studio/drawing": [],
   "artist-studio/easel": [],
@@ -8,6 +8,47 @@ exports[`73 presets (4 offices 26 Dec + 26 rooms incl. rest-120 5.10b + passage 
   "bathroom/dressing": [
     "GEN-07 block [mirror] top 185 cm within 40 cm of the window on side 0",
     "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
+  ],
+  "bathroom/half-hall": [
+    "GEN-03 block [wall-s] in the swing zone of the door on side 2",
+    "GEN-03 block [shower] in the swing zone of the door on side 2",
+    "GEN-05 block [wardrobe] from the door on side 2 to wardrobe: widest clear path 0 cm",
+    "GEN-05 block [toilet] from the door on side 2 to toilet: widest clear path 0 cm",
+    "GEN-05 block [vanity] from the door on side 2 to vanity: widest clear path 0 cm",
+    "GEN-05 block [shower] from the door on side 2 to shower: widest clear path 0 cm",
+    "GEN-07 block [wall-n] top 270 cm within 40 cm of the window on side 0",
+    "GEN-07 block [wardrobe] top 220 cm within 40 cm of the window on side 0",
+    "GEN-13 block [wardrobe] backed onto a window on side 0, not a solid wall",
+    "GEN-13 block [shower] backed onto a door on side 2, not a solid wall",
+  ],
+  "bathroom/half-hall-drawers": [
+    "GEN-03 block [wall-s] in the swing zone of the door on side 2",
+    "GEN-03 block [shower] in the swing zone of the door on side 2",
+    "GEN-05 block [toilet] from the door on side 2 to toilet: widest clear path 0 cm",
+    "GEN-05 block [vanity] from the door on side 2 to vanity: widest clear path 0 cm",
+    "GEN-05 block [shower] from the door on side 2 to shower: widest clear path 0 cm",
+    "GEN-07 block [wall-n] top 270 cm within 40 cm of the window on side 0",
+    "GEN-13 block [shower] backed onto a door on side 2, not a solid wall",
+  ],
+  "bathroom/half-hall-hooks": [
+    "GEN-03 block [wall-s] in the swing zone of the door on side 2",
+    "GEN-03 block [shower] in the swing zone of the door on side 2",
+    "GEN-05 block [toilet] from the door on side 2 to toilet: widest clear path 0 cm",
+    "GEN-05 block [vanity] from the door on side 2 to vanity: widest clear path 0 cm",
+    "GEN-05 block [shower] from the door on side 2 to shower: widest clear path 0 cm",
+    "GEN-07 block [wall-n] top 270 cm within 40 cm of the window on side 0",
+    "GEN-07 block [coat-rack] top 185 cm within 40 cm of the window on side 0",
+    "GEN-13 block [coat-rack] backed onto a window on side 0, not a solid wall",
+    "GEN-13 block [shower] backed onto a door on side 2, not a solid wall",
+  ],
+  "bathroom/half-hall-shelves": [
+    "GEN-03 block [wall-s] in the swing zone of the door on side 2",
+    "GEN-03 block [shower] in the swing zone of the door on side 2",
+    "GEN-05 block [toilet] from the door on side 2 to toilet: widest clear path 0 cm",
+    "GEN-05 block [vanity] from the door on side 2 to vanity: widest clear path 0 cm",
+    "GEN-05 block [shower] from the door on side 2 to shower: widest clear path 0 cm",
+    "GEN-07 block [wall-n] top 270 cm within 40 cm of the window on side 0",
+    "GEN-13 block [shower] backed onto a door on side 2, not a solid wall",
   ],
   "bathroom/spa": [
     "BTH-10 warn [tub] free depth in front (south) 40 cm",

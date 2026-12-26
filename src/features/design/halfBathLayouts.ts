@@ -1,7 +1,8 @@
 /**
- * Half-module bathroom (Costin, 26 Dec 2026): one 3 × 3 m module split by an
- * inner wall into a small hall with a wardrobe (100 cm) and a compact bathroom
- * (140 cm). The bathroom door opens into the hall and the hall opens to the
+ * "Bathroom with Hall" (Costin, 26 Dec 2026): layouts of the ordinary bathroom,
+ * one 3 × 3 m module split by an inner wall into a small hall (100 cm) and a
+ * compact bathroom (140 cm). The bathroom is the same in all; the end of the
+ * hall is fitted out in four ways: wardrobe, hooks and bench, shelves, drawers. The bathroom door opens into the hall and the hall opens to the
  * living room or the kitchen, so the bathroom may stand against the kitchen
  * (one wet wall) without a bathroom door in the kitchen.
  *
@@ -17,7 +18,11 @@
  *    left beside it stay free;
  *  - WC axis 45 from the wall: ≥ 40 (N p. 160); 80 free in front: ≥ 75 (N p. 161);
  *  - basin 60 wide, 94 free in front: ≥ 60 wide, 60–75 in front (N p. 161);
- *  - wardrobe 100 × 60: 55–65 deep, 100 per person (N p. 159).
+ *  - wardrobe 100 × 60: 55–65 deep, 100 per person (N p. 159);
+ *  - coat rail 100: six hooks on 1 m (N p. 147); bench 40 deep, 45 high (as in
+ *    the hallway layouts);
+ *  - shelves 89 × 50: 40–60 deep (N p. 162);
+ *  - chest of drawers 80 × 41: 40 for the drawer + standing room in front.
  * Under the book: the bathroom is 140 × 250, a shower room is ≥ 160 × 200
  * (N p. 161). It is longer and larger (3.5 against 3.2 m²) but 20 narrower, so
  * the layout says so (`note`).
@@ -25,7 +30,7 @@
  */
 import type { FurnitureItem, LayoutPreset } from "./layouts";
 
-export const HALF_BATH_ID = "half-hall";
+
 /** Walls and door leaf of a module that is split in two: part of the building, not furniture. */
 export const INNER_WALL = "Partition Wall";
 export const INNER_DOOR = "Inner Door";
@@ -33,15 +38,18 @@ export const INNER_DOOR = "Inner Door";
 const WALL = { height: 2.7, color: "#F0EDE5" };
 const DOOR_HEAD = 2.05;
 
-export const HALF_BATH_PRESETS: LayoutPreset[] = [{
-  id: HALF_BATH_ID,
-  label: "Compact Bathroom + Hall",
-  description: "Small hall with a wardrobe, then a door to the shower, basin and WC",
-  name: { ro: "Baie compactă + hol", en: "Compact Bathroom + Hall", nl: "Compacte badkamer + hal" },
+type Texts = { ro: string; en: string; nl: string };
+
+/** One layout: what stands at the end of the hall (x 0.25–1.25, z 0.25–0.90: behind the open bathroom door). */
+const halfBath = (id: string, name: Texts, storage: Texts, fittings: FurnitureItem[], tall = false): LayoutPreset => ({
+  id,
+  label: name.en,
+  description: `Small hall with ${storage.en}, then a door to the shower, basin and WC`,
+  name,
   about: {
-    ro: "Hol mic cu dulap, apoi ușă spre duș, lavoar și WC. Baia poate sta lângă bucătărie.",
-    en: "Small hall with a wardrobe, then a door to the shower, basin and WC. The bathroom can stand next to the kitchen.",
-    nl: "Kleine hal met kast, dan een deur naar douche, wastafel en toilet. De badkamer mag naast de keuken liggen.",
+    ro: `Hol mic cu ${storage.ro}, apoi ușă spre duș, lavoar și WC. Baia poate sta lângă bucătărie.`,
+    en: `Small hall with ${storage.en}, then a door to the shower, basin and WC. The bathroom can stand next to the kitchen.`,
+    nl: `Kleine hal met ${storage.nl}, dan een deur naar douche, wastafel en toilet. De badkamer mag naast de keuken liggen.`,
   },
   note: {
     ro: "Baia are 1,40 m lățime (recomandat 1,60 m), dar 2,50 m lungime: 3,5 m².",
@@ -50,7 +58,8 @@ export const HALF_BATH_PRESETS: LayoutPreset[] = [{
   },
   tier: "free",
   byChoice: true,
-  needsSolidWall: ["north", "south", "east"],
+  // tall storage cannot stand beside a window in the hall's long wall
+  needsSolidWall: ["north", "south", "east", ...(tall ? ["west" as const] : [])],
   doorSide: "south",
   door: { position: "left", swing: "in", hinge: "left" },
   furniture: [
@@ -59,17 +68,43 @@ export const HALF_BATH_PRESETS: LayoutPreset[] = [{
     { id: "wall-top", label: INNER_WALL, x: 1.25, z: 0.95, width: 0.1, ...WALL, depth: 0.8, mountY: DOOR_HEAD, height: WALL.height - DOOR_HEAD },
     // drawn open, in front of the wardrobe; `facing` = the way it closes
     { id: "inner-door", label: INNER_DOOR, x: 0.45, z: 0.95, width: 0.8, depth: 0.04, height: DOOR_HEAD, color: "#C8A678", facing: "south" },
-    { id: "wardrobe", label: "Wardrobe", x: 0.25, z: 0.25, width: 1.0, depth: 0.6, height: 2.2, color: "#A0926B" },
+    ...fittings,
     { id: "toilet", label: "Toilet", x: 2.15, z: 0.5, width: 0.6, depth: 0.4, height: 1.14, color: "#F5F5F5", facing: "west" },
     { id: "vanity", label: "Vanity", x: 2.29, z: 1.2, width: 0.46, depth: 0.6, height: 0.85, color: "#E8E0D0", facing: "west" },
     { id: "mirror", label: "Mirror", x: 2.72, z: 1.2, width: 0.03, depth: 0.6, height: 0.6, color: "#B8D4E3", facing: "west", mountY: 1.05 },
     { id: "shower", label: "Rain Shower", x: 1.35, z: 1.85, width: 0.8, depth: 0.9, height: 2.1, color: "#D4E6F1", facing: "north" },
   ],
-}];
+});
+
+export const HALF_BATH_PRESETS: LayoutPreset[] = [
+  halfBath("half-hall",
+    { ro: "Baie cu hol · dulap", en: "Bathroom with Hall · Wardrobe", nl: "Badkamer met hal · kast" },
+    { ro: "dulap închis", en: "a closed wardrobe", nl: "een gesloten kast" },
+    [{ id: "wardrobe", label: "Wardrobe", x: 0.25, z: 0.25, width: 1.0, depth: 0.6, height: 2.2, color: "#A0926B" }], true),
+  halfBath("half-hall-hooks",
+    { ro: "Baie cu hol · cuiere", en: "Bathroom with Hall · Coat Hooks", nl: "Badkamer met hal · kapstok" },
+    { ro: "cuiere deschise și bancă pentru încălțat", en: "open coat hooks and a shoe bench", nl: "open kapstok en schoenenbank" },
+    [
+      { id: "coat-rack", label: "Coat Rack", x: 0.25, z: 0.25, width: 1.0, depth: 0.08, height: 0.25, color: "#8B7355", mountY: 1.6 },
+      { id: "shoe-bench", label: "Shoe Bench", x: 0.25, z: 0.25, width: 1.0, depth: 0.4, height: 0.45, color: "#D4A76A" },
+    ]),
+  halfBath("half-hall-shelves",
+    { ro: "Baie cu hol · rafturi", en: "Bathroom with Hall · Shelves", nl: "Badkamer met hal · planken" },
+    { ro: "rafturi deschise pentru prosoape și cutii", en: "open shelves for towels and boxes", nl: "open planken voor handdoeken en dozen" },
+    [{ id: "shelves", label: "Wood Shelving", x: 0.3, z: 0.25, width: 0.89, depth: 0.5, height: 1.79, color: "#C8A678" }], true),
+  halfBath("half-hall-drawers",
+    { ro: "Baie cu hol · sertare", en: "Bathroom with Hall · Drawers", nl: "Badkamer met hal · laden" },
+    { ro: "comodă cu sertare și cuier pentru jachete deasupra", en: "a chest of drawers and hooks for jackets above it", nl: "een ladekast en haken voor jassen erboven" },
+    [
+      { id: "coat-rack", label: "Coat Rack", x: 0.35, z: 0.25, width: 0.8, depth: 0.08, height: 0.25, color: "#8B7355", mountY: 1.75 },
+      { id: "sideboard", label: "Sideboard", x: 0.35, z: 0.25, width: 0.8, depth: 0.412, height: 0.8, color: "#A0926B" },
+    ]),
+];
+const OWN_HALL = new Set(HALF_BATH_PRESETS.map((p) => p.id));
 
 /** A bathroom behind its own small hall: its entrance may be in the kitchen. */
 export const hasOwnHall = (m: { moduleType: string | null; layoutPreset?: string }) =>
-  m.moduleType === "bathroom" && m.layoutPreset === HALF_BATH_ID;
+  m.moduleType === "bathroom" && !!m.layoutPreset && OWN_HALL.has(m.layoutPreset);
 
 /** Floor under the inner wall (the doorway stays floor), m². */
 export const INNER_WALL_AREA = 0.17;

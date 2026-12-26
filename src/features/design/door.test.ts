@@ -7,6 +7,7 @@ import {
   autoDoor, cleanDoorSpec, defaultDoor, doorCentreM, doorPlan, resolveDoor, type DoorModule,
 } from "./door";
 import { getPreset, getPresetsForType, ROOM_LAYOUTS, type LayoutPreset } from "./layouts";
+import { HALF_BATH_PRESETS } from "./halfBathLayouts";
 import { doorOpening, moduleCheckInput } from "./rules/adapt";
 import { checkLayout } from "./rules/check";
 import { doorWall3D } from "./components/shared/door3d";
@@ -33,7 +34,8 @@ describe("defaults (non-destructive)", () => {
         return d.position !== "center" || d.swing !== "in";
       })
       .map(({ type, p }) => `${type}/${p.id}`);
-    expect(moved.sort()).toEqual(["bedroom/couple", "garden-office/desk-wide", "kitchen/one-wall"]);
+    const halfBaths = HALF_BATH_PRESETS.map((p) => `bathroom/${p.id}`); // the entrance leads into the hall, not to the inner wall
+    expect(moved.filter((n) => !halfBaths.includes(n)).sort()).toEqual(["bedroom/couple", "garden-office/desk-wide", "kitchen/one-wall"]);
   });
 
   it("drops invalid stored values", () => {

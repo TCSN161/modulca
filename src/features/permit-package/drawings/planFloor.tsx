@@ -7,6 +7,7 @@
  * comes from the app layout preset (getModuleLayout), not from the app plan
  * drawing, so the app itself is unchanged. DOM SVG in A3 paper mm.
  */
+import { Fragment } from "react";
 import { getModuleLayout } from "@/features/design/layoutRotation";
 import { roomParts } from "@/features/design/halfBathLayouts";
 import { hasSymbol } from "@/features/design/components/planSymbols/furniture";
@@ -167,10 +168,10 @@ function ModulePlan({ m, mx, my, denom, sides, steps }: {
       ))}
       {sharedOps.map((o, i) => <OpeningSymbol key={`s${i}`} o={o} at={wallFrame(o.side, mx, my, P, denom)} interior />)}
       {names.map((r) => (
-        <g key={r.label}>
+        <Fragment key={r.label}>
           <text x={r.nx} y={r.ny} fontSize={FS.normal} fontWeight="bold" textAnchor="middle">{r.label.toUpperCase()}</text>
           <text x={r.nx} y={r.ny + 3.4} fontSize={FS.small} textAnchor="middle">{r.area}</text>
-        </g>
+        </Fragment>
       ))}
     </g>
   );

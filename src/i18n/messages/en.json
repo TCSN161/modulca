@@ -1021,7 +1021,7 @@
     },
     "house-compact-hall": {
       "label": "Compact House, Bathroom with Hall",
-      "description": "1BR, 1BA — Small hall with a wardrobe before the bathroom, pipes shared with the kitchen"
+      "description": "1BR, 1BA — Small hall with a wardrobe before the bathroom, bathroom right next to the kitchen"
     },
     "house-family": {
       "label": "Family House",
@@ -1045,7 +1045,7 @@
     },
     "studio-artist-hall": {
       "label": "Artist Studio, Bathroom with Hall",
-      "description": "Open plan with office — Small hall with a wardrobe before the bathroom, pipes shared with the kitchen"
+      "description": "Open plan with office — Small hall with coat hooks and a bench before the bathroom, bathroom right next to the kitchen"
     },
     "studio-loft": {
       "label": "Loft Studio",
