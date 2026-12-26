@@ -151,10 +151,10 @@ function moduleOptions(m: ModuleConfig, pair: boolean, outside: (side: (typeof S
       for (const layoutMirrored of [false, true]) for (const layoutRotation of LAYOUT_ROTATIONS) {
         const { layoutMirrored: _m, layoutRotation: _r, ...rest } = base;
         void _m; void _r;
-        const module: ModuleConfig = { ...rest, layoutPreset: p.id, ...(layoutRotation ? { layoutRotation } : {}), ...(layoutMirrored ? { layoutMirrored } : {}) };
-        const input = moduleCheckInput(module);
-        const quick = quickCost(module, input) + cost + order * COST.presetOrder + (layoutMirrored ? COST.mirrored : 0);
-        out.push({ module, items: input.items, quick });
+        const option: ModuleConfig = { ...rest, layoutPreset: p.id, ...(layoutRotation ? { layoutRotation } : {}), ...(layoutMirrored ? { layoutMirrored } : {}) };
+        const input = moduleCheckInput(option);
+        const quick = quickCost(option, input) + cost + order * COST.presetOrder + (layoutMirrored ? COST.mirrored : 0);
+        out.push({ module: option, items: input.items, quick });
       }
     });
   }
