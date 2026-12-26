@@ -9,8 +9,7 @@
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import type { ProjectData } from "../types";
 import { MODULE_EXT_M as M } from "../projectData";
-import { heightSpec } from "@/features/design/annex/moduleHeight";
-import { buildUp, entranceSteps, footprintM, gridBox, moduleXY } from "./geometry";
+import { buildUp, entranceSteps, footprintM, gridBox, moduleXY, openingSize } from "./geometry";
 import { moduleOpenings } from "./planFloor";
 import { withHouseDoors } from "@/features/design/houseDoors";
 import { cellKey } from "@/features/design/houseWalls";
@@ -36,7 +35,6 @@ export function Axonometry({ modules, project, view, x, y, w, h }: {
   const bu = buildUp(project);
   // 5.28 sunk: the walls are seen from the natural ground up; the gravel dish is drawn around.
   const gap = bu.sunk ? 0 : bu.groundGap, top = bu.total, roofT = bu.roof;
-  const hs = heightSpec(project.heightVariant);
   const fl = bu.groundGap + bu.floor; // ±0,00 above ground
   // Rotate the world for the north-west view, then isometric projection.
   const rot = ([X, Y, H]: V3): V3 => (view === "se" ? [X, Y, H] : [Wm - X, Dm - Y, H]);
@@ -101,14 +99,13 @@ export function Axonometry({ modules, project, view, x, y, w, h }: {
                     <polyline key={j} points={`${P(f(0.15 * (j + 1), gap + 0.02))} ${P(f(0.15 * (j + 1), top - roofT))}`} stroke={C.board} strokeWidth={0.08} fill="none" />
                   ))}
                   {ops.map((o, j) => {
-                    const sill = o.kind === "door" ? 0 : Math.max(0.6, hs.windowTopM - 1.0);
-                    const head = o.kind === "door" ? hs.doorM : hs.windowTopM;
+                    const { sill, head } = openingSize(m.wallConfigs[side], project.heightVariant)!;
                     const z0 = fl + sill, z1 = fl + head;
                     return (
                       <g key={j}>
                         {poly([f(o.a - 0.07, z0 - (o.kind === "door" ? 0 : 0.03)), f(o.a + o.w + 0.07, z0), f(o.a + o.w + 0.07, z1 + 0.07), f(o.a - 0.07, z1 + 0.07)], C.casing)}
                         {poly([f(o.a, z0), f(o.a + o.w, z0), f(o.a + o.w, z1), f(o.a, z1)], o.kind === "door" ? C.door : C.glass, C.frame, 0.25)}
-                        {o.kind === "window" && <polyline points={`${P(f(o.a + o.w / 2, z0))} ${P(f(o.a + o.w / 2, z1))}`} stroke={C.frame} strokeWidth={0.25} fill="none" />}
+                        {o.kind === "window" && !o.high && <polyline points={`${P(f(o.a + o.w / 2, z0))} ${P(f(o.a + o.w / 2, z1))}`} stroke={C.frame} strokeWidth={0.25} fill="none" />}
                         {o.kind === "door" && steps.treads.map((lv, t) => {
                           const zt = fl + lv;
                           const d0 = t * steps.depth, d1 = (t + 1) * steps.depth;

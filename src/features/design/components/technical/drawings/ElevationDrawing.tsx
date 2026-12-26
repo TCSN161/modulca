@@ -8,6 +8,7 @@ import {
 import { defaultDoor, doorCentreM, type Door } from "../../../door";
 import type { WallConfigs } from "../../../store";
 import PortalView from "./PortalView";
+import { HIGH_WINDOW_M } from "../../shared/highWindow3d";
 import type { ModuleCover } from "../../../terraceRoof";
 
 interface FrontElevationProps {
@@ -36,9 +37,12 @@ export default function FrontElevationDrawing({ wallColor, wallMat, wallConfigs,
   const westWall = wallConfigs?.west ?? "solid";
   const eastWall = wallConfigs?.east ?? "solid";
 
-  const winW = 1200 * elvS;
-  const winH = 1200 * hScale;
-  const winY = baseElv - slabH - wallH + 900 * hScale;
+  // A2: the high window is 600 × 400, sill 1.70 m
+  const highWindow = southWall === "window-high";
+  const [winWmm, winHmm] = highWindow ? [HIGH_WINDOW_M.width * 1000, HIGH_WINDOW_M.height * 1000] : [1200, 1200];
+  const winW = winWmm * elvS;
+  const winH = winHmm * hScale;
+  const winY = highWindow ? baseElv - slabH - HIGH_WINDOW_M.head * 1000 * hScale : baseElv - slabH - wallH + 900 * hScale;
 
   const doorW = 900 * elvS;
   const doorH = 2100 * hScale;
@@ -46,7 +50,7 @@ export default function FrontElevationDrawing({ wallColor, wallMat, wallConfigs,
   const doorY = baseElv - slabH - doorH;
 
   const showDoor = southWall === "door";
-  const showWindow = southWall === "window";
+  const showWindow = southWall === "window" || highWindow;
   const isOpenSouth = southWall === "none" || southWall === "shared";
 
   return (
@@ -113,7 +117,7 @@ export default function FrontElevationDrawing({ wallColor, wallMat, wallConfigs,
               {/* Glass reflection hint */}
               <line x1={elvX + (ew - winW) / 2 + 6} y1={winY + 4} x2={elvX + (ew - winW) / 2 + winW / 3} y2={winY + winH - 4} stroke="#fff" strokeWidth="0.5" opacity="0.4" />
               {/* Window dimension */}
-              <text x={elvX + ew / 2} y={winY - 5} fontSize="6" textAnchor="middle" fill="#555">1200 x 1200</text>
+              <text x={elvX + ew / 2} y={winY - 5} fontSize="6" textAnchor="middle" fill="#555">{`${winWmm} x ${winHmm}`}</text>
             </g>
           )}
 

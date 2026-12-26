@@ -19,16 +19,12 @@ import { isUncovered } from "../../../terraceRoof";
 /** The package draws its plan at 1:25 in paper mm: 40 mm per metre. Its line weights go with it. */
 const DENOM = 25;
 const MM = 1000 / DENOM;
-const HIGH_WINDOW_M = 0.6; // A2: small high window
 const SIDES: WallSide[] = ["north", "south", "east", "west"];
 
 /** The opening built in one wall, from the resolved wall type (a shared wall: its owner's). */
 export function planOpening(m: ModuleConfig, side: WallSide, ps: PlanSides): PlanOpening | null {
   const type = ps.walls[side].type;
-  if (type !== "door" && type !== "window" && type !== "window-high") return null;
-  const kind = type === "door" ? "door" : "window";
-  const o = moduleOpenings({ ...m, wallConfigs: { ...m.wallConfigs, [side]: kind } }).find((x) => x.side === side)!;
-  return type === "window-high" ? { ...o, w: HIGH_WINDOW_M, a: (MODULE_EXTERIOR_M - HIGH_WINDOW_M) / 2 } : o;
+  return moduleOpenings({ ...m, wallConfigs: { ...m.wallConfigs, [side]: type } }).find((x) => x.side === side) ?? null;
 }
 
 /** "shared" on a side = no wall there, as "none" (sharedWalls.ts reads both as open). */

@@ -125,7 +125,8 @@ export default function PlanPicture({ modules: raw, look, ink = "material", titl
             })}
           </g>
           <g transform={`scale(${PX / 40}) translate(${-o0.x * 40} ${-o0.y * 40})`}>
-            {parts.filter((p) => p.opening).map((p) => <OpeningSymbol key={p.key} o={p.opening!} at={p.frame} interior={p.interior} />)}
+            {/* The picture has dark solid walls: every window is drawn as glass, the high one too. */}
+            {parts.filter((p) => p.opening).map((p) => <OpeningSymbol key={p.key} o={{ ...p.opening!, high: undefined }} at={p.frame} interior={p.interior} />)}
           </g>
           {person()}
         </g>
