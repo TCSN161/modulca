@@ -14,7 +14,7 @@
  */
 
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
-import { HALF_BATH_PRESETS } from "./halfBathLayouts";
+import { FRONT_HALL_PRESETS, HALF_BATH_PRESETS } from "./halfBathLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
@@ -526,7 +526,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(OPEN_DAY_LAYOUTS[r.moduleType] ?? []),
     ...(r.moduleType === "living" ? ROOM_PRESETS.living : []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
-    ...(r.moduleType === "bathroom" ? HALF_BATH_PRESETS : []),
+    ...(r.moduleType === "bathroom" ? [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS] : []),
     ...(r.moduleType === "office" ? OFFICE_PRESETS : []),
   ],
 }));

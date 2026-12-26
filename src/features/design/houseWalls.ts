@@ -25,7 +25,7 @@
  *   living room (else the kitchen) gets a door onto the terrace (8.05).
  */
 import { ANNEX_DEFAULT_WALLS } from "./annex/annexTypes";
-import { hasOwnHall, HALF_BATH_PRESETS } from "./halfBathLayouts";
+import { FRONT_HALL_PRESETS, HALF_BATH_PRESETS, hasOwnHall, isFrontHall } from "./halfBathLayouts";
 import { getWallPresets } from "./layouts";
 import { ROOM_RULES } from "./rules/rules";
 import { bestLayout, bestRotation, layoutPenalty } from "./rules/suggestRotation";
@@ -97,8 +97,14 @@ function memo(kind: string, type: string, walls: WallConfigs, run: () => number)
 }
 
 /** Best layout penalty of a module type with these walls (0 = some preset fits clean). */
-function fitPenalty(type: string, walls: WallConfigs, hall = false): number {
-  if (hall) return memo("hall", type, walls, () => bestRotation({ moduleType: type, layoutPreset: HALF_BATH_PRESETS[0].id, wallConfigs: walls }, HALF_BATH_PRESETS[0].id).penalty);
+/** Where the own hall of a bathroom lies: beside the bathroom or across its front. */
+type OwnHall = "side" | "front" | null;
+
+function fitPenalty(type: string, walls: WallConfigs, hall: OwnHall = null): number {
+  if (hall) {
+    const { id } = (hall === "front" ? FRONT_HALL_PRESETS : HALF_BATH_PRESETS)[0];
+    return memo(`hall-${hall}`, type, walls, () => bestRotation({ moduleType: type, layoutPreset: id, wallConfigs: walls }, id).penalty);
+  }
   const presets = getWallPresets(type);
   if (!presets[0]) return 0;
   return memo("fit", type, walls, () => bestLayout({ moduleType: type, layoutPreset: presets[0].id, wallConfigs: walls }, presets, ROOM_RULES).penalty);
@@ -114,7 +120,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
   const byKey = new Map(cells.map((c) => [cellKey(c.row, c.col), c]));
   const keys = [...byKey.keys()].sort();
   const typeOf = (k: string) => byKey.get(k)!.moduleType;
-  const hallAt = (k: string) => hasOwnHall(byKey.get(k)!);
+  const hallAt = (k: string): OwnHall => (!hasOwnHall(byKey.get(k)!) ? null : isFrontHall(byKey.get(k)!.layoutPreset) ? "front" : "side");
   const nbKey = (k: string, s: WallSide) => {
     const c = byKey.get(k)!;
     const nk = neighbourKey(c.row, c.col, s);
@@ -345,13 +351,13 @@ function firstPresetPenalty(type: string, walls: WallConfigs): number {
 }
 
 /** Windows on the module's free exterior walls (mutates cfg). */
-function applyWindows(type: string, cfg: WallConfigs, ext: WallSide[], hall = false): void {
+function applyWindows(type: string, cfg: WallConfigs, ext: WallSide[], hall: OwnHall = null): void {
   const free = ext.filter((s) => cfg[s] === "solid");
   if (type === "bathroom") {
-    // split in two: the long outer wall, square to the entrance (the inner wall meets the middle of the others);
-    // no such wall = no window, mechanical ventilation
+    // split in two: the long outer wall of the bathroom, square to the entrance or (hall across the front)
+    // opposite it: the inner wall meets the middle of the others; no such wall = no window, mechanical ventilation
     const door = hall ? SIDES.find((d) => cfg[d] === "door") : undefined;
-    const s = BATH_WINDOW.find((d) => free.includes(d) && d !== door && (!door || OPPOSITE[door] !== d));
+    const s = BATH_WINDOW.find((d) => free.includes(d) && d !== door && (!door || (OPPOSITE[door] === d) === (hall === "front")));
     if (s) cfg[s] = "window-high";
     return;
   }

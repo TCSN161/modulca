@@ -324,6 +324,11 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
       needsSolidWall: true,
       src: `${B0} §1.6: mirrored version for a right-hand corner`,
     }),
+    v("shower-80x80-left", "shower-left", "Duș 80×80, paravan stânga", "Shower 80×80, screen left", "Douche 80×80, wand links", 0.8, 0.8, 2.1, {
+      use: 0.6,
+      needsSolidWall: true,
+      src: `${B0} §1.6: the 80×80 tray mirrored, for the bathroom behind a hall (halfBathLayouts.ts)`,
+    }),
   ],
   "shower-rollin": [
     v("shower-120-rollin", "shower-rollin", "Duș accesibil 120×120", "Roll-in shower 120×120", "Inrijdouche 120×120", 1.2, 1.2, 2.1, {

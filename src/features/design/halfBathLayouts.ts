@@ -2,9 +2,11 @@
  * "Bathroom with Hall" (Costin, 26 Dec 2026): layouts of the ordinary bathroom,
  * one 3 × 3 m module split by an inner wall into a small hall (100 cm) and a
  * compact bathroom (140 cm). The bathroom is the same in all; the end of the
- * hall is fitted out in four ways: wardrobe, hooks and bench, shelves, drawers. The bathroom door opens into the hall and the hall opens to the
- * living room or the kitchen, so the bathroom may stand against the kitchen
- * (one wet wall) without a bathroom door in the kitchen.
+ * hall is fitted out in four ways: wardrobe, hooks and bench, shelves, drawers.
+ * The bathroom door opens into the hall and the hall opens to the living room or
+ * the kitchen, so the bathroom may stand against the kitchen (one wet wall)
+ * without a bathroom door in the kitchen. A second family has the hall across the
+ * whole front (FRONT_HALL_PRESETS, further down).
  *
  * As drawn here: hall west, bathroom east, entrance in the south wall. The room
  * turns and mirrors it like every other layout (layoutRotation.ts).
@@ -40,6 +42,11 @@ const DOOR_HEAD = 2.05;
 
 type Texts = { ro: string; en: string; nl: string };
 
+const MIRROR = { id: "mirror", label: "Mirror", height: 0.6, color: "#B8D4E3", mountY: 1.05 };
+const TOILET = { id: "toilet", label: "Toilet", height: 1.14, color: "#F5F5F5" };
+const VANITY = { id: "vanity", label: "Vanity", height: 0.85, color: "#E8E0D0" };
+const SHOWER = { id: "shower", height: 2.1, color: "#D4E6F1" };
+
 /** One layout: what stands at the end of the hall (x 0.25–1.25, z 0.25–0.90: behind the open bathroom door). */
 const halfBath = (id: string, name: Texts, storage: Texts, fittings: FurnitureItem[], tall = false): LayoutPreset => ({
   id,
@@ -69,10 +76,10 @@ const halfBath = (id: string, name: Texts, storage: Texts, fittings: FurnitureIt
     // drawn open, in front of the wardrobe; `facing` = the way it closes
     { id: "inner-door", label: INNER_DOOR, x: 0.45, z: 0.95, width: 0.8, depth: 0.04, height: DOOR_HEAD, color: "#C8A678", facing: "south" },
     ...fittings,
-    { id: "toilet", label: "Toilet", x: 2.15, z: 0.5, width: 0.6, depth: 0.4, height: 1.14, color: "#F5F5F5", facing: "west" },
-    { id: "vanity", label: "Vanity", x: 2.29, z: 1.2, width: 0.46, depth: 0.6, height: 0.85, color: "#E8E0D0", facing: "west" },
-    { id: "mirror", label: "Mirror", x: 2.72, z: 1.2, width: 0.03, depth: 0.6, height: 0.6, color: "#B8D4E3", facing: "west", mountY: 1.05 },
-    { id: "shower", label: "Rain Shower", x: 1.35, z: 1.85, width: 0.8, depth: 0.9, height: 2.1, color: "#D4E6F1", facing: "north" },
+    { ...TOILET, x: 2.15, z: 0.5, width: 0.6, depth: 0.4, facing: "west" },
+    { ...VANITY, x: 2.29, z: 1.2, width: 0.46, depth: 0.6, facing: "west" },
+    { ...MIRROR, x: 2.72, z: 1.2, width: 0.03, depth: 0.6, facing: "west" },
+    { ...SHOWER, label: "Rain Shower", x: 1.35, z: 1.85, width: 0.8, depth: 0.9, facing: "north" },
   ],
 });
 
@@ -100,11 +107,96 @@ export const HALF_BATH_PRESETS: LayoutPreset[] = [
       { id: "sideboard", label: "Sideboard", x: 0.35, z: 0.25, width: 0.8, depth: 0.412, height: 0.8, color: "#A0926B" },
     ]),
 ];
-const OWN_HALL = new Set(HALF_BATH_PRESETS.map((p) => p.id));
+
+/**
+ * The same split turned a quarter (Costin, 26 Dec 2026): the hall takes the whole
+ * front (250 × 100) and keeps the bathroom (250 × 140) away from the room it opens
+ * to. Door in the middle, storage at both ends, bathroom at the back.
+ *
+ * As drawn here: hall south, bathroom north, both doors in the middle. Measures, cm:
+ *  - hall 100 deep, the least for a hall (N p. 148); no storage along its long
+ *    walls, only at the ends: 130 stays free between two wardrobes;
+ *  - no door opens into the hall (it would need 140, both doors 240: N p. 148).
+ *    The entrance opens into the room in front, the bathroom door into the bathroom:
+ *    its leaf turns in front of the basin (94 free there) and does not reach the
+ *    shower, its 60 cm in front, or the WC;
+ *  - shower, basin, WC on the back wall, which a kitchen behind it can share (N p. 160);
+ *  - shower 80 × 80: the least (N p. 160), 60 free in front (N p. 161: 60–75);
+ *  - basin 60 wide, 94 free in front; WC axis 40 from the wall: the least (N p. 160), 80 free in front.
+ * Under the book: 140 deep, a shower room is ≥ 160 × 200 (N p. 161).
+ * A window stands only in the back wall: the inner wall meets the middle of the two others.
+ */
+const frontHall = (id: string, name: Texts, storage: Texts, fittings: FurnitureItem[]): LayoutPreset => ({
+  id,
+  label: name.en,
+  description: `Hall across the front with ${storage.en}; shower, basin and WC behind it`,
+  name,
+  about: {
+    ro: `Hol pe toată lățimea, cu ușa la mijloc și ${storage.ro}; baia e în spate. Holul desparte baia de camera din față; camerele din stânga și din dreapta ating tot peretele băii.`,
+    en: `Hall across the whole front, door in the middle and ${storage.en}; the bathroom is behind it. The hall separates the bathroom from the room in front; rooms to the left and right still touch the bathroom wall.`,
+    nl: `Hal over de hele voorkant, deur in het midden en ${storage.nl}; de badkamer ligt erachter. De hal scheidt de badkamer van de kamer ervoor; kamers links en rechts grenzen nog aan de badkamermuur.`,
+  },
+  note: {
+    ro: "Baia are 1,40 m adâncime (recomandat 1,60 m), dar 2,50 m lățime: 3,5 m². Fără fereastră în spate are nevoie de ventilație mecanică.",
+    en: "The bathroom is 1.40 m deep (1.60 m is recommended) but 2.50 m wide: 3.5 m². Without a window at the back it needs mechanical ventilation.",
+    nl: "De badkamer is 1,40 m diep (1,60 m is aanbevolen) maar 2,50 m breed: 3,5 m². Zonder raam aan de achterkant is mechanische ventilatie nodig.",
+  },
+  tier: "free",
+  byChoice: true,
+  needsSolidWall: ["north", "south", "east", "west"],
+  doorSide: "south",
+  door: { position: "center", swing: "out" },
+  furniture: [
+    { id: "wall-w", label: INNER_WALL, x: 0.25, z: 1.65, width: 0.85, depth: 0.1, ...WALL },
+    { id: "wall-e", label: INNER_WALL, x: 1.9, z: 1.65, width: 0.85, depth: 0.1, ...WALL },
+    { id: "wall-top", label: INNER_WALL, x: 1.1, z: 1.65, width: 0.8, depth: 0.1, ...WALL, mountY: DOOR_HEAD, height: WALL.height - DOOR_HEAD },
+    // drawn open, between the basin and the WC; `facing` = the way it closes
+    { id: "inner-door", label: INNER_DOOR, x: 1.86, z: 0.85, width: 0.04, depth: 0.8, height: DOOR_HEAD, color: "#C8A678", facing: "west" },
+    ...fittings,
+    { ...SHOWER, label: "Shower", x: 0.25, z: 0.25, width: 0.8, depth: 0.8, facing: "south" },
+    { ...VANITY, x: 1.2, z: 0.25, width: 0.6, depth: 0.46, facing: "south" },
+    { ...MIRROR, x: 1.2, z: 0.25, width: 0.6, depth: 0.03, facing: "south" },
+    { ...TOILET, x: 2.15, z: 0.25, width: 0.4, depth: 0.6, facing: "south" },
+  ],
+});
+
+const WARDROBE = { label: "Wardrobe", z: 1.75, width: 0.6, depth: 1.0, height: 2.2, color: "#A0926B" };
+
+export const FRONT_HALL_PRESETS: LayoutPreset[] = [
+  frontHall("front-hall-wardrobes",
+    { ro: "Baie în spatele holului · două dulapuri", en: "Bathroom behind a Hall · Two Wardrobes", nl: "Badkamer achter een hal · twee kasten" },
+    { ro: "câte un dulap închis la fiecare capăt", en: "a closed wardrobe at each end", nl: "aan elk eind een gesloten kast" },
+    [
+      { ...WARDROBE, id: "wardrobe-w", x: 0.25, facing: "east" },
+      { ...WARDROBE, id: "wardrobe-e", x: 2.15, facing: "west" },
+    ]),
+  frontHall("front-hall-hooks",
+    { ro: "Baie în spatele holului · dulap și cuiere", en: "Bathroom behind a Hall · Wardrobe and Hooks", nl: "Badkamer achter een hal · kast en kapstok" },
+    { ro: "un dulap închis la un capăt, cuiere și bancă la celălalt", en: "a closed wardrobe at one end, hooks and a shoe bench at the other", nl: "aan het ene eind een gesloten kast, aan het andere een kapstok en schoenenbank" },
+    [
+      { ...WARDROBE, id: "wardrobe", x: 0.25, facing: "east" },
+      { id: "coat-rack", label: "Coat Rack", x: 2.67, z: 1.75, width: 0.08, depth: 1.0, height: 0.25, color: "#8B7355", mountY: 1.6, facing: "west" },
+      { id: "shoe-bench", label: "Shoe Bench", x: 2.35, z: 1.75, width: 0.4, depth: 1.0, height: 0.45, color: "#D4A76A", facing: "west" },
+    ]),
+  frontHall("front-hall-drawers",
+    { ro: "Baie în spatele holului · rafturi și sertare", en: "Bathroom behind a Hall · Shelves and Drawers", nl: "Badkamer achter een hal · planken en laden" },
+    { ro: "rafturi deschise la un capăt, comodă cu sertare și cuier deasupra la celălalt", en: "open shelves at one end, a chest of drawers with hooks above it at the other", nl: "aan het ene eind open planken, aan het andere een ladekast met haken erboven" },
+    [
+      { id: "shelves", label: "Wood Shelving", x: 0.25, z: 1.8, width: 0.5, depth: 0.89, height: 1.79, color: "#C8A678", facing: "east" },
+      { id: "coat-rack", label: "Coat Rack", x: 2.67, z: 1.85, width: 0.08, depth: 0.8, height: 0.25, color: "#8B7355", mountY: 1.75, facing: "west" },
+      { id: "sideboard", label: "Sideboard", x: 2.338, z: 1.85, width: 0.412, depth: 0.8, height: 0.8, color: "#A0926B", facing: "west" },
+    ]),
+];
+
+const FRONT = new Set(FRONT_HALL_PRESETS.map((p) => p.id));
+const OWN_HALL = new Set([...HALF_BATH_PRESETS.map((p) => p.id), ...FRONT]);
 
 /** A bathroom behind its own small hall: its entrance may be in the kitchen. */
 export const hasOwnHall = (m: { moduleType: string | null; layoutPreset?: string }) =>
   m.moduleType === "bathroom" && !!m.layoutPreset && OWN_HALL.has(m.layoutPreset);
+
+/** Is its hall across the front, with the bathroom behind it? */
+export const isFrontHall = (layoutPreset: string | undefined) => !!layoutPreset && FRONT.has(layoutPreset);
 
 /** Floor under the inner wall (the doorway stays floor), m². */
 export const INNER_WALL_AREA = 0.17;
@@ -121,8 +213,15 @@ export function endAtInnerWall(f: FurnitureItem, items: FurnitureItem[], end: "r
     && x > w.x - 0.05 && x < w.x + w.width + 0.05 && z > w.z - 0.05 && z < w.z + w.depth + 0.05);
 }
 
-/** A mirrored room needs the shower with its screen on the other hand: the 80 × 80 model (furnitureVariants.ts), 10 cm less deep. */
+/** Does the shower stand with its right hand end (where the "Shower" models have their screen) in a corner of the module? */
+function rightEndInCorner(f: FurnitureItem): boolean {
+  const near = (v: number) => v < 0.26 || v > 2.74;
+  return { south: near(f.x + f.width), north: near(f.x), east: near(f.z), west: near(f.z + f.depth) }[f.facing ?? "south"];
+}
+
+/** A mirrored room needs the shower with its screen on the other hand (furnitureVariants.ts): from 80 × 90 to the 80 × 80 model, 10 cm less deep; the 80 × 80 has both. */
 function otherHand(f: FurnitureItem): FurnitureItem {
+  if (f.label === "Shower") return { ...f, label: "Rain Shower" };
   const less = { south: { depth: f.depth - 0.1 }, north: { z: f.z + 0.1, depth: f.depth - 0.1 }, east: { width: f.width - 0.1 }, west: { x: f.x + 0.1, width: f.width - 0.1 } }[f.facing ?? "south"];
   return { ...f, label: "Shower", ...Object.fromEntries(Object.entries(less).map(([k, v]) => [k, Math.round(v * 1000) / 1000])) };
 }
@@ -135,7 +234,7 @@ function otherHand(f: FurnitureItem): FurnitureItem {
 export function fitInnerWalls(items: FurnitureItem[], ceilingM: number): FurnitureItem[] {
   if (!items.some((f) => isInnerWall(f.label))) return items;
   return items
-    .map((f) => (f.label === "Rain Shower" && endAtInnerWall(f, items, "left") ? otherHand(f) : f))
+    .map((f) => ((f.label === "Rain Shower" && endAtInnerWall(f, items, "left")) || (f.label === "Shower" && rightEndInCorner(f)) ? otherHand(f) : f))
     .filter((f) => !isInnerWall(f.label) || (f.mountY ?? 0) < ceilingM)
     .map((f) => (isInnerWall(f.label) || isInnerDoor(f.label)
       ? { ...f, height: Math.round(Math.min(f.height, ceilingM - (f.mountY ?? 0)) * 100) / 100 } : f));

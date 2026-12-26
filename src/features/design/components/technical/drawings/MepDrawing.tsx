@@ -1,24 +1,12 @@
 import type { ReactElement } from "react";
 import { hasOwnHall, isInnerWall } from "../../../halfBathLayouts";
-import { getModuleLayout, normalizeRotation, type LayoutModule } from "../../../layoutRotation";
+import { ownHallElements, type MepElement } from "./mepOwnHall";
+import { getModuleLayout, type LayoutModule } from "../../../layoutRotation";
 import { WALL_THICKNESS, EXT, INT } from "../drawingConstants";
 
 /* ═══════════════════════════════════════════════════════════════════ */
 /*  MEP config per module type                                         */
 /* ═══════════════════════════════════════════════════════════════════ */
-
-type MepType =
-  | "outlet" | "light" | "switch"
-  | "plumbing-cold" | "plumbing-hot" | "drain"
-  | "hvac-supply" | "hvac-return" | "thermostat"
-  | "fixture-wc" | "fixture-sink" | "fixture-bath" | "fixture-shower";
-
-interface MepElement {
-  type: MepType;
-  x: number; y: number;
-  x2?: number; y2?: number;
-  label?: string;
-}
 
 const MEP_CONFIGS: Record<string, MepElement[]> = {
   kitchen: [
@@ -127,46 +115,8 @@ const MEP_CONFIGS: Record<string, MepElement[]> = {
 
 const DEFAULT_CONFIG = MEP_CONFIGS.living;
 
-/** Bathroom with its own hall (halfBathLayouts.ts), as that layout is drawn: hall west, entrance south; pipes along the bathroom's outer wall, drain to the wet (south) wall. */
-const HALF_BATH_CONFIG: MepElement[] = [
-  { type: "outlet", x: 0.36, y: 0.9 },
-  { type: "outlet", x: 0.96, y: 0.66 },
-  { type: "light", x: 0.2, y: 0.62 },
-  { type: "light", x: 0.66, y: 0.42 },
-  { type: "switch", x: 0.36, y: 0.75 },
-  { type: "switch", x: 0.36, y: 0.64 },
-  { type: "fixture-wc", x: 0.88, y: 0.18 },
-  { type: "fixture-sink", x: 0.9, y: 0.5 },
-  { type: "fixture-shower", x: 0.72, y: 0.83 },
-  { type: "plumbing-cold", x: 0.985, y: 0.1, x2: 0.985, y2: 1 },
-  { type: "plumbing-cold", x: 0.985, y: 0.1, x2: 0.88, y2: 0.1 },
-  { type: "plumbing-cold", x: 0.985, y: 0.47, x2: 0.9, y2: 0.47 },
-  { type: "plumbing-cold", x: 0.985, y: 0.8, x2: 0.78, y2: 0.8 },
-  { type: "plumbing-hot", x: 0.965, y: 0.53, x2: 0.965, y2: 1 },
-  { type: "plumbing-hot", x: 0.965, y: 0.53, x2: 0.9, y2: 0.53 },
-  { type: "plumbing-hot", x: 0.965, y: 0.86, x2: 0.78, y2: 0.86 },
-  { type: "drain", x: 0.82, y: 0.18, x2: 0.82, y2: 1 },
-  { type: "drain", x: 0.9, y: 0.5, x2: 0.82, y2: 0.5 },
-  { type: "drain", x: 0.72, y: 0.9, x2: 0.82, y2: 0.9 },
-  { type: "hvac-return", x: 0.7, y: 0.03 },
-];
-
-/** A point of the room, 0–1 on both axes, mirrored west–east and then turned clockwise like the layout. */
-function placed(x: number, y: number, m: LayoutModule): [number, number] {
-  let p: [number, number] = [m.layoutMirrored ? 1 - x : x, y];
-  for (let r = normalizeRotation(m.layoutRotation); r > 0; r -= 90) p = [1 - p[1], p[0]];
-  return p;
-}
-
-function mepElements(moduleType: string, layout?: LayoutModule): MepElement[] {
-  if (!layout || !hasOwnHall(layout)) return MEP_CONFIGS[moduleType] || DEFAULT_CONFIG;
-  return HALF_BATH_CONFIG.map((e) => {
-    const [x, y] = placed(e.x, e.y, layout);
-    if (e.x2 == null || e.y2 == null) return { ...e, x, y };
-    const [x2, y2] = placed(e.x2, e.y2, layout);
-    return { ...e, x, y, x2, y2 };
-  });
-}
+const mepElements = (moduleType: string, layout?: LayoutModule): MepElement[] =>
+  (layout && hasOwnHall(layout) ? ownHallElements(layout) : MEP_CONFIGS[moduleType] || DEFAULT_CONFIG);
 
 /* ── Colour palette for MEP overlay ── */
 const COL = {

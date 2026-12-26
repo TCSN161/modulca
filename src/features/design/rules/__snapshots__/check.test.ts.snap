@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`77 presets (4 offices + 4 bathrooms with hall 26 Dec + 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
+exports[`80 presets (4 offices + 7 bathrooms with hall 26 Dec + 26 rooms incl. rest-120 5.10b + passage A2 + 12 annex 5.12/5.27 + 8 small-space 5.16 + 5 module renders + 5 E1 5.19 + 2 open day 8.05) against the rules > violation list (snapshot = open questions for Costin) 1`] = `
 {
   "artist-studio/drawing": [],
   "artist-studio/easel": [],
@@ -9,6 +9,9 @@ exports[`77 presets (4 offices + 4 bathrooms with hall 26 Dec + 26 rooms incl. r
     "GEN-07 block [mirror] top 185 cm within 40 cm of the window on side 0",
     "GEN-13 block [mirror] backed onto a window on side 0, not a solid wall",
   ],
+  "bathroom/front-hall-drawers": [],
+  "bathroom/front-hall-hooks": [],
+  "bathroom/front-hall-wardrobes": [],
   "bathroom/half-hall": [
     "GEN-03 block [wall-s] in the swing zone of the door on side 2",
     "GEN-03 block [shower] in the swing zone of the door on side 2",
