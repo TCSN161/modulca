@@ -58,6 +58,7 @@ export default function TechnicalPage() {
   const levelTier = wallTierOf(useDesignStore((s) => s.finishLevel));
   const [activeDrawing, setActiveDrawing] = useState("combined-plan");
   const [zoom, setZoom] = useState(100);
+  const [grey, setGrey] = useState(false); // for a black and white print; colour is the normal look
   const [kbOpen, setKbOpen] = useState(false);
   // 17 Dec: the landing page links here with ?permit=1 to open the tracker at once
   const permitFromUrl = useSyncExternalStore(noSubscribe, permitInUrl, () => false);
@@ -91,20 +92,20 @@ export default function TechnicalPage() {
     const svg = getSvg();
     if (!svg) return;
     const label = currentMod?.label ?? "drawing";
-    await downloadPdf(svg, `MCA-${label}-${activeDrawing}.pdf`);
-  }, [getSvg, currentMod?.label, activeDrawing]);
+    await downloadPdf(svg, `MCA-${label}-${activeDrawing}.pdf`, grey);
+  }, [getSvg, currentMod?.label, activeDrawing, grey]);
 
   const handleDownloadSvg = useCallback(() => {
     const svg = getSvg();
     if (!svg) return;
     const label = currentMod?.label ?? "drawing";
-    downloadSvg(svg, `MCA-${label}-${activeDrawing}.svg`);
-  }, [getSvg, currentMod?.label, activeDrawing]);
+    downloadSvg(svg, `MCA-${label}-${activeDrawing}.svg`, grey);
+  }, [getSvg, currentMod?.label, activeDrawing, grey]);
 
   const handlePrint = useCallback(() => {
     const svg = getSvg();
-    if (svg) printDrawing(svg);
-  }, [getSvg]);
+    if (svg) printDrawing(svg, grey);
+  }, [getSvg, grey]);
 
   const floorMat = currentMod
     ? FLOOR_MATERIALS.find((f) => f.id === currentMod.floorFinish)
@@ -408,6 +409,7 @@ export default function TechnicalPage() {
                 transform: `scale(${zoom / 100})`,
                 transformOrigin: "center center",
                 transition: "transform 0.2s ease",
+                filter: grey ? "grayscale(1)" : undefined,
               }}
             >
               {currentMod && (
@@ -448,6 +450,16 @@ export default function TechnicalPage() {
               className="rounded px-2 py-1 text-xs font-medium text-gray-500 hover:bg-gray-100"
             >
               {tx("Fit")}
+            </button>
+            <div className="w-px h-4 bg-gray-300 mx-1" />
+            <button
+              type="button"
+              aria-pressed={grey}
+              data-testid="technical-grey"
+              onClick={() => setGrey((g) => !g)}
+              className={`whitespace-nowrap rounded px-2 py-1 text-xs font-medium ${grey ? "bg-gray-700 text-white" : "text-gray-500 hover:bg-gray-100"}`}
+            >
+              {tx("Black and white")}
             </button>
           </div>
         </main>

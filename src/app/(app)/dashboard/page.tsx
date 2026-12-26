@@ -12,6 +12,7 @@ import { getStyleDirection } from "@/features/design/styles";
 import { useUiText } from "@/i18n/useUiText";
 import { openCustomerPortal, portalFallbackMessage } from "@/shared/lib/stripe";
 import { BUILDING_PRESETS } from "@/shared/types";
+import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import { useTranslations } from "next-intl";
 import { usePlanProjects } from "@/features/plan-limits/usePlanProjects";
 import { LockedProjectCard } from "@/features/plan-limits/components/LockedProjectCard";
@@ -25,9 +26,9 @@ import { useMoney } from "@/i18n/useMoney";
  * Names come from the `buildingPresets` messages. An id missing from BUILDING_PRESETS is not shown.
  */
 const TEMPLATES = [
-  { presetId: "house-family", gradient: "from-emerald-800 to-emerald-600" },
-  { presetId: "studio-loft", gradient: "from-slate-700 to-slate-500" },
-  { presetId: "house-lshape", gradient: "from-amber-800 to-amber-600" },
+  { presetId: "house-family" },
+  { presetId: "studio-loft" },
+  { presetId: "house-lshape" },
 ];
 
 export default function DashboardPage() {
@@ -321,14 +322,17 @@ export default function DashboardPage() {
                     href={href}
                     className="flex-shrink-0 w-64 rounded-[16px] overflow-hidden shadow-card hover:shadow-subtle transition-all group"
                   >
-                    <div className={`h-36 bg-gradient-to-br ${t.gradient} relative p-4 flex flex-col justify-end`}>
-                      <div className="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="relative">
+                      <PresetPlanImage id={t.presetId} />
+                      <div className="absolute top-3 right-3 h-8 w-8 rounded-full bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                         <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>
                       </div>
-                      <h3 className="text-sm font-bold text-white">{name}</h3>
-                      <p className="text-xs text-white/70">{tPreset(`${t.presetId}.description`)}</p>
+                      <div className="bg-white px-4 py-3">
+                        <h3 className="text-sm font-bold text-brand-charcoal">{name}</h3>
+                        <p className="text-xs text-brand-gray">{tPreset(`${t.presetId}.description`)}</p>
+                      </div>
                     </div>
                   </Link>
                 );

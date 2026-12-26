@@ -6,6 +6,7 @@ import { useModuleText } from "@/i18n/useModuleText";
 import { useLandStore } from "../store";
 import type { GridCell } from "../store";
 import { MODULE_TYPES, BUILDING_PRESETS, MODULE_INTERIOR_AREA } from "@/shared/types";
+import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import type { BuildingPreset } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
@@ -200,6 +201,7 @@ export default function ModulePalette() {
                 onClick={() => handlePlacePreset(preset)}
                 className="w-full rounded-lg border-2 border-gray-200 bg-white p-3 text-left hover:border-brand-amber-400 hover:bg-brand-amber-50 transition-all"
               >
+                <PresetPlanImage id={preset.id} className="mb-2 rounded" />
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-sm font-semibold text-brand-teal-800">{tPreset(`${preset.id}.label`)}</div>

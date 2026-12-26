@@ -1027,6 +1027,10 @@
       "label": "L-Shape Villa",
       "description": "3BR, 1BA — Open plan L-layout with terrace"
     },
+    "house-square": {
+      "label": "Square House",
+      "description": "3BR, 1BA — Large open living room and terrace"
+    },
     "studio-mini": {
       "label": "Mini Studio",
       "description": "1BR all-in-one — Tiny living"

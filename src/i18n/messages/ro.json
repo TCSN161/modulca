@@ -1027,6 +1027,10 @@
       "label": "Vilă în L",
       "description": "3 dormitoare, baie — plan deschis în L, cu terasă"
     },
+    "house-square": {
+      "label": "Casă pătrată",
+      "description": "3 dormitoare, baie — living mare, deschis, cu terasă"
+    },
     "studio-mini": {
       "label": "Mini garsonieră",
       "description": "Totul într-unul — locuire mică"
@@ -2633,6 +2637,16 @@
     "house3d": "Casa în 3D"
   },
   "ui": {
+    "living-room": "Living",
+    "hallway": "Hol",
+    "terrace": "Terasă",
+    "gazebo": "Foișor",
+    "summer-kitchen": "Bucătărie de vară",
+    "sauna": "Saună",
+    "workshop": "Atelier",
+    "garden-office": "Birou de grădină",
+    "artist-studio": "Atelier de artist",
+    "garden-lounge": "Lounge de grădină",
     "with-garden": "Cu grădina",
     "save-image": "Salvează imaginea",
     "download": "Descarcă",
@@ -2908,6 +2922,7 @@
     "ai-architect-consultant": "Consultant AI",
     "neufert-based-planning-advice": "Sfaturi de amenajare după Neufert",
     "fit": "Încadrează",
+    "black-and-white": "Alb-negru",
     "mep-summary": "Rezumat instalații",
     "outlets-1-switch-panel": "prize, 1 tablou electric",
     "lighting-led-recessed": "Iluminat: LED încastrat,",

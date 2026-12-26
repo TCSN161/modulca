@@ -100,6 +100,19 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
                           [3, 1, "terrace"],
     ],
   },
+  {
+    // the L filled up to a square: the free corner goes to the living room (Costin, 26 Dec 2026)
+    id: "house-square",
+    label: "Square House",
+    description: "3BR, 1BA — Large open living room and terrace",
+    category: "house",
+    cells: [
+      [0, 0, "bedroom"],  [0, 1, "hallway"], [0, 2, "bedroom"],
+      [1, 0, "bathroom"], [1, 1, "hallway"], [1, 2, "bedroom"],
+      [2, 0, "kitchen"],  [2, 1, "living"],  [2, 2, "living"],
+                          [3, 1, "terrace"],
+    ],
+  },
   // ─── Studios ───────────────────────────────────────────
   {
     id: "studio-mini",
