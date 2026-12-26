@@ -7,6 +7,7 @@ import { getModuleLayout } from "@/features/design/layoutRotation";
 import { doorPlan, INWARD, resolveDoor } from "@/features/design/door";
 import { portalPlan } from "@/features/design/components/viewer/frameModel";
 import { buildHouse } from "@/features/design/components/viewer/houseModel";
+import { isInnerWall, roomParts } from "@/features/design/halfBathLayouts";
 import { withHouseDoors } from "@/features/design/houseDoors";
 import { cellKey, isOutdoor } from "@/features/design/houseWalls";
 import { deriveWalls, MODULE_OUTER_M, moduleOrigin, ROOM_INTERIOR_M, WALL_M } from "@/features/design/sharedWalls";
@@ -97,6 +98,10 @@ export function floorPlanDrawing(rawModules: ModuleConfig[], t: PlanText): Drawi
     const { furniture, overrides } = getModuleLayout(m);
     for (const f of furniture) {
       const o = overrides[f.id];
+      if (isInnerWall(f.label)) {
+        if (!f.mountY) shapes.push(rect(x + f.x * 100, y + f.z * 100, f.width * 100, f.depth * 100, { fill: WALL }));
+        continue;
+      }
       shapes.push(rect(x + (o?.x ?? f.x) * 100, y + (o?.z ?? f.z) * 100, f.width * 100, f.depth * 100,
         { fill: "#FFFFFF", stroke: SOFT, width: 1.8 }));
     }
@@ -121,9 +126,11 @@ export function floorPlanDrawing(rawModules: ModuleConfig[], t: PlanText): Drawi
     }
   }
   for (const { m, x, y, outdoor } of placed) {
-    const name = t.room(m), inside = t.size(outdoor ? MODULE_OUTER_M : ROOM_INTERIOR_M);
-    const size = Math.min(26, 215 / Math.max(1, name.length * 0.56));
-    const cx = x + M / 2, cy = y + M / 2;
+    // a bathroom with its own hall: the name stands in the bathroom, not on the inner wall
+    const bath = roomParts(getModuleLayout(m).furniture)?.find((p) => p.type === "bathroom");
+    const name = t.room(m), inside = bath ? `${t.metres(bath.width)} × ${t.metres(bath.depth)}` : t.size(outdoor ? MODULE_OUTER_M : ROOM_INTERIOR_M);
+    const size = Math.min(26, (bath ? Math.min(215, bath.width * 100 - 20) : 215) / Math.max(1, name.length * 0.56));
+    const cx = x + (bath ? (bath.x + bath.width / 2) * 100 : M / 2), cy = y + (bath ? (bath.z + bath.depth / 2) * 100 : M / 2);
     const bw = Math.max(textWidth(name, size), textWidth(inside, 19)) + 14;
     shapes.push(
       rect(cx - bw / 2, cy - size - 4, bw, size + 32, { fill: "#FFFFFF", opacity: 0.88 }),

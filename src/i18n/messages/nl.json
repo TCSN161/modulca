@@ -1019,6 +1019,10 @@
       "label": "Compact huis",
       "description": "Woonkamer, keuken, slaapkamer, badkamer — ideaal starterhuis"
     },
+    "house-compact-hall": {
+      "label": "Compact huis, badkamer met hal",
+      "description": "Woonkamer, keuken, slaapkamer, badkamer — kleine hal met kast vóór de badkamer, leidingen gedeeld met de keuken"
+    },
     "house-family": {
       "label": "Gezinswoning",
       "description": "3 slaapkamers, 2 badkamers + gang — comfortabel gezinsleven"
@@ -1038,6 +1042,10 @@
     "studio-artist": {
       "label": "Atelierstudio",
       "description": "Open indeling met kantoor — thuiswerken"
+    },
+    "studio-artist-hall": {
+      "label": "Atelierstudio, badkamer met hal",
+      "description": "Open indeling met kantoor — kleine hal met kast vóór de badkamer, leidingen gedeeld met de keuken"
     },
     "studio-loft": {
       "label": "Loftstudio",

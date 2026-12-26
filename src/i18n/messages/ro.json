@@ -1019,6 +1019,10 @@
       "label": "Casă compactă",
       "description": "Living, bucătărie, dormitor, baie — casă de început"
     },
+    "house-compact-hall": {
+      "label": "Casă compactă, baie cu hol",
+      "description": "Living, bucătărie, dormitor, baie — hol mic cu dulap înainte de baie, țevi comune cu bucătăria"
+    },
     "house-family": {
       "label": "Casă de familie",
       "description": "3 dormitoare, 2 băi + hol — confort pentru familie"
@@ -1038,6 +1042,10 @@
     "studio-artist": {
       "label": "Atelier de artist",
       "description": "Plan deschis cu birou — lucru de acasă"
+    },
+    "studio-artist-hall": {
+      "label": "Atelier de artist, baie cu hol",
+      "description": "Plan deschis cu birou — hol mic cu dulap înainte de baie, țevi comune cu bucătăria"
     },
     "studio-loft": {
       "label": "Garsonieră loft",

@@ -53,14 +53,17 @@ export const MODULE_TYPES: ModuleType[] = [
   { id: "garden-lounge",  label: "Garden Lounge",  color: "#7FA98C", icon: "🪑" },
 ];
 
+/** Row, column, module type and, only where the house needs it, the layout of that module. */
+export type PresetCell = [row: number, col: number, moduleType: string, layoutPreset?: string];
+
 /** Pre-built building layouts that place multiple modules at once */
 export interface BuildingPreset {
   id: string;
   label: string;
   description: string;
   category: "house" | "studio" | "cabin" | "office";
-  /** Grid cells to fill: [row, col, moduleType][] */
-  cells: [number, number, string][];
+  /** Grid cells to fill. */
+  cells: PresetCell[];
 }
 
 // 8.05: every template follows the placement principles
@@ -75,6 +78,17 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     cells: [
       [0, 0, "bathroom"], [0, 1, "bedroom"],
       [1, 0, "kitchen"],  [1, 1, "living"],
+    ],
+  },
+  {
+    // the bathroom is half a module, behind its own small hall, against the kitchen (Costin, 26 Dec 2026)
+    id: "house-compact-hall",
+    label: "Compact House, Bathroom with Hall",
+    description: "1BR, 1BA — Small hall with a wardrobe before the bathroom, kitchen and bathroom share the pipes",
+    category: "house",
+    cells: [
+      [0, 0, "bathroom", "half-hall"], [0, 1, "bedroom"],
+      [1, 0, "kitchen"],               [1, 1, "living"],
     ],
   },
   {
@@ -131,6 +145,16 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     cells: [
       [0, 0, "bathroom"], [0, 1, "office"],
       [1, 0, "living"],   [1, 1, "kitchen"],
+    ],
+  },
+  {
+    id: "studio-artist-hall",
+    label: "Artist Studio, Bathroom with Hall",
+    description: "Open plan with office — Small hall with a wardrobe before the bathroom, kitchen and bathroom share the pipes",
+    category: "studio",
+    cells: [
+      [0, 0, "office"], [0, 1, "bathroom", "half-hall"],
+      [1, 0, "living"], [1, 1, "kitchen"],
     ],
   },
   {

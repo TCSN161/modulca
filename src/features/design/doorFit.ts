@@ -7,7 +7,7 @@
 import { roomPenalty } from "./defaultLayout";
 import { houseDoors, withHouseDoors } from "./houseDoors";
 import { LAYOUT_ROTATIONS } from "./layoutRotation";
-import { getPresetsForType } from "./layouts";
+import { getAutoPresets } from "./layouts";
 import type { ModuleConfig } from "./store";
 
 const BLOCKED = 100;
@@ -39,7 +39,7 @@ function refit(modules: ModuleConfig[], at: number, free: (m: ModuleConfig) => b
   const original = modules[at];
   if (!free(original)) return modules;
   let best = { modules, cost: cost(modules, original) };
-  const ids = [original.layoutPreset, ...getPresetsForType(original.moduleType).map((p) => p.id).filter((id) => id !== original.layoutPreset)];
+  const ids = [original.layoutPreset, ...getAutoPresets(original.moduleType).map((p) => p.id).filter((id) => id !== original.layoutPreset)];
   for (const layoutPreset of ids) for (const layoutRotation of LAYOUT_ROTATIONS) {
     const trial = modules.map((m, i) => (i === at ? { ...m, layoutPreset, layoutRotation } : m));
     const c = cost(trial, original, best.cost);

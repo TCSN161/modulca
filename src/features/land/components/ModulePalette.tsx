@@ -7,7 +7,7 @@ import { useLandStore } from "../store";
 import type { GridCell } from "../store";
 import { MODULE_TYPES, BUILDING_PRESETS, MODULE_INTERIOR_AREA } from "@/shared/types";
 import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
-import type { BuildingPreset } from "@/shared/types";
+import type { BuildingPreset, PresetCell } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
 import { canAddModule, countedModules, fitsModuleLimit, moduleUsage } from "@/features/auth/moduleLimit";
@@ -59,7 +59,7 @@ export default function ModulePalette() {
     // Try offset to align with existing grid origin
     const minRow = gridCells.length > 0 ? Math.min(...gridCells.map((c) => c.row)) : 0;
     const minCol = gridCells.length > 0 ? Math.min(...gridCells.map((c) => c.col)) : 0;
-    const offsetCells: [number, number, string][] = preset.cells.map(([r, c, t]) => [r + minRow, c + minCol, t]);
+    const offsetCells: PresetCell[] = preset.cells.map(([r, c, t, layout]) => [r + minRow, c + minCol, t, layout]);
     const offsetFits = offsetCells.every(([r, c]) => available.has(`${r},${c}`));
 
     if (offsetFits) {
@@ -73,18 +73,11 @@ export default function ModulePalette() {
     const merged = new Map<string, GridCell>();
     // Keep existing grid cells
     for (const c of gridCells) {
-      merged.set(`${c.row},${c.col}`, { ...c, moduleType: null });
+      merged.set(`${c.row},${c.col}`, { ...c, moduleType: null, layoutPreset: undefined });
     }
-    // Add any missing cells the preset needs
-    for (const [r, c, t] of cellsToUse) {
-      const key = `${r},${c}`;
-      merged.set(key, { row: r, col: c, moduleType: t });
-    }
-    // For cells that already existed, apply module type from preset
-    for (const [r, c, t] of cellsToUse) {
-      const key = `${r},${c}`;
-      const existing = merged.get(key)!;
-      merged.set(key, { ...existing, moduleType: t });
+    // Add any missing cells the preset needs, and give the existing ones its module types
+    for (const [r, c, moduleType, layoutPreset] of cellsToUse) {
+      merged.set(`${r},${c}`, { row: r, col: c, moduleType, layoutPreset });
     }
     setGridCellsDirect(Array.from(merged.values()));
   };

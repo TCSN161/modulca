@@ -1,6 +1,7 @@
 /** The furniture of a module as plan symbols, turned the way each piece faces. */
 import type { Facing, FurnitureItem } from "../../layouts";
-import { drawFurniture } from "./furniture";
+import { endAtInnerWall, isInnerDoor, isInnerWall } from "../../halfBathLayouts";
+import { drawFurniture, innerDoor } from "./furniture";
 import { sitter } from "./nature";
 import { Pen, type PlanLook } from "./pen";
 
@@ -19,17 +20,21 @@ function frontOf(f: FurnitureItem, all: FurnitureItem[]): Facing {
   return Math.abs(seat.dx) / f.width > Math.abs(seat.dz) / f.depth ? (seat.dx > 0 ? "east" : "west") : seat.dz > 0 ? "south" : "north";
 }
 
+
 /** Items in metres from the module's outer corner, drawn in cm. */
 export default function PlanFurnitureSymbols({ items, look, people = 0, weight }: { items: FurnitureItem[]; look: PlanLook; people?: number; weight?: number }) {
   const low = (f: FurnitureItem) => /rug|runner|mat\b/i.test(f.label) ? 0 : (f.mountY ?? 0) >= CUT_M ? 3 : /chair|stool/i.test(f.label) ? 1 : 2;
+  // the wall over an inner door is above the cut and the doorway under it is what the plan shows
+  const shown = items.filter((f) => !(isInnerWall(f.label) && f.mountY));
   const seats = items.filter((f) => /office chair/i.test(f.label)).slice(0, people);
   return (
     <g filter={look === "color" ? "url(#plan-shadow)" : undefined}>
-      {[...items].sort((a, b) => low(a) - low(b)).map((f) => {
+      {shown.sort((a, b) => low(a) - low(b)).map((f) => {
         const x = f.x * 100, z = f.z * 100, w = f.width * 100, d = f.depth * 100;
         const front = frontOf(f, items), side = front === "east" || front === "west";
         const p = new Pen(look, weight);
-        drawFurniture(p, f.label, side ? d : w, side ? w : d, low(f) === 3);
+        if (isInnerDoor(f.label)) innerDoor(p, side ? d : w, side ? w : d, endAtInnerWall(f, items, "right"));
+        else drawFurniture(p, f.label, side ? d : w, side ? w : d, low(f) === 3);
         const at = { south: `translate(${x} ${z})`, north: `translate(${x + w} ${z + d}) rotate(180)`, east: `translate(${x} ${z + d}) rotate(-90)`, west: `translate(${x + w} ${z}) rotate(90)` }[front];
         return <g key={f.id} data-symbol={f.label} transform={at}>{p.out}</g>;
       })}

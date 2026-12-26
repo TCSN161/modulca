@@ -10,7 +10,8 @@
  *   one room is entered from the other. Never open by default.
  * - Interior doors lead toward circulation: hallway > living > kitchen >
  *   office > bedroom > storage. A bathroom opens to hallway > living >
- *   bedroom > office (never the kitchen). A door is kept only if the furniture
+ *   bedroom > office (never the kitchen, unless it has its own small hall:
+ *   halfBathLayouts.ts). A door is kept only if the furniture
  *   of both rooms still fits (layout checker, any preset / quarter turn);
  *   the hallway always takes it. A room without an interior door (an
  *   entrance) gets an exterior door, on the access side first (south unless
@@ -24,13 +25,15 @@
  *   living room (else the kitchen) gets a door onto the terrace (8.05).
  */
 import { ANNEX_DEFAULT_WALLS } from "./annex/annexTypes";
+import { hasOwnHall, HALF_BATH_PRESETS } from "./halfBathLayouts";
 import { getWallPresets } from "./layouts";
 import { ROOM_RULES } from "./rules/rules";
-import { bestLayout, layoutPenalty } from "./rules/suggestRotation";
+import { bestLayout, bestRotation, layoutPenalty } from "./rules/suggestRotation";
 import { LAYOUT_ROTATIONS } from "./layoutRotation";
 import type { WallConfigs, WallSide, WallType } from "./store";
 
-export interface HouseCell { row: number; col: number; moduleType: string }
+/** `layoutPreset` only matters for a bathroom with its own hall. */
+export interface HouseCell { row: number; col: number; moduleType: string; layoutPreset?: string }
 
 export const SIDES: WallSide[] = ["north", "south", "east", "west"];
 export const OFFSET: Record<WallSide, [number, number]> = { north: [-1, 0], south: [1, 0], west: [0, -1], east: [0, 1] };
@@ -47,6 +50,8 @@ const RANK: Record<string, number> = { hallway: 0, living: 1, kitchen: 2, office
 const rank = (type: string) => (type === "bathroom" ? 9 : RANK[type] ?? 6);
 /** Where a bathroom door may lead, best first. */
 const BATH_TARGETS = ["hallway", "living", "bedroom", "office"];
+/** With its own hall it is everybody's bathroom and may stand against the kitchen; through a bedroom or an office only when nothing else is there. */
+const HALL_BATH_TARGETS = ["hallway", "living", "kitchen"];
 /** 8.05: a storage room opens to the hallway, else the kitchen (pantry), before the living room's last free wall. */
 const STORAGE_TARGETS = ["hallway", "kitchen", "living"];
 /** Rooms entered from inside whenever an interior route exists (Costin, 8 Dec). */
@@ -92,7 +97,8 @@ function memo(kind: string, type: string, walls: WallConfigs, run: () => number)
 }
 
 /** Best layout penalty of a module type with these walls (0 = some preset fits clean). */
-function fitPenalty(type: string, walls: WallConfigs): number {
+function fitPenalty(type: string, walls: WallConfigs, hall = false): number {
+  if (hall) return memo("hall", type, walls, () => bestRotation({ moduleType: type, layoutPreset: HALF_BATH_PRESETS[0].id, wallConfigs: walls }, HALF_BATH_PRESETS[0].id).penalty);
   const presets = getWallPresets(type);
   if (!presets[0]) return 0;
   return memo("fit", type, walls, () => bestLayout({ moduleType: type, layoutPreset: presets[0].id, wallConfigs: walls }, presets, ROOM_RULES).penalty);
@@ -108,6 +114,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
   const byKey = new Map(cells.map((c) => [cellKey(c.row, c.col), c]));
   const keys = [...byKey.keys()].sort();
   const typeOf = (k: string) => byKey.get(k)!.moduleType;
+  const hallAt = (k: string) => hasOwnHall(byKey.get(k)!);
   const nbKey = (k: string, s: WallSide) => {
     const c = byKey.get(k)!;
     const nk = neighbourKey(c.row, c.col, s);
@@ -150,11 +157,11 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
 
   /** Findings left in the two modules of an interior door (hallway: none counted). */
   const doorPenalty = (d: Door) =>
-    [d.k, d.nk].reduce((sum, k) => sum + (typeOf(k) === "hallway" ? 0 : fitPenalty(typeOf(k), withWindows(k))), 0);
+    [d.k, d.nk].reduce((sum, k) => sum + (typeOf(k) === "hallway" ? 0 : fitPenalty(typeOf(k), withWindows(k), hallAt(k))), 0);
   /** The module's walls with its default windows applied. */
   const withWindows = (k: string): WallConfigs => {
     const cfg = { ...out.get(k)! };
-    applyWindows(typeOf(k), cfg, exterior.get(k)!);
+    applyWindows(typeOf(k), cfg, exterior.get(k)!, hallAt(k));
     return cfg;
   };
 
@@ -179,7 +186,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
       if (rooms.get(g)!.every((k) => typeOf(k) === "garden-office")) for (const { k, s } of doors.slice(1)) out.get(k)![s] = "window";
       continue;
     }
-    const candidates: { score: number; door: Door }[] = [];
+    let candidates: { score: number; door: Door }[] = [];
     for (const k of rooms.get(g)!) {
       for (const s of SIDES) {
         const nk = nbKey(k, s);
@@ -189,6 +196,10 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
         let score: number;
         if (isBath(g)) {
           score = BATH_TARGETS.indexOf(typeOf(nk));
+          if (hallAt(k)) {
+            const day = HALL_BATH_TARGETS.indexOf(typeOf(nk));
+            score = day >= 0 ? day : score < 0 ? score : score + HALL_BATH_TARGETS.length;
+          }
           if (score < 0 || !connected.has(ng)) continue;
         } else {
           if (roomRank(ng) >= roomRank(g)) continue;
@@ -199,6 +210,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
       }
     }
     candidates.sort((x, y) => x.score - y.score);
+    if (rooms.get(g)!.some(hallAt) && candidates[0]?.score < HALL_BATH_TARGETS.length) candidates = candidates.filter((c) => c.score < HALL_BATH_TARGETS.length);
     // Costin 8 Dec: a bedroom / bathroom gets no exterior door when an interior
     // route exists. Among the targets: the first (best ranked) whose furniture
     // still fits clean, else (bedroom / bathroom only) the one that leaves the
@@ -296,7 +308,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
   // 7. Windows
   for (const k of keys) {
     if (isOutdoor(typeOf(k)) || isAnnexType(typeOf(k))) continue;
-    applyWindows(typeOf(k), out.get(k)!, exterior.get(k)!);
+    applyWindows(typeOf(k), out.get(k)!, exterior.get(k)!, hallAt(k));
   }
   return out;
 }
@@ -333,10 +345,13 @@ function firstPresetPenalty(type: string, walls: WallConfigs): number {
 }
 
 /** Windows on the module's free exterior walls (mutates cfg). */
-function applyWindows(type: string, cfg: WallConfigs, ext: WallSide[]): void {
+function applyWindows(type: string, cfg: WallConfigs, ext: WallSide[], hall = false): void {
   const free = ext.filter((s) => cfg[s] === "solid");
   if (type === "bathroom") {
-    const s = BATH_WINDOW.find((d) => free.includes(d));
+    // split in two: the long outer wall, square to the entrance (the inner wall meets the middle of the others);
+    // no such wall = no window, mechanical ventilation
+    const door = hall ? SIDES.find((d) => cfg[d] === "door") : undefined;
+    const s = BATH_WINDOW.find((d) => free.includes(d) && d !== door && (!door || OPPOSITE[door] !== d));
     if (s) cfg[s] = "window-high";
     return;
   }

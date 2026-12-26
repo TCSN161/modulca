@@ -210,6 +210,12 @@ def furniture(m, it):
             p.box(.03, d * .13, .9, w - .03, d * .88, .908, BLACK, .004)
             for a, b, r in ((.28, .32, .075), (.72, .32, .095), (.28, .7, .095), (.72, .7, .075)):
                 p.cyl(w * a, d * b, .908, .9095, r, mat("ring", "#4A4D50", .3))
+    elif l == "partition wall":  # inner wall of a split module, cut like the others; nothing over the doorway
+        if not it["baseY"]:
+            p.box(0, 0, 0, w, d, WALL_H, PLASTER)
+            p.box(0, 0, WALL_H, w, d, WALL_H + .011, TOP)
+    elif l == "inner door":
+        p.box(0, 0, .01, w, d, 2.05, WHITE, .004)
     elif it["glb"]:
         return glb(it["glb"], m, it)
     elif "wardrobe" in l:
@@ -286,7 +292,7 @@ def decor(m):
             box(m["x"] + .45, m["z"] + 1.0, .001, m["x"] + 2.55, m["z"] + 2.3, .012, RUG, .004)
     if m["type"] == "bathroom":
         s = next((i for i in m["items"] if "shower" in i["label"].lower()), None)
-        if s:
+        if s and not m.get("parts"):  # a split module has no floor to spare beside its shower
             x0 = m["x"] + (s["x"] - .52 if s["x"] > 1.2 else s["x"] + s["w"] + .06)
             y0 = m["z"] + s["z"] + s["d"] / 2
             box(x0, y0 - .35, .001, x0 + .46, y0 + .35, .018, LINEN, .008)
@@ -296,7 +302,10 @@ def decor(m):
 box(-.02, -.02, -.12, 0, 0, -.11, PLASTER)
 front, TOPS = None, []
 for m in mods:
-    box(m["x"] + .12, m["z"] + .12, -.1, m["x"] + 2.88, m["z"] + 2.88, 0, TILE if m["type"] == "bathroom" else DECK if m["type"] == "terrace" else OAK)
+    box(m["x"] + .12, m["z"] + .12, -.1, m["x"] + 2.88, m["z"] + 2.88, 0, TILE if m["type"] == "bathroom" and not m.get("parts") else DECK if m["type"] == "terrace" else OAK)
+    for q in m.get("parts") or []:
+        if q["type"] == "bathroom":
+            box(m["x"] + q["x"], m["z"] + q["z"], -.05, m["x"] + q["x"] + q["width"], m["z"] + q["z"] + q["depth"], .003, TILE)
     for wl in m["walls"]:
         side, o = wl["side"], wl["opening"]
         spans = [(0, 3, 0, WALL_H)]

@@ -14,6 +14,7 @@
  */
 
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
+import { HALF_BATH_PRESETS } from "./halfBathLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
@@ -73,6 +74,8 @@ export interface LayoutPreset {
   about?: PresetText;
   /** 2.23: half of a room of 2 modules: never chosen on its own for a one-module room. */
   companion?: boolean;
+  /** Offered in the picker, never chosen by the app itself (existing houses keep their furniture). */
+  byChoice?: boolean;
   /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
   note?: PresetText;
 }
@@ -523,6 +526,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(OPEN_DAY_LAYOUTS[r.moduleType] ?? []),
     ...(r.moduleType === "living" ? ROOM_PRESETS.living : []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
+    ...(r.moduleType === "bathroom" ? HALF_BATH_PRESETS : []),
     ...(r.moduleType === "office" ? OFFICE_PRESETS : []),
   ],
 }));
@@ -535,13 +539,18 @@ export function getPresetsForType(moduleType: string): LayoutPreset[] {
   return OFFERED.get(moduleType) ?? [];
 }
 
+/** The presets the app may pick by itself: the offered ones without those that only a person chooses. */
+export function getAutoPresets(moduleType: string): LayoutPreset[] {
+  return getPresetsForType(moduleType).filter((p) => !p.byChoice);
+}
+
 /**
  * The presets the walls of a house are chosen with (houseWalls.ts): the ones
  * from before 2.23 (and the office ones from before officeLayouts.ts), so the same house keeps the same walls, windows and price.
  */
 export function getWallPresets(moduleType: string): LayoutPreset[] {
   const added = moduleType === "office" ? OFFICE_PRESETS : ROOM_PRESETS[moduleType] ?? [];
-  return allPresets(moduleType).filter((p) => !added.includes(p));
+  return allPresets(moduleType).filter((p) => !added.includes(p) && !p.byChoice);
 }
 
 /** Get a specific preset, retired ones too (saved projects). */

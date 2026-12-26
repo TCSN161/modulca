@@ -8,6 +8,7 @@
  * drawing, so the app itself is unchanged. DOM SVG in A3 paper mm.
  */
 import { getModuleLayout } from "@/features/design/layoutRotation";
+import { roomParts } from "@/features/design/halfBathLayouts";
 import { hasSymbol } from "@/features/design/components/planSymbols/furniture";
 import PlanFurnitureSymbols from "@/features/design/components/planSymbols/PlanFurnitureSymbols";
 import { AXIS_RED } from "@/features/design/components/technical/drawings/PlanAxes";
@@ -132,13 +133,19 @@ function ModulePlan({ m, mx, my, denom, sides, steps }: {
   const { furniture } = getModuleLayout(m);
   const label = ANNEX_TYPES.find((a) => a.roomType === m.moduleType)?.label.ro ?? m.moduleType;
   // the name stands on free floor, clear of the furniture and of the two inside dimensions
-  const [nameW, nameH] = [Math.max(label.length * FS.normal * 0.68, 20), 6.6];
+  const parts = roomParts(furniture)?.map((r) => ({ ...r, label: r.type === "bathroom" ? "baie" : "hol" }))
+    ?? [{ label, x: WALL_M, z: WALL_M, width: MODULE_INT_M, depth: MODULE_INT_M, area: MODULE_INT_M * MODULE_INT_M }];
   const taken: Rect[] = [
     ...furniture.map((f) => ({ x: mx + p(f.x), y: my + p(f.z), w: p(f.width), h: p(f.depth) })),
     { x: mx, y: my + p(1.86) - 3.2, w: P, h: 4.4 }, { x: mx + p(2.6) - 3.2, y: my, w: 4.4, h: P },
   ];
-  const spot = freeSpot({ x: mx + p(WALL_M) + 1, y: my + p(WALL_M) + 1, w: p(MODULE_INT_M) - 2, h: p(MODULE_INT_M) - 2 }, nameW, nameH, taken);
-  const nx = spot ? spot.x + nameW / 2 : mx + p(1.6), ny = spot ? spot.y + 2.6 : my + p(2.12);
+  const names = parts.map((r) => {
+    const split = parts.length > 1;
+    const nameW = Math.max(r.label.length * FS.normal * 0.68, split ? 14 : 20), nameH = 6.6;
+    const spot = freeSpot({ x: mx + p(r.x) + 1, y: my + p(r.z) + 1, w: p(r.width) - 2, h: p(r.depth) - 2 }, nameW, nameH, taken);
+    return { ...r, area: `S.u. ${roNum(r.area)} m²${split ? "" : " · ±0,00"}`,
+      nx: spot ? spot.x + nameW / 2 : mx + p(split ? r.x + r.width / 2 : 1.6), ny: spot ? spot.y + 2.6 : my + p(2.12) };
+  });
   return (
     <g>
       <g transform={`translate(${mx} ${my}) scale(${p(1) / 100})`}>
@@ -159,8 +166,12 @@ function ModulePlan({ m, mx, my, denom, sides, steps }: {
         <OpeningSymbol key={i} o={o} at={wallFrame(o.side, mx, my, P, denom)} steps={o.kind === "door" ? steps : undefined} />
       ))}
       {sharedOps.map((o, i) => <OpeningSymbol key={`s${i}`} o={o} at={wallFrame(o.side, mx, my, P, denom)} interior />)}
-      <text x={nx} y={ny} fontSize={FS.normal} fontWeight="bold" textAnchor="middle">{label.toUpperCase()}</text>
-      <text x={nx} y={ny + 3.4} fontSize={FS.small} textAnchor="middle">{`S.u. ${roNum(MODULE_INT_M * MODULE_INT_M)} m² · ±0,00`}</text>
+      {names.map((r) => (
+        <g key={r.label}>
+          <text x={r.nx} y={r.ny} fontSize={FS.normal} fontWeight="bold" textAnchor="middle">{r.label.toUpperCase()}</text>
+          <text x={r.nx} y={r.ny + 3.4} fontSize={FS.small} textAnchor="middle">{r.area}</text>
+        </g>
+      ))}
     </g>
   );
 }
