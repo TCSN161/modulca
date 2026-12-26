@@ -9,6 +9,7 @@ import DoorControls, { DOOR_UI } from "./DoorControls";
 import { RoomSelectionBar, WallBetweenMenu, type WallMenuState } from "./RoomControls";
 import { ROOM_UI, uiLocale } from "../../rules/uiText";
 import { useLocale, useTranslations } from "next-intl";
+import OpenRoomNotes from "../shared/OpenRoomNotes";
 import RotateLayoutControl from "../shared/RotateLayoutControl";
 import { useDesignStore } from "../../store";
 import type { WallSide, WallType, WallThickness, ModuleConfig } from "../../store";
@@ -356,6 +357,7 @@ export default function ConfigurePage() {
         {/* Center — floor plan */}
         <main className="relative flex-1 flex overflow-auto bg-gray-100 p-4 md:p-8">
           <div className="m-auto flex flex-col items-center gap-4">
+            <OpenRoomNotes modules={modules} />
             {currentMod && <RotateLayoutControl module={currentMod} />}
             {viewMode === "single" ? (
               currentMod && <ModuleFloorPlan module={currentMod} />

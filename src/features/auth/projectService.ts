@@ -16,6 +16,8 @@ import { removeProjectRenderFolder } from "@/features/design/renderStorage";
 
 export interface ProjectDesignData {
   modules?: unknown[];
+  /** Which wall defaults the modules were saved with (design/savedModules.ts) */
+  wallsVersion?: number;
   gridCells?: unknown[];
   gridRotation?: number;
   finishLevel?: string;

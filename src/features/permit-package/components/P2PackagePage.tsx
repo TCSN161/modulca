@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useDesignStore } from "@/features/design/store";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import OpenRoomNotes from "@/features/design/components/shared/OpenRoomNotes";
 import DesignHeader from "@/features/design/components/shared/DesignHeader";
 import { uiLocale } from "@/features/design/rules/uiText";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -226,6 +227,9 @@ export default function P2PackagePage() {
                 </ul>
               </section>
             )}
+
+            {/* open bathroom / bedroom: told before the order, never blocks it */}
+            {forSale && !paid && <OpenRoomNotes modules={modules} changeHref={`/project/${projectId}/configure`} />}
 
             {forSale && q.invoicing && !paid && !freeUpgrade && (
               <BillingForm

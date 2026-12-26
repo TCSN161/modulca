@@ -24,11 +24,19 @@ import { ProjectLoadingContext } from "../../hooks/useProjectReady";
 const MIGRATION_KEY = "modulca-cloud-migrated";
 const DEBOUNCE_MS = 5000; // auto-save after 5s of inactivity
 
+/** What the auto-save watches, as it is in the stores now. */
+const watchedNow = () => {
+  const d = useDesignStore.getState();
+  return [d.modules, d.finishLevel, d.styleDirection, d.savedRenders, d.viewerPrefs, useLandStore.getState().gridCells] as const;
+};
+
 export default function CloudSyncProvider({ children }: { children: React.ReactNode }) {
   const projectId = useProjectId();
   const { isAuthenticated, userId } = useAuthStore();
   const loadedRef = useRef(false);
   const startedKeyRef = useRef<string | null>(null);
+  // The project as just read from the cloud (old walls repaired): not a change to save
+  const asLoadedRef = useRef<ReturnType<typeof watchedNow> | null>(null);
   const [hydrated, setHydrated] = useState(false);
   // 1.10: the user:project whose cloud load has settled; pages show a skeleton until then
   const [cloudDoneKey, setCloudDoneKey] = useState<string | null>(null);
@@ -74,6 +82,7 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
 
         // Hydrate design + land + products (single restore path)
         applyProjectSnapshot(d, { projectId });
+        if (Array.isArray(d.modules) && d.modules.length > 0) asLoadedRef.current = watchedNow();
         // BUG-ST06: local product edits newer than the cloud copy were kept; send them up.
         if (hasPendingSelectedProducts(projectId)) setProductsVersion((v) => v + 1);
 
@@ -159,6 +168,12 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
     if (!isAuthenticated || !userId || projectId === "demo") return;
     if (!hydrated) return; // don't save before initial load
     if (modules.length === 0) return; // nothing to save
+    // Opening a project never writes it back; the first real change does
+    if (asLoadedRef.current && productsVersion === 0) {
+      const now = [modules, finishLevel, styleDirection, savedRenders, viewerPrefs, gridCells];
+      if (asLoadedRef.current.every((v, i) => v === now[i])) return;
+    }
+    asLoadedRef.current = null;
 
     // Clear previous timer
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
