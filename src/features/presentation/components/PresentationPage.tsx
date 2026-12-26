@@ -206,14 +206,14 @@ export default function PresentationPage() {
   return (
     <div className="flex h-screen flex-col bg-gray-50 print-presentation-root">
       {/* Top Nav */}
-      <header className="flex h-14 items-center justify-between border-b border-gray-200 bg-white px-3 md:px-6 print:hidden">
+      <header className="flex min-h-14 flex-wrap items-center justify-between gap-y-2 py-2 md:h-14 md:flex-nowrap md:py-0 border-b border-gray-200 bg-white px-3 md:px-6 print:hidden">
         <Link href="/" className="flex items-center gap-2">
           <span className="text-xl font-bold text-brand-teal-800">
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
         <StepNav activeStep={12} />
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">
           <FeatureGate requires="sharableLink" hideIfLocked>
             <button onClick={handleShareLink} className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50">
               {t("ui.shareLink")}

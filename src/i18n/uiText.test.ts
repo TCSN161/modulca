@@ -34,7 +34,7 @@ const consultant = readFileSync("src/features/consultant/components/ConsultantCh
 const inLists = [
   ...[...consultant.matchAll(/^  "([^"]+)",$|label: "([^"]+)", desc: "([^"]+)"/gm)].flatMap((m) => m.slice(1).filter(Boolean)),
   ...[...readFileSync("src/app/(app)/library/books/page.tsx", "utf8").matchAll(/, label: "([^"]+)"/g)].map((m) => m[1]),
-  ...BOOK_REGISTRY.map((b) => b.type),
+  ...BOOK_REGISTRY.flatMap((b) => [b.type, ...(/[a-z]/i.test(String(b.year)) ? [String(b.year)] : [])]),
   ...ARTICLES.filter((a) => a.category === "guides").map((a) => a.difficulty ?? "beginner"),
 ];
 

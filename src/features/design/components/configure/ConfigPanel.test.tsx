@@ -23,10 +23,10 @@ describe("ConfigPanel preset list", () => {
       </NextIntlClientProvider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /^Social/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Canapea-pat/ }));
     expect(useDesignStore.getState().modules[0].layoutPreset).not.toBe("rest");
 
-    const rest = screen.getByRole("button", { name: /Rest \(Default\)/ });
+    const rest = screen.getByRole("button", { name: /^Odihnă(?!, compact)/ });
     expect(rest.textContent).toContain("perete plin");
     expect(rest.textContent).toMatch(/est|vest/);
 

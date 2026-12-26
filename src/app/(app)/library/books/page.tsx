@@ -62,7 +62,7 @@ function BookCard({ book }: { book: KBSource }) {
           <p className="mt-0.5 text-xs text-gray-500 truncate">{book.author}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500">
-              {book.year}
+              {tx(String(book.year))}
             </span>
             <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500 capitalize">
               {tx(book.type)}
