@@ -8,8 +8,7 @@
  * and the detail page can surface a language-switcher when a translation is
  * available.
  *
- * NOTE: Today we only have two sources (EN + RO). The shape supports a future
- * NL source (just add a BLOG_ARTICLES_NL array and extend the map). No URL
+ * NOTE: NL has one article so far (the wall one). No URL
  * changes — routing remains /blog + /blog/[slug]. Locale is read from the
  * next-intl cookie/domain chain on the server.
  */
@@ -17,6 +16,7 @@
 import type { BlogArticle } from "./articles";
 import { BLOG_ARTICLES } from "./articles";
 import { BLOG_ARTICLES_RO } from "./articles-ro";
+import { WALL_ARTICLE_NL } from "./articles-wall";
 import type { Locale } from "@/i18n/config";
 
 /** Per-article language tag. Derived, not stored on BlogArticle. */
@@ -33,7 +33,7 @@ export interface LocalizedBlogArticle extends BlogArticle {
 const SOURCES: Record<ArticleLocale, BlogArticle[]> = {
   en: BLOG_ARTICLES,
   ro: BLOG_ARTICLES_RO,
-  nl: [],
+  nl: [WALL_ARTICLE_NL],
 };
 
 /** Build a slug → set-of-languages map once, for fast availability lookups. */

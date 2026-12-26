@@ -9,9 +9,11 @@
  */
 
 import type { BlogArticle } from "./articles";
+import { WALL_ARTICLE_RO } from "./articles-wall";
 import { CATUC_BANNER_RO } from "./catucBanner";
 
 export const BLOG_ARTICLES_RO: BlogArticle[] = [
+  WALL_ARTICLE_RO,
   {
     slug: "casa-modulara-romania",
     title: "Casa modulara in Romania - ghid complet 2026",
