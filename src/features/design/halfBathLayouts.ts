@@ -15,10 +15,13 @@
  * = docs/research/2026-12-02-R1b-neufert-page-refs.md; N = Neufert page):
  *  - hall 100 wide: passage ≥ 90 (N p. 147); entrance door 90;
  *  - bathroom door 80 clear: ≥ 70 (N p. 113);
- *  - shower 80 × 90 on the short wall, the one that can be shared with the
- *    kitchen: ≥ 80 × 80 (N p. 160), 60–75 free in front (N p. 161); the 60 cm
- *    left beside it stay free;
- *  - WC axis 45 from the wall: ≥ 40 (N p. 160); 80 free in front: ≥ 75 (N p. 161);
+ *  - shower 80 × 90 in the corner of the outer wall and the short wall, the one
+ *    that can be shared with the kitchen: ≥ 80 × 80 (N p. 160). Its glass stands
+ *    towards the basin and you step out sideways (Costin, 26 Dec 2026), onto the
+ *    60 × 90 left beside the inner wall, joined to the floor at the door: 60 is the
+ *    lower end of the 60–75 free in front (N p. 161);
+ *  - WC axis 45 from the wall: 45 recommended, ≥ 40 (N p. 160); 80 free in front: ≥ 75 (N p. 161);
+ *  - basin axis 70 from the WC's: 67.5 recommended, ≥ 60 (N p. 160); 15 to the glass;
  *  - basin 60 wide, 94 free in front: ≥ 60 wide, 60–75 in front (N p. 161);
  *  - wardrobe 100 × 60: 55–65 deep, 100 per person (N p. 159);
  *  - coat rail 100: six hooks on 1 m (N p. 147); bench 40 deep, 45 high (as in
@@ -77,9 +80,9 @@ const halfBath = (id: string, name: Texts, storage: Texts, fittings: FurnitureIt
     { id: "inner-door", label: INNER_DOOR, x: 0.45, z: 0.95, width: 0.8, depth: 0.04, height: DOOR_HEAD, color: "#C8A678", facing: "south" },
     ...fittings,
     { ...TOILET, x: 2.15, z: 0.5, width: 0.6, depth: 0.4, facing: "west" },
-    { ...VANITY, x: 2.29, z: 1.2, width: 0.46, depth: 0.6, facing: "west" },
-    { ...MIRROR, x: 2.72, z: 1.2, width: 0.03, depth: 0.6, facing: "west" },
-    { ...SHOWER, label: "Rain Shower", x: 1.35, z: 1.85, width: 0.8, depth: 0.9, facing: "north" },
+    { ...VANITY, x: 2.29, z: 1.1, width: 0.46, depth: 0.6, facing: "west" },
+    { ...MIRROR, x: 2.72, z: 1.1, width: 0.03, depth: 0.6, facing: "west" },
+    { ...SHOWER, label: "Rain Shower", x: 1.95, z: 1.85, width: 0.8, depth: 0.9, facing: "west" },
   ],
 });
 
@@ -213,17 +216,16 @@ export function endAtInnerWall(f: FurnitureItem, items: FurnitureItem[], end: "r
     && x > w.x - 0.05 && x < w.x + w.width + 0.05 && z > w.z - 0.05 && z < w.z + w.depth + 0.05);
 }
 
-/** Does the shower stand with its right hand end (where the "Shower" models have their screen) in a corner of the module? */
-function rightEndInCorner(f: FurnitureItem): boolean {
-  const near = (v: number) => v < 0.26 || v > 2.74;
-  return { south: near(f.x + f.width), north: near(f.x), east: near(f.z), west: near(f.z + f.depth) }[f.facing ?? "south"];
-}
-
-/** A mirrored room needs the shower with its screen on the other hand (furnitureVariants.ts): from 80 × 90 to the 80 × 80 model, 10 cm less deep; the 80 × 80 has both. */
-function otherHand(f: FurnitureItem): FurnitureItem {
-  if (f.label === "Shower") return { ...f, label: "Rain Shower" };
-  const less = { south: { depth: f.depth - 0.1 }, north: { z: f.z + 0.1, depth: f.depth - 0.1 }, east: { width: f.width - 0.1 }, west: { x: f.x + 0.1, width: f.width - 0.1 } }[f.facing ?? "south"];
-  return { ...f, label: "Shower", ...Object.fromEntries(Object.entries(less).map(([k, v]) => [k, Math.round(v * 1000) / 1000])) };
+/**
+ * A mirrored room needs the shower with its screen on the other hand: "Shower" has
+ * it on the right, "Rain Shower" on the left (furnitureVariants.ts, both sizes).
+ * The screen never stands against the wall in the corner of the module.
+ */
+function screenOnOpenSide(f: FurnitureItem): FurnitureItem {
+  if (f.label !== "Shower" && f.label !== "Rain Shower") return f;
+  const wall = (v: number) => v < 0.26 || v > 2.74;
+  const rightInCorner = { south: wall(f.x + f.width), north: wall(f.x), east: wall(f.z), west: wall(f.z + f.depth) }[f.facing ?? "south"];
+  return { ...f, label: rightInCorner ? "Rain Shower" : "Shower" };
 }
 
 /**
@@ -234,7 +236,7 @@ function otherHand(f: FurnitureItem): FurnitureItem {
 export function fitInnerWalls(items: FurnitureItem[], ceilingM: number): FurnitureItem[] {
   if (!items.some((f) => isInnerWall(f.label))) return items;
   return items
-    .map((f) => ((f.label === "Rain Shower" && endAtInnerWall(f, items, "left")) || (f.label === "Shower" && rightEndInCorner(f)) ? otherHand(f) : f))
+    .map(screenOnOpenSide)
     .filter((f) => !isInnerWall(f.label) || (f.mountY ?? 0) < ceilingM)
     .map((f) => (isInnerWall(f.label) || isInnerDoor(f.label)
       ? { ...f, height: Math.round(Math.min(f.height, ceilingM - (f.mountY ?? 0)) * 100) / 100 } : f));

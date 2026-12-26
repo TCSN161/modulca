@@ -175,6 +175,11 @@ const easel: Draw = (p, w, d) => p.path(`M${w * 0.12} ${d * 0.3}H${w * 0.88}V${d
 
 /** An inner wall, cut by the plan: filled like the other walls of the coloured plan, a heavy outline on the technical one. */
 const innerWall: Draw = (p, w, d) => p.rect(0, 0, w, d, p.color ? "wall" : "paper", 0, p.color ? 3 : 1);
+
+/** The fixed glass of a shower, on its right or left hand end ("Rain Shower": left). */
+export function showerGlass(p: Pen, w: number, d: number, label: string): void {
+  p.rect(/rain/i.test(label) ? 0 : w - 3, 0, 3, d, "screen", 0, 1);
+}
 /** The leaf of an inner door standing open, and the quarter circle it closes on (towards y+). `hingeRight`: the end it turns on. */
 export function innerDoor(p: Pen, w: number, d: number, hingeRight: boolean): void {
   const hinge = hingeRight ? w : 0, free = hingeRight ? 0 : w;

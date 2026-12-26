@@ -1,7 +1,7 @@
 /** The furniture of a module as plan symbols, turned the way each piece faces. */
 import type { Facing, FurnitureItem } from "../../layouts";
 import { endAtInnerWall, isInnerDoor, isInnerWall } from "../../halfBathLayouts";
-import { drawFurniture, innerDoor } from "./furniture";
+import { drawFurniture, innerDoor, showerGlass } from "./furniture";
 import { sitter } from "./nature";
 import { Pen, type PlanLook } from "./pen";
 
@@ -26,6 +26,7 @@ export default function PlanFurnitureSymbols({ items, look, people = 0, weight }
   const low = (f: FurnitureItem) => /rug|runner|mat\b/i.test(f.label) ? 0 : (f.mountY ?? 0) >= CUT_M ? 3 : /chair|stool/i.test(f.label) ? 1 : 2;
   // the wall over an inner door is above the cut and the doorway under it is what the plan shows
   const shown = items.filter((f) => !(isInnerWall(f.label) && f.mountY));
+  const split = items.some((f) => isInnerWall(f.label));
   const seats = items.filter((f) => /office chair/i.test(f.label)).slice(0, people);
   return (
     <g filter={look === "color" ? "url(#plan-shadow)" : undefined}>
@@ -35,6 +36,8 @@ export default function PlanFurnitureSymbols({ items, look, people = 0, weight }
         const p = new Pen(look, weight);
         if (isInnerDoor(f.label)) innerDoor(p, side ? d : w, side ? w : d, endAtInnerWall(f, items, "right"));
         else drawFurniture(p, f.label, side ? d : w, side ? w : d, low(f) === 3);
+        // a bathroom with its own hall is laid out around the glass: you step out on the other side
+        if (split && /shower/i.test(f.label)) showerGlass(p, side ? d : w, side ? w : d, f.label);
         const at = { south: `translate(${x} ${z})`, north: `translate(${x + w} ${z + d}) rotate(180)`, east: `translate(${x} ${z + d}) rotate(-90)`, west: `translate(${x + w} ${z}) rotate(90)` }[front];
         return <g key={f.id} data-symbol={f.label} transform={at}>{p.out}</g>;
       })}

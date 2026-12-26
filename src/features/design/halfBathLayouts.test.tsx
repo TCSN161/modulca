@@ -13,7 +13,8 @@ import { computeHouseWalls } from "./houseWalls";
 import { ownHallElements } from "./components/technical/drawings/mepOwnHall";
 import { withHouseDoors } from "./houseDoors";
 import { buildModules } from "./landSync";
-import { getAutoPresets, getPresetsForType } from "./layouts";
+import { getAutoPresets, getPresetsForType, modelFrame } from "./layouts";
+import { variantsForLabel } from "./components/shared/furnitureVariants";
 import { getModuleLayout } from "./layoutRotation";
 import { presetCells } from "./projectTemplate";
 import { walkObstacles } from "./components/viewer/walkModel";
@@ -81,11 +82,25 @@ describe("bathroom with hall: the layouts", () => {
         expect(Math.min(i.x, i.z), `${i.id} ${JSON.stringify(turn)}`).toBeGreaterThanOrEqual(0.249);
         expect(Math.max(i.x + i.width, i.z + i.depth), i.id).toBeLessThanOrEqual(2.751);
       }
-      // the shower's screen stands on the open side, never against the inner wall
-      const [shower] = f.filter((i) => /shower/i.test(i.label));
-      if (isFrontHall(id)) expect(shower.label).toBe(turn.layoutMirrored ? "Rain Shower" : "Shower");
-      else expect(shower.label).toBe(endAtInnerWall(shower, f, "left") ? "Shower" : "Rain Shower");
+      // the shower's screen stands towards the basin (right hand end: "Shower", left: "Rain Shower"), at any turn with a real model
+      const [shower, basin] = [f.find((i) => /shower/i.test(i.label))!, f.find((i) => /vanity/i.test(i.label))!];
+      const mid = (i: typeof shower) => [i.x + i.width / 2, i.z + i.depth / 2];
+      const [dx, dz] = [mid(basin)[0] - mid(shower)[0], mid(basin)[1] - mid(shower)[1]];
+      const toRight = { south: dx, north: -dx, east: -dz, west: dz }[shower.facing ?? "south"];
+      expect(shower.label, JSON.stringify(turn)).toBe(toRight > 0 ? "Shower" : "Rain Shower");
+      const frame = modelFrame(shower);
+      expect(variantsForLabel(shower.label).find((v) => v.w === frame.modelW && v.d === frame.modelD)?.id).toBe(`shower-${isFrontHall(id) ? "80x80" : "90x80"}${toRight > 0 ? "" : "-left"}`);
     }
+  });
+
+  it.each(sideIds)("%s: you step out of the shower sideways, onto 60 × 90 free floor", (id) => {
+    const f = layout(id), s = f.find((i) => /shower/i.test(i.label))!, basin = f.find((i) => /vanity/i.test(i.label))!, wc = f.find((i) => /toilet/i.test(i.label))!;
+    expect(s).toMatchObject({ facing: "west", x: 1.95, z: 1.85, width: 0.8, depth: 0.9 });
+    expect(f.filter((i) => i.x < 1.94 && i.x + i.width > 1.36 && i.z + i.depth > 1.86 && !isInnerWall(i.label))).toEqual([]);
+    expect(s.z - basin.z - basin.depth).toBeGreaterThanOrEqual(0.149);
+    // axes: WC 45 from the wall, 67.5 to the basin (Neufert p. 160)
+    expect(wc.z + wc.depth / 2 - 0.25).toBeCloseTo(0.45);
+    expect(basin.z + basin.depth / 2 - wc.z - wc.depth / 2).toBeGreaterThanOrEqual(0.675);
   });
 
   it.each(ids)("%s: the installation points stand at their fixtures, however it is turned", (id) => {
@@ -115,6 +130,11 @@ describe("bathroom with hall: the layouts", () => {
     const all = renderToStaticMarkup(<svg><PlanFurnitureSymbols items={f} look="color" /></svg>);
     expect(all.match(/fill="#4A453F"/g)).toHaveLength(2);
     expect(all).toMatch(/A80 80/);
+    // the glass of the shower on its left hand end, on the right in a mirrored room
+    const symbol = (mirrored: boolean) => renderToStaticMarkup(<svg><PlanFurnitureSymbols items={layout(ids[0], { layoutRotation: 0, layoutMirrored: mirrored })} look="line" /></svg>)
+      .split("<g data-symbol=").find((g) => /^"(Rain )?Shower"/.test(g))!;
+    expect(symbol(false)).toMatch(/<rect x="0" y="0" width="3" height="80"/);
+    expect(symbol(true)).toMatch(/<rect x="87" y="0" width="3" height="80"/);
   });
 });
 
