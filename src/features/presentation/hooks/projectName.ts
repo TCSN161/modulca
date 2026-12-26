@@ -12,6 +12,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getActiveProject, type ActiveProjectRef } from "@/features/design/projectSnapshot";
 import { loadProject } from "@/features/auth/projectService";
+import { useUiText } from "@/i18n/useUiText";
 import { useAuthStore } from "@/features/auth/store";
 
 export const DEFAULT_PROJECT_NAME = "My Modular Home";
@@ -23,12 +24,14 @@ export function pickProjectName(
   projectId: string,
   active: ActiveProjectRef,
   cloudName?: string | null,
+  /** The default name in the UI language. */
+  fallback: string = DEFAULT_PROJECT_NAME,
 ): string {
   const fromCloud = clean(cloudName);
   if (fromCloud) return fromCloud;
   const activeMatches = !active.id || active.id === projectId || projectId === "demo";
   const fromActive = activeMatches ? clean(active.name) : null;
-  return fromActive ?? DEFAULT_PROJECT_NAME;
+  return fromActive ?? fallback;
 }
 
 /** "Smoke Test 1.03" → "Smoke_Test_1.03_Presentation.pdf" (no path/reserved chars). */
@@ -43,21 +46,23 @@ export function presentationFileName(projectName: string, ext = "pdf"): string {
 /** Project name state for the presentation page, resolved from the snapshot. */
 export function useProjectName(projectId: string): [string, (name: string) => void] {
   const userId = useAuthStore((s) => s.userId);
-  const [name, setName] = useState(DEFAULT_PROJECT_NAME);
+  const tx = useUiText();
+  const fallback = tx("My Modular Home");
+  const [name, setName] = useState(fallback);
   const edited = useRef(false);
 
   useEffect(() => {
     const active = getActiveProject();
-    if (!edited.current) setName(pickProjectName(projectId, active));
+    if (!edited.current) setName(pickProjectName(projectId, active, null, fallback));
     if (!userId || projectId === "demo") return;
     let alive = true;
     loadProject(userId, projectId)
       .then((r) => {
-        if (alive && r.ok && !edited.current) setName(pickProjectName(projectId, active, r.value.name));
+        if (alive && r.ok && !edited.current) setName(pickProjectName(projectId, active, r.value.name, fallback));
       })
       .catch(() => { /* keep the local name */ });
     return () => { alive = false; };
-  }, [projectId, userId]);
+  }, [projectId, userId, fallback]);
 
   const setByUser = (n: string) => {
     edited.current = true;

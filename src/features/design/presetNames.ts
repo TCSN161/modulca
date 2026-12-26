@@ -31,3 +31,33 @@ export const PRESET_NAMES: Record<string, { ro: string; nl: string }> = {
   "terrace/dining": { ro: "Masă în aer liber", nl: "Buiten eten" },
   "terrace/garden": { ro: "Terasă cu plante", nl: "Terras met planten" },
 };
+
+/** Descriptions of the same presets (`description` in layouts.ts is English), same keys. */
+export const PRESET_ABOUT: Record<string, { ro: string; nl: string }> = {
+  "bedroom/rest": { ro: "Pat dublu, noptieră și dulap", nl: "Tweepersoonsbed, nachtkastje en kledingkast" },
+  "bedroom/rest-120": { ro: "Pat dublu mic de 120, noptieră și dulap", nl: "Klein tweepersoonsbed van 120, nachtkastje en kledingkast" },
+  "bedroom/workspace": { ro: "Pat de o persoană, birou și bibliotecă", nl: "Eenpersoonsbed, bureau en boekenkast" },
+  "bedroom/social": { ro: "Canapea-pat, fotoliu și măsuță", nl: "Bedbank, fauteuil en bijzettafel" },
+  "kitchen/l-shape": { ro: "Blat pe doi pereți, centrul liber", nl: "Werkblad langs twee wanden, midden vrij" },
+  "kitchen/galley": { ro: "Blaturi față în față, lucrezi eficient", nl: "Werkbladen tegenover elkaar, efficiënt werken" },
+  "kitchen/island": { ro: "Insulă cu două scaune de bar", nl: "Kookeiland met twee barkrukken" },
+  "bathroom/standard": { ro: "Duș, lavoar, oglindă și toaletă", nl: "Douche, wastafel, spiegel en toilet" },
+  "bathroom/spa": { ro: "Cadă, duș tip ploaie, lavoar și toaletă", nl: "Bad, regendouche, wastafel en toilet" },
+  "bathroom/accessible": { ro: "Fără praguri, bară de sprijin, duș la nivelul podelei", nl: "Drempelvrij, steunbeugel, inrijdbare douche" },
+  "living/lounge": { ro: "Canapea, măsuță de cafea și TV pe perete", nl: "Bank, salontafel en tv aan de wand" },
+  "living/dining": { ro: "Masă pentru 4–6 persoane", nl: "Eettafel voor 4–6 personen" },
+  "living/media": { ro: "Cameră pentru filme", nl: "Thuisbioscoop" },
+  "office/single": { ro: "Un loc de lucru, cu depozitare", nl: "Eén werkplek met opbergruimte" },
+  "office/dual": { ro: "Două persoane, una lângă alta", nl: "Twee personen, naast elkaar" },
+  "office/meeting": { ro: "Masă rotundă cu 4 scaune", nl: "Ronde tafel met 4 stoelen" },
+  "storage/shelves": { ro: "Rafturi de la perete la perete", nl: "Opbergschappen van wand tot wand" },
+  "storage/workshop": { ro: "Banc de lucru și perete pentru scule", nl: "Werkbank en gereedschapswand" },
+  "storage/utility": { ro: "Spălat, uscat și instalații", nl: "Wassen, drogen en installaties" },
+  "hallway/corridor": { ro: "Hol simplu de trecere, cu cuier", nl: "Eenvoudige doorloopgang met kapstok" },
+  "hallway/entry": { ro: "Intrare primitoare, cu oglindă și depozitare", nl: "Uitnodigende entree met spiegel en opbergruimte" },
+  "hallway/passage": { ro: "Hol cu uși pe 3 laturi: cuier și pantofar într-un colț", nl: "Gang met deuren aan 3 zijden: kapstok en schoenenkast in een hoek" },
+  "hallway/gallery": { ro: "Hol cu rafturi de expunere", nl: "Gang met displayschappen" },
+  "terrace/lounge": { ro: "Loc de relaxare în aer liber", nl: "Ontspannen zithoek buiten" },
+  "terrace/dining": { ro: "Masă în aer liber, cu grătar", nl: "Buiten eten, met barbecue" },
+  "terrace/garden": { ro: "Spațiu verde cu jardiniere și locuri de stat", nl: "Groene plek met plantenbakken en zitplaatsen" },
+};

@@ -1,7 +1,7 @@
 import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import {
   getLocalizedArticle,
   getAllLocalizedSlugs,
@@ -61,6 +61,7 @@ export default async function BlogArticlePage({ params }: Props) {
   const locale = (await getLocale()) as Locale;
   const article = getLocalizedArticle(slug, locale);
   if (!article) notFound();
+  const t = await getTranslations("blogPage");
 
   const dateLocale =
     article.language === "ro" ? "ro-RO" : article.language === "nl" ? "nl-NL" : "en-US";
@@ -100,7 +101,7 @@ export default async function BlogArticlePage({ params }: Props) {
             Modul<span className="text-brand-amber-500">CA</span>
           </Link>
           <Link href="/blog" className="text-sm text-gray-500 hover:text-brand-teal-800">
-            &larr; All Articles
+            &larr; {t("allArticles")}
           </Link>
         </div>
       </header>
@@ -117,13 +118,13 @@ export default async function BlogArticlePage({ params }: Props) {
               })}
             </span>
             <span className="text-xs text-gray-300">&middot;</span>
-            <span className="text-xs text-gray-400">{article.readMinutes} min read</span>
+            <span className="text-xs text-gray-400">{t("minRead", { min: article.readMinutes })}</span>
             <span className="text-xs text-gray-300">&middot;</span>
             <span className="text-xs text-gray-400">{article.author}</span>
             <span
               className="ml-auto inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-gray-500"
               title={badge.title}
-              aria-label={`Language: ${badge.title}`}
+              aria-label={t("language", { name: badge.title })}
             >
               <span aria-hidden="true">{badge.flag}</span>
               <span>{badge.label}</span>
@@ -134,7 +135,10 @@ export default async function BlogArticlePage({ params }: Props) {
               exists in another language. Clicking sets the locale cookie and
               reloads the same /blog/[slug] URL, letting the server re-resolve
               the article in the chosen language. */}
-          <ArticleLanguageSwitcher available={article.availableIn} />
+          <ArticleLanguageSwitcher
+            label={t("alsoIn")}
+            available={article.availableIn.map((lang) => ({ lang, title: t("readIn", { name: LANGUAGE_BADGE[lang].title }) }))}
+          />
 
           <h1 className="text-3xl font-bold text-brand-teal-800 leading-tight mb-3">
             {article.title}
@@ -177,16 +181,16 @@ export default async function BlogArticlePage({ params }: Props) {
         {/* CTA */}
         <div className="mt-10 rounded-xl bg-gray-50 border border-gray-100 p-6 text-center">
           <h3 className="text-lg font-bold text-brand-teal-800 mb-2">
-            Design Your Modular Home Today
+            {t("articleCtaTitle")}
           </h3>
           <p className="text-sm text-gray-500 mb-4">
-            Try ModulCA&apos;s free demo — place modules, visualize in 3D, get AI renders.
+            {t("articleCtaText")}
           </p>
           <Link
             href="/project/demo/land"
             className="inline-flex rounded-lg bg-brand-amber-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-amber-600 transition-colors"
           >
-            Start Free Demo
+            {t("articleCtaButton")}
           </Link>
         </div>
       </article>

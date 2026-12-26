@@ -1,10 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
+import { useLocale } from "next-intl";
 import { useArchitectStore } from "../store";
+import { useArchitectText } from "../i18n/useArchitectText";
 import { PHASE_DEFINITIONS, PHASE_STATUS_CONFIG } from "../phases";
 
 export default function OverviewDashboard() {
+  const tx = useArchitectText();
+  const locale = useLocale();
   // Subscribe to raw state only — invoking selector functions in subscribe
   // creates new object references each render, causing infinite re-render
   // loops. Compute derived values in useMemo below.
@@ -66,12 +70,12 @@ export default function OverviewDashboard() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-lg font-bold text-brand-teal-800">{project.projectName}</h2>
+        <h2 className="text-lg font-bold text-brand-teal-800">{tx(project.projectName)}</h2>
         <p className="text-sm text-gray-500">
-          {project.client.name ? `Client: ${project.client.name}` : "No client assigned"}{" "}
+          {project.client.name ? tx("Client: {name}", { name: project.client.name }) : tx("No client assigned")}{" "}
           {activePhase && (
             <span className="ml-2 text-brand-teal-600">
-              &middot; Current: {activePhase.label}
+              &middot; {tx("Current: {phase}", { phase: tx(activePhase.label) })}
             </span>
           )}
         </p>
@@ -80,30 +84,30 @@ export default function OverviewDashboard() {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard
-          label="Phase Progress"
+          label={tx("Phase Progress")}
           value={`${phaseProgress.completed}/${phaseProgress.total}`}
-          sub={`${phaseProgress.percentage}% complete`}
+          sub={tx("{n}% complete", { n: phaseProgress.percentage })}
           color="teal"
           onClick={() => setActiveTab("phases")}
         />
         <KpiCard
-          label="Fee Budget"
-          value={totalFee > 0 ? `\u20AC${totalFee.toLocaleString()}` : "Not set"}
-          sub={totalFee > 0 ? `${feeUsedPct}% spent` : "Set total fee in Fees tab"}
+          label={tx("Fee Budget")}
+          value={totalFee > 0 ? `\u20AC${totalFee.toLocaleString()}` : tx("Not set")}
+          sub={totalFee > 0 ? tx("{n}% spent", { n: feeUsedPct }) : tx("Set total fee in Fees tab")}
           color="amber"
           onClick={() => setActiveTab("fees")}
         />
         <KpiCard
-          label="DfMA Checklist"
+          label={tx("DfMA Checklist")}
           value={`${dfmaProgress.checked}/${dfmaProgress.total}`}
-          sub={`${dfmaProgress.criticalDone}/${dfmaProgress.critical} critical done`}
+          sub={tx("{done}/{total} critical done", { done: dfmaProgress.criticalDone, total: dfmaProgress.critical })}
           color={dfmaProgress.criticalDone < dfmaProgress.critical ? "red" : "green"}
           onClick={() => setActiveTab("dfma")}
         />
         <KpiCard
-          label="Change Orders"
+          label={tx("Change Orders")}
           value={`${coImpact.approved + coImpact.pending}`}
-          sub={coImpact.pending > 0 ? `${coImpact.pending} pending approval` : coImpact.approved > 0 ? `\u20AC${coImpact.totalCost.toLocaleString()} impact` : "No changes"}
+          sub={coImpact.pending > 0 ? tx("Pending approval: {n}", { n: coImpact.pending }) : coImpact.approved > 0 ? tx("Impact: {cost}", { cost: `\u20AC${coImpact.totalCost.toLocaleString()}` }) : tx("No changes")}
           color={coImpact.pending > 0 ? "amber" : "gray"}
           onClick={() => setActiveTab("changes")}
         />
@@ -112,7 +116,7 @@ export default function OverviewDashboard() {
       {/* Phase Pipeline */}
       <div className="rounded-xl border border-gray-200 bg-white p-4">
         <h3 className="mb-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
-          Phase Pipeline
+          {tx("Phase Pipeline")}
         </h3>
         <div className="flex items-center gap-1">
           {PHASE_DEFINITIONS.map((def, i) => {
@@ -123,13 +127,13 @@ export default function OverviewDashboard() {
                 <button
                   onClick={() => setActiveTab("phases")}
                   className={`flex-1 rounded-lg px-2 py-2 text-center transition-colors ${cfg.bg} hover:opacity-80`}
-                  title={`${def.label} — ${cfg.label}`}
+                  title={`${tx(def.label)} — ${tx(cfg.label)}`}
                 >
                   <div className={`text-[9px] font-bold uppercase ${cfg.color}`}>
                     {def.number}
                   </div>
                   <div className="text-[8px] text-gray-600 truncate hidden sm:block">
-                    {def.label}
+                    {tx(def.label)}
                   </div>
                 </button>
                 {i < PHASE_DEFINITIONS.length - 1 && (
@@ -145,30 +149,30 @@ export default function OverviewDashboard() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {/* Hours Logged */}
         <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase">Hours Logged</div>
+          <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Hours Logged")}</div>
           <div className="mt-1 text-xl font-bold text-brand-teal-800">{totalHours}h</div>
-          <div className="text-[10px] text-gray-400">{project.timeEntries.length} entries</div>
+          <div className="text-[10px] text-gray-400">{tx("Entries: {n}", { n: project.timeEntries.length })}</div>
         </div>
 
         {/* Milestones */}
         <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase">Milestones</div>
+          <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Milestones")}</div>
           <div className="mt-1 text-xl font-bold text-brand-teal-800">
             {project.milestones.filter((m) => m.completed).length}/{project.milestones.length}
           </div>
           <div className="text-[10px] text-gray-400">
             {project.milestones.find((m) => !m.completed)
-              ? `Next: ${project.milestones.find((m) => !m.completed)!.label}`
-              : "All complete"}
+              ? tx("Next: {name}", { name: tx(project.milestones.find((m) => !m.completed)!.label) })
+              : tx("All complete")}
           </div>
         </div>
 
         {/* Notes */}
         <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase">Project Notes</div>
+          <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Project Notes")}</div>
           <div className="mt-1 text-xl font-bold text-brand-teal-800">{project.notes.length}</div>
           <div className="text-[10px] text-gray-400">
-            {project.notes.filter((n) => n.pinned).length} pinned
+            {tx("Pinned: {n}", { n: project.notes.filter((n) => n.pinned).length })}
           </div>
         </div>
       </div>
@@ -177,7 +181,7 @@ export default function OverviewDashboard() {
       {project.notes.filter((n) => n.pinned).length > 0 && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
           <h3 className="mb-2 text-xs font-bold text-amber-700 uppercase tracking-wider">
-            Pinned Notes
+            {tx("Pinned Notes")}
           </h3>
           <div className="space-y-2">
             {project.notes
@@ -185,7 +189,7 @@ export default function OverviewDashboard() {
               .slice(0, 3)
               .map((note) => (
                 <div key={note.id} className="text-xs text-amber-800">
-                  <span className="text-amber-500">{new Date(note.date).toLocaleDateString()}</span>{" "}
+                  <span className="text-amber-500">{new Date(note.date).toLocaleDateString(locale)}</span>{" "}
                   &mdash; {note.content}
                 </div>
               ))}

@@ -5,6 +5,7 @@
 
 import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import Footer from "@/features/shared/components/Footer";
 import {
@@ -16,10 +17,7 @@ import GalleryCard from "@/features/gallery/components/GalleryCard";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Gallery — Latest ModulCA Renders",
-  description:
-    "Browse the latest AI-generated modular home renders on ModulCA. Filter by engine, room, and style to see what's possible.",
+const metadata: Metadata = {
   openGraph: {
     title: "ModulCA Gallery — Latest Modular Home Renders",
     description: "Fresh AI-powered modular home designs from our community.",
@@ -33,7 +31,14 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("galleryPage");
+  return { ...metadata, title: t("metaTitle"), description: t("metaDescription") };
+}
+
 export default async function GalleryPage() {
+  const t = await getTranslations("galleryPage");
+  const nav = await getTranslations("nav");
   const [recent, hallOfFame, settings] = await Promise.all([
     listRecentRenders(100),
     listHallOfFame(6),
@@ -49,22 +54,21 @@ export default async function GalleryPage() {
           Modul<span className="text-brand-olive-700">CA</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm text-brand-gray">
-          <Link href="/#uses" className="hover:text-brand-olive-700 transition-colors">Features</Link>
-          <Link href="/portfolio" className="hover:text-brand-olive-700 transition-colors">Portfolio</Link>
-          <Link href="/gallery" className="font-semibold text-brand-olive-700">Gallery</Link>
-          <Link href="/pricing" className="hover:text-brand-olive-700 transition-colors">Pricing</Link>
+          <Link href="/#uses" className="hover:text-brand-olive-700 transition-colors">{nav("features")}</Link>
+          <Link href="/portfolio" className="hover:text-brand-olive-700 transition-colors">{nav("portfolio")}</Link>
+          <Link href="/gallery" className="font-semibold text-brand-olive-700">{t("gallery")}</Link>
+          <Link href="/pricing" className="hover:text-brand-olive-700 transition-colors">{nav("pricing")}</Link>
         </nav>
         <AuthNav />
       </header>
 
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-12 text-center">
-        <p className="label-caps mb-3">Gallery</p>
+        <p className="label-caps mb-3">{t("gallery")}</p>
         <h1 className="text-3xl md:text-4xl font-bold text-brand-charcoal tracking-heading mb-4">
-          Latest Renders from Our Community
+          {t("title")}
         </h1>
         <p className="text-base text-brand-gray max-w-2xl mx-auto">
-          Every room here was designed and rendered by someone on ModulCA. Click any image to see
-          the configuration behind it — and start your own design from the same specs.
+          {t("subtitle")}
         </p>
       </section>
 
@@ -73,13 +77,13 @@ export default async function GalleryPage() {
         <section className="max-w-6xl mx-auto px-4 md:px-8 mb-12">
           <div className="flex items-baseline justify-between mb-4">
             <h2 className="text-lg font-bold text-brand-charcoal tracking-heading">
-              Hall of Fame
+              {t("hall")}
             </h2>
             <Link
               href="/gallery/hall-of-fame"
               className="text-sm font-semibold text-brand-olive-700 hover:text-brand-olive-500"
             >
-              View all →
+              {t("viewAll")}
             </Link>
           </div>
           <div className="grid sm:grid-cols-3 md:grid-cols-6 gap-3">
@@ -99,15 +103,15 @@ export default async function GalleryPage() {
       {/* Recent grid */}
       <section className="max-w-6xl mx-auto px-4 md:px-8 pb-20">
         <h2 className="text-lg font-bold text-brand-charcoal tracking-heading mb-4">
-          Fresh Renders
+          {t("fresh")}
         </h2>
         {recent.length === 0 ? (
           <div className="rounded-[12px] bg-white border border-brand-bone-300/60 p-12 text-center">
             <p className="text-sm text-brand-gray mb-4">
-              No published renders yet. Be the first to share yours!
+              {t("empty")}
             </p>
             <Link href="/project/new" className="btn-primary text-sm px-5 py-2.5 inline-block">
-              Start Designing
+              {t("start")}
             </Link>
           </div>
         ) : (

@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "@/shared/components/SiteLink";
 import { AuthNav } from "@/features/auth/components/AuthNav";
+import { useUiText } from "@/i18n/useUiText";
 import { ARTICLES } from "@/knowledge/_index";
 
 /* ------------------------------------------------------------------ */
@@ -65,6 +66,7 @@ const FALLBACK_GUIDES: GuideInfo[] = [
 /* ------------------------------------------------------------------ */
 
 function DifficultyBadge({ level }: { level: string }) {
+  const tx = useUiText();
   const colors: Record<string, string> = {
     beginner: "bg-green-50 text-green-700",
     intermediate: "bg-amber-50 text-amber-700",
@@ -72,7 +74,7 @@ function DifficultyBadge({ level }: { level: string }) {
   };
   return (
     <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium capitalize ${colors[level] || colors.beginner}`}>
-      {level}
+      {tx(level)}
     </span>
   );
 }
@@ -82,6 +84,7 @@ function DifficultyBadge({ level }: { level: string }) {
 /* ------------------------------------------------------------------ */
 
 export default function GuidesPage() {
+  const tx = useUiText();
   const [search, setSearch] = useState("");
 
   const guides = useMemo(() => {
@@ -105,9 +108,9 @@ export default function GuidesPage() {
           <div className="flex items-center gap-4">
             <Link href="/" className="text-lg font-bold text-brand-charcoal">ModulCA</Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">|</span>
-            <Link href="/library" className="hidden sm:inline-block text-sm text-gray-500 hover:text-brand-teal-800">Library</Link>
+            <Link href="/library" className="hidden sm:inline-block text-sm text-gray-500 hover:text-brand-teal-800">{tx("Library")}</Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">›</span>
-            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">Practical Guides</h1>
+            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">{tx("Practical Guides")}</h1>
           </div>
           <AuthNav />
         </div>
@@ -116,10 +119,9 @@ export default function GuidesPage() {
       {/* Hero */}
       <div className="border-b border-gray-100 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-8">
-          <h2 className="text-2xl font-bold text-gray-900">🗺️ Practical Guides</h2>
+          <h2 className="text-2xl font-bold text-gray-900">🗺️ {tx("Practical Guides")}</h2>
           <p className="mt-2 max-w-2xl text-sm text-gray-600">
-            Step-by-step guides with checklists, timelines, and real costs.
-            Everything you need to go from idea to move-in — no architecture degree required.
+            {tx("Step-by-step guides with checklists, timelines, and real costs. Everything you need to go from idea to move-in — no architecture degree required.")}
           </p>
 
           {/* Search */}
@@ -132,7 +134,7 @@ export default function GuidesPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search guides..."
+                placeholder={tx("Search guides...")}
                 className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-4 text-sm text-gray-700 placeholder:text-gray-400 focus:border-brand-teal-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-teal-800"
               />
             </div>
@@ -147,10 +149,9 @@ export default function GuidesPage() {
           <div className="flex items-start gap-3">
             <span className="text-xl">💡</span>
             <div>
-              <h3 className="text-sm font-bold text-blue-800">Actionable, Not Academic</h3>
+              <h3 className="text-sm font-bold text-blue-800">{tx("Actionable, Not Academic")}</h3>
               <p className="mt-1 text-xs text-blue-700">
-                Each guide includes checklists you can print, real cost estimates for 2026,
-                and links to official sources. Written for first-time builders and experienced architects alike.
+                {tx("Each guide includes checklists you can print, real cost estimates for 2026, and links to official sources. Written for first-time builders and experienced architects alike.")}
               </p>
             </div>
           </div>
@@ -158,8 +159,8 @@ export default function GuidesPage() {
 
         {/* Results count */}
         <p className="mb-4 text-xs text-gray-500">
-          {guides.length} guide{guides.length !== 1 ? "s" : ""}
-          {search && ` matching "${search}"`}
+          {tx("Guides: {n}").replace("{n}", String(guides.length))}
+          {search && ` ${tx("for \"{q}\"").replace("{q}", () => search)}`}
         </p>
 
         {/* Guide cards */}
@@ -193,7 +194,7 @@ export default function GuidesPage() {
 
         {guides.length === 0 && (
           <div className="py-12 text-center text-sm text-gray-400">
-            No guides found{search ? ` for "${search}"` : ""}.
+            {tx("No guides found")}{search ? ` ${tx("for \"{q}\"").replace("{q}", () => search)}` : ""}.
           </div>
         )}
       </div>
@@ -201,22 +202,22 @@ export default function GuidesPage() {
       {/* CTA */}
       <div className="mx-auto max-w-6xl px-4 pb-8">
         <div className="rounded-2xl bg-gradient-to-r from-brand-teal-800 to-brand-teal-700 p-8 text-center text-white">
-          <h3 className="text-lg font-bold">Need help with your specific project?</h3>
+          <h3 className="text-lg font-bold">{tx("Need help with your specific project?")}</h3>
           <p className="mt-2 text-sm text-teal-100">
-            Our Neufert AI consultant can answer questions about permits, costs, regulations, and design — tailored to your situation.
+            {tx("Our Neufert AI consultant can answer questions about permits, costs, regulations, and design — tailored to your situation.")}
           </p>
           <div className="mt-4 flex justify-center gap-3">
             <Link
               href="/project/demo/consultant"
               className="rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-brand-teal-800 hover:bg-teal-50 transition-colors"
             >
-              Ask AI Consultant
+              {tx("Ask AI Consultant")}
             </Link>
             <Link
               href="/library"
               className="rounded-xl border border-white/30 px-6 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              Browse Library
+              {tx("Browse Library")}
             </Link>
           </div>
         </div>
@@ -225,11 +226,11 @@ export default function GuidesPage() {
       {/* Footer */}
       <footer className="border-t border-gray-100 bg-white py-6 text-center">
         <p className="text-xs text-gray-400">
-          Part of the{" "}
+          {tx("Part of the")}{" "}
           <Link href="/library" className="underline hover:text-brand-teal-800">
-            ModulCA Knowledge Library
+            {tx("ModulCA Knowledge Library")}
           </Link>
-          . Guides are updated regularly with current regulations and pricing.
+          . {tx("Guides are updated regularly with current regulations and pricing.")}
         </p>
       </footer>
     </div>

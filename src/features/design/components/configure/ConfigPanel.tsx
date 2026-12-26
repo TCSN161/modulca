@@ -130,7 +130,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                 const missing = fit && fit.penalty === 0 ? [] : missingSides(preset);
                 // fits the solid walls but still clashes with a door / path at every turn
                 const doorMisfit = !missing.length && !!fit && fit.penalty >= 100;
-                const text = presetText(preset, lang);
+                const text = presetText(preset, lang, mod.moduleType);
                 return (
                   <button
                     key={preset.id}
@@ -315,7 +315,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
               <div className="flex justify-between">
                 <span className="text-gray-500">{tx("Layout")}</span>
                 <span className="font-medium text-brand-teal-800">
-                  {(() => { const p = getPreset(mod.moduleType, mod.layoutPreset) || fallbackPreset(mod.moduleType); return p ? presetText(p, lang).name : tx("Default"); })()}
+                  {(() => { const p = getPreset(mod.moduleType, mod.layoutPreset) || fallbackPreset(mod.moduleType); return p ? presetText(p, lang, mod.moduleType).name : tx("Default"); })()}
                 </span>
               </div>
               <div className="flex justify-between">

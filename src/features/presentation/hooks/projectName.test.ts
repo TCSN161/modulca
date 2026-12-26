@@ -13,6 +13,10 @@ describe("BUG-ST07 — presentation uses the project name", () => {
   it("falls back to the default for blank names", () => {
     expect(pickProjectName("p1", {}, "   ")).toBe(DEFAULT_PROJECT_NAME);
   });
+  it("the default follows the UI language, a real name does not change", () => {
+    expect(pickProjectName("p1", {}, null, "Proiectul meu")).toBe("Proiectul meu");
+    expect(pickProjectName("p1", {}, "Casa Ana", "Proiectul meu")).toBe("Casa Ana");
+  });
   it("builds a safe PDF filename", () => {
     expect(presentationFileName("Smoke Test 1.03")).toBe("Smoke_Test_1.03_Presentation.pdf");
     expect(presentationFileName('a/b:c*"d')).toBe("abcd_Presentation.pdf");
