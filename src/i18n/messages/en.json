@@ -850,7 +850,7 @@
     "metaDescription": "Insights on modular construction, AI architecture, building regulations, costs, and sustainable design in Romania and Europe.",
     "title": "ModulCA Blog",
     "subtitle": "Insights on modular construction, AI-powered design, and building in Romania & Europe.",
-    "count": "{count} articles · Updated weekly",
+    "count": "{count} articles · Latest article: {date}",
     "minRead": "{min} min read",
     "language": "Language: {name}",
     "allArticles": "All Articles",

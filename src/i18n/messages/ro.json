@@ -850,7 +850,7 @@
     "metaDescription": "Articole despre construcția modulară, arhitectura cu AI, reglementări, costuri și proiectare sustenabilă în România și Europa.",
     "title": "Blog ModulCA",
     "subtitle": "Articole despre construcția modulară, proiectarea cu AI și construirea în România și Europa.",
-    "count": "Articole: {count} · Actualizat săptămânal",
+    "count": "Articole: {count} · Ultimul articol: {date}",
     "minRead": "{min} min de citit",
     "language": "Limba: {name}",
     "allArticles": "Toate articolele",

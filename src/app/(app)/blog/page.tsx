@@ -48,6 +48,10 @@ export default async function BlogPage() {
   const locale = (await getLocale()) as Locale;
   const sortedArticles = getLocalizedArticles(locale);
   const dateLocale = locale === "ro" ? "ro-RO" : locale === "nl" ? "nl-NL" : "en-US";
+  const formatDate = (date: string | number) =>
+    new Date(date).toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric" });
+  const times = sortedArticles.map((a) => new Date(a.date).getTime()).filter(Number.isFinite);
+  const latest = times.length > 0 ? formatDate(Math.max(...times)) : null;
   const allTags = Array.from(new Set(sortedArticles.flatMap((a) => a.tags))).sort();
 
   return (
@@ -68,9 +72,11 @@ export default async function BlogPage() {
           <p className="text-gray-500">
             {t("subtitle")}
           </p>
-          <p className="mt-2 text-xs text-gray-400">
-            {t("count", { count: sortedArticles.length })}
-          </p>
+          {latest && (
+            <p className="mt-2 text-xs text-gray-400">
+              {t("count", { count: sortedArticles.length, date: latest })}
+            </p>
+          )}
         </div>
 
         {/* Tag cloud */}
@@ -96,11 +102,7 @@ export default async function BlogPage() {
               >
                 <div className="flex items-center gap-3 mb-2">
                   <span className="text-xs text-gray-400">
-                    {new Date(article.date).toLocaleDateString(dateLocale, {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                    {formatDate(article.date)}
                   </span>
                   <span className="text-xs text-gray-300">&middot;</span>
                   <span className="text-xs text-gray-400">{t("minRead", { min: article.readMinutes })}</span>

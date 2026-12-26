@@ -10,7 +10,7 @@ const code = [...readdirSync(DIR).map((f) => `${DIR}/${f}`), "src/app/(app)/proj
 /** tx("…") calls, and labels kept in constants or passed to a card (label: "…", services={["…"]}). */
 const inCode = [
   ...[...code.matchAll(/\btx\(("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]) as string),
-  ...[...code.matchAll(/\blabel: "([^"]+)"|\b(?:tier|description|feeHint)="([^"]+)"/g)].map((m) => m[1] ?? m[2]),
+  ...[...code.matchAll(/\blabel: "([^"]+)"|\b(?:tier|description)="([^"]+)"/g)].map((m) => m[1] ?? m[2]),
   ...[...code.matchAll(/services=\{(\[[^\]]*\])\}/g)].flatMap((m) => JSON.parse(m[1]) as string[]),
 ];
 const inData = [

@@ -85,7 +85,8 @@ export default function ClientBrief() {
             {tx("Proposal Template")}
           </h3>
           <p className="text-[11px] text-gray-400">
-            {tx("Use the 80/20 tiered pricing strategy: offer 3 tiers to increase revenue by up to 27%. Based on Eric Reinholdt's “Architect + Entrepreneur” framework.")}
+            {tx("Offer the client 3 options: Essential, Complete and Executive. They compare more easily and choose what suits them.")}{" "}
+            <strong className="text-gray-500">{tx("You set your own fee.")}</strong>
           </p>
 
           {/* Pre-built tier suggestions */}
@@ -94,19 +95,16 @@ export default function ClientBrief() {
               tier="Essential"
               description="Core design services through planning permission"
               services={["Site survey & brief", "Concept design (2 options)", "Planning application drawings", "Basic cost estimate"]}
-              feeHint="15-20% of construction cost"
             />
             <ProposalTierCard
               tier="Complete"
               description="Full design and technical documentation"
               services={["Everything in Essential", "Detailed design & material selection", "Technical/manufacturing drawings", "Tender documentation", "Contractor selection support"]}
-              feeHint="25-30% of construction cost"
             />
             <ProposalTierCard
               tier="Executive"
               description="All-inclusive project management"
               services={["Everything in Complete", "Factory production monitoring", "Site supervision & assembly oversight", "Change order management", "Handover & 12-month review"]}
-              feeHint="35-45% of construction cost"
             />
           </div>
 
@@ -151,20 +149,15 @@ function ProposalTierCard({
   tier,
   description,
   services,
-  feeHint,
 }: {
   tier: string;
   description: string;
   services: string[];
-  feeHint: string;
 }) {
   const tx = useArchitectText();
   return (
     <div className="rounded-lg border border-gray-100 p-3 hover:border-brand-teal-200 transition-colors">
-      <div className="flex items-center justify-between mb-1">
-        <span className="text-xs font-bold text-brand-teal-800">{tx(tier)}</span>
-        <span className="text-[9px] text-gray-400">{tx(feeHint)}</span>
-      </div>
+      <p className="mb-1 text-xs font-bold text-brand-teal-800">{tx(tier)}</p>
       <p className="text-[10px] text-gray-500 mb-1.5">{tx(description)}</p>
       <ul className="space-y-0.5">
         {services.map((s, i) => (

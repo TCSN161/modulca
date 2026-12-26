@@ -850,7 +850,7 @@
     "metaDescription": "Artikelen over modulair bouwen, architectuur met AI, bouwregels, kosten en duurzaam ontwerp in Roemenië en Europa.",
     "title": "ModulCA-blog",
     "subtitle": "Artikelen over modulair bouwen, ontwerpen met AI en bouwen in Roemenië en Europa.",
-    "count": "Artikelen: {count} · Wekelijks bijgewerkt",
+    "count": "Artikelen: {count} · Nieuwste artikel: {date}",
     "minRead": "{min} min leestijd",
     "language": "Taal: {name}",
     "allArticles": "Alle artikelen",
