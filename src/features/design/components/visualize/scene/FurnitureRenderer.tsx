@@ -9,6 +9,10 @@ import { modelFrame, type FurnitureItem } from "../../../layouts";
 import { makeGlbLit } from "../../shared/glbMaterials";
 import { fitScale, realGlbPath } from "../../shared/realModels";
 import type { FurnitureOverride } from "../../../store";
+import { useUiText } from "@/i18n/useUiText";
+
+/** Our own copy: without a font the label library downloads one from another server, and the room stays empty until it arrives. */
+const LABEL_FONT = "/fonts/pdf/Inter-Regular.woff";
 
 /* ------------------------------------------------------------------ */
 /*  GLB Model loader — maps furniture labels to Kenney models          */
@@ -518,6 +522,7 @@ export function FurniturePiece({
 }: FurniturePieceProps) {
   const [hovered, setHovered] = useState(false);
   useCursor(hovered);
+  const tx = useUiText();
 
   // Robust override validation: only use override if finite and in module bounds
   const MODULE_SZ = 3; // match MODULE_SIZE
@@ -622,9 +627,9 @@ export function FurniturePiece({
         color="#555"
         anchorX="center"
         anchorY="bottom"
-        font={undefined}
+        font={LABEL_FONT}
       >
-        {item.label}
+        {tx(item.label)}
       </Text>
     </group>
   );
