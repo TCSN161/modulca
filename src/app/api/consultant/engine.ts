@@ -3,16 +3,12 @@
  * tier system prompts, RAG over the knowledge library, tier depth and the local-KB fallback.
  * Used by ./route.ts (web chat) and ../telegram/webhook (Telegram pilot).
  */
-import { readFile } from "fs/promises";
-import { join } from "path";
-import { ARTICLES } from "@/knowledge/_index";
-import type { KBDocumentMeta } from "@/knowledge/_types";
 import { searchBooks, BOOK_REGISTRY } from "@/knowledge/15-books/_registry";
 import { getTierConfig as getAuthTierConfig, type AccountTier } from "@/features/auth/types";
 import { expandQuery } from "./queryExpansion";
+import { getIndex, pickSections, searchSections, sectionText } from "./rag/sections";
+import { detectRegion } from "./rag/region";
 import { CATUC_FACTS, CATUC_RANK_BOOST, PRE_CATUC_NOTE, isCatucAware, isCatucQuestion, isPreCatucContent } from "./catucFacts";
-
-const KB_ROOT = join(process.cwd(), "src", "knowledge");
 
 /* ------------------------------------------------------------------ */
 /*  Tier-specific system prompts                                       */
@@ -102,92 +98,6 @@ export function getSystemPrompt(tier: string): string {
 }
 
 /* ------------------------------------------------------------------ */
-/*  RAG: Score and retrieve relevant KB articles                       */
-/* ------------------------------------------------------------------ */
-
-/** Region detection keywords */
-const REGION_HINTS: Record<string, string[]> = {
-  RO: ["romania", "romanian", "bucuresti", "bucharest", "cluj", "timisoara", "autorizatie", "certificat", "urbanism", "p100", "c107", "np i7"],
-  NL: ["netherlands", "dutch", "holland", "amsterdam", "rotterdam", "den haag", "utrecht", "bouwbesluit", "bbl", "omgevingswet", "beng", "kadaster", "waterschap", "kwaliteitsborger", "flexwonen"],
-  DE: ["germany", "german", "deutschland", "berlin", "munich", "münchen", "hamburg", "frankfurt", "bauordnung", "mbo", "geg", "enev", "din 4102", "din 18040", "din 4109", "bebauungsplan", "grundbuch", "kfw"],
-  FR: ["france", "french", "paris", "lyon", "marseille", "re2020", "rt2012", "avis technique", "dtu", "permis de construire", "cadastre", "plu", "urbanisme"],
-  BE: ["belgium", "belgian", "belgique", "brussels", "bruxelles", "flanders", "wallonia", "epb", "peb", "nbn", "bouwbesluit", "stedenbouwkundig", "kadaster"],
-  EU: ["european", "eu ", "eurocode", "epbd", "ce marking", "cpr"],
-};
-
-function detectRegion(question: string): string | null {
-  const q = expandQuery(question);
-  let bestRegion: string | null = null;
-  let bestScore = 0;
-  for (const [region, hints] of Object.entries(REGION_HINTS)) {
-    let score = 0;
-    for (const hint of hints) {
-      if (q.includes(hint)) score += hint.length;
-    }
-    if (score > bestScore) {
-      bestScore = score;
-      bestRegion = region;
-    }
-  }
-  return bestScore > 0 ? bestRegion : null;
-}
-
-function scoreArticle(article: KBDocumentMeta, question: string, detectedRegion: string | null): number {
-  // Diacritics stripped + CATUC/permit aliases expanded to KB tag vocabulary
-  const q = expandQuery(question);
-  const words = q.split(/\s+/).filter((w) => w.length > 2);
-  let score = 0;
-
-  // Tag matches (strongest signal)
-  for (const tag of article.tags) {
-    if (q.includes(tag)) score += tag.length * 3;
-    for (const w of words) {
-      if (tag.includes(w)) score += w.length;
-    }
-  }
-
-  // Title word matches
-  const titleLower = article.title.toLowerCase();
-  for (const w of words) {
-    if (titleLower.includes(w)) score += w.length * 2;
-  }
-
-  // Category match
-  const catLower = article.category.toLowerCase();
-  for (const w of words) {
-    if (catLower.includes(w)) score += w.length;
-  }
-
-  // Region boost: if user asks about NL, boost NL articles
-  if (detectedRegion && article.region === detectedRegion) {
-    score += 15;
-  }
-  // EU articles get a small boost when any region is detected (they're always relevant)
-  if (detectedRegion && article.region === "EU") {
-    score += 5;
-  }
-
-  // ModulCA articles always get a small baseline boost (platform context)
-  if (article.category === "modulca") {
-    score += 3;
-  }
-
-  return score;
-}
-
-async function loadArticleContent(filePath: string): Promise<string> {
-  try {
-    const fullPath = join(KB_ROOT, filePath);
-    const raw = await readFile(fullPath, "utf-8");
-    // Strip YAML frontmatter
-    const match = raw.match(/^---\n[\s\S]*?\n---\n([\s\S]*)$/);
-    return match ? match[1].trim() : raw.trim();
-  } catch {
-    return "";
-  }
-}
-
-/* ------------------------------------------------------------------ */
 /*  Tier-based context depth                                           */
 /*  Derives AI consultant quality from canonical tier config in        */
 /*  src/features/auth/types.ts (aiConsultantTier field).               */
@@ -238,45 +148,25 @@ export function getConsultantConfig(tier: AccountTier): ConsultantTierConfig {
 
 export interface RAGResult { context: string; articlesUsed: string[] }
 
+/** Shown when nothing in the library matches the question. */
+const DEFAULT_QUESTION = "ModulCA platform overview, module system, room dimensions";
+
+/** The library sections that best match the question (rag/sections.ts). */
 export async function buildRAGContext(question: string, maxArticles = 4, maxChars = 6000): Promise<RAGResult> {
   const detectedRegion = detectRegion(question);
+  // CATUC / permit aliases expanded to KB vocabulary; CATUC-aware articles rank first on permit questions (BUG-ST13)
   const catucQ = isCatucQuestion(question);
+  let found = await searchSections(expandQuery(question), detectedRegion, (a) => (catucQ && isCatucAware(a) ? CATUC_RANK_BOOST : 0));
+  if (found.length === 0) found = await searchSections(DEFAULT_QUESTION, null);
 
-  // Score all articles; on CATUC/permit questions CATUC-aware articles rank first (BUG-ST13)
-  const scored = ARTICLES.map((a) => ({
-    article: a,
-    score: scoreArticle(a, question, detectedRegion) + (catucQ && isCatucAware(a) ? CATUC_RANK_BOOST : 0),
-  }))
-    .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, maxArticles);
-
-  if (scored.length === 0) {
-    // Fall back to ModulCA overview + most popular categories
-    scored.push(
-      { article: ARTICLES.find((a) => a.id === "modulca-platform")!, score: 1 },
-      { article: ARTICLES.find((a) => a.id === "room-dimensions")!, score: 1 },
-    );
-  }
-
-  // Load article content
-  const sections: string[] = [];
-  let totalChars = 0;
-  for (const { article } of scored) {
-    if (!article?.filePath) continue;
-    const content = await loadArticleContent(article.filePath);
-    if (!content) continue;
-    // Trim to fit within budget
-    const trimmed = content.slice(0, Math.min(content.length, maxChars - totalChars));
-    if (trimmed.length < 100) break; // Not enough room for meaningful content
-    const legacyNote = isPreCatucContent(article, content) ? `\n> ${PRE_CATUC_NOTE}\n` : "";
-    sections.push(`## [${article.title}]${legacyNote}\n${trimmed}`);
-    totalChars += trimmed.length;
-    if (totalChars >= maxChars) break;
-  }
-
-  const articleIds = scored.filter(s => s.article?.filePath).map(s => s.article.id);
-  if (sections.length === 0) return { context: "", articlesUsed: [] };
+  const { bodies } = await getIndex();
+  const groups = pickSections(found, maxArticles, maxChars);
+  if (groups.length === 0) return { context: "", articlesUsed: [] };
+  const sections = groups.map(({ article, sections: parts }) => {
+    const legacyNote = isPreCatucContent(article, bodies.get(article.id) ?? "") ? `\n> ${PRE_CATUC_NOTE}\n` : "";
+    return `## [${article.title}]${legacyNote}\n${sectionText(parts)}`;
+  });
+  const articleIds = groups.map((g) => g.article.id);
   const regionNote = detectedRegion ? `\n\nDetected region context: ${detectedRegion}` : "";
 
   // Find relevant book references (search by question keywords)
@@ -306,24 +196,10 @@ export async function buildRAGContext(question: string, maxArticles = 4, maxChar
 /* ------------------------------------------------------------------ */
 
 export async function getLocalAnswer(question: string): Promise<string> {
-  const detectedRegion = detectRegion(question);
-
-  // Score articles using the same RAG scorer
-  const scored = ARTICLES.map((a) => ({
-    article: a,
-    score: scoreArticle(a, question, detectedRegion),
-  }))
-    .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 2);
-
-  if (scored.length > 0 && scored[0].article.filePath) {
-    const content = await loadArticleContent(scored[0].article.filePath);
-    if (content) {
-      // Return the first ~2000 chars of the best matching article
-      const trimmed = content.length > 2000 ? content.slice(0, 2000) + "\n\n..." : content;
-      return trimmed + "\n\n---\n*Answered from ModulCA Knowledge Library. For more detailed questions, please try again when AI providers are available.*";
-    }
+  // Same search as the AI context: the best sections of the best article
+  const [best] = pickSections(await searchSections(expandQuery(question), detectRegion(question)), 1, 2000);
+  if (best) {
+    return `**${best.article.title}**\n\n${sectionText(best.sections)}\n\n---\n*Answered from ModulCA Knowledge Library. For more detailed questions, please try again when AI providers are available.*`;
   }
 
   return "I'm your ModulCA architectural consultant. I can help with:\n\n" +
