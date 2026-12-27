@@ -9,8 +9,11 @@
 import type { AnnexGroup, AnnexKind } from "@/features/design/annex/annexTypes";
 import type { PermitRoute } from "@/features/design/permits/route";
 
-/** The calculator's uses: the annex kinds, with "Magazie / atelier" split in two (MAIN, 18 Dec 2026). */
-export type CalcKind = Exclude<AnnexKind, "shed-workshop"> | "shed" | "workshop";
+/**
+ * The calculator's uses: the annex kinds, with "Magazie / atelier" split in two (MAIN, 18 Dec 2026)
+ * and the summer kitchen in two heights, 2.5 m and 3 m (Costin, 27 Dec 2026).
+ */
+export type CalcKind = Exclude<AnnexKind, "shed-workshop"> | "shed" | "workshop" | "summer-kitchen-tall";
 
 export type PricedRoute = Exclude<PermitRoute, "unknown">;
 

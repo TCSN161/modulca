@@ -52,11 +52,38 @@ describe("annex calculator", () => {
         expect(r.route.route, kind).toBe("notification");
         expect(r.stepKey).toBe("N1");
         expect(r.project).toMatchObject({ eur: 790, group: "B" });
-        expect(r.unnamedUse).toBe(kind === "workshop");
+        expect(r.unnamedUse).toBe(kind === "workshop" ? "workshop" : null);
       }
     }
-    expect(calculate({ kind: "workshop", place: "rural", modules: 3 }).unnamedUse).toBe(false);
+    expect(calculate({ kind: "workshop", place: "rural", modules: 3 }).unnamedUse).toBeNull();
     expect(calculate({ kind: "workshop", place: "urban", modules: 1 }).route.route).toBe("ac");
+  });
+
+  it("summer kitchen: 2.5 m without formalities, 3 m on notification (Costin, 27 Dec 2026)", () => {
+    for (const modules of [1, 2]) {
+      const low = calculate({ kind: "summer-kitchen", place: "rural", modules });
+      expect(low.heightM).toBe(2.5);
+      expect(low.project).toMatchObject({ eur: 199, route: "none" });
+      const tall = calculate({ kind: "summer-kitchen-tall", place: "rural", modules });
+      expect(tall.heightM).toBe(3);
+      expect(tall.lowModule).toBe(false);
+      expect(tall.stepKey).toBe("N1");
+      expect(tall.project).toMatchObject({ eur: 790, route: "notification", group: "B" });
+      expect(tall.execution).toEqual(low.execution);
+      expect(tall.unnamedUse).toBeNull();
+    }
+    expect(calculate({ kind: "summer-kitchen-tall", place: "urban", modules: 1 }).project).toMatchObject({ eur: 990, route: "ac" });
+  });
+
+  it("garden lounge: notification, because the law does not name it (Costin, 27 Dec 2026)", () => {
+    for (const modules of [1, 2]) {
+      const r = calculate({ kind: "garden-lounge", place: "rural", modules });
+      expect(r.stepKey).toBe("N1");
+      expect(r.project).toMatchObject({ eur: 790, route: "notification", group: "B" });
+      expect(r.unnamedUse).toBe("garden-lounge");
+    }
+    expect(calculate({ kind: "garden-lounge", place: "rural", modules: 3 }).unnamedUse).toBeNull();
+    expect(calculate({ kind: "garden-lounge", place: "urban", modules: 1 }).route.route).toBe("ac");
   });
 
   it("the prefilled offer message fits the 200 characters /contact keeps", () => {

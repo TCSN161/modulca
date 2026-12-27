@@ -8,7 +8,7 @@
  * price (projectPrices.ts). The route comes from permits/route.ts.
  */
 import { ANNEX_TYPES, type AnnexType } from "@/features/design/annex/annexTypes";
-import { MODULE_HEIGHTS } from "@/features/design/annex/moduleHeight";
+import { MODULE_HEIGHTS, type HeightVariant } from "@/features/design/annex/moduleHeight";
 import { computeDesignStats, type ModuleConfig } from "@/features/design/store";
 import {
   ANNEX_NO_FORMALITIES_MAX_M2,
@@ -39,14 +39,30 @@ export const CLEAR_M2_PER_MODULE = { min: 6.3, max: 7.3 } as const;
 /** Annex uses the calculator offers: the ones that ship now ("soon" stays in the permit question only). */
 export interface CalcType extends AnnexType {
   id: CalcKind;
+  /** module height, when it is not the usual one of the use (low if allowed, else standard) */
+  height?: HeightVariant;
 }
 
 /**
  * "Magazie / atelier" is two choices: art. 299 (2) c) names sheds ("magazii") among the
  * annexes without formalities, but not workshops, so a workshop is shown on notification
  * (likelyRoute N1, as for the garden office). Checkout groups: shed A, workshop B.
+ * Costin, 27 Dec 2026 (the architect still has to confirm both):
+ *  - summer kitchen: two choices, because only the 2.5 m module can go without formalities;
+ *    the 3 m one is over the height limit, so notification;
+ *  - garden lounge: the law does not name it, so notification, as for the workshop.
  */
-function splitShed(a: AnnexType): CalcType[] {
+function splitUses(a: AnnexType): CalcType[] {
+  if (a.kind === "garden-lounge") return [{ ...a, id: a.kind, likelyRoute: { route: "N1", sure: false, open: [1] } }];
+  if (a.kind === "summer-kitchen") {
+    return [
+      { ...a, id: "summer-kitchen", label: { ro: "Bucătărie de vară, 2,5 m înălțime", en: "Summer kitchen, 2.5 m high", nl: "Zomerkeuken, 2,5 m hoog" } },
+      {
+        ...a, id: "summer-kitchen-tall", height: "medium", likelyRoute: { route: "N1", sure: true },
+        label: { ro: "Bucătărie de vară, 3 m înălțime", en: "Summer kitchen, 3 m high", nl: "Zomerkeuken, 3 m hoog" },
+      },
+    ];
+  }
   if (a.kind !== "shed-workshop") return [{ ...a, id: a.kind }];
   return [
     { ...a, id: "shed", group: "A", likelyRoute: { route: "F1", sure: true }, label: { ro: "Magazie", en: "Shed", nl: "Schuur" } },
@@ -54,7 +70,7 @@ function splitShed(a: AnnexType): CalcType[] {
   ];
 }
 
-export const CALC_TYPES: CalcType[] = ANNEX_TYPES.filter((a) => a.status === "active").flatMap(splitShed);
+export const CALC_TYPES: CalcType[] = ANNEX_TYPES.filter((a) => a.status === "active").flatMap(splitUses);
 
 /** Room type the price list knows for a use: a pergola / terrace is an open deck. */
 function priceRoomType(a: AnnexType): string {
@@ -109,8 +125,8 @@ export interface CalcResult {
   routeAssumed: boolean;
   stepKey: StepRouteKey | null;
   steps: RouteStep[];
-  /** small enough for "no formalities", but the law does not name this use */
-  unnamedUse: boolean;
+  /** small enough for "no formalities", but the law does not name this use: which explanation to show */
+  unnamedUse: "workshop" | "garden-lounge" | null;
 }
 
 const round = (n: number, step: number) => Math.round(n / step) * step;
@@ -132,8 +148,9 @@ export function calculate({ kind, place, modules }: CalcInputs): CalcResult {
   };
   const grossM2 = computeDesignStats(mods, "standard").totalArea;
 
-  const lowModule = type.lowModuleOk;
-  const heightM = MODULE_HEIGHTS[lowModule ? "low" : "standard"].totalM;
+  const height = type.height ?? (type.lowModuleOk ? "low" : "standard");
+  const lowModule = height === "low";
+  const heightM = MODULE_HEIGHTS[height].totalM;
   const inputs: Partial<RouteInputs> = {
     kind: "annex",
     annexType: type.kind,
@@ -166,7 +183,10 @@ export function calculate({ kind, place, modules }: CalcInputs): CalcResult {
     routeAssumed: likely !== null,
     stepKey,
     steps: stepKey ? ROUTE_STEPS[stepKey] : [],
-    unnamedUse: type.id === "workshop" && route.route === "notification" && grossM2 <= ANNEX_NO_FORMALITIES_MAX_M2,
+    unnamedUse:
+      (type.id === "workshop" || type.id === "garden-lounge") && route.route === "notification" && grossM2 <= ANNEX_NO_FORMALITIES_MAX_M2
+        ? type.id
+        : null,
   };
 }
 

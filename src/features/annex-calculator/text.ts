@@ -114,6 +114,16 @@ export const CALC_TEXT = {
     "This use needs the tall module ({h} m), so it cannot go without formalities (2.5 m at most).",
     "Dit gebruik vraagt de hoge module ({h} m), dus zonder formaliteiten kan niet (hoogstens 2,5 m).",
   ),
+  heightChosen: t(
+    "Modul de {h} m înălțime totală: peste limita de 2,5 m pentru „fără formalități”.",
+    "Module of {h} m total height: over the 2.5 m limit for going without formalities.",
+    "Module van {h} m totale hoogte: boven de grens van 2,5 m voor zonder formaliteiten.",
+  ),
+  unnamedLounge: t(
+    "Legea nu numește lounge-ul de grădină printre anexele fără formalități. De aceea îți arătăm notificarea.",
+    "The law does not name the garden lounge among the annexes without formalities. That is why we show the notification.",
+    "De wet noemt de tuinlounge niet bij de bijgebouwen zonder formaliteiten. Daarom tonen we de melding.",
+  ),
   unnamedUse: t(
     "Legea numește magaziile printre anexele fără formalități, dar nu și atelierele. De aceea îți arătăm notificarea.",
     "The law names sheds among the annexes without formalities, but not workshops. That is why we show the notification.",
