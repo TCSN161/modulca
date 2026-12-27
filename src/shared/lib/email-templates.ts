@@ -102,7 +102,7 @@ export function upgradeEmailHtml(tier: string, displayName?: string): string {
     : [
         `Up to ${cfg.maxModules} modules with custom sizes`,
         `${renders} (${res})`,
-        "DWG/DXF export for CAD",
+        "All 6 drawing types + PDF export",
         known === "constructor" ? "White-label branding + unlimited team" : "Team collaboration + client dashboard",
         known === "constructor" ? "Dedicated account manager" : "Priority support",
       ];

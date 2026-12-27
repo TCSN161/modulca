@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Kan ik exporteren naar CAD?",
-          "answer": "PDF-export is beschikbaar in alle betaalde abonnementen. DWG-export (voor AutoCAD/Revit) is inbegrepen in het Architect-abonnement en hoger. SketchUp- en IFC-export staan op de roadmap."
+          "answer": "PDF-export is beschikbaar in alle betaalde abonnementen. CAD-export is nog niet beschikbaar. We werken aan DXF-export, die je opent in ArchiCAD en AutoCAD."
         }
       }
     }

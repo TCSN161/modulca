@@ -40,7 +40,6 @@ relatedArticles: ["modulca-platform", "modulca-13-steps", "cost-estimation"]
 - **Price**: €49.99/month (€499/year — 2 months free)
 - **Everything in Premium, plus**:
   - 200 AI renders per month (4K)
-  - DWG/DXF export for CAD
   - Team collaboration & client dashboard
   - Unlimited projects
   - Priority support

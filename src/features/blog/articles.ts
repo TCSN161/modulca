@@ -100,7 +100,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         heading: "Automated Technical Drawings",
-        body: "Technical drawings are essential for construction and permits, but traditionally require CAD expertise. ModulCA automatically generates six types of drawings from your design: floor plans, sections, elevations, wall details, MEP layouts, and foundation plans.\n\nThese SVG-based drawings are CAD-quality and can be exported as PDF or DWG for professional use.",
+        body: "Technical drawings are essential for construction and permits, but traditionally require CAD expertise. ModulCA automatically generates six types of drawings from your design: floor plans, sections, elevations, wall details, MEP layouts, and foundation plans.\n\nThese SVG-based drawings are CAD-quality and can be exported as PDF for professional use.",
       },
       {
         heading: "The Future: AI-Assisted Building",

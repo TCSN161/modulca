@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Pot exporta în CAD?",
-          "answer": "Exportul PDF este disponibil pentru toate planurile plătite. Exportul DWG (pentru AutoCAD/Revit) este inclus în planul Arhitect și superior. Exporturile SketchUp și IFC sunt pe foaia de parcurs."
+          "answer": "Exportul PDF este disponibil pentru toate planurile plătite. Exportul CAD nu există încă. Pregătim exportul DXF, care se deschide în ArchiCAD și AutoCAD."
         }
       }
     }
