@@ -20,6 +20,7 @@ Legendă: ✅ citit pe sursă · 🟡 doar din rezumat de căutare · 🧮 calcu
 | Nedecis | Atic pe 4 laturi · verde | | |
 | Nu | Terasă pe care se urcă, în modulul standard | | |
 
+- **De văzut cu ochiul:** [macheta 3D](roof-mockup/2026-12-27-R16-macheta-acoperisuri.html) a celor trei forme din primul lot (se descarcă și se deschide în browser; machetă, neverificată de inginer; sursa este în `roof-mockup/`).
 - **Modulele de cel mult 2,50 m rămân plate.** Nu au rezervă pentru nimic în plus.
 - **O singură alcătuire pentru tot primul lot:** aceleași straturi și același EPDM, doar altă înclinare. Pereții rămân identici, se schimbă numai piesa de deasupra.
 - **Fluturele cere cea mai multă atenție:** strânge apa exact deasupra camerei (§3.6).
@@ -280,7 +281,18 @@ Costul este **relativ la acoperișul plat de azi**; nu avem oferte, deci nu dăm
 
 Două ape scade de la „mare” la „mediu” pe rândurile de desen, detalii și materiale pentru că păstrează aceleași straturi și se limitează la un singur rând.
 
-**Ordinea decisă (Costin, 27 dec):** primul lot = plat cu margine dreaptă, într-o apă, în două ape. După el: patru ape și fluture. În primul lot, propunem întâi alegerea formei și regulile comune, apoi formele în ordinea de mai sus. Felul în care se împarte codul se stabilește separat cu Costin. Mai multe PR-uri deschise ating aceleași fișiere (`store.ts`, `materials.ts`, `memoriu.ts`, `geometry.ts`, `ElevationDrawing.tsx`), deci codul începe după ce acestea intră. **Nu condiționează beta din 11 ianuarie.**
+**Ordinea decisă (Costin, 27 dec):** primul lot = plat cu margine dreaptă, într-o apă, în două ape. După el: patru ape și fluture.
+
+### Reguli convenite pentru cod (27 dec)
+
+1. **PR-uri separate, în ordinea aceasta:** (a) alegerea acoperișului + plat cu margine dreaptă; (b) într-o apă; (c) în două ape. Apoi patru ape, apoi fluture, după un prototip.
+2. **Un acoperiș apare pe site numai când are tot:** 3D, fațade, secțiune, plan de acoperiș, materiale, cost și textele RO/EN/NL.
+3. Modulele de 2,50 m rămân plate.
+4. Proiectele salvate își păstrează acoperișul de azi.
+5. La început, „într-o apă” și „în două ape” numai pentru module pe un rând. Formele în L și pătrat rămân plate.
+6. Costin aprobă prețul fiecărei variante, după ce avem oferte.
+7. Pachetele cu acoperiș nou nu se vând până nu confirmă inginerul.
+8. Codul începe după ce site-ul este din nou pornit și după ce intră PR-urile deschise care ating aceleași fișiere (`store.ts`, `materials.ts`, `memoriu.ts`, `geometry.ts`, `ElevationDrawing.tsx`). **Nu ține în loc beta din 11 ianuarie.**
 
 ---
 
@@ -301,6 +313,8 @@ Citit în `docs/references/catuc/catuc-169-2026-text.md` ✅. Interpretările r�
 ---
 
 ## 6. Întrebări pentru specialiști
+
+Texte scurte, gata de trimis de Costin: [pentru inginer](2026-12-27-R16-intrebari-inginer.txt) · [pentru arhitect](2026-12-27-R16-intrebari-arhitect.txt). Lista completă:
 
 **Inginer**
 1. Panta acoperișului plat: grindă tăiată (12 → 6 cm), grindă înclinată sau pene de PIR? Dar la 2–3 module pe adâncime?
