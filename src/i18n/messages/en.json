@@ -2021,32 +2021,6 @@
         "a3": "The roof is flat, with a slight slope and an EPDM membrane, and the water collects at one edge. You choose the gutter and where the water goes at assembly."
       }
     },
-    "platform": {
-      "title": "What you do on the platform",
-      "subtitle": "Real screenshots from a demo project. The drawings and the permit route are indicative.",
-      "land": {
-        "title": "Land",
-        "text": "Draw your area on the map and place modules on the grid.",
-        "alt": "Map with a drawn area and two placed modules"
-      },
-      "model": {
-        "title": "3D",
-        "text": "See the modules in 3D and move the furniture.",
-        "alt": "3D view of two furnished modules"
-      },
-      "render": {
-        "title": "Renders",
-        "text": "Pick the viewpoint and light, then generate the image.",
-        "alt": "Interior preview in daylight"
-      },
-      "paperwork": {
-        "title": "Paperwork",
-        "text": "Indicative drawings and the steps of the Romanian permit route.",
-        "alt": "List of permit steps"
-      },
-      "demo": "Try it in the demo project, no account needed →",
-      "credit": "Map © OpenStreetMap contributors"
-    },
     "annexPage": {
       "concept": "Concept. ModulCA has no built annexes yet: the texts and images describe the design in the app, not a finished building.",
       "benefitsTitle": "Why it is worth it",

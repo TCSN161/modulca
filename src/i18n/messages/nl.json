@@ -2512,32 +2512,6 @@
         "a3": "Het dak is plat, met een licht afschot en een EPDM-membraan, en het water verzamelt zich aan één rand. De goot en waar het water heen gaat, kies je bij de montage."
       }
     },
-    "platform": {
-      "title": "Wat je op het platform doet",
-      "subtitle": "Echte schermafbeeldingen uit een demoproject. Sommige schermen zijn nog Engelstalig; tekeningen en vergunningsroute zijn indicatief.",
-      "land": {
-        "title": "Grond",
-        "text": "Teken je zone op de kaart en plaats modules op het raster.",
-        "alt": "Kaart met getekende zone en twee geplaatste modules"
-      },
-      "model": {
-        "title": "3D",
-        "text": "Bekijk de modules in 3D en verplaats de meubels.",
-        "alt": "3D-weergave van twee ingerichte modules"
-      },
-      "render": {
-        "title": "Renders",
-        "text": "Kies standpunt en licht en genereer het beeld.",
-        "alt": "Interieurvoorbeeld bij daglicht"
-      },
-      "paperwork": {
-        "title": "Papieren",
-        "text": "Indicatieve tekeningen en de stappen van de Roemeense vergunningsroute.",
-        "alt": "Lijst met vergunningsstappen"
-      },
-      "demo": "Probeer het in het demoproject, zonder account →",
-      "credit": "Kaart © OpenStreetMap-bijdragers"
-    },
     "annexPage": {
       "concept": "Concept. ModulCA heeft nog geen gebouwde bijgebouwen: de teksten en beelden beschrijven het ontwerp in de app, geen opgeleverd gebouw.",
       "benefitsTitle": "Waarom het de moeite waard is",
