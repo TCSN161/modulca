@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useUiText } from "@/i18n/useUiText";
 import { getSupabase, isDemoMode } from "@/shared/lib/supabase";
+import { RECOVERY_CALLBACK_PATH } from "@/shared/lib/authCallback";
 
 export default function ResetPasswordPage() {
   const tx = useUiText();
@@ -34,7 +35,7 @@ export default function ResetPasswordPage() {
     }
 
     const { error: resetError } = await sb.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback`,
+      redirectTo: `${window.location.origin}${RECOVERY_CALLBACK_PATH}`,
     });
 
     if (resetError) {

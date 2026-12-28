@@ -122,8 +122,8 @@ Use the escalation chain in §3. Do not wait for full scope before alerting — 
              │             └──────────────────────────┘
              ▼
 ┌──────────────────────────┐
-│ MCA Administrator:       │  Muraru Petria (signs notifications on behalf of MCA SRL)
-│ Muraru Petria            │
+│ MCA Administrator:       │  MCA administrator (signs notifications on behalf of MCA SRL)
+│ (private company file)   │
 └────────────┬─────────────┘
              │
              ▼
@@ -132,7 +132,7 @@ Use the escalation chain in §3. Do not wait for full scope before alerting — 
 └──────────────────────────┘
 ```
 
-**On-call expectation**: the founder carries a phone reachable 24/7. If the founder is incapacitated, Muraru Petria (MCA administrator) acts as backup authority to sign notifications and external communications.
+**On-call expectation**: the founder carries a phone reachable 24/7. If the founder is incapacitated, the MCA administrator acts as backup authority to sign notifications and external communications.
 
 ---
 
@@ -200,7 +200,7 @@ sistemele operate de ATELIER DE PROIECTARE MCA S.R.L. (CUI RO35294600).
 Atașăm [formularul ANSPDCP completat] și rămânem la dispoziție pentru clarificări.
 
 Cu stimă,
-[Muraru Petria, Administrator]
+[Administrator name, Administrator]
 ATELIER DE PROIECTARE MCA S.R.L.
 privacy@modulca.eu
 ```

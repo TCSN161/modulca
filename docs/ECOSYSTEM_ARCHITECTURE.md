@@ -56,13 +56,13 @@ Democratizăm accesul la expertiză arhitecturală, urbanistică, de construcți
 
 | Entitate | Tip | Rol | Actori cheie |
 |---|---|---|---|
-| **MCA SRL** | Societate comercială (for-profit) | Produse SaaS + servicii comerciale | Asociat unic: [Costin]. Administrator: **Muraru Petria** |
+| **MCA SRL** | Societate comercială (for-profit) | Produse SaaS + servicii comerciale | Asociat unic: [Costin]. Administrator: numele în dosarul firmei (privat) |
 | **UII ONG** | Organizație non-guvernamentală | Cercetare, educație, interes public, grant-uri | Președinte + Cofondator: [Costin] |
 
 ### Implicații operationale
 
 **Separarea semnăturilor** (avantaj):
-- Contracte inter-entități (UII ↔ MCA): **Costin semnează pt UII, Muraru Petria semnează pt MCA**.
+- Contracte inter-entități (UII ↔ MCA): **Costin semnează pt UII, administratorul MCA semnează pt MCA**.
 - Elimină percepția de self-dealing. Rămân cerințele de related party transactions la nivel ANAF, dar paperwork-ul e curat.
 
 **Separation of concerns**:
@@ -220,7 +220,7 @@ Pentru 1 founder + AI agents, monorepo câștigă pe toate criteriile relevante.
 
 **Tech**: `apps/admin` în monorepo. Auth: admin role în `@archi/saas`. Deploy privat (IP allowlist + 2FA).
 
-**Acces**: [Costin] + Muraru Petria (admin MCA) + cofondator UII (cand apare caz UII-specific). Roles differentiate ce vede fiecare.
+**Acces**: [Costin] + administratorul MCA + cofondator UII (cand apare caz UII-specific). Roles differentiate ce vede fiecare.
 
 ### Data architecture
 
@@ -663,18 +663,18 @@ CSR = bani companii mari alocați anual pentru cauze sociale/environmentale. **U
 **T1. UII licențiază tech de la MCA**
 - Scop: UII poate folosi `@archi/kb`, `@archi/crisis` în activități non-profit
 - Preț: nominal (€100-500/an) sau royalty pe grant amount (1-5%)
-- Semnare: Costin (UII) + Muraru Petria (MCA)
+- Semnare: Costin (UII) + administratorul MCA
 
 **T2. MCA sponsorizează UII (CSR)**
 - Scop: MCA donează UII pentru research/misiune publică
 - Sumă: anual, funcție de profit MCA
 - Deductibil: 20% impozit profit MCA
-- Semnare: Muraru Petria (MCA) + Costin (UII)
+- Semnare: administratorul MCA + Costin (UII)
 
 **T3. UII subcontractează MCA (când grant câștigat)**
 - Scop: UII câștigă grant → subcontractează dezvoltare/integrare la MCA
 - Preț: piață, documentat
-- Semnare: Costin (UII) + Muraru Petria (MCA)
+- Semnare: Costin (UII) + administratorul MCA
 
 **T4. Joint venture pe grant specific**
 - Scop: Aplicație grant ca consortium MCA + UII + terți
@@ -811,7 +811,7 @@ STRIPE_LIVE_SECRET=sk_live_xxx STRIPE_LIVE_PUBLISHABLE=pk_live_xxx \
 | Persoană | Rol | Entitate |
 |---|---|---|
 | **Costin** | Founder & strategic lead | MCA SRL (asociat unic), UII ONG (președinte + cofondator) |
-| **Muraru Petria** | Administrator | MCA SRL |
+| **Administratorul MCA** | Administrator | MCA SRL |
 | *[Cofondator UII]* | Cofondator | UII ONG |
 
 ---
