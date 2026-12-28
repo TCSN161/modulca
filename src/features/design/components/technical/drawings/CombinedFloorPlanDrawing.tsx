@@ -9,7 +9,7 @@ import { coverOf, isCoveredTerrace } from "../../../terraceRoof";
 import { WALL_THICKNESS } from "../drawingConstants";
 import { DIM_HALO } from "./dimensionText";
 import { PlanFurniture } from "./PlanTexts";
-import { AxisChain, PlanAxes } from "./PlanAxes";
+import { AXIS_RED, AxisChain, PlanAxes } from "./PlanAxes";
 import TimberPlan, { doorSwings, structuralAxes } from "./TimberPlan";
 import { cellCentreMm, gridSpanMm } from "./pitchGrid";
 
@@ -117,14 +117,14 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
               ]}
               x={mx} y={my} pxPerM={1000 * S} size={Math.min(8, modW / 24)}
               keepClear={[...swings, { x: originX, y: cutY - 2, w: drawW, h: 4 }]}
-              patternId={`ch-${mod.row}-${mod.col}`} tx={tx}
+              tx={tx}
             />
           </g>
         );
       })}
 
       <TimberPlan modules={modules} x={originX} y={originY} pxPerM={px} />
-      <PlanAxes axes={axes} x={originX} y={originY} w={drawW} h={drawH} pxPerM={px} top={TOP.circle} left={LEFT.circle} />
+      <PlanAxes axes={axes} x={originX} y={originY} w={drawW} h={drawH} pxPerM={px} top={TOP.circle} left={LEFT.circle} color={AXIS_RED} />
 
       {/* ═══ DIMENSION CHAINS ═══ */}
       {/* Top — overall width with per-module breakdown */}

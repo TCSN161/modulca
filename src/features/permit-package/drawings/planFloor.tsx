@@ -8,6 +8,10 @@
  * drawing, so the app itself is unchanged. DOM SVG in A3 paper mm.
  */
 import { getModuleLayout } from "@/features/design/layoutRotation";
+import { hasSymbol } from "@/features/design/components/planSymbols/furniture";
+import PlanFurnitureSymbols from "@/features/design/components/planSymbols/PlanFurnitureSymbols";
+import { AXIS_RED } from "@/features/design/components/technical/drawings/PlanAxes";
+import { freeSpot, type Rect } from "@/features/design/components/technical/drawings/planLabels";
 import { ANNEX_TYPES } from "@/features/design/annex/annexTypes";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { roNum } from "../conformity";
@@ -127,14 +131,24 @@ function ModulePlan({ m, mx, my, denom, sides, steps }: {
   const sharedOps = moduleOpenings(m).filter((o) => sides.shared.includes(o.side));
   const { furniture } = getModuleLayout(m);
   const label = ANNEX_TYPES.find((a) => a.roomType === m.moduleType)?.label.ro ?? m.moduleType;
+  // the name stands on free floor, clear of the furniture and of the two inside dimensions
+  const [nameW, nameH] = [Math.max(label.length * FS.normal * 0.68, 20), 6.6];
+  const taken: Rect[] = [
+    ...furniture.map((f) => ({ x: mx + p(f.x), y: my + p(f.z), w: p(f.width), h: p(f.depth) })),
+    { x: mx, y: my + p(1.86) - 3.2, w: P, h: 4.4 }, { x: mx + p(2.6) - 3.2, y: my, w: 4.4, h: P },
+  ];
+  const spot = freeSpot({ x: mx + p(WALL_M) + 1, y: my + p(WALL_M) + 1, w: p(MODULE_INT_M) - 2, h: p(MODULE_INT_M) - 2 }, nameW, nameH, taken);
+  const nx = spot ? spot.x + nameW / 2 : mx + p(1.6), ny = spot ? spot.y + 2.6 : my + p(2.12);
   return (
     <g>
-      {furniture.map((f) => {
+      <g transform={`translate(${mx} ${my}) scale(${p(1) / 100})`}>
+        <PlanFurnitureSymbols items={furniture} look="line" />
+      </g>
+      {furniture.filter((f) => !hasSymbol(f.label)).map((f) => {
         const fw = p(f.width), fd = p(f.depth);
         const name = FURNITURE_RO[f.label] ?? f.label;
         return (
           <g key={f.id}>
-            <rect x={mx + p(f.x)} y={my + p(f.z)} width={fw} height={fd} fill="none" stroke="#666" strokeWidth={LW.thin} />
             {fw > 8 && fd > 4 && (
               <text x={mx + p(f.x) + fw / 2} y={my + p(f.z) + fd / 2 + 0.7} fontSize={Math.min(FS.small, fw / 6)} textAnchor="middle" fill="#555">{name}</text>
             )}
@@ -145,8 +159,8 @@ function ModulePlan({ m, mx, my, denom, sides, steps }: {
         <OpeningSymbol key={i} o={o} at={wallFrame(o.side, mx, my, P, denom)} steps={o.kind === "door" ? steps : undefined} />
       ))}
       {sharedOps.map((o, i) => <OpeningSymbol key={`s${i}`} o={o} at={wallFrame(o.side, mx, my, P, denom)} interior />)}
-      <text x={mx + p(1.6)} y={my + p(2.12)} fontSize={FS.normal} fontWeight="bold" textAnchor="middle">{label.toUpperCase()}</text>
-      <text x={mx + p(1.6)} y={my + p(2.12) + 3.4} fontSize={FS.small} textAnchor="middle">{`S.u. ${roNum(MODULE_INT_M * MODULE_INT_M)} m² · ±0,00`}</text>
+      <text x={nx} y={ny} fontSize={FS.normal} fontWeight="bold" textAnchor="middle">{label.toUpperCase()}</text>
+      <text x={nx} y={ny + 3.4} fontSize={FS.small} textAnchor="middle">{`S.u. ${roNum(MODULE_INT_M * MODULE_INT_M)} m² · ±0,00`}</text>
     </g>
   );
 }
@@ -190,9 +204,9 @@ function Axes({ ox, oy, W, H, lines, denom }: { ox: number; oy: number; W: numbe
         const x = ox + p(v);
         return (
           <g key={`c${i}`}>
-            <line x1={x} y1={oy - 25} x2={x} y2={oy + H + 3} stroke="#000" strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
-            <circle cx={x} cy={oy - 28.5} r={3.5} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
-            <text x={x} y={oy - 27.5} fontSize={FS.normal} textAnchor="middle" fontWeight="bold">{String.fromCharCode(65 + i)}</text>
+            <line x1={x} y1={oy - 25} x2={x} y2={oy + H + 3} stroke={AXIS_RED} strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
+            <circle cx={x} cy={oy - 28.5} r={3.5} fill="#fff" stroke={AXIS_RED} strokeWidth={LW.mid} />
+            <text x={x} y={oy - 27.5} fontSize={FS.normal} textAnchor="middle" fontWeight="bold" fill={AXIS_RED}>{String.fromCharCode(65 + i)}</text>
           </g>
         );
       })}
@@ -200,9 +214,9 @@ function Axes({ ox, oy, W, H, lines, denom }: { ox: number; oy: number; W: numbe
         const y = oy + p(v);
         return (
           <g key={`r${i}`}>
-            <line x1={ox - 25} y1={y} x2={ox + W + 3} y2={y} stroke="#000" strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
-            <circle cx={ox - 28.5} cy={y} r={3.5} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
-            <text x={ox - 28.5} y={y + 1} fontSize={FS.normal} textAnchor="middle" fontWeight="bold">{String(i + 1)}</text>
+            <line x1={ox - 25} y1={y} x2={ox + W + 3} y2={y} stroke={AXIS_RED} strokeWidth={LW.thin} strokeDasharray="4 1 0.6 1" />
+            <circle cx={ox - 28.5} cy={y} r={3.5} fill="#fff" stroke={AXIS_RED} strokeWidth={LW.mid} />
+            <text x={ox - 28.5} y={y + 1} fontSize={FS.normal} textAnchor="middle" fontWeight="bold" fill={AXIS_RED}>{String(i + 1)}</text>
           </g>
         );
       })}
