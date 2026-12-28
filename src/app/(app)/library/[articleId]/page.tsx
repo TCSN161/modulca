@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { readFile } from "fs/promises";
 import { join } from "path";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { ARTICLES, REGIONS } from "@/knowledge/_index";
 import { CATEGORY_DEFINITIONS } from "@/knowledge/_taxonomy";
 

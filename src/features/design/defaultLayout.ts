@@ -5,7 +5,7 @@
  * Also: saved designs whose walls were still the pre-A2 automatic ones are
  * moved to the A2 defaults (closed bathrooms, partitions, door side).
  */
-import { fallbackPreset, getPresetsForType, getWallPresets } from "./layouts";
+import { fallbackPreset, getAutoPresets, getWallPresets } from "./layouts";
 import { LAYOUT_ROTATIONS, normalizeRotation } from "./layoutRotation";
 import { bestLayout } from "./rules/suggestRotation";
 import { checkLayout } from "./rules/check";
@@ -13,7 +13,7 @@ import { houseRoomCheckInput } from "./rules/houseRoom";
 import { LAYOUT_RULES, ROOM_RULES } from "./rules/rules";
 import { roomGroups } from "./rooms";
 import type { LayoutRule, Severity } from "./rules/types";
-import { houseWallConfigs, legacyWallConfigs, computeWallThicknessDefaults } from "./moduleDefaults";
+import { chosenLayouts, houseWallConfigs, legacyWallConfigs, computeWallThicknessDefaults } from "./moduleDefaults";
 import { SIDES, cellKey } from "./houseWalls";
 import type { ModuleConfig, WallConfigs } from "./store";
 
@@ -47,7 +47,7 @@ function layoutIsAutomatic(m: ModuleConfig): boolean {
 export function upgradeAutomaticWalls(modules: ModuleConfig[]): ModuleConfig[] {
   if (modules.length === 0) return modules;
   const occupied = new Set(modules.map((m) => cellKey(m.row, m.col)));
-  const house = houseWallConfigs(new Map(modules.map((m) => [cellKey(m.row, m.col), m.moduleType])));
+  const house = houseWallConfigs(new Map(modules.map((m) => [cellKey(m.row, m.col), m.moduleType])), undefined, chosenLayouts(modules));
   let changed = false;
   const freeKeys = new Set<string>();
   const next = modules.map((m) => {
@@ -92,7 +92,7 @@ export function roomPenalty(modules: ModuleConfig[], row: number, col: number, r
  * module by module). One-module rooms are left as they are.
  */
 export function fitRoomLayouts(
-  modules: ModuleConfig[], free: (m: ModuleConfig) => boolean, presetsOf = getPresetsForType, rules: LayoutRule[] = LAYOUT_RULES,
+  modules: ModuleConfig[], free: (m: ModuleConfig) => boolean, presetsOf = getAutoPresets, rules: LayoutRule[] = LAYOUT_RULES,
 ): ModuleConfig[] {
   let next = modules;
   for (const room of roomGroups(modules)) {

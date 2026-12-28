@@ -90,7 +90,7 @@ For structural approval in Romania, you need:
 
 ## ModulCA Application
 
-ModulCA's 3x3m modules are pre-engineered to comply with Zone 2 seismic requirements (0.30g), covering Bucharest and most populated areas. The structural calculation is standardized per module type, significantly reducing engineering costs compared to bespoke designs.
+ModulCA's 3 × 3 m modules have a timber frame. The sections and details in the platform are indicative. A structural engineer checks the structure for the seismic zone, snow, wind and ground of each site.
 
 ## References
 

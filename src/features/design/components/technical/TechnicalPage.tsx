@@ -8,11 +8,15 @@ import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import StepNav from "../shared/StepNav";
 import TechnicalDrawing from "./TechnicalDrawing";
+import { SHEET_TITLE } from "./drawings/wallTexts";
+import { scaleText } from "./sheetScale";
 import TechSpecsPanel from "./TechSpecsPanel";
-import { DEFAULT_TIER, type TierId } from "../../specs/tierBuildUps";
+import type { TierId } from "../../specs/tierBuildUps";
+import { wallTierOf } from "../../specs/finishWall";
 import {
   findDrawingSvg,
   downloadPdf,
+  drawingFileName,
   downloadSvg,
   printDrawing,
 } from "./exportDrawing";
@@ -27,6 +31,8 @@ import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 import { useProjectReady } from "../../hooks/useProjectReady";
 import StepSkeleton from "../shared/StepSkeleton";
 import { useUiText } from "@/i18n/useUiText";
+import { useLocale } from "next-intl";
+import { uiLocale } from "../../rules/uiText";
 import { useModuleText } from "@/i18n/useModuleText";
 
 
@@ -45,14 +51,17 @@ const permitInUrl = () => new URLSearchParams(window.location.search).get("permi
 
 export default function TechnicalPage() {
   const tx = useUiText();
+  const lang = uiLocale(useLocale());
   const { roomLabel } = useModuleText();
   const projectId = useProjectId();
   const { modules, selectedModule, setSelectedModule } = useDesignStore();
 
 
   const { saved, handleSave } = useSaveDesign();
+  const levelTier = wallTierOf(useDesignStore((s) => s.finishLevel));
   const [activeDrawing, setActiveDrawing] = useState("combined-plan");
   const [zoom, setZoom] = useState(100);
+  const [grey, setGrey] = useState(false); // for a black and white print; colour is the normal look
   const [kbOpen, setKbOpen] = useState(false);
   // 17 Dec: the landing page links here with ?permit=1 to open the tracker at once
   const permitFromUrl = useSyncExternalStore(noSubscribe, permitInUrl, () => false);
@@ -60,7 +69,8 @@ export default function TechnicalPage() {
   const permitOpen = permitChoice ?? permitFromUrl;
   const [presentationOpen, setPresentationOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"none" | "drawings" | "specs">("none");
-  const [wallTier, setWallTier] = useState<TierId>(DEFAULT_TIER); // 5.23: R10 tier for specs + Wall Detail
+  const [tierChoice, setWallTier] = useState<TierId | null>(null); // 5.23: R10 tier for specs + Wall Detail
+  const wallTier = tierChoice ?? levelTier; // the wall of the price level, until another is picked
   const drawingRef = useRef<HTMLDivElement>(null);
 
   useLandDesignSync();
@@ -81,24 +91,31 @@ export default function TechnicalPage() {
 
   const getSvg = useCallback(() => findDrawingSvg(drawingRef.current), []);
 
+  const fileName = useCallback(
+    (ext: "pdf" | "svg") => drawingFileName(
+      SHEET_TITLE[activeDrawing]?.[lang] ?? activeDrawing,
+      activeDrawing === "combined-plan" || !currentMod ? null : tx(currentMod.label),
+      ext,
+    ),
+    [activeDrawing, lang, currentMod, tx],
+  );
+
   const handleDownloadPdf = useCallback(async () => {
     const svg = getSvg();
     if (!svg) return;
-    const label = currentMod?.label ?? "drawing";
-    await downloadPdf(svg, `MCA-${label}-${activeDrawing}.pdf`);
-  }, [getSvg, currentMod?.label, activeDrawing]);
+    await downloadPdf(svg, fileName("pdf"), grey);
+  }, [getSvg, fileName, grey]);
 
   const handleDownloadSvg = useCallback(() => {
     const svg = getSvg();
     if (!svg) return;
-    const label = currentMod?.label ?? "drawing";
-    downloadSvg(svg, `MCA-${label}-${activeDrawing}.svg`);
-  }, [getSvg, currentMod?.label, activeDrawing]);
+    downloadSvg(svg, fileName("svg"), grey);
+  }, [getSvg, fileName, grey]);
 
   const handlePrint = useCallback(() => {
     const svg = getSvg();
-    if (svg) printDrawing(svg);
-  }, [getSvg]);
+    if (svg) printDrawing(svg, grey);
+  }, [getSvg, grey]);
 
   const floorMat = currentMod
     ? FLOOR_MATERIALS.find((f) => f.id === currentMod.floorFinish)
@@ -249,7 +266,7 @@ export default function TechnicalPage() {
             </div>
             <div className="flex justify-between text-xs text-gray-600">
               <span>{tx("Scale")}</span>
-              <span className="font-medium">1:25</span>
+              <span className="font-medium">{scaleText(activeDrawing, lang)}</span>
             </div>
             <div className="flex justify-between text-xs text-gray-600">
               <span>{tx("Sheet Size")}</span>
@@ -258,7 +275,7 @@ export default function TechnicalPage() {
             <div className="flex justify-between text-xs text-gray-600">
               <span>{tx("Drawing No.")}</span>
               <span className="font-medium">
-                MCA-{currentMod?.label || "---"}-01
+                MCA-{activeDrawing === "combined-plan" ? "00" : `${currentMod?.label || "---"}-01`}
               </span>
             </div>
           </div>
@@ -402,6 +419,7 @@ export default function TechnicalPage() {
                 transform: `scale(${zoom / 100})`,
                 transformOrigin: "center center",
                 transition: "transform 0.2s ease",
+                filter: grey ? "grayscale(1)" : undefined,
               }}
             >
               {currentMod && (
@@ -411,6 +429,9 @@ export default function TechnicalPage() {
                   drawingType={activeDrawing}
                   projectName="ModulCA Project"
                   wallTier={wallTier}
+                  levelTier={levelTier}
+                  lang={lang}
+                  tx={tx}
                 />
               )}
             </div>
@@ -439,6 +460,16 @@ export default function TechnicalPage() {
               className="rounded px-2 py-1 text-xs font-medium text-gray-500 hover:bg-gray-100"
             >
               {tx("Fit")}
+            </button>
+            <div className="w-px h-4 bg-gray-300 mx-1" />
+            <button
+              type="button"
+              aria-pressed={grey}
+              data-testid="technical-grey"
+              onClick={() => setGrey((g) => !g)}
+              className={`whitespace-nowrap rounded px-2 py-1 text-xs font-medium ${grey ? "bg-gray-700 text-white" : "text-gray-500 hover:bg-gray-100"}`}
+            >
+              {tx("Black and white")}
             </button>
           </div>
         </main>

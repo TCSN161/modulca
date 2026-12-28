@@ -16,8 +16,10 @@ import { FALLBACK_PRICES } from "@/features/pricing/fallback-prices";
 import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import { MVP_ROOF_PIR_MM } from "@/features/design/specs/tierBuildUps";
-import { buildUp, downpipeCount, entranceSteps, openings, supports } from "./drawings/geometry";
-import { MODULE_EXT_M } from "./projectData";
+import { buildUp, downpipeCount, entranceSteps, highWindowRo, openings, openingSize, supports } from "./drawings/geometry";
+import { MODULE_EXT_M, timberLinedRo } from "./projectData";
+import { closedSide, planSides } from "./drawings/sharedPlan";
+import { isTimberLined } from "@/features/design/specs/lining";
 import type { ProjectData } from "./types";
 import { deriveWalls, footprint, rowLength, ROOM_INTERIOR_M, WALL_M } from "@/features/design/sharedWalls";
 import { cellKey, isOutdoor } from "@/features/design/houseWalls";
@@ -124,9 +126,22 @@ function envelope(modules: ModuleConfig[], project: Pick<ProjectData, "heightVar
   const openArea = ops.reduce((a, o) => a + o.width * (o.head - o.sill), 0);
   return {
     sides, runs, wallH, gross, net: gross - openArea,
-    windows: ops.filter((o) => o.kind === "window").length,
+    windows: ops.filter((o) => o.kind === "window" && !o.high).length,
+    highWindows: ops.filter((o) => o.high).length,
     doors: ops.filter((o) => o.kind === "door").length,
   };
+}
+
+/** Share of the inside wall faces that is timber-lined, by closed room sides (openings spread evenly: an estimate). */
+function timberShare(modules: ModuleConfig[]): number {
+  const sides = planSides(modules);
+  let all = 0, timber = 0;
+  for (const m of modules.filter((x) => !isOutdoor(x.moduleType))) {
+    const n = SIDES.filter((s) => closedSide(sides.get(cellKey(m.row, m.col))!, s)).length;
+    all += n;
+    if (isTimberLined(m)) timber += n;
+  }
+  return all ? timber / all : 0;
 }
 
 /** 5.30: `o.feederM` = feeder length from the site plan (electrical.ts feederLength); default 20 m. */
@@ -202,14 +217,21 @@ export function materialList(modules: ModuleConfig[], project: ProjectData, o: {
     const st = entranceSteps(buildUp(project));
     out.push({ group: "tamplarie", nameRo: "Treaptă de intrare din lemn", spec: `1,20 × ${roQty(st.depth)} m, ${st.risers} contratrepte de ${Math.round(st.riser * 100)} cm, demontabilă`, unit: "buc", quantity: env.doors, dopStandard: "EN 14081-1 (lemn); fără marcaj pentru ansamblu" });
   }
-  if (env.doors + env.windows) out.push({ group: "tamplarie", nameRo: "Ancadramente exterioare din lemn", spec: "uși și ferestre, 6 cm lățime", unit: "m", quantity: r1(env.doors * (2 * 1.9 + 1.1) + env.windows * (2 * 1.1 + 1.4)), dopStandard: "EN 14915" });
+  if (env.doors + env.windows + env.highWindows) out.push({ group: "tamplarie", nameRo: "Ancadramente exterioare din lemn", spec: "uși și ferestre, 6 cm lățime", unit: "m", quantity: r1(env.doors * (2 * 1.9 + 1.1) + env.windows * (2 * 1.1 + 1.4) + env.highWindows * (2 * 0.5 + 0.8)), dopStandard: "EN 14915" });
   if (env.windows) out.push(fromPrice("tamplarie", "win-pvc-double", env.windows, "EN 14351-1", "Fereastră termoizolantă", "120 cm lățime, geam dublu"));
+  if (env.highWindows) out.push({ group: "tamplarie", nameRo: "Fereastră înaltă termoizolantă", spec: `${highWindowRo(openingSize("window-high", project.heightVariant)!, " cm")}, geam dublu`, unit: "buc", quantity: env.highWindows, dopStandard: "EN 14351-1" });
   if (env.runs.sharedDoors) out.push(fromPrice("tamplarie", "door-interior-std", env.runs.sharedDoors, "— (fișă tehnică)", "Ușă interioară", "80 cm lățime, în peretele comun dintre module"));
   if (env.doors) out.push(fromPrice("tamplarie", "door-exterior-wood", env.doors, "EN 14351-1", "Ușă exterioară din lemn", `90 cm lățime, înălțime ${Math.round(heightSpec(project.heightVariant).doorM * 100)} cm`));
 
   // ── Finisaje ──
   out.push(fromPrice("finisaje", "floor-vinyl-lvt", r1(usable), "EN 14041", "Pardoseală vinilică LVT", "pe OSB"));
-  out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + sharedFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
+  const timber = r1((innerFace + sharedFace) * timberShare(modules));
+  if (timber > 0) {
+    out.push({ group: "finisaje", nameRo: "Lambriu interior din lemn 12,5 mm", spec: `pereți: ${timberLinedRo(modules).join(", ")}; nu în zona de duș, nici lângă plită sau sobă`, unit: "m²", quantity: timber, dopStandard: "EN 14915" });
+    out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm", spec: "tavan și ceilalți pereți", unit: "m²", quantity: r1(innerFace + sharedFace + usable - timber), dopStandard: "EN 15283-2" });
+  } else {
+    out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + sharedFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
+  }
 
   // ── Instalație electrică (5.30: same data as the IE-01 scheme, electrical.ts) ──
   if (project.electrical) {

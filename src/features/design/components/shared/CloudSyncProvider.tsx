@@ -3,13 +3,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "../../store";
-import { applyProjectSnapshot, saveActiveProject } from "../../projectSnapshot";
+import { applyProjectSnapshot, knownProjectName, rememberLoadedProject, saveActiveProject } from "../../projectSnapshot";
 import { switchProjectScope } from "../../switchProject";
 import { useLandStore } from "@/features/land/store";
 import { hasPendingSelectedProducts, subscribeSelectedProducts } from "../../productSelection";
 import { loadProject, saveProject, listProjects } from "@/features/auth/projectService";
 import { PlanBlockedNotice } from "@/features/plan-limits/components/PlanBlockedNotice";
+import SaveConflictNotice from "./SaveConflictNotice";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { GUEST_SCOPE, isBrowserOnlyProject } from "@/shared/lib/projectScope";
+import GuestProjectLayer from "@/features/guest-project/components/GuestProjectLayer";
 import { ProjectLoadingContext } from "../../hooks/useProjectReady";
 
 /**
@@ -24,17 +27,25 @@ import { ProjectLoadingContext } from "../../hooks/useProjectReady";
 const MIGRATION_KEY = "modulca-cloud-migrated";
 const DEBOUNCE_MS = 5000; // auto-save after 5s of inactivity
 
+/** What the auto-save watches, as it is in the stores now. */
+const watchedNow = () => {
+  const d = useDesignStore.getState();
+  return [d.modules, d.finishLevel, d.styleDirection, d.savedRenders, d.viewerPrefs, useLandStore.getState().gridCells] as const;
+};
+
 export default function CloudSyncProvider({ children }: { children: React.ReactNode }) {
   const projectId = useProjectId();
   const { isAuthenticated, userId } = useAuthStore();
   const loadedRef = useRef(false);
   const startedKeyRef = useRef<string | null>(null);
+  // The project as just read from the cloud (old walls repaired): not a change to save
+  const asLoadedRef = useRef<ReturnType<typeof watchedNow> | null>(null);
   const [hydrated, setHydrated] = useState(false);
   // 1.10: the user:project whose cloud load has settled; pages show a skeleton until then
   const [cloudDoneKey, setCloudDoneKey] = useState<string | null>(null);
   const cloudKey = `${userId ?? ""}:${projectId}`;
   const cloudLoading =
-    isAuthenticated && !!userId && projectId !== "demo" && cloudDoneKey !== cloudKey;
+    isAuthenticated && !!userId && !isBrowserOnlyProject(projectId) && cloudDoneKey !== cloudKey;
 
   // ── 0. Stores hold this project's local data, before any page effect runs ──
   useLayoutEffect(() => {
@@ -53,7 +64,7 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
       setHydrated(true);
       return;
     }
-    if (projectId === "demo") {
+    if (isBrowserOnlyProject(projectId)) {
       setHydrated(true);
       return;
     }
@@ -74,6 +85,9 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
 
         // Hydrate design + land + products (single restore path)
         applyProjectSnapshot(d, { projectId });
+        // The version this tab edits: a save never writes over a newer one from another tab
+        rememberLoadedProject(result.value);
+        if (Array.isArray(d.modules) && d.modules.length > 0) asLoadedRef.current = watchedNow();
         // BUG-ST06: local product edits newer than the cloud copy were kept; send them up.
         if (hasPendingSelectedProducts(projectId)) setProductsVersion((v) => v + 1);
 
@@ -155,28 +169,26 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
   );
 
   useEffect(() => {
-    // Skip if not authenticated or demo project
-    if (!isAuthenticated || !userId || projectId === "demo") return;
+    // Skip if not authenticated, or a demo / visitor project
+    if (!isAuthenticated || !userId || isBrowserOnlyProject(projectId)) return;
     if (!hydrated) return; // don't save before initial load
     if (modules.length === 0) return; // nothing to save
+    // Opening a project never writes it back; the first real change does
+    if (asLoadedRef.current && productsVersion === 0) {
+      const now = [modules, finishLevel, styleDirection, savedRenders, viewerPrefs, gridCells];
+      if (asLoadedRef.current.every((v, i) => v === now[i])) return;
+    }
+    asLoadedRef.current = null;
 
     // Clear previous timer
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
 
     // Debounced save
     saveTimerRef.current = setTimeout(() => {
-      // Get project name from localStorage
-      let projectName = "Untitled Project";
-      try {
-        const raw = localStorage.getItem("modulca-active-project");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed?.name) projectName = parsed.name;
-        }
-      } catch { /* */ }
-
+      // This project's own name; unknown → the row keeps its name (the shared
+      // active-project key may belong to a project open in another tab)
       // Single save path: snapshot (design + land + products) + active-project binding
-      saveActiveProject(userId, projectName, projectId).catch((err) => {
+      saveActiveProject(userId, knownProjectName(projectId), projectId).catch((err) => {
         console.warn("[CloudSync] Auto-save failed:", err);
       });
     }, DEBOUNCE_MS);
@@ -190,6 +202,8 @@ export default function CloudSyncProvider({ children }: { children: React.ReactN
     <ProjectLoadingContext.Provider value={cloudLoading}>
       {children}
       <PlanBlockedNotice />
+      <SaveConflictNotice />
+      {projectId === GUEST_SCOPE && <GuestProjectLayer />}
     </ProjectLoadingContext.Provider>
   );
 }

@@ -134,7 +134,7 @@ export function memoriuP2(inp: PackageInputs): TextSection[] {
       paragraphs: [
         `Finisaj exterior: ${project.claddingRo}. Culori: ${project.colorRo}. Acoperiș: ${ROOF_FORM_RO}, la fel pentru toate înălțimile; hidroizolație cu membrană EPDM 1,14 mm, bordură din lemn cu șorț de tablă, jgheab pe latura de nord și burlan. Tâmplărie din lemn sau PVC cu geam termoizolant, cu ancadramente exterioare din lemn.${doorsLineRo(project.entranceDoorsRo)}`,
         `${INSULATION_LINE_RO} (vezi alcătuirea straturilor de la pct. 4 și secțiunea A-A).`,
-        "Interior: placări din plăci de gips-fibră sau lambriu, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.",
+        `Interior: ${project.timberLinedRo ? `pereți placați cu lambriu din lemn de 12,5 mm (${project.timberLinedRo.join(", ")}), în afara zonelor de duș și de plită sau sobă; în rest și la tavan, plăci de gips-fibră` : "placări din plăci de gips-fibră sau lambriu"}, pardoseală din parchet sau plăci vinilice pe OSB. Toate materialele au marcaj CE și declarație de performanță (Reg. UE 305/2011), care se păstrează în cartea tehnică.`,
         thermalNoteRo(project.usableAreaM2),
       ],
     },

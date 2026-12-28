@@ -5,7 +5,6 @@ import nl from "./messages/nl.json";
 import { dataKey } from "./useDataText";
 import { STYLE_DIRECTIONS } from "@/features/design/styles";
 import { PRODUCT_CATALOG } from "@/assets";
-import { useMarketplaceStore } from "@/features/marketplace/store";
 import { MODULE_TYPES, BUILDING_PRESETS, FINISH_LEVELS } from "@/shared/types";
 
 const NAMESPACES = [
@@ -31,7 +30,6 @@ const DATA_STRINGS = [
     s.floorDefault, s.wallDefault,
   ]),
   ...PRODUCT_CATALOG.flatMap((p) => [p.name, p.description, p.unit, ...(p.variants ?? []).map((v) => v.label)]),
-  ...useMarketplaceStore.getState().terrains.flatMap((t) => [t.title, t.description]),
 ];
 
 describe("wizard steps translations", () => {

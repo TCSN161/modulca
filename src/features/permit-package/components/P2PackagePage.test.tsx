@@ -16,7 +16,7 @@ const DOSSIER = normalizeDossier({
 const quote = vi.fn<() => Promise<QuoteResponse>>();
 const checkout = vi.fn();
 
-vi.mock("next-intl", () => ({ useLocale: () => "ro" }));
+vi.mock("next-intl", () => ({ useLocale: () => "ro", useTranslations: () => Object.assign((k: string) => k, { has: () => false }) }));
 vi.mock("@/features/design/store", () => ({ useDesignStore: (sel: (s: unknown) => unknown) => sel({ modules: MEDIUM }) }));
 vi.mock("@/features/design/hooks/useLandDesignSync", () => ({ useLandDesignSync: () => {} }));
 vi.mock("@/features/design/components/shared/DesignHeader", () => ({ default: () => null }));
@@ -62,6 +62,26 @@ describe("P2PackagePage — P3", () => {
     expect(text("p3-total")).toBe("Total estimataproximativ 534 €");
     expect(text("p2-pay")).toContain("134 €");
     expect(screen.queryByTestId("package-soon")).toBeNull();
+    await waitFor(() => expect((screen.getByTestId("p2-pay") as HTMLButtonElement).disabled).toBe(false));
+  });
+
+  it("open bathroom: a warning before the order, pay stays enabled", async () => {
+    const side = (moduleType: string, col: number, open: "east" | "west") => ({
+      ...MEDIUM[0], moduleType, label: moduleType.toUpperCase(), row: 0, col,
+      wallConfigs: { north: "solid", south: "solid", east: "solid", west: "solid", [open]: "shared" },
+    }) as ModuleConfig;
+    quote.mockResolvedValue({
+      enabled: true,
+      mode: "cloud",
+      modules: [side("bathroom", 0, "east"), side("office", 1, "west")],
+      quote: { level: "P3", group: "B", currency: "eur", fullCents: 39000, partCents: 27300, launch: true, launchBuyers: 20, launchLeft: 20, premiumDiscount: false, signaturesCents: 40000, creditCents: 0, amountCents: 27300 },
+      eligibility: { ok: true, reasons: [] },
+      paid: false,
+      ordersReady: true,
+    });
+    render(<P2PackagePage />);
+    expect((await screen.findByTestId("open-rooms")).textContent).toContain("BATHROOM: deschis spre OFFICE (est)");
+    expect(screen.queryByTestId("p2-blocked")).toBeNull();
     await waitFor(() => expect((screen.getByTestId("p2-pay") as HTMLButtonElement).disabled).toBe(false));
   });
 

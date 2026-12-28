@@ -2,6 +2,10 @@
 
 exports[`3.12 furniture variant registry > preset slots: which ones take a real variant today (the rest are listed for Chat 5 in NEXT-3) 1`] = `
 [
+  "bathroom/front-hall-hooks/wardrobe",
+  "bathroom/front-hall-wardrobes/wardrobe-e",
+  "bathroom/front-hall-wardrobes/wardrobe-w",
+  "bathroom/half-hall/wardrobe",
   "bedroom/couple/wardrobe",
   "bedroom/master-bed/nightstand-e",
   "bedroom/master-wardrobe/wardrobe-1",
@@ -21,8 +25,13 @@ exports[`3.12 furniture variant registry > preset slots: which ones take a real 
   "living/lounge-corner/coffee-table",
   "living/lounge-open/coffee-table",
   "living/lounge/coffee-table",
+  "office/break-area/coffee-table",
   "office/dual/chair1",
   "office/dual/chair2",
+  "office/large-desk/guest",
+  "office/reception/desk",
+  "office/reception/visitor-1",
+  "office/reception/visitor-2",
   "office/single/chair",
   "storage/workshop/bench",
   "storage/workshop/pegboard",

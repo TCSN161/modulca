@@ -12,7 +12,7 @@ import { roNum } from "../conformity";
 import { ELEC, electricalLayout, electricalQuantities, type ElecPoint } from "../electrical";
 import { footprintM, gridBox, moduleXY, paper, WALL_M } from "./geometry";
 import { planSides } from "./sharedPlan";
-import { moduleOpenings } from "./planFloor";
+import { ABOVE_DASH, moduleOpenings } from "./planFloor";
 import { Caption, FS, LW } from "./svgKit";
 
 const SIDES: WallSide[] = ["north", "south", "east", "west"];
@@ -179,7 +179,7 @@ function PlacementPlan({ modules, ox, oy, denom, points }: { modules: ModuleConf
                 : o.side === "west" ? [mx, my + p(o.a), t, p(o.w)] : [mx + P - t, my + p(o.a), t, p(o.w)];
               return (
                 <g key={i}>
-                  <rect x={r[0]} y={r[1]} width={r[2]} height={r[3]} fill="#fff" stroke="#000" strokeWidth={LW.thin} />
+                  <rect x={r[0]} y={r[1]} width={r[2]} height={r[3]} fill={o.high ? "#DDD" : "#fff"} stroke="#000" strokeWidth={LW.thin} strokeDasharray={o.high ? ABOVE_DASH : undefined} />
                   {o.kind === "window" && (o.side === "north" || o.side === "south"
                     ? <line x1={r[0]} y1={r[1] + r[3] / 2} x2={r[0] + r[2]} y2={r[1] + r[3] / 2} stroke="#000" strokeWidth={LW.thin} />
                     : <line x1={r[0] + r[2] / 2} y1={r[1]} x2={r[0] + r[2] / 2} y2={r[1] + r[3]} stroke="#000" strokeWidth={LW.thin} />)}
