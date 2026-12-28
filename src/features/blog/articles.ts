@@ -4,6 +4,7 @@
  * Add articles here; they auto-appear on /blog and generate static pages.
  */
 
+import { WALL_ARTICLE_EN } from "./articles-wall";
 import { CATUC_BANNER_EN } from "./catucBanner";
 
 export interface BlogArticle {
@@ -21,9 +22,21 @@ export interface BlogArticle {
 export interface ArticleSection {
   heading?: string;
   body: string;           // Plain text (rendered as paragraphs split by \n\n)
+  /** Richer parts, shown after the body. */
+  blocks?: ArticleBlock[];
 }
 
+/** `**bold**` works in text and list items. */
+export type ArticleBlock =
+  | { text: string }
+  | { note: string }
+  | { list: string[]; ordered?: boolean }
+  | { table: { head: string[]; rows: string[][] } }
+  | { image: { src: string; alt: string; width: number; height: number } }
+  | { link: { href: string; label: string } };
+
 export const BLOG_ARTICLES: BlogArticle[] = [
+  WALL_ARTICLE_EN,
   {
     slug: "what-is-modular-construction",
     title: "What Is Modular Construction? A Complete Guide for 2026",

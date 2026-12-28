@@ -8,6 +8,7 @@ import {
   HIDDEN_SLUGS,
   LANGUAGE_BADGE,
 } from "@/features/blog/locale";
+import { ArticleBlocks } from "@/features/blog/ArticleBlocks";
 import { ArticleLanguageSwitcher } from "@/features/blog/ArticleLanguageSwitcher";
 import type { Locale } from "@/i18n/config";
 import { articleSchema, breadcrumbListSchema, jsonLdScript, SITE_URL } from "@/shared/lib/schema";
@@ -159,11 +160,12 @@ export default async function BlogArticlePage({ params }: Props) {
                   {section.heading}
                 </h2>
               )}
-              {section.body.split("\n\n").map((para, j) => (
+              {section.body && section.body.split("\n\n").map((para, j) => (
                 <p key={j} className="text-gray-600 leading-relaxed mb-3">
                   {para}
                 </p>
               ))}
+              {section.blocks && <ArticleBlocks blocks={section.blocks} />}
             </section>
           ))}
         </div>
