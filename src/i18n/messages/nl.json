@@ -3078,6 +3078,8 @@
     "based-on-neufert-s-architects-data-press-enter-to-send-shift-enter-for-new-line": "Gebaseerd op Neufert. Enter verstuurt, Shift+Enter begint een nieuwe regel.",
     "send": "Versturen",
     "daily-ai-assistant-limit-reached-try-again-tomorrow": "Je hebt de daglimiet van de AI-assistent bereikt. Probeer het morgen opnieuw.",
+
+    "the-assistant-is-busy-right-now-try-again-in-a-minute-if-it-is-still-busy-come-back-later-this-question-was-not-counted": "De assistent is nu bezet. Probeer het over een minuut opnieuw; is hij dan nog bezet, kom later terug. Deze vraag telt niet mee voor je limiet.",
     "the-ai-assistant-is-not-available-right-now-here-is-a-short-answer-from-our-library-in-english": "De AI-assistent is nu niet beschikbaar. Hier is een kort antwoord uit onze bibliotheek, in het Engels:",
     "reset-your-password": "Wachtwoord herstellen",
     "check-your-email-for-a-password-reset-link-it-may-take-a-minute-to-arrive": "Controleer je e-mail: daar staat een link om je wachtwoord te herstellen. Het kan een minuut duren.",

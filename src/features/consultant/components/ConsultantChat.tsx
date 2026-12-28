@@ -118,6 +118,14 @@ export default function ConsultantChat() {
           return;
         }
 
+        if (res.status === 503) {
+          setMessages([...updated, {
+            role: "assistant",
+            content: tx("The assistant is busy right now. Try again in a minute; if it is still busy, come back later. This question was not counted."),
+          }]);
+          return;
+        }
+
         if (!res.ok) {
           const localReply = libraryAnswer(getLocalAnswer(english));
           setMessages([...updated, { role: "assistant", content: localReply }]);
@@ -301,7 +309,6 @@ export default function ConsultantChat() {
                           {msg.provider === "openai" && "OpenAI"}
                           {msg.provider === "anthropic" && "Claude"}
                           {msg.provider === "together" && "Together"}
-                          {msg.provider === "pollinations" && "Pollinations"}
                           {msg.provider === "local-kb" && tx("Local KB")}
                         </span>
                         {msg.articlesUsed && msg.articlesUsed.length > 0 && (
