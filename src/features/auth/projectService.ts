@@ -3,6 +3,7 @@
 import { getSupabase, isDemoMode } from "@/shared/lib/supabase";
 // Store-free module (no design-store import): Storage helpers for project renders
 import { removeProjectRenderFolder } from "@/features/design/renderStorage";
+import { REV_KEY, revOf } from "@/features/design/projectRev";
 
 /**
  * Project persistence service.
@@ -49,13 +50,26 @@ export interface ProjectRecord {
 
 export interface ProjectSavePayload {
   id?: string;
-  name: string;
+  /** Left out on an update: the row keeps its name. */
+  name?: string;
   data: ProjectDesignData;
   thumbnail?: string;
+  /**
+   * Update only if the row still holds this revision (`data._rev`, null = none yet): the version
+   * this tab loaded or last saved. Otherwise nothing is written and the error code is CONFLICT.
+   * Left out: the row is written whatever it holds.
+   */
+  expectedRev?: string | null;
 }
 
+const DEFAULT_PROJECT_NAME = "Untitled Project";
+const conflictError = (): ProjectResult<never> => ({
+  ok: false,
+  error: { code: "CONFLICT", message: "The project was saved elsewhere since this version was loaded" },
+});
+
 export type ProjectServiceError = {
-  code: "SUPABASE_ERROR" | "NOT_FOUND" | "STORAGE_ERROR";
+  code: "SUPABASE_ERROR" | "NOT_FOUND" | "STORAGE_ERROR" | "CONFLICT";
   message: string;
   /** Postgres hint, e.g. `project_locked` / `project_limit` (migration 017). */
   hint?: string;
@@ -209,7 +223,8 @@ export async function saveProject(
     const existing = project.id ? projects.find((p) => p.id === project.id) : null;
 
     if (existing) {
-      existing.name = project.name;
+      if (project.expectedRev !== undefined && revOf(existing.data) !== project.expectedRev) return conflictError();
+      if (project.name !== undefined) existing.name = project.name;
       existing.data = project.data;
       existing.thumbnail = project.thumbnail ?? existing.thumbnail;
       existing.updated_at = now;
@@ -219,7 +234,7 @@ export async function saveProject(
 
     const newProject: ProjectRecord = {
       id: `local-${Date.now()}`,
-      name: project.name,
+      name: project.name ?? DEFAULT_PROJECT_NAME,
       data: project.data,
       thumbnail: project.thumbnail ?? null,
       deleted_at: null,
@@ -234,37 +249,38 @@ export async function saveProject(
   // Supabase mode
   if (project.id) {
     // UPDATE: try with extended columns, fall back to base if schema lacks them
-    const extendedPayload: Record<string, unknown> = {
-      name: project.name,
-      data: project.data,
-    };
+    const basePayload: Record<string, unknown> = { data: project.data };
+    if (project.name !== undefined) basePayload.name = project.name;
+    const extendedPayload: Record<string, unknown> = { ...basePayload };
     if (project.thumbnail !== undefined) extendedPayload.thumbnail = project.thumbnail;
+    const id = project.id;
+    const { expectedRev } = project;
+    // Only the row this tab knows: no row matches once another tab saved a newer revision
+    const updateRow = (payload: Record<string, unknown>, cols: string) => {
+      const q = sb.from("projects").update(payload).eq("id", id).eq("user_id", userId);
+      const guarded =
+        expectedRev === undefined ? q
+        : expectedRev === null ? q.is(`data->>${REV_KEY}`, null)
+        : q.eq(`data->>${REV_KEY}`, expectedRev);
+      return guarded.select(cols).single();
+    };
+    // PGRST116 = no row matched. With a revision given the row is newer (or gone): never write over it.
+    const isConflict = (err: { code?: string } | null) => expectedRev !== undefined && err?.code === "PGRST116";
 
-    const updateResult = await sb
-      .from("projects")
-      .update(extendedPayload)
-      .eq("id", project.id)
-      .eq("user_id", userId)
-      .select(SELECT_COLS_EXTENDED)
-      .single();
+    const updateResult = await updateRow(extendedPayload, SELECT_COLS_EXTENDED);
 
     if (!updateResult.error) {
-      return { ok: true, value: updateResult.data as ProjectRecord };
+      return { ok: true, value: updateResult.data as unknown as ProjectRecord };
     }
+    if (isConflict(updateResult.error)) return conflictError();
 
     if (isMissingColumnError(updateResult.error)) {
       // Fallback: update without thumbnail, return with null placeholders
-      const basePayload = { name: project.name, data: project.data };
-      const fbResult = await sb
-        .from("projects")
-        .update(basePayload)
-        .eq("id", project.id)
-        .eq("user_id", userId)
-        .select(SELECT_COLS_BASE)
-        .single();
+      const fbResult = await updateRow(basePayload, SELECT_COLS_BASE);
       if (!fbResult.error && fbResult.data) {
-        return { ok: true, value: { ...(fbResult.data as Record<string, unknown>), thumbnail: null, deleted_at: null } as unknown as ProjectRecord };
+        return { ok: true, value: { ...(fbResult.data as unknown as Record<string, unknown>), thumbnail: null, deleted_at: null } as unknown as ProjectRecord };
       }
+      if (isConflict(fbResult.error)) return conflictError();
     }
 
     console.warn("[projectService] update error:", updateResult.error.message);
@@ -272,9 +288,10 @@ export async function saveProject(
   }
 
   // INSERT: try with extended columns, fall back if needed
+  const insertName = project.name ?? DEFAULT_PROJECT_NAME;
   const extendedInsert: Record<string, unknown> = {
     user_id: userId,
-    name: project.name,
+    name: insertName,
     data: project.data,
   };
   if (project.thumbnail !== undefined) extendedInsert.thumbnail = project.thumbnail;
@@ -291,7 +308,7 @@ export async function saveProject(
 
   if (isMissingColumnError(insertResult.error)) {
     // Fallback: insert without thumbnail (pre-migration-008 schema)
-    const baseInsert = { user_id: userId, name: project.name, data: project.data };
+    const baseInsert = { user_id: userId, name: insertName, data: project.data };
     const fbResult = await sb
       .from("projects")
       .insert(baseInsert)
@@ -308,6 +325,39 @@ export async function saveProject(
 
   console.warn("[projectService] insert error:", insertResult.error.message);
   return { ok: false, error: { code: "SUPABASE_ERROR", message: insertResult.error.message, hint: insertResult.error.hint } };
+}
+
+/**
+ * Insert a project under an id chosen by the browser, so that repeating the call
+ * cannot create a second one (the primary key refuses it).
+ */
+export async function createProjectWithId(
+  userId: string,
+  id: string,
+  project: { name: string; data: ProjectDesignData },
+): Promise<ProjectResult<ProjectRecord>> {
+  const sb = getSupabase();
+  if (!sb || isDemoMode) {
+    const now = new Date().toISOString();
+    const projects = loadLocalProjects();
+    if (projects.some((p) => p.id === id)) {
+      return { ok: false, error: { code: "STORAGE_ERROR", message: "duplicate key" } };
+    }
+    const record: ProjectRecord = { id, ...project, thumbnail: null, deleted_at: null, created_at: now, updated_at: now };
+    saveLocalProjects([record, ...projects]);
+    // saveLocalProjects ignores a full storage: report what is really there
+    return loadProject(userId, id);
+  }
+  const { data, error } = await sb
+    .from("projects")
+    .insert({ id, user_id: userId, name: project.name, data: project.data })
+    .select(SELECT_COLS_BASE)
+    .single();
+  if (error) {
+    console.warn("[projectService] insert error:", error.message);
+    return { ok: false, error: { code: "SUPABASE_ERROR", message: error.message, hint: error.hint } };
+  }
+  return { ok: true, value: { ...(data as Record<string, unknown>), thumbnail: null, deleted_at: null } as unknown as ProjectRecord };
 }
 
 /** Load a single project by ID */

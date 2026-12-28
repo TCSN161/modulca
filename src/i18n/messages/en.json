@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Do I need architectural training?",
-          "answer": "No. The 13-step guided flow walks you from site selection to final construction drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
+          "answer": "No. The 13-step guided flow walks you from site selection to indicative drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
         },
         "q4": {
           "question": "What browsers are supported?",
@@ -588,7 +588,7 @@
         },
         "q4": {
           "question": "Can I have multiple floors?",
-          "answer": "Yes — up to 2 floors are fully supported in the current release. Stair modules and structural reinforcement are handled by the configurator. Three-story designs are on the roadmap."
+          "answer": "Not now. The configurator works only with ground-floor buildings, without stairs or an upper floor."
         }
       },
       "pricing": {
@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Can I export to CAD?",
-          "answer": "PDF export is available on all paid tiers. DWG export (for AutoCAD/Revit) is included in the Architect tier and above. SketchUp and IFC exports are on the roadmap."
+          "answer": "PDF export is available on all paid tiers. There is no export for CAD programs (DWG, SketchUp, IFC)."
         }
       }
     }
@@ -734,8 +734,8 @@
     "metaTitle": "Portfolio",
     "hero": {
       "label": "Portfolio",
-      "title": "Built with ModulCA",
-      "subtitle": "Real modular homes designed using our 3×3m precision grid. From compact studios to family courtyards — filter by country, size, or cost to find inspiration for your own project."
+      "title": "ModulCA concepts",
+      "subtitle": "Modular concepts on our 3×3 m grid. ModulCA has no built buildings yet: the images are renders and AI images."
     },
     "stats": {
       "featuredProjects": "Featured Projects",
@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Ready to design your modular home?",
-      "description": "Start with our free designer — place modules on your land, choose finishes, get instant cost estimates, and connect with certified builders.",
+      "description": "Start with our free designer — place modules on your land, choose finishes, and get an indicative cost estimate.",
       "startFree": "Start Designing — Free",
       "askAi": "Ask AI Architect"
     }
@@ -784,8 +784,8 @@
     },
     "glance": {
       "title": "At a glance",
-      "launchedLabel": "Launched",
-      "launchedValue": "Beta: May 1, 2026",
+      "launchedLabel": "Status",
+      "launchedValue": "Beta in preparation",
       "marketsLabel": "Markets",
       "marketsValue": "Romania, Netherlands",
       "moduleLabel": "Module system",
@@ -836,7 +836,7 @@
       "screenshots": "Product screenshots",
       "founderPhoto": "Founder photo + bio",
       "pitchDeck": "Pitch deck (PDF)",
-      "statusComing": "Coming May 1, 2026",
+      "statusComing": "In preparation",
       "statusOnRequest": "Available on request",
       "statusInvestors": "For accredited investors — request via email"
     },
@@ -846,7 +846,49 @@
       "responseTime": "Typical response time: under 24 hours on business days."
     }
   },
+  "blogPage": {
+    "metaDescription": "Insights on modular construction, AI architecture, building regulations, costs, and sustainable design in Romania and Europe.",
+    "title": "ModulCA Blog",
+    "subtitle": "Insights on modular construction, AI-powered design, and building in Romania & Europe.",
+    "count": "{count} articles · Latest article: {date}",
+    "minRead": "{min} min read",
+    "language": "Language: {name}",
+    "allArticles": "All Articles",
+    "alsoIn": "Also available in:",
+    "readIn": "Read in {name}",
+    "libraryTitle": "Knowledge Library",
+    "libraryText": "200+ articles on architecture, regulations & standards",
+    "guidesTitle": "Practical Guides",
+    "guidesText": "Step-by-step guides with checklists & real costs",
+    "ctaTitle": "Ready to Design Your Modular Home?",
+    "ctaText": "Start with our free demo — no account needed.",
+    "ctaButton": "Start Designing",
+    "articleCtaTitle": "Design Your Modular Home Today",
+    "articleCtaText": "Try ModulCA's free demo — place modules, visualize in 3D, get AI renders.",
+    "articleCtaButton": "Start Free Demo"
+  },
+  "galleryPage": {
+    "metaTitle": "Gallery — Latest ModulCA Renders",
+    "metaDescription": "Browse the latest AI-generated modular home renders on ModulCA. Filter by engine, room, and style to see what's possible.",
+    "hallMetaTitle": "Hall of Fame — Best ModulCA Renders",
+    "hallMetaDescription": "The highest-rated modular home renders on ModulCA — voted by the community.",
+    "gallery": "Gallery",
+    "title": "Latest Renders from Our Community",
+    "subtitle": "Every room here was designed and rendered by someone on ModulCA. Click any image to see the configuration behind it — and start your own design from the same specs.",
+    "hall": "Hall of Fame",
+    "viewAll": "View all →",
+    "fresh": "Fresh Renders",
+    "empty": "No published renders yet. Be the first to share yours!",
+    "start": "Start Designing",
+    "hallTitle": "The Best Renders, as Voted by You",
+    "hallSubtitle": "These renders earned their spot through community votes. They survive the weekly gallery rotation — the rest make room for fresh entries.",
+    "hallEmpty": "No renders have qualified for the Hall of Fame yet. Be the first to rate some!",
+    "browse": "Browse gallery →",
+    "imageAlt": "Render {engine}",
+    "archived": "Image archived"
+  },
   "render": {
+    "aiImage": "AI-generated image",
     "engineUsed": "Rendered with {engine}",
     "fallback": "(fallback: {failed} unavailable)",
     "baseNotKept": "The 3D view was not kept: this engine works from text only."
@@ -971,7 +1013,9 @@
     "saving": "Saving...",
     "saved": "Saved",
     "error": "Error",
-    "save": "Save"
+    "save": "Save",
+    "conflict": "This project was saved in another tab in the meantime. To lose nothing, this tab no longer saves. Reload the page to see the latest version.",
+    "reload": "Reload"
   },
   "featureGate": {
     "tierFeature": "{tier} Feature",
@@ -1114,36 +1158,15 @@
     "haveTitle": "I have land",
     "haveText": "I already own a terrain. Enter your address and land details, then draw your building area on the map.",
     "haveCta": "Enter land info",
-    "browseTitle": "Browse marketplace",
-    "browseText": "Looking for the right plot? Browse available terrains across Romania with suitability scores and pricing.",
-    "browseCta": "See terrains",
     "playTitle": "Let me play",
     "playText": "Just explore the platform. Jump straight into the design flow with a free canvas and presets.",
     "playCta": "Start exploring",
-    "sellQuestion": "Own land you'd like to sell?",
-    "sellText": "List your terrain on the ModulCA marketplace and reach buyers who are ready to build.",
-    "listLand": "List My Land",
+    "sellQuestion": "Do you have land for sale or for rent?",
     "back": "Back",
-    "filters": "Filters",
-    "clearAll": "Clear all",
-    "areaM2": "Area (m²)",
-    "priceEur": "Price (EUR)",
-    "min": "Min",
-    "max": "Max",
     "zoning": "Zoning",
-    "allTypes": "All types",
     "zone_residential": "Residential",
-    "zone_mixed": "Mixed",
     "zone_commercial": "Commercial",
     "mixedUse": "Mixed Use",
-    "city": "City",
-    "allCities": "All cities",
-    "minScore": "Min Suitability Score",
-    "terrainsFound": "{count, plural, one {terrain found} other {terrains found}}",
-    "marketTitle": "Land Marketplace",
-    "marketSubtitle": "Browse available terrains for your modular project",
-    "noMatch": "No terrains match your filters.",
-    "clearFilters": "Clear filters",
     "detailsTitle": "Your Land Details",
     "detailsSubtitle": "Tell us about your terrain so we can help you plan the optimal modular layout.",
     "location": "Location",
@@ -1159,7 +1182,6 @@
     "utilitiesAvailable": "Available Utilities",
     "water": "Water",
     "electricity": "Electricity",
-    "electric": "Electric",
     "gas": "Gas",
     "sewer": "Sewer",
     "documentation": "Documentation",
@@ -1175,27 +1197,8 @@
     "layoutFamily": "Family Home (9 modules)",
     "layoutCompact": "Compact House (4 modules)",
     "startDesigning": "Start Designing on My Land",
-    "status_available": "available",
-    "status_reserved": "reserved",
-    "status_sold": "sold",
-    "viewDetails": "View Details",
-    "useTerrain": "Use Terrain",
-    "area": "Area",
-    "price": "Price",
-    "perM2": "EUR/m²",
-    "score": "Score",
-    "zoningStatus": "Zoning & Status",
-    "utilities": "Utilities",
-    "projectCost": "Estimated Project Cost",
-    "terrain": "Terrain",
-    "estModules": "~{count} modules (Standard)",
-    "estTotal": "Est. Total",
-    "seller": "Seller Contact",
-    "useThisTerrain": "Use This Terrain",
-    "savedFav": "❤️ Saved",
-    "saveFav": "🤍 Save",
-    "mailSubject": "Inquiry about {title}",
-    "contactSeller": "Contact Seller"
+    "sellCta": "Write to us",
+    "sellAbout": "I have land for sale or for rent."
   },
   "land": {
     "loadingMap": "Loading map...",
@@ -1354,7 +1357,7 @@
     "selectForSummary": "Select a style to see summary.",
     "chooseTitle": "Choose Your Style Direction",
     "chooseText": "Select a style to generate your moodboard and apply materials to all modules.",
-    "unlockHint": "Upgrade to Premium to unlock 5 additional styles.",
+    "unlockHint": "Upgrade to Premium to unlock 4 additional styles.",
     "upgradeUnlock": "Upgrade to Unlock",
     "select": "Select This Style",
     "change": "Change Style",
@@ -1371,7 +1374,7 @@
     "selectDirection": "Select a style direction to see your design summary.",
     "allUnlocked": "All 8 styles unlocked",
     "betaBonus": "(Beta bonus)",
-    "freeTier": "Free tier: 3 styles • Premium: all 8 styles",
+    "freeTier": "Free tier: 4 styles • Premium: all 8 styles",
     "autoApply": "Each style auto-applies floor, wall, and color materials to all modules.",
     "boardTitle": "Your Moodboard",
     "boardText": "Collect inspiration — upload photos, paste URLs, or pick from our library. Drag to reorder.",
@@ -1589,8 +1592,9 @@
     },
     "usesSection": {
       "title": "What kind of annex do you want?",
-      "subtitle": "We start with three: gazebo, shed and summer kitchen. The images are concept renders; we have no built projects yet.",
-      "more": "See all ({count} more)"
+      "subtitle": "Choose a size and see examples. The images are concept renders or AI-generated images, each with its own label; we have no built projects yet.",
+      "tab": "{count, plural, one {# module} other {# modules}}",
+      "examples": "{count, plural, one {# example} other {# examples}}"
     },
     "route": {
       "possible": {
@@ -1611,7 +1615,11 @@
       },
       "height": "The no-formalities route allows at most 2.50 m in height. The low module has about 1.90 m clear; the low sunk module, set 15 cm into the ground in a drained gravel dish, has about 2.20 m clear and still 2.50 m above ground. The medium (3.00 m) and tall (3.30 m) modules usually need a notification or a permit.",
       "disclaimer": "Indicative information for Romania; it does not replace specialist advice. The final decision belongs to the town hall. For details, changes or adapting it to your plot, you can talk to a specialist from our team or one of our collaborators. Other countries have other rules.",
-      "disclaimerLink": "Write to us"
+      "disclaimerLink": "Write to us",
+      "over20": {
+        "chip": "Over 20 m²: usually a notification",
+        "text": "Above 20 m² the no-formalities route no longer applies. In a village, up to 50 m² together with the other annexes, outside protected zones and villages in metropolitan areas, the likely route is a notification. In a town or above 50 m² you usually need a building permit. The law does not clearly name every use, for example an office or a gym: ask the town hall, in writing."
+      }
     },
     "sizes": {
       "title": "Annexes built from 3 × 3 m modules",
@@ -1873,19 +1881,19 @@
         "fit2": "A small table by the kitchen",
         "fit3": "An outdoor sofa, chairs and a low table",
         "metaTitle": "Garden lounge and summer kitchen under one roof",
-        "metaDescription": "Two open 3 × 3 m modules: a summer kitchen and a seating area under the same roof. Likely no formalities in rural areas, with the low module. Concept.",
+        "metaDescription": "Two open 3 × 3 m modules: a summer kitchen and a seating area under the same roof. In rural areas, likely with a notification. Concept.",
         "headline": "Cooking and sitting outdoors, under one roof",
         "b1": "Whoever cooks stays in the conversation.",
         "b2": "Open to the garden or the pool: you see everything from the sofa.",
         "b3": "Two modules stay under 20 m² of footprint; note that the limit adds up with the other annexes on the plot.",
         "b4": "The facade and the lighting are chosen from the options below.",
-        "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the worktop and stay on the no-formalities route, if the site passes the check. The low module (about 1.90 m clear) is the fallback. The medium module is airier, but usually needs a notification.",
-        "route": "Likely no formalities (P2), with conditions. The law names the summer kitchen; an open lounge resembles a covered terrace, but this is to be confirmed. Closed with glass it becomes a room, and the route changes. The conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable. The urbanism certificate decides.",
-        "pkg": "With the low or low sunk module: P2 (no formalities). Water and drainage for the sink are connected separately, by a plumber.",
+        "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the worktop and stay under the height limit, if the town hall confirms the no-formalities route and the site passes the check. The low module (about 1.90 m clear) is the fallback. The medium module is airier and goes with a notification.",
+        "route": "Likely a notification (P3): the cautious option. The law names the summer kitchen but not the lounge, even if it resembles a covered terrace. So we do not rely on the no-formalities route. Closed with glass it becomes a room. In a town or a protected zone you usually need a building permit. The urbanism certificate decides.",
+        "pkg": "Likely P3 (notification). If the town hall confirms in writing that no formalities are needed, P2 fits, with the low or low sunk module. Water and drainage for the sink are connected separately, by a plumber.",
         "q1": "Does it work next to a pool?",
         "a1": "Yes, as a place to sit and cook. A shower, a changing room or the pool equipment need other modules and probably another permit route.",
         "q2": "Can I close the lounge with glass?",
-        "a2": "You can, with panoramic glazing, but a closed lounge becomes a room: the permit route changes, probably to a notification. Decide before you order.",
+        "a2": "You can, with panoramic glazing, but a closed lounge becomes a room and may need another permit route. Decide before you order.",
         "q3": "How many guests fit?",
         "a3": "The seating module holds a sofa of about 1.80 m, two armchairs and a coffee table; the kitchen, a table with two chairs. For bigger meals, add a gazebo next to it."
       },
@@ -1913,9 +1921,9 @@
         "b2": "Tools hang in view on the work wall, materials sit on the shelves.",
         "b3": "The door is at the front, and the other three walls stay solid, for shelves and tools.",
         "b4": "The same module also has a storage layout, if your needs change.",
-        "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the bench and stay on the no-formalities route, if the site passes the check. The low module (about 1.90 m clear) is cramped for standing work. If you spend hours in the workshop, the medium module (about 2.40 m clear) is more comfortable, with a notification.",
-        "route": "Likely no formalities (P2), to be confirmed. The law names the shed; a workshop falls under \"and the like\", which is not certain. In rural areas, with the low or low sunk module and no foundation, the likely route is the one without formalities; otherwise, a notification or a permit. The urbanism certificate decides.",
-        "pkg": "With the low or low sunk module: P2 (no formalities). With the medium module: P3 (notification).",
+        "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the bench and stay under the height limit, if the town hall confirms the no-formalities route and the site passes the check. The low module (about 1.90 m clear) is cramped for standing work. If you spend hours in the workshop, the medium module (about 2.40 m clear) is more comfortable, with a notification.",
+        "route": "Likely a notification (P3): the cautious option. The law names the shed; a workshop would fall under \"and the like\", which is not certain, so we do not rely on the no-formalities route. In a town or a protected zone you usually need a building permit. The urbanism certificate decides.",
+        "pkg": "Likely P3 (notification). If the town hall confirms in writing that no formalities are needed, P2 fits, with the low or low sunk module.",
         "q1": "Can I use large power tools?",
         "a1": "Yes, if the electrical installation is sized for them. A licensed electrician sets the sockets, breakers and the cable from the house.",
         "q2": "What about dust and sawdust?",
@@ -2014,6 +2022,46 @@
         "a2": "A roof on posts, open at the sides, must be anchored against wind. A specialist sets the connection to the pads or piles, based on where you live.",
         "q3": "Where does rainwater go?",
         "a3": "The roof is flat, with a slight slope and an EPDM membrane, and the water collects at one edge. You choose the gutter and where the water goes at assembly."
+      },
+      "kitchen-dining-storage": {
+        "name": "Summer kitchen, dining and storage",
+        "tagline": "Cook, eat and tidy up under one roof.",
+        "intro": "Three modules in a row: the summer kitchen, a covered dining area and a shed with double doors.",
+        "fit1": "A counter with sink and fridge",
+        "fit2": "A picnic table with two benches, under the roof",
+        "fit3": "A shed with shelves and room for the lawn mower",
+        "metaTitle": "Summer kitchen with covered dining and a shed",
+        "metaDescription": "A concept on three 3 × 3 m modules: summer kitchen, covered dining and a shed. Plan, dimensions and the likely permit route."
+      },
+      "office-bath-terrace": {
+        "name": "Office with bathroom and terrace",
+        "tagline": "Work in the garden, without walking back to the house.",
+        "intro": "Three modules in a row: a covered terrace, a glazed office and a bathroom. Water and drainage are connected separately.",
+        "fit1": "A covered terrace with two chairs",
+        "fit2": "A desk with chair, drawers and a sofa",
+        "fit3": "A bathroom with shower, basin and toilet",
+        "metaTitle": "Garden office with bathroom and covered terrace",
+        "metaDescription": "A concept on three 3 × 3 m modules: glazed office, bathroom and covered terrace. Plan, dimensions and the likely permit route."
+      },
+      "lounge-kitchen-terrace": {
+        "name": "Lounge, kitchen, terrace and storage",
+        "tagline": "Everything you need outdoors, in one square.",
+        "intro": "Four modules, two by two: the lounge and terrace in front, the summer kitchen and the shed behind.",
+        "fit1": "An outdoor sofa, two chairs and a low table",
+        "fit2": "A kitchen with counter, sink and fridge",
+        "fit3": "A covered terrace and a shed with shelves",
+        "metaTitle": "Lounge, summer kitchen, terrace and storage",
+        "metaDescription": "A concept on four 3 × 3 m modules, two by two: lounge, summer kitchen, terrace and shed. Plan, dimensions and the likely permit route."
+      },
+      "office-gym-bath": {
+        "name": "Office, gym, bathroom and terrace",
+        "tagline": "Work, train and shower in one building.",
+        "intro": "Four modules in a row: terrace, office, gym and bathroom. Floor load and ventilation of the gym need a specialist.",
+        "fit1": "A covered terrace and a glazed office with a sofa",
+        "fit2": "A gym with a rack, a bench and dumbbells",
+        "fit3": "A bathroom with shower, basin and toilet",
+        "metaTitle": "Garden office and gym with a bathroom",
+        "metaDescription": "A concept on four 3 × 3 m modules in a row: office, gym, bathroom and covered terrace. Plan, dimensions and the likely permit route."
       }
     },
     "platform": {
@@ -2077,8 +2125,85 @@
     "status": {
       "first": "First package",
       "soon": "Coming soon",
-      "request": "On request",
-      "legend": "The labels show when we will sell the file, not which papers the town hall asks for. “First package”: sales start with it, soon. “Coming soon”: follows after it, usually with a notification or a permit. “On request”: write to us and we talk it through, usually with a permit."
+      "request": "On request"
+    },
+    "package": {
+      "none": "Likely no formalities · file {price}",
+      "notification": "Likely a notification · file {price}, estimated signatures included",
+      "ac": "Building permit · file from {price}, plus signatures",
+      "note": "The route and the file price are the likely ones for a village plot, next to a house. In a town or at its edge you usually need a building permit. “No formalities” means all the conditions of the law are met, among them at most 20 m² together with your other annexes and at most 2.5 m high; the module in the images is about 3 m. The files are not on sale yet."
+    },
+    "life": {
+      "title": "How it could look at your place",
+      "badge": "AI-generated image, for guidance only",
+      "alt": "AI-generated image, for guidance only: {name}, {scene}",
+      "prev": "Previous image",
+      "next": "Next image",
+      "set": "View {n}",
+      "house": "Small house: on request, usually a building permit",
+      "more": "See a similar example",
+      "ask": "Write to us about the house",
+      "scenes": {
+        "day": "by day",
+        "morning": "in the morning",
+        "sunset": "at sunset",
+        "evening": "in the evening",
+        "night": "at night",
+        "spring": "in spring",
+        "autumn": "in autumn",
+        "winter": "in winter",
+        "rain": "in the rain",
+        "fog": "in the fog",
+        "friends": "with friends",
+        "dogs": "with the dogs",
+        "balloons": "with the children",
+        "family": "with the family",
+        "barbecue": "at a barbecue",
+        "flowers": "among the flowers",
+        "dark": "in dark timber too"
+      },
+      "items": {
+        "gazebo": {
+          "name": "Gazebo: 1 module",
+          "text": "Floor, posts and roof, good in any season. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
+        },
+        "summer-kitchen": {
+          "name": "Summer kitchen: 1 module",
+          "text": "Cook and eat in the garden, under a roof. The barbecue in the pictures is not included. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
+        },
+        "garden-office": {
+          "name": "Garden office: 1 module",
+          "text": "One closed module, in every season. The pergola in the garden is not included."
+        },
+        "two-terrace": {
+          "name": "Garden studio: 2 modules + covered terrace",
+          "text": "The covered terrace is a module too, so it counts: 3 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+        },
+        "three-terrace": {
+          "name": "Large studio: 3 modules + covered terrace",
+          "text": "The covered terrace is a module too, so it counts: 4 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+        },
+        "l-house": {
+          "name": "L-shaped house: 4 modules + covered terrace",
+          "text": "The covered terrace is a module too, so it counts: 5 modules in total. This is a small house, not an annex. See it from two angles."
+        },
+        "garden-storage": {
+          "name": "Garden storage: 1 module",
+          "text": "Tools, boxes and the mower in their place. The doors are wide open so that you can see inside. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
+        },
+        "craft-workshop": {
+          "name": "Workshop: 1 module",
+          "text": "One closed module with a workbench, a tool wall and a glass front."
+        },
+        "sauna": {
+          "name": "Sauna with terrace: 2 modules",
+          "text": "The sauna and the covered terrace with loungers are two modules under one roof. A post of the structure stays visible between them."
+        },
+        "guest-room": {
+          "name": "Guest house: 2 modules",
+          "text": "A bedroom with a glass front and a bathroom. People sleep in it, so it usually needs a building permit."
+        }
+      }
     }
   },
   "viewer3d": {

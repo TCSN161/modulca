@@ -1,8 +1,8 @@
 /**
  * Design style directions for the moodboard/style selection step.
  * Each style defines a complete visual identity: colors, materials, mood.
- * 8 styles: 3 free (Scandinavian, Industrial, Warm Contemporary)
- *           5 premium (Mediterranean, Japanese, Traditional Romanian, Biophilic, Eclectic)
+ * 8 styles: 4 free (Scandinavian, Industrial, Warm Contemporary, Traditional Romanian)
+ *           4 premium (Mediterranean, Japanese, Biophilic, Eclectic)
  */
 
 export interface StyleSwatch {
@@ -279,7 +279,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
     tagline: "Heritage, wood, warmth",
     description:
       "A modern reinterpretation of Romanian vernacular architecture. Pitched roofs, carved wood details, warm timber throughout, and the prispa (covered porch) as a transition between home and garden.",
-    tier: "premium",
+    tier: "free",
     palette: [
       { label: "Timber", color: "#8B6914" },
       { label: "Lime White", color: "#F5F0E0" },

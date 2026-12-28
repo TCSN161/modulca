@@ -246,7 +246,7 @@ Refresh auto la 30s (opțional pauză).
 | Rol | Acces |
 |---|---|
 | **Super-admin** (Costin) | Tot, inclusiv billing, legal, DPO tasks |
-| **Admin MCA** (Muraru Petria) | Operational + financial MCA, nu UII sensitive |
+| **Admin MCA** | Operational + financial MCA, nu UII sensitive |
 | **Admin UII** (cofondator UII) | UII-specific, grants, research, nu financial MCA |
 | **Viewer** (investori, viitor) | Read-only metrics, no drill-down la detail |
 | **AI Agent** (eu) | Read + write pe conținut, read-only pe user data |

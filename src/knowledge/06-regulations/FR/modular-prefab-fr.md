@@ -144,7 +144,7 @@ Transporting large modular units on French roads requires:
 - **ATEx strategy**: Start with ATEx Type B for first French projects (up to 20 builds), then pursue full ATec
 - **DTU 31.2 alignment**: Module wall and floor assemblies follow DTU 31.2 principles where possible to maintain technique courante status
 - **Insurance pathway**: ATEx provides insurability — critical for securing dommage-ouvrage and décennale policies
-- **Module width 2.55m**: Standard ModulCA modules designed at ≤ 2.55m width for normal road transport — no convoi exceptionnel needed
+- **Module width 3 m**: ModulCA modules are 3 × 3 m outside, wider than the 2.55 m standard limit above. A whole module needs exceptional transport; the carrier confirms the route and permits
 - **Factory NF certification**: Target NF Maison à Ossature Bois certification for French market credibility
 - **CSTB testing**: Budget 40,000-80,000 EUR for initial French market entry (ATEx + testing)
 

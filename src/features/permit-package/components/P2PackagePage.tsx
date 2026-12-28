@@ -20,6 +20,7 @@ import OpenRoomNotes from "@/features/design/components/shared/OpenRoomNotes";
 import DesignHeader from "@/features/design/components/shared/DesignHeader";
 import { uiLocale } from "@/features/design/rules/uiText";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { GUEST_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
 import DossierForm from "../dossier/DossierForm";
 import { loadDossier } from "../dossier/storage";
 import { EMPTY_DOSSIER, type P2Dossier } from "../dossier/types";
@@ -44,6 +45,8 @@ type Busy = null | "preview" | "pay" | "download" | "checking";
 type Notice = null | "cancelled" | "notConfirmed" | "error" | "signIn" | "saveProject" | "ordersNotReady";
 
 function activeProjectName(): string {
+  // A visitor project has no saved name; the stored one belongs to an account's project
+  if (getProjectScope() === GUEST_SCOPE) return "";
   try {
     return (JSON.parse(localStorage.getItem("modulca-active-project") || "{}") as { name?: string }).name ?? "";
   } catch {
