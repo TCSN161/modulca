@@ -18,6 +18,7 @@ import {
   type RouteResult,
 } from "@/features/design/permits/route";
 import { ROUTE_STEPS, stepRouteKey, type RouteStep, type StepRouteKey } from "@/features/design/permits/routeSteps";
+import { wallCm, wallTierOf } from "@/features/design/specs/finishWall";
 import { FINISH_LEVELS } from "@/shared/types";
 import { projectPrice, type CalcKind, type ProjectPrice } from "./projectPrices";
 
@@ -33,8 +34,9 @@ export interface CalcInputs {
 export const MIN_MODULES = 1;
 export const MAX_MODULES = 6;
 
-/** Clear floor per module, m²: 15 cm walls → about 7.3, 25 cm walls → about 6.3 (2.70 / 2.50 m inside). */
-export const CLEAR_M2_PER_MODULE = { min: 6.3, max: 7.3 } as const;
+/** Clear floor of one 3 × 3 m module at each price level, m²: basic 6.8, standard 6.25, premium 5.8 (its own wall, finishWall.ts). */
+const clearM2ByLevel = FINISH_LEVELS.map((f) => (3 - (2 * wallCm(wallTierOf(f.id))) / 100) ** 2);
+export const CLEAR_M2_PER_MODULE = { min: Math.min(...clearM2ByLevel), max: Math.max(...clearM2ByLevel) };
 
 /** Annex uses the calculator offers: the ones that ship now ("soon" stays in the permit question only). */
 export interface CalcType extends AnnexType {
