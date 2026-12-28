@@ -113,7 +113,7 @@ OPERATING RULES:
 
 COMPANY CONTEXT (if applications ask):
 - Legal entity: ATELIER DE PROIECTARE MCA S.R.L. — J40/14760/2015, VAT RO35294600, Str. Lacul Plopului nr. 10, Sector 5, București
-- Administrator MCA: Muraru Petria
+- Administrator MCA: name in the private company file (ask Costin)
 - Sister entity: UII ONG (urban-innovation.institute) — President + Cofounder: [User] — for grant-eligible + academic + CSR work
 - Project: ModulCA SaaS — 14-step AI modular home design platform, beta May 1 2026
 - Stack: Next.js 16, Supabase (Frankfurt), Stripe, Resend, Vercel, 15 AI render engines

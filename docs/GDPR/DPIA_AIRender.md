@@ -232,7 +232,7 @@ Sign-off:
 | Role | Name | Date | Signature |
 |---|---|---|---|
 | Acting DPO | Costin | 2026-04-17 | _(digital — commit hash in git)_ |
-| MCA SRL Administrator | Muraru Petria | ⏳ | |
+| MCA SRL Administrator | (name in the private company file) | ⏳ | |
 | External counsel | ⏳ | | |
 
 ---
