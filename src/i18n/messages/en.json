@@ -1071,6 +1071,10 @@
       "label": "L-Shape Villa",
       "description": "3BR, 1BA — Open plan L-layout with terrace"
     },
+    "house-square": {
+      "label": "Square House",
+      "description": "3BR, 1BA — Large open living room and terrace"
+    },
     "studio-mini": {
       "label": "Mini Studio",
       "description": "1BR all-in-one — Tiny living"
@@ -1094,6 +1098,26 @@
     "cabin-lakehouse": {
       "label": "Lake House",
       "description": "2BR with terrace — Waterside retreat"
+    },
+    "office-hallway": {
+      "label": "Two Offices and a Hallway",
+      "description": "Hallway with the entrance in the middle, a separate office on each side"
+    },
+    "office-practice": {
+      "label": "Practice with Hallway and Bathroom",
+      "description": "Separate office, entrance hallway and bathroom, for receiving clients"
+    },
+    "office-meeting": {
+      "label": "Office and Meeting, with Bathroom",
+      "description": "Work area and meeting table in one room, plus a bathroom"
+    },
+    "office-kitchen": {
+      "label": "Office with Kitchen",
+      "description": "Kitchen at the entrance, then the office and a bathroom"
+    },
+    "office-team": {
+      "label": "Open Team Office, L-Shape",
+      "description": "One open space of three modules, each furnished differently"
     }
   },
   "quickPresets": {
@@ -1251,6 +1275,7 @@
     "cat_house": "house",
     "cat_studio": "studio",
     "cat_cabin": "cabin",
+    "cat_office": "office",
     "presetModules": "{count} modules",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} placed",
     "clearAll": "Clear all",
@@ -1307,7 +1332,10 @@
     "structureType": "Structure Type",
     "timberFrame": "Modular Timber Frame",
     "thermal": "Thermal Performance",
-    "uValue": "Wall U ≈ {u} W/(m²·K) (25 cm wall)",
+    "uValue": "Wall U ≈ {u} W/(m²·K) ({cm} cm wall)",
+    "wallOf_basic": "Seasonal wall {cm} cm, U ≈ {u}",
+    "wallOf_standard": "All-year wall {cm} cm, U ≈ {u}",
+    "wallOf_premium": "Better insulated wall {cm} cm, U ≈ {u}",
     "pass": "PASS",
     "uEstimate": "estimate",
     "statistics": "Project Statistics",

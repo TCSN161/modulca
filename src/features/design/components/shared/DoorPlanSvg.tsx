@@ -39,37 +39,6 @@ export function doorPlanSvgGeometry({ side, door, x1, y1, x2, y2, moduleM = 3, w
   return { start: { x: x1, y: y1 }, end: { x: x2, y: y2 }, from: at(plan.from), to: at(plan.to), hinge, open, closed, r, sweep };
 }
 
-/**
- * Technical-drawing style (filled wall rect x, y, len × thick, top-left
- * corner): wall pieces beside the opening, leaf + arc on the face it opens to.
- */
-export function DoorTechSvg({ side, door, x, y, len, thick, fill = "#000", moduleM = 3 }: {
-  side: Facing; door: Door; x: number; y: number; len: number; thick: number; fill?: string; moduleM?: number;
-}) {
-  const isH = side === "north" || side === "south";
-  const ppm = len / moduleM;
-  const plan = doorPlan(side, door, DOOR_WIDTH_M, moduleM);
-  const piece = (a: number, b: number, k: string) => (b - a > 1e-6
-    ? <rect key={k} x={isH ? x + a * ppm : x} y={isH ? y : y + a * ppm} width={isH ? (b - a) * ppm : thick} height={isH ? thick : (b - a) * ppm} fill={fill} />
-    : null);
-  // Inner face: north / west walls → far side of the rect; south / east → near side
-  const innerFar = side === "north" || side === "west";
-  const far = innerFar === plan.inward;
-  const face = isH ? (far ? y + thick : y) : (far ? x + thick : x);
-  const g = doorPlanSvgGeometry({
-    side, door, wallColor: fill, wallWidth: 0, moduleM,
-    ...(isH ? { x1: x, y1: face, x2: x + len, y2: face } : { x1: face, y1: y, x2: face, y2: y + len }),
-  });
-  return (
-    <g>
-      {piece(0, plan.from, "a")}
-      {piece(plan.to, moduleM, "b")}
-      <line x1={g.hinge.x} y1={g.hinge.y} x2={g.open.x} y2={g.open.y} stroke={fill} strokeWidth={0.5} />
-      <path d={`M ${g.open.x} ${g.open.y} A ${g.r} ${g.r} 0 0 ${g.sweep} ${g.closed.x} ${g.closed.y}`} fill="none" stroke={fill} strokeWidth={0.3} />
-    </g>
-  );
-}
-
 export function DoorPlanSvg(props: DoorPlanSvgProps) {
   const g = doorPlanSvgGeometry(props);
   const { wallColor, wallWidth, blocked } = props;

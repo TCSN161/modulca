@@ -6,7 +6,7 @@ import { findUse } from "../uses";
 import LifeSlider from "./LifeSlider";
 
 /** A model in everyday scenes: AI pictures, size, likely package. Wide: picture left, text right. */
-export default function LifeCard({ gallery, link = true }: { gallery: LifeGallery; link?: boolean }) {
+export default function LifeCard({ gallery }: { gallery: LifeGallery }) {
   const t = useTranslations("showcase");
   const tp = useTranslations("pricing.packages");
   const fmt = useFormatter();
@@ -24,10 +24,9 @@ export default function LifeCard({ gallery, link = true }: { gallery: LifeGaller
       <LifeSlider
         sets={sets.map((set) => set.map(({ file, scene }) => {
           const caption = t(`life.scenes.${scene}`);
-          return { src: lifeImagePath(slug, file), caption, alt: t("life.alt", { name, scene: caption }) };
+          return { src: lifeImagePath(slug, file), badge: t("life.badge"), caption, alt: t("life.alt", { name, scene: caption }) };
         }))}
         setLabels={sets.map((_, i) => t("life.set", { n: i + 1 }))}
-        badge={t("life.badge")}
         labels={{ gallery: name, prev: t("life.prev"), next: t("life.next") }}
       />
       <div className="flex flex-col gap-2 p-4 sm:p-6">
@@ -40,14 +39,12 @@ export default function LifeCard({ gallery, link = true }: { gallery: LifeGaller
         <p className="mt-auto border-t border-brand-bone-300 pt-3 text-sm font-semibold leading-snug text-brand-charcoal" data-testid={`package-life-${slug}`}>
           {pack ? t(`package.${pack.route}`, { price: tp("eur", { n: pack.eur }) }) : t("life.house")}
         </p>
-        {link && (
-          <Link
-            href={use ? `/uses/${use.slug}` : "/contact"}
-            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-olive-700 hover:underline"
-          >
-            {use ? t("life.more") : t("life.ask")} →
-          </Link>
-        )}
+        <Link
+          href={use ? `/uses/${use.slug}` : "/contact"}
+          className="inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-olive-700 hover:underline"
+        >
+          {use ? t("life.more") : t("life.ask")} →
+        </Link>
       </div>
     </article>
   );
