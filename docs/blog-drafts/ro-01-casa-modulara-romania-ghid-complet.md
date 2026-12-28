@@ -32,17 +32,7 @@ Dezavantajele reale există și sunt oneste: transportul modulelor limitează di
 
 ## Cost estimativ în 2026
 
-Un sondaj intern ModulCA pe 140 proiecte livrate în România în 2025 arată următoarele intervale de preț la cheie (teren exclus):
-
-| Categorie | Preț/mp util | Casă 100 mp | Casă 150 mp |
-|---|---|---|---|
-| Economic | €800-1.200 | €80.000-120.000 | €120.000-180.000 |
-| Mediu | €1.200-1.800 | €120.000-180.000 | €180.000-270.000 |
-| Premium | €1.800-2.500+ | €180.000-250.000+ | €270.000-375.000+ |
-
-Prețurile includ module finisate, transport, asamblare, fundație standard și racorduri. **Nu includ** terenul, amenajările exterioare, mobilierul sau taxele de urbanism.
-
-Comparativ, o casă clasică pe structură de cărămidă cu BCA de calitate medie în zona București-Ilfov costă €1.400-2.200/mp la cheie, pentru un timp de execuție cu 40-60% mai lung. Poți analiza scenarii detaliate în [ghidul nostru de costuri pe 2026](/library).
+Nu există o listă oficială de prețuri pentru casele modulare din România. Cere oferte pentru aceeași casă și verifică ce cuprinde fiecare: module, transport, fundație, racorduri, proiect, TVA.
 
 ## Permise necesare în România
 
@@ -71,12 +61,12 @@ Un constructor serios îți va propune o vizită la fabrică înainte de contrac
 
 ## Exemple reale
 
-În portofoliul ModulCA ai 12 proiecte livrate între 2023-2025 în România și UE, cu fișe tehnice complete, costuri defalcate și interviuri cu proprietarii. Proiectele acoperă situații diverse: casă familială 110 mp în zona rurală Cluj, ansamblu modular turistic în Brașov, extensie modulară peste o construcție existentă în București-Otopeni, cabană permanentă în Apuseni. Poți explora studii de caz detaliate în [secțiunea portfolio](/portfolio).
+ModulCA nu are încă proiecte construite. Imaginile de pe site sunt randări concept.
 
 ## De ce ModulCA
 
 ModulCA este platforma care îți permite să proiectezi casa modulară online, să vezi costuri în timp real pe plotul tău, să generezi randări AI fotorealiste și planșe tehnice exportabile pentru autorizație — totul înainte să contactezi un constructor.
 
-Planul Explorer este gratuit și îți permite să configurezi primul proiect în 20 de minute. Pentru funcționalități extinse — exporturi CAD, comparare de stiluri, integrare cu constructori certificați — [planurile plătite](/pricing) încep de la €19,99/lună, cu promoție de lansare 3 luni gratuite pentru primii 500 utilizatori beta.
+Planul Explorer este gratuit și îți permite să configurezi primul proiect în 20 de minute. [Planurile plătite](/pricing) încep de la €19,99/lună.
 
 Construiește-ți casa modulară cu date, nu cu presupuneri. [Începe un proiect gratuit acum →](/library)
