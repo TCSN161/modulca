@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Am nevoie de pregătire în arhitectură?",
-          "answer": "Nu. Fluxul ghidat în 13 pași te conduce de la selectarea terenului până la desenele finale de construcție. Consultantul AI îți explică reglementările, dimensiunile și compromisurile într-un limbaj accesibil. Arhitecții profesioniști primesc instrumente avansate în planul Arhitect."
+          "answer": "Nu. Fluxul ghidat în 13 pași te conduce de la selectarea terenului până la planșe orientative. Consultantul AI îți explică reglementările, dimensiunile și compromisurile într-un limbaj accesibil. Arhitecții profesioniști primesc instrumente avansate în planul Arhitect."
         },
         "q4": {
           "question": "Ce browsere sunt acceptate?",
@@ -588,7 +588,7 @@
         },
         "q4": {
           "question": "Pot avea mai multe etaje?",
-          "answer": "Da — până la 2 etaje sunt pe deplin susținute în versiunea curentă. Modulele cu scări și consolidarea structurală sunt gestionate de configurator. Design-urile cu trei etaje sunt pe foaia de parcurs."
+          "answer": "Nu acum. Configuratorul lucrează doar cu clădiri pe parter, fără scări și fără etaj."
         }
       },
       "pricing": {
@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Pot exporta în CAD?",
-          "answer": "Exportul PDF este disponibil pentru toate planurile plătite. Exportul DWG (pentru AutoCAD/Revit) este inclus în planul Arhitect și superior. Exporturile SketchUp și IFC sunt pe foaia de parcurs."
+          "answer": "Exportul PDF este disponibil pentru toate planurile plătite. Nu avem export pentru programe CAD (DWG, SketchUp, IFC)."
         }
       }
     }
@@ -734,8 +734,8 @@
     "metaTitle": "Portofoliu",
     "hero": {
       "label": "Portofoliu",
-      "title": "Construit cu ModulCA",
-      "subtitle": "Case modulare reale designate folosind grila noastră de precizie 3×3m. De la studiouri compacte până la curți familiale — filtrează după țară, dimensiune sau cost pentru a găsi inspirație pentru propriul proiect."
+      "title": "Concepte ModulCA",
+      "subtitle": "Concepte modulare pe grila noastră de 3×3 m. ModulCA nu are încă nicio clădire construită: imaginile sunt randări și imagini AI."
     },
     "stats": {
       "featuredProjects": "Proiecte recomandate",
@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Gata să-ți designezi casa modulară?",
-      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje, obține estimări instant de cost și conectează-te cu constructori certificați.",
+      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje și obține o estimare orientativă de cost.",
       "startFree": "Începe designul — gratuit",
       "askAi": "Întreabă arhitectul AI"
     }
@@ -784,8 +784,8 @@
     },
     "glance": {
       "title": "Pe scurt",
-      "launchedLabel": "Lansare",
-      "launchedValue": "Beta: 1 mai 2026",
+      "launchedLabel": "Stadiu",
+      "launchedValue": "Beta în pregătire",
       "marketsLabel": "Piețe",
       "marketsValue": "România, Olanda",
       "moduleLabel": "Sistem modular",
@@ -836,7 +836,7 @@
       "screenshots": "Capturi de ecran produs",
       "founderPhoto": "Fotografie + biografie fondator",
       "pitchDeck": "Pitch deck (PDF)",
-      "statusComing": "Disponibil din 1 mai 2026",
+      "statusComing": "În pregătire",
       "statusOnRequest": "Disponibil la cerere",
       "statusInvestors": "Pentru investitori acreditați — cerere pe email"
     },
@@ -888,6 +888,7 @@
     "archived": "Imagine arhivată"
   },
   "render": {
+    "aiImage": "Imagine generată cu AI",
     "engineUsed": "Randat cu {engine}",
     "fallback": "(alternativă: {failed} indisponibil)",
     "baseNotKept": "Vederea 3D nu a fost păstrată: acest motor lucrează doar din text."
@@ -1012,7 +1013,9 @@
     "saving": "Se salvează...",
     "saved": "Salvat",
     "error": "Eroare",
-    "save": "Salvează"
+    "save": "Salvează",
+    "conflict": "Acest proiect a fost salvat între timp în alt tab. Ca să nu se piardă nimic, aici nu mai salvăm. Reîncarcă pagina ca să vezi ultima versiune.",
+    "reload": "Reîncarcă"
   },
   "featureGate": {
     "tierFeature": "Funcție {tier}",
@@ -1068,6 +1071,10 @@
       "label": "Vilă în L",
       "description": "3 dormitoare, baie — plan deschis în L, cu terasă"
     },
+    "house-square": {
+      "label": "Casă pătrată",
+      "description": "3 dormitoare, baie — living mare, deschis, cu terasă"
+    },
     "studio-mini": {
       "label": "Mini garsonieră",
       "description": "Totul într-unul — locuire mică"
@@ -1091,6 +1098,26 @@
     "cabin-lakehouse": {
       "label": "Casă la lac",
       "description": "2 dormitoare cu terasă — refugiu la malul apei"
+    },
+    "office-hallway": {
+      "label": "Două birouri și un hol",
+      "description": "Hol cu intrarea la mijloc, câte un birou separat de fiecare parte"
+    },
+    "office-practice": {
+      "label": "Cabinet cu hol și baie",
+      "description": "Birou separat, hol la intrare și baie, bun când primești clienți"
+    },
+    "office-meeting": {
+      "label": "Birou și ședințe, cu baie",
+      "description": "Loc de lucru și masă de ședințe în aceeași cameră, plus o baie"
+    },
+    "office-kitchen": {
+      "label": "Birou cu bucătărie",
+      "description": "Bucătăria la intrare, apoi biroul și baia"
+    },
+    "office-team": {
+      "label": "Birou de echipă, în L",
+      "description": "Un spațiu deschis din trei module, fiecare mobilat altfel"
     }
   },
   "quickPresets": {
@@ -1123,36 +1150,15 @@
     "haveTitle": "Am teren",
     "haveText": "Am deja un teren. Introdu adresa și detaliile terenului, apoi desenează pe hartă zona de construit.",
     "haveCta": "Introdu datele terenului",
-    "browseTitle": "Răsfoiește terenurile",
-    "browseText": "Cauți terenul potrivit? Vezi terenurile disponibile din România, cu scor de potrivire și prețuri.",
-    "browseCta": "Vezi terenurile",
     "playTitle": "Vreau doar să mă joc",
     "playText": "Explorează platforma. Intră direct în proiectare, cu planșă liberă și modele gata făcute.",
     "playCta": "Începe explorarea",
-    "sellQuestion": "Ai un teren pe care vrei să-l vinzi?",
-    "sellText": "Publică terenul pe piața ModulCA și ajungi la cumpărători gata să construiască.",
-    "listLand": "Publică terenul meu",
+    "sellQuestion": "Ai un teren de vânzare sau de închiriat?",
     "back": "Înapoi",
-    "filters": "Filtre",
-    "clearAll": "Șterge tot",
-    "areaM2": "Suprafață (m²)",
-    "priceEur": "Preț (EUR)",
-    "min": "Min",
-    "max": "Max",
     "zoning": "Zonare",
-    "allTypes": "Toate tipurile",
     "zone_residential": "Rezidențial",
-    "zone_mixed": "Mixt",
     "zone_commercial": "Comercial",
     "mixedUse": "Utilizare mixtă",
-    "city": "Oraș",
-    "allCities": "Toate orașele",
-    "minScore": "Scor minim de potrivire",
-    "terrainsFound": "{count, plural, one {teren găsit} few {terenuri găsite} other {de terenuri găsite}}",
-    "marketTitle": "Piața de terenuri",
-    "marketSubtitle": "Vezi terenurile disponibile pentru proiectul tău modular",
-    "noMatch": "Niciun teren nu corespunde filtrelor.",
-    "clearFilters": "Șterge filtrele",
     "detailsTitle": "Detaliile terenului tău",
     "detailsSubtitle": "Spune-ne despre teren ca să te ajutăm să planifici cea mai bună dispunere a modulelor.",
     "location": "Locație",
@@ -1168,7 +1174,6 @@
     "utilitiesAvailable": "Utilități disponibile",
     "water": "Apă",
     "electricity": "Electricitate",
-    "electric": "Curent",
     "gas": "Gaz",
     "sewer": "Canalizare",
     "documentation": "Documente",
@@ -1184,27 +1189,8 @@
     "layoutFamily": "Casă de familie (9 module)",
     "layoutCompact": "Casă compactă (4 module)",
     "startDesigning": "Începe proiectarea pe terenul meu",
-    "status_available": "disponibil",
-    "status_reserved": "rezervat",
-    "status_sold": "vândut",
-    "viewDetails": "Vezi detalii",
-    "useTerrain": "Folosește terenul",
-    "area": "Suprafață",
-    "price": "Preț",
-    "perM2": "EUR/m²",
-    "score": "Scor",
-    "zoningStatus": "Zonare și stare",
-    "utilities": "Utilități",
-    "projectCost": "Cost estimat al proiectului",
-    "terrain": "Teren",
-    "estModules": "~{count, plural, one {# modul} few {# module} other {# de module}} (Standard)",
-    "estTotal": "Total estimat",
-    "seller": "Contact vânzător",
-    "useThisTerrain": "Folosește acest teren",
-    "savedFav": "❤️ Salvat",
-    "saveFav": "🤍 Salvează",
-    "mailSubject": "Întrebare despre {title}",
-    "contactSeller": "Contactează vânzătorul"
+    "sellCta": "Scrie-ne",
+    "sellAbout": "Am un teren de vânzare sau de închiriat."
   },
   "land": {
     "loadingMap": "Se încarcă harta...",
@@ -1248,6 +1234,7 @@
     "cat_house": "case",
     "cat_studio": "garsoniere",
     "cat_cabin": "cabane",
+    "cat_office": "birouri",
     "presetModules": "{count, plural, one {# modul} few {# module} other {# de module}}",
     "modulesPlaced": "{count, plural, one {# modul așezat} few {# module așezate} other {# de module așezate}}",
     "clearAll": "Șterge tot",
@@ -1304,7 +1291,10 @@
     "structureType": "Tip de structură",
     "timberFrame": "Cadru modular din lemn",
     "thermal": "Performanță termică",
-    "uValue": "Perete U ≈ {u} W/(m²·K) (perete 25 cm)",
+    "uValue": "Perete U ≈ {u} W/(m²·K) (perete {cm} cm)",
+    "wallOf_basic": "Perete sezonier {cm} cm, U ≈ {u}",
+    "wallOf_standard": "Perete pentru tot anul {cm} cm, U ≈ {u}",
+    "wallOf_premium": "Perete mai bine izolat {cm} cm, U ≈ {u}",
     "pass": "CONFORM",
     "uEstimate": "estimare",
     "statistics": "Statisticile proiectului",
@@ -1359,7 +1349,7 @@
     "selectForSummary": "Alege un stil ca să vezi rezumatul.",
     "chooseTitle": "Alege direcția de stil",
     "chooseText": "Alege un stil ca să generezi panoul de inspirație și să aplici materialele la toate modulele.",
-    "unlockHint": "Treci la Premium ca să deblochezi încă 5 stiluri.",
+    "unlockHint": "Treci la Premium ca să deblochezi încă 4 stiluri.",
     "upgradeUnlock": "Deblochează cu upgrade",
     "select": "Alege acest stil",
     "change": "Schimbă stilul",
@@ -1376,7 +1366,7 @@
     "selectDirection": "Alege o direcție de stil ca să vezi rezumatul designului.",
     "allUnlocked": "Toate cele 8 stiluri sunt deblocate",
     "betaBonus": "(bonus beta)",
-    "freeTier": "Plan gratuit: 3 stiluri • Premium: toate cele 8",
+    "freeTier": "Plan gratuit: 4 stiluri • Premium: toate cele 8",
     "autoApply": "Fiecare stil aplică automat materialele de pardoseală, pereți și culorile la toate modulele.",
     "boardTitle": "Panoul tău de inspirație",
     "boardText": "Adună inspirație — încarcă fotografii, lipește linkuri sau alege din biblioteca noastră. Trage ca să reordonezi.",
@@ -1570,6 +1560,7 @@
     "velvet": "Catifea",
     "brass": "Alamă",
     "terrazzo": "Terrazzo",
+    "timber-panelling": "lambriu din lemn",
     "alabaster": "alabastru",
     "ivory": "ivoriu",
     "parchment": "pergament",
@@ -1810,39 +1801,6 @@
     "white-oak": "Stejar alb",
     "smoked-oak": "Stejar afumat",
     "grey-oak": "Stejar gri",
-    "sunny-hillside-plot-baneasa": "Teren însorit în pantă — Băneasa",
-    "south-facing-residential-plot-with-panoramic-city-views-quiet-neighborhood-with-mature-lime-trees-along-the-perimeter-paved-access-road-and-street-lighting-walking-distance-to-baneasa-shopping-city-and-the-american-school-ideal-for-a-modern-modular-home-with-garden-space-puz-approved-for-p-1-construction": "Teren rezidențial orientat spre sud, cu priveliște panoramică asupra orașului. Cartier liniștit, cu tei maturi pe contur, drum de acces asfaltat și iluminat stradal. La câțiva pași de Băneasa Shopping City și de Școala Americană. Ideal pentru o casă modulară modernă cu grădină. PUZ aprobat pentru construcție P+1.",
-    "central-mixed-use-lot-cluj-napoca": "Lot central cu utilizare mixtă — Cluj-Napoca",
-    "prime-location-5-min-walk-from-piata-unirii-mixed-zoning-utr-m3-allows-ground-floor-commercial-with-residential-above-street-level-visibility-heavy-foot-traffic-fiber-optic-and-5g-coverage-neighboring-buildings-renovated-perfect-for-a-showroom-office-modular-concept": "Poziție excelentă, la 5 minute de mers de Piața Unirii. Zonare mixtă (UTR_M3): comercial la parter și locuințe deasupra. Vizibilitate la stradă și trafic pietonal intens. Fibră optică și acoperire 5G. Clădiri vecine renovate. Perfect pentru un concept modular showroom + birou.",
-    "mountain-view-estate-brasov": "Domeniu cu vedere la munte — Brașov",
-    "spectacular-1200-m2-estate-at-the-foot-of-tampa-mountain-with-unobstructed-views-of-postavaru-peak-bordered-by-forest-on-the-north-side-natural-spring-50m-away-gravel-access-road-maintained-by-local-association-geotechnical-study-available-perfect-for-an-eco-friendly-modular-retreat-or-b-b": "Domeniu spectaculos de 1200 m² la poalele muntelui Tâmpa, cu vedere liberă spre vârful Postăvaru. Mărginit de pădure la nord, izvor natural la 50 m. Drum de acces pietruit, întreținut de asociația locală. Studiu geotehnic disponibil. Perfect pentru un refugiu modular ecologic sau o pensiune.",
-    "commercial-corner-timisoara": "Colț comercial — Timișoara",
-    "high-visibility-corner-lot-on-bulevardul-cetatii-in-timisoara-s-rapidly-expanding-west-side-commercial-zoning-allows-office-retail-or-hospitality-use-parking-for-15-cars-on-site-tramway-stop-50m-away-adjacent-to-new-residential-developments-with-2000-apartments-three-phase-electricity-already-connected": "Teren de colț foarte vizibil pe Bulevardul Cetății, în vestul Timișoarei, în plină dezvoltare. Zonare comercială: birouri, retail sau ospitalitate. Parcare pentru 15 mașini pe teren. Stație de tramvai la 50 m. Lângă ansambluri noi cu peste 2000 de apartamente. Curent trifazic deja racordat.",
-    "garden-neighborhood-plot-sibiu": "Teren în cartier cu grădini — Sibiu",
-    "flat-rectangular-lot-in-sibiu-s-sought-after-selimbar-extension-new-development-zone-with-asphalt-roads-street-lighting-and-all-utilities-at-the-boundary-walk-to-promenada-mall-schools-and-dumbrava-park-neighbors-have-already-built-modern-homes-cu-certificat-de-urbanism-obtained-valid-until-2027": "Teren plat, dreptunghiular, în extinderea căutată Șelimbăr din Sibiu. Zonă nouă cu drumuri asfaltate, iluminat stradal și toate utilitățile la limita proprietății. Aproape de Promenada Mall, școli și parcul Dumbrava. Vecinii au construit deja case moderne. Certificat de urbanism obținut, valabil până în 2027.",
-    "coastal-retreat-eforie-nord": "Refugiu la mare — Eforie Nord",
-    "seaside-plot-300m-from-the-black-sea-beach-in-eforie-nord-gentle-slope-toward-the-water-ensures-sea-views-from-any-modular-structure-perfect-for-a-vacation-home-or-glamping-business-with-high-airbnb-rental-potential-june-september-paved-road-public-water-supply-seasonal-electricity-demand-covered-by-3-phase-connection": "Teren la 300 m de plaja Mării Negre, în Eforie Nord. Panta lină spre apă asigură vedere la mare din orice construcție modulară. Perfect pentru o casă de vacanță sau o afacere de glamping, cu potențial mare de închiriere (iunie–septembrie). Drum asfaltat, apă din rețea, consumul sezonier acoperit de racordul trifazic.",
-    "rural-homestead-barsana-maramures": "Gospodărie rurală — Bârsana, Maramureș",
-    "expansive-2000-m2-flat-terrain-in-the-heart-of-maramures-near-the-famous-barsana-monastery-surrounded-by-traditional-wooden-homes-apple-orchards-and-hay-fields-well-water-on-site-electricity-connected-ideal-for-a-self-sustaining-homestead-with-multiple-modules-workshop-and-garden-incredibly-affordable-at-15-m2": "Teren plat generos, de 2000 m², în inima Maramureșului, lângă celebra Mănăstire Bârsana. Înconjurat de case tradiționale din lemn, livezi de meri și fânețe. Fântână pe teren, curent racordat. Ideal pentru o gospodărie autonomă cu mai multe module, atelier și grădină. Foarte accesibil: 15 €/m².",
-    "tech-district-lot-cluj-napoca": "Lot în cartierul tech — Cluj-Napoca",
-    "in-the-heart-of-cluj-s-booming-tech-hub-near-tetarom-business-park-mixed-zoning-allows-co-working-modules-startup-offices-or-showrooms-fiber-internet-and-5g-already-connected-at-boundary-walking-distance-to-3-it-company-headquarters-plot-includes-a-small-existing-structure-60-m2-that-can-be-demolished-or-repurposed": "În inima polului tech din Cluj, lângă parcul industrial Tetarom. Zonare mixtă: module de coworking, birouri pentru startupuri sau showroomuri. Internet prin fibră și 5G deja la limita proprietății. La câțiva pași de sediile a 3 firme IT. Pe teren există o construcție mică (60 m²) care poate fi demolată sau refolosită.",
-    "lakeside-parcel-snagov": "Parcelă pe malul lacului — Snagov",
-    "peaceful-800-m2-lakeside-property-with-15m-direct-water-frontage-on-snagov-lake-mature-willow-trees-provide-natural-shade-private-dock-possibility-year-round-paved-road-access-from-dn1-popular-area-for-weekend-homes-strong-resale-value-25-min-drive-to-bucharest-otopeni-airport": "Proprietate liniștită de 800 m² cu deschidere de 15 m direct la lacul Snagov. Sălcii mature oferă umbră naturală. Se poate face ponton privat. Acces pe drum asfaltat din DN1 tot anul. Zonă căutată pentru case de weekend — valoare bună la revânzare. 25 de minute până la aeroportul Otopeni.",
-    "vineyard-plot-dealu-mare-prahova": "Teren în podgorie — Dealu Mare, Prahova",
-    "scenic-950-m2-plot-in-the-famous-dealu-mare-wine-region-south-facing-slope-with-excellent-sun-exposure-abandoned-vineyard-rows-can-be-restored-or-cleared-for-building-access-via-communal-road-stunning-views-of-the-carpathian-foothills-ideal-for-a-wine-country-modular-retreat-or-agritourism-project": "Teren pitoresc de 950 m² în renumita podgorie Dealu Mare. Pantă sudică, cu însorire excelentă. Rândurile de vie abandonate pot fi refăcute sau defrișate pentru construcție. Acces din drum comunal. Priveliște superbă spre Subcarpați. Ideal pentru un refugiu modular în podgorie sau un proiect de agroturism.",
-    "industrial-conversion-oradea": "Reconversie industrială — Oradea",
-    "former-industrial-yard-in-oradea-s-regenerating-iosia-district-700-m2-flat-concrete-pad-minimal-site-preparation-needed-for-modular-placement-heavy-duty-electrical-connection-100-kva-neighbors-include-new-apartment-complexes-and-a-co-working-space-zoned-mixed-use-ideal-for-a-modular-office-campus-or-retail-pop-up": "Fostă curte industrială în cartierul Iosia din Oradea, aflat în regenerare. Platformă plană de beton de 700 m² — pregătire minimă pentru montajul modulelor. Racord electric de mare putere (100 kVA). Vecini: ansambluri noi de apartamente și un spațiu de coworking. Zonare mixtă, ideal pentru un campus de birouri modulare sau un magazin temporar.",
-    "forest-edge-retreat-rasnov": "Refugiu la marginea pădurii — Râșnov",
-    "idyllic-600-m2-plot-at-the-edge-of-a-spruce-forest-3-km-from-medieval-rasnov-citadel-gentle-south-facing-slope-with-views-toward-piatra-craiului-massif-quiet-no-through-traffic-road-two-neighboring-plots-already-have-modern-homes-septic-solution-required-perfect-for-a-mountain-modular-cabin-or-airbnb-retreat": "Teren idilic de 600 m² la marginea unei păduri de molid, la 3 km de Cetatea Râșnov. Pantă lină spre sud, cu vedere spre masivul Piatra Craiului. Drum liniștit, fără trafic de tranzit. Două parcele vecine au deja case moderne. Necesită fosă septică. Perfect pentru o cabană modulară la munte sau o pensiune de închiriat.",
-    "bucharest": "București",
-    "brasov": "Brașov",
-    "timisoara": "Timișoara",
-    "timis": "Timiș",
-    "constanta": "Constanța",
-    "barsana": "Bârsana",
-    "maramures": "Maramureș",
-    "rasnov": "Râșnov",
-    "urlati": "Urlați",
     "hand-scraped-solid-oak-planks": "Parchet masiv de stejar periat manual",
     "solid-oak-20-mm-hand-scraped-and-oiled-widths-up-to-18-cm": "Stejar masiv, 20 mm, periat manual și uleiat, lățimi până la 18 cm",
     "natural-oil": "Ulei natural",
@@ -2085,8 +2043,9 @@
     },
     "usesSection": {
       "title": "Ce fel de anexă vrei?",
-      "subtitle": "Începem cu trei: foișor, magazie și bucătărie de vară. Imaginile sunt randări concept; nu avem încă proiecte construite.",
-      "more": "Vezi toate (încă {count})"
+      "subtitle": "Alege mărimea și vezi exemple. Imaginile sunt randări concept sau imagini generate cu AI, fiecare cu eticheta ei; nu avem încă proiecte construite.",
+      "tab": "{count, plural, one {# modul} few {# module} other {# de module}}",
+      "examples": "{count, plural, one {# exemplu} few {# exemple} other {# de exemple}}"
     },
     "route": {
       "possible": {
@@ -2107,7 +2066,11 @@
       },
       "height": "Traseul fără formalități cere cel mult 2,50 m înălțime. Modulul jos are circa 1,90 m liber; modulul jos îngropat, așezat cu 15 cm sub teren într-o cuvă de pietriș drenată, are circa 2,20 m liber și tot 2,50 m peste teren. Modulul mediu (3,00 m) și cel înalt (3,30 m) cer de regulă notificare sau autorizație.",
       "disclaimer": "Informații orientative pentru România, care nu înlocuiesc consultanța de specialitate. Decizia finală aparține primăriei. Pentru detalii, modificări sau adaptări la terenul tău, poți vorbi cu un specialist din echipa noastră sau dintre colaboratorii noștri. În alte țări se aplică alte reguli.",
-      "disclaimerLink": "Scrie-ne"
+      "disclaimerLink": "Scrie-ne",
+      "over20": {
+        "chip": "Peste 20 m²: de regulă notificare",
+        "text": "Peste 20 m² nu se mai aplică traseul fără formalități. La sat, până la 50 m² împreună cu celelalte anexe, în afara zonelor protejate și a satelor din zone metropolitane, traseul probabil e notificarea. În oraș sau peste 50 m² e de regulă nevoie de autorizație. Legea nu numește clar toate utilizările, de exemplu biroul sau sala de sport: întreabă primăria, în scris."
+      }
     },
     "sizes": {
       "title": "Anexe din module de 3 × 3 m",
@@ -2369,19 +2332,19 @@
         "fit2": "Masă mică lângă bucătărie",
         "fit3": "Canapea de exterior, scaune și măsuță",
         "metaTitle": "Lounge de grădină și bucătărie de vară, același acoperiș",
-        "metaDescription": "Două module deschise de 3 × 3 m: bucătărie de vară și loc de stat, sub același acoperiș. Probabil fără formalități la țară, cu modul jos. Concept.",
+        "metaDescription": "Două module deschise de 3 × 3 m: bucătărie de vară și loc de stat, sub același acoperiș. La țară, probabil cu notificare. Concept.",
         "headline": "Gătit și stat afară, sub același acoperiș",
         "b1": "Cine gătește rămâne în conversație cu ceilalți.",
         "b2": "Deschis spre grădină sau piscină: vezi tot de pe canapea.",
         "b3": "Două module rămân sub 20 m² la sol; atenție, limita se adună cu celelalte anexe de pe teren.",
         "b4": "Fațada și iluminatul se aleg din opțiunile de mai jos.",
-        "height": "Recomandăm modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren): stai drept la blat și rămâi pe traseul fără formalități, dacă terenul trece verificarea. Modulul jos (circa 1,90 m liber) e varianta de rezervă. Modulul mediu e mai aerisit, dar cere de regulă notificare.",
-        "route": "Probabil fără formalități (P2), în condiții. Bucătăria de vară e numită în lege; un lounge deschis seamănă cu o terasă acoperită, dar e de confirmat. Închis cu sticlă devine cameră, iar traseul se schimbă. Condițiile: mediu rural, lângă o locuință unifamilială, cel mult 20 m² împreună cu celelalte anexe, cel mult 2,50 m înălțime, fără fundație, demontabil. Certificatul de urbanism decide.",
-        "pkg": "Cu modulul jos sau jos îngropat: P2 (fără formalități). Apa și scurgerea pentru chiuvetă se racordează separat, de un instalator.",
+        "height": "Recomandăm modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren): stai drept la blat și rămâi sub limita de înălțime, dacă primăria confirmă traseul fără formalități și terenul trece verificarea. Modulul jos (circa 1,90 m liber) e varianta de rezervă. Modulul mediu e mai aerisit și merge cu notificare.",
+        "route": "Probabil cu notificare (P3): e varianta prudentă. Bucătăria de vară e numită în lege, dar lounge-ul nu, chiar dacă seamănă cu o terasă acoperită. De aceea nu ne bazăm pe traseul fără formalități. Închis cu sticlă devine cameră. În oraș sau într-o zonă protejată e de regulă nevoie de autorizație. Certificatul de urbanism decide.",
+        "pkg": "Probabil P3 (notificare). Dacă primăria confirmă în scris că merge fără formalități, se potrivește P2, cu modulul jos sau jos îngropat. Apa și scurgerea pentru chiuvetă se racordează separat, de un instalator.",
         "q1": "Merge lângă piscină?",
         "a1": "Da, ca loc de stat și de gătit. Pentru duș, vestiar sau tehnica piscinei e nevoie de alte module și, probabil, de alt traseu de autorizare.",
         "q2": "Pot închide lounge-ul cu sticlă?",
-        "a2": "Se poate, cu vitrarea panoramică, dar un lounge închis devine cameră: traseul de autorizare se schimbă, probabil spre notificare. Hotărăște înainte de comandă.",
+        "a2": "Se poate, cu vitrarea panoramică, dar un lounge închis devine cameră și poate cere alt traseu de autorizare. Hotărăște înainte de comandă.",
         "q3": "Câți oaspeți încap?",
         "a3": "În modulul de stat încap o canapea de circa 1,80 m, două fotolii și o măsuță; în bucătărie, o masă cu două scaune. Pentru mese mai mari, adaugă un foișor alături."
       },
@@ -2409,9 +2372,9 @@
         "b2": "Sculele stau la vedere, pe peretele de lucru, iar materialele pe rafturi.",
         "b3": "Ușa e în față, iar ceilalți trei pereți rămân plini, pentru rafturi și scule.",
         "b4": "Același modul are și o amenajare de magazie, dacă nevoile se schimbă.",
-        "height": "Recomandăm modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren): stai drept la banc și rămâi pe traseul fără formalități, dacă terenul trece verificarea. Modulul jos (circa 1,90 m liber) e strâmt pentru lucru în picioare. Dacă stai ore întregi în atelier, modulul mediu (circa 2,40 m liber) e mai comod, cu notificare.",
-        "route": "Probabil fără formalități (P2), de confirmat. Legea numește magazia; atelierul intră la „și altele asemenea”, ceea ce nu e sigur. În mediul rural, cu modul jos sau jos îngropat și fără fundație, traseul probabil e cel fără formalități; altfel, notificarea sau autorizația. Certificatul de urbanism decide.",
-        "pkg": "Cu modulul jos sau jos îngropat: P2 (fără formalități). Cu modulul mediu: P3 (notificare).",
+        "height": "Recomandăm modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren): stai drept la banc și rămâi sub limita de înălțime, dacă primăria confirmă traseul fără formalități și terenul trece verificarea. Modulul jos (circa 1,90 m liber) e strâmt pentru lucru în picioare. Dacă stai ore întregi în atelier, modulul mediu (circa 2,40 m liber) e mai comod, cu notificare.",
+        "route": "Probabil cu notificare (P3): e varianta prudentă. Legea numește magazia; atelierul ar intra la „și altele asemenea”, ceea ce nu e sigur, deci nu ne bazăm pe traseul fără formalități. În oraș sau într-o zonă protejată e de regulă nevoie de autorizație. Certificatul de urbanism decide.",
+        "pkg": "Probabil P3 (notificare). Dacă primăria confirmă în scris că merge fără formalități, se potrivește P2, cu modulul jos sau jos îngropat.",
         "q1": "Pot folosi scule electrice mari?",
         "a1": "Da, dacă instalația electrică e dimensionată pentru ele. Prizele, siguranțele și cablul de la casă le stabilește un electrician autorizat.",
         "q2": "Ce fac cu praful și rumegușul?",
@@ -2510,6 +2473,46 @@
         "a2": "Un acoperiș pe stâlpi, deschis pe laturi, trebuie ancorat împotriva vântului. Prinderea de tălpi sau de piloți o stabilește un specialist, după zona în care locuiești.",
         "q3": "Unde se scurge apa de pe acoperiș?",
         "a3": "Acoperișul e plat, cu o pantă mică și membrană EPDM, iar apa se strânge spre o margine. Jgheabul și locul unde duci apa le alegi la montaj."
+      },
+      "kitchen-dining-storage": {
+        "name": "Bucătărie de vară, masă și magazie",
+        "tagline": "Gătești, mănânci și strângi, sub același acoperiș.",
+        "intro": "Trei module în rând: bucătăria de vară, un loc de masă acoperit și o magazie cu uși duble.",
+        "fit1": "Blat cu chiuvetă și frigider",
+        "fit2": "Masă de picnic cu două bănci, sub acoperiș",
+        "fit3": "Magazie cu rafturi și loc pentru mașina de tuns iarba",
+        "metaTitle": "Bucătărie de vară cu loc de masă și magazie",
+        "metaDescription": "Concept pe trei module de 3 × 3 m: bucătărie de vară, loc de masă acoperit și magazie. Plan, dimensiuni și traseul probabil de autorizare."
+      },
+      "office-bath-terrace": {
+        "name": "Birou cu baie și terasă",
+        "tagline": "Lucrezi în grădină, fără drumuri până în casă.",
+        "intro": "Trei module în rând: o terasă acoperită, un birou vitrat și o baie. Apa și canalizarea se racordează separat.",
+        "fit1": "Terasă acoperită cu două scaune",
+        "fit2": "Birou cu scaun, sertare și canapea",
+        "fit3": "Baie cu duș, lavoar și WC",
+        "metaTitle": "Birou de grădină cu baie și terasă acoperită",
+        "metaDescription": "Concept pe trei module de 3 × 3 m: birou vitrat, baie și terasă acoperită. Plan, dimensiuni și traseul probabil de autorizare."
+      },
+      "lounge-kitchen-terrace": {
+        "name": "Lounge, bucătărie, terasă și magazie",
+        "tagline": "Tot ce ai nevoie afară, într-un pătrat.",
+        "intro": "Patru module, două câte două: lounge-ul și terasa în față, bucătăria de vară și magazia în spate.",
+        "fit1": "Canapea de exterior, două scaune și măsuță",
+        "fit2": "Bucătărie cu blat, chiuvetă și frigider",
+        "fit3": "Terasă acoperită și magazie cu rafturi",
+        "metaTitle": "Lounge, bucătărie de vară, terasă și magazie",
+        "metaDescription": "Concept pe patru module de 3 × 3 m, două câte două: lounge, bucătărie de vară, terasă și magazie. Plan, dimensiuni și traseul probabil."
+      },
+      "office-gym-bath": {
+        "name": "Birou, sală de sport, baie și terasă",
+        "tagline": "Muncă, mișcare și duș, în aceeași clădire.",
+        "intro": "Patru module în rând: terasă, birou, sală de sport și baie. Pardoseala sălii și ventilația trebuie dimensionate de un specialist.",
+        "fit1": "Terasă acoperită și birou vitrat cu canapea",
+        "fit2": "Sală cu rack, bancă și gantere",
+        "fit3": "Baie cu duș, lavoar și WC",
+        "metaTitle": "Birou și sală de sport în grădină, cu baie",
+        "metaDescription": "Concept pe patru module de 3 × 3 m în rând: birou, sală de sport, baie și terasă acoperită. Plan, dimensiuni și traseul probabil de autorizare."
       }
     },
     "annexPage": {
@@ -2547,8 +2550,85 @@
     "status": {
       "first": "Primul pachet",
       "soon": "În curând",
-      "request": "La cerere",
-      "legend": "Etichetele arată când vom vinde dosarul, nu ce acte îți cere primăria. „Primul pachet”: cu el începem vânzarea, în curând. „În curând”: urmează după el, de regulă cu notificare sau autorizație. „La cerere”: ne scrii și discutăm, de regulă cu autorizație."
+      "request": "La cerere"
+    },
+    "package": {
+      "none": "Probabil fără formalități · dosar {price}",
+      "notification": "Probabil notificare · dosar {price}, cu semnături estimate",
+      "ac": "Autorizație · dosar de la {price}, plus semnături",
+      "note": "Traseul și prețul dosarului sunt cele probabile pentru un teren la sat, lângă o casă. La marginea unui oraș sau în oraș e de regulă nevoie de autorizație. „Fără formalități” înseamnă că sunt îndeplinite toate condițiile legii, printre care cel mult 20 m² împreună cu celelalte anexe și cel mult 2,5 m înălțime; în imagini modulul are circa 3 m. Dosarele nu sunt încă în vânzare."
+    },
+    "life": {
+      "title": "Cum ar putea arăta la tine acasă",
+      "badge": "Imagine generată cu AI, orientativă",
+      "alt": "Imagine generată cu AI, orientativă: {name}, {scene}",
+      "prev": "Imaginea anterioară",
+      "next": "Imaginea următoare",
+      "set": "Unghiul {n}",
+      "house": "Casă mică: la cerere, de regulă autorizație",
+      "more": "Vezi un exemplu asemănător",
+      "ask": "Scrie-ne despre casă",
+      "scenes": {
+        "day": "ziua",
+        "morning": "dimineața",
+        "sunset": "la apus",
+        "evening": "seara",
+        "night": "noaptea",
+        "spring": "primăvara",
+        "autumn": "toamna",
+        "winter": "iarna",
+        "rain": "pe ploaie",
+        "fog": "pe ceață",
+        "friends": "cu prietenii",
+        "dogs": "cu câinii",
+        "balloons": "cu copiii",
+        "family": "cu familia",
+        "barbecue": "la grătar",
+        "flowers": "printre flori",
+        "dark": "și în lemn închis"
+      },
+      "items": {
+        "gazebo": {
+          "name": "Foișor: 1 modul",
+          "text": "Podea, stâlpi și acoperiș, bun în orice anotimp. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înalt."
+        },
+        "summer-kitchen": {
+          "name": "Bucătărie de vară: 1 modul",
+          "text": "Gătești și mănânci în grădină, sub acoperiș. Grătarul din imagini nu e inclus. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înaltă."
+        },
+        "garden-office": {
+          "name": "Birou în grădină: 1 modul",
+          "text": "Un modul închis, în toate anotimpurile. Pergola din grădină nu e inclusă."
+        },
+        "two-terrace": {
+          "name": "Studio de grădină: 2 module + terasă acoperită",
+          "text": "Terasa acoperită este tot un modul, deci se numără: 3 module în total. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
+        },
+        "three-terrace": {
+          "name": "Studio mare: 3 module + terasă acoperită",
+          "text": "Terasa acoperită este tot un modul, deci se numără: 4 module în total. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
+        },
+        "l-house": {
+          "name": "Casă în L: 4 module + terasă acoperită",
+          "text": "Terasa acoperită este tot un modul, deci se numără: 5 module în total. Este o casă mică, nu o anexă. Vezi casa din două unghiuri."
+        },
+        "garden-storage": {
+          "name": "Magazie de grădină: 1 modul",
+          "text": "Unelte, cutii și mașina de tuns, la locul lor. Ușile sunt larg deschise ca să vezi interiorul. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înaltă."
+        },
+        "craft-workshop": {
+          "name": "Atelier: 1 modul",
+          "text": "Un modul închis, cu banc de lucru, perete pentru scule și front de sticlă."
+        },
+        "sauna": {
+          "name": "Saună cu terasă: 2 module",
+          "text": "Sauna și terasa acoperită cu șezlonguri sunt două module sub același acoperiș. Între ele rămâne la vedere un stâlp al structurii."
+        },
+        "guest-room": {
+          "name": "Casă de oaspeți: 2 module",
+          "text": "Un dormitor cu front de sticlă și o baie. Se doarme în ea, deci cere de regulă autorizație."
+        }
+      }
     }
   },
   "viewer3d": {
@@ -2623,6 +2703,16 @@
     "house3d": "Casa în 3D"
   },
   "ui": {
+    "living-room": "Living",
+    "hallway": "Hol",
+    "terrace": "Terasă",
+    "gazebo": "Foișor",
+    "summer-kitchen": "Bucătărie de vară",
+    "sauna": "Saună",
+    "workshop": "Atelier",
+    "garden-office": "Birou de grădină",
+    "artist-studio": "Atelier de artist",
+    "garden-lounge": "Lounge de grădină",
     "with-garden": "Cu grădina",
     "save-image": "Salvează imaginea",
     "download": "Descarcă",
@@ -2739,7 +2829,7 @@
     "preset-layouts": "Amenajări gata făcute",
     "premium": "Premium",
     "flooring-material": "Pardoseală",
-    "wall-color": "Culoarea pereților",
+    "wall-finish": "Finisaj pereți",
     "fixtures-installations": "Dotări și instalații",
     "toggle-fixtures-for-this-module-these-affect-cost-and-technical-drawings": "Pornește sau oprește dotările modulului. Ele schimbă costul și planșele tehnice.",
     "electrical": "Electrice",
@@ -2898,6 +2988,7 @@
     "ai-architect-consultant": "Consultant AI",
     "neufert-based-planning-advice": "Sfaturi de amenajare după Neufert",
     "fit": "Încadrează",
+    "black-and-white": "Alb-negru",
     "mep-summary": "Rezumat instalații",
     "outlets-1-switch-panel": "prize, 1 tablou electric",
     "lighting-led-recessed": "Iluminat: LED încastrat,",

@@ -169,10 +169,14 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
    * (the bathroom then gets its own door; demo bedroom 1, 8 Dec).
    */
   const connected = new Set<string>();
+  const officesOnly = keys.every((k) => ["office", "bathroom", "storage"].includes(typeOf(k)) || isOutdoor(typeOf(k)));
   const entrances: string[] = [];
   for (const g of order) {
     if (isAnnex(g)) {
       for (const k of rooms.get(g)!) applyAnnex(typeOf(k), out.get(k)!, exterior.get(k)!);
+      // one garden office of 2+ modules is one room: one front door, windows in place of the others
+      const doors = doorOrder(access).flatMap((s) => rooms.get(g)!.filter((k) => out.get(k)![s] === "door").map((k) => ({ k, s })));
+      if (rooms.get(g)!.every((k) => typeOf(k) === "garden-office")) for (const { k, s } of doors.slice(1)) out.get(k)![s] = "window";
       continue;
     }
     const candidates: { score: number; door: Door }[] = [];
@@ -213,7 +217,8 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
       connected.add(g);
       continue;
     }
-    if (roomRank(g) <= RANK.kitchen) connected.add(g);
+    // a building with offices only: they are the way in, and the way to the bathroom
+    if (roomRank(g) <= (officesOnly ? RANK.office : RANK.kitchen)) connected.add(g);
     entrances.push(g);
   }
 

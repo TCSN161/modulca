@@ -64,6 +64,6 @@ ModulCA modules are 3 × 3 m outside, wider than the 2.55 m standard limit above
 ModulCA's approach to Spanish modular compliance:
 - **DIT strategy**: Pursue system-level DIT for the 3×3m CLT module
 - **CE marking**: Individual components (CLT panels, connections) CE-marked
-- **Transport**: All modules fit standard road transport — no special permits
+- **Transport**: Whole modules are wider than the standard limit and need special transport (see above)
 - **Assembly manual**: Standardized connection details documented for building inspectors
 - **Quality control**: Factory QMS with traceable materials from certified EU suppliers

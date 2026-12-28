@@ -32,28 +32,26 @@ relatedArticles: ["modulca-platform", "modulca-13-steps", "cost-estimation"]
   - All 6 technical drawing types + PDF export
   - Auto-tour & building permit tracker
   - Full knowledge base with pro articles
-  - Product catalog with real pricing
-  - 10 saved projects + sharable links
+  - Catalog of example products, with indicative prices
+  - 10 saved projects
 - **Best for**: Homeowners actively designing their home
 
 ### Architect (€49.99/month)
 - **Price**: €49.99/month (€499/year — 2 months free)
 - **Everything in Premium, plus**:
-  - 200 AI renders per month (4K)
-  - DWG/DXF export for CAD
-  - Team collaboration & client dashboard
+  - 200 AI images per month
+  - Regulations from every country in the library
   - Unlimited projects
   - Priority support
+- **Not available**: export to CAD programs (DWG, DXF), team work, a dashboard for your clients
 - **Best for**: Architects and professionals using ModulCA for clients
 
 ### Constructor (€149.90/month)
 - **Price**: €149.90/month (€1499/year — 2 months free)
 - **Everything in Architect, plus**:
-  - Unlimited AI renders (4K)
-  - White-label branding
-  - Full analytics & API access
-  - Dedicated support
+  - AI images with no monthly limit (daily limit applies)
   - Up to 200 modules per project
+- **Not available**: your own brand on the app, analytics, API access
 - **Best for**: Construction companies and enterprise users
 
 ## Construction Costs (Romania 2024-2025)

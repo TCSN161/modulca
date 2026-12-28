@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Translations for catalogue / demo data (styles, products, demo terrains).
+ * Translations for catalogue / demo data (styles, products).
  *
  * The English text in the data files stays the source of truth (and what gets
  * stored); `data.<key>` in ro.json / nl.json overrides it on screen. A string

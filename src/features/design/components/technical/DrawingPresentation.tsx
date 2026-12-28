@@ -2,10 +2,13 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useDesignStore, type ModuleConfig } from "../../store";
+import { wallTierOf } from "../../specs/finishWall";
 import { MODULE_TYPES } from "@/shared/types";
 import TechnicalDrawing from "./TechnicalDrawing";
 import { findDrawingSvg, downloadPdf } from "./exportDrawing";
 import { useUiText } from "@/i18n/useUiText";
+import { useLocale } from "next-intl";
+import { uiLocale } from "../../rules/uiText";
 
 /**
  * Full-screen slideshow of all technical drawings for all modules.
@@ -54,7 +57,9 @@ export default function DrawingPresentation({
   onClose: () => void;
 }) {
   const tx = useUiText();
+  const lang = uiLocale(useLocale());
   const modules = useDesignStore((s) => s.modules);
+  const levelTier = wallTierOf(useDesignStore((s) => s.finishLevel));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(false);
   const drawingRef = useRef<HTMLDivElement>(null);
@@ -236,7 +241,11 @@ export default function DrawingPresentation({
             module={slide.module}
             allModules={modules}
             drawingType={slide.drawingType}
+            wallTier={levelTier}
+            levelTier={levelTier}
             projectName="ModulCA Project"
+            lang={lang}
+            tx={tx}
           />
         </div>
 

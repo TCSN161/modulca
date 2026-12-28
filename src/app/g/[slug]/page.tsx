@@ -20,6 +20,7 @@ import {
 import { formatCost, ratingAverage } from "@/features/gallery/types";
 import RatingWidget from "@/features/gallery/components/RatingWidget";
 import GalleryCard from "@/features/gallery/components/GalleryCard";
+import AiImageLabel from "@/shared/components/AiImageLabel";
 
 export const revalidate = 60;
 
@@ -116,6 +117,7 @@ export default async function RenderLandingPage({
           <div className="md:col-span-3">
             <div className="relative aspect-[4/3] rounded-[16px] overflow-hidden bg-brand-bone-200 shadow-card">
               {render.imageUrl ? (
+                <>
                 <Image
                   src={render.imageUrl}
                   alt={render.promptExcerpt || "ModulCA render"}
@@ -124,6 +126,8 @@ export default async function RenderLandingPage({
                   className="object-cover"
                   priority
                 />
+                <AiImageLabel className="bottom-3 left-3" />
+                </>
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-sm text-brand-gray">
                   This render was archived after the gallery rotation.

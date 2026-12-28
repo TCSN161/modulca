@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { callbackHasError, goToPage, isRecoveryCallback } from "@/shared/lib/authCallback";
 import { getSupabase } from "@/shared/lib/supabase";
 import { takeReturnTo } from "@/shared/lib/returnTo";
+import { afterSignIn } from "@/features/guest-project/guestProject";
 import { Loader2 } from "lucide-react";
 
 /**
@@ -27,7 +29,7 @@ function setAuthCookie() {
 function redirectTo(path: string) {
   // Use full navigation (not Next.js router) so middleware runs fresh
   // and picks up the newly set cookie
-  window.location.href = path;
+  goToPage(path);
 }
 
 export default function AuthCallbackPage() {
@@ -45,8 +47,13 @@ export default function AuthCallbackPage() {
 
       // Check the URL hash for the type of callback
       const hash = window.location.hash;
-      const params = new URLSearchParams(hash.replace("#", ""));
-      const type = params.get("type");
+      const isRecovery = isRecoveryCallback(window.location.search, hash);
+
+      // Never offer a new password on an older session when the reset link itself was refused
+      if (isRecovery && callbackHasError(window.location.search, hash)) {
+        setError("This link has expired or was already used. Please ask for a new one.");
+        return;
+      }
 
       try {
         // Listen for auth state change FIRST (before getSession)
@@ -55,7 +62,8 @@ export default function AuthCallbackPage() {
           (event, session) => {
             console.log("[ModulCA] Auth callback event:", event);
 
-            if (event === "PASSWORD_RECOVERY") {
+            // Supabase may have read the link before we listened: then any session event is the reset link
+            if (event === "PASSWORD_RECOVERY" || (isRecovery && session)) {
               subscription.unsubscribe();
               setAuthCookie();
               redirectTo("/update-password");
@@ -70,22 +78,12 @@ export default function AuthCallbackPage() {
               if (session) {
                 subscription.unsubscribe();
                 setAuthCookie();
-                redirectTo(takeReturnTo() ?? "/dashboard");
+                redirectTo(afterSignIn(takeReturnTo()));
                 return;
               }
             }
           }
         );
-
-        // Also check if type=recovery in hash (Supabase sometimes uses this)
-        if (type === "recovery") {
-          // Wait a moment for Supabase to process the recovery token
-          setTimeout(() => {
-            setAuthCookie();
-            redirectTo("/update-password");
-          }, 1500);
-          return;
-        }
 
         // Timeout after 10 seconds — if nothing happened, show error
         setTimeout(() => {

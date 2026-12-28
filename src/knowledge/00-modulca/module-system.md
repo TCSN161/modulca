@@ -13,7 +13,7 @@ relatedArticles: ["modulca-13-steps", "modulca-platform", "modular-principles"]
 # The 3×3m Module System
 
 ## Overview
-Every ModulCA home is built from standardized 3.00 × 3.00m modules. This simple grid creates infinite possibilities through combination and configuration.
+Every ModulCA design uses standardized 3.00 × 3.00m modules. ModulCA has no built buildings yet: designs and images are concepts. This simple grid creates infinite possibilities through combination and configuration.
 
 ## Module Dimensions
 
