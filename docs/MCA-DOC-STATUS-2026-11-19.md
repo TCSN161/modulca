@@ -115,8 +115,8 @@ docs/
 
 | Role | Person | Status | Note |
 |---|---|---|---|
-| Founder / CEO (public) | Costin Muraru | ✅ Active | Email costin.telefon@gmail.com (identify only, private) |
-| Administrator (paper) | Muraru Petria | ✅ On paper only | For SRL formalities; never public-facing |
+| Founder / CEO (public) | Costin Muraru | ✅ Active | Personal email kept out of the repo |
+| Administrator (paper) | MCA SRL administrator | ✅ On paper only | For SRL formalities; never public-facing |
 | Arhitect semnatar | **Arhitectul Partener** | ✅ Confirmed today 2026-11-19 | Needs: formal contract + specialization details |
 | Inginer structuri | ❌ NOT YET CONFIRMED | In progress | User working on it |
 | Inginer instalații | ❌ NOT YET CONFIRMED | In progress | User working on it |
