@@ -8,6 +8,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { dataKey } from "@/i18n/dataKey";
 import { getStyleDirection } from "@/features/design/styles";
+import AiImageLabel from "@/shared/components/AiImageLabel";
 import { ratingAverage, type PublicRender } from "../types";
 
 interface Props {
@@ -50,6 +51,7 @@ export default async function GalleryCard({
       {/* Image */}
       <div className="relative aspect-[4/3] bg-brand-bone-200 overflow-hidden">
         {render.thumbUrl ? (
+          <>
           <Image
             src={render.thumbUrl}
             alt={render.promptExcerpt || t("imageAlt", { engine: render.engineId })}
@@ -59,6 +61,8 @@ export default async function GalleryCard({
             loading={priority ? "eager" : "lazy"}
             priority={priority}
           />
+          <AiImageLabel />
+          </>
         ) : (
           <div className="w-full h-full flex items-center justify-center text-xs text-brand-gray/60">
             {t("archived")}

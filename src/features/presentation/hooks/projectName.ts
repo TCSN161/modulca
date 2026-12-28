@@ -14,6 +14,7 @@ import { getActiveProject, type ActiveProjectRef } from "@/features/design/proje
 import { loadProject } from "@/features/auth/projectService";
 import { useUiText } from "@/i18n/useUiText";
 import { useAuthStore } from "@/features/auth/store";
+import { isBrowserOnlyProject } from "@/shared/lib/projectScope";
 
 export const DEFAULT_PROJECT_NAME = "My Modular Home";
 
@@ -54,7 +55,7 @@ export function useProjectName(projectId: string): [string, (name: string) => vo
   useEffect(() => {
     const active = getActiveProject();
     if (!edited.current) setName(pickProjectName(projectId, active, null, fallback));
-    if (!userId || projectId === "demo") return;
+    if (!userId || isBrowserOnlyProject(projectId)) return;
     let alive = true;
     loadProject(userId, projectId)
       .then((r) => {

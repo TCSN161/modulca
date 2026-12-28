@@ -166,6 +166,7 @@ export const nl: PresentationMessages = {
     areaValue: "9 m² (6,25 m² bruikbaar)",
   },
   renders: {
+    aiImage: "AI-gegenereerde afbeelding",
     title: "AI-renders",
     ofCount: "AI-renders · {i} van {n}",
     emptyTitle: "Nog geen AI-renders opgeslagen.",

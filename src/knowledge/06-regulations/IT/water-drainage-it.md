@@ -72,4 +72,4 @@ Modular plumbing strategy for Italy:
 - **Prefabricated wet modules**: Bathroom + kitchen plumbing pre-installed in factory
 - **Dichiarazione di Conformità**: Issued per module in factory, plus final site declaration
 - **Stack alignment**: Modules designed so WC stacks align vertically in 2-story configs
-- **Bidet provision**: Standard in Italian bathrooms — ModulCA includes bidet in all IT configurations
+- **Bidet provision**: Standard in Italian bathrooms — plan a bidet in every Italian bathroom

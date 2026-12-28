@@ -58,12 +58,11 @@ Secondary revenue: affiliate partnerships (building materials, furniture), custo
 ## Team
 
 - **Costin** (Founder, CEO) — crisis management specialist, architecture/construction domain expert, cofounder at Urban Innovation Institute (Romanian urban-innovation NGO). Full-stack product builder.
-- **Muraru Petria** — Administrator, MCA SRL.
 - **AI agents** (Claude) — continuous development assistants.
 
 ## Legal structure
 
-- **MCA SRL** (ATELIER DE PROIECTARE MCA S.R.L.) — Romanian limited company, J40/14760/2015, VAT RO35294600. Asociat unic: Costin. Administrator: Muraru Petria.
+- **MCA SRL** (ATELIER DE PROIECTARE MCA S.R.L.) — Romanian limited company, J40/14760/2015, VAT RO35294600. Asociat unic: Costin.
 - **Urban Innovation Institute** (ONG) — non-profit for research, grants, academic partnerships. Enables EU grant access, CSR tax-optimization, and academic collaborations.
 
 ## Differentiators
