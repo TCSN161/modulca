@@ -22,6 +22,7 @@ import {
 import { toPersistedRender } from "./renderStorage";
 import { hasSaveConflict, useSaveConflictStore } from "./saveConflict";
 import { cleanViewerPrefs } from "./viewerPrefs";
+import { readSavedModules, WALLS_VERSION } from "./savedModules";
 import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
@@ -44,6 +45,7 @@ export function getProjectSnapshot(): ProjectDesignData {
   const d = useDesignStore.getState();
   return {
     modules: d.modules,
+    wallsVersion: WALLS_VERSION,
     finishLevel: d.finishLevel,
     styleDirection: d.styleDirection ?? undefined,
     styleDescription: d.styleDescription,
@@ -71,7 +73,8 @@ export function applyProjectSnapshot(
 ): void {
   const patch: Record<string, unknown> = {};
   if (Array.isArray(data.modules) && data.modules.length > 0) {
-    patch.modules = data.modules;
+    // same reading as the browser copy: old automatic walls are repaired
+    patch.modules = readSavedModules(data.modules, data.wallsVersion);
     // Missing on projects saved before the land sync / orientation fix
     patch.landBaseline = data.landBaseline && typeof data.landBaseline === "object" ? data.landBaseline : null;
     patch.orientation = typeof data.orientation === "number" ? data.orientation : 1;

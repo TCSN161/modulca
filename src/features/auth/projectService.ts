@@ -17,6 +17,8 @@ import { REV_KEY, revOf } from "@/features/design/projectRev";
 
 export interface ProjectDesignData {
   modules?: unknown[];
+  /** Which wall defaults the modules were saved with (design/savedModules.ts) */
+  wallsVersion?: number;
   gridCells?: unknown[];
   gridRotation?: number;
   finishLevel?: string;

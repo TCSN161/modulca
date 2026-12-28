@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useDesignStore } from "@/features/design/store";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
+import OpenRoomNotes from "@/features/design/components/shared/OpenRoomNotes";
 import DesignHeader from "@/features/design/components/shared/DesignHeader";
 import { uiLocale } from "@/features/design/rules/uiText";
 import { useProjectId } from "@/shared/hooks/useProjectId";
@@ -216,6 +217,9 @@ export default function P2PackagePage() {
             {!paid && (
               <DossierForm projectId={projectId} value={dossier} onChange={setDossier} lang={lang} sunk={sunk} p3={p3 || level === "P3"} onSaved={(d) => void refresh(d)} />
             )}
+
+            {/* open bathroom / bedroom: told before the order, never blocks it */}
+            {!paid && <OpenRoomNotes modules={modules} changeHref={`/project/${projectId}/configure`} />}
 
             {!forSale && !paid && (
               <PackageLevelSoon level={level} lang={lang} reasons={hardBlocks} dossierShown />
