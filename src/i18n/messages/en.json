@@ -2119,7 +2119,9 @@
         "dogs": "with the dogs",
         "balloons": "with the children",
         "family": "with the family",
-        "barbecue": "at a barbecue"
+        "barbecue": "at a barbecue",
+        "flowers": "among the flowers",
+        "dark": "in dark timber too"
       },
       "items": {
         "gazebo": {
@@ -2128,7 +2130,7 @@
         },
         "summer-kitchen": {
           "name": "Summer kitchen: 1 module",
-          "text": "Cook and eat in the garden. The deck with the table and the barbecue are not included. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
+          "text": "Cook and eat in the garden, under a roof. The barbecue in the pictures is not included. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
         },
         "garden-office": {
           "name": "Garden office: 1 module",
@@ -2145,6 +2147,22 @@
         "l-house": {
           "name": "L-shaped house: 4 modules + covered terrace",
           "text": "The covered terrace is a module too, so it counts: 5 modules in total. This is a small house, not an annex. See it from two angles."
+        },
+        "garden-storage": {
+          "name": "Garden storage: 1 module",
+          "text": "Tools, boxes and the mower in their place. The doors are wide open so that you can see inside. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
+        },
+        "craft-workshop": {
+          "name": "Workshop: 1 module",
+          "text": "One closed module with a workbench, a tool wall and a glass front."
+        },
+        "sauna": {
+          "name": "Sauna with terrace: 2 modules",
+          "text": "The sauna and the covered terrace with loungers are two modules under one roof. A post of the structure stays visible between them."
+        },
+        "guest-room": {
+          "name": "Guest house: 2 modules",
+          "text": "A bedroom with a glass front and a bathroom. People sleep in it, so it usually needs a building permit."
         }
       }
     }

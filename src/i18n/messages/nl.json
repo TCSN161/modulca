@@ -2610,7 +2610,9 @@
         "dogs": "met de honden",
         "balloons": "met de kinderen",
         "family": "met het gezin",
-        "barbecue": "bij de barbecue"
+        "barbecue": "bij de barbecue",
+        "flowers": "tussen de bloemen",
+        "dark": "ook in donker hout"
       },
       "items": {
         "gazebo": {
@@ -2619,7 +2621,7 @@
         },
         "summer-kitchen": {
           "name": "Zomerkeuken: 1 module",
-          "text": "Koken en eten in de tuin. Het terras met de tafel en de barbecue zijn niet inbegrepen. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan ze hoger lijken."
+          "text": "Koken en eten in de tuin, onder een dak. De barbecue op de beelden is niet inbegrepen. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan ze hoger lijken."
         },
         "garden-office": {
           "name": "Tuinkantoor: 1 module",
@@ -2636,6 +2638,22 @@
         "l-house": {
           "name": "L-vormig huis: 4 modules + overdekt terras",
           "text": "Het overdekte terras is ook een module en telt dus mee: 5 modules in totaal. Dit is een klein huis, geen bijgebouw. Bekijk het vanuit twee hoeken."
+        },
+        "garden-storage": {
+          "name": "Tuinberging: 1 module",
+          "text": "Gereedschap, dozen en de maaier op hun plek. De deuren staan wijd open, zodat je binnen kunt kijken. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan ze hoger lijken."
+        },
+        "craft-workshop": {
+          "name": "Werkplaats: 1 module",
+          "text": "Eén gesloten module met een werkbank, een gereedschapswand en een glazen voorkant."
+        },
+        "sauna": {
+          "name": "Sauna met terras: 2 modules",
+          "text": "De sauna en het overdekte terras met ligstoelen zijn twee modules onder één dak. Ertussen blijft een paal van de constructie zichtbaar."
+        },
+        "guest-room": {
+          "name": "Gastenverblijf: 2 modules",
+          "text": "Een slaapkamer met een glazen voorkant en een badkamer. Er wordt geslapen, dus meestal is een bouwvergunning nodig."
         }
       }
     }

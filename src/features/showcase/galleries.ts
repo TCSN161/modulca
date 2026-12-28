@@ -40,6 +40,19 @@ export const LIFE_GALLERIES: LifeGallery[] = [
     slug: "summer-kitchen", use: "summer-kitchen", cells: row(1),
     sets: [[
       { file: "barbecue", scene: "barbecue" },
+      { file: "morning", scene: "morning" },
+      { file: "evening", scene: "evening" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
+    slug: "garden-storage", use: "garden-storage", cells: row(1),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "flowers", scene: "flowers" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
     ]],
   },
   {
@@ -60,6 +73,33 @@ export const LIFE_GALLERIES: LifeGallery[] = [
       { file: "winter", scene: "winter" },
       { file: "rain", scene: "rain" },
       { file: "fog", scene: "fog" },
+    ]],
+  },
+  {
+    slug: "craft-workshop", use: "craft-workshop", cells: row(1),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
+    slug: "sauna", use: "sauna", cells: row(2),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
+    slug: "guest-room", use: "guest-room", cells: row(2),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
     ]],
   },
   {

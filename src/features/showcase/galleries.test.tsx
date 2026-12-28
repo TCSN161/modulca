@@ -45,17 +45,17 @@ describe("gallery data", () => {
 
   it("counts the covered terrace as a module", () => {
     expect(LIFE_GALLERIES.map((g) => [g.slug, g.cells.length, gallerySize(g).areaM2])).toEqual([
-      ["gazebo", 1, 9], ["summer-kitchen", 1, 9],
-      ["garden-office", 1, 9], ["two-terrace", 3, 25.5], ["three-terrace", 4, 33.75], ["l-house", 5, 41.31],
+      ["gazebo", 1, 9], ["summer-kitchen", 1, 9], ["garden-storage", 1, 9],
+      ["garden-office", 1, 9], ["craft-workshop", 1, 9], ["sauna", 2, 17.25], ["guest-room", 2, 17.25], ["two-terrace", 3, 25.5], ["three-terrace", 4, 33.75], ["l-house", 5, 41.31],
     ]);
   });
 
   it("is 'no formalities' only for the uses the law names, in the low version, and only the house has no package", () => {
-    const named = ["gazebo", "summer-kitchen"];
+    const named = ["gazebo", "summer-kitchen", "garden-storage"];
     for (const g of LIFE_GALLERIES) {
       if (named.includes(g.slug)) {
         for (const [lang, m] of LANGS) expect((m.showcase.life.items as Record<string, { text: string }>)[g.slug].text, lang).toMatch(/2[.,]5 m/);
-      } else if (g.use) expect(likelyRoute(findUse(g.use)!), g.slug).toBe("notification");
+      } else if (g.use) expect(likelyRoute(findUse(g.use)!), g.slug).toBe(g.slug === "guest-room" ? "ac" : "notification");
       else expect(g.slug).toBe("l-house");
     }
   });
@@ -98,11 +98,11 @@ describe("gallery card", () => {
     expect(screen.getByTestId("package-life-l-house").textContent).toBe("Casă mică: la cerere, de regulă autorizație");
   });
 
-  it("home page: galleries in groups 1, 3 and 4, the L house after the tabs", () => {
+  it("home page: galleries in every group, the L house after the tabs", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
     expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
-      ["life-gazebo", "life-summer-kitchen", "life-garden-office"], [], ["life-two-terrace"], ["life-three-terrace"],
+      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop"], ["life-sauna", "life-guest-room"], ["life-two-terrace"], ["life-three-terrace"],
     ]);
     const house = screen.getByTestId("life-l-house");
     expect(house.closest("[role=tabpanel]")).toBeNull();

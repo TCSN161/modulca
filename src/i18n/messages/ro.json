@@ -2610,7 +2610,9 @@
         "dogs": "cu câinii",
         "balloons": "cu copiii",
         "family": "cu familia",
-        "barbecue": "la grătar"
+        "barbecue": "la grătar",
+        "flowers": "printre flori",
+        "dark": "și în lemn închis"
       },
       "items": {
         "gazebo": {
@@ -2619,7 +2621,7 @@
         },
         "summer-kitchen": {
           "name": "Bucătărie de vară: 1 modul",
-          "text": "Gătești și mănânci în grădină. Terasa cu masă și grătarul nu sunt incluse. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înaltă."
+          "text": "Gătești și mănânci în grădină, sub acoperiș. Grătarul din imagini nu e inclus. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înaltă."
         },
         "garden-office": {
           "name": "Birou în grădină: 1 modul",
@@ -2636,6 +2638,22 @@
         "l-house": {
           "name": "Casă în L: 4 module + terasă acoperită",
           "text": "Terasa acoperită este tot un modul, deci se numără: 5 module în total. Este o casă mică, nu o anexă. Vezi casa din două unghiuri."
+        },
+        "garden-storage": {
+          "name": "Magazie de grădină: 1 modul",
+          "text": "Unelte, cutii și mașina de tuns, la locul lor. Ușile sunt larg deschise ca să vezi interiorul. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înaltă."
+        },
+        "craft-workshop": {
+          "name": "Atelier: 1 modul",
+          "text": "Un modul închis, cu banc de lucru, perete pentru scule și front de sticlă."
+        },
+        "sauna": {
+          "name": "Saună cu terasă: 2 module",
+          "text": "Sauna și terasa acoperită cu șezlonguri sunt două module sub același acoperiș. Între ele rămâne la vedere un stâlp al structurii."
+        },
+        "guest-room": {
+          "name": "Casă de oaspeți: 2 module",
+          "text": "Un dormitor cu front de sticlă și o baie. Se doarme în ea, deci cere de regulă autorizație."
         }
       }
     }
