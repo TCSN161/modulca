@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuthStore } from "@/features/auth/store";
 import { getSupabase } from "@/shared/lib/supabase";
 import Link from "next/link";
+import { AccountDeletionsCard } from "@/features/account-deletion/AccountDeletionsCard";
 
 interface PlatformStats {
   totalUsers: number;
@@ -229,6 +230,8 @@ export default function AdminPage() {
                 </div>
               )}
             </div>
+
+            <AccountDeletionsCard />
 
             {/* Recent Signups */}
             <h2 className="text-lg font-bold text-brand-charcoal mb-3">Recent Signups</h2>

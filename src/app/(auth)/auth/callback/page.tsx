@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getSupabase } from "@/shared/lib/supabase";
 import { takeReturnTo } from "@/shared/lib/returnTo";
+import { accountBlockedText, isBlockedCallback } from "@/features/account-deletion/blockedText";
 import { Loader2 } from "lucide-react";
 
 /**
@@ -47,6 +48,12 @@ export default function AuthCallbackPage() {
       const hash = window.location.hash;
       const params = new URLSearchParams(hash.replace("#", ""));
       const type = params.get("type");
+
+      // Google sign-in to an account that waits for deletion comes back with an error, not a session
+      if (isBlockedCallback(window.location.search, hash)) {
+        setError(accountBlockedText());
+        return;
+      }
 
       try {
         // Listen for auth state change FIRST (before getSession)
