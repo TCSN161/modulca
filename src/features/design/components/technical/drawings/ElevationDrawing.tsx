@@ -1,8 +1,8 @@
+import { MODULE_PX_PER_MM } from "../sheetScale";
 import {
   EXT,
   CEIL_H,
   FLOOR_SLAB,
-  TOTAL_H,
   type WallMat,
 } from "../drawingConstants";
 import { defaultDoor, doorCentreM, type Door } from "../../../door";
@@ -22,10 +22,10 @@ interface FrontElevationProps {
 }
 
 export default function FrontElevationDrawing({ wallColor, wallMat, wallConfigs, door = defaultDoor("south"), cover = "walls" }: FrontElevationProps) {
-  const elvS = 550 / 3000;
+  const elvS = MODULE_PX_PER_MM["front-elevation"];
   const elvX = (800 - EXT * elvS) / 2;
   const ew = EXT * elvS;
-  const hScale = 350 / TOTAL_H;
+  const hScale = elvS; // same scale both ways
   const baseElv = 720;
   const wallH = CEIL_H * hScale;
   const slabH = FLOOR_SLAB * hScale;

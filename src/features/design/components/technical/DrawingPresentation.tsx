@@ -5,7 +5,8 @@ import { useDesignStore, type ModuleConfig } from "../../store";
 import { wallTierOf } from "../../specs/finishWall";
 import { MODULE_TYPES } from "@/shared/types";
 import TechnicalDrawing from "./TechnicalDrawing";
-import { findDrawingSvg, downloadPdf } from "./exportDrawing";
+import { SHEET_TITLE } from "./drawings/wallTexts";
+import { drawingFileName, findDrawingSvg, downloadPdf } from "./exportDrawing";
 import { useUiText } from "@/i18n/useUiText";
 import { useLocale } from "next-intl";
 import { uiLocale } from "../../rules/uiText";
@@ -115,9 +116,8 @@ export default function DrawingPresentation({
     // Export current slide as PDF
     const svg = findDrawingSvg(drawingRef.current);
     if (!svg) return;
-    const label = slide ? `${slide.moduleLabel}-${slide.drawingType}` : "drawing";
-    await downloadPdf(svg, `MCA-${label}.pdf`);
-  }, [slide]);
+    await downloadPdf(svg, slide ? drawingFileName(SHEET_TITLE[slide.drawingType]?.[lang] ?? slide.drawingType, tx(slide.moduleLabel), "pdf") : "MCA.pdf");
+  }, [slide, lang, tx]);
 
   if (!open || !slide) return null;
 

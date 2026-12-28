@@ -7,6 +7,8 @@ import type { ModuleConfig } from "../../../store";
 import { footprint, moduleOrigin, ROOM_INTERIOR_M } from "../../../sharedWalls";
 import { coverOf, isCoveredTerrace } from "../../../terraceRoof";
 import { WALL_THICKNESS } from "../drawingConstants";
+import { COMBINED_AREA, fitPxPerMm, moduleCount, SHEET_TEXT } from "../sheetScale";
+import type { Lang } from "./wallTexts";
 import { DIM_HALO } from "./dimensionText";
 import { PlanFurniture } from "./PlanTexts";
 import { AXIS_RED, AxisChain, PlanAxes } from "./PlanAxes";
@@ -21,8 +23,12 @@ import { cellCentreMm, gridSpanMm } from "./pitchGrid";
 const TOP = { chain: 20, overall: 36, circle: 60 };
 const LEFT = { chain: 34, overall: 50, circle: 74 };
 
+/** "LIVINGROOM" and "Living Room" are one name. */
+const sameName = (a: string, b: string) => a.replace(/\s/g, "").toLowerCase() === b.replace(/\s/g, "").toLowerCase();
+
 interface CombinedFloorPlanProps {
   modules: ModuleConfig[];
+  lang?: Lang;
   tx?: (s: string) => string;
 }
 
@@ -32,7 +38,7 @@ interface CombinedFloorPlanProps {
  * Walls with their timber structure and layers (TimberPlan.tsx), dimension
  * chains, grid references, and standard symbols.
  */
-export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s) => s }: CombinedFloorPlanProps) {
+export default function CombinedFloorPlanDrawing({ modules: rawModules, lang = "en", tx = (s) => s }: CombinedFloorPlanProps) {
   const modules = withHouseDoors(rawModules);
   if (modules.length === 0) {
     return (
@@ -59,9 +65,8 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
 
   // Scale to fit in drawing area
   // left: grid circles; right: north arrow + legend; top: title, then grid circles
-  const maxDrawW = 590;
-  const maxDrawH = 600;
-  const S = Math.min(maxDrawW / totalW_mm, maxDrawH / totalH_mm);
+  const { w: maxDrawW, h: maxDrawH } = COMBINED_AREA;
+  const S = fitPxPerMm(modules, maxDrawW, maxDrawH);
   const drawW = totalW_mm * S;
   const drawH = totalH_mm * S;
   const originX = 100 + (maxDrawW - drawW) / 2;
@@ -113,8 +118,9 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
               room={[
                 `${isCoveredTerrace(mod) ? "COVERED " : ""}${tx(moduleType?.label || mod.moduleType).toUpperCase()}`,
                 single ? "9.00 m²" : `${(ROOM_INTERIOR_M * ROOM_INTERIOR_M).toFixed(2)} m² net`,
-                mod.label,
-              ]}
+                // the name the user gave; not the room type once more
+                sameName(mod.label, moduleType?.label || mod.moduleType) ? "" : tx(mod.label),
+              ].filter(Boolean)}
               x={mx} y={my} pxPerM={1000 * S} size={Math.min(8, modW / 24)}
               keepClear={[...swings, { x: originX, y: cutY - 2, w: drawW, h: 4 }]}
               tx={tx}
@@ -196,13 +202,15 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
       {/* ═══ LEGEND ═══ */}
       {(() => {
         const lx = originX + drawW + 18;
-        const ly = originY + 65;
         const usedTypes = [...new Set(modules.map((m) => m.moduleType))];
+        // below the end mark of the section line when it would lie on it
+        const top = originY + 51, end = top + usedTypes.length * 14 + 54;
+        const ly = (cutY + 10 > top && cutY - 10 < end ? cutY + 14 : top) + 14;
         return (
           <g>
             {/* Legend box */}
             <rect x={lx - 4} y={ly - 14} width={75} height={usedTypes.length * 14 + 54} rx="2" fill="none" stroke="#000" strokeWidth="0.3" />
-            <text x={lx} y={ly - 3} fontSize="6" fontWeight="bold" fill="#333" letterSpacing="0.5">LEGEND</text>
+            <text x={lx} y={ly - 3} fontSize="6" fontWeight="bold" fill="#333" letterSpacing="0.5">{SHEET_TEXT.legend[lang]}</text>
             <line x1={lx - 4} y1={ly + 2} x2={lx + 71} y2={ly + 2} stroke="#000" strokeWidth="0.3" />
 
             {usedTypes.map((typeId, i) => {
@@ -221,7 +229,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, tx = (s)
             {/* Summary stats */}
             <line x1={lx - 4} y1={ly + 8 + usedTypes.length * 14 + 4} x2={lx + 71} y2={ly + 8 + usedTypes.length * 14 + 4} stroke="#000" strokeWidth="0.2" />
             <text x={lx} y={ly + 8 + usedTypes.length * 14 + 16} fontSize="6" fill="#333" fontWeight="bold">
-              {modules.length} modules
+              {moduleCount(modules.length, lang)}
             </text>
             <text x={lx} y={ly + 8 + usedTypes.length * 14 + 26} fontSize="6" fill="#555">
               {Number.isInteger(totalArea) ? totalArea.toFixed(0) : totalArea.toFixed(2)} m&sup2; total

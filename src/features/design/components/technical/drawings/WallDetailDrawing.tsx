@@ -6,6 +6,7 @@
  * (permit-package/drawings/structure.tsx), so this sheet, the plans and the
  * A-08 details show the same wall. Orientative.
  */
+import { SHEET_PX_PER_MM } from "../sheetScale";
 import { SHARED_WALL_BANDS, type Band } from "@/features/permit-package/drawings/layers";
 import { FILL } from "@/features/permit-package/drawings/layerKit";
 import { bandDepths, FRAME_LEN_M, POST_M, TimberMark, WallLayers, wallTimbers, type At, type Timber } from "@/features/permit-package/drawings/structure";
@@ -14,7 +15,7 @@ import { wallLayers } from "../../../specs/lining";
 import { decimal, shortName, WALL_TEXT, wrap, type Lang } from "./wallTexts";
 
 /** The sheet is an A3 upright, 297 mm wide, on 800 px: px per paper mm. */
-export const DETAIL_PX_PER_MM = 800 / 297;
+const DETAIL_PX_PER_MM = SHEET_PX_PER_MM;
 const FIVE = 200; // paper mm per metre at 1:5
 const OUT = "#1F6FB2", IN = "#C0392B"; // membranes: wind side, room side
 

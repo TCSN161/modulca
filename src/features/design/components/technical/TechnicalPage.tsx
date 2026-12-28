@@ -8,12 +8,15 @@ import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import StepNav from "../shared/StepNav";
 import TechnicalDrawing from "./TechnicalDrawing";
+import { SHEET_TITLE } from "./drawings/wallTexts";
+import { scaleText } from "./sheetScale";
 import TechSpecsPanel from "./TechSpecsPanel";
 import type { TierId } from "../../specs/tierBuildUps";
 import { wallTierOf } from "../../specs/finishWall";
 import {
   findDrawingSvg,
   downloadPdf,
+  drawingFileName,
   downloadSvg,
   printDrawing,
 } from "./exportDrawing";
@@ -88,19 +91,26 @@ export default function TechnicalPage() {
 
   const getSvg = useCallback(() => findDrawingSvg(drawingRef.current), []);
 
+  const fileName = useCallback(
+    (ext: "pdf" | "svg") => drawingFileName(
+      SHEET_TITLE[activeDrawing]?.[lang] ?? activeDrawing,
+      activeDrawing === "combined-plan" || !currentMod ? null : tx(currentMod.label),
+      ext,
+    ),
+    [activeDrawing, lang, currentMod, tx],
+  );
+
   const handleDownloadPdf = useCallback(async () => {
     const svg = getSvg();
     if (!svg) return;
-    const label = currentMod?.label ?? "drawing";
-    await downloadPdf(svg, `MCA-${label}-${activeDrawing}.pdf`, grey);
-  }, [getSvg, currentMod?.label, activeDrawing, grey]);
+    await downloadPdf(svg, fileName("pdf"), grey);
+  }, [getSvg, fileName, grey]);
 
   const handleDownloadSvg = useCallback(() => {
     const svg = getSvg();
     if (!svg) return;
-    const label = currentMod?.label ?? "drawing";
-    downloadSvg(svg, `MCA-${label}-${activeDrawing}.svg`, grey);
-  }, [getSvg, currentMod?.label, activeDrawing, grey]);
+    downloadSvg(svg, fileName("svg"), grey);
+  }, [getSvg, fileName, grey]);
 
   const handlePrint = useCallback(() => {
     const svg = getSvg();
@@ -256,7 +266,7 @@ export default function TechnicalPage() {
             </div>
             <div className="flex justify-between text-xs text-gray-600">
               <span>{tx("Scale")}</span>
-              <span className="font-medium">1:25</span>
+              <span className="font-medium">{scaleText(activeDrawing, lang)}</span>
             </div>
             <div className="flex justify-between text-xs text-gray-600">
               <span>{tx("Sheet Size")}</span>
@@ -265,7 +275,7 @@ export default function TechnicalPage() {
             <div className="flex justify-between text-xs text-gray-600">
               <span>{tx("Drawing No.")}</span>
               <span className="font-medium">
-                MCA-{currentMod?.label || "---"}-01
+                MCA-{activeDrawing === "combined-plan" ? "00" : `${currentMod?.label || "---"}-01`}
               </span>
             </div>
           </div>
