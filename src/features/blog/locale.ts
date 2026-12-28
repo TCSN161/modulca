@@ -36,11 +36,25 @@ const SOURCES: Record<ArticleLocale, BlogArticle[]> = {
   nl: [],
 };
 
+/**
+ * Hidden until rewritten (Costin, 27 Dec 2026): these April articles rest on market
+ * figures, taxes and platform features without a checked source. Their old addresses
+ * lead to /blog. Take a slug out only when its text has been checked.
+ */
+export const HIDDEN_SLUGS: ReadonlySet<string> = new Set([
+  "casa-modulara-romania",
+  "constructii-modulare-vs-traditionale",
+  "permis-constructie-romania",
+  "cost-casa-modulara-2026",
+  "proiect-casa-3d-ai",
+]);
+
 /** Build a slug → set-of-languages map once, for fast availability lookups. */
 function buildSlugIndex(): Map<string, Set<ArticleLocale>> {
   const index = new Map<string, Set<ArticleLocale>>();
   for (const lang of Object.keys(SOURCES) as ArticleLocale[]) {
     for (const article of SOURCES[lang]) {
+      if (HIDDEN_SLUGS.has(article.slug)) continue;
       const set = index.get(article.slug) ?? new Set<ArticleLocale>();
       set.add(lang);
       index.set(article.slug, set);
@@ -118,6 +132,7 @@ export function getLocalizedArticle(
   slug: string,
   locale: Locale,
 ): LocalizedBlogArticle | undefined {
+  if (HIDDEN_SLUGS.has(slug)) return undefined;
   const chain: ArticleLocale[] =
     locale === "ro"
       ? ["ro", "en", "nl"]

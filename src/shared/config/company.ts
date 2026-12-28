@@ -78,16 +78,14 @@ export const COMPANY = {
   /** Contact info (business-facing — NOT personal) */
   contact: {
     /** Primary public business email — forwarded via Namecheap Email
-     *  Forwarding to uii.acgs.auto@gmail.com (the business automation inbox,
-     *  also used as the Namecheap registrant contact).
+     *  Forwarding to the business inbox (address kept out of the repo).
      *  Resend sends FROM @modulca.eu (domain verified). */
     email: "contact@modulca.eu",
-    /** Actual inbox where forwarded emails land (kept private — internal
-     *  reference only, used for validating setup). */
-    forwardDestination: "uii.acgs.auto@gmail.com",
     /** Registered ANAF/ONRC phone — NOT displayed publicly. Used only on
-     *  invoices, Stripe business profile, and legal documents. */
-    phone: "+40723599514",
+     *  invoices, Stripe business profile, and legal documents.
+     *  Kept out of the repo (28 Dec 2026): set COMPANY_PHONE in the server env;
+     *  value in the private company file. Server only: empty in the browser. */
+    phone: process.env.COMPANY_PHONE ?? "",
     /** Whether phone is allowed on the public website (footer/contact) */
     phoneIsPublic: false,
     website: "https://www.modulca.eu",

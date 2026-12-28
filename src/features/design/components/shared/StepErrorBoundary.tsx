@@ -2,7 +2,7 @@
 
 import { useUiText } from "@/i18n/useUiText";
 import * as Sentry from "@sentry/nextjs";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useEffect } from "react";
 
 interface StepErrorBoundaryProps {

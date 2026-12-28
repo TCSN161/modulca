@@ -8,7 +8,7 @@ date: "2026-04-18"
 
 # Permis de construcție România — procesul AC pas cu pas
 
-Procesul de obținere a autorizației de construire în România are reputația de a fi lent și imprevizibil. Reputația este doar parțial meritată: în realitate, parcursul este bine definit de CATUC (Legea 169/2026, în vigoare din 25.08.2026), care consolidează vechile Lege 50/1991 și 350/2001, iar întârzierile apar aproape întotdeauna în același loc. Acest ghid parcurge fiecare etapă, cu timpi reali măsurați pe 340 proiecte urmărite de echipa ModulCA în perioada 2023-2025, costuri actualizate pentru 2026 și lista de greșeli care prelungesc dosarul cu luni întregi.
+Procesul de obținere a autorizației de construire în România are reputația de a fi lent și imprevizibil. Reputația este doar parțial meritată: în realitate, parcursul este bine definit de CATUC (Legea 169/2026, în vigoare din 25.08.2026), care consolidează vechile Lege 50/1991 și 350/2001, iar întârzierile apar aproape întotdeauna în același loc. Acest ghid parcurge fiecare etapă, cu termene orientative, costuri actualizate pentru 2026 și lista de greșeli care prelungesc dosarul cu luni întregi.
 
 ## Privire de ansamblu
 
@@ -20,7 +20,7 @@ Procesul complet, de la ideea de a construi până la intabularea clădirii term
 4. **Autorizație de Construire (AC)** — 30 zile lucrătoare
 5. **Execuție, recepție și intabulare** — 3-18 luni execuție + 30 zile intabulare
 
-Total realist pentru o casă unifamiliară nouă în mediu urban: **4-7 luni de la intenție la AC**, apoi execuția propriu-zisă. În rural cu PUG actualizat recent, parcursul poate fi mai scurt.
+Duratele sunt orientative și diferă de la o primărie la alta.
 
 ## Etapa 1: Certificatul de Urbanism (CU)
 
@@ -36,7 +36,7 @@ Total realist pentru o casă unifamiliară nouă în mediu urban: **4-7 luni de 
 
 **Cost**: între 50 și 500 RON, în funcție de suprafața terenului și zonă.
 
-**Termen legal**: 30 zile calendaristice. Termen real observat: 15-25 zile în majoritatea primăriilor din marile orașe. Sectorul 1 și 6 București, precum și Cluj-Napoca și Brașov, sunt cele mai rapide. Sectorul 5 București este istoric cel mai lent.
+**Termen legal**: 30 zile calendaristice.
 
 **Ce îți spune CU-ul**: lista avizelor pe care trebuie să le obții înainte de a depune dosarul pentru autorizație. Aceasta este lista de care depinde toată etapa 2.
 
@@ -89,8 +89,6 @@ Aceasta este etapa cu cea mai mare variație de timp. În funcție de zonă și 
 
 **Termen legal emitere**: 30 zile calendaristice de la depunere. Dacă dosarul este incomplet, primăria emite completare în 15 zile; termenul de 30 zile se resetează de la depunerea completării.
 
-**Termen real observat**: 30-35 zile în primăriile organizate. Până la 60 zile în primăriile cu backlog.
-
 **Cost taxe AC**: 0,5% din valoarea declarată a investiției. Pentru o casă de 150.000 euro valoare investiție, taxa este aproximativ 750 euro.
 
 **Valabilitate**: 12 luni pentru începerea lucrărilor, 24 luni pentru finalizare. Se poate prelungi cu încă 12 luni la cerere, dacă lucrarea a început.
@@ -112,14 +110,14 @@ După emiterea AC, începe execuția propriu-zisă. Documente obligatorii pe dur
 
 ## Ce merge rapid, ce întârzie
 
-Din cele 340 proiecte urmărite, cele mai frecvente cauze de întârziere sunt:
+Câteva cauze obișnuite de întârziere și cum le eviți:
 
-- **Documente cadastrale neactualizate** (45% din cazuri) — extras CF expirat, coordonate cadastrale nepotrivite cu teren măsurat. Soluție: actualizează cadastrul înainte de a cere CU.
-- **Avize obținute secvențial** (30% din cazuri) — depune-le simultan.
-- **Studiu geotehnic întârziat** (20% din cazuri) — comandă-l imediat după CU.
-- **Proiect refuzat la verificare** (15% din cazuri) — alege verificator cu experiență în sistemul constructiv ales.
+- **Documente cadastrale neactualizate** — extras CF expirat, coordonate cadastrale nepotrivite cu teren măsurat. Soluție: actualizează cadastrul înainte de a cere CU.
+- **Avize obținute secvențial** — depune-le simultan.
+- **Studiu geotehnic întârziat** — comandă-l imediat după CU.
+- **Proiect refuzat la verificare** — alege verificator cu experiență în sistemul constructiv ales.
 
-Proiectele care respectă aceste reguli închid ciclul CU → AC în 3-4 luni. Cele care nu le respectă ajung la 8-12 luni.
+
 
 ## Casele modulare — specificități
 
@@ -127,7 +125,7 @@ Procesul de autorizare pentru o casă modulară este **identic** cu cel pentru o
 
 ## Resurse suplimentare
 
-Procesul evoluează. CATUC a înlocuit în august 2026 vechile Lege 50/1991 (modificată de peste 30 de ori) și Lege 350/2001, consolidând regimul de urbanism și autorizare într-un singur cod. Pentru versiunea actualizată 2026 și diferențele pe sectoare/municipii, consultă [biblioteca noastră de reglementări](/library), actualizată trimestrial de echipa noastră juridică.
+Procesul evoluează. CATUC a înlocuit în august 2026 vechile Lege 50/1991 (modificată de peste 30 de ori) și Lege 350/2001, consolidând regimul de urbanism și autorizare într-un singur cod. Pentru versiunea actualizată 2026 și diferențele pe sectoare/municipii, consultă [biblioteca noastră de reglementări](/library).
 
 ## Pasul următor
 
