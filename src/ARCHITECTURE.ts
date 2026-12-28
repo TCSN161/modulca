@@ -12,7 +12,7 @@
 
 export const STEPS = [
   { n: 1,  id: "land",         route: "/project/[id]/land",         component: "features/land/components/LandDesigner.tsx",                  store: "useLandStore",        lines: 580 },
-  { n: 2,  id: "marketplace",  route: "/project/[id]/marketplace",  component: "features/marketplace/components/MarketplacePage.tsx",         store: "useMarketplaceStore", lines: 1055 },
+  { n: 2,  id: "marketplace",  route: "/project/[id]/marketplace",  component: "features/marketplace/components/MarketplacePage.tsx",         store: "useLandStore", lines: 367 },
   { n: 3,  id: "design",       route: "/project/[id]/design",       component: "features/design/components/LayoutDesigner.tsx",               store: "useDesignStore",      lines: 350 },
   { n: 4,  id: "output",       route: "/project/[id]/output",       component: "features/preview/components/PreviewPage.tsx",                 store: "useDesignStore",      lines: 280 },
   { n: 5,  id: "style",        route: "/project/[id]/style",        component: "features/design/components/style/StylePage.tsx",              store: "useDesignStore",      lines: 437 },
@@ -31,7 +31,6 @@ export const STEPS = [
 export const STORES = {
   useLandStore:        { file: "features/land/store.ts",        lines: 250, keys: "gridCells, gridRotation, mapCenter, polygon, phase" },
   useDesignStore:      { file: "features/design/store.ts",      lines: 399, keys: "modules, finishLevel, selectedModule, styleDirection, moodboardPins, savedRenders, moduleFixtures, wallConfigs, furnitureOverrides" },
-  useMarketplaceStore: { file: "features/marketplace/store.ts", lines: 180, keys: "terrains, filters, favorites, selectedTerrain, landMode" },
   useAuthStore:        { file: "features/auth/store.ts",        lines: 210, keys: "isAuthenticated, userId, userName, userEmail, userTier, signUp(), signIn(), signInWithGoogle(), signOut(), canAccess()" },
 } as const;
 
@@ -98,7 +97,6 @@ export const SHARED = {
 // ✅ TechnicalPage: permitTracker, drawingPresentation, exportPdf
 // ✅ WalkthroughPage: autoTour (gaussian disabled pending GS3D integration)
 // ✅ PresentationPage: pdfPresentation, sharableLink
-// ✅ MarketplacePage: marketplaceList
 // ✅ ConfigurePage: furnitureOverrides
 // ✅ ProductsPage: partnerPricing, directPurchase
 // ✅ FinalizePage: pdfPresentation
