@@ -173,6 +173,19 @@ const rug: Draw = (p, w, d) => { p.rect(0, 0, w, d, "rug", 1, 2).rect(5, 5, w - 
 const partition: Draw = (p, w, d) => p.rect(0, 0, w, d, "glass", 0);
 const easel: Draw = (p, w, d) => p.path(`M${w * 0.12} ${d * 0.3}H${w * 0.88}V${d * 0.42}H${w * 0.12}Z`, "white", 1).path(`M${w * 0.24} ${d * 0.42}L${w * 0.1} ${d}M${w * 0.76} ${d * 0.42}L${w * 0.9} ${d}M${w / 2} ${d * 0.3}V0`, null, 1);
 
+/** An inner wall, cut by the plan: filled like the other walls of the coloured plan, a heavy outline on the technical one. */
+const innerWall: Draw = (p, w, d) => p.rect(0, 0, w, d, p.color ? "wall" : "paper", 0, p.color ? 3 : 1);
+
+/** The fixed glass of a shower, on its right or left hand end ("Rain Shower": left). */
+export function showerGlass(p: Pen, w: number, d: number, label: string): void {
+  p.rect(/rain/i.test(label) ? 0 : w - 3, 0, 3, d, "screen", 0, 1);
+}
+/** The leaf of an inner door standing open, and the quarter circle it closes on (towards y+). `hingeRight`: the end it turns on. */
+export function innerDoor(p: Pen, w: number, d: number, hingeRight: boolean): void {
+  const hinge = hingeRight ? w : 0, free = hingeRight ? 0 : w;
+  p.path(`M${free} 0A${w} ${w} 0 0 ${hingeRight ? 0 : 1} ${hinge} ${w}`, null, 3).rect(0, 0, w, d, "wood", 0, 2);
+}
+
 /** A plant from above: leaves in two rings around the stem. */
 export function leaves(p: Pen, x: number, y: number, r: number, seed: number) {
   const rnd = seeded(seed);
@@ -197,7 +210,7 @@ const SYMBOLS: [RegExp, Draw][] = [
   [/kitchen sink|sink cabinet|utility sink/i, sink], [/stove|hob/i, hob], [/counter|corner cabinet|island/i, counter],
   [/toilet/i, toilet], [/vanity|basin/i, basin], [/shower/i, shower], [/\btub\b/i, tub], [/washer|dryer/i, washer],
   [/planter/i, planter], [/rug|runner|mat\b/i, rug], [/sideboard|shoe cabinet/i, sideboard], [/drawer unit|file cabinet/i, drawers],
-  [/bench|deck box/i, slats], [/\btv\b|screen/i, screen], [/partition/i, partition], [/grill|bbq/i, grill], [/easel/i, easel], [/cabinet/i, cabinet],
+  [/bench|deck box/i, slats], [/\btv\b|screen/i, screen], [/partition wall/i, innerWall], [/inner door/i, plain], [/partition/i, partition], [/grill|bbq/i, grill], [/easel/i, easel], [/cabinet/i, cabinet],
 ];
 
 export const hasSymbol = (label: string) => SYMBOLS.some(([re]) => re.test(label));

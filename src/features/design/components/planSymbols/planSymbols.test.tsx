@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { BUILDING_PRESETS } from "@/shared/types";
+import { presetCells } from "../../projectTemplate";
 import { buildModules } from "../../landSync";
 import { drawFurniture, hasSymbol } from "./furniture";
 import { Pen } from "./pen";
@@ -25,7 +26,7 @@ describe("plan symbols", () => {
   });
 
   it.each(BUILDING_PRESETS.map((b) => [b.id, b] as const))("%s is drawn in both looks", (_, b) => {
-    const modules = buildModules(b.cells.map(([row, col, moduleType]) => ({ row, col, moduleType })) as Parameters<typeof buildModules>[0], { floor: "oak", wall: "alabaster" });
+    const modules = buildModules(presetCells(b), { floor: "oak", wall: "alabaster" });
     for (const look of ["line", "color"] as const) {
       const svg = renderToStaticMarkup(<PlanPicture modules={modules} look={look} />);
       expect(svg).toContain("data-symbol");

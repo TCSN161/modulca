@@ -59,11 +59,15 @@ export function computeWallConfigs(
   return houseWallConfigs(types, access).get(`${row},${col}`)!;
 }
 
-/** A2 defaults for every module of a house ("row,col" → type). */
-export function houseWallConfigs(types: Map<string, string>, access?: WallSide): Map<string, WallConfigs> {
+/** "row,col" → layout, for the modules that have one. */
+export const chosenLayouts = (modules: { row: number; col: number; layoutPreset?: string }[]): Map<string, string> =>
+  new Map(modules.flatMap((m) => (m.layoutPreset ? [[`${m.row},${m.col}`, m.layoutPreset] as [string, string]] : [])));
+
+/** A2 defaults for every module of a house ("row,col" → type). `layouts`: a bathroom with its own hall may open to the kitchen. */
+export function houseWallConfigs(types: Map<string, string>, access?: WallSide, layouts?: Map<string, string>): Map<string, WallConfigs> {
   const cells: HouseCell[] = [...types].map(([k, moduleType]) => {
     const [row, col] = k.split(",").map(Number);
-    return { row, col, moduleType };
+    return { row, col, moduleType, layoutPreset: layouts?.get(k) };
   });
   return computeHouseWalls(cells, access);
 }

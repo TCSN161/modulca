@@ -13,7 +13,7 @@ const COLORS = {
   paper: "#FFFFFF", wood: "#CFA878", woodDark: "#9C7350", white: "#F6F4EF", stone: "#D9D5CC", metal: "#B9BDC0",
   dark: "#3E4246", screen: "#20262B", fabric: "#8C9A94", fabricLight: "#A9B5AF", linen: "#EFE9DD", blanket: "#7E8F9B",
   accent: "#C9803F", rug: "#DDD2BE", water: "#DCEBEE", glass: "#CFE3E8", green: "#7F9E5B", greenDark: "#5E7E42",
-  greenLight: "#A3BC78", pot: "#B98662", skin: "#E3B48F", hair: "#4A372C", cloth: "#B65B42", cloth2: "#4F6F86",
+  greenLight: "#A3BC78", pot: "#B98662", wall: "#4A453F", skin: "#E3B48F", hair: "#4A372C", cloth: "#B65B42", cloth2: "#4F6F86",
 } as const;
 export type Material = keyof typeof COLORS;
 

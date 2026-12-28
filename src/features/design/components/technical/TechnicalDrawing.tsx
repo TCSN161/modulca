@@ -132,7 +132,7 @@ export default function TechnicalDrawing({
       {drawingType === "wall-detail" && (
         <WallDetailDrawing tier={wallTier} lang={lang} timber={isTimberLined(module)} />
       )}
-      {drawingType === "mep-plan" && <MEPPlanDrawing moduleType={module.moduleType} />}
+      {drawingType === "mep-plan" && <MEPPlanDrawing moduleType={module.moduleType} layout={module} />}
       {drawingType === "foundation-detail" && <FoundationDetailDrawing modules={allModules} />}
 
       {/* ═══════════ GRAPHICAL SCALE BAR ═══════════ */}

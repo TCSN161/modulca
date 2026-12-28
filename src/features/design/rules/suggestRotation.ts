@@ -5,8 +5,9 @@
  */
 import { checkLayout } from "./check";
 import { moduleCheckInput, type ModuleLike } from "./adapt";
-import { LAYOUT_ROTATIONS, addRotation, normalizeRotation, type LayoutRotation } from "../layoutRotation";
-import { getPresetsForType, type LayoutPreset } from "../layouts";
+import { LAYOUT_ROTATIONS, addRotation, getModuleLayout, normalizeRotation, type LayoutRotation } from "../layoutRotation";
+import { getAutoPresets, type LayoutPreset } from "../layouts";
+import { hasOwnHall, roomParts } from "../halfBathLayouts";
 import { LAYOUT_RULES } from "./rules";
 import type { LayoutRule, Severity } from "./types";
 
@@ -50,7 +51,7 @@ export function suggestRotation(mod: ModuleLike): LayoutRotation | null {
  */
 export function bestLayout(
   mod: ModuleLike,
-  presets: LayoutPreset[] = getPresetsForType(mod.moduleType).filter((p) => !p.companion),
+  presets: LayoutPreset[] = getAutoPresets(mod.moduleType).filter((p) => !p.companion),
   rules: LayoutRule[] = LAYOUT_RULES,
 ): { layoutPreset: string; layoutRotation: LayoutRotation; penalty: number } {
   const ids = [mod.layoutPreset, ...presets.map((p) => p.id).filter((id) => id !== mod.layoutPreset)];
@@ -66,6 +67,15 @@ export function bestLayout(
   return best.penalty === Infinity ? { ...best, penalty: 0 } : best;
 }
 
+/** A split bathroom whose window would light its hall and not the bathroom. */
+function windowInHall(mod: ModuleLike): number {
+  if (!hasOwnHall(mod)) return 0;
+  const hall = roomParts(getModuleLayout(mod).furniture)?.find((p) => p.type === "hallway");
+  if (!hall) return 0;
+  const side = hall.width < hall.depth ? (hall.x < 1 ? "west" : "east") : hall.z < 1 ? "north" : "south";
+  return ["window", "window-high"].includes(mod.wallConfigs?.[side] ?? "") ? WEIGHT.warn : 0;
+}
+
 /**
  * A2: the quarter turn of one preset that fits the module's walls best (no user
  * moves). 2.23: mirrored too, when no plain turn is clean.
@@ -73,7 +83,8 @@ export function bestLayout(
 export function bestRotation(mod: ModuleLike, layoutPreset: string): { rotation: LayoutRotation; mirrored: boolean; penalty: number } {
   let best = { rotation: 0 as LayoutRotation, mirrored: false, penalty: Infinity };
   for (const mirrored of [false, true]) for (const rotation of LAYOUT_ROTATIONS) {
-    const penalty = layoutPenalty({ ...mod, layoutPreset, layoutRotation: rotation, layoutMirrored: mirrored, furnitureOverrides: {} });
+    const trial = { ...mod, layoutPreset, layoutRotation: rotation, layoutMirrored: mirrored, furnitureOverrides: {} };
+    const penalty = layoutPenalty(trial) + windowInHall(trial);
     if (penalty < best.penalty) best = { rotation, mirrored, penalty };
     if (penalty === 0) return best;
   }

@@ -52,7 +52,8 @@ function isGridCell(v: unknown): v is GridCell {
   return (
     Number.isInteger(c.row) &&
     Number.isInteger(c.col) &&
-    (c.moduleType === null || typeof c.moduleType === "string")
+    (c.moduleType === null || typeof c.moduleType === "string") &&
+    (c.layoutPreset === undefined || typeof c.layoutPreset === "string")
   );
 }
 

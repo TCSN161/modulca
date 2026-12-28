@@ -10,6 +10,7 @@ import { planSides } from "@/features/permit-package/drawings/sharedPlan";
 import { MODULE_TYPES } from "@/shared/types";
 import { applyOverride } from "../../rules/adapt";
 import { getModuleLayout } from "../../layoutRotation";
+import { roomParts } from "../../halfBathLayouts";
 import { withHouseDoors } from "../../houseDoors";
 import { cellKey } from "../../houseWalls";
 import { moduleOrigin, ROOM_INTERIOR_M } from "../../sharedWalls";
@@ -20,6 +21,9 @@ import TimberPlan, { doorSwings, openJoints, planOpening, structuralAxes } from 
 import { conifer, grass, hedge, tree, walker } from "./nature";
 import { Pen, seeded, type PlanLook } from "./pen";
 import PlanFurnitureSymbols from "./PlanFurnitureSymbols";
+
+/** The two rooms of a split module (a bathroom with its own hall), else null. */
+const splitOf = (m: ModuleConfig) => roomParts(getModuleLayout(m).furniture);
 
 const PX = 100; // px per metre: 1 px = 1 cm, the unit of the symbols
 const WALL = 25;
@@ -104,7 +108,8 @@ export default function PlanPicture({ modules: raw, look, ink = "material", titl
       </defs>
       <rect x={-M} y={-M} width={vw} height={vh} fill={color ? "#B9CB97" : "#fff"} />
       {color && garden()}
-      {color && modules.map((m) => <Floor key={cellKey(m.row, m.col)} x={at(m).x + 12} y={at(m).y + 12} w={276} h={276} wet={m.moduleType === "bathroom"} />)}
+      {color && modules.map((m) => <Floor key={cellKey(m.row, m.col)} x={at(m).x + 12} y={at(m).y + 12} w={276} h={276} wet={m.moduleType === "bathroom" && !splitOf(m)} />)}
+      {color && modules.flatMap((m) => (splitOf(m) ?? []).filter((p) => p.type === "bathroom").map((p) => <Floor key={`wet-${cellKey(m.row, m.col)}`} x={at(m).x + p.x * PX} y={at(m).y + p.z * PX} w={p.width * PX} h={p.depth * PX} wet />))}
       {modules.map((m, i) => {
         const { furniture, overrides } = getModuleLayout(m);
         return <g key={cellKey(m.row, m.col)} transform={`translate(${at(m).x} ${at(m).y})`}>
@@ -125,14 +130,15 @@ export default function PlanPicture({ modules: raw, look, ink = "material", titl
           {person()}
         </g>
       ) : <g filter={ink === "grey" ? "url(#plan-grey)" : undefined}><TimberPlan modules={modules} x={0} y={0} pxPerM={PX} /></g>}
-      {modules.map((m) => {
+      {modules.flatMap((m) => (splitOf(m) ?? [{ type: m.moduleType, x: 0.25, z: 0.25, width: ROOM_INTERIOR_M, depth: ROOM_INTERIOR_M, area: ROOM_INTERIOR_M ** 2 }]).map((part) => ({ m, part }))).map(({ m, part }) => {
         const { furniture, overrides } = getModuleLayout(m), c = at(m);
-        const name = tx(MODULE_TYPES.find((t) => t.id === m.moduleType)?.label ?? m.moduleType), area = `${(ROOM_INTERIOR_M ** 2).toFixed(2).replace(".", ",")} m²`;
+        const floor = { x: c.x + part.x * PX + 4, y: c.y + part.z * PX + 4, w: part.width * PX - 8, h: part.depth * PX - 8 };
+        const name = tx(MODULE_TYPES.find((t) => t.id === part.type)?.label ?? part.type), area = `${part.area.toFixed(2).replace(".", ",")} m²`;
         const things: Rect[] = furniture.map((f) => applyOverride(f, overrides[f.id])).filter((f) => !/rug|runner/i.test(f.label)).map((f) => ({ x: c.x + f.x * PX, y: c.y + f.z * PX, w: f.width * PX, h: f.depth * PX }));
         for (const k of [1, 0.85, 0.7]) {
           const w = Math.max(name.length * 8.4, area.length * 6) * k + 6, h = 32 * k;
-          const s = freeSpot({ x: c.x + 29, y: c.y + 29, w: 242, h: 242 }, w, h, [...things, ...swings]) ?? (k === 0.7 ? freeSpot({ x: c.x + 29, y: c.y + 29, w: 242, h: 242 }, w, h, things) : null);
-          if (s) return <g key={`t-${cellKey(m.row, m.col)}`} textAnchor="middle" fill={color ? "#3A3029" : "#000"}>
+          const s = freeSpot(floor, w, h, [...things, ...swings]) ?? (k === 0.7 ? freeSpot(floor, w, h, things) : null);
+          if (s) return <g key={`t-${cellKey(m.row, m.col)}-${part.type}`} textAnchor="middle" fill={color ? "#3A3029" : "#000"}>
             <text x={s.x + w / 2} y={s.y + 14 * k} fontSize={14 * k} fontWeight="bold">{name}</text><text x={s.x + w / 2} y={s.y + 28 * k} fontSize={11 * k}>{area}</text>
           </g>;
         }

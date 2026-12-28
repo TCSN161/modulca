@@ -19,7 +19,7 @@ export function findPreset(id: string | null | undefined): BuildingPreset | unde
 }
 
 export function presetCells(preset: BuildingPreset): GridCell[] {
-  return preset.cells.map(([row, col, moduleType]) => ({ row, col, moduleType }));
+  return preset.cells.map(([row, col, moduleType, layoutPreset]) => ({ row, col, moduleType, ...(layoutPreset ? { layoutPreset } : {}) }));
 }
 
 /**
