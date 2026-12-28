@@ -7,6 +7,7 @@
  */
 
 import { SlideCard } from "./shared";
+import { AiImagePill } from "@/shared/components/AiImageLabel";
 import type { SlideContext } from "./types";
 
 export default function CoverSlide(props: SlideContext) {
@@ -42,6 +43,7 @@ export default function CoverSlide(props: SlideContext) {
                 background: `linear-gradient(to bottom, ${tmpl.bg}CC 0%, ${tmpl.bg}99 40%, ${tmpl.bg}DD 100%)`,
               }}
             />
+            <AiImagePill text={t("renders.aiImage")} />
           </div>
         )}
 

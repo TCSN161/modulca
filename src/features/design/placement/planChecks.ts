@@ -4,6 +4,7 @@
  */
 import { isOutdoor, neighbourKey, cellKey, OPPOSITE, SIDES, type HouseCell } from "../houseWalls";
 import type { WallConfigs } from "../store";
+import { hasOwnHall } from "../halfBathLayouts";
 import { placementFindings, type PlanView } from "./principles";
 
 /** The plan as the principles see it. Closed modules first, terraces apart. */
@@ -13,6 +14,7 @@ export function planView(cells: HouseCell[]): PlanView {
   const all = new Set(cells.map((c) => cellKey(c.row, c.col)));
   const v: PlanView = { types: closed.map((c) => c.moduleType), nb: [], ext: [], at: {}, terraces: [] };
   closed.forEach((c, i) => {
+    if (hasOwnHall(c)) v.ownHall = (v.ownHall ?? 0) | (1 << i);
     v.at[c.moduleType] = (v.at[c.moduleType] ?? 0) | (1 << i);
     const near = SIDES.map((s) => index.get(neighbourKey(c.row, c.col, s)));
     v.nb.push(near.reduce<number>((m, j) => (j === undefined ? m : m | (1 << j)), 0));
@@ -77,8 +79,8 @@ export function doorFindings(cells: HouseCell[], walls: Map<string, WallConfigs>
   const opensTo = (c: HouseCell) => SIDES.flatMap((s) =>
     (walls.get(cellKey(c.row, c.col))![s] === "door" ? [typeOf.get(neighbourKey(c.row, c.col, s)) ?? "outside"] : []));
   if (baths.length && cells.filter((c) => c.moduleType === "bedroom").length > 1
-    && !baths.some((b) => opensTo(b).some((t) => t === "hallway" || t === "living"))) out.push("PLC-06");
-  for (const b of baths) if (opensTo(b).includes("kitchen")) out.push(`PLC-07 ${cellKey(b.row, b.col)}`);
+    && !baths.some((b) => opensTo(b).some((t) => t === "hallway" || t === "living" || (t === "kitchen" && hasOwnHall(b))))) out.push("PLC-06");
+  for (const b of baths) if (!hasOwnHall(b) && opensTo(b).includes("kitchen")) out.push(`PLC-07 ${cellKey(b.row, b.col)}`);
   return out;
 }
 

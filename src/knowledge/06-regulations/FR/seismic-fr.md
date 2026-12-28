@@ -159,7 +159,7 @@ For individual houses (maisons individuelles) meeting all conditions:
 - **CLT shear walls**: Factory-installed angular brackets and hold-downs meet PS-MI bracing requirements
 - **Connection ductility**: Proprietary connector system designed as the ductile fuse — CLT panels remain elastic
 - **Zone-adaptive design**: Module connection kits vary by seismic zone (more anchors/hold-downs for zone 4)
-- **Foundation coordination**: ModulCA provides seismic foundation specifications per zone and soil class
+- **Foundation coordination**: a structural engineer sets the foundation per seismic zone and soil class (ModulCA drawings are indicative)
 - **Metropolitan France low risk**: Most of metropolitan France is zone 1-2 — many ModulCA projects require no seismic design
 - **Zone 3-4 ready**: For Rhône valley, Alps, Pyrenees, and Provence projects, seismic kit is standard option
 

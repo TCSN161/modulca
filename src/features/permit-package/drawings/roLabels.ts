@@ -26,7 +26,7 @@ export const FURNITURE_RO: Record<string, string> = {
   "Lawn Mower": "Mașină de tuns iarba", "Left Counter": "Blat stânga", "Left Shelves": "Rafturi stânga",
   "Lounge Chair": "Fotoliu de relaxare", "Low Vanity": "Lavoar jos", "Media Console": "Comodă TV",
   "Mirror": "Oglindă", "Nightstand": "Noptieră", "Office Chair": "Scaun birou", "Office Desk": "Birou",
-  "Outdoor Chair": "Scaun exterior", "Outdoor Sofa": "Canapea exterior", "Partition Door": "Ușă interioară",
+  "Outdoor Chair": "Scaun exterior", "Outdoor Sofa": "Canapea exterior", "Partition Door": "Ușă interioară", "Partition Wall": "Perete interior", "Inner Door": "Ușă interioară",
   "Picnic Table": "Masă picnic", "Planter": "Jardinieră", "Prep Table": "Masă de lucru",
   "Projector Screen": "Ecran proiecție", "Rain Shower": "Duș", "Raised Toilet": "WC înălțat",
   "Recliner Sofa": "Canapea recliner", "Right Counter": "Blat dreapta", "Right Shelves": "Rafturi dreapta",

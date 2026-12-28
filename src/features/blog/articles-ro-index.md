@@ -20,7 +20,7 @@ All articles dated 2026-04-18, authored by "Echipa ModulCA".
 
 ### 4. `permis-constructie-romania`
 **Title:** Permis de constructie Romania - procesul AC pas cu pas
-**Why fourth:** High-intent regulatory article. Captures searches from people actively preparing a build project. The 340-project dataset and time/cost tables by stage are hard to find elsewhere in Romanian.
+**Why fourth:** High-intent regulatory article. Captures searches from people actively preparing a build project.
 
 ### 5. `proiect-casa-3d-ai`
 **Title:** Proiect casa 3D cu AI - viitor sau prezent pentru arhitectii din Romania?

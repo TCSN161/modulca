@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Knowledge Library — ModulCA",
+const metadata: Metadata = {
   description:
     "Browse 82+ architecture articles: Neufert standards, EU regulations, modular construction, biophilic design, sustainability, and country-specific building codes for Romania, Netherlands, Germany, France, and Belgium.",
   openGraph: {
@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     ],
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("library.header");
+  return { ...metadata, title: `${t("title")} — ModulCA` };
+}
 
 export default function LibraryLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

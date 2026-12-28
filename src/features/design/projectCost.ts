@@ -19,6 +19,7 @@ import { PRODUCT_CATALOG } from "@/assets";
 import { computeDesignStats, type DesignStats } from "./store";
 import { parseSelectedProducts, type SelectedProduct } from "./productSelection";
 import type { ModuleConfig } from "./store";
+import { readSavedModules } from "./savedModules";
 
 export type ProductUnit = "pcs" | "m2";
 
@@ -98,7 +99,7 @@ export function computeProjectCost(input: {
 /** Cost of a saved project row (`projects.data`), e.g. for the dashboard card. */
 export function computeProjectCostFromData(data: Record<string, unknown>): ProjectCost {
   return computeProjectCost({
-    modules: Array.isArray(data.modules) ? (data.modules as ModuleConfig[]) : [],
+    modules: readSavedModules(data.modules, data.wallsVersion),
     finishLevel: typeof data.finishLevel === "string" ? data.finishLevel : "standard",
     selectedProducts: parseSelectedProducts(data.selectedProducts),
   });

@@ -16,6 +16,8 @@ import {
   type Facing, type FurnitureItem, type LayoutPreset,
 } from "./layouts";
 import { isCoveredTerrace, isGrill } from "./terraceRoof";
+import { MODULE_HEIGHTS, type HeightVariant } from "./annex/moduleHeight";
+import { fitInnerWalls } from "./halfBathLayouts";
 import type { DoorSpec } from "./door";
 import type { FurnitureOverride } from "./store";
 
@@ -165,6 +167,8 @@ export interface LayoutModule {
   furnitureOverrides?: Record<string, Record<string, FurnitureOverride>>;
   /** Terrace with a roof (terraceRoof.ts): its grill is left out. */
   terraceRoof?: boolean;
+  /** Inner walls end at this module's ceiling. Missing = standard. */
+  heightVariant?: HeightVariant;
 }
 
 export interface ModuleLayout {
@@ -182,7 +186,9 @@ export function getModuleLayout(mod: LayoutModule): ModuleLayout {
   const rotation = normalizeRotation(mod.layoutRotation);
   const stored = mod.furnitureOverrides?.[mod.layoutPreset] ?? {};
   const mirrored = mod.layoutMirrored === true;
-  const placed = base && placePreset(base, rotation, mirrored);
+  const turned = base && placePreset(base, rotation, mirrored);
+  const fitted = turned && fitInnerWalls(turned.furniture, (MODULE_HEIGHTS[mod.heightVariant ?? "standard"] ?? MODULE_HEIGHTS.standard).clearM);
+  const placed = turned && fitted && fitted !== turned.furniture ? { ...turned, furniture: fitted } : turned;
   const preset = placed && isCoveredTerrace(mod) ? { ...placed, furniture: placed.furniture.filter((f) => !isGrill(f.label)) } : placed;
   let overrides = stored;
   if ((rotation || mirrored) && base) {

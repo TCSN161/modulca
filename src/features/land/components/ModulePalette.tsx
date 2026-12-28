@@ -6,9 +6,10 @@ import { useModuleText } from "@/i18n/useModuleText";
 import { useLandStore } from "../store";
 import type { GridCell } from "../store";
 import { MODULE_TYPES, BUILDING_PRESETS, MODULE_INTERIOR_AREA } from "@/shared/types";
-import type { BuildingPreset } from "@/shared/types";
+import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
+import type { BuildingPreset, PresetCell } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
-import { getTierConfig } from "@/features/auth/types";
+import { getEffectiveTier, getTierConfig } from "@/features/auth/types";
 import { canAddModule, countedModules, fitsModuleLimit, moduleUsage } from "@/features/auth/moduleLimit";
 import { builtAreaM2 } from "@/features/design/sharedWalls";
 
@@ -22,7 +23,7 @@ export default function ModulePalette() {
   const { typeName } = useModuleText();
   const [presetCategory, setPresetCategory] = useState<string>("house");
 
-  const userTier = useAuthStore((s) => s.getEffectiveTier());
+  const userTier = useAuthStore((s) => getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil));
   const maxModules = getTierConfig(userTier).features.maxModules;
   const placedModules = gridCells.filter((c) => c.moduleType !== null);
   const usage = moduleUsage(placedModules); // 8.05: one terrace free per 3 rooms
@@ -58,7 +59,7 @@ export default function ModulePalette() {
     // Try offset to align with existing grid origin
     const minRow = gridCells.length > 0 ? Math.min(...gridCells.map((c) => c.row)) : 0;
     const minCol = gridCells.length > 0 ? Math.min(...gridCells.map((c) => c.col)) : 0;
-    const offsetCells: [number, number, string][] = preset.cells.map(([r, c, t]) => [r + minRow, c + minCol, t]);
+    const offsetCells: PresetCell[] = preset.cells.map(([r, c, t, layout]) => [r + minRow, c + minCol, t, layout]);
     const offsetFits = offsetCells.every(([r, c]) => available.has(`${r},${c}`));
 
     if (offsetFits) {
@@ -72,18 +73,11 @@ export default function ModulePalette() {
     const merged = new Map<string, GridCell>();
     // Keep existing grid cells
     for (const c of gridCells) {
-      merged.set(`${c.row},${c.col}`, { ...c, moduleType: null });
+      merged.set(`${c.row},${c.col}`, { ...c, moduleType: null, layoutPreset: undefined });
     }
-    // Add any missing cells the preset needs
-    for (const [r, c, t] of cellsToUse) {
-      const key = `${r},${c}`;
-      merged.set(key, { row: r, col: c, moduleType: t });
-    }
-    // For cells that already existed, apply module type from preset
-    for (const [r, c, t] of cellsToUse) {
-      const key = `${r},${c}`;
-      const existing = merged.get(key)!;
-      merged.set(key, { ...existing, moduleType: t });
+    // Add any missing cells the preset needs, and give the existing ones its module types
+    for (const [r, c, moduleType, layoutPreset] of cellsToUse) {
+      merged.set(`${r},${c}`, { row: r, col: c, moduleType, layoutPreset });
     }
     setGridCellsDirect(Array.from(merged.values()));
   };
@@ -177,7 +171,7 @@ export default function ModulePalette() {
 
           {/* Category filter */}
           <div className="flex gap-1">
-            {(["house", "studio", "cabin"] as const).map((cat) => (
+            {(["house", "studio", "cabin", "office"] as const).map((cat) => (
               <button
                 key={cat}
                 onClick={() => setPresetCategory(cat)}
@@ -200,6 +194,7 @@ export default function ModulePalette() {
                 onClick={() => handlePlacePreset(preset)}
                 className="w-full rounded-lg border-2 border-gray-200 bg-white p-3 text-left hover:border-brand-amber-400 hover:bg-brand-amber-50 transition-all"
               >
+                <PresetPlanImage id={preset.id} className="mb-2 rounded" />
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-sm font-semibold text-brand-teal-800">{tPreset(`${preset.id}.label`)}</div>

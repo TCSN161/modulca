@@ -14,10 +14,12 @@
  */
 
 import { ANNEX_ROOM_LAYOUTS } from "./annex/annexLayouts";
+import { FRONT_HALL_PRESETS, HALF_BATH_PRESETS } from "./halfBathLayouts";
 import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
-import { PRESET_NAMES } from "./presetNames";
+import { OFFICE_PRESETS } from "./officeLayouts";
+import { PRESET_ABOUT, PRESET_NAMES } from "./presetNames";
 import { RETIRED_PRESETS, ROOM_PRESETS } from "./roomPresets";
 import type { DoorSpec } from "./door";
 
@@ -72,6 +74,8 @@ export interface LayoutPreset {
   about?: PresetText;
   /** 2.23: half of a room of 2 modules: never chosen on its own for a one-module room. */
   companion?: boolean;
+  /** Offered in the picker, never chosen by the app itself (existing houses keep their furniture). */
+  byChoice?: boolean;
   /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
   note?: PresetText;
 }
@@ -82,7 +86,8 @@ export interface PresetText { ro: string; en: string; nl: string }
 export function presetText(p: LayoutPreset, lang: string, moduleType?: string): { name: string; about: string; note?: string } {
   const l = lang === "ro" || lang === "nl" ? lang : "en";
   const older = moduleType && l !== "en" ? PRESET_NAMES[`${moduleType}/${p.id}`]?.[l] : undefined;
-  return { name: p.name?.[l] ?? older ?? p.label, about: p.about?.[l] ?? p.description, note: p.note?.[l] };
+  const olderAbout = moduleType && l !== "en" ? PRESET_ABOUT[`${moduleType}/${p.id}`]?.[l] : undefined;
+  return { name: p.name?.[l] ?? older ?? p.label, about: p.about?.[l] ?? olderAbout ?? p.description, note: p.note?.[l] };
 }
 
 export interface RoomLayouts {
@@ -522,6 +527,8 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(OPEN_DAY_LAYOUTS[r.moduleType] ?? []),
     ...(r.moduleType === "living" ? ROOM_PRESETS.living : []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
+    ...(r.moduleType === "bathroom" ? [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS] : []),
+    ...(r.moduleType === "office" ? OFFICE_PRESETS : []),
   ],
 }));
 
@@ -533,13 +540,18 @@ export function getPresetsForType(moduleType: string): LayoutPreset[] {
   return OFFERED.get(moduleType) ?? [];
 }
 
+/** The presets the app may pick by itself: the offered ones without those that only a person chooses. */
+export function getAutoPresets(moduleType: string): LayoutPreset[] {
+  return getPresetsForType(moduleType).filter((p) => !p.byChoice);
+}
+
 /**
  * The presets the walls of a house are chosen with (houseWalls.ts): the ones
- * from before 2.23, so the same house keeps the same walls, windows and price.
+ * from before 2.23 (and the office ones from before officeLayouts.ts), so the same house keeps the same walls, windows and price.
  */
 export function getWallPresets(moduleType: string): LayoutPreset[] {
-  const added = ROOM_PRESETS[moduleType] ?? [];
-  return allPresets(moduleType).filter((p) => !added.includes(p));
+  const added = moduleType === "office" ? OFFICE_PRESETS : ROOM_PRESETS[moduleType] ?? [];
+  return allPresets(moduleType).filter((p) => !added.includes(p) && !p.byChoice);
 }
 
 /** Get a specific preset, retired ones too (saved projects). */
@@ -563,4 +575,5 @@ export const WALL_MATERIALS = [
   { id: "alabaster", label: "Alabaster", color: "#F0EDE5" },
   { id: "sage", label: "Sage", color: "#8FAE8B" },
   { id: "slate", label: "Slate", color: "#7A8088" },
+  { id: "timber-panelling", label: "Timber Panelling", color: "#D9B783" }, // a lining, not a paint: specs/lining.ts
 ];

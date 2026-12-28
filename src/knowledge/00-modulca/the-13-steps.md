@@ -23,11 +23,11 @@ ModulCA guides you through 13 steps to design your modular home. Each step build
 **The system**: Shows the plot on a map, calculates buildable area, checks orientation
 **Key info needed**: Land dimensions, location, any restrictions from Certificat de Urbanism (CU)
 
-### Step 2: Marketplace 🏪
-**What**: Browse available terrain options and pre-configured house packages
-**You do**: Explore available lots and building packages
-**The system**: Shows pricing, specifications, and availability
-**Output**: Selected lot or confirmed custom project start
+### Step 2: Starting Point 🏡
+**What**: Choose how to start: a garden annex, your own plot, or a free canvas
+**You do**: Enter your plot details, or pick a ready-made model
+**The system**: Opens the matching route. ModulCA does not list land for sale
+**Output**: Project started
 
 ### Step 3: Design (Layout) 📐
 **What**: Design your floor plan using 3×3m modules
@@ -102,7 +102,7 @@ ModulCA guides you through 13 steps to design your modular home. Each step build
 | Step | How I Can Help |
 |------|---------------|
 | 1. Land | Analyze site orientation, check Romanian/Dutch regulations, advise on setbacks |
-| 2. Marketplace | Compare options, explain specifications |
+| 2. Starting point | Compare models, explain specifications |
 | 3. Design | Recommend room sizes (Neufert standards), check minimum areas, suggest layouts |
 | 4. Output | Verify dimensions meet building code requirements |
 | 5. Style | Explain architectural styles, recommend based on your preferences |

@@ -10,8 +10,9 @@
  */
 
 import type { GridCell } from "@/features/land/types";
-import { getPresetsForType } from "./layouts";
+import { getPreset, getPresetsForType } from "./layouts";
 import {
+  chosenLayouts,
   generateLabel,
   computeWallConfigs,
   computeWallThicknessDefaults,
@@ -20,6 +21,7 @@ import {
 } from "./moduleDefaults";
 import { clearDoorways } from "./doorFit";
 import { bestLayout, fitRoomLayouts } from "./defaultLayout";
+import { bestRotation } from "./rules/suggestRotation";
 import { furnishRooms, isFurnishedHere } from "./furnish";
 import type { ModuleConfig, WallConfigs, WallSide } from "./store";
 
@@ -45,9 +47,17 @@ const keyOf = (c: { row: number; col: number }) => `${c.row},${c.col}`;
 const hasNeighbour = (occupied: Set<string>, row: number, col: number, side: WallSide) =>
   occupied.has(`${row + OFFSET[side][0]},${col + OFFSET[side][1]}`);
 
+/** A layout asked for on the land: written after the type ("bathroom#half-hall"), so it counts as a change. */
+const MARK = "#";
+const typeIn = (v: string) => v.split(MARK)[0];
+const layoutIn = (v: string | undefined): string | undefined => v?.split(MARK)[1];
+/** The layout a cell asks for, if the module type has it. */
+const askedLayout = (c: GridCell) =>
+  c.moduleType !== null && c.layoutPreset && getPreset(c.moduleType, c.layoutPreset) ? c.layoutPreset : undefined;
+
 export function landMap(cells: GridCell[]): LandBaseline {
   const out: LandBaseline = {};
-  for (const c of cells) if (c.moduleType !== null) out[keyOf(c)] = c.moduleType;
+  for (const c of cells) if (c.moduleType !== null) out[keyOf(c)] = [c.moduleType, askedLayout(c)].filter(Boolean).join(MARK);
   return out;
 }
 
@@ -61,10 +71,12 @@ function newModule(
   label: string,
   house: Map<string, WallConfigs>,
   materials: ModuleMaterials,
+  asked?: string,
 ): ModuleConfig {
   const wallConfigs = house.get(keyOf({ row, col }))!;
+  const turn = asked ? bestRotation({ moduleType, layoutPreset: asked, wallConfigs }, asked) : undefined;
   // A2: the preset + quarter turn that fit these walls (door side) best
-  const layout = bestLayout({ moduleType, layoutPreset: getPresetsForType(moduleType)[0]?.id || "default", wallConfigs });
+  const layout = asked && turn ? { layoutPreset: asked, layoutRotation: turn.rotation } : bestLayout({ moduleType, layoutPreset: getPresetsForType(moduleType)[0]?.id || "default", wallConfigs });
   return {
     row,
     col,
@@ -72,6 +84,7 @@ function newModule(
     label,
     layoutPreset: layout.layoutPreset,
     ...(layout.layoutRotation ? { layoutRotation: layout.layoutRotation } : {}),
+    ...(turn?.mirrored ? { layoutMirrored: true } : {}),
     floorFinish: materials.floor,
     wallColor: materials.wall,
     furnitureOverrides: {},
@@ -105,14 +118,15 @@ let lastBuilt: { key: string; modules: ModuleConfig[] } | null = null;
 /** A whole new design from the land grid */
 export function buildModules(cells: GridCell[], materials: ModuleMaterials): ModuleConfig[] {
   const placed = cells.filter((c) => c.moduleType !== null);
-  const key = placed.map((c) => `${keyOf(c)}:${c.moduleType}`).join("|");
+  const land = landMap(placed);
+  const key = placed.map((c) => `${keyOf(c)}:${land[keyOf(c)]}`).join("|");
   if (lastBuilt?.key !== key) {
-    const house = houseWallConfigs(new Map(placed.map((c) => [keyOf(c), c.moduleType!])));
+    const house = houseWallConfigs(new Map(placed.map((c) => [keyOf(c), c.moduleType!])), undefined, chosenLayouts(placed));
     const used = new Set<string>();
     const modules = placed.map((c) =>
-      newModule(c.row, c.col, c.moduleType!, freeLabel(c.moduleType!, used), house, materials),
+      newModule(c.row, c.col, c.moduleType!, freeLabel(c.moduleType!, used), house, materials, askedLayout(c)),
     );
-    lastBuilt = { key, modules: furnish(modules, () => true) };
+    lastBuilt = { key, modules: furnish(modules, (m) => !layoutIn(land[keyOf(m)])) };
   }
   return lastBuilt.modules.map((m) => ({
     ...m,
@@ -209,11 +223,12 @@ export function syncDesignWithLand(
   const added: [string, string][] = [];
   for (const key of new Set([...existing.keys(), ...Object.keys(land)])) {
     const mod = existing.get(key);
-    const type = land[key];
-    if (mod && baseline && baseline[key] === type) kept.set(key, mod);
-    else if (!type) continue;
-    else if (mod && mod.moduleType === type) kept.set(key, mod);
-    else added.push([key, type]);
+    const want = land[key];
+    if (mod && baseline && baseline[key] === want) kept.set(key, mod);
+    else if (!want) continue;
+    else if (mod && mod.moduleType === typeIn(want)
+      && (layoutIn(want) ? mod.layoutPreset === layoutIn(want) : !layoutIn(baseline?.[key]))) kept.set(key, mod);
+    else added.push([key, typeIn(want)]);
   }
 
   const sameBaseline =
@@ -228,14 +243,17 @@ export function syncDesignWithLand(
   const used = new Set([...kept.values()].map((m) => m.label));
   const byKey = new Map<string, ModuleConfig>();
   const types: HouseTypes = new Map([...[...kept].map(([k, m]) => [k, m.moduleType] as [string, string]), ...added]);
-  const house = houseWallConfigs(types);
+  const layouts = chosenLayouts([...kept.values()]);
+  for (const [key] of added) if (layoutIn(land[key])) layouts.set(key, layoutIn(land[key])!);
+  const house = houseWallConfigs(types, undefined, layouts);
   for (const [key, mod] of kept) byKey.set(key, reshapeWalls(mod, before, after, house));
   for (const [key, type] of added) {
     const [row, col] = key.split(",").map(Number);
-    byKey.set(key, newModule(row, col, type, freeLabel(type, used), house, materials));
+    byKey.set(key, newModule(row, col, type, freeLabel(type, used), house, materials, layoutIn(land[key])));
   }
 
-  const addedKeys = new Set(added.map(([k]) => k));
+  // a layout the ready-made house asks for is not chosen again
+  const addedKeys = new Set(added.map(([k]) => k).filter((k) => !layoutIn(land[k])));
   const isNew = (m: ModuleConfig) => addedKeys.has(keyOf(m));
   const next = furnish([...byKey.values()].sort((a, b) => a.row - b.row || a.col - b.col), isNew);
   const unchanged = next.length === state.modules.length && next.every((m) => state.modules.includes(m));

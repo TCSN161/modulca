@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machetă: trei acoperișuri pe modulul mediu</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#dfe8ee;color:#1f2937;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;pointer-events:none}
+header,footer{background:#fff;padding:10px 16px;pointer-events:auto}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid #cdd6dc}
+h1{font-size:18px;margin:0;color:#0f5c5c}
+.g{display:flex;align-items:center;gap:4px}.g>span{color:#4b5563;margin-right:4px}
+button{font:inherit;min-height:40px;padding:0 12px;border:1px solid #b8c2c9;background:#fff;color:inherit;border-radius:6px;cursor:pointer}
+button:hover{background:#eef4f4}button[aria-pressed=true]{background:#0f5c5c;border-color:#0f5c5c;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}input{width:18px;height:18px;accent-color:#0f5c5c}[hidden]{display:none!important}
+#panes{flex:1;display:flex;min-height:0}.pane{flex:1;min-width:0;min-height:0}.pane+.pane{border-left:2px solid #fff}
+.tag{margin:12px;padding:8px 12px;background:rgba(255,255,255,.92);border-radius:6px;display:inline-block}
+.tag h2{font-size:17px;margin:0}.tag p{margin:2px 0 0}.tag .w{color:#1a5fb4}
+footer{border-top:1px solid #cdd6dc;font-size:14px;color:#4b5563}footer b{color:#9a3412}
+@media(max-width:760px){header{padding:6px 10px;gap:4px 12px}h1{font-size:16px;width:100%}.g>span{display:none}button{padding:0 9px}#panes{flex-direction:column}.pane+.pane{border-left:0;border-top:2px solid #fff}.tag{margin:6px;padding:4px 8px}.tag h2{font-size:15px}.tag p{display:inline;font-size:13px}.tag .w{display:block}footer{padding:6px 10px;font-size:12px}}
+@media(max-width:760px){.tag{margin:0;padding:3px 10px;border-radius:0 0 6px 0}.tag h2{font-size:14px;display:inline}.tag p{display:inline;margin:0 0 0 6px;font-size:13px}.tag .w{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Machetă 3D: același modul cu trei acoperișuri diferite. Trage pentru a roti."></canvas>
+<div class="ui">
+<header>
+<h1>Trei acoperișuri, același modul</h1>
+<div class="g" role="group" aria-label="Acoperiș"><span>Acoperiș</span><button data-set="roof:all">Toate</button><button data-set="roof:flat">Plat</button><button data-set="roof:mono">O apă</button><button data-set="roof:gable">Două ape</button></div>
+<div class="g" role="group" aria-label="Module"><span>Module</span><button data-set="n:1">1</button><button data-set="n:2">2</button><button data-set="n:3">3</button></div>
+<div class="g" role="group" aria-label="Privește"><span>Privește</span><button data-set="view:colt">Din colț</button><button data-set="view:fata">Din față</button><button data-set="view:spate">Din spate</button><button data-set="view:sus">De sus</button></div>
+<label><input type="checkbox" id="water">Arată apa (albastru)</label>
+<label id="turn"><input type="checkbox" id="turned">Rotește coama la „două ape”</label>
+</header>
+<div id="panes"></div>
+<footer><b>Machetă, neverificată de inginer.</b> Modulul mediu, 3,00 × 3,00 m. Trage cu mouse-ul sau cu degetul ca să rotești; toate se rotesc împreună. Persoana are 1,75 m.</footer>
+</div>
+<script>/*APP*/</script>
+</body>
+</html>
