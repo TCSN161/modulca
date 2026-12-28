@@ -12,6 +12,7 @@ import { signRenderPaths } from "@/features/design/renderStorage";
 import { getSupabase } from "@/shared/lib/supabase";
 import { useModuleText } from "@/i18n/useModuleText";
 import AiImageLabel from "@/shared/components/AiImageLabel";
+import { downloadAiImage } from "@/shared/lib/aiImageStamp";
 import { buildLockedSummary, buildProjectExport, exportFileStem } from "../lockedSummary";
 import { formatPlanDate, usePlanProjects } from "../usePlanProjects";
 import { LockIcon, ProjectThumb } from "./ProjectThumb";
@@ -27,11 +28,10 @@ function downloadBlob(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-async function downloadImage(url: string, filename: string) {
+/** Saved renders are AI images: the file gets the visible "AI-generated image" mark. */
+async function downloadImage(url: string, filename: string, locale: string) {
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(String(res.status));
-    downloadBlob(await res.blob(), filename);
+    await downloadAiImage(url, filename, locale);
   } catch {
     window.open(url, "_blank", "noopener");
   }
@@ -118,7 +118,7 @@ export function LockedProjectView({ projectId }: { projectId: string }) {
     const stem = summary ? exportFileStem(summary.name) : "project";
     for (const [i, r] of renders.entries()) {
       if (!r.url) continue;
-      await downloadImage(r.url, `${stem}-render-${i + 1}.jpg`);
+      await downloadImage(r.url, `${stem}-render-${i + 1}.jpg`, locale);
     }
   };
 
@@ -210,7 +210,7 @@ export function LockedProjectView({ projectId }: { projectId: string }) {
                       <span className="text-[11px] text-brand-gray truncate">{r.label || formatPlanDate(r.createdAt, locale)}</span>
                       {r.url && (
                         <button
-                          onClick={() => downloadImage(r.url, `${exportFileStem(summary.name)}-render-${i + 1}.jpg`)}
+                          onClick={() => downloadImage(r.url, `${exportFileStem(summary.name)}-render-${i + 1}.jpg`, locale)}
                           className="text-[11px] font-semibold text-brand-olive-700 hover:text-brand-olive-900 print:hidden"
                         >
                           {t("view.downloadRender")}
