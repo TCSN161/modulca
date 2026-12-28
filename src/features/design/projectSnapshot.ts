@@ -20,11 +20,11 @@ import {
   clearPendingSelectedProducts,
 } from "./productSelection";
 import { toPersistedRender } from "./renderStorage";
-import { DEMO_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
 import { cleanViewerPrefs } from "./viewerPrefs";
 import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
+import { DEMO_SCOPE, GUEST_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
 import { planBlockFromSaveError } from "@/features/plan-limits/errors";
 import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
 import { landToProjectData, landFromProjectData } from "@/features/land/persistence";
@@ -98,6 +98,8 @@ export interface ActiveProjectRef {
 
 export function getActiveProject(): ActiveProjectRef {
   if (typeof window === "undefined") return {};
+  // The saved ref is an account's project (maybe of someone who used this browser before)
+  if (getProjectScope() === GUEST_SCOPE) return {};
   try {
     const raw = localStorage.getItem(ACTIVE_PROJECT_KEY);
     const p = raw ? JSON.parse(raw) : null;
@@ -134,6 +136,10 @@ export async function saveActiveProject(
   name: string,
   id?: string,
 ): Promise<ProjectResult<ProjectRecord>> {
+  // The visitor project has one way into an account: claimGuestProject
+  if (getProjectScope() === GUEST_SCOPE) {
+    return { ok: false, error: { code: "STORAGE_ERROR", message: "This project is kept only in this browser" } };
+  }
   const startedAt = Date.now();
   const targetId = id ?? getSaveTarget().id;
   // Lazy migration (5.11): old inline renders move to Storage before the row is written.
