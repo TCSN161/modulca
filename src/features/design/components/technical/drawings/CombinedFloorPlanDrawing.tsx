@@ -8,7 +8,7 @@ import { footprint, moduleOrigin, ROOM_INTERIOR_M } from "../../../sharedWalls";
 import { coverOf, isCoveredTerrace } from "../../../terraceRoof";
 import { WALL_THICKNESS } from "../drawingConstants";
 import { COMBINED_AREA, fitPxPerMm, moduleCount, SHEET_TEXT } from "../sheetScale";
-import type { Lang } from "./wallTexts";
+import { sameName, type Lang } from "./wallTexts";
 import { DIM_HALO } from "./dimensionText";
 import { PlanFurniture } from "./PlanTexts";
 import { AXIS_RED, AxisChain, PlanAxes } from "./PlanAxes";
@@ -22,9 +22,6 @@ import { cellCentreMm, gridSpanMm } from "./pitchGrid";
  */
 const TOP = { chain: 20, overall: 36, circle: 60 };
 const LEFT = { chain: 34, overall: 50, circle: 74 };
-
-/** "LIVINGROOM" and "Living Room" are one name. */
-const sameName = (a: string, b: string) => a.replace(/\s/g, "").toLowerCase() === b.replace(/\s/g, "").toLowerCase();
 
 interface CombinedFloorPlanProps {
   modules: ModuleConfig[];

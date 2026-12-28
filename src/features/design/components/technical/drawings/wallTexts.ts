@@ -57,3 +57,6 @@ export function wrap(text: string, max: number): string[] {
   }
   return out;
 }
+
+/** "LIVINGROOM" and "Living Room" are one name. */
+export const sameName = (a: string, b: string) => a.replace(/\s/g, "").toLowerCase() === b.replace(/\s/g, "").toLowerCase();
