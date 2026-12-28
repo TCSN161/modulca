@@ -44,11 +44,10 @@ For private residential (vivienda unifamiliar):
 
 ## ModulCA Application
 
-ModulCA's 3×3m modules with 2.7m ceiling height easily accommodate accessibility:
-- **Single module bathroom**: 7m² usable exceeds minimum accessible bathroom requirements
-- **3m corridor module**: 2.1m clear width (1.2m required) — fully compliant
-- **Ground floor adaptability**: All single-story layouts are inherently accessible
-- **Ramp module**: Optional ramp connection for sites with level changes
+ModulCA modules are 3 × 3 m outside. A layout on one level has no stairs inside, but that alone does not make it accessible:
+- **Bathroom, doors and passages**: check the clear widths and turning space of the chosen layout against the values above
+- **Entrance**: the floor sits above the ground, so a ramp may be needed
+- **Confirmation**: a local architect confirms compliance for each project
 
 ## Regional Variations
 

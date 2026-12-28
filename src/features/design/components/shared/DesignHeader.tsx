@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import StepNav from "./StepNav";
 import CloudSaveButton from "./CloudSaveButton";
 
