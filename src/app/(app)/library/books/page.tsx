@@ -264,7 +264,7 @@ export default function BooksPage() {
               <div>
                 <h3 className="text-sm font-bold text-amber-800">{tx("Essential Reference Books")}</h3>
                 <p className="mt-1 text-xs text-amber-700">
-                  {tx("These are the must-have books for architects and builders. Links go to Amazon where you can buy them. ModulCA's knowledge articles distill their key insights — read our summaries first, then buy the ones most relevant to your project.")}
+                  {tx("These are the must-have books for architects and builders. Most links go to Amazon, where you can buy the book; two go to Wikipedia and one to the publisher. ModulCA's knowledge articles distill their key insights — read our summaries first, then buy the ones most relevant to your project.")}
                 </p>
               </div>
             </div>

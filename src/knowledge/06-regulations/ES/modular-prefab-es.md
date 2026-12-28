@@ -51,7 +51,7 @@ The DIT is the standard path for innovative construction systems:
 | Length | ≤13.60m (semi-trailer) | Extended permits available |
 | Weight | ≤24t (3-axle) / 40t (5-axle) | >40t requires special route |
 
-ModulCA's 3×3m modules: **3.3m wide × 3.3m long × 3.2m high** (with transport frame) — standard transport, no special permits.
+ModulCA modules are 3 × 3 m outside, wider than the 2.55 m standard limit above. A whole module needs special transport; the carrier confirms the permits and escort.
 
 ## Factory Inspection
 
@@ -64,6 +64,6 @@ ModulCA's 3×3m modules: **3.3m wide × 3.3m long × 3.2m high** (with transport
 ModulCA's approach to Spanish modular compliance:
 - **DIT strategy**: Pursue system-level DIT for the 3×3m CLT module
 - **CE marking**: Individual components (CLT panels, connections) CE-marked
-- **Transport**: All modules fit standard road transport — no special permits
+- **Transport**: Whole modules are wider than the standard limit and need special transport (see above)
 - **Assembly manual**: Standardized connection details documented for building inspectors
 - **Quality control**: Factory QMS with traceable materials from certified EU suppliers
