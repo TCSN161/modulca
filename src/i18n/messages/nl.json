@@ -972,7 +972,9 @@
     "saving": "Opslaan...",
     "saved": "Opgeslagen",
     "error": "Fout",
-    "save": "Opslaan"
+    "save": "Opslaan",
+    "conflict": "Dit project is intussen in een ander tabblad opgeslagen. Om niets te verliezen slaat dit tabblad niet meer op. Laad de pagina opnieuw om de nieuwste versie te zien.",
+    "reload": "Opnieuw laden"
   },
   "featureGate": {
     "tierFeature": "{tier}-functie",

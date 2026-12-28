@@ -22,7 +22,7 @@
  */
 
 import { useDesignStore, type SavedRender } from "./store";
-import { saveActiveProject, getActiveProject } from "./projectSnapshot";
+import { saveActiveProject, knownProjectName } from "./projectSnapshot";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
 import { isBrowserOnlyProject } from "@/shared/lib/projectScope";
@@ -80,6 +80,6 @@ export async function persistSavedRender(
   if (!cloud || !userId) {
     return { ok: true, cloud: false };
   }
-  const result = await saveActiveProject(userId, getActiveProject().name ?? "Untitled Project", projectId);
+  const result = await saveActiveProject(userId, knownProjectName(projectId), projectId);
   return { ok: true, cloud: result.ok };
 }

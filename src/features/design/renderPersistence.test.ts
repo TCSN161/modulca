@@ -13,7 +13,7 @@ vi.mock("./components/render/renderImage", () => ({
 import { useDesignStore, type SavedRender } from "./store";
 import { useAuthStore } from "@/features/auth/store";
 import { persistSavedRender, savedRenderLimit, UNLIMITED_RENDER_CAP } from "./renderPersistence";
-import { applyProjectSnapshot } from "./projectSnapshot";
+import { applyProjectSnapshot, forgetLoadedProjects } from "./projectSnapshot";
 
 const designInitial = useDesignStore.getState();
 const authInitial = useAuthStore.getState();
@@ -31,6 +31,7 @@ const render = (id: string): SavedRender => ({
 });
 
 beforeEach(() => {
+  forgetLoadedProjects();
   useDesignStore.setState(designInitial, true);
   useAuthStore.setState(authInitial, true);
   localStorage.clear();
