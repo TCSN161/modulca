@@ -58,7 +58,7 @@ export interface BuildingPreset {
   id: string;
   label: string;
   description: string;
-  category: "house" | "studio" | "cabin";
+  category: "house" | "studio" | "cabin" | "office";
   /** Grid cells to fill: [row, col, moduleType][] */
   cells: [number, number, string][];
 }
@@ -159,6 +159,54 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
       [0, 0, "bedroom"], [0, 1, "bedroom"],
       [1, 0, "kitchen"], [1, 1, "living"],
       [2, 0, "terrace"], [2, 1, "terrace"],
+    ],
+  },
+  // ─── Offices (3 modules) ───────────────────────────────
+  {
+    id: "office-hallway",
+    label: "Two Offices and a Hallway",
+    description: "Hallway with the entrance in the middle, a separate office on each side",
+    category: "office",
+    cells: [
+      [0, 0, "office"], [0, 1, "hallway"], [0, 2, "office"],
+    ],
+  },
+  {
+    id: "office-practice",
+    label: "Practice with Hallway and Bathroom",
+    description: "Separate office, entrance hallway and bathroom, for receiving clients",
+    category: "office",
+    cells: [
+      [0, 0, "office"], [0, 1, "hallway"],
+                        [1, 1, "bathroom"],
+    ],
+  },
+  {
+    id: "office-meeting",
+    label: "Office and Meeting, with Bathroom",
+    description: "Work area and meeting table in one room, plus a bathroom",
+    category: "office",
+    cells: [
+      [0, 0, "office"], [0, 1, "office"], [0, 2, "bathroom"],
+    ],
+  },
+  {
+    id: "office-kitchen",
+    label: "Office with Kitchen",
+    description: "Kitchen at the entrance, then the office and a bathroom",
+    category: "office",
+    cells: [
+      [0, 0, "kitchen"], [0, 1, "office"], [0, 2, "bathroom"],
+    ],
+  },
+  {
+    id: "office-team",
+    label: "Open Team Office, L-Shape",
+    description: "One open space of three modules, each furnished differently",
+    category: "office",
+    cells: [
+      [0, 0, "office"], [0, 1, "office"],
+                        [1, 1, "office"],
     ],
   },
 ];
