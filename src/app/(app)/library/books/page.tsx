@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import Image from "next/image";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import {
@@ -277,7 +277,7 @@ export default function BooksPage() {
         </p>
 
         {/* Book grid */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}

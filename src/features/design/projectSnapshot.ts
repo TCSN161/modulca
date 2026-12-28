@@ -24,6 +24,7 @@ import { cleanViewerPrefs } from "./viewerPrefs";
 import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
+import { DEMO_SCOPE, GUEST_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
 import { planBlockFromSaveError } from "@/features/plan-limits/errors";
 import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
 import { landToProjectData, landFromProjectData } from "@/features/land/persistence";
@@ -97,6 +98,8 @@ export interface ActiveProjectRef {
 
 export function getActiveProject(): ActiveProjectRef {
   if (typeof window === "undefined") return {};
+  // The saved ref is an account's project (maybe of someone who used this browser before)
+  if (getProjectScope() === GUEST_SCOPE) return {};
   try {
     const raw = localStorage.getItem(ACTIVE_PROJECT_KEY);
     const p = raw ? JSON.parse(raw) : null;
@@ -110,17 +113,35 @@ export function getActiveProject(): ActiveProjectRef {
   }
 }
 
+/** The project made by saving the demo, until it is saved from its own pages */
+let demoCopyId: string | null = null;
+
+/**
+ * The project a save without an id may update. In the demo the active project is
+ * still the last one the user opened, so there only the demo's own copy counts.
+ */
+export function getSaveTarget(): ActiveProjectRef {
+  const active = getActiveProject();
+  if (getProjectScope() !== DEMO_SCOPE) return active;
+  return active.id && active.id === demoCopyId ? active : {};
+}
+
 /**
  * Save the current snapshot and bind it as the active project.
- * `id` defaults to the active project (update); none → insert.
+ * `id` defaults to the active project (update); none → insert. In the demo the
+ * first save makes a new project, never an update of the user's own one.
  */
 export async function saveActiveProject(
   userId: string,
   name: string,
   id?: string,
 ): Promise<ProjectResult<ProjectRecord>> {
+  // The visitor project has one way into an account: claimGuestProject
+  if (getProjectScope() === GUEST_SCOPE) {
+    return { ok: false, error: { code: "STORAGE_ERROR", message: "This project is kept only in this browser" } };
+  }
   const startedAt = Date.now();
-  const targetId = id ?? getActiveProject().id;
+  const targetId = id ?? getSaveTarget().id;
   // Lazy migration (5.11): old inline renders move to Storage before the row is written.
   if (isCloudProjectId(targetId)) {
     try {
@@ -144,6 +165,8 @@ export async function saveActiveProject(
     // The saved project's marker, and the open one's when a copy was saved
     clearPendingSelectedProducts(startedAt, result.value.id);
     clearPendingSelectedProducts(startedAt);
+    if (getProjectScope() === DEMO_SCOPE) demoCopyId = result.value.id;
+    else if (result.value.id === demoCopyId) demoCopyId = null;
     try {
       localStorage.setItem(
         ACTIVE_PROJECT_KEY,

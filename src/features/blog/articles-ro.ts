@@ -16,7 +16,7 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
     slug: "casa-modulara-romania",
     title: "Casa modulara in Romania - ghid complet 2026",
     excerpt:
-      "Ghid complet despre casele modulare in Romania 2026: ce sunt, cat costa, ce avize sunt necesare si cum iti alegi constructorul potrivit.",
+      "Ghid complet despre casele modulare in Romania 2026: ce sunt, cum compari preturile, ce avize sunt necesare si cum iti alegi constructorul potrivit.",
     date: "2026-04-18",
     author: "Echipa ModulCA",
     readMinutes: 8,
@@ -24,7 +24,7 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
     sections: [
       CATUC_BANNER_RO, // BUG-ST22: remove when the CATUC version goes live
       {
-        body: "Casele modulare au trecut in Romania din stadiul de curiozitate de nisa intr-o optiune serioasa pentru cei care vor sa construiasca rapid, predictibil si la un cost controlat. Acest ghid explica, fara marketing inutil, ce este o casa modulara, cat costa in 2026, ce avize sunt necesare si cum iti alegi constructorul ca sa eviti cele mai frecvente capcane.",
+        body: "Casele modulare au trecut in Romania din stadiul de curiozitate de nisa in solutie reala pentru zeci de mii de familii care vor sa construiasca rapid, predictibil si la un cost controlat. Acest ghid explica, fara marketing inutil, ce este o casa modulara, cum compari preturile, ce avize sunt necesare si cum iti alegi constructorul ca sa eviti cele mai frecvente capcane.",
       },
       {
         heading: "Ce este o casa modulara?",
@@ -35,8 +35,8 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
         body: "Avantajele citate cel mai des sunt mai jos. Cifrele sunt orientative, din literatura de specialitate si din oferte publice ale constructorilor, nu masuratori ModulCA:\n\n- Timp de executie redus cu 40-60%. O casa clasica de 120 mp dureaza 8-14 luni de la turnarea fundatiei pana la receptie. O casa modulara echivalenta se livreaza in 10-16 saptamani, din care doar 3-4 saptamani de lucru efectiv pe teren.\n- Predictibilitate a costurilor. Modulele se fabrica la pret fix, cu contract ferm. Riscul de depasire a bugetului este, de regula, mai mic decat in constructia clasica.\n- Risipa de materiale sub 5% - fata de 15-25% pe un santier traditional. Asta conteaza financiar, dar si ecologic.\n- Calitate constanta. Fabricile modulare lucreaza cu tolerante milimetrice pe ghidaje CNC. Peretii sunt drepti, instalatiile sunt testate inainte de livrare, iar certificarea termica se face pe un prototip, nu pe fiecare santier.\n- Mobilitate. Un modul se poate demonta si remonta pe alt teren - util pentru terenuri in concesiune sau pentru zone turistice.\n\nDezavantajele reale exista si sunt oneste: transportul modulelor limiteaza dimensiunea maxima (3,5 m latime rutiera in Romania), fundatia trebuie executata cu precizie crescuta, iar accesul pe teren necesita drum pentru camion si macara (minimum 3,5 m latime, raza de curbura 12 m).",
       },
       {
-        heading: "Cost estimativ in 2026",
-        body: "Intervale orientative de pret la cheie (teren exclus), din oferte publice ale constructorilor. ModulCA nu a livrat inca nicio casa, deci acestea nu sunt preturile noastre. Cere oferte reale:\n\n- Economic: 800-1.200 EUR/mp util - casa 100 mp: 80.000-120.000 EUR; casa 150 mp: 120.000-180.000 EUR\n- Mediu: 1.200-1.800 EUR/mp util - casa 100 mp: 120.000-180.000 EUR; casa 150 mp: 180.000-270.000 EUR\n- Premium: 1.800-2.500+ EUR/mp util - casa 100 mp: 180.000-250.000+ EUR; casa 150 mp: 270.000-375.000+ EUR\n\nPreturile includ module finisate, transport, asamblare, fundatie standard si racorduri. Nu includ terenul, amenajarile exterioare, mobilierul sau taxele de urbanism.\n\nComparativ, o casa clasica pe structura de caramida cu BCA de calitate medie in zona Bucuresti-Ilfov costa 1.400-2.200 EUR/mp la cheie, pentru un timp de executie cu 40-60% mai lung.",
+        heading: "Cum compari preturile",
+        body: "Nu exista o lista oficiala de preturi pentru casele modulare din Romania, iar fiecare constructor intelege altceva prin la cheie. De aceea, pretul pe metru patrat dintr-un anunt spune putin.\n\nCere oferte pentru aceeasi casa si verifica, la fiecare, daca pretul cuprinde:\n\n- modulele finisate, cu ce izolatie si ce finisaje\n- transportul, macaraua si asamblarea\n- fundatia\n- racordurile la utilitati\n- proiectul, avizele si taxele\n- TVA\n\nVerifica si suprafata: pretul pe metru patrat util si cel pe metru patrat construit nu se pot compara intre ele. Terenul, amenajarile exterioare si mobilierul se platesc, de obicei, separat.",
       },
       {
         heading: "Permise necesare in Romania",
@@ -107,7 +107,7 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
     slug: "permis-constructie-romania",
     title: "Permis de constructie Romania - procesul AC pas cu pas",
     excerpt:
-      "Ghid complet al autorizatiei de construire in Romania 2026: de la Certificat de Urbanism la intabulare. Timpi reali, costuri, documente si tips anti-intarziere.",
+      "Ghid complet al autorizatiei de construire in Romania 2026: de la Certificat de Urbanism la intabulare. Etape, termene, costuri, documente si greseli de evitat.",
     date: "2026-04-18",
     author: "Echipa ModulCA",
     readMinutes: 9,
@@ -115,15 +115,15 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
     sections: [
       CATUC_BANNER_RO, // BUG-ST22: remove when the CATUC version goes live
       {
-        body: "Procesul de obtinere a autorizatiei de construire in Romania are reputatia de a fi lent si imprevizibil. Reputatia este doar partial meritata: in realitate, parcursul este bine definit de CATUC (Legea 169/2026, in vigoare din 25.08.2026), care consolideaza vechile Lege 50/1991 si 350/2001, iar intarzierile apar aproape intotdeauna in acelasi loc. Acest ghid parcurge fiecare etapa, cu termene legale, timpi si costuri orientative pentru 2026 si lista de greseli care prelungesc dosarul cu luni intregi.",
+        body: "Procesul de obtinere a autorizatiei de construire in Romania are reputatia de a fi lent si imprevizibil. Reputatia este doar partial meritata: in realitate, parcursul este bine definit de CATUC (Legea 169/2026, in vigoare din 25.08.2026), care consolideaza vechile Lege 50/1991 si 350/2001, iar intarzierile apar aproape intotdeauna in acelasi loc. Acest ghid parcurge fiecare etapa, cu termene si costuri orientative si cu greselile care prelungesc dosarul cu luni intregi.",
       },
       {
         heading: "Privire de ansamblu",
-        body: "Procesul complet, de la ideea de a construi pana la intabularea cladirii terminate, are cinci etape principale:\n\n1. Certificat de Urbanism (CU) - 15-30 zile lucratoare\n2. Avize si acorduri - 30-90 zile (depinde de complexitate)\n3. Proiectare tehnica si verificare - 20-45 zile\n4. Autorizatie de Construire (AC) - 30 zile lucratoare\n5. Executie, receptie si intabulare - 3-18 luni executie + 30 zile intabulare\n\nTotal realist pentru o casa unifamiliara noua in mediu urban: 4-7 luni de la intentie la AC, apoi executia propriu-zisa. In rural cu PUG actualizat recent, parcursul poate fi mai scurt.",
+        body: "Procesul complet, de la ideea de a construi pana la intabularea cladirii terminate, are cinci etape principale:\n\n1. Certificat de Urbanism (CU) - 15-30 zile lucratoare\n2. Avize si acorduri - 30-90 zile (depinde de complexitate)\n3. Proiectare tehnica si verificare - 20-45 zile\n4. Autorizatie de Construire (AC) - 30 zile lucratoare\n5. Executie, receptie si intabulare - 3-18 luni executie + 30 zile intabulare\n\nDuratele sunt orientative si difera de la o primarie la alta.",
       },
       {
         heading: "Etapa 1: Certificatul de Urbanism (CU)",
-        body: "Ce este: documentul emis de primaria pe teritoriul careia se afla terenul, care iti spune ce ai voie sa construiesti pe acel teren - regim de inaltime, procent de ocupare (POT), coeficient de utilizare (CUT), functiuni permise, aliniamente, servituti. Obligatoriu pentru orice constructie noua, extindere sau modificare structurala.\n\nUnde se depune: la directia de urbanism a primariei de sector (Bucuresti) sau primariei municipiului/orasului/comunei unde se afla terenul.\n\nDocumente necesare:\n- Cerere tip (formular disponibil la primarie sau online pe site-ul primariei)\n- Copie extras de carte funciara (nu mai vechi de 30 zile)\n- Copie plan cadastral (1:500 sau 1:1000)\n- Dovada achitarii taxei (calculata pe suprafata si tip urbanizare)\n\nCost: intre 50 si 500 RON, in functie de suprafata terenului si zona.\n\nTermen legal: 30 zile calendaristice. Termen orientativ: 15-25 zile in multe primarii din orasele mari. Termenele difera mult de la o primarie la alta.\n\nCe iti spune CU-ul: lista avizelor pe care trebuie sa le obtii inainte de a depune dosarul pentru autorizatie. Aceasta este lista de care depinde toata etapa 2.",
+        body: "Ce este: documentul emis de primaria pe teritoriul careia se afla terenul, care iti spune ce ai voie sa construiesti pe acel teren - regim de inaltime, procent de ocupare (POT), coeficient de utilizare (CUT), functiuni permise, aliniamente, servituti. Obligatoriu pentru orice constructie noua, extindere sau modificare structurala.\n\nUnde se depune: la directia de urbanism a primariei de sector (Bucuresti) sau primariei municipiului/orasului/comunei unde se afla terenul.\n\nDocumente necesare:\n- Cerere tip (formular disponibil la primarie sau online pe site-ul primariei)\n- Copie extras de carte funciara (nu mai vechi de 30 zile)\n- Copie plan cadastral (1:500 sau 1:1000)\n- Dovada achitarii taxei (calculata pe suprafata si tip urbanizare)\n\nCost: intre 50 si 500 RON, in functie de suprafata terenului si zona.\n\nTermen legal: 30 zile calendaristice. Durata reala difera de la o primarie la alta.\n\nCe iti spune CU-ul: lista avizelor pe care trebuie sa le obtii inainte de a depune dosarul pentru autorizatie. Aceasta este lista de care depinde toata etapa 2.",
       },
       {
         heading: "Etapa 2: Avize si acorduri",
@@ -135,7 +135,7 @@ export const BLOG_ARTICLES_RO: BlogArticle[] = [
       },
       {
         heading: "Etapa 4: Depunerea si emiterea Autorizatiei de Construire",
-        body: "Dosar complet AC:\n- Cerere tip\n- CU original (valabil, copie conforma)\n- Toate avizele si acordurile cerute\n- Proiect DTAC (2 exemplare tiparite + 1 copie digitala)\n- Referatul de verificare\n- Extras CF actualizat\n- Dovada achitarii taxei AC (0,5% din valoarea declarata a investitiei)\n\nTermen legal emitere: 30 zile calendaristice de la depunere. Daca dosarul este incomplet, primaria emite completare in 15 zile; termenul de 30 zile se reseteaza de la depunerea completarii.\n\nTermen orientativ: in jur de 30-35 zile, mai mult in primariile aglomerate.\n\nCost taxe AC: 0,5% din valoarea declarata a investitiei. Pentru o casa de 150.000 euro valoare investitie, taxa este aproximativ 750 euro.\n\nValabilitate: 12 luni pentru inceperea lucrarilor, 24 luni pentru finalizare. Se poate prelungi cu inca 12 luni la cerere, daca lucrarea a inceput.",
+        body: "Dosar complet AC:\n- Cerere tip\n- CU original (valabil, copie conforma)\n- Toate avizele si acordurile cerute\n- Proiect DTAC (2 exemplare tiparite + 1 copie digitala)\n- Referatul de verificare\n- Extras CF actualizat\n- Dovada achitarii taxei AC (0,5% din valoarea declarata a investitiei)\n\nTermen legal emitere: 30 zile calendaristice de la depunere. Daca dosarul este incomplet, primaria emite completare in 15 zile; termenul de 30 zile se reseteaza de la depunerea completarii.\n\nCost taxe AC: 0,5% din valoarea declarata a investitiei. Pentru o casa de 150.000 euro valoare investitie, taxa este aproximativ 750 euro.\n\nValabilitate: 12 luni pentru inceperea lucrarilor, 24 luni pentru finalizare. Se poate prelungi cu inca 12 luni la cerere, daca lucrarea a inceput.",
       },
       {
         heading: "Etapa 5: Executie, receptie, intabulare",
