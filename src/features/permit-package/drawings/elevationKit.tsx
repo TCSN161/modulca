@@ -22,11 +22,18 @@ export function OpeningView({ o, x0, yFloorTop, denom }: { o: Opening; x0: numbe
   const ox = x0 + p(o.x), oy = yFloorTop - p(o.head), ow = p(o.width), oh = p(o.head - o.sill);
   const c = p(CASING_M);
   return (
-    <g>
+    <g data-opening={o.high ? "window-high" : undefined}>
       {/* Exterior casing (ancadrament) on the sides and the head; doors run it down to the threshold. */}
       <rect x={ox - c} y={oy - c} width={ow + 2 * c} height={oh + c} fill="#E3C9A1" stroke="#000" strokeWidth={LW.mid} />
       <rect x={ox} y={oy} width={ow} height={oh} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
-      {o.kind === "window" ? (
+      {o.high ? (
+        // One bottom-hung sash: the apex of the opening lines is on the lower edge.
+        <g>
+          <rect x={ox + p(0.05)} y={oy + p(0.05)} width={ow - p(0.1)} height={oh - p(0.1)} fill="none" stroke="#000" strokeWidth={LW.thin} />
+          <polyline points={`${ox},${oy} ${ox + ow / 2},${oy + oh} ${ox + ow},${oy}`} fill="none" stroke="#000" strokeWidth={LW.thin} strokeDasharray="1 0.7" />
+          <rect x={ox - c - p(0.03)} y={oy + oh} width={ow + 2 * c + p(0.06)} height={p(0.04)} fill="#888" stroke="#000" strokeWidth={LW.thin} />
+        </g>
+      ) : o.kind === "window" ? (
         <g>
           <line x1={ox + ow / 2} y1={oy} x2={ox + ow / 2} y2={oy + oh} stroke="#000" strokeWidth={LW.mid} />
           <rect x={ox + p(0.05)} y={oy + p(0.05)} width={ow / 2 - p(0.075)} height={oh - p(0.1)} fill="none" stroke="#000" strokeWidth={LW.thin} />

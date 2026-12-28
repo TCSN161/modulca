@@ -12,7 +12,8 @@ import { heightSpec } from "@/features/design/annex/moduleHeight";
 import type { ModuleConfig } from "@/features/design/store";
 import { roNum } from "../conformity";
 import { MODULE_EXT_M } from "../projectData";
-import { buildUp, entranceSteps, gridBox, paper, PITCH_M, sectionCut, spanM, supportLine, WALL_M, type BuildUp } from "./geometry";
+import type { ProjectData } from "../types";
+import { buildUp, entranceSteps, gridBox, openingSize, paper, PITCH_M, sectionCut, spanM, supportLine, WALL_M, type BuildUp } from "./geometry";
 import { bandLinesRo, FLOOR_BANDS, ROOF_FALL_PCT, roofBandsFit, SHARED_WALL_BANDS, wallBandsFit } from "./layers";
 import { planSides } from "./sharedPlan";
 import { LayeredRect, SlopedBands } from "./layerKit";
@@ -28,12 +29,12 @@ import { hasOpenModules, insulationLineRo, openCells, openModulesRo } from "./op
 import { OpenSides } from "./sectionOpen";
 
 /** Solid parts of a wall cut at `u` (m along the wall): [from, to] above the floor, m. */
-function wallSolid(m: ModuleConfig | undefined, side: "north" | "south", cutLocal: number, bu: BuildUp, head: { door: number; window: number }) {
+function wallSolid(m: ModuleConfig | undefined, side: "north" | "south", cutLocal: number, bu: BuildUp, height: ProjectData["heightVariant"]) {
   const op = m && moduleOpenings(m).find((o) => o.side === side && cutLocal > o.a && cutLocal < o.a + o.w);
   if (!op) return { parts: [[0, bu.clear]] as [number, number][], op: undefined };
-  if (op.kind === "door") return { parts: [[head.door, bu.clear]] as [number, number][], op };
-  const sill = Math.max(0.6, head.window - 1.0);
-  return { parts: [[0, sill], [head.window, bu.clear]] as [number, number][], op: { ...op, sill } };
+  const { sill, head } = openingSize(m.wallConfigs[side], height)!;
+  if (op.kind === "door") return { parts: [[head, bu.clear]] as [number, number][], op: { ...op, sill, head } };
+  return { parts: [[0, sill], [head, bu.clear]] as [number, number][], op: { ...op, sill, head } };
 }
 
 function Legend({ x, y, title, lines }: { x: number; y: number; title: string; lines: string[] }) {
@@ -92,8 +93,8 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
   const yCeil = yFloorTop - p(bu.clear);
   const t = p(WALL_M);
   const cutLocal = cut.x - cut.col * PITCH_M;
-  const hs = heightSpec(project.heightVariant);
-  const head = { door: hs.doorM, window: hs.windowTopM };
+  const hv = project.heightVariant;
+  const doorHead = heightSpec(hv).doorM;
   const south = colMods.find((m) => m.row === b.maxRow);
   const north = colMods.find((m) => m.row === b.minRow);
   // 1.08: with gazebos / terraces each module of the cut column draws its own north / south side.
@@ -105,11 +106,11 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
     ? colMods.flatMap((m) => (["south", "north"] as const).filter((s) => planSides(modules).get(cellKey(m.row, m.col))!.ext.includes(s)).map((s) => {
       const outside = !colMods.some((o) => o.row === m.row + (s === "south" ? 1 : -1));
       return s === "south"
-        ? { side: s, edge: edgeS(m), outside, ...wallSolid(m, s, cutLocal, bu, head) }
-        : { side: s, edge: edgeN(m), outside, ...wallSolid(m, s, MODULE_EXT_M - cutLocal, bu, head) };
+        ? { side: s, edge: edgeS(m), outside, ...wallSolid(m, s, cutLocal, bu, hv) }
+        : { side: s, edge: edgeN(m), outside, ...wallSolid(m, s, MODULE_EXT_M - cutLocal, bu, hv) };
     }))
-    : [{ side: "south" as const, edge: x0, outside: true, ...wallSolid(south, "south", cutLocal, bu, head) },
-      { side: "north" as const, edge: x0 + W, outside: true, ...wallSolid(north, "north", MODULE_EXT_M - cutLocal, bu, head) }];
+    : [{ side: "south" as const, edge: x0, outside: true, ...wallSolid(south, "south", cutLocal, bu, hv) },
+      { side: "north" as const, edge: x0 + W, outside: true, ...wallSolid(north, "north", MODULE_EXT_M - cutLocal, bu, hv) }];
   // Roof only over the modules that have one (a terrace without a roof is only its floor).
   const roofed = open ? colMods.filter((m) => cells.get(cellKey(m.row, m.col))!.cover !== "deck") : colMods;
   const hasRoofHere = roofed.length > 0;
@@ -143,7 +144,7 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       const fromNorth = (m.row - b.minRow) * PITCH_M + (s === "north" ? 0 : MODULE_EXT_M - WALL_M);
       const at = wallFrameOf(lines, m, b, s).at; // from the wall's outer face; the drawing runs south → north
       const f0 = s === "south" ? at : WALL_M - at - POST_M;
-      return { x: x0 + W - p(fromNorth) - t, f0, ...wallSolid(m, s, s === "south" ? cutLocal : MODULE_EXT_M - cutLocal, bu, head) };
+      return { x: x0 + W - p(fromNorth) - t, f0, ...wallSolid(m, s, s === "south" ? cutLocal : MODULE_EXT_M - cutLocal, bu, hv) };
     });
   });
   const lx = Math.min(300, x0 + W + 38);
@@ -178,17 +179,17 @@ export function SectionSheet({ modules, project, denom }: SheetProps) {
       ].map((w, i) => <WallBeams key={`b${i}`} {...w} y={(z) => yFloorTop - p(z)} clear={bu.clear} />)}
       {ends.filter((e) => e.side === "south" && e.op?.kind === "door").map((e) => (
         <g key={`d${e.edge}`}>
-          <rect x={e.edge + p(0.12)} y={yFloorTop - p(head.door)} width={p(0.06)} height={p(head.door)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+          <rect x={e.edge + p(0.12)} y={yFloorTop - p(doorHead)} width={p(0.06)} height={p(doorHead)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
           <rect x={e.edge + p(0.1)} y={yFloorTop - p(0.02)} width={p(0.12)} height={p(0.02)} fill="#888" stroke="#000" strokeWidth={LW.thin} />
-          <rect x={e.edge - p(0.02)} y={yFloorTop - p(head.door) - p(0.06)} width={p(0.02)} height={p(0.06)} fill="#E3C9A1" stroke="#000" strokeWidth={LW.thin} />
+          <rect x={e.edge - p(0.02)} y={yFloorTop - p(doorHead) - p(0.06)} width={p(0.02)} height={p(0.06)} fill="#E3C9A1" stroke="#000" strokeWidth={LW.thin} />
           {e.outside && steps.treads.map((lv, i) => (
             <rect key={i} x={e.edge - p((i + 1) * steps.depth)} y={yFloorTop - p(lv)} width={p(steps.depth)} height={yG - (yFloorTop - p(lv))} fill="#F1E3CB" stroke="#000" strokeWidth={LW.mid} />
           ))}
           {e.outside && steps.treads.map((lv, i) => <Level key={`l${i}`} x={e.edge - p((i + 0.5) * steps.depth)} y={yFloorTop - p(lv)} value={lv} />)}
         </g>
       ))}
-      {ends.map((e) => e.side === "north" && e.op?.kind === "window" && (
-        <rect key={`w${e.edge}`} x={e.edge - p(0.17)} y={yFloorTop - p(head.window)} width={p(0.06)} height={p(head.window - ((e.op as { sill?: number }).sill ?? 0))} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
+      {ends.map((e) => e.op?.kind === "window" && (
+        <rect key={`w${e.side}${e.edge}`} data-section-window="" x={e.side === "north" ? e.edge - p(0.17) : e.edge + p(0.11)} y={yFloorTop - p(e.op.head)} width={p(0.06)} height={p(e.op.head - e.op.sill)} fill="#fff" stroke="#000" strokeWidth={LW.mid} />
       ))}
       {open && <OpenSides cells={colMods.map((m) => cells.get(cellKey(m.row, m.col))!)} edgeS={edgeS} edgeN={edgeN} p={p} yFloorTop={yFloorTop} clear={bu.clear} />}
       {hasRoofHere && (

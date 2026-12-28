@@ -6,6 +6,12 @@
  */
 export const HIGH_WINDOW_M = { width: 0.6, height: 0.4, head: 2.1 };
 
+/** Sill and head above the floor, m, under a wall (clear height) of `wallHeight`. */
+export function highWindowSpan(wallHeight: number): { sill: number; head: number } {
+  const head = Math.min(HIGH_WINDOW_M.head, wallHeight - 0.1);
+  return { sill: head - HIGH_WINDOW_M.height, head };
+}
+
 export interface WallBox {
   kind: "wall" | "glass";
   key: string;
@@ -22,8 +28,7 @@ export function highWindowBoxes(
 ): WallBox[] {
   const len = isHorizontal ? fullSize[0] : fullSize[2];
   const wt = isHorizontal ? fullSize[2] : fullSize[0];
-  const top = Math.min(HIGH_WINDOW_M.head, wallHeight - 0.1);
-  const sill = top - HIGH_WINDOW_M.height;
+  const { sill, head: top } = highWindowSpan(wallHeight);
   const h = HIGH_WINDOW_M.height;
   const w = Math.min(HIGH_WINDOW_M.width, len * 0.8);
   const pillar = (len - w) / 2;

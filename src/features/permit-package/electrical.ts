@@ -129,8 +129,9 @@ export function electricalLayout(modules: ModuleConfig[]): ElectricalLayout {
     const rank = (s: WallSide) => (m.wallConfigs?.[s] === "door" ? 2 : m.wallConfigs?.[s] === "window" ? 1 : 0);
     const sides = SIDES.filter((s) => m.wallConfigs?.[s] !== "none" && (exterior(s) || m.wallConfigs?.[s] !== undefined))
       .sort((a, c) => rank(a) - rank(c));
+    // (a socket at 30 cm may stay under a high window)
     const free = (side: WallSide, s: number) =>
-      !ops.some((o) => o.side === side && s > o.a - 0.2 && s < o.a + o.w + 0.2) &&
+      !ops.some((o) => o.side === side && !o.high && s > o.a - 0.2 && s < o.a + o.w + 0.2) &&
       !(side === sw.side && Math.abs(s - sw.s) < 0.4) &&
       !(panel && side === panel.side && Math.abs(s - panel.s) < 0.4);
     const picks: { side: WallSide; s: number }[] = [];

@@ -21,7 +21,7 @@ import { lowHeightWarningRo } from "../lowHeight";
 import { SUNK_PLAN } from "../sunkBase";
 import { MODULE_EXT_M, MODULE_INT_M } from "../projectData";
 import type { PackageLevel, ProjectData } from "../types";
-import { buildUp, doorOffset, entranceSteps, gridBox, moduleXY, paper, PITCH_M, sectionCut, spanM, WALL_M } from "./geometry";
+import { buildUp, doorOffset, entranceSteps, gridBox, highWindowRo, moduleXY, openingSize, paper, PITCH_M, sectionCut, spanM, WALL_M } from "./geometry";
 import { planSides, wallBreaks, type PlanSides } from "./sharedPlan";
 import { hingeAtLowEnd, resolveDoor } from "@/features/design/door";
 import { bandLinesRo, SHARED_FACE_M, wallBandsFit } from "./layers";
@@ -33,21 +33,24 @@ import { AREA, Caption, DimH, DimV, FS, levelRo, LW } from "./svgKit";
 const SIDES: WallSide[] = ["north", "south", "east", "west"];
 const FRAME = 0.06; // door / window frame (toc), m
 const CASING = 0.06; // exterior casing (ancadrament) width, m
+/** Outline of what stands above the cut plane. */
+export const ABOVE_DASH = "1.2 0.7";
 
 /** 5.29: hinge end and swing from the module's door data (door.ts), same as the app. */
-export interface PlanOpening { side: WallSide; kind: "door" | "window"; a: number; w: number; hingeAtStart: boolean; inward: boolean }
+export interface PlanOpening { side: WallSide; kind: "door" | "window"; high?: true; a: number; w: number; hingeAtStart: boolean; inward: boolean }
 
 /** Openings of one module in its own frame: `a` from the west / north end of the wall, m. */
 export function moduleOpenings(m: ModuleConfig): PlanOpening[] {
   const out: PlanOpening[] = [];
   for (const side of SIDES) {
     const wt = m.wallConfigs?.[side];
-    if (wt !== "door" && wt !== "window") continue;
-    const w = wt === "door" ? 0.9 : 1.2;
+    const size = openingSize(wt, m.heightVariant ?? "standard");
+    if (!size) continue;
+    const w = size.width;
     const door = wt === "door" ? resolveDoor(m, side) : null;
     const c = MODULE_EXT_M / 2 + (door ? doorOffset(m, side) : 0);
     out.push({
-      side, kind: wt, a: Math.round((c - w / 2) * 100) / 100, w,
+      side, kind: size.kind, ...(size.high ? { high: size.high } : {}), a: Math.round((c - w / 2) * 100) / 100, w,
       hingeAtStart: door ? hingeAtLowEnd(side, door.hinge) : true,
       inward: door?.swing !== "out",
     });
@@ -77,6 +80,18 @@ export function OpeningSymbol({ o, at, steps, interior }: { o: PlanOpening; at: 
   const line = (p1: Pt, p2: Pt, sw: number, dash?: string) => (
     <line x1={p1[0]} y1={p1[1]} x2={p2[0]} y2={p2[1]} stroke="#000" strokeWidth={sw} strokeDasharray={dash} />
   );
+  // The high window is above the cut (1 m): the wall runs on under it, its outline is dashed.
+  if (o.high) {
+    return (
+      <g data-opening="window-high">
+        <polygon points={quad(at, a, a + w, 0.11, 0.17)} fill="#fff" stroke="#000" strokeWidth={LW.mid} strokeDasharray={ABOVE_DASH} />
+        {line(at(a, 0.14), at(a + w, 0.14), LW.thin)}
+        {line(at(a, 0), at(a, t), LW.mid, ABOVE_DASH)}
+        {line(at(a + w, 0), at(a + w, t), LW.mid, ABOVE_DASH)}
+        {!interior && <polyline points={poly([at(a - 0.03, 0), at(a - 0.03, -0.05), at(a + w + 0.03, -0.05), at(a + w + 0.03, 0)])} fill="none" stroke="#000" strokeWidth={LW.thin} strokeDasharray={ABOVE_DASH} />}
+      </g>
+    );
+  }
   const casing = interior ? null : (
     <g>
       <polygon points={quad(at, a - CASING - 0.01, a - 0.01, -0.025, 0)} fill="#E3C9A1" stroke="#000" strokeWidth={LW.thin} />
@@ -118,6 +133,30 @@ export function OpeningSymbol({ o, at, steps, interior }: { o: PlanOpening; at: 
         <polygon key={i} points={quad(at, a - steps.extraWidth / 2, a + w + steps.extraWidth / 2, -(i + 1) * steps.depth, -i * steps.depth)}
           fill="#F1E3CB" stroke="#000" strokeWidth={LW.mid} />
       ))}
+    </g>
+  );
+}
+
+/**
+ * "60 × 40, parapet 170" along the wall, between it and the dimension chain;
+ * in the room for a wall between two modules. `clearOf` = x of the section
+ * mark under a south wall: the text starts beside it.
+ */
+function HighWindowLabel({ o, at, text, interior, clearOf }: { o: PlanOpening; at: (s: number, d: number) => Pt; text: string; interior: boolean; clearOf: number }) {
+  const [cx, cy] = at(o.a + o.w / 2, interior ? WALL_M : 0);
+  const w = text.length * FS.small * 0.5 + 1;
+  const vertical = o.side === "west" || o.side === "east";
+  const low = (o.side === "north" || o.side === "west") !== interior; // towards smaller x / y on paper
+  const shift = o.side === "south" && !interior && Math.abs(cx - clearOf) < w / 2 + 8 ? clearOf + 5 + w / 2 - cx : 0;
+  // outside: clear of the dashed sill, 5 cm in front of the wall
+  const [sx, sy] = at(o.a + o.w / 2, -0.05);
+  const gap = (interior ? 0 : Math.abs(sx - cx) + Math.abs(sy - cy)) + 0.9;
+  const off = low ? -gap : gap + 1.2;
+  const [x, y] = vertical ? [cx + off, cy] : [cx + shift, cy + off];
+  return (
+    <g transform={vertical ? `rotate(-90 ${x} ${y})` : undefined}>
+      <rect x={x - w / 2} y={y - FS.small * 0.78} width={w} height={FS.small} fill="#fff" />
+      <text x={x} y={y} fontSize={FS.small} textAnchor="middle">{text}</text>
     </g>
   );
 }
@@ -317,6 +356,13 @@ export function FloorPlanSheet({ modules, project, denom, level }: { modules: Mo
   const cut = sectionCut(modules);
   const axes = frameLines(modules);
   const t = WALL_M, P = MODULE_EXT_M;
+  // Drawn walls only; the numbers are those of the elevations and the section.
+  const high = openingSize("window-high", project.heightVariant)!;
+  const highWindows = modules.flatMap((m) => {
+    const ps = sides.get(`${m.row},${m.col}`)!;
+    return moduleOpenings(m).filter((o) => o.high && (ps.ext.includes(o.side) || ps.shared.includes(o.side)))
+      .map((o) => ({ m, o, interior: ps.shared.includes(o.side), text: highWindowRo(high) }));
+  });
   return (
     <g>
       <HousePlan modules={modules} at={(x, y) => [ox + p(x), oy + p(y)]}
@@ -355,6 +401,11 @@ export function FloorPlanSheet({ modules, project, denom, level }: { modules: Mo
       ))}
       {doorOn("south") && <text x={ox + W + 2} y={oy + H + stepOut + 4} fontSize={FS.small}>{`teren ${levelRo(buildUp(project).groundLevel)}`}</text>}
       <SectionLine x={ox + p(cut.x)} y1={oy - 6} y2={oy + H + out("south") + 4} />
+      {highWindows.map(({ m, o, text, interior }) => {
+        const q = moduleXY(m, b);
+        return <HighWindowLabel key={`${m.row},${m.col},${o.side}`} o={o} text={text} interior={interior} clearOf={ox + p(cut.x)}
+          at={wallFrame(o.side, ox + p(q.x), oy + p(q.y), p(MODULE_EXT_M), denom)} />;
+      })}
       <NorthArrow x={AREA.x + AREA.w - 12} y={AREA.y + 14} />
       <Caption x={ox + W / 2} y={oy + H + out("south") + 30} title="PLAN PARTER" scale={`1:${denom}`} />
       <Notes x={AREA.x + 2} y={AREA.y + 140} lines={[
@@ -366,6 +417,7 @@ export function FloorPlanSheet({ modules, project, denom, level }: { modules: Mo
         buildUp(project).sunk
           ? `Modul jos îngropat: teren natural la ${levelRo(buildUp(project).groundLevel)}; fără treaptă, grătar de ${Math.round(SUNK_PLAN.grating * 100)} cm la ușă (A-07).`
           : `Treaptă de intrare: ${steps.risers} contratrepte de ${roNum(steps.riser * 100, 0)} cm (teren ${levelRo(buildUp(project).groundLevel)}).`,
+        ...(highWindows.length ? splitNote(`Linie întreruptă = fereastră înaltă, deasupra planului de secțiune: ${highWindowRo(high, " cm")}.`) : []),
         ...(lowHeightWarningRo(project) ? ["", ...splitNote(lowHeightWarningRo(project)!)] : []),
       ]} />
       {/* 1.08: a project of gazebos / terraces only has no wall to describe. */}
