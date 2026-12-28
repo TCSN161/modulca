@@ -1,381 +1,219 @@
-import { MODULE_PX_PER_MM } from "../sheetScale";
-import {
-  WALL_THICKNESS,
-  EXT,
-  CEIL_H,
-  FLOOR_SLAB,
-  TOTAL_H,
-  type FloorMat,
-} from "../drawingConstants";
+/**
+ * Section A-A of one module (28 Dec 2026): the timber module as it is built.
+ * Heights come from annex/moduleHeight.ts, layers from specs/tierBuildUps.ts,
+ * the wall between two modules from the permit package. Orientative.
+ */
 import type { WallConfigs, WallType } from "../../../store";
-import PortalView from "./PortalView";
 import type { ModuleCover } from "../../../terraceRoof";
+import { FLAT_ROOF_M, FLOOR_CASSETTE_M, heightSpec, type HeightVariant } from "../../../annex/moduleHeight";
+import { MODULE_WALL_M, STUD_SPACING_CM } from "../../../specs/moduleSpec";
+import { tierBuildUp, type Layer, type LayerKind } from "../../../specs/tierBuildUps";
+import { wallLayers } from "../../../specs/lining";
+import { FILL } from "@/features/permit-package/drawings/layerKit";
+import { SHARED_WALL_BANDS } from "@/features/permit-package/drawings/layers";
+import { HIGH_WINDOW_M } from "../../shared/highWindow3d";
+import { MODULE_PX_PER_MM } from "../sheetScale";
+import { EXT } from "../drawingConstants";
+import PortalView from "./PortalView";
+import { DimH, DimV, fmtMm, Ground, level, LevelMark, SHEET_WORDS } from "./sheetParts";
+import { decimal, shortName, type Lang } from "./wallTexts";
 
-interface SectionAAProps {
-  floorColor: string;
-  wallColor: string;
-  floorMat: FloorMat;
+/** px per mm. */
+const K = MODULE_PX_PER_MM["section-aa"];
+const GROUND_Y = 690;
+const SILL_M = 0.9;
+const WOOD = "#D9A866";
+
+export interface Neighbours { west?: boolean; east?: boolean; south?: boolean }
+
+interface Props {
   wallConfigs?: WallConfigs;
-  /** Terrace: "deck" = floor only, "posts" = posts and roof, no walls. */
   cover?: ModuleCover;
+  height?: HeightVariant;
+  neighbours?: Neighbours;
+  /** The room is lined with timber. */
+  timber?: boolean;
+  floorColor?: string;
+  floorLabel?: string;
+  lang?: Lang;
 }
 
-export default function SectionAADrawing({ floorColor, wallColor, floorMat, wallConfigs, cover = "walls" }: SectionAAProps) {
-  const secS = MODULE_PX_PER_MM["section-aa"];
-  const secX = (800 - EXT * secS) / 2;
-  const sw = EXT * secS;
-  const hScale = secS; // same scale both ways
-  const baseY = 720;
+interface Strip { m: number; kind: LayerKind }
+const strips = (layers: Layer[]): Strip[] => layers.filter((l) => l.mm).map((l) => ({ m: l.mm! / 1000, kind: l.kind }));
+/** Films and rounding: the strips fill the thickness of the height stack exactly. */
+function fit(s: Strip[], total: number): Strip[] {
+  const sum = s.reduce((a, b) => a + b.m, 0);
+  return s.map((b) => ({ ...b, m: (b.m * total) / sum }));
+}
 
-  const floorSlabH = FLOOR_SLAB * hScale;
-  const ceilH = CEIL_H * hScale;
-  const wallThickPx = WALL_THICKNESS * 1000 * secS;
-  const insulH = 100 * hScale;
-  const floorFinishH = 20 * hScale;
-  const roofMembraneH = 8 * hScale;
+/** Zigzag of the mineral wool. */
+function Wool({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  const lying = w > h, len = lying ? w : h, t = lying ? h : w, step = t * 0.45;
+  const pts = Array.from({ length: Math.floor(len / step) + 1 }, (_, i) => {
+    const a = i * step, b = i % 2 ? t * 0.9 : t * 0.1;
+    return lying ? `${(x + a).toFixed(1)},${(y + b).toFixed(1)}` : `${(x + b).toFixed(1)},${(y + a).toFixed(1)}`;
+  });
+  return <polyline points={pts.join(" ")} fill="none" stroke="#999" strokeWidth="0.4" />;
+}
 
-  // Section A-A cuts through the module laterally, showing west (left) and east (right) walls
-  const westWall = wallConfigs?.west ?? "solid";
-  const eastWall = wallConfigs?.east ?? "solid";
-
+/** Floor or roof: strips from top to bottom, the joists cut across. */
+function Slab({ x, y, w, rows, wool }: { x: number; y: number; w: number; rows: Strip[]; wool: boolean }) {
+  const joist = 80 * K, n = Math.ceil((w - joist) / (STUD_SPACING_CM * 10 * K));
   return (
-    <g>
-      {/* ═══ SVG Defs for hatching patterns ═══ */}
-      <defs>
-        {/* CLT / timber structural hatching — diagonal cross-hatch */}
-        <pattern id="sec-clt-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke="#000" strokeWidth="0.4" opacity="0.35" />
-        </pattern>
-        {/* Concrete hatching — dots/stipple pattern */}
-        <pattern id="sec-concrete" width="4" height="4" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.4" fill="#000" opacity="0.25" />
-          <circle cx="3" cy="3" r="0.3" fill="#000" opacity="0.2" />
-        </pattern>
-        {/* Insulation — zigzag pattern */}
-        <pattern id="sec-insulation" width="10" height="6" patternUnits="userSpaceOnUse">
-          <path d="M0,3 L2.5,0 L5,3 L7.5,0 L10,3" fill="none" stroke="#666" strokeWidth="0.3" />
-          <path d="M0,6 L2.5,3 L5,6 L7.5,3 L10,6" fill="none" stroke="#666" strokeWidth="0.3" />
-        </pattern>
-        {/* Earth/ground hatching */}
-        <pattern id="sec-earth" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
-          <line x1="0" y1="4" x2="8" y2="4" stroke="#000" strokeWidth="0.3" opacity="0.2" />
-          <line x1="2" y1="0" x2="2" y2="8" stroke="#000" strokeWidth="0.15" opacity="0.1" />
-        </pattern>
-        {/* EPDM membrane */}
-        <pattern id="sec-epdm" width="3" height="3" patternUnits="userSpaceOnUse">
-          <rect width="3" height="3" fill="#444" opacity="0.4" />
-        </pattern>
-      </defs>
-
-      {/* ═══ FOUNDATION / BASE ═══ */}
-      {/* Ground fill below foundation */}
-      <rect x={secX - 25} y={baseY + 12} width={sw + 50} height={30} fill="url(#sec-earth)" />
-
-      {/* Foundation pad */}
-      <rect x={secX - 15} y={baseY} width={sw + 30} height={12} fill="#bbb" stroke="#000" strokeWidth="1" />
-      <rect x={secX - 15} y={baseY} width={sw + 30} height={12} fill="url(#sec-concrete)" />
-
-      {/* ═══ FLOOR SLAB ═══ */}
-      <rect x={secX} y={baseY - floorSlabH} width={sw} height={floorSlabH} fill="#ccc" stroke="#000" strokeWidth="1.5" />
-      <rect x={secX} y={baseY - floorSlabH} width={sw} height={floorSlabH} fill="url(#sec-concrete)" />
-      {/* Slab label */}
-      <text x={secX + sw / 2} y={baseY - floorSlabH / 2 + 3} fontSize="6" textAnchor="middle" fill="#333" fontWeight="bold">
-        REINFORCED CONCRETE SLAB {FLOOR_SLAB}mm
-      </text>
-
-      {/* ═══ FLOOR FINISH LAYER ═══ */}
-      <rect x={secX + wallThickPx} y={baseY - floorSlabH - floorFinishH} width={sw - wallThickPx * 2} height={floorFinishH} fill={floorColor} opacity="0.5" stroke="#000" strokeWidth="0.5" />
-      <text x={secX + sw / 2} y={baseY - floorSlabH - floorFinishH / 2 + 2} fontSize="5" textAnchor="middle" fill="#333">
-        {floorMat?.label || "Floor Finish"} 20mm
-      </text>
-
-      {cover === "posts" && <PortalView x={secX} y={baseY - floorSlabH - ceilH} width={sw} height={ceilH} mm={secS} mmV={hScale} />}
-
-      {cover === "walls" && <>
-      {/* ═══ LEFT WALL (West) ═══ */}
-      <SectionWall
-        wallType={westWall}
-        x={secX}
-        y={baseY - floorSlabH - ceilH}
-        width={wallThickPx}
-        height={ceilH + floorSlabH}
-        side="left"
-      />
-
-      {/* ═══ RIGHT WALL (East) ═══ */}
-      <SectionWall
-        wallType={eastWall}
-        x={secX + sw - wallThickPx}
-        y={baseY - floorSlabH - ceilH}
-        width={wallThickPx}
-        height={ceilH + floorSlabH}
-        side="right"
-      />
-      </>}
-
-      {cover !== "deck" && <g data-testid="roof">
-      {/* ═══ CEILING SLAB ═══ */}
-      <rect x={secX} y={baseY - floorSlabH - ceilH - floorSlabH} width={sw} height={floorSlabH} fill="#ccc" stroke="#000" strokeWidth="1.5" />
-      <rect x={secX} y={baseY - floorSlabH - ceilH - floorSlabH} width={sw} height={floorSlabH} fill="url(#sec-concrete)" />
-      <text x={secX + sw / 2} y={baseY - floorSlabH - ceilH - floorSlabH / 2 + 3} fontSize="6" textAnchor="middle" fill="#333" fontWeight="bold">
-        CEILING SLAB {FLOOR_SLAB}mm
-      </text>
-
-      {/* ═══ ROOF INSULATION ═══ */}
-      <rect x={secX - 4} y={baseY - floorSlabH - ceilH - floorSlabH - insulH} width={sw + 8} height={insulH} fill="#FFE4B5" opacity="0.4" stroke="#000" strokeWidth="0.5" />
-      <rect x={secX - 4} y={baseY - floorSlabH - ceilH - floorSlabH - insulH} width={sw + 8} height={insulH} fill="url(#sec-insulation)" />
-      <text x={secX + sw / 2} y={baseY - floorSlabH - ceilH - floorSlabH - insulH / 2 + 3} fontSize="5" textAnchor="middle" fill="#555">
-        MINERAL WOOL INSULATION 100mm
-      </text>
-
-      {/* ═══ EPDM ROOF MEMBRANE ═══ */}
-      <rect x={secX - 6} y={baseY - floorSlabH - ceilH - floorSlabH - insulH - roofMembraneH} width={sw + 12} height={roofMembraneH} fill="url(#sec-epdm)" stroke="#000" strokeWidth="0.5" />
-      </g>}
-
-      {/* ═══ INTERIOR SPACE ═══ */}
-      {cover === "walls" && <rect x={secX + wallThickPx} y={baseY - floorSlabH - ceilH} width={sw - wallThickPx * 2} height={ceilH} fill={wallColor} opacity="0.06" />}
-      {/* Interior space label */}
-      <text x={secX + sw / 2} y={baseY - floorSlabH - ceilH / 2 + 4} fontSize="9" textAnchor="middle" fill="#999" letterSpacing="3">
-        {cover === "walls" ? "INTERIOR SPACE" : cover === "posts" ? "COVERED TERRACE" : "OPEN TERRACE"}
-      </text>
-
-      {/* ═══ GROUND LINE ═══ */}
-      <line x1={secX - 40} y1={baseY + 12} x2={secX + sw + 40} y2={baseY + 12} stroke="#000" strokeWidth="0.8" />
-      {/* Ground hatching */}
-      {Array.from({ length: 24 }).map((_, i) => (
-        <line key={`gnd-sec-${i}`} x1={secX - 40 + i * ((sw + 80) / 24)} y1={baseY + 12} x2={secX - 40 + i * ((sw + 80) / 24) - 8} y2={baseY + 22} stroke="#000" strokeWidth="0.3" />
-      ))}
-
-      {/* ═══ DIMENSION ANNOTATIONS ═══ */}
-
-      {/* Ceiling height dimension (right side) */}
-      {cover !== "deck" && (() => {
-        const dx = secX + sw + 30;
-        const y1 = baseY - floorSlabH;
-        const y2 = baseY - floorSlabH - ceilH;
+    <g stroke="#000" strokeWidth="0.4">
+      {rows.map((r, i) => {
+        const h = r.m * 1000 * K, top = y + rows.slice(0, i).reduce((a, b) => a + b.m, 0) * 1000 * K;
         return (
-          <g>
-            {/* Extension lines */}
-            <line x1={secX + sw + 5} y1={y1} x2={dx + 5} y2={y1} stroke="#000" strokeWidth="0.3" />
-            <line x1={secX + sw + 5} y1={y2} x2={dx + 5} y2={y2} stroke="#000" strokeWidth="0.3" />
-            {/* Dimension line */}
-            <line x1={dx} y1={y1} x2={dx} y2={y2} stroke="#000" strokeWidth="0.5" />
-            {/* Oblique ticks */}
-            <line x1={dx - 3} y1={y1 - 3} x2={dx + 3} y2={y1 + 3} stroke="#000" strokeWidth="0.5" />
-            <line x1={dx - 3} y1={y2 - 3} x2={dx + 3} y2={y2 + 3} stroke="#000" strokeWidth="0.5" />
-            <text x={dx + 10} y={(y1 + y2) / 2 + 3} fontSize="8" fill="#000">2 700</text>
+          <g key={i}>
+            <rect x={x} y={top} width={w} height={h} fill={FILL[r.kind]} />
+            {r.kind === "joist" && wool && <Wool x={x} y={top} w={w} h={h} />}
+            {r.kind === "joist" && Array.from({ length: n + 1 }, (_, j) => (
+              <rect key={j} data-testid="joist" x={x + (j * (w - joist)) / n} y={top} width={joist} height={h} fill={WOOD} />
+            ))}
           </g>
         );
-      })()}
-
-      {/* Total height dimension (far right) */}
-      {cover !== "deck" && (() => {
-        const dx = secX + sw + 62;
-        const y1 = baseY;
-        const y2 = baseY - floorSlabH - ceilH - floorSlabH - insulH - roofMembraneH;
-        return (
-          <g>
-            <line x1={secX + sw + 5} y1={y1} x2={dx + 5} y2={y1} stroke="#000" strokeWidth="0.2" />
-            <line x1={secX + sw + 5} y1={y2} x2={dx + 5} y2={y2} stroke="#000" strokeWidth="0.2" />
-            <line x1={dx} y1={y1} x2={dx} y2={y2} stroke="#000" strokeWidth="0.5" />
-            <line x1={dx - 3} y1={y1 - 3} x2={dx + 3} y2={y1 + 3} stroke="#000" strokeWidth="0.5" />
-            <line x1={dx - 3} y1={y2 - 3} x2={dx + 3} y2={y2 + 3} stroke="#000" strokeWidth="0.5" />
-            <text x={dx + 10} y={(y1 + y2) / 2 + 3} fontSize="8" fill="#000">
-              {TOTAL_H + 100 + FLOOR_SLAB + Math.round(8)}
-            </text>
-          </g>
-        );
-      })()}
-
-      {/* Floor slab thickness */}
-      {(() => {
-        const dx = secX - 35;
-        const y1 = baseY - floorSlabH;
-        const y2 = baseY;
-        return (
-          <g>
-            <line x1={secX - 5} y1={y1} x2={dx - 5} y2={y1} stroke="#000" strokeWidth="0.2" />
-            <line x1={secX - 5} y1={y2} x2={dx - 5} y2={y2} stroke="#000" strokeWidth="0.2" />
-            <line x1={dx} y1={y1} x2={dx} y2={y2} stroke="#000" strokeWidth="0.4" />
-            <line x1={dx - 2} y1={y1 - 2} x2={dx + 2} y2={y1 + 2} stroke="#000" strokeWidth="0.4" />
-            <line x1={dx - 2} y1={y2 - 2} x2={dx + 2} y2={y2 + 2} stroke="#000" strokeWidth="0.4" />
-            <text x={dx - 5} y={(y1 + y2) / 2 + 3} fontSize="7" fill="#000" textAnchor="end">{FLOOR_SLAB}</text>
-          </g>
-        );
-      })()}
-
-      {/* ═══ LEVEL MARKS — architectural standard ═══ */}
-      <LevelMark x={secX - 45} y={baseY - floorSlabH} label="±0.000" />
-      {cover !== "deck" && <LevelMark x={secX - 45} y={baseY - floorSlabH - ceilH} label="+2.700" />}
-      <LevelMark x={secX - 45} y={baseY} label="-0.200" />
-
-      {/* ═══ WIDTH DIMENSION (bottom) ═══ */}
-      {(() => {
-        const dy = baseY + 35;
-        return (
-          <g>
-            <line x1={secX} y1={baseY + 22} x2={secX} y2={dy + 5} stroke="#000" strokeWidth="0.2" />
-            <line x1={secX + sw} y1={baseY + 22} x2={secX + sw} y2={dy + 5} stroke="#000" strokeWidth="0.2" />
-            <line x1={secX} y1={dy} x2={secX + sw} y2={dy} stroke="#000" strokeWidth="0.5" />
-            <line x1={secX - 3} y1={dy - 3} x2={secX + 3} y2={dy + 3} stroke="#000" strokeWidth="0.5" />
-            <line x1={secX + sw - 3} y1={dy - 3} x2={secX + sw + 3} y2={dy + 3} stroke="#000" strokeWidth="0.5" />
-            <text x={secX + sw / 2} y={dy - 5} fontSize="9" textAnchor="middle" fill="#000">3 000</text>
-          </g>
-        );
-      })()}
-
-      {/* ═══ MATERIAL CALLOUTS ═══ */}
-      {/* Wall callout */}
-      {cover === "walls" && <g>
-        <circle cx={secX + wallThickPx / 2} cy={baseY - floorSlabH - ceilH * 0.6} r="1.5" fill="#555" />
-        <line x1={secX + wallThickPx / 2} y1={baseY - floorSlabH - ceilH * 0.6} x2={secX - 60} y2={baseY - floorSlabH - ceilH * 0.75} stroke="#555" strokeWidth="0.3" />
-        <line x1={secX - 60} y1={baseY - floorSlabH - ceilH * 0.75} x2={secX - 100} y2={baseY - floorSlabH - ceilH * 0.75} stroke="#555" strokeWidth="0.3" />
-        <text x={secX - 100} y={baseY - floorSlabH - ceilH * 0.75 - 3} fontSize="6" fill="#555">CLT Wall Panel</text>
-        <text x={secX - 100} y={baseY - floorSlabH - ceilH * 0.75 + 6} fontSize="5" fill="#888">+ Insulation + Cladding</text>
-      </g>}
+      })}
+      <rect x={x} y={y} width={w} height={rows.reduce((a, b) => a + b.m, 0) * 1000 * K} fill="none" strokeWidth="1.2" />
     </g>
   );
 }
 
-/* ── Level mark — architectural triangle marker ── */
-function LevelMark({ x, y, label }: { x: number; y: number; label: string }) {
-  return (
-    <g>
-      {/* Triangle pointing right */}
-      <polygon points={`${x + 8},${y} ${x},${y - 4} ${x},${y + 4}`} fill="#000" />
-      {/* Dashed extension line */}
-      <line x1={x + 8} y1={y} x2={x + 20} y2={y} stroke="#000" strokeWidth="0.3" strokeDasharray="1,1" />
-      {/* Label */}
-      <text x={x - 2} y={y + 4} fontSize="7" fill="#000" textAnchor="end">{label}</text>
-    </g>
-  );
-}
-
-/* ── Section wall helper: renders left/right wall in section view ── */
-function SectionWall({
-  wallType,
-  x, y,
-  width,
-  height,
-  side,
-}: {
-  wallType: WallType;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  side: "left" | "right";
+/** One wall cut across. `outside` = the side of the open air. */
+function CutWall({ x, top, bottom, type, bands, outside, headM, sillM, floorY, lang }: {
+  x: number; top: number; bottom: number; type: WallType; bands: Strip[]; outside: "left" | "right"; headM: number; sillM: number; floorY: number; lang: Lang;
 }) {
-  if (wallType === "none" || wallType === "shared") {
+  const w = MODULE_WALL_M * 1000 * K, cx = x + w / 2;
+  if (type === "none" || type === "shared") {
     return (
       <g>
-        <rect x={x} y={y} width={width} height={height} fill="none" stroke="#888" strokeWidth="0.5" strokeDasharray="4,3" />
-        <text
-          x={x + width / 2}
-          y={y + height / 2}
-          fontSize="5"
-          textAnchor="middle"
-          fill="#aaa"
-          letterSpacing="0.5"
-          transform={`rotate(-90, ${x + width / 2}, ${y + height / 2})`}
-        >
-          {wallType === "shared" ? "SHARED" : "OPEN"}
-        </text>
+        <rect x={x} y={top} width={w} height={bottom - top} fill="none" stroke="#888" strokeWidth="0.5" strokeDasharray="4,3" />
+        <text x={cx} y={(top + bottom) / 2} fontSize="7" textAnchor="middle" fill="#777" transform={`rotate(-90, ${cx}, ${(top + bottom) / 2})`}>{SHEET_WORDS.open[lang]}</text>
       </g>
     );
   }
-
-  if (wallType === "window" || wallType === "window-high") {
-    // A2: high window = sill 1.70, head 2.10 of 2.70
-    const winTop = y + height * (wallType === "window-high" ? 0.22 : 0.3);
-    const winBottom = y + height * (wallType === "window-high" ? 0.37 : 0.7);
-    return (
-      <g>
-        {/* Wall above window — CLT with hatching */}
-        <rect x={x} y={y} width={width} height={winTop - y} fill="#555" stroke="#000" strokeWidth="1.5" />
-        <rect x={x} y={y} width={width} height={winTop - y} fill="url(#sec-clt-hatch)" />
-        {/* Wall below window (sill) */}
-        <rect x={x} y={winBottom} width={width} height={y + height - winBottom} fill="#555" stroke="#000" strokeWidth="1.5" />
-        <rect x={x} y={winBottom} width={width} height={y + height - winBottom} fill="url(#sec-clt-hatch)" />
-        {/* Window opening — double glass line */}
-        <rect x={x} y={winTop} width={width} height={winBottom - winTop} fill="#D4E6F1" opacity="0.2" stroke="#000" strokeWidth="0.8" />
-        <line x1={x + width * 0.4} y1={winTop} x2={x + width * 0.4} y2={winBottom} stroke="#4DA6FF" strokeWidth="0.8" />
-        <line x1={x + width * 0.6} y1={winTop} x2={x + width * 0.6} y2={winBottom} stroke="#4DA6FF" strokeWidth="0.8" />
-        {/* Sill detail */}
-        <line x1={x - 3} y1={winBottom} x2={x + width + 3} y2={winBottom} stroke="#000" strokeWidth="0.5" />
-        {/* Window height annotation */}
-        <WindowHeightAnnotation x={x} width={width} winTop={winTop} winBottom={winBottom} side={side} />
-      </g>
-    );
-  }
-
-  if (wallType === "door") {
-    const doorTop = y + height * 0.28;
-    return (
-      <g>
-        {/* Wall above door — lintel with CLT hatching */}
-        <rect x={x} y={y} width={width} height={doorTop - y} fill="#555" stroke="#000" strokeWidth="1.5" />
-        <rect x={x} y={y} width={width} height={doorTop - y} fill="url(#sec-clt-hatch)" />
-        {/* Door opening */}
-        <rect x={x} y={doorTop} width={width} height={y + height - doorTop} fill="none" stroke="#000" strokeWidth="0.5" strokeDasharray="3,2" />
-        {/* Lintel detail — thicker bottom edge */}
-        <line x1={x - 2} y1={doorTop} x2={x + width + 2} y2={doorTop} stroke="#000" strokeWidth="1" />
-      </g>
-    );
-  }
-
-  // Solid wall — full CLT section with proper hatching
+  // inside → outside; mirrored for the west wall
+  const cols = fit(bands, MODULE_WALL_M), order = outside === "left" ? [...cols].reverse() : cols;
+  const head = floorY - headM * 1000 * K, sill = floorY - sillM * 1000 * K;
+  const parts: [number, number][] = type === "solid" ? [[top, bottom]] : type === "door" ? [[top, head]] : [[top, head], [sill, bottom]];
+  const annot = outside === "left" ? x - 14 : x + w + 14;
   return (
     <g>
-      {/* Outer boundary — cut line weight */}
-      <rect x={x} y={y} width={width} height={height} fill="#555" stroke="#000" strokeWidth="1.5" />
-      {/* CLT timber hatching — diagonal lines */}
-      <rect x={x} y={y} width={width} height={height} fill="url(#sec-clt-hatch)" />
-      {/* Inner subdivision showing layers */}
-      {width > 15 && (
-        <>
-          {/* Outer cladding zone */}
-          <line
-            x1={side === "left" ? x + width * 0.25 : x + width * 0.75}
-            y1={y}
-            x2={side === "left" ? x + width * 0.25 : x + width * 0.75}
-            y2={y + height}
-            stroke="#000" strokeWidth="0.3" strokeDasharray="2,3"
-          />
-          {/* Inner plasterboard zone */}
-          <line
-            x1={side === "left" ? x + width * 0.8 : x + width * 0.2}
-            y1={y}
-            x2={side === "left" ? x + width * 0.8 : x + width * 0.2}
-            y2={y + height}
-            stroke="#000" strokeWidth="0.2" strokeDasharray="1,2"
-          />
-        </>
+      {parts.map(([a, b]) => (
+        <g key={a} stroke="#000" strokeWidth="0.3">
+          {order.map((c, i) => {
+            const px = x + order.slice(0, i).reduce((s, q) => s + q.m, 0) * 1000 * K, cw = c.m * 1000 * K;
+            return (
+              <g key={i}>
+                <rect x={px} y={a} width={cw} height={b - a} fill={FILL[c.kind]} />
+                {c.kind === "frame" && <Wool x={px} y={a} w={cw} h={b - a} />}
+                {/* top and bottom rail of the frame, or of the opening */}
+                {c.kind === "frame" && [a, b - 50 * K].map((yy) => <rect key={yy} x={px} y={yy} width={cw} height={50 * K} fill={WOOD} />)}
+              </g>
+            );
+          })}
+          <rect x={x} y={a} width={w} height={b - a} fill="none" strokeWidth="1.2" />
+        </g>
+      ))}
+      {(type === "window" || type === "window-high") && (
+        <g>
+          <rect x={x} y={head} width={w} height={sill - head} fill="#D4E6F1" fillOpacity="0.3" stroke="#000" strokeWidth="0.5" />
+          <line x1={cx - 2} y1={head} x2={cx - 2} y2={sill} stroke="#1F6FB2" strokeWidth="0.8" />
+          <line x1={cx + 2} y1={head} x2={cx + 2} y2={sill} stroke="#1F6FB2" strokeWidth="0.8" />
+          <DimV y1={head} y2={sill} x={annot} side={outside} label={fmtMm((headM - sillM) * 1000)} />
+        </g>
+      )}
+      {type === "door" && (
+        <g>
+          <rect x={x} y={head} width={w} height={floorY - head} fill="none" stroke="#000" strokeWidth="0.5" strokeDasharray="3,2" />
+          <DimV y1={head} y2={floorY} x={annot} side={outside} label={fmtMm(headM * 1000)} />
+        </g>
       )}
     </g>
   );
 }
 
-/* ── Window height annotation for section view ── */
-function WindowHeightAnnotation({
-  x, width, winTop, winBottom, side,
-}: {
-  x: number; width: number; winTop: number; winBottom: number; side: "left" | "right";
-}) {
-  const annotX = side === "left" ? x - 12 : x + width + 12;
+function LayerColumn({ x, y, title, layers, lang, first }: { x: number; y: number; title: string; layers: Layer[]; lang: Lang; first?: string }) {
+  const lines = [...(first ? [first] : []), ...layers.map((l) => {
+    const name = shortName(l.name[lang]);
+    // most names say their size already
+    return l.mm && !/\d/.test(name) ? `${name} ${decimal(l.mm, lang)}` : name;
+  })];
   return (
     <g>
-      <line x1={annotX} y1={winTop} x2={annotX} y2={winBottom} stroke="#000" strokeWidth="0.3" />
-      <line x1={annotX - 2} y1={winTop - 2} x2={annotX + 2} y2={winTop + 2} stroke="#000" strokeWidth="0.3" />
-      <line x1={annotX - 2} y1={winBottom - 2} x2={annotX + 2} y2={winBottom + 2} stroke="#000" strokeWidth="0.3" />
-      <text
-        x={annotX + (side === "left" ? -4 : 4)}
-        y={(winTop + winBottom) / 2 + 3}
-        fontSize="6" fill="#555"
-        textAnchor={side === "left" ? "end" : "start"}
-      >
-        1200
+      <text x={x} y={y} fontSize="6.5" fontWeight="bold">{title}</text>
+      {lines.map((s, i) => <text key={i} x={x} y={y + 9 + i * 8.5} fontSize="6" fill="#333">{`${i + 1}. ${s}`}</text>)}
+    </g>
+  );
+}
+
+export default function SectionAADrawing({ wallConfigs, cover = "walls", height, neighbours = {}, timber = false, floorColor = "#D4A76A", floorLabel, lang = "en" }: Props) {
+  const t = (k: keyof typeof SHEET_WORDS) => SHEET_WORDS[k][lang];
+  const h = heightSpec(height), spec = tierBuildUp("T3");
+  const x = (800 - EXT * K) / 2, w = EXT * K, wall = MODULE_WALL_M * 1000 * K;
+  /** y of a height above the natural ground, m. */
+  const Y = (m: number) => GROUND_Y - m * 1000 * K;
+  const floorY = Y(h.floorTopM), ceilY = Y(h.floorTopM + h.clearM), topY = Y(h.totalM);
+  const floorLayers = cover === "walls" ? spec.floor : tierBuildUp("T1").floor;
+  const finish = FLOOR_CASSETTE_M - floorLayers.reduce((s, l) => s + (l.mm ?? 0), 0) / 1000;
+  /** top of the first strip: under the finish, or the deck itself on a terrace. */
+  const slabY = floorY + (cover === "walls" ? finish * 1000 * K : 0);
+  const under = slabY + floorLayers.reduce((s, l) => s + (l.mm ?? 0), 0) * K;
+  const wallTypes = { west: wallConfigs?.west ?? "solid", east: wallConfigs?.east ?? "solid" };
+  const outer = strips(wallLayers("T3", timber));
+  const bandsOf = (side: "west" | "east"): Strip[] => (neighbours[side] ? SHARED_WALL_BANDS.map((b) => ({ m: b.m, kind: b.kind as LayerKind })) : outer);
+
+  return (
+    <g>
+      <Ground x1={x - 40} x2={x + w + 40} y={GROUND_Y} />
+      {h.baseM < 0 && <rect x={x - 12} y={GROUND_Y} width={w + 24} height={Y(h.baseM) - GROUND_Y + 14} fill="#fff" stroke="#000" strokeWidth="0.6" />}
+      {/* supports */}
+      {[x + 50 * K * 3, x + w - 50 * K * 3].map((sx) => (
+        <rect key={sx} x={sx - 9} y={under} width={18} height={h.baseM > 0 ? GROUND_Y - under : 8} fill="#fff" stroke="#000" strokeWidth="0.8" strokeDasharray="3,2" />
+      ))}
+
+      {/* floor cassette */}
+      <Slab x={x} y={slabY} w={w} rows={strips(floorLayers)} wool={cover === "walls"} />
+      {cover === "walls" && <rect x={x + wall} y={floorY} width={w - 2 * wall} height={finish * 1000 * K} fill={floorColor} stroke="#000" strokeWidth="0.3" />}
+
+      {cover === "posts" && <PortalView x={x} y={ceilY} width={w} height={floorY - ceilY} mm={K} mmV={K} />}
+      {cover === "walls" && (["west", "east"] as const).map((side) => {
+        const type = wallTypes[side];
+        return (
+          <CutWall
+            key={side} type={type} bands={bandsOf(side)} outside={side === "west" ? "left" : "right"} lang={lang}
+            x={side === "west" ? x : x + w - wall} top={ceilY} bottom={slabY} floorY={floorY}
+            headM={type === "door" ? h.doorM : h.windowTopM}
+            sillM={type === "window-high" ? h.windowTopM - HIGH_WINDOW_M.height : SILL_M}
+          />
+        );
+      })}
+      {cover === "walls" && (["west", "east"] as const).filter((s) => neighbours[s]).map((s) => (
+        <text key={s} x={s === "west" ? x - 6 : x + w + 6} y={floorY + 30} fontSize="6.5" fill="#777" textAnchor={s === "west" ? "end" : "start"}>{SHEET_WORDS.neighbour[lang]}</text>
+      ))}
+
+      {cover !== "deck" && (
+        <g data-testid="roof">
+          <Slab x={x} y={topY} w={w} rows={fit([...strips(spec.roof)].reverse(), FLAT_ROOF_M)} wool={false} />
+          <line x1={x - 3} y1={topY} x2={x + w + 3} y2={topY} stroke="#000" strokeWidth="2" />
+          <DimV y1={ceilY} y2={floorY} x={x + w + 48} label={fmtMm(h.clearM * 1000)} />
+          <DimV y1={topY} y2={GROUND_Y} x={x + w + 88} label={fmtMm(h.totalM * 1000)} />
+          <LevelMark side="left" x={x - 48} y={topY} label={level(h.totalM - h.floorTopM, lang)} />
+          <LevelMark side="left" x={x - 48} y={ceilY} label={level(h.clearM, lang)} />
+        </g>
+      )}
+      <LevelMark side="left" x={x - 48} y={floorY} label={level(0, lang)} />
+      <LevelMark side="left" x={x - 48} y={GROUND_Y} label={`${level(-h.floorTopM, lang)} ${t("terrain")}`} />
+
+      <text x={x + w / 2} y={(floorY + ceilY) / 2} fontSize="9" textAnchor="middle" fill="#888" letterSpacing="2">
+        {t(cover === "walls" ? "interior" : cover === "posts" ? "covered" : "openTerrace")}
       </text>
+      <DimH x1={x} x2={x + w} y={GROUND_Y + 47} label={fmtMm(EXT)} />
+
+      <LayerColumn x={30} y={752} title={t("floor")} layers={floorLayers} lang={lang} first={cover === "walls" ? `${t("finish")}: ${floorLabel ?? "—"}` : undefined} />
+      {cover !== "deck" && <LayerColumn x={30} y={806} title={t("roof")} layers={spec.roof} lang={lang} />}
+      {cover === "walls" && <LayerColumn x={310} y={752} title={t("wall")} layers={wallLayers("T3", timber)} lang={lang} />}
+      <text x={570} y={774} fontSize="6" fill="#333">{t("supports")}</text>
+      <text x={570} y={786} fontSize="5" fill="#333">{t("note")}</text>
     </g>
   );
 }

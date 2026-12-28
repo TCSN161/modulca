@@ -4,6 +4,9 @@ import { hasOwnHall, isInnerWall } from "../../../halfBathLayouts";
 import { ownHallElements, type MepElement } from "./mepOwnHall";
 import { getModuleLayout, type LayoutModule } from "../../../layoutRotation";
 import { WALL_THICKNESS, EXT, INT } from "../drawingConstants";
+import { MEP_TEXT } from "./mepTexts";
+import { SHEET_WORDS } from "./sheetParts";
+import type { Lang } from "./wallTexts";
 
 /* ═══════════════════════════════════════════════════════════════════ */
 /*  MEP config per module type                                         */
@@ -127,7 +130,7 @@ const COL = {
   hot: "#D8342B",          // red (hot water)
   drain: "#3A5F3A",        // olive/green (waste)
   hvac: "#8E44AD",         // purple
-  wall: "#000000",
+  wallFill: "#F1E4CC",
 };
 
 /* ═══════════════════════════════════════════════════════════════════ */
@@ -138,9 +141,12 @@ interface Props {
   moduleType: string;
   /** The module: a bathroom with its own hall has its points elsewhere, and its inner wall is drawn. */
   layout?: LayoutModule;
+  /** Room name in the user's language. */
+  roomName?: string;
+  lang?: Lang;
 }
 
-export default function MEPPlanDrawing({ moduleType, layout }: Props) {
+export default function MEPPlanDrawing({ moduleType, layout, roomName = moduleType, lang = "en" }: Props) {
   // Scale: keep room area compact on left so legend + load table fit on the right
   const S = MODULE_PX_PER_MM["mep-plan"];
   const ox = 80;
@@ -150,6 +156,7 @@ export default function MEPPlanDrawing({ moduleType, layout }: Props) {
   const wt = WALL_THICKNESS * 1000 * S;
 
   const elements = mepElements(moduleType, layout);
+  const ownHall = !!layout && hasOwnHall(layout);
   const innerWalls = layout ? getModuleLayout(layout).furniture.filter((f) => isInnerWall(f.label) && !f.mountY) : [];
 
   // Interior origin
@@ -162,25 +169,9 @@ export default function MEPPlanDrawing({ moduleType, layout }: Props) {
   const outletCount = elements.filter((e) => e.type === "outlet").length;
   const lightCount = elements.filter((e) => e.type === "light").length;
   const switchCount = elements.filter((e) => e.type === "switch").length;
-  const hasPlumbing = elements.some(
-    (e) => e.type === "plumbing-cold" || e.type === "plumbing-hot" || e.type === "drain"
-  );
-  const hasHvac = elements.some(
-    (e) => e.type === "hvac-supply" || e.type === "hvac-return" || e.type === "thermostat"
-  );
   const fixtureCount = elements.filter((e) => e.type.startsWith("fixture-")).length;
 
-  // Load estimates
-  const estimatedAmps = outletCount * 2 + lightCount * 0.5; // very rough
-  const hvacCFM =
-    moduleType === "bathroom" ? 80 : moduleType === "kitchen" ? 120 : 60;
-  const waterLpm = hasPlumbing
-    ? moduleType === "bathroom"
-      ? 25
-      : moduleType === "kitchen"
-        ? 18
-        : 10
-    : 0;
+  const mt = (k: keyof typeof MEP_TEXT) => MEP_TEXT[k][lang];
 
   return (
     <g>
@@ -197,40 +188,37 @@ export default function MEPPlanDrawing({ moduleType, layout }: Props) {
         </pattern>
       </defs>
 
-      {/* ═══ Overlay title ═══ */}
-      <text x={ox + w / 2} y={oy - 60} fontSize="10" fontWeight="bold" textAnchor="middle" fill="#000" letterSpacing="2">
-        MEP PLAN — {moduleType.toUpperCase()}
-      </text>
-
       {/* ═══ Grid references ═══ */}
-      <GridRef x={ox - 24} y={oy + w / 2} label="A" />
+      <GridRef x={ox - 40} y={oy + w / 2} label="A" />
       <GridRef x={ox + w + 24} y={oy + w / 2} label="B" />
-      <GridRef x={ox + w / 2} y={oy - 28} label="1" />
+      <GridRef x={ox + w / 2} y={oy - 40} label="1" />
       <GridRef x={ox + w / 2} y={oy + w + 32} label="2" />
 
       {/* Grid guide lines */}
-      <line x1={ox - 14} y1={oy + w / 2} x2={ox} y2={oy + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
+      <line x1={ox - 30} y1={oy + w / 2} x2={ox} y2={oy + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
       <line x1={ox + w} y1={oy + w / 2} x2={ox + w + 14} y2={oy + w / 2} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
-      <line x1={ox + w / 2} y1={oy - 18} x2={ox + w / 2} y2={oy} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
+      <line x1={ox + w / 2} y1={oy - 30} x2={ox + w / 2} y2={oy} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
       <line x1={ox + w / 2} y1={oy + w} x2={ox + w / 2} y2={oy + w + 22} stroke="#000" strokeWidth="0.3" strokeDasharray="1,2" />
 
       {/* ═══ Floor plan base (walls + floor) ═══ */}
       {/* Floor */}
       <rect x={ix} y={iy} width={iw} height={ih} fill="url(#mep-floor)" />
       {/* North wall */}
-      <rect x={ox} y={oy} width={w} height={wt} fill={COL.wall} />
+      <rect x={ox} y={oy} width={w} height={wt} fill={COL.wallFill} />
       <rect x={ox + 1} y={oy + 1} width={w - 2} height={wt - 2} fill="url(#mep-insulation)" />
       {/* South wall */}
-      <rect x={ox} y={oy + w - wt} width={w} height={wt} fill={COL.wall} />
+      <rect x={ox} y={oy + w - wt} width={w} height={wt} fill={COL.wallFill} />
       <rect x={ox + 1} y={oy + w - wt + 1} width={w - 2} height={wt - 2} fill="url(#mep-insulation)" />
       {/* West wall */}
-      <rect x={ox} y={oy} width={wt} height={w} fill={COL.wall} />
+      <rect x={ox} y={oy} width={wt} height={w} fill={COL.wallFill} />
       <rect x={ox + 1} y={oy + 1} width={wt - 2} height={w - 2} fill="url(#mep-insulation)" />
       {/* East wall */}
-      <rect x={ox + w - wt} y={oy} width={wt} height={w} fill={COL.wall} />
+      <rect x={ox + w - wt} y={oy} width={wt} height={w} fill={COL.wallFill} />
       <rect x={ox + w - wt + 1} y={oy + 1} width={wt - 2} height={w - 2} fill="url(#mep-insulation)" />
 
-      {innerWalls.map((f) => <rect key={f.id} x={ox + f.x * 1000 * S} y={oy + f.z * 1000 * S} width={f.width * 1000 * S} height={f.depth * 1000 * S} fill={COL.wall} />)}
+      <rect x={ox} y={oy} width={w} height={h} fill="none" stroke="#000" strokeWidth="1.2" />
+      <rect x={ix} y={iy} width={iw} height={ih} fill="none" stroke="#000" strokeWidth="0.8" />
+      {innerWalls.map((f) => <rect key={f.id} x={ox + f.x * 1000 * S} y={oy + f.z * 1000 * S} width={f.width * 1000 * S} height={f.depth * 1000 * S} fill={COL.wallFill} />)}
 
       {/* ═══ Dimension line (top) ═══ */}
       <DimensionLine
@@ -288,12 +276,12 @@ export default function MEPPlanDrawing({ moduleType, layout }: Props) {
       {elements
         .filter((e) => e.type === "fixture-bath")
         .map((e, i) => (
-          <FixtureBath key={`bath-${i}`} cx={ix + e.x * iw} cy={iy + e.y * ih} />
+          <FixtureBath label={mt("bath")} key={`bath-${i}`} cx={ix + e.x * iw} cy={iy + e.y * ih} />
         ))}
       {elements
         .filter((e) => e.type === "fixture-shower")
         .map((e, i) => (
-          <FixtureShower key={`shower-${i}`} cx={ix + e.x * iw} cy={iy + e.y * ih} />
+          <FixtureShower label={mt("shower")} key={`shower-${i}`} cx={ix + e.x * iw} cy={iy + e.y * ih} />
         ))}
 
       {/* ═══ HVAC supply/return registers ═══ */}
@@ -396,7 +384,7 @@ export default function MEPPlanDrawing({ moduleType, layout }: Props) {
       {/* ═══════════════════════════════════════════════════ */}
       {/*  LEGEND (right side)                                */}
       {/* ═══════════════════════════════════════════════════ */}
-      <Legend x={540} y={110} w={220} fixtureCount={fixtureCount} />
+      <Legend x={540} y={110} w={220} fixtureCount={fixtureCount} lang={lang} />
 
       {/* ═══════════════════════════════════════════════════ */}
       {/*  LOAD SUMMARY TABLE (below legend, right side)      */}
@@ -404,28 +392,28 @@ export default function MEPPlanDrawing({ moduleType, layout }: Props) {
       {(() => {
         const tx = 540;
         const ty = 430;
-        const colW = [110, 60, 50];
+        const colW = [160, 60];
         const tableW = colW.reduce((a, b) => a + b, 0);
         const rowH = 16;
+        const count = (...types: string[]) => elements.filter((e) => types.includes(e.type)).length;
         const rows: string[][] = [
-          ["Lighting", `${lightCount}`, "fixtures"],
-          ["Power outlets", `${outletCount}`, "× 240 V"],
-          ["Switches", `${switchCount}`, "points"],
-          ["Est. electrical load", `${estimatedAmps.toFixed(1)}`, "A"],
-          ["HVAC airflow", `${hvacCFM}`, "m³/h"],
-          hasPlumbing ? ["Water demand (peak)", `${waterLpm}`, "L/min"] : ["Water demand", "—", "n/a"],
-          ["Fixtures (sanitary)", `${fixtureCount}`, "nos."],
+          [mt("light"), `${lightCount}`],
+          [mt("outlet"), `${outletCount}`],
+          [mt("switch"), `${switchCount}`],
+          [mt("fixture"), `${fixtureCount}`],
+          [mt("supply"), `${count("hvac-supply")}`],
+          [mt("extract"), `${count("hvac-return")}`],
         ];
         return (
           <g>
             <text x={tx} y={ty - 6} fontSize="9" fontWeight="bold" fill="#000" letterSpacing="1">
-              LOAD SUMMARY
+              {mt("summary")}
             </text>
             <rect x={tx} y={ty} width={tableW} height={rowH * (rows.length + 1)} fill="#fff" stroke="#000" strokeWidth="0.6" />
             {/* Header */}
             <rect x={tx} y={ty} width={tableW} height={rowH} fill="#EFEBE3" />
             <line x1={tx} y1={ty + rowH} x2={tx + tableW} y2={ty + rowH} stroke="#000" strokeWidth="0.6" />
-            {["ITEM", "QTY", "UNIT"].map((h, ci) => {
+            {[mt("item"), mt("count")].map((h, ci) => {
               const xOff = colW.slice(0, ci).reduce((a, b) => a + b, 0);
               return (
                 <text key={`lh-${ci}`} x={tx + xOff + 8} y={ty + rowH / 2 + 3} fontSize="6.5" fontWeight="bold" fill="#000">
@@ -477,33 +465,25 @@ export default function MEPPlanDrawing({ moduleType, layout }: Props) {
 
       {/* ═══ Interior area label ═══ */}
       <text
-        x={ox + w / 2} y={oy + w / 2 - 4}
+        x={ox + w / 2} y={iy + ih * 0.66}
         fontSize="8" textAnchor="middle" fill="#999"
         letterSpacing="2" opacity="0.55"
       >
-        {moduleType.toUpperCase()}
+        {roomName.toUpperCase()}
       </text>
       <text
-        x={ox + w / 2} y={oy + w / 2 + 6}
+        x={ox + w / 2} y={iy + ih * 0.66 + 10}
         fontSize="6" textAnchor="middle" fill="#aaa" opacity="0.55"
       >
-        Interior {INT} × {INT} mm
+        {mt("inside")} {INT} × {INT} mm
       </text>
 
       {/* ═══ Notes (below floor plan) ═══ */}
       <g>
-        <text x={ox} y={oy + w + 60} fontSize="7" fontWeight="bold" fill="#000" letterSpacing="1">NOTES:</text>
-        <text x={ox} y={oy + w + 72} fontSize="6.5" fill="#555">
-          1. All electrical work to national code; RCBO-protected circuits.
-        </text>
-        <text x={ox} y={oy + w + 82} fontSize="6.5" fill="#555">
-          2. Water lines PEX-AL-PEX Ø16, insulated in cold zones.
-        </text>
-        {hasHvac && (
-          <text x={ox} y={oy + w + 92} fontSize="6.5" fill="#555">
-            3. HVAC: ducted supply/return, heat-recovery ventilation.
-          </text>
-        )}
+        <text x={ox} y={oy + w + 60} fontSize="7" fontWeight="bold">{SHEET_WORDS.notes[lang]}</text>
+        {[ownHall ? null : mt("notePlaces"), mt("noteSizes"), mt("noteCavity")].filter((s) => s !== null).map((s, i) => (
+          <text key={i} x={ox} y={oy + w + 72 + i * 11} fontSize="6.5" fill="#333">{s.replace(/^\d/, String(i + 1))}</text>
+        ))}
       </g>
     </g>
   );
@@ -584,25 +564,25 @@ function FixtureSink({ cx, cy }: { cx: number; cy: number }) {
   );
 }
 
-function FixtureBath({ cx, cy }: { cx: number; cy: number }) {
+function FixtureBath({ cx, cy, label }: { cx: number; cy: number; label: string }) {
   return (
     <g>
       <rect x={cx - 14} y={cy - 8} width={28} height={16} rx="3" fill="#fff" stroke={COL.cold} strokeWidth="0.7" />
       <rect x={cx - 11} y={cy - 5} width={22} height={10} rx="2" fill="none" stroke={COL.cold} strokeWidth="0.4" />
       <circle cx={cx + 10} cy={cy} r="1" fill={COL.cold} />
-      <text x={cx} y={cy + 14} fontSize="5" textAnchor="middle" fill={COL.cold}>BATH</text>
+      <text x={cx} y={cy + 14} fontSize="5" textAnchor="middle" fill={COL.cold}>{label}</text>
     </g>
   );
 }
 
-function FixtureShower({ cx, cy }: { cx: number; cy: number }) {
+function FixtureShower({ cx, cy, label }: { cx: number; cy: number; label: string }) {
   return (
     <g>
       <rect x={cx - 10} y={cy - 10} width={20} height={20} fill="#fff" stroke={COL.cold} strokeWidth="0.6" />
       <line x1={cx - 10} y1={cy - 10} x2={cx + 10} y2={cy + 10} stroke={COL.cold} strokeWidth="0.3" />
       <line x1={cx + 10} y1={cy - 10} x2={cx - 10} y2={cy + 10} stroke={COL.cold} strokeWidth="0.3" />
       <circle cx={cx} cy={cy} r="1.2" fill={COL.cold} />
-      <text x={cx} y={cy + 16} fontSize="5" textAnchor="middle" fill={COL.cold}>SHR</text>
+      <text x={cx} y={cy + 16} fontSize="5" textAnchor="middle" fill={COL.cold}>{label}</text>
     </g>
   );
 }
@@ -631,33 +611,34 @@ function HvacRegister({ cx, cy, kind }: { cx: number; cy: number; kind: "supply"
 
 /* ── Legend: compact data-driven MEP legend block ── */
 
-function Legend({ x, y, w, fixtureCount }: { x: number; y: number; w: number; fixtureCount: number }) {
+function Legend({ x, y, w, fixtureCount, lang }: { x: number; y: number; w: number; fixtureCount: number; lang: Lang }) {
+  const mt = (k: keyof typeof MEP_TEXT) => MEP_TEXT[k][lang];
   const rowH = 15;
   const sections: { title: string; color: string; rows: { label: string; render: ReactElement }[] }[] = [
     {
-      title: "ELECTRICAL", color: COL.electrical,
+      title: mt("electrical"), color: COL.electrical,
       rows: [
-        { label: "Duplex outlet (240 V)", render: (<g><circle r="4.5" fill="#fff" stroke={COL.electrical} strokeWidth="0.8" /><line x1="0" y1="-3.5" x2="0" y2="3.5" stroke={COL.electrical} strokeWidth="0.8" /></g>) },
-        { label: "Wall switch", render: (<g><circle r="4.5" fill="#fff" stroke={COL.electrical} strokeWidth="0.6" /><text y="3" fontSize="7" fontWeight="bold" textAnchor="middle" fill={COL.electrical}>S</text></g>) },
-        { label: "Ceiling light fixture", render: (<g><circle r="5.5" fill="#FFF8E1" stroke={COL.light} strokeWidth="0.8" /><line x1="-4" y1="-4" x2="4" y2="4" stroke={COL.light} strokeWidth="0.6" /><line x1="4" y1="-4" x2="-4" y2="4" stroke={COL.light} strokeWidth="0.6" /></g>) },
-        { label: "Circuit conduit", render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.electrical} strokeWidth="0.5" strokeDasharray="3,2" />) },
+        { label: mt("outlet"), render: (<g><circle r="4.5" fill="#fff" stroke={COL.electrical} strokeWidth="0.8" /><line x1="0" y1="-3.5" x2="0" y2="3.5" stroke={COL.electrical} strokeWidth="0.8" /></g>) },
+        { label: mt("switch"), render: (<g><circle r="4.5" fill="#fff" stroke={COL.electrical} strokeWidth="0.6" /><text y="3" fontSize="7" fontWeight="bold" textAnchor="middle" fill={COL.electrical}>S</text></g>) },
+        { label: mt("light"), render: (<g><circle r="5.5" fill="#FFF8E1" stroke={COL.light} strokeWidth="0.8" /><line x1="-4" y1="-4" x2="4" y2="4" stroke={COL.light} strokeWidth="0.6" /><line x1="4" y1="-4" x2="-4" y2="4" stroke={COL.light} strokeWidth="0.6" /></g>) },
+        { label: mt("conduit"), render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.electrical} strokeWidth="0.5" strokeDasharray="3,2" />) },
       ],
     },
     {
-      title: "PLUMBING", color: COL.cold,
+      title: mt("plumbing"), color: COL.cold,
       rows: [
-        { label: "Cold water line", render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.cold} strokeWidth="1.3" />) },
-        { label: "Hot water line", render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.hot} strokeWidth="1.3" />) },
-        { label: "Waste / drain line", render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.drain} strokeWidth="1.6" strokeDasharray="6,3" />) },
-        ...(fixtureCount > 0 ? [{ label: "Sanitary fixtures", render: (<rect x="-5" y="-3" width="10" height="6" fill="#fff" stroke={COL.cold} strokeWidth="0.6" />) }] : []),
+        { label: mt("cold"), render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.cold} strokeWidth="1.3" />) },
+        { label: mt("hot"), render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.hot} strokeWidth="1.3" />) },
+        { label: mt("drain"), render: (<line x1="-7" y1="0" x2="7" y2="0" stroke={COL.drain} strokeWidth="1.6" strokeDasharray="6,3" />) },
+        ...(fixtureCount > 0 ? [{ label: mt("fixture"), render: (<rect x="-5" y="-3" width="10" height="6" fill="#fff" stroke={COL.cold} strokeWidth="0.6" />) }] : []),
       ],
     },
     {
-      title: "HVAC", color: COL.hvac,
+      title: mt("air"), color: COL.hvac,
       rows: [
-        { label: "Supply register", render: (<g><rect x="-5" y="-5" width="10" height="10" fill="#fff" stroke={COL.hvac} strokeWidth="0.7" /><polygon points="-3,0 3,-3 3,3" fill={COL.hvac} /></g>) },
-        { label: "Return grille", render: (<g><rect x="-5" y="-5" width="10" height="10" fill="#fff" stroke={COL.hvac} strokeWidth="0.7" /><line x1="-4" y1="-3" x2="4" y2="-3" stroke={COL.hvac} strokeWidth="0.5" /><line x1="-4" y1="0" x2="4" y2="0" stroke={COL.hvac} strokeWidth="0.5" /><line x1="-4" y1="3" x2="4" y2="3" stroke={COL.hvac} strokeWidth="0.5" /></g>) },
-        { label: "Thermostat", render: (<g><rect x="-5" y="-5" width="10" height="10" fill="#fff" stroke={COL.hvac} strokeWidth="0.7" /><text y="3" fontSize="6" fontWeight="bold" textAnchor="middle" fill={COL.hvac}>T</text></g>) },
+        { label: mt("supply"), render: (<g><rect x="-5" y="-5" width="10" height="10" fill="#fff" stroke={COL.hvac} strokeWidth="0.7" /><polygon points="-3,0 3,-3 3,3" fill={COL.hvac} /></g>) },
+        { label: mt("extract"), render: (<g><rect x="-5" y="-5" width="10" height="10" fill="#fff" stroke={COL.hvac} strokeWidth="0.7" /><line x1="-4" y1="-3" x2="4" y2="-3" stroke={COL.hvac} strokeWidth="0.5" /><line x1="-4" y1="0" x2="4" y2="0" stroke={COL.hvac} strokeWidth="0.5" /><line x1="-4" y1="3" x2="4" y2="3" stroke={COL.hvac} strokeWidth="0.5" /></g>) },
+        { label: mt("thermostat"), render: (<g><rect x="-5" y="-5" width="10" height="10" fill="#fff" stroke={COL.hvac} strokeWidth="0.7" /><text y="3" fontSize="6" fontWeight="bold" textAnchor="middle" fill={COL.hvac}>T</text></g>) },
       ],
     },
   ];
@@ -680,7 +661,7 @@ function Legend({ x, y, w, fixtureCount }: { x: number; y: number; w: number; fi
       <rect x={x} y={y} width={w} height={h} fill="#fff" stroke="#000" strokeWidth="0.6" />
       <rect x={x} y={y} width={w} height={18} fill="#EFEBE3" />
       <line x1={x} y1={y + 18} x2={x + w} y2={y + 18} stroke="#000" strokeWidth="0.6" />
-      <text x={x + 10} y={y + 13} fontSize="9" fontWeight="bold" fill="#000" letterSpacing="1">LEGEND</text>
+      <text x={x + 10} y={y + 13} fontSize="9" fontWeight="bold" fill="#000" letterSpacing="1">{mt("legend")}</text>
       {entries.map((e, i) =>
         e.kind === "title" ? (
           <text key={`leg-${i}`} x={x + 10} y={y + e.yy} fontSize="7" fontWeight="bold" fill={e.color} letterSpacing="1">

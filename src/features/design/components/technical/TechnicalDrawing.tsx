@@ -56,6 +56,11 @@ export default function TechnicalDrawing({
   const floorColor = floorMat?.color || "#D4A76A";
   const wallColor = wallMat?.color || "#F0EDE5";
 
+  const typeLabel = moduleType?.label || module.moduleType;
+  const roomName = tx ? tx(typeLabel) : typeLabel;
+  const at = (row: number, col: number) => (allModules ?? []).some((m) => m.row === row && m.col === col);
+  const neighbours = { west: at(module.row, module.col - 1), east: at(module.row, module.col + 1), south: at(module.row + 1, module.col) };
+
   const today = new Date().toISOString().split("T")[0];
   const drawingLabel = SHEET_TITLE[drawingType]?.[lang] || DRAWING_LABELS[drawingType] || "FLOOR PLAN";
   const scaleLabel = scaleText(drawingType, lang);
@@ -121,20 +126,23 @@ export default function TechnicalDrawing({
       {drawingType === "section-aa" && (
         <SectionAADrawing
           floorColor={floorColor}
-          wallColor={wallColor}
-          floorMat={floorMat}
+          floorLabel={floorMat && (tx ? tx(floorMat.label) : floorMat.label)}
           wallConfigs={module.wallConfigs}
           cover={coverOf(module)}
+          height={module.heightVariant}
+          neighbours={neighbours}
+          timber={isTimberLined(module)}
+          lang={lang}
         />
       )}
       {drawingType === "front-elevation" && (
-        <FrontElevationDrawing wallColor={wallColor} wallMat={isTimberLined(module) ? undefined : wallMat} wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} />
+        <FrontElevationDrawing wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} height={module.heightVariant} neighbours={neighbours} lang={lang} />
       )}
       {drawingType === "wall-detail" && (
         <WallDetailDrawing tier={wallTier} lang={lang} timber={isTimberLined(module)} />
       )}
-      {drawingType === "mep-plan" && <MEPPlanDrawing moduleType={module.moduleType} layout={module} />}
-      {drawingType === "foundation-detail" && <FoundationDetailDrawing modules={allModules} />}
+      {drawingType === "mep-plan" && <MEPPlanDrawing moduleType={module.moduleType} layout={module} roomName={roomName} lang={lang} />}
+      {drawingType === "foundation-detail" && <FoundationDetailDrawing modules={allModules ?? [module]} lang={lang} tx={tx} />}
 
       {/* ═══════════ GRAPHICAL SCALE BAR ═══════════ */}
       <ScaleBar pxPerMm={drawingPxPerMm(drawingType, allModules ?? [module])} />
