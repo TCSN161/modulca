@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Klaar om je modulaire woning te ontwerpen?",
-      "description": "Begin met onze gratis designer — plaats modules op je land, kies afwerkingen, krijg directe kostenramingen en verbind met gecertificeerde bouwers.",
+      "description": "Begin met onze gratis designer — plaats modules op je land, kies afwerkingen en krijg een indicatieve kostenraming.",
       "startFree": "Begin met ontwerpen — gratis",
       "askAi": "Vraag de AI-architect"
     }
@@ -2608,9 +2608,19 @@
         "fog": "in de mist",
         "friends": "met vrienden",
         "dogs": "met de honden",
-        "balloons": "met de kinderen"
+        "balloons": "met de kinderen",
+        "family": "met het gezin",
+        "barbecue": "bij de barbecue"
       },
       "items": {
+        "gazebo": {
+          "name": "Tuinprieel: 1 module",
+          "text": "Vloer, palen en dak, fijn in elk seizoen. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan het hoger lijken."
+        },
+        "summer-kitchen": {
+          "name": "Zomerkeuken: 1 module",
+          "text": "Koken en eten in de tuin. Het terras met de tafel en de barbecue zijn niet inbegrepen. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan ze hoger lijken."
+        },
         "garden-office": {
           "name": "Tuinkantoor: 1 module",
           "text": "Eén gesloten module, in elk seizoen. De pergola in de tuin is niet inbegrepen."

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import { gallerySize, lifeImagePath, type LifeGallery } from "../galleries";
 import { likelyPackage } from "../packageLine";

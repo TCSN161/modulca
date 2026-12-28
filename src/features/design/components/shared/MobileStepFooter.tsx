@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { STEP_SLUGS } from "./StepNav";
 import { useProjectId } from "@/shared/hooks/useProjectId";

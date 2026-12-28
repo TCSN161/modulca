@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import { likelyPackage } from "../packageLine";
 import { imagePath, sizeOf, type UseCase } from "../uses";

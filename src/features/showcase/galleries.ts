@@ -28,15 +28,27 @@ const row = (n: number) => Array.from({ length: n }, (_, col) => ({ row: 0, col 
 
 export const LIFE_GALLERIES: LifeGallery[] = [
   {
+    slug: "gazebo", use: "gazebo", cells: row(1),
+    sets: [[
+      { file: "family", scene: "family" },
+      { file: "evening", scene: "evening" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+    ]],
+  },
+  {
+    slug: "summer-kitchen", use: "summer-kitchen", cells: row(1),
+    sets: [[
+      { file: "barbecue", scene: "barbecue" },
+    ]],
+  },
+  {
     slug: "garden-office", use: "garden-office", cells: row(1),
     sets: [[
-      { file: "life-coffee", scene: "friends" },
-      { file: "life-friends", scene: "evening" },
       { file: "life-dogs", scene: "dogs" },
-      { file: "life-balloons", scene: "balloons" },
+      { file: "life-friends", scene: "evening" },
       { file: "life-autumn", scene: "autumn" },
       { file: "life-snowman", scene: "winter" },
-      { file: "life-umbrella", scene: "rain" },
       { file: "people", scene: "friends" },
       { file: "natural", scene: "day" },
       { file: "modern", scene: "day" },
@@ -87,8 +99,6 @@ export const LIFE_GALLERIES: LifeGallery[] = [
         { file: "b-evening", scene: "evening" },
         { file: "b-night", scene: "night" },
         { file: "b-autumn", scene: "autumn" },
-        { file: "b-rain", scene: "rain" },
-        { file: "b-fog", scene: "fog" },
       ],
     ],
   },

@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Ready to design your modular home?",
-      "description": "Start with our free designer — place modules on your land, choose finishes, get instant cost estimates, and connect with certified builders.",
+      "description": "Start with our free designer — place modules on your land, choose finishes, and get an indicative cost estimate.",
       "startFree": "Start Designing — Free",
       "askAi": "Ask AI Architect"
     }
@@ -2117,9 +2117,19 @@
         "fog": "in the fog",
         "friends": "with friends",
         "dogs": "with the dogs",
-        "balloons": "with the children"
+        "balloons": "with the children",
+        "family": "with the family",
+        "barbecue": "at a barbecue"
       },
       "items": {
+        "gazebo": {
+          "name": "Gazebo: 1 module",
+          "text": "Floor, posts and roof, good in any season. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
+        },
+        "summer-kitchen": {
+          "name": "Summer kitchen: 1 module",
+          "text": "Cook and eat in the garden. The deck with the table and the barbecue are not included. The line below is for the low version, 2.5 m at most. It may look taller in the pictures."
+        },
         "garden-office": {
           "name": "Garden office: 1 module",
           "text": "One closed module, in every season. The pergola in the garden is not included."

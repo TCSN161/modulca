@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import { findGallery, galleriesOfSize } from "../galleries";
 import { USE_GROUPS, sizeOf } from "../uses";
@@ -25,7 +25,7 @@ export default function UseGroups() {
     return {
       id: `m${modules}`,
       label: t("usesSection.tab", { count: modules }),
-      count: t("usesSection.examples", { count: uses.length + galleries.length }),
+      count: t("usesSection.examples", { count: uses.length + galleries.filter((g) => !uses.some((u) => u.slug === g.use)).length }),
       panel: (
         <>
           <p className="mb-4 text-sm font-semibold text-brand-charcoal">{fmt.list(sizes, { type: "disjunction" })}</p>

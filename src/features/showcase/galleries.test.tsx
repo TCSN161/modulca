@@ -45,13 +45,17 @@ describe("gallery data", () => {
 
   it("counts the covered terrace as a module", () => {
     expect(LIFE_GALLERIES.map((g) => [g.slug, g.cells.length, gallerySize(g).areaM2])).toEqual([
+      ["gazebo", 1, 9], ["summer-kitchen", 1, 9],
       ["garden-office", 1, 9], ["two-terrace", 3, 25.5], ["three-terrace", 4, 33.75], ["l-house", 5, 41.31],
     ]);
   });
 
-  it("is never 'no formalities', and only the house has no package", () => {
+  it("is 'no formalities' only for the uses the law names, in the low version, and only the house has no package", () => {
+    const named = ["gazebo", "summer-kitchen"];
     for (const g of LIFE_GALLERIES) {
-      if (g.use) expect(likelyRoute(findUse(g.use)!), g.slug).toBe("notification");
+      if (named.includes(g.slug)) {
+        for (const [lang, m] of LANGS) expect((m.showcase.life.items as Record<string, { text: string }>)[g.slug].text, lang).toMatch(/2[.,]5 m/);
+      } else if (g.use) expect(likelyRoute(findUse(g.use)!), g.slug).toBe("notification");
       else expect(g.slug).toBe("l-house");
     }
   });
@@ -65,13 +69,13 @@ describe("gallery card", () => {
     expect(screen.getByText(badge)).toBeTruthy();
     expect(container.querySelector("img")!.alt).toContain(badge);
     expect(container.textContent).not.toContain(ro.showcase.concept.badge);
-    expect(screen.getByText(/1 \/ 16$/)).toBeTruthy();
+    expect(screen.getByText(/1 \/ 14$/)).toBeTruthy();
 
     fireEvent.click(screen.getByLabelText(ro.showcase.life.next));
-    expect(screen.getByText(/2 \/ 16$/)).toBeTruthy();
+    expect(screen.getByText(/2 \/ 14$/)).toBeTruthy();
     fireEvent.keyDown(screen.getByRole("group"), { key: "ArrowLeft" });
     fireEvent.click(screen.getByLabelText(ro.showcase.life.prev));
-    expect(screen.getByText(/16 \/ 16$/)).toBeTruthy();
+    expect(screen.getByText(/14 \/ 14$/)).toBeTruthy();
     expect(screen.getByText(badge)).toBeTruthy();
   });
 
@@ -80,11 +84,11 @@ describe("gallery card", () => {
     const frame = screen.getByRole("group").firstElementChild!;
     fireEvent.touchStart(frame, { touches: [{ clientX: 300, clientY: 100 }] });
     fireEvent.touchEnd(frame, { changedTouches: [{ clientX: 200, clientY: 110 }] });
-    expect(screen.getByText(/2 \/ 16$/)).toBeTruthy();
+    expect(screen.getByText(/2 \/ 14$/)).toBeTruthy();
     const second = screen.getByRole("button", { name: "Unghiul 2" });
     fireEvent.click(second);
     expect(second.getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByText(/11 \/ 16$/)).toBeTruthy();
+    expect(screen.getByText(/11 \/ 14$/)).toBeTruthy();
   });
 
   it("says the pergola is not included and calls the L house a small house", () => {
@@ -94,11 +98,11 @@ describe("gallery card", () => {
     expect(screen.getByTestId("package-life-l-house").textContent).toBe("Casă mică: la cerere, de regulă autorizație");
   });
 
-  it("home page: one gallery in groups 1, 3 and 4, the L house after the tabs", () => {
+  it("home page: galleries in groups 1, 3 and 4, the L house after the tabs", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
     expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
-      ["life-garden-office"], [], ["life-two-terrace"], ["life-three-terrace"],
+      ["life-gazebo", "life-summer-kitchen", "life-garden-office"], [], ["life-two-terrace"], ["life-three-terrace"],
     ]);
     const house = screen.getByTestId("life-l-house");
     expect(house.closest("[role=tabpanel]")).toBeNull();

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { getSupabase, isDemoMode } from "@/shared/lib/supabase";
+import { RECOVERY_CALLBACK_PATH } from "@/shared/lib/authCallback";
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState("");
@@ -30,7 +31,7 @@ export default function ResetPasswordPage() {
     }
 
     const { error: resetError } = await sb.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback`,
+      redirectTo: `${window.location.origin}${RECOVERY_CALLBACK_PATH}`,
     });
 
     if (resetError) {

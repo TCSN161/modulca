@@ -79,7 +79,7 @@ export default function LifeSlider({ sets, setLabels, badge, labels }: Props) {
           </>
         )}
         <span aria-live="polite" className="absolute bottom-2 right-2 z-10 rounded-full bg-black/65 px-2.5 py-1 text-xs font-medium text-white">
-          {slides[at].caption} · {at + 1} / {slides.length}
+          {slides[at].caption}{slides.length > 1 && ` · ${at + 1} / ${slides.length}`}
         </span>
       </div>
       {sets.length > 1 && (

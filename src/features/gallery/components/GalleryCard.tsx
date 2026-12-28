@@ -3,7 +3,7 @@
  * Server Component — pure presentation, no interactivity (handled at parent).
  */
 
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import Image from "next/image";
 import { ratingAverage, type PublicRender } from "../types";
 

@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Gata să-ți designezi casa modulară?",
-      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje, obține estimări instant de cost și conectează-te cu constructori certificați.",
+      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje și obține o estimare orientativă de cost.",
       "startFree": "Începe designul — gratuit",
       "askAi": "Întreabă arhitectul AI"
     }
@@ -2608,9 +2608,19 @@
         "fog": "pe ceață",
         "friends": "cu prietenii",
         "dogs": "cu câinii",
-        "balloons": "cu copiii"
+        "balloons": "cu copiii",
+        "family": "cu familia",
+        "barbecue": "la grătar"
       },
       "items": {
+        "gazebo": {
+          "name": "Foișor: 1 modul",
+          "text": "Podea, stâlpi și acoperiș, bun în orice anotimp. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înalt."
+        },
+        "summer-kitchen": {
+          "name": "Bucătărie de vară: 1 modul",
+          "text": "Gătești și mănânci în grădină. Terasa cu masă și grătarul nu sunt incluse. Rândul de mai jos e pentru varianta joasă, de cel mult 2,5 m. În imagini poate părea mai înaltă."
+        },
         "garden-office": {
           "name": "Birou în grădină: 1 modul",
           "text": "Un modul închis, în toate anotimpurile. Pergola din grădină nu e inclusă."
