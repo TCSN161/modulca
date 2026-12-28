@@ -58,7 +58,7 @@ Dacă ești interesat, îți trimit în câteva zile:
 Mulțumesc,  
 **Costin Muraru**  
 Founder ModulCA · MCA SRL  
-costin.telefon@gmail.com  
+contact@modulca.eu  
 +40 [număr]
 
 ---

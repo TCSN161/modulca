@@ -13,13 +13,17 @@
  *   5. Insert row in public_renders table
  *   6. Trigger FIFO cleanup (service-side RPC)
  *
- * Auth: callers must be logged in OR mark isAdmin=true with service role.
- * Rate limit: single render per minute per user (basic anti-abuse).
+ * Auth: `Authorization: Bearer` (authHeaders()). The owner is the verified session, never a value
+ * from the body. `isAdmin: true` (the /admin engine tester) is accepted only from admin accounts
+ * (shared/server/admin.ts); those renders have no owner.
+ * Rate limit: one render per minute per account (admin test renders are not limited).
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { processRenderImage, generateRenderSlug } from "@/features/gallery/processor";
+import { isAdminRequest } from "@/shared/server/admin";
+import { getServerTier } from "@/shared/server/serverTier";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -32,8 +36,7 @@ const BUCKET = "renders-public";
 interface PublishBody {
   imageDataUrl: string;                // "data:image/png;base64,..."
   engineId: string;
-  userId?: string;
-  isAdmin?: boolean;                    // true if published from /admin tester
+  isAdmin?: boolean;                    // asks for an admin test render; checked against the session
   promptExcerpt?: string;
   roomType?: string;
   styleDirection?: string;
@@ -43,7 +46,6 @@ interface PublishBody {
   estimatedCostEur?: number;
   showPrice?: boolean;
   latencyMs?: number;
-  userTier?: string;
   country?: string;
   seed?: string;
 }
@@ -51,6 +53,12 @@ interface PublishBody {
 export async function POST(req: NextRequest) {
   if (!SUPABASE_URL || !SERVICE_KEY) {
     return NextResponse.json({ error: "Supabase not configured" }, { status: 503 });
+  }
+
+  // The session decides who publishes; checked before the (large) body is read.
+  const caller = await getServerTier(req);
+  if (!caller.userId) {
+    return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   }
 
   let body: PublishBody;
@@ -66,9 +74,11 @@ export async function POST(req: NextRequest) {
   if (!body.engineId) {
     return NextResponse.json({ error: "engineId required" }, { status: 400 });
   }
-  if (!body.userId && !body.isAdmin) {
-    return NextResponse.json({ error: "User ID or admin flag required" }, { status: 401 });
+  const isAdmin = body.isAdmin === true;
+  if (isAdmin && !(await isAdminRequest(req))) {
+    return NextResponse.json({ error: "Admin account required" }, { status: 403 });
   }
+  const ownerId = isAdmin ? null : caller.userId;
 
   // Decode base64
   const match = body.imageDataUrl.match(/^data:image\/\w+;base64,(.+)$/);
@@ -88,12 +98,12 @@ export async function POST(req: NextRequest) {
   });
 
   // Rate limit check — max 1 publish/min per user
-  if (body.userId) {
+  if (ownerId) {
     const since = new Date(Date.now() - 60_000).toISOString();
     const { count } = await sb
       .from("public_renders")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", body.userId)
+      .eq("user_id", ownerId)
       .gte("created_at", since);
     if ((count ?? 0) >= 1) {
       return NextResponse.json(
@@ -118,7 +128,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Image processing failed" }, { status: 500 });
   }
 
-  // Upload to Supabase Storage
+  // Upload to Supabase Storage. Never overwrite: engineId + seed come from the body, so a caller
+  // could rebuild the slug of someone else's render.
   const fullPath = `${slug}/full.webp`;
   const thumbPath = `${slug}/thumb.webp`;
 
@@ -126,12 +137,12 @@ export async function POST(req: NextRequest) {
     sb.storage.from(BUCKET).upload(fullPath, processed.fullBuffer, {
       contentType: "image/webp",
       cacheControl: "31536000",
-      upsert: true,
+      upsert: false,
     }),
     sb.storage.from(BUCKET).upload(thumbPath, processed.thumbBuffer, {
       contentType: "image/webp",
       cacheControl: "31536000",
-      upsert: true,
+      upsert: false,
     }),
   ]);
 
@@ -164,9 +175,9 @@ export async function POST(req: NextRequest) {
       area_sqm: body.areaSqm ?? null,
       estimated_cost_eur: body.estimatedCostEur ?? null,
       show_price: body.showPrice ?? true,
-      user_id: body.userId ?? null,
-      is_admin: body.isAdmin ?? false,
-      user_tier: body.userTier ?? null,
+      user_id: ownerId,
+      is_admin: isAdmin,
+      user_tier: caller.tier,
       country: body.country ?? null,
       status: "active",
     })

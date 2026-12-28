@@ -40,13 +40,19 @@ Trei variante în MVP (jos / mediu / înalt).
 
 ## 3. Acoperiș
 
+**Decis Costin, 27 dec 2026** (după R16): „începem cu plat cu margine și într-o apă, și în 2 ape, standard, și o să adăugăm și în 4 ape și fluturele după.” Detalii, schițe și întrebări: `docs/research/2026-12-27-R16-variante-acoperis.md`.
+
 | Tip | Când |
 |---|---|
-| **Plat / terasă (EPDM)** — modul jos **și** standard | **MVP** ✅ |
-| Într-o apă | după MVP, la alegere (nu încape în 3,30 m: R10 §7 → standard cu pantă = altă înălțime sau tavan înclinat) |
-| În 2 sau 4 ape, legat peste module alăturate | la final (complicat la multe module) |
-| **Atic de jur împrejur** (idee Costin, 9 dec): un cadru / parapet pe tot conturul acoperișului plat, ca panta de 2 % să nu se vadă pe fațade (acum fațadele P2 arată panta) | **de discutat**; atenție la înălțimea totală P2 (≤ 2,50 m) și la scurgerea apei prin atic (guri de scurgere / jgheab ascuns) |
-| „Fluture” (inversat, apa se strânge la mijloc și iese printr-o țeavă prin perete; văzut de Costin în Japonia) | alternativă ulterioară; MAIN caută exemple, altfel îi amintește lui Costin să trimită video-ul |
+| **Plat / terasă (EPDM)**, ca acum | **în aplicație** ✅; **singurul** la modulele ≤ 2,50 m (jos, jos îngropat) |
+| **Plat, cu margine dreaptă** (ramă pe 3 laturi, jgheab în spate) | **primul lot** ✅; mediu și înalt |
+| **Într-o apă** | **primul lot** ✅; mediu și înalt. Propus în R16: 5°, EPDM, un singur rând |
+| **În două ape** | **primul lot** ✅; mediu și înalt. Propus în R16: 15°, EPDM, coama în lungul rândului, un singur rând |
+| **În patru ape** | **după primul lot** ✅ |
+| **Fluture** (inversat, cel japonez) | **după primul lot** ✅; cu răspunsul inginerului și prototip (propunere R16) |
+| **Atic de jur împrejur** (idee Costin, 9 dec) | acoperit vizual de marginea dreaptă; aticul pe 4 laturi rămâne nedecis (cere guri de scurgere și preaplin) |
+
+Unghiurile, straturile și înălțimile din R16 sunt orientative, **de confirmat de inginer**.
 
 ## 4. Pereți: familii și variante (de detaliat cu Costin)
 

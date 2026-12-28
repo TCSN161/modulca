@@ -166,6 +166,7 @@ export const ro: PresentationMessages = {
     areaValue: "9 m² (6,25 m² utili)",
   },
   renders: {
+    aiImage: "Imagine generată cu AI",
     title: "Randări AI",
     ofCount: "Randări AI · {i} din {n}",
     emptyTitle: "Nu ai salvat încă randări AI.",

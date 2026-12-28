@@ -13,7 +13,7 @@ relatedArticles: ["modulca-13-steps", "modulca-module-system", "modulca-pricing"
 # ModulCA Platform Overview
 
 ## What is ModulCA?
-ModulCA is a digital platform for designing modular homes from standardized 3×3m modules. It guides clients from land selection through to final presentation in 13 steps, combining architectural expertise with an intuitive design tool.
+ModulCA is a digital platform for designing modular homes from standardized 3×3m modules. It guides users from land selection through to final presentation in 13 steps, combining architectural expertise with an intuitive design tool. ModulCA has no built buildings and no paying clients yet: designs, renders and AI images are concepts, and drawings are indicative.
 
 ## Who is ModulCA For?
 - **Homeowners** who want to design their own modular home
@@ -30,9 +30,9 @@ ModulCA is a digital platform for designing modular homes from standardized 3×3
 | 2D Layout Designer | Drag-and-drop module placement on grid | All users |
 | 3D Visualization | Interactive 3D walkthrough of your design | All users |
 | AI Renders | Photorealistic exterior renders in chosen style | Premium+ |
-| Technical Drawings | Floor plans, sections, elevations, MEP layouts | Premium+ |
+| Technical Drawings | Indicative floor plans, sections, elevations, MEP layouts (PDF, no CAD export) | Premium+ |
 | Knowledge Base Library | Comprehensive architecture & regulation reference | Premium+ |
-| PDF Presentation | Professional project presentation for permits/quotes | Architect tier |
+| PDF Presentation | Project presentation to discuss with an architect or builder (not a permit project) | Architect tier |
 | Product Marketplace | Browse and select finishes, fixtures, furniture | All users |
 | Project Saving | Save and resume projects with Supabase cloud storage | Registered users |
 

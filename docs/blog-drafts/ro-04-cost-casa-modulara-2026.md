@@ -52,7 +52,7 @@ Pentru o casă de 120 mp ai nevoie de minimum 400-600 mp teren util (cu POT 25-4
 - **Proiectare arhitectură + rezistență + instalații** — 4.000-12.000 euro (redus cu 30-50% pe case modulare cu configurații standard)
 - **Verificator de proiecte** — 500-2.500 euro
 
-Total: **2.000-6.000 euro** pentru o casă modulară cu proiect standard, **8.000-25.000 euro** pentru proiect custom complex. Platforma ModulCA produce majoritatea planșelor tehnice automat — economia tipică pe această componentă este de 40-60%.
+Total: **2.000-6.000 euro** pentru o casă modulară cu proiect standard, **8.000-25.000 euro** pentru proiect custom complex.
 
 ## Componenta 3: Fundația
 
@@ -179,4 +179,4 @@ Platforma ModulCA calculează în timp real costul casei tale modulare, pe plotu
 
 [**Designează online gratuit cu ModulCA →**](/library)
 
-Planul Explorer este gratuit și suficient pentru prima iterație. [Planurile plătite](/pricing) de la €19,99/lună deblochează exporturi tehnice, comparații multiple de structură și calcul energetic complet pentru dosarul de autorizație. Pentru primii 500 utilizatori beta, promoția de lansare include 3 luni gratuite la planul Premium.
+Planul Explorer este gratuit și suficient pentru prima iterație. [Planurile plătite](/pricing) de la €19,99/lună deblochează exporturi tehnice, comparații multiple de structură și calcul energetic complet pentru dosarul de autorizație.
