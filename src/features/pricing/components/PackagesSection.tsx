@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import StatusChip from "@/features/showcase/components/StatusChip";
 import { PACKAGE_GROUPS, PACKAGE_PRICES_EUR, PERMIT_FROM_EUR } from "../packagePrices";

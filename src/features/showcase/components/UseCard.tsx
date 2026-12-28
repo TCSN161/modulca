@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { imagePath, saleStatus, sizeOf, type UseCase } from "../uses";
 import PlanSvg from "./PlanSvg";

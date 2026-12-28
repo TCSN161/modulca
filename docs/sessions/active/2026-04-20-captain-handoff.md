@@ -30,7 +30,7 @@ You have **11 days to the 2026-05-01 beta launch**. This handoff is everything y
 **Legal entities**:
 - **MCA SRL** (ATELIER DE PROIECTARE MCA S.R.L.) — J40/14760/2015 — VAT RO35294600 — Str. Lacul Plopului nr. 10, Sector 5, București 051735 — operates the SaaS.
 - **UII ONG** (urban-innovation.institute) — Costin's NGO — for grant-eligible + academic + CSR work.
-- **Sole shareholder MCA**: Costin Muraru (100%). **Administrator MCA on paper**: Muraru Petria (legal requirement). ALL public contexts → Costin Muraru as founder+CEO.
+- **Sole shareholder MCA**: Costin Muraru (100%). **Administrator MCA on paper**: name in the private company file (legal requirement). ALL public contexts → Costin Muraru as founder+CEO.
 
 **Domains**:
 - `modulca.eu` — canonical, live.
@@ -169,7 +169,7 @@ Per `docs/TOOLS_INTEGRATION.md`:
 
 At `~/.claude/projects/C--Users-Costin-Documents-modulca/memory/`:
 
-- `user_costin.md` — user identity + preferences (Costin Muraru = founder+CEO public; Muraru Petria only in formal acts)
+- `user_costin.md` — user identity + preferences (Costin Muraru = founder+CEO public; the SRL administrator only in formal acts)
 - `project_modulca.md` — platform overview
 - `principle_modular_i18n.md` — design principles (i18n day 1, modular, non-destructive, antifragile)
 - `feedback_autonomy.md` — autonomy preferences
@@ -241,7 +241,7 @@ From `docs/ECOSYSTEM_ARCHITECTURE.md` decision log (respect month N decisions in
 - **Postal code is 051735** (not 051704 — a past chat guessed wrong; user confirmed correct).
 - **Share capital MCA SRL: 200 RON** (legal minimum, noted in `lib/company.ts`).
 - **Domain status**: modulca.eu live. Others need purchase (user blocker).
-- **Muraru Petria = paper Administrator only.** Don't surface that name in public/LinkedIn/pitch/DPA/startup contexts. Use Costin Muraru everywhere external.
+- **The SRL administrator is on paper only.** Don't surface that name in public/LinkedIn/pitch/DPA/startup contexts. Use Costin Muraru everywhere external.
 - **3 concurrent chats hard cap.** Don't let Weekly Ops spawn a 4th Specialist. Queue it.
 - **Ops chat is EXCLUSIVE.** Only one Ops chat at a time, ever. Race conditions on production are real.
 - **The old main chat's worktree** (if any dirty state left) should be committed + pushed before you spawn. Your first act: `git status` on main repo, ensure clean state. Then `git log --oneline -20`.

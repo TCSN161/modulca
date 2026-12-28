@@ -1,6 +1,6 @@
 # Email Setup Guide — @modulca.eu
 
-**Goal:** Get `contact@modulca.eu`, `hello@modulca.eu`, `petria@modulca.eu` etc.
+**Goal:** Get `contact@modulca.eu`, `hello@modulca.eu`, `<administrator alias>@modulca.eu` etc.
 forwarding to your Gmail within 15 minutes, **for free**.
 
 ---
@@ -18,11 +18,11 @@ forwarding to your Gmail within 15 minutes, **for free**.
 5. Cloudflare will auto-add 3 MX records and 1 TXT (SPF) record to DNS — accept them
 6. Go to **Routing Rules** tab
 7. Add these **custom addresses**:
-   - `contact@modulca.eu` → forwards to `costin.telefon@gmail.com`
-   - `hello@modulca.eu` → forwards to `costin.telefon@gmail.com`
-   - `petria@modulca.eu` → forwards to `costin.telefon@gmail.com`
-   - `billing@modulca.eu` → forwards to `costin.telefon@gmail.com`
-   - `support@modulca.eu` → forwards to `costin.telefon@gmail.com`
+   - `contact@modulca.eu` → forwards to `<business inbox>`
+   - `hello@modulca.eu` → forwards to `<business inbox>`
+   - `<administrator alias>@modulca.eu` → forwards to `<business inbox>`
+   - `billing@modulca.eu` → forwards to `<business inbox>`
+   - `support@modulca.eu` → forwards to `<business inbox>`
    - `noreply@modulca.eu` → (do NOT forward, used for sending only)
 8. Optional: enable **catch-all** so every `*@modulca.eu` goes to your Gmail
 9. Verify your Gmail receives a "Verify this email" message from Cloudflare — click the link
@@ -56,7 +56,7 @@ separate inbox for business mail.
 2. Choose **Forever Free** plan (5 users, 5GB each, custom domain)
 3. Sign up with your Gmail, domain = `modulca.eu`
 4. Follow DNS verification (MX records)
-5. Create `contact@modulca.eu`, `petria@modulca.eu`, etc.
+5. Create `contact@modulca.eu`, `<administrator alias>@modulca.eu`, etc.
 6. Login at `mail.zoho.com` with these addresses
 
 ---
@@ -87,8 +87,8 @@ later without losing any mail.
 3. Email templates already use ModulCA branding — no change needed
 4. Contact form on website → sends to `contact@modulca.eu`
 5. Footer: "Contact: contact@modulca.eu"
-6. Privacy Policy: "Data controller contact: petria@modulca.eu" (DPO)
-7. Terms of Service: "Legal inquiries: petria@modulca.eu"
+6. Privacy Policy: "Data controller contact: <administrator alias>@modulca.eu" (DPO)
+7. Terms of Service: "Legal inquiries: <administrator alias>@modulca.eu"
 8. Invoice footer: "billing@modulca.eu"
 
 ## Testing after setup

@@ -24,7 +24,7 @@ Acum 5 ani, o randare fotorealistă interioară necesita licență Lumion sau V-
 
 Arhitectul nu mai trebuie să aloce un proiect part-time unui artist 3D. Poate produce 20 de variante de interior pentru o prezentare client în 15 minute, cu stiluri diferite — modern scandinav, rustic transilvan, industrial-loft, minimal japonez. Clientul alege, arhitectul aprofundează direcția aleasă.
 
-În platforma ModulCA, folosim 15 motoare AI în paralel, fiecare specializat — unele pentru exterior, altele pentru interior, altele pentru ambianțe nocturne sau fotografie peisaj. Selecția automată a motorului potrivit pentru fiecare scenă garantează calitate consistentă.
+Platforma ModulCA folosește mai multe motoare AI de randare.
 
 ### 2. Generare de variante stilistice
 
@@ -42,7 +42,7 @@ AI-ul modern generează, de la configurația 3D, planșele tehnice necesare pent
 
 Rolul arhitectului rămâne: verifică corectitudinea, ajustează ce nu se potrivește cu situația concretă, semnează și asumă responsabilitatea profesională. Dar pornește dintr-un set de planșe 80% gata, nu de la zero.
 
-Economia de timp: o casă unifamiliară standard, planșe DTAC complete — de la 40-60 ore manual la 8-15 ore cu AI + verificare arhitect. Factura către client scade cu 20-30%, marja arhitectului crește cu 40-60%.
+
 
 ## Ce face AI-ul greșit (și de ce ai nevoie de arhitect)
 
@@ -65,13 +65,13 @@ Am proiectat platforma astfel încât să se integreze natural într-un birou de
 5. **Exportă planșe DTAC** — 6 tipuri de planșe, format DWG/PDF profesional. Arhitectul le finalizează, le semnează, le depune.
 6. **Calcul energetic și structural preliminar** — rapoarte care intră direct în dosarul de autorizație ca piese justificative.
 
-Fluxul tipic — de la importarea terenului la exportul planșelor DTAC pentru o casă unifamiliară de 120 mp — durează între 2 și 6 ore. Față de 40-60 ore manual. Câștigul nu este în a elimina arhitectul, ci în a elibera arhitectul pentru partea în care contează cu adevărat: conceptul, dialogul client, dialogul cu primăria.
+Câștigul nu este în a elimina arhitectul, ci în a elibera arhitectul pentru partea în care contează cu adevărat: conceptul, dialogul client, dialogul cu primăria.
 
 ## Standarde Neufert — de ce sunt critice
 
 Mulți proiectanți tineri învață AutoCAD, Revit, SketchUp — dar sar peste Neufert. Platforma ModulCA integrează Neufert ca strat de validare permanent pe backend. Fiecare modul plasat, fiecare deschidere de ușă, fiecare amenajare este comparată cu regulile de referință.
 
-Rezultatul practic: proiectele produse prin ModulCA trec la prima verificare la primăriile din România în 92% din cazuri, conform datelor noastre pe proiectele 2024-2025. Proiectele "artizanale" fără validator automat au rată de acceptare la prima verificare de 60-70%, restul necesitând corectări (date de observație din interviurile pe care le-am făcut cu 40 de verificatori atestați în 2025).
+Validarea automată nu garantează că proiectul trece la primărie. Arhitectul verifică proiectul și îl semnează.
 
 Pentru arhitecții care doresc acces la [biblioteca completă de standarde Neufert integrate](/library) plus exporturi tehnice profesionale, există plan dedicat "Constructor" care include și licență comercială pentru folosirea planșelor în proiecte plătite.
 
@@ -92,6 +92,6 @@ Cine câștigă cel mai mult: arhitecții tineri care intră direct cu flux AI-i
 
 ## Testează acum
 
-Dacă ești arhitect și vrei să evaluezi dacă fluxul ModulCA se potrivește cu biroul tău, [începe un proiect gratuit](/library) — planul Explorer este gratuit, fără carte de credit. Pentru acces la exporturi profesionale (DWG, calcul termic detaliat, licență comercială), vezi [planurile dedicate profesioniștilor](/pricing), cu promoție 3 luni gratuite pentru primii 500 de utilizatori beta.
+Dacă ești arhitect și vrei să evaluezi dacă fluxul ModulCA se potrivește cu biroul tău, [începe un proiect gratuit](/library) — planul Explorer este gratuit, fără carte de credit. Pentru acces la exporturi profesionale (DWG, calcul termic detaliat, licență comercială), vezi [planurile dedicate profesioniștilor](/pricing).
 
 Proiectul unei case 3D în 2026 nu mai trebuie să ia 3 săptămâni. În 3 ore ai un 80% bun, pe care îl rafinezi în următoarele 5 ore până la DTAC gata de depunere. Restul timpului — pentru ceea ce face arhitectul cel mai bine: gândit, compus, dialogat.

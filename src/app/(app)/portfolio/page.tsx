@@ -3,7 +3,7 @@
  * concept uses (renders + plans from our modules) and says so. The earlier
  * showcase data (features/portfolio) presented invented projects as built.
  */
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
