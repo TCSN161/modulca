@@ -9,12 +9,23 @@
 
 // ── helpers ──────────────────────────────────────────────────────────
 
-function serializeSvg(svgEl: SVGSVGElement): string {
+/** The same drawing without colour, for a black and white print: every hex colour becomes the grey of its brightness, lines stay vector. */
+export function greySvg(svg: string): string {
+  return svg.replace(/((?:fill|stroke|stop-color)(?:="|:\s*))#([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (_, before: string, hex: string) => {
+    const full = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex;
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
+    const grey = Math.round(0.299 * r + 0.587 * g + 0.114 * b).toString(16).padStart(2, "0");
+    return `${before}#${grey.repeat(3)}`;
+  });
+}
+
+function serializeSvg(svgEl: SVGSVGElement, grey = false): string {
   const clone = svgEl.cloneNode(true) as SVGSVGElement;
   // Ensure xmlns is set for standalone serialisation
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   clone.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
-  return new XMLSerializer().serializeToString(clone);
+  const svg = new XMLSerializer().serializeToString(clone);
+  return grey ? greySvg(svg) : svg;
 }
 
 function svgToDataUrl(svgString: string): string {
@@ -212,9 +223,10 @@ export function findDrawingSvg(
  */
 export async function downloadPdf(
   svgElement: SVGSVGElement,
-  filename = "technical-drawing.pdf"
+  filename = "technical-drawing.pdf",
+  grey = false
 ) {
-  const svgString = serializeSvg(svgElement);
+  const svgString = serializeSvg(svgElement, grey);
   // A3 landscape-ish proportions matching our 800x900 viewBox
   const pxW = 800;
   const pxH = 900;
@@ -245,9 +257,10 @@ export async function downloadPdf(
  */
 export function downloadSvg(
   svgElement: SVGSVGElement,
-  filename = "technical-drawing.svg"
+  filename = "technical-drawing.svg",
+  grey = false
 ) {
-  const svgString = serializeSvg(svgElement);
+  const svgString = serializeSvg(svgElement, grey);
   const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
   downloadBlob(blob, filename);
 }
@@ -255,8 +268,8 @@ export function downloadSvg(
 /**
  * Open the browser print dialog scoped to the drawing.
  */
-export function printDrawing(svgElement: SVGSVGElement) {
-  const svgString = serializeSvg(svgElement);
+export function printDrawing(svgElement: SVGSVGElement, grey = false) {
+  const svgString = serializeSvg(svgElement, grey);
   const printWindow = window.open("", "_blank");
   if (!printWindow) return;
   printWindow.document.write(`

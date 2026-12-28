@@ -36,6 +36,7 @@ import { getPreset, fallbackPreset } from "./layouts";
 import { withInteriorWall, joinModules as joinRooms, separateModules as separateRooms } from "./rooms";
 import { upgradeAutomaticWalls } from "./defaultLayout";
 import { footprint, pricedSides } from "./sharedWalls";
+import { tierBuildUp } from "./specs/tierBuildUps";
 import { basePriceOf, pricedWithoutWalls } from "./terraceRoof";
 
 /**
@@ -117,9 +118,12 @@ export interface WallThicknessConfigs {
   west: WallThickness;
 }
 
-/** Wall layer compositions by thickness class.
- *  Each buildup sums exactly to its stated thickness.
- *  15cm = 150mm, 25cm = 250mm, 30cm = 300mm. */
+/** Layers of an R10 wall, outside → inside, membranes left out. */
+const timberLayers = (tier: "T3" | "T4") =>
+  [...tierBuildUp(tier).wall].reverse().filter((l) => l.mm).map((l) => ({ material: l.name.en, mm: l.mm! }));
+
+/** Wall layer compositions by thickness class: timber walls (R10), 25 and 30 cm as in specs/tierBuildUps.ts.
+ *  U values are estimates. */
 export const WALL_THICKNESS_SPECS: Record<WallThickness, {
   label: string;
   labelRo: string;
@@ -132,7 +136,7 @@ export const WALL_THICKNESS_SPECS: Record<WallThickness, {
     labelRo: "Interior (15cm)",
     layers: [
       { material: "Plasterboard", mm: 12.5 },
-      { material: "Steel C-Studs + Mineral Wool", mm: 125 },
+      { material: "Timber Frame + Mineral Wool", mm: 125 },
       { material: "Plasterboard", mm: 12.5 },
     ], // total 150mm
     uValue: 0.55,
@@ -141,32 +145,15 @@ export const WALL_THICKNESS_SPECS: Record<WallThickness, {
   25: {
     label: "Standard Exterior (25cm)",
     labelRo: "Exterior Standard (25cm)",
-    layers: [
-      { material: "Exterior Cladding", mm: 20 },
-      { material: "Ventilated Air Gap", mm: 25 },
-      { material: "Wind Barrier (MgO Board)", mm: 10 },
-      { material: "Mineral Wool Insulation", mm: 100 },
-      { material: "Steel Frame (C-Studs)", mm: 75 },
-      { material: "Vapour Barrier (PE Film)", mm: 5 },
-      { material: "Interior Plasterboard", mm: 15 },
-    ], // total 250mm
-    uValue: 0.22,
+    layers: timberLayers("T3"),
+    uValue: tierBuildUp("T3").u.wall,
     costPerWall: 0,
   },
   30: {
     label: "Enhanced Insulation (30cm)",
     labelRo: "Izolație Îmbunătățită (30cm)",
-    layers: [
-      { material: "Exterior Cladding", mm: 20 },
-      { material: "Ventilated Air Gap", mm: 25 },
-      { material: "Exterior Sheathing (MgO Board)", mm: 15 },
-      { material: "Mineral Wool Insulation", mm: 120 },
-      { material: "Steel Frame (SIP)", mm: 80 },
-      { material: "Vapour Barrier", mm: 5 },
-      { material: "Service Cavity (Battens)", mm: 20 },
-      { material: "Interior Plasterboard", mm: 15 },
-    ], // total 300mm
-    uValue: 0.15,
+    layers: timberLayers("T4"),
+    uValue: tierBuildUp("T4").u.wall,
     costPerWall: 450,
   },
 };

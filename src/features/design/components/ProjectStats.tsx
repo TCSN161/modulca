@@ -6,7 +6,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useModuleText } from "@/i18n/useModuleText";
 import { useProjectId } from "@/shared/hooks/useProjectId";
-import { DEFAULT_TIER, tierBuildUp } from "../specs/tierBuildUps";
+import { wallCm, wallTierOf } from "../specs/finishWall";
+import { tierBuildUp } from "../specs/tierBuildUps";
 import { useMoney } from "@/i18n/useMoney";
 import { priceGroups } from "../terraceRoof";
 
@@ -20,6 +21,10 @@ export default function ProjectStats() {
   const { typeName, roomLabel } = useModuleText();
 
   const finish = FINISH_LEVELS.find((f) => f.id === finishLevel) ?? FINISH_LEVELS[1];
+  const wall = (level: string) => {
+    const tier = wallTierOf(level);
+    return { cm: num(wallCm(tier)), u: num(tierBuildUp(tier).u.wall) };
+  };
   const groups = priceGroups(modules);
   const priceLines = [
     ["modulesTimes", groups.rooms, finish.pricePerModule],
@@ -55,7 +60,7 @@ export default function ProjectStats() {
                 {t("thermal")}
               </div>
               <div className="text-sm font-bold text-brand-teal-800">
-                {t("uValue", { u: tierBuildUp(DEFAULT_TIER).u.wall })}
+                {t("uValue", wall(finishLevel))}
               </div>
             </div>
             {/* 5.23: U is only an estimate (R10 §8), never a pass / guaranteed value. */}
@@ -131,6 +136,9 @@ export default function ProjectStats() {
                 </div>
                 <div className="text-xs text-gray-500">
                   {t("perModule", { price: eur(fl.pricePerModule) })}
+                </div>
+                <div className="text-xs text-gray-500" data-testid={`wall-${fl.id}`}>
+                  {t(`wallOf_${fl.id}`, wall(fl.id))}
                 </div>
               </div>
               {finishLevel === fl.id && (

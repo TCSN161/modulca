@@ -35,6 +35,13 @@ import type { ModuleConfig, WallConfigs } from "./store";
 /** Room types furnished here; the others keep bestLayout (defaultLayout.ts). */
 const FURNISHED = ["kitchen", "living", "bedroom"];
 export const isFurnishedHere = (type: string) => FURNISHED.includes(type);
+/**
+ * Furnished together, so they are not copies of each other, and at least one has a
+ * desk: the office of a house is for work too, not a second dining room.
+ */
+const OFFICES = ["office", "garden-office"];
+const isOffice = (m: ModuleConfig) => OFFICES.includes(m.moduleType);
+const byDesign = (m: ModuleConfig, offices: boolean) => isFurnishedHere(m.moduleType) || (offices && isOffice(m));
 
 /** Points only rank the options [MCA]; the measures behind them are in the rules. */
 const WEIGHT: Record<Severity, number> = { block: 100, warn: 10, recommend: 1 };
@@ -51,6 +58,8 @@ const COST = {
   noLargeTable: 15,
   /** A second table in the same room. */
   extraTable: 5,
+  /** Open kitchen and living: the table stands further from the kitchen than it could; the sofa is on the way to it. */
+  diningFar: 14,
   /** A bedroom for one only (R14 §10: two adults ≥ 140). */
   noDoubleBed: 25,
   /** Window moved to another wall; a south window of the living room moved away (R14 §8 PLC-21). */
@@ -59,6 +68,11 @@ const COST = {
   /** Furniture closes the open side toward the rest of the room (< 60), or leaves less than the 90 of a main way. */
   openSideClosed: 100,
   openSideTight: 8,
+  /** The same furniture again in another office of the house; no desk in any of its offices. */
+  sameOffice: 9,
+  noDesk: 60,
+  /** An office of 2+ modules without a table to meet at. */
+  noMeeting: 8,
   presetOrder: 0.1,
   mirrored: 0.02,
 } as const;
@@ -127,7 +141,9 @@ function windowPlaces(m: ModuleConfig, outside: (side: (typeof SIDES)[number]) =
 
 /** Every way to furnish one module, best quick score first. `pair`: the room has another module of this type. */
 function moduleOptions(m: ModuleConfig, pair: boolean, outside: (side: (typeof SIDES)[number]) => boolean): Option[] {
-  const presets = getPresetsForType(m.moduleType).filter((p) => pair || !p.companion);
+  const presets = getPresetsForType(m.moduleType).filter((p) => (pair || !p.companion)
+    // a house with several offices: each of them is for work (no yoga room between two desks)
+    && (!isOffice(m) || p.furniture.some((f) => /desk|worktop|\btable\b/i.test(f.label))));
   const out: Option[] = [];
   for (const { walls, cost } of windowPlaces(m, outside)) {
     const base: ModuleConfig = walls === m.wallConfigs ? m
@@ -136,10 +152,10 @@ function moduleOptions(m: ModuleConfig, pair: boolean, outside: (side: (typeof S
       for (const layoutMirrored of [false, true]) for (const layoutRotation of LAYOUT_ROTATIONS) {
         const { layoutMirrored: _m, layoutRotation: _r, ...rest } = base;
         void _m; void _r;
-        const module: ModuleConfig = { ...rest, layoutPreset: p.id, ...(layoutRotation ? { layoutRotation } : {}), ...(layoutMirrored ? { layoutMirrored } : {}) };
-        const input = moduleCheckInput(module);
-        const quick = quickCost(module, input) + cost + order * COST.presetOrder + (layoutMirrored ? COST.mirrored : 0);
-        out.push({ module, items: input.items, quick });
+        const option: ModuleConfig = { ...rest, layoutPreset: p.id, ...(layoutRotation ? { layoutRotation } : {}), ...(layoutMirrored ? { layoutMirrored } : {}) };
+        const input = moduleCheckInput(option);
+        const quick = quickCost(option, input) + cost + order * COST.presetOrder + (layoutMirrored ? COST.mirrored : 0);
+        out.push({ module: option, items: input.items, quick });
       }
     });
   }
@@ -158,8 +174,24 @@ function shortlist(options: Option[], perPreset: number): Option[] {
 
 const isDouble = (i: RuleItem) => i.tags.includes("bed") && minSide(i) >= 139.9 && maxSide(i) >= 199.9;
 
+/** Offices of the house furnished alike: `taken` = layouts of the offices that are already done. */
+function sameOfficeCost(picks: { module: ModuleConfig }[], taken: string[]): number {
+  const used = [...taken, ...picks.filter((p) => isOffice(p.module)).map((p) => p.module.layoutPreset)];
+  return (used.length - new Set(used).size) * COST.sameOffice;
+}
+
+/** Dining between the kitchen and the sitting area (Costin, 26 Dec 2026): plates travel a short way, the sofa stands in the quiet end. */
+function diningFar(picks: { module: ModuleConfig; items: RuleItem[] }[]): boolean {
+  const kitchens = picks.filter((p) => p.module.moduleType === "kitchen");
+  const far = (p: { module: ModuleConfig }) => Math.min(...kitchens.map((k) => Math.abs(k.module.row - p.module.row) + Math.abs(k.module.col - p.module.col)));
+  // the table for the family; a breakfast table in the kitchen does not count
+  const tables = picks.filter((p) => diningTables(p.items).some((t) => maxSide(t) >= 119.9));
+  const nearest = Math.min(...picks.filter((p) => p.module.moduleType === "living").map(far));
+  return tables.length > 0 && Math.min(...tables.map(far)) > nearest;
+}
+
 /** What the room has to have, once: counted over all its modules. */
-function setCost(picks: { module: ModuleConfig; items: RuleItem[] }[], needsTable: boolean): number {
+function setCost(picks: { module: ModuleConfig; items: RuleItem[] }[], needsTable: boolean, taken: string[]): number {
   const type = (t: string) => picks.filter((p) => p.module.moduleType === t).length;
   // modules far apart, so a chair only belongs to the table of its own module
   const items = picks.flatMap((p, i) => p.items.map((it) => ({ ...it, id: `${i}:${it.id}`, x0: it.x0 + i * 1000, x1: it.x1 + i * 1000 })));
@@ -171,11 +203,16 @@ function setCost(picks: { module: ModuleConfig; items: RuleItem[] }[], needsTabl
     if (!items.some(isDouble)) cost += COST.noDoubleBed;
   }
   if (type("kitchen") > 0) cost += (has("hob") ? 0 : COST.noKitchen) + (has("sink") ? 0 : COST.noKitchen);
+  if (taken.length === 0 && picks.every((p) => isOffice(p.module)) && !has("desk")) cost += COST.noDesk;
+  cost += sameOfficeCost(picks, taken);
+  if (picks.length > 1 && picks.every((p) => isOffice(p.module)) && !diningTables(items).length) cost += COST.noMeeting;
+  if (picks.every((p) => isOffice(p.module))) return cost; // a meeting table is not a place to eat
   const tables = diningTables(items);
   if (needsTable && tables.length === 0) cost += COST.noTable;
   cost += Math.max(0, tables.length - 1) * COST.extraTable;
   if (type("living") > 0 && !has("sofa")) cost += COST.noSofa;
   if (type("living") > 1 && !tables.some((t) => maxSide(t) >= 119.9)) cost += COST.noLargeTable;
+  if (type("living") > 1 && type("kitchen") > 0 && diningFar(picks)) cost += COST.diningFar;
   return cost;
 }
 
@@ -185,14 +222,14 @@ const REAL_CHECKS = 12;
 
 interface Plan { picks: Option[]; quick: number; set: number }
 
-function combine(options: Option[][], needsTable: boolean): Plan[] {
+function combine(options: Option[][], needsTable: boolean, taken: string[]): Plan[] {
   let plans: Plan[] = [{ picks: [], quick: 0, set: 0 }];
   options.forEach((list, i) => {
     const last = i === options.length - 1;
     plans = plans.flatMap((p) => list.map((o) => {
       const picks = [...p.picks, o];
       // on the way only what is there twice counts; what is missing can still come
-      const set = last ? setCost(picks, needsTable) : oneSet(picks.flatMap((x, j) => x.items.map((it) => ({ ...it, id: `${j}:${it.id}`, x0: it.x0 + j * 1000, x1: it.x1 + j * 1000 }))))
+      const set = last ? setCost(picks, needsTable, taken) : sameOfficeCost(picks, taken) + oneSet(picks.flatMap((x, j) => x.items.map((it) => ({ ...it, id: `${j}:${it.id}`, x0: it.x0 + j * 1000, x1: it.x1 + j * 1000 }))))
         .reduce((sum, f) => sum + WEIGHT[f.grade], 0);
       return { picks, quick: p.quick + o.quick, set };
     })).sort((a, b) => a.quick + a.set - b.quick - b.set).slice(0, last ? REAL_CHECKS : BEAM);
@@ -219,17 +256,19 @@ export function missingDiningPlace(modules: ModuleConfig[]): boolean {
   return modules.some((m) => m.moduleType === "kitchen" || m.moduleType === "living") && !hasDiningTable(modules);
 }
 
-function furnishRoom(modules: ModuleConfig[], members: ModuleConfig[], free: (m: ModuleConfig) => boolean): ModuleConfig[] {
+function furnishRoom(
+  modules: ModuleConfig[], members: ModuleConfig[], free: (m: ModuleConfig) => boolean, offices: boolean, taken: string[],
+): ModuleConfig[] {
   const room = new Set(members.map((m) => cellKey(m.row, m.col)));
   const byKey = new Map(modules.map((m) => [cellKey(m.row, m.col), m]));
   const outside = (m: ModuleConfig) => (s: (typeof SIDES)[number]) => !byKey.has(neighbourKey(m.row, m.col, s));
   const many = members.length > 1;
   const options = members.map((m) => {
-    if (!free(m) || !isFurnishedHere(m.moduleType)) return [{ module: m, items: moduleCheckInput(m).items, quick: 0 }];
+    if (!free(m) || !byDesign(m, offices)) return [{ module: m, items: moduleCheckInput(m).items, quick: 0 }];
     const pair = members.filter((o) => o.moduleType === m.moduleType).length > 1;
     return shortlist(moduleOptions(m, pair, outside(m)), many ? 3 : 6);
   });
-  const needsTable = members.some((m) => m.moduleType !== "bedroom") && !hasDiningTable(modules.filter((m) => !room.has(cellKey(m.row, m.col))));
+  const needsTable = members.some((m) => m.moduleType !== "bedroom" && !isOffice(m)) && !hasDiningTable(modules.filter((m) => !room.has(cellKey(m.row, m.col))));
   // only this room and what touches it: the other doors of the house do not change
   const around = new Set([...room, ...members.flatMap((m) => SIDES.map((s) => neighbourKey(m.row, m.col, s)))]);
   const near = modules.filter((m) => around.has(cellKey(m.row, m.col)));
@@ -238,7 +277,7 @@ function furnishRoom(modules: ModuleConfig[], members: ModuleConfig[], free: (m:
     return list.map((m) => now.get(cellKey(m.row, m.col)) ?? m);
   };
   let best: { picks: Option[]; cost: number } | null = null;
-  for (const plan of combine(options, needsTable)) {
+  for (const plan of combine(options, needsTable, taken)) {
     // the real check finds everything the quick one did, so a worse quick score cannot win
     if (best && plan.quick + plan.set >= best.cost) break;
     const order = plan.picks.reduce((sum, p) => sum + (p.quick % 10), 0);
@@ -248,10 +287,20 @@ function furnishRoom(modules: ModuleConfig[], members: ModuleConfig[], free: (m:
   return best ? place(modules, best.picks) : modules;
 }
 
-/** Furnish every kitchen, living room and bedroom whose modules are `free`; the rest of the house stays as it is. */
+/**
+ * Furnish every kitchen, living room and bedroom whose modules are `free`, and the
+ * offices; the rest of the house stays as it is.
+ */
 export function furnishRooms(modules: ModuleConfig[], free: (m: ModuleConfig) => boolean): ModuleConfig[] {
-  const rooms = roomGroups(modules).filter((r) => r.some((m) => free(m) && isFurnishedHere(m.moduleType)));
+  const offices = modules.some(isOffice);
+  const rooms = roomGroups(modules).filter((r) => r.some((m) => free(m) && byDesign(m, offices)));
+  const done = new Set(modules.filter((m) => !free(m)).map((m) => cellKey(m.row, m.col)));
   // the room with the kitchen first: the place to eat belongs there
   const rank = (r: ModuleConfig[]) => (r.some((m) => m.moduleType === "kitchen") ? 0 : 1);
-  return rooms.sort((a, b) => rank(a) - rank(b)).reduce((house, r) => furnishRoom(house, house.filter((m) => r.some((o) => o.row === m.row && o.col === m.col)), free), modules);
+  return rooms.sort((a, b) => rank(a) - rank(b)).reduce((house, r) => {
+    const members = house.filter((m) => r.some((o) => o.row === m.row && o.col === m.col));
+    const taken = house.filter((m) => isOffice(m) && done.has(cellKey(m.row, m.col)) && !members.includes(m)).map((m) => m.layoutPreset);
+    members.forEach((m) => done.add(cellKey(m.row, m.col)));
+    return furnishRoom(house, members, free, offices, taken);
+  }, modules);
 }

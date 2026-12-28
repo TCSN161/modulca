@@ -17,7 +17,9 @@ import type { ModuleConfig, WallSide } from "@/features/design/store";
 import { heightSpec } from "@/features/design/annex/moduleHeight";
 import { MVP_ROOF_PIR_MM } from "@/features/design/specs/tierBuildUps";
 import { buildUp, downpipeCount, entranceSteps, openings, supports } from "./drawings/geometry";
-import { MODULE_EXT_M } from "./projectData";
+import { MODULE_EXT_M, timberLinedRo } from "./projectData";
+import { closedSide, planSides } from "./drawings/sharedPlan";
+import { isTimberLined } from "@/features/design/specs/lining";
 import type { ProjectData } from "./types";
 import { deriveWalls, footprint, rowLength, ROOM_INTERIOR_M, WALL_M } from "@/features/design/sharedWalls";
 import { cellKey, isOutdoor } from "@/features/design/houseWalls";
@@ -129,6 +131,18 @@ function envelope(modules: ModuleConfig[], project: Pick<ProjectData, "heightVar
   };
 }
 
+/** Share of the inside wall faces that is timber-lined, by closed room sides (openings spread evenly: an estimate). */
+function timberShare(modules: ModuleConfig[]): number {
+  const sides = planSides(modules);
+  let all = 0, timber = 0;
+  for (const m of modules.filter((x) => !isOutdoor(x.moduleType))) {
+    const n = SIDES.filter((s) => closedSide(sides.get(cellKey(m.row, m.col))!, s)).length;
+    all += n;
+    if (isTimberLined(m)) timber += n;
+  }
+  return all ? timber / all : 0;
+}
+
 /** 5.30: `o.feederM` = feeder length from the site plan (electrical.ts feederLength); default 20 m. */
 export function materialList(modules: ModuleConfig[], project: ProjectData, o: { feederM?: number } = {}): MaterialLine[] {
   const n = Math.max(1, modules.length);
@@ -209,7 +223,13 @@ export function materialList(modules: ModuleConfig[], project: ProjectData, o: {
 
   // ── Finisaje ──
   out.push(fromPrice("finisaje", "floor-vinyl-lvt", r1(usable), "EN 14041", "Pardoseală vinilică LVT", "pe OSB"));
-  out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + sharedFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
+  const timber = r1((innerFace + sharedFace) * timberShare(modules));
+  if (timber > 0) {
+    out.push({ group: "finisaje", nameRo: "Lambriu interior din lemn 12,5 mm", spec: `pereți: ${timberLinedRo(modules).join(", ")}; nu în zona de duș, nici lângă plită sau sobă`, unit: "m²", quantity: timber, dopStandard: "EN 14915" });
+    out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm", spec: "tavan și ceilalți pereți", unit: "m²", quantity: r1(innerFace + sharedFace + usable - timber), dopStandard: "EN 15283-2" });
+  } else {
+    out.push({ group: "finisaje", nameRo: "Placă gips-fibră 12,5 mm (sau lambriu)", spec: "pereți și tavan", unit: "m²", quantity: r1(innerFace + sharedFace + usable), dopStandard: "EN 15283-2 (lambriu: EN 14915)" });
+  }
 
   // ── Instalație electrică (5.30: same data as the IE-01 scheme, electrical.ts) ──
   if (project.electrical) {
