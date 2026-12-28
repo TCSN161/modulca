@@ -1,6 +1,6 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
-import { NextIntlClientProvider } from "next-intl";
+import { createTranslator, NextIntlClientProvider } from "next-intl";
 import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
@@ -12,6 +12,12 @@ import CoverSlide from "@/features/presentation/components/slides/CoverSlide";
 const LABEL = { ro: "Imagine generată cu AI", en: "AI-generated image", nl: "AI-gegenereerde afbeelding" } as const;
 const MESSAGES = { ro, en, nl };
 const LOCALES = ["ro", "en", "nl"] as const;
+/** The gallery card is a server component: it reads its texts through next-intl/server. */
+let locale: (typeof LOCALES)[number] = "ro";
+vi.mock("next-intl/server", () => ({
+  getTranslations: async (namespace: string) =>
+    createTranslator({ locale, messages: MESSAGES[locale], namespace: namespace as never }),
+}));
 const picture = { id: "r1", imageUrl: "data:image/png;base64,AA==", label: "Kitchen" };
 const template = { id: "minimal", label: "Minimal", bg: "#ffffff", text: "#111111", accent: "#1d6b6b" };
 
@@ -19,9 +25,10 @@ const label = () => screen.queryByTestId("ai-image-label")?.textContent;
 afterEach(cleanup);
 
 describe("AI pictures carry a visible label", () => {
-  it.each(LOCALES)("%s: gallery card", (l) => {
+  it.each(LOCALES)("%s: gallery card", async (l) => {
+    locale = l;
     const card = { slug: "a", thumbUrl: "/a.webp", engineId: "flux", ratingCount: 0, ratingSum: 0 } as never;
-    render(<NextIntlClientProvider locale={l} messages={MESSAGES[l]}><GalleryCard render={card} showPrice={false} /></NextIntlClientProvider>);
+    render(<NextIntlClientProvider locale={l} messages={MESSAGES[l]}>{await GalleryCard({ render: card, showPrice: false })}</NextIntlClientProvider>);
     expect(label()).toBe(LABEL[l]);
   });
 

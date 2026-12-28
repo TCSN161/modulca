@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import en from "@/i18n/messages/en.json";
 
 type Listener = (event: string, session: unknown) => void;
 const auth = vi.hoisted(() => ({
@@ -66,7 +68,7 @@ describe("/auth/callback", () => {
 });
 
 it("the reset e-mail asks Supabase to come back marked as recovery", async () => {
-  render(<ResetPage />);
+  render(<NextIntlClientProvider locale="en" messages={en}><ResetPage /></NextIntlClientProvider>);
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "me@example.com" } });
   fireEvent.click(screen.getByRole("button", { name: /send reset link/i }));
   await waitFor(() => expect(auth.resetPasswordForEmail).toHaveBeenCalled());
