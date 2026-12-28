@@ -7,6 +7,10 @@ export type Lang = keyof LocalText;
 export const SHEET_TITLE: Record<string, LocalText> = {
   "combined-plan": { ro: "PLANUL CASEI", en: "COMBINED FLOOR PLAN", nl: "PLATTEGROND HUIS" },
   "floor-plan": { ro: "PLANUL MODULULUI", en: "FLOOR PLAN", nl: "PLATTEGROND MODULE" },
+  "section-aa": { ro: "SECȚIUNEA A-A", en: "SECTION A-A", nl: "DOORSNEDE A-A" },
+  "front-elevation": { ro: "FAȚADA PRINCIPALĂ", en: "FRONT ELEVATION", nl: "VOORGEVEL" },
+  "mep-plan": { ro: "PLANUL DE INSTALAȚII", en: "MEP PLAN", nl: "INSTALLATIEPLAN" },
+  "foundation-detail": { ro: "DETALIU DE FUNDAȚIE", en: "FOUNDATION DETAIL", nl: "FUNDERINGSDETAIL" },
   "wall-detail": { ro: "DETALIU DE PERETE: STRATURI ȘI STRUCTURĂ", en: "WALL DETAIL: LAYERS AND TIMBER FRAME", nl: "WANDDETAIL: LAGEN EN HOUTSKELET" },
 };
 

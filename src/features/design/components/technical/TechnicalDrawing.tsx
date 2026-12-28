@@ -6,7 +6,8 @@ import { getModuleLayout } from "../../layoutRotation";
 import type { ModuleConfig } from "../../store";
 import { isTimberLined } from "../../specs/lining";
 import type { TierId } from "../../specs/tierBuildUps";
-import { DRAWING_LABELS, DRAWING_SCALES } from "./drawingConstants";
+import { DRAWING_LABELS } from "./drawingConstants";
+import { drawingPxPerMm, scaleBarStepMm, scaleText, SHEET_TEXT } from "./sheetScale";
 import CombinedFloorPlanDrawing from "./drawings/CombinedFloorPlanDrawing";
 import FloorPlanDrawing from "./drawings/FloorPlanDrawing";
 import { coverOf } from "../../terraceRoof";
@@ -14,7 +15,7 @@ import { moduleWithHouseDoors, withHouseDoors } from "../../houseDoors";
 import { applyOverride, moduleDoors } from "../../rules/adapt";
 import SectionAADrawing from "./drawings/SectionDrawing";
 import FrontElevationDrawing from "./drawings/ElevationDrawing";
-import WallDetailDrawing, { DETAIL_PX_PER_MM } from "./drawings/WallDetailDrawing";
+import WallDetailDrawing from "./drawings/WallDetailDrawing";
 import { SHEET_TITLE, type Lang } from "./drawings/wallTexts";
 import MEPPlanDrawing from "./drawings/MepDrawing";
 import FoundationDetailDrawing from "./drawings/FoundationDrawing";
@@ -57,7 +58,7 @@ export default function TechnicalDrawing({
 
   const today = new Date().toISOString().split("T")[0];
   const drawingLabel = SHEET_TITLE[drawingType]?.[lang] || DRAWING_LABELS[drawingType] || "FLOOR PLAN";
-  const scaleLabel = DRAWING_SCALES[drawingType] || "1:25";
+  const scaleLabel = scaleText(drawingType, lang);
 
   return (
     <svg
@@ -94,12 +95,12 @@ export default function TechnicalDrawing({
         {drawingLabel}
       </text>
       <text x={40} y={60} fontSize="9" fill="#666">
-        Scale {scaleLabel}
+        {scaleLabel}
       </text>
 
       {/* ─── Render one drawing based on drawingType ─── */}
       {drawingType === "combined-plan" && allModules && (
-        <CombinedFloorPlanDrawing modules={allModules} tx={tx} />
+        <CombinedFloorPlanDrawing modules={allModules} lang={lang} tx={tx} />
       )}
       {drawingType === "floor-plan" && (
         <FloorPlanDrawing
@@ -136,7 +137,7 @@ export default function TechnicalDrawing({
       {drawingType === "foundation-detail" && <FoundationDetailDrawing modules={allModules} />}
 
       {/* ═══════════ GRAPHICAL SCALE BAR ═══════════ */}
-      <ScaleBar scaleLabel={scaleLabel} pxPerPaperMm={drawingType === "wall-detail" ? DETAIL_PX_PER_MM : undefined} />
+      <ScaleBar pxPerMm={drawingPxPerMm(drawingType, allModules ?? [module])} />
 
       {/* ═══════════ TITLE BLOCK (bottom) ═══════════ */}
       <g>
@@ -191,8 +192,8 @@ export default function TechnicalDrawing({
         {/* Module label */}
         <text x="578" y="834" fontSize="8" fill="#000">
           {drawingType === "combined-plan"
-            ? `All Modules (${allModules?.length || 0})`
-            : `${module.label} — ${moduleType?.label || module.moduleType}`}
+            ? `${SHEET_TEXT.allModules[lang]} (${allModules?.length || 0})`
+            : [...new Set([module.label, moduleType?.label || module.moduleType].map((s) => (tx ? tx(s) : s)))].join(" — ")}
         </text>
 
         {/* Drawing type & scale */}
@@ -200,35 +201,25 @@ export default function TechnicalDrawing({
           {scaleLabel}
         </text>
         <text x="688" y="854" fontSize="7" fill="#555">
-          Sheet: A3
+          {SHEET_TEXT.sheet[lang]}: A3
         </text>
 
         {/* Date & drawing number */}
         <text x="578" y="874" fontSize="7" fill="#555">
-          Date: {today}
+          {SHEET_TEXT.date[lang]}: {today}
         </text>
         <text x="688" y="874" fontSize="7" fill="#555">
-          Dwg: MCA-{module.label}-01
+          {SHEET_TEXT.drawing[lang]}: MCA-{drawingType === "combined-plan" ? "00" : `${module.label}-01`}
         </text>
       </g>
     </svg>
   );
 }
 
-/* ─── Graphical Scale Bar ─── */
-const SCALE_BAR_CONFIGS: Record<string, { segMm: number; segments: number }> = {
-  "1:5": { segMm: 100, segments: 4 },
-  "1:10": { segMm: 200, segments: 4 },
-  "1:25": { segMm: 500, segments: 4 },
-  "1:50": { segMm: 1000, segments: 4 },
-};
-
-function ScaleBar({ scaleLabel, pxPerPaperMm = 800 / 420 }: { scaleLabel: string; pxPerPaperMm?: number }) {
-  const config = SCALE_BAR_CONFIGS[scaleLabel];
-  if (!config) return null;
-
-  const scaleDenom = parseInt(scaleLabel.split(":")[1], 10);
-  const segPx = (config.segMm * pxPerPaperMm) / scaleDenom;
+/* ─── Graphical scale bar, measured from the drawing (sheetScale.ts) ─── */
+function ScaleBar({ pxPerMm }: { pxPerMm: number }) {
+  const config = { segMm: scaleBarStepMm(pxPerMm), segments: 4 };
+  const segPx = config.segMm * pxPerMm;
   const barX = 30;
   const barY = 855;
   const barH = 5;

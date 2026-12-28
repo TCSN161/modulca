@@ -1,3 +1,4 @@
+import { MODULE_PX_PER_MM } from "../sheetScale";
 import {
   WALL_THICKNESS,
   EXT,
@@ -56,7 +57,7 @@ export default function FloorPlanDrawing({
   lang = "en",
   tx = (s) => s,
 }: FloorPlanProps) {
-  const S = 550 / 3000;
+  const S = MODULE_PX_PER_MM["floor-plan"];
   const fpX = (800 - EXT * S) / 2;
   const fpY = 132;
   const w = EXT * S;

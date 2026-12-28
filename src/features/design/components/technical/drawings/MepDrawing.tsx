@@ -1,3 +1,4 @@
+import { MODULE_PX_PER_MM } from "../sheetScale";
 import type { ReactElement } from "react";
 import { hasOwnHall, isInnerWall } from "../../../halfBathLayouts";
 import { ownHallElements, type MepElement } from "./mepOwnHall";
@@ -141,7 +142,7 @@ interface Props {
 
 export default function MEPPlanDrawing({ moduleType, layout }: Props) {
   // Scale: keep room area compact on left so legend + load table fit on the right
-  const S = 420 / 3000;
+  const S = MODULE_PX_PER_MM["mep-plan"];
   const ox = 80;
   const oy = 120;
   const w = EXT * S;

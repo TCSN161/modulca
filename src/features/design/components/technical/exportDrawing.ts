@@ -7,6 +7,8 @@
  * No server round-trip or heavy library required.
  */
 
+import { dataKey } from "@/i18n/dataKey";
+
 // ── helpers ──────────────────────────────────────────────────────────
 
 /** The same drawing without colour, for a black and white print: every hex colour becomes the grey of its brightness, lines stay vector. */
@@ -82,6 +84,13 @@ function renderSvgToCanvas(
 // This avoids any dependency on heavy PDF libraries while producing a
 // standards-compliant PDF that opens in every viewer.
 
+/** Largest size that fits the page without stretching the picture, centred. PDF points, origin at the bottom left. */
+export function placeOnPage(imgW: number, imgH: number, pageW: number, pageH: number) {
+  const k = Math.min(pageW / imgW, pageH / imgH);
+  const w = +(imgW * k).toFixed(2), h = +(imgH * k).toFixed(2);
+  return { x: +((pageW - w) / 2).toFixed(2), y: +((pageH - h) / 2).toFixed(2), w, h };
+}
+
 function buildPdf(jpegBytes: Uint8Array, pageW: number, pageH: number): Uint8Array {
   const enc = new TextEncoder();
 
@@ -105,8 +114,10 @@ function buildPdf(jpegBytes: Uint8Array, pageW: number, pageH: number): Uint8Arr
     `${obj(3)}\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Contents 4 0 R /Resources << /XObject << /Img 5 0 R >> >> >>\nendobj\n`
   );
 
-  // Object 4 – Content stream (draws the image full-page)
-  const stream = `q ${pageW} 0 0 ${pageH} 0 0 cm /Img Do Q`;
+  // Object 4 – Content stream: the image over the page width, its proportions kept, centred on the height
+  const jpegDims = parseJpegDimensions(jpegBytes);
+  const { x, y, w, h } = placeOnPage(jpegDims.width, jpegDims.height, pageW, pageH);
+  const stream = `q ${w} 0 0 ${h} ${x} ${y} cm /Img Do Q`;
   objects.push(
     `${obj(4)}\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
   );
@@ -115,7 +126,6 @@ function buildPdf(jpegBytes: Uint8Array, pageW: number, pageH: number): Uint8Arr
   // We need to know pixel dimensions. We can parse JPEG SOF0 marker, but
   // since we control the generation we pass them through closure.
   // Actually we need w/h in pixels – we'll parse the JPEG header.
-  const jpegDims = parseJpegDimensions(jpegBytes);
 
   const imgHeader =
     `${obj(5)}\n<< /Type /XObject /Subtype /Image /Width ${jpegDims.width} /Height ${jpegDims.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`;
@@ -179,6 +189,11 @@ function buildPdf(jpegBytes: Uint8Array, pageW: number, pageH: number): Uint8Arr
   return pdf;
 }
 
+/** File name in the user's language: "MCA-baie-sectiunea-a-a.pdf"; the house plan has no room in it. */
+export function drawingFileName(title: string, room: string | null, ext: "pdf" | "svg"): string {
+  return `${["MCA", room && dataKey(room), dataKey(title)].filter(Boolean).join("-")}.${ext}`;
+}
+
 /** Parse width/height from a JPEG's SOF0 marker */
 function parseJpegDimensions(data: Uint8Array): {
   width: number;
@@ -227,7 +242,7 @@ export async function downloadPdf(
   grey = false
 ) {
   const svgString = serializeSvg(svgElement, grey);
-  // A3 landscape-ish proportions matching our 800x900 viewBox
+  // the size of the drawing's viewBox
   const pxW = 800;
   const pxH = 900;
   const canvas = await renderSvgToCanvas(svgString, pxW, pxH);

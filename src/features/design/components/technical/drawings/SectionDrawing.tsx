@@ -1,3 +1,4 @@
+import { MODULE_PX_PER_MM } from "../sheetScale";
 import {
   WALL_THICKNESS,
   EXT,
@@ -20,10 +21,10 @@ interface SectionAAProps {
 }
 
 export default function SectionAADrawing({ floorColor, wallColor, floorMat, wallConfigs, cover = "walls" }: SectionAAProps) {
-  const secS = 500 / 3000;
+  const secS = MODULE_PX_PER_MM["section-aa"];
   const secX = (800 - EXT * secS) / 2;
   const sw = EXT * secS;
-  const hScale = 450 / TOTAL_H;
+  const hScale = secS; // same scale both ways
   const baseY = 720;
 
   const floorSlabH = FLOOR_SLAB * hScale;

@@ -1,4 +1,5 @@
 import type { ModuleConfig } from "../../../store";
+import { fitPxPerMm, FOUNDATION_AREA } from "../sheetScale";
 import { cellStartMm, gridLineMm, gridSpanMm } from "./pitchGrid";
 
 /** "3000" → "3 000" (thin grouping, as on the sheet). */
@@ -37,11 +38,10 @@ export default function FoundationDetailDrawing({ modules }: Props) {
   const minCol = hasMultiple && modules ? Math.min(...modules.map((m) => m.col)) : 0;
 
   // Plan block geometry — centered in upper half of sheet
-  const maxPlanW = 420;
-  const maxPlanH = 340;
+  const { w: maxPlanW, h: maxPlanH } = FOUNDATION_AREA;
   const totalW_mm = gridSpanMm(cols);
   const totalH_mm = gridSpanMm(rows);
-  const S = Math.min(maxPlanW / totalW_mm, maxPlanH / totalH_mm);
+  const S = fitPxPerMm(modules ?? [], maxPlanW, maxPlanH);
   const planW = totalW_mm * S;
   const planH = totalH_mm * S;
   const planOx = 80 + (maxPlanW - planW) / 2;
