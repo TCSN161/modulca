@@ -262,8 +262,11 @@ PIECES = {
     "basin-low-100": lambda n: basin_low(n),
     "mirror-60": lambda n: mirror(n),
     "shower-80x80": lambda n: shower(n, 0.80, 0.80, 1),
+    "shower-80x80-left": lambda n: shower(n, 0.80, 0.80, -1),
     "shower-90x90": lambda n: shower(n, 0.90, 0.90, 1),
     "shower-80x90-left": lambda n: shower(n, 0.80, 0.90, -1),
+    "shower-90x80": lambda n: shower(n, 0.90, 0.80, 1),
+    "shower-90x80-left": lambda n: shower(n, 0.90, 0.80, -1),
     "shower-120-rollin": lambda n: shower_rollin(n),
 }
 

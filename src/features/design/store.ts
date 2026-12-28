@@ -11,7 +11,6 @@ import {
   STYLE_DEFAULTS,
   defaultThicknessForWallType,
   computeWallThicknessDefaults,
-  computeWallConfigs,
 } from "./moduleDefaults";
 import { withDoorChoice } from "./houseDoors";
 import { syncDesignWithLand, buildModules, landMap, type LandBaseline } from "./landSync";
@@ -19,23 +18,14 @@ import { readScoped, writeScoped, removeScoped } from "@/shared/lib/projectScope
 import type { HeightVariant } from "./annex/moduleHeight";
 import { normalizeRotation, toPresetFrame, type LayoutRotation } from "./layoutRotation";
 import { addSavedView, removeSavedView, cleanViewerPrefs, type SavedView, type ViewerPrefs } from "./viewerPrefs";
-import { cleanDoorSpec, type DoorSpec } from "./door";
+import { type DoorSpec } from "./door";
 import type { ExtraId, GardenStyle } from "@/features/site-layout/types";
 
-/** 5.29: stored door choices, invalid values dropped (non-destructive load). */
-function cleanDoors(v: unknown): ModuleConfig["doors"] {
-  const out: NonNullable<ModuleConfig["doors"]> = {};
-  if (!v || typeof v !== "object") return out;
-  for (const s of ["north", "south", "east", "west"] as WallSide[]) {
-    const spec = cleanDoorSpec((v as Record<string, unknown>)[s]);
-    if (Object.keys(spec).length) out[s] = spec;
-  }
-  return out;
-}
 import { getPreset, fallbackPreset } from "./layouts";
 import { withInteriorWall, joinModules as joinRooms, separateModules as separateRooms } from "./rooms";
-import { upgradeAutomaticWalls } from "./defaultLayout";
+import { readSavedModules, WALLS_VERSION } from "./savedModules";
 import { footprint, pricedSides } from "./sharedWalls";
+import { tierBuildUp } from "./specs/tierBuildUps";
 import { basePriceOf, pricedWithoutWalls } from "./terraceRoof";
 
 /**
@@ -117,9 +107,12 @@ export interface WallThicknessConfigs {
   west: WallThickness;
 }
 
-/** Wall layer compositions by thickness class.
- *  Each buildup sums exactly to its stated thickness.
- *  15cm = 150mm, 25cm = 250mm, 30cm = 300mm. */
+/** Layers of an R10 wall, outside → inside, membranes left out. */
+const timberLayers = (tier: "T3" | "T4") =>
+  [...tierBuildUp(tier).wall].reverse().filter((l) => l.mm).map((l) => ({ material: l.name.en, mm: l.mm! }));
+
+/** Wall layer compositions by thickness class: timber walls (R10), 25 and 30 cm as in specs/tierBuildUps.ts.
+ *  U values are estimates. */
 export const WALL_THICKNESS_SPECS: Record<WallThickness, {
   label: string;
   labelRo: string;
@@ -132,7 +125,7 @@ export const WALL_THICKNESS_SPECS: Record<WallThickness, {
     labelRo: "Interior (15cm)",
     layers: [
       { material: "Plasterboard", mm: 12.5 },
-      { material: "Steel C-Studs + Mineral Wool", mm: 125 },
+      { material: "Timber Frame + Mineral Wool", mm: 125 },
       { material: "Plasterboard", mm: 12.5 },
     ], // total 150mm
     uValue: 0.55,
@@ -141,32 +134,15 @@ export const WALL_THICKNESS_SPECS: Record<WallThickness, {
   25: {
     label: "Standard Exterior (25cm)",
     labelRo: "Exterior Standard (25cm)",
-    layers: [
-      { material: "Exterior Cladding", mm: 20 },
-      { material: "Ventilated Air Gap", mm: 25 },
-      { material: "Wind Barrier (MgO Board)", mm: 10 },
-      { material: "Mineral Wool Insulation", mm: 100 },
-      { material: "Steel Frame (C-Studs)", mm: 75 },
-      { material: "Vapour Barrier (PE Film)", mm: 5 },
-      { material: "Interior Plasterboard", mm: 15 },
-    ], // total 250mm
-    uValue: 0.22,
+    layers: timberLayers("T3"),
+    uValue: tierBuildUp("T3").u.wall,
     costPerWall: 0,
   },
   30: {
     label: "Enhanced Insulation (30cm)",
     labelRo: "Izolație Îmbunătățită (30cm)",
-    layers: [
-      { material: "Exterior Cladding", mm: 20 },
-      { material: "Ventilated Air Gap", mm: 25 },
-      { material: "Exterior Sheathing (MgO Board)", mm: 15 },
-      { material: "Mineral Wool Insulation", mm: 120 },
-      { material: "Steel Frame (SIP)", mm: 80 },
-      { material: "Vapour Barrier", mm: 5 },
-      { material: "Service Cavity (Battens)", mm: 20 },
-      { material: "Interior Plasterboard", mm: 15 },
-    ], // total 300mm
-    uValue: 0.15,
+    layers: timberLayers("T4"),
+    uValue: tierBuildUp("T4").u.wall,
     costPerWall: 450,
   },
 };
@@ -627,7 +603,7 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
   saveToLocalStorage: () => {
     const { modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders, moduleFixtures, landBaseline, orientation, viewerPrefs } = get();
     // Renders kept in Storage are written as paths only (session 5.11)
-    const data = { _v: STORE_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders: savedRenders.map(toPersistedRender), moduleFixtures, landBaseline, orientation, viewerPrefs };
+    const data = { _v: STORE_VERSION, wallsVersion: WALLS_VERSION, modules, finishLevel, gridRotation, styleDirection, styleDescription, stylePhoto, moodboardPins, savedRenders: savedRenders.map(toPersistedRender), moduleFixtures, landBaseline, orientation, viewerPrefs };
     try {
       if (!writeScoped(STORAGE_KEY, JSON.stringify(data))) throw new Error("storage full");
     } catch {
@@ -653,68 +629,9 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
         removeScoped(STORAGE_KEY);
         return;
       }
-      // Migrate modules missing wallConfigs (backward compatibility)
-      const loadedModules: ModuleConfig[] = data.modules ?? [];
-      const occupiedSet = new Set(loadedModules.map((m: ModuleConfig) => `${m.row},${m.col}`));
-      const MODULE_SZ = 3;
-      const migratedModules = loadedModules.map((m: ModuleConfig) => {
-        // Sanitize furniture overrides: remove any corrupted position values
-        const cleanedOverrides: Record<string, Record<string, FurnitureOverride>> = {};
-        if (m.furnitureOverrides) {
-          for (const [presetKey, items] of Object.entries(m.furnitureOverrides)) {
-            cleanedOverrides[presetKey] = {};
-            for (const [itemId, ov] of Object.entries(items as Record<string, FurnitureOverride>)) {
-              const clean: FurnitureOverride = {};
-              if (typeof ov.x === "number" && Number.isFinite(ov.x) && ov.x >= -0.5 && ov.x <= MODULE_SZ + 0.5) clean.x = ov.x;
-              if (typeof ov.z === "number" && Number.isFinite(ov.z) && ov.z >= -0.5 && ov.z <= MODULE_SZ + 0.5) clean.z = ov.z;
-              if (typeof ov.rotation === "number" && Number.isFinite(ov.rotation)) clean.rotation = ov.rotation;
-              if (typeof ov.color === "string") clean.color = ov.color;
-              if (Object.keys(clean).length > 0) cleanedOverrides[presetKey][itemId] = clean;
-            }
-          }
-        }
-        // Compute smart wall configs if none exist, or upgrade old all-solid configs
-        let enforcedConfigs: WallConfigs;
-        if (!m.wallConfigs) {
-          // No configs at all — compute fresh with smart defaults
-          enforcedConfigs = computeWallConfigs(m.row, m.col, occupiedSet, m.moduleType);
-        } else {
-          enforcedConfigs = { ...m.wallConfigs };
-          // Check if user has ever customized any wall (has door/window/none set)
-          const hasCustom = (["north", "south", "east", "west"] as WallSide[]).some(
-            (s) => enforcedConfigs[s] === "door" || enforcedConfigs[s] === "window" || enforcedConfigs[s] === "none"
-          );
-          if (!hasCustom) {
-            // All walls are solid/shared — user never configured, apply smart defaults
-            enforcedConfigs = computeWallConfigs(m.row, m.col, occupiedSet, m.moduleType);
-          }
-        }
-
-        // Migrate old 20cm thickness → 25cm
-        let migratedThickness = m.wallThicknessConfigs;
-        if (migratedThickness) {
-          const sides: WallSide[] = ["north", "south", "east", "west"];
-          const needsMigration = sides.some((s) => (migratedThickness as any)[s] === 20);
-          if (needsMigration) {
-            migratedThickness = { ...migratedThickness };
-            for (const s of sides) {
-              if ((migratedThickness as any)[s] === 20) (migratedThickness as any)[s] = 25;
-            }
-          }
-        }
-
-        return {
-          ...m,
-          wallConfigs: enforcedConfigs,
-          furnitureOverrides: cleanedOverrides,
-          wallThicknessConfigs: migratedThickness,
-          layoutRotation: normalizeRotation(m.layoutRotation),
-          ...(m.doors ? { doors: cleanDoors(m.doors) } : {}),
-        };
-      });
       set({
-        // A2: walls still automatic → house-aware defaults (closed bathrooms, partitions, door side)
-        modules: upgradeAutomaticWalls(migratedModules),
+        // A2: old automatic walls → house-aware defaults (closed bathrooms, partitions, door side)
+        modules: readSavedModules(data.modules, data.wallsVersion),
         finishLevel: data.finishLevel ?? "standard",
         gridRotation: data.gridRotation ?? 0,
         styleDirection: data.styleDirection ?? null,

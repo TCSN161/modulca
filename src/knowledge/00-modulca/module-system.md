@@ -13,7 +13,7 @@ relatedArticles: ["modulca-13-steps", "modulca-platform", "modular-principles"]
 # The 3×3m Module System
 
 ## Overview
-Every ModulCA home is built from standardized 3.00 × 3.00m modules. This simple grid creates infinite possibilities through combination and configuration.
+Every ModulCA design uses standardized 3.00 × 3.00m modules. ModulCA has no built buildings yet: designs and images are concepts. This simple grid creates infinite possibilities through combination and configuration.
 
 ## Module Dimensions
 
@@ -21,11 +21,11 @@ Every ModulCA home is built from standardized 3.00 × 3.00m modules. This simple
 |-------------|-------|-------|
 | Exterior dimensions | 3.00 × 3.00m | Module edge to edge |
 | Gross floor area | 9.00 m² | Per module |
-| Exterior wall thickness | 0.15–0.25m (150–250mm) | Each side, depends on the build-up and insulation chosen; the app draws 0.25m (the safe, smallest-room case) |
+| Exterior wall thickness | 0.195–0.30m (195–300mm) | Each side, by price level: Basic 195mm, Standard 250mm, Premium 300mm; the app draws 0.25m |
 | Interior wall thickness | 0.10m (100mm) | Between different rooms |
-| Clear interior (single module) | 2.50–2.70m per side ≈ 6.3–7.3 m² | After exterior walls: 6.25 m² with 250mm walls, 7.29 m² with 150mm walls |
+| Clear interior (single module) | 2.40–2.61m per side ≈ 5.8–6.8 m² | After exterior walls: 6.8 m² Basic, 6.25 m² Standard, 5.8 m² Premium |
 | Shared wall (open plan) | 0mm | Wall removed between same-function modules |
-| Usable area (2 modules, shared) | ≈ 14–15 m² | Shared wall removed (5.50 × 2.50m to 5.70 × 2.70m) |
+| Usable area (2 modules, shared) | ≈ 13–14.6 m² | Shared wall removed (5.40 × 2.40m to 5.61 × 2.61m) |
 | Clear ceiling height | 2.70m | Interior |
 | Module weight | 2.5–4.0 tonnes | Empty, depending on structure |
 

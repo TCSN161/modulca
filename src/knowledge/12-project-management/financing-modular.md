@@ -3,7 +3,7 @@ id: "financing-modular"
 title: "Financing Modular Construction in Romania"
 category: "project-management"
 tags: ["financing", "mortgage", "credit", "bank", "romania", "investment", "Prima Casa"]
-sources: ["BNR Statistics 2025", "ModulCA Market Research"]
+sources: ["BNR Statistics 2025"]
 difficulty: "beginner"
 lastUpdated: "2026-04-16"
 proOnly: false
@@ -83,10 +83,9 @@ Modular construction qualifies for standard home insurance. PAD (mandatory earth
 
 ## ModulCA Application
 
-ModulCA generates detailed cost breakdowns per module, finish level, and transport distance. These reports are formatted for bank submission, making the financing application smoother. The platform also connects you with certified modular builders who have established relationships with financing institutions.
+ModulCA gives an indicative cost per module and finish level. A bank asks for a builder's quote and a permit, not this estimate. ModulCA does not connect you with builders or banks yet.
 
 ## References
 
 - BNR (National Bank of Romania) — Mortgage market statistics 2025
 - FNGCIMM — Noua Casa program guidelines
-- ModulCA Market Research 2024-2025

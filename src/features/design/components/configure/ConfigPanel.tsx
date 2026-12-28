@@ -9,6 +9,7 @@ import { placePreset, type LayoutRotation } from "../../layoutRotation";
 import { roomGroups } from "../../rooms";
 import { bestRotation } from "../../rules/suggestRotation";
 import { DIR_TEXT, RULE_UI, uiLocale } from "../../rules/uiText";
+import { isTimberLined, LINING_NOTE } from "../../specs/lining";
 import ModuleHeightPicker from "./ModuleHeightPicker";
 import TerraceRoofPicker from "./TerraceRoofPicker";
 import { moduleEstimate } from "./moduleEstimate";
@@ -130,7 +131,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                 const missing = fit && fit.penalty === 0 ? [] : missingSides(preset);
                 // fits the solid walls but still clashes with a door / path at every turn
                 const doorMisfit = !missing.length && !!fit && fit.penalty >= 100;
-                const text = presetText(preset, lang);
+                const text = presetText(preset, lang, mod.moduleType);
                 return (
                   <button
                     key={preset.id}
@@ -224,7 +225,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
             {/* Wall Color */}
             <div>
               <h4 className="mb-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
-                {tx("Wall Color")}
+                {tx("Wall Finish")}
               </h4>
               <div className="flex flex-wrap gap-3">
                 {WALL_MATERIALS.map((w) => (
@@ -251,6 +252,9 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                   </button>
                 ))}
               </div>
+              {isTimberLined(mod) && (
+                <p className="mt-2 text-[11px] text-gray-500" data-testid="lining-note">{LINING_NOTE[lang]}</p>
+              )}
             </div>
           </div>
         )}
@@ -315,7 +319,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
               <div className="flex justify-between">
                 <span className="text-gray-500">{tx("Layout")}</span>
                 <span className="font-medium text-brand-teal-800">
-                  {(() => { const p = getPreset(mod.moduleType, mod.layoutPreset) || fallbackPreset(mod.moduleType); return p ? presetText(p, lang).name : tx("Default"); })()}
+                  {(() => { const p = getPreset(mod.moduleType, mod.layoutPreset) || fallbackPreset(mod.moduleType); return p ? presetText(p, lang, mod.moduleType).name : tx("Default"); })()}
                 </span>
               </div>
               <div className="flex justify-between">

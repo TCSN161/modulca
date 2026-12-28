@@ -65,6 +65,9 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   // module-render presets
   "bathroom partition": "dressing / bathroom partition, 8 cm, 210 high",
   "partition door": "sliding door leaf on the partition, 80 cm",
+  // half-module bathroom (halfBathLayouts.ts): plain boxes on purpose, they are walls
+  "partition wall": "inner wall 10 cm, floor to ceiling",
+  "inner door": "hinged door leaf 80 cm, 4 cm thick",
   // 5.16 small-space presets (R8 §4.1, smallSpaceLayouts.ts). 3.18: real GLBs now (furnitureVariantsE1.ts);
   // the renderer asks realGlbPath first, so these entries only catch a slot no 3.18 size fits.
   "headboard shelf": "headboard shelf 30 deep × 90 high, bed width 90 / 140 (R8 PT-03)",

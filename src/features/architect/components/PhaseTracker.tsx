@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { useArchitectStore } from "../store";
+import { useArchitectText } from "../i18n/useArchitectText";
 import { PHASE_DEFINITIONS, PHASE_STATUS_CONFIG } from "../phases";
 import type { PhaseId, PhaseStatus } from "../types";
 
 const STATUS_OPTIONS: PhaseStatus[] = ["not-started", "in-progress", "review", "completed", "blocked"];
 
 export default function PhaseTracker() {
+  const tx = useArchitectText();
   const project = useArchitectStore((s) => s.project);
   const setPhaseStatus = useArchitectStore((s) => s.setPhaseStatus);
   const toggleGate = useArchitectStore((s) => s.toggleGate);
@@ -20,8 +22,8 @@ export default function PhaseTracker() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-brand-teal-800">Project Phases</h2>
-        <p className="text-xs text-gray-400">RIBA + AIA adapted for modular construction</p>
+        <h2 className="text-lg font-bold text-brand-teal-800">{tx("Project Phases")}</h2>
+        <p className="text-xs text-gray-400">{tx("RIBA + AIA adapted for modular construction")}</p>
       </div>
 
       {PHASE_DEFINITIONS.map((def) => {
@@ -53,21 +55,21 @@ export default function PhaseTracker() {
               </div>
 
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-gray-800">{def.label}</span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="text-sm font-bold text-gray-800">{tx(def.label)}</span>
                   <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${cfg.bg} ${cfg.color}`}>
-                    {cfg.label}
+                    {tx(cfg.label)}
                   </span>
-                  <span className="text-[9px] text-gray-400">{def.ribaStage} / {def.aiaPhase}</span>
+                  <span className="text-[9px] text-gray-400">{def.ribaStage} / {tx(def.aiaPhase)}</span>
                 </div>
-                <div className="mt-0.5 text-[11px] text-gray-500 truncate">{def.description}</div>
+                <div className="mt-0.5 text-[11px] text-gray-500 truncate">{tx(def.description)}</div>
               </div>
 
               {/* Quick stats */}
               <div className="hidden sm:flex items-center gap-3 text-[10px] text-gray-400">
-                <span>Gates: {gatesCompleted}/{phase.gates.length}</span>
-                <span>Rev: {phase.revisionsUsed}/{phase.revisionsMax}</span>
-                <span>{def.feePercentage}% fee</span>
+                <span>{tx("Gates: {n}", { n: `${gatesCompleted}/${phase.gates.length}` })}</span>
+                <span>{tx("Rev: {n}", { n: `${phase.revisionsUsed}/${phase.revisionsMax}` })}</span>
+                <span>{tx("{n}% fee", { n: def.feePercentage })}</span>
               </div>
 
               <svg
@@ -83,8 +85,8 @@ export default function PhaseTracker() {
               <div className="border-t border-gray-100 p-4 space-y-4">
                 {/* Status selector */}
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold text-gray-500 uppercase">Status:</span>
-                  <div className="flex gap-1">
+                  <span className="text-[10px] font-bold text-gray-500 uppercase">{tx("Status:")}</span>
+                  <div className="flex flex-wrap gap-1">
                     {STATUS_OPTIONS.map((s) => {
                       const sc = PHASE_STATUS_CONFIG[s];
                       return (
@@ -97,7 +99,7 @@ export default function PhaseTracker() {
                               : "bg-gray-100 text-gray-400 hover:bg-gray-200"
                           }`}
                         >
-                          {sc.label}
+                          {tx(sc.label)}
                         </button>
                       );
                     })}
@@ -109,7 +111,7 @@ export default function PhaseTracker() {
                   {/* Left: Gate checklist */}
                   <div>
                     <h4 className="mb-2 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
-                      Completion Gates
+                      {tx("Completion Gates")}
                     </h4>
                     <div className="space-y-1.5">
                       {phase.gates.map((gate) => (
@@ -125,9 +127,9 @@ export default function PhaseTracker() {
                           />
                           <div>
                             <div className={`text-xs font-medium ${gate.completed ? "text-green-700 line-through" : "text-gray-700"}`}>
-                              {gate.label}
+                              {tx(gate.label)}
                             </div>
-                            <div className="text-[10px] text-gray-400">{gate.description}</div>
+                            <div className="text-[10px] text-gray-400">{tx(gate.description)}</div>
                           </div>
                         </label>
                       ))}
@@ -138,13 +140,13 @@ export default function PhaseTracker() {
                   <div className="space-y-3">
                     <div>
                       <h4 className="mb-1 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
-                        Deliverables
+                        {tx("Deliverables")}
                       </h4>
                       <ul className="space-y-0.5">
                         {def.deliverables.map((d, i) => (
                           <li key={i} className="text-[11px] text-gray-600 flex items-start gap-1">
                             <span className="text-gray-300 mt-0.5">&#8226;</span>
-                            {d}
+                            {tx(d)}
                           </li>
                         ))}
                       </ul>
@@ -152,13 +154,13 @@ export default function PhaseTracker() {
 
                     <div>
                       <h4 className="mb-1 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
-                        Client Decisions Required
+                        {tx("Client Decisions Required")}
                       </h4>
                       <ul className="space-y-0.5">
                         {def.clientDecisions.map((d, i) => (
                           <li key={i} className="text-[11px] text-amber-700 flex items-start gap-1">
                             <span className="text-amber-300 mt-0.5">&#9679;</span>
-                            {d}
+                            {tx(d)}
                           </li>
                         ))}
                       </ul>
@@ -168,13 +170,13 @@ export default function PhaseTracker() {
                     {def.modularNotes.length > 0 && (
                       <div className="rounded-lg bg-blue-50 p-2.5">
                         <h4 className="mb-1 text-[10px] font-bold text-blue-700 uppercase tracking-wider">
-                          Modular/DfMA Notes
+                          {tx("Modular/DfMA Notes")}
                         </h4>
                         <ul className="space-y-0.5">
                           {def.modularNotes.map((n, i) => (
                             <li key={i} className="text-[11px] text-blue-800 flex items-start gap-1">
                               <span className="text-blue-400 mt-0.5">&#9654;</span>
-                              {n}
+                              {tx(n)}
                             </li>
                           ))}
                         </ul>
@@ -184,25 +186,25 @@ export default function PhaseTracker() {
                 </div>
 
                 {/* Fee & revision info */}
-                <div className="flex items-center gap-4 border-t border-gray-100 pt-3 text-[10px]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-100 pt-3 text-[10px]">
                   <div>
-                    <span className="font-bold text-gray-500">Budget:</span>{" "}
+                    <span className="font-bold text-gray-500">{tx("Budget:")}</span>{" "}
                     <span className="text-brand-teal-700">&euro;{phase.feeBudget.toLocaleString()}</span>
                     {phase.feeSpent > 0 && (
                       <span className={`ml-1 ${feePct > 100 ? "text-red-500" : "text-gray-400"}`}>
-                        ({feePct}% used)
+                        {tx("({n}% used)", { n: feePct })}
                       </span>
                     )}
                   </div>
                   <div>
-                    <span className="font-bold text-gray-500">Hours:</span>{" "}
+                    <span className="font-bold text-gray-500">{tx("Hours:")}</span>{" "}
                     <span className="text-brand-teal-700">{phase.hoursActual}h</span>
                     {phase.hoursPlanned > 0 && (
-                      <span className="text-gray-400"> / {phase.hoursPlanned}h planned</span>
+                      <span className="text-gray-400"> / {tx("{n}h planned", { n: phase.hoursPlanned })}</span>
                     )}
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-gray-500">Revisions:</span>{" "}
+                    <span className="font-bold text-gray-500">{tx("Revisions:")}</span>{" "}
                     <span className={phase.revisionsUsed >= phase.revisionsMax ? "text-red-500 font-bold" : "text-brand-teal-700"}>
                       {phase.revisionsUsed}/{phase.revisionsMax}
                     </span>
@@ -211,7 +213,7 @@ export default function PhaseTracker() {
                         onClick={() => addPhaseRevision(def.id)}
                         className="ml-1 rounded bg-gray-100 px-1.5 py-0.5 text-[9px] text-gray-500 hover:bg-gray-200"
                       >
-                        +1 Rev
+                        {tx("+1 Rev")}
                       </button>
                     )}
                   </div>
@@ -222,7 +224,7 @@ export default function PhaseTracker() {
                   <textarea
                     value={phase.notes}
                     onChange={(e) => setPhaseNotes(def.id, e.target.value)}
-                    placeholder="Phase notes..."
+                    placeholder={tx("Phase notes...")}
                     rows={2}
                     className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-700 placeholder:text-gray-300 focus:border-brand-teal-400 focus:outline-none focus:ring-1 focus:ring-brand-teal-400"
                   />

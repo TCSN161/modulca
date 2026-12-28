@@ -5,6 +5,7 @@ import type { ModuleConfig, WallType, WallSide, WallConfigs } from "../../store"
 import { useDesignStore } from "../../store";
 import { FLOOR_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
+import { isInnerWall } from "../../halfBathLayouts";
 import { resolveDoor, type Door } from "../../door";
 import { moduleWithHouseDoors } from "../../houseDoors";
 import { DoorPlanSvg } from "../shared/DoorPlanSvg";
@@ -375,7 +376,7 @@ export default function ModuleFloorPlan({ module }: Props) {
           })}
 
           {/* Furniture items from layout preset */}
-          {furniture.map((item) => {
+          {furniture.filter((item) => !(isInnerWall(item.label) && item.mountY)).map((item) => {
             const px = WALL + item.x * SCALE;
             const py = WALL + item.z * SCALE;
             const pw = item.width * SCALE;
@@ -387,8 +388,8 @@ export default function ModuleFloorPlan({ module }: Props) {
                   y={py}
                   width={pw}
                   height={ph}
-                  fill={item.color}
-                  fillOpacity={0.3}
+                  fill={isInnerWall(item.label) ? color : item.color}
+                  fillOpacity={isInnerWall(item.label) ? 0.8 : 0.3}
                   stroke={item.color}
                   strokeWidth={1}
                   rx={3}
@@ -400,7 +401,7 @@ export default function ModuleFloorPlan({ module }: Props) {
                   className="text-[7px] font-bold uppercase"
                   fill="#555"
                 >
-                  {tx(item.label)}
+                  {isInnerWall(item.label) ? null : tx(item.label)}
                 </text>
               </g>
             );

@@ -130,8 +130,8 @@ describe("useSaveDesign", () => {
     });
 
     expect(mockSaveProject).toHaveBeenCalledOnce();
+    // An existing project keeps the name of its row: the save sends none
     expect(mockSaveProject).toHaveBeenCalledWith("user-1", expect.objectContaining({
-      name: expect.any(String),
       data: expect.any(Object),
     }));
     expect(result.current.cloudSynced).toBe(true);

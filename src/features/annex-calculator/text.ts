@@ -46,9 +46,9 @@ export const CALC_TEXT = {
   ),
   q3: t("3. Câte module?", "3. How many modules?", "3. Hoeveel modules?"),
   moduleHint: t(
-    "Un modul are 3 × 3 m la exterior: ≈ 6,3–7,3 m² utili, după grosimea pereților.",
-    "One module is 3 × 3 m outside: ≈ 6.3–7.3 m² of clear floor, depending on wall thickness.",
-    "Eén module is 3 × 3 m buitenmaat: ≈ 6,3–7,3 m² netto vloer, afhankelijk van de wanddikte.",
+    "Un modul are 3 × 3 m la exterior: ≈ 5,8–6,8 m² utili, după grosimea pereților.",
+    "One module is 3 × 3 m outside: ≈ 5.8–6.8 m² of clear floor, depending on wall thickness.",
+    "Eén module is 3 × 3 m buitenmaat: ≈ 5,8–6,8 m² netto vloer, afhankelijk van de wanddikte.",
   ),
   modules: t("{n} module", "{n} modules", "{n} modules"),
   module1: t("1 modul", "1 module", "1 module"),

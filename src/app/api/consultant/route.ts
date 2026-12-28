@@ -15,7 +15,8 @@ export const dynamic = "force-dynamic";
  * RAG-powered: scores user question → fetches top KB articles → injects into LLM context.
  * Prompts, RAG and the local-KB fallback live in ./engine.ts (shared with the Telegram bot).
  * Provider order: ./routing.ts (cheap Claude Haiku by default, Sonnet only for "detailed analysis",
- * monthly € budget per account in @/shared/server/costCap). Providers: ./providers.ts. Last resort: local KB.
+ * monthly € budget per account in @/shared/server/costCap). Providers: ./providers.ts.
+ * Every provider busy or down → 503 `consultant_busy` (the chat asks to retry); none configured → local KB.
  * Kill switch: CONSULTANT_DISABLE_ANTHROPIC=1 skips Claude (see ./models.ts).
  * Includes an in-memory LRU cache (1h TTL, 100 entries) to reduce API costs.
  */
@@ -140,6 +141,7 @@ export async function POST(req: NextRequest) {
     const providerChain = choice.chain.map((id) => ALL_PROVIDERS[id]).filter(Boolean);
     const capHeaders = choice.capped ? { headers: { [COST_CAP_HEADER]: "reached" } } : undefined;
 
+    let tried = false;
     for (const provider of providerChain) {
       if (provider.isDisabled?.()) {
         devLog(`[consultant] ${provider.id}: disabled by kill switch, skipping`);
@@ -152,6 +154,7 @@ export async function POST(req: NextRequest) {
         continue;
       }
 
+      tried = true;
       try {
         devLog(`[consultant] Trying ${provider.id} (${tier} tier)...`);
         const result = await runProvider(provider, {
@@ -195,10 +198,14 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // All cloud providers failed — use local knowledge base (133 articles)
-    const localReply = await getLocalAnswer(question);
-    devLog("[consultant] All cloud providers failed, using local KB");
     await refundAiCall(ctx, quota); // no LLM answer produced
+    if (tried) {
+      return NextResponse.json({ error: "The assistant is busy. Try again in a minute.", code: "consultant_busy" }, { status: 503, ...capHeaders });
+    }
+
+    // No provider configured or all switched off — use local knowledge base (133 articles)
+    const localReply = await getLocalAnswer(question);
+    devLog("[consultant] No cloud provider available, using local KB");
     return NextResponse.json({ reply: localReply, provider: "local-kb", model: "keyword-match", tier, articlesUsed }, capHeaders);
   } catch (error) {
     console.error("Consultant API error:", error);

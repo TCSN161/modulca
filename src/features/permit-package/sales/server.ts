@@ -14,6 +14,7 @@ import { getAuthenticatedUser, type AuthenticatedUser } from "@/shared/lib/api-a
 import { getSupabaseServer } from "@/shared/lib/supabase-server";
 import type { BillingProfile } from "@/app/api/stripe/billing";
 import type { ModuleConfig } from "@/features/design/store";
+import { readSavedModules } from "@/features/design/savedModules";
 import { normalizeDossier, type P2Dossier } from "../dossier/types";
 import { isP3SalesEnabled, isPackageSalesEnabled, isStripeKeyAllowed } from "./config";
 import { annexGroup, isPremiumSubscriber, quotePackage, type PackageQuote, type SoldLevel } from "./pricing";
@@ -81,7 +82,7 @@ export async function loadSaleContext(
   const user = await getAuthenticatedUser(req);
   if (!user) return fail(401, "auth_required", "Authentication required");
 
-  let row: { name?: string; data?: { modules?: unknown }; client_dossier?: unknown } | null = null;
+  let row: { name?: string; data?: { modules?: unknown; wallsVersion?: unknown }; client_dossier?: unknown } | null = null;
   let dossierFromBody = false;
   const first = await sb.from("projects").select("id, name, data, client_dossier")
     .eq("id", projectId).eq("user_id", user.id).is("deleted_at", null).maybeSingle();
@@ -109,7 +110,8 @@ export async function loadSaleContext(
       sb,
       projectId,
       projectName: row.name ?? "",
-      modules: asModules(row.data?.modules),
+      // the same house the browser shows (old automatic walls repaired); the row is not written
+      modules: readSavedModules(row.data?.modules, row.data?.wallsVersion),
       dossier: normalizeDossier(dossierFromBody ? body.dossier : row.client_dossier),
       profile: (profile as BillingProfile | null) ?? null,
     },

@@ -34,6 +34,11 @@ describe("pickProviderChain", () => {
     expect(pickProviderChain("free", true, "ok").chain).toEqual([...FREE_POOL]);
   });
 
+  it("the free pool never falls back to Pollinations", () => {
+    expect([...FREE_POOL]).toEqual(["groq"]);
+    expect(ALL_PROVIDERS.pollinations).toBeUndefined();
+  });
+
   it("every chain id exists and only free ids sit in the free pool", () => {
     for (const id of [...CHEAP_CHAIN, "anthropic-detailed"]) expect(ALL_PROVIDERS[id]).toBeDefined();
     for (const id of FREE_POOL) expect(isPaidConsultantProvider(id)).toBe(false);

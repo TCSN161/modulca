@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Heb ik een architectuuropleiding nodig?",
-          "answer": "Nee. De begeleide 13-stappen flow leidt je van locatieselectie tot definitieve bouwtekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
+          "answer": "Nee. De begeleide 13-stappen flow leidt je van locatieselectie tot indicatieve tekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
         },
         "q4": {
           "question": "Welke browsers worden ondersteund?",
@@ -588,7 +588,7 @@
         },
         "q4": {
           "question": "Kan ik meerdere verdiepingen hebben?",
-          "answer": "Ja — tot 2 verdiepingen worden volledig ondersteund in de huidige versie. Trapmodules en constructieve versterking worden door de configurator afgehandeld. Ontwerpen met drie verdiepingen staan op de roadmap."
+          "answer": "Nu niet. De configurator werkt alleen met gebouwen op de begane grond, zonder trap of verdieping."
         }
       },
       "pricing": {
@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Kan ik exporteren naar CAD?",
-          "answer": "PDF-export is beschikbaar in alle betaalde abonnementen. DWG-export (voor AutoCAD/Revit) is inbegrepen in het Architect-abonnement en hoger. SketchUp- en IFC-export staan op de roadmap."
+          "answer": "PDF-export is beschikbaar in alle betaalde abonnementen. Er is geen export voor CAD-programma's (DWG, SketchUp, IFC)."
         }
       }
     }
@@ -734,8 +734,8 @@
     "metaTitle": "Portfolio",
     "hero": {
       "label": "Portfolio",
-      "title": "Gebouwd met ModulCA",
-      "subtitle": "Echte modulaire woningen ontworpen met ons 3×3m precisieraster. Van compacte studio's tot gezinspatio's — filter op land, grootte of kosten om inspiratie te vinden voor je eigen project."
+      "title": "ModulCA-concepten",
+      "subtitle": "Modulaire concepten op ons raster van 3×3 m. ModulCA heeft nog geen gebouwde gebouwen: de beelden zijn renders en AI-beelden."
     },
     "stats": {
       "featuredProjects": "Uitgelichte projecten",
@@ -767,7 +767,7 @@
     },
     "cta": {
       "title": "Klaar om je modulaire woning te ontwerpen?",
-      "description": "Begin met onze gratis designer — plaats modules op je land, kies afwerkingen, krijg directe kostenramingen en verbind met gecertificeerde bouwers.",
+      "description": "Begin met onze gratis designer — plaats modules op je land, kies afwerkingen en krijg een indicatieve kostenraming.",
       "startFree": "Begin met ontwerpen — gratis",
       "askAi": "Vraag de AI-architect"
     }
@@ -784,8 +784,8 @@
     },
     "glance": {
       "title": "In één oogopslag",
-      "launchedLabel": "Lancering",
-      "launchedValue": "Beta: 1 mei 2026",
+      "launchedLabel": "Status",
+      "launchedValue": "Bèta in voorbereiding",
       "marketsLabel": "Markten",
       "marketsValue": "Roemenië, Nederland",
       "moduleLabel": "Modulair systeem",
@@ -836,7 +836,7 @@
       "screenshots": "Productscreenshots",
       "founderPhoto": "Oprichtersfoto + bio",
       "pitchDeck": "Pitch deck (PDF)",
-      "statusComing": "Beschikbaar vanaf 1 mei 2026",
+      "statusComing": "In voorbereiding",
       "statusOnRequest": "Op aanvraag beschikbaar",
       "statusInvestors": "Voor erkende investeerders — op aanvraag via e-mail"
     },
@@ -846,7 +846,49 @@
       "responseTime": "Typische reactietijd: binnen 24 uur op werkdagen."
     }
   },
+  "blogPage": {
+    "metaDescription": "Artikelen over modulair bouwen, architectuur met AI, bouwregels, kosten en duurzaam ontwerp in Roemenië en Europa.",
+    "title": "ModulCA-blog",
+    "subtitle": "Artikelen over modulair bouwen, ontwerpen met AI en bouwen in Roemenië en Europa.",
+    "count": "Artikelen: {count} · Nieuwste artikel: {date}",
+    "minRead": "{min} min leestijd",
+    "language": "Taal: {name}",
+    "allArticles": "Alle artikelen",
+    "alsoIn": "Ook beschikbaar in:",
+    "readIn": "Lees in: {name}",
+    "libraryTitle": "Kennisbibliotheek",
+    "libraryText": "Meer dan 200 artikelen over architectuur, regels en normen",
+    "guidesTitle": "Praktische gidsen",
+    "guidesText": "Stapsgewijze gidsen met checklists en echte kosten",
+    "ctaTitle": "Klaar om je modulaire huis te ontwerpen?",
+    "ctaText": "Begin met onze gratis demo, zonder account.",
+    "ctaButton": "Begin met ontwerpen",
+    "articleCtaTitle": "Ontwerp vandaag je modulaire huis",
+    "articleCtaText": "Probeer de gratis demo van ModulCA: plaats modules, bekijk ze in 3D en krijg AI-beelden.",
+    "articleCtaButton": "Start de gratis demo"
+  },
+  "galleryPage": {
+    "metaTitle": "Galerij — nieuwste ModulCA-renders",
+    "metaDescription": "Bekijk de nieuwste AI-renders van modulaire huizen op ModulCA.",
+    "hallMetaTitle": "Best beoordeelde ModulCA-renders",
+    "hallMetaDescription": "De best beoordeelde renders van modulaire huizen op ModulCA, gekozen door de community.",
+    "gallery": "Galerij",
+    "title": "Nieuwste renders uit onze community",
+    "subtitle": "Elke kamer hier is ontworpen en gerenderd door iemand op ModulCA. Klik op een afbeelding om de configuratie erachter te zien en begin je eigen ontwerp met dezelfde gegevens.",
+    "hall": "Best beoordeeld",
+    "viewAll": "Bekijk alles →",
+    "fresh": "Nieuwe renders",
+    "empty": "Er zijn nog geen gepubliceerde renders. Deel als eerste de jouwe!",
+    "start": "Begin met ontwerpen",
+    "hallTitle": "De beste renders, door jullie gekozen",
+    "hallSubtitle": "Deze renders verdienden hun plek met stemmen van de community. Ze blijven staan na de wekelijkse wisseling van de galerij; de rest maakt plaats voor nieuwe.",
+    "hallEmpty": "Nog geen enkele render staat hier. Geef als eerste een beoordeling!",
+    "browse": "Bekijk de galerij →",
+    "imageAlt": "Render {engine}",
+    "archived": "Afbeelding gearchiveerd"
+  },
   "render": {
+    "aiImage": "AI-gegenereerde afbeelding",
     "engineUsed": "Gerenderd met {engine}",
     "fallback": "(alternatief: {failed} niet beschikbaar)",
     "baseNotKept": "De 3D-weergave is niet behouden: deze engine werkt alleen met tekst."
@@ -971,7 +1013,9 @@
     "saving": "Opslaan...",
     "saved": "Opgeslagen",
     "error": "Fout",
-    "save": "Opslaan"
+    "save": "Opslaan",
+    "conflict": "Dit project is intussen in een ander tabblad opgeslagen. Om niets te verliezen slaat dit tabblad niet meer op. Laad de pagina opnieuw om de nieuwste versie te zien.",
+    "reload": "Opnieuw laden"
   },
   "featureGate": {
     "tierFeature": "{tier}-functie",
@@ -1019,6 +1063,10 @@
       "label": "Compact huis",
       "description": "Woonkamer, keuken, slaapkamer, badkamer — ideaal starterhuis"
     },
+    "house-compact-hall": {
+      "label": "Compact huis, badkamer met hal",
+      "description": "Woonkamer, keuken, slaapkamer, badkamer — kleine hal met kast vóór de badkamer, badkamer direct naast de keuken"
+    },
     "house-family": {
       "label": "Gezinswoning",
       "description": "3 slaapkamers, 2 badkamers + gang — comfortabel gezinsleven"
@@ -1027,6 +1075,10 @@
       "label": "L-vormige villa",
       "description": "3 slaapkamers, badkamer — open L-indeling met terras"
     },
+    "house-square": {
+      "label": "Vierkante woning",
+      "description": "3 slaapkamers, badkamer — grote open woonkamer met terras"
+    },
     "studio-mini": {
       "label": "Ministudio",
       "description": "Alles in één — klein wonen"
@@ -1034,6 +1086,10 @@
     "studio-artist": {
       "label": "Atelierstudio",
       "description": "Open indeling met kantoor — thuiswerken"
+    },
+    "studio-artist-hall": {
+      "label": "Atelierstudio, badkamer met hal",
+      "description": "Open indeling met kantoor — kleine hal met kapstok en bank vóór de badkamer, badkamer direct naast de keuken"
     },
     "studio-loft": {
       "label": "Loftstudio",
@@ -1050,6 +1106,26 @@
     "cabin-lakehouse": {
       "label": "Huis aan het meer",
       "description": "2 slaapkamers met terras — retraite aan het water"
+    },
+    "office-hallway": {
+      "label": "Twee kantoren en een hal",
+      "description": "Hal met de ingang in het midden, aan elke kant een apart kantoor"
+    },
+    "office-practice": {
+      "label": "Praktijk met hal en badkamer",
+      "description": "Apart kantoor, hal bij de ingang en badkamer, om klanten te ontvangen"
+    },
+    "office-meeting": {
+      "label": "Kantoor en vergaderen, met badkamer",
+      "description": "Werkplek en vergadertafel in één ruimte, plus een badkamer"
+    },
+    "office-kitchen": {
+      "label": "Kantoor met keuken",
+      "description": "Keuken bij de ingang, daarna het kantoor en een badkamer"
+    },
+    "office-team": {
+      "label": "Open teamkantoor, L-vorm",
+      "description": "Eén open ruimte van drie modules, elk anders ingericht"
     }
   },
   "quickPresets": {
@@ -1082,36 +1158,15 @@
     "haveTitle": "Ik heb grond",
     "haveText": "Ik heb al een stuk grond. Vul je adres en de gegevens in en teken daarna je bouwvlak op de kaart.",
     "haveCta": "Grondgegevens invullen",
-    "browseTitle": "Marktplaats bekijken",
-    "browseText": "Op zoek naar de juiste kavel? Bekijk beschikbare percelen in Roemenië met geschiktheidsscores en prijzen.",
-    "browseCta": "Percelen bekijken",
     "playTitle": "Laat me spelen",
     "playText": "Verken het platform. Spring direct in het ontwerpproces met een leeg canvas en presets.",
     "playCta": "Begin met verkennen",
-    "sellQuestion": "Heb je grond die je wilt verkopen?",
-    "sellText": "Zet je perceel op de ModulCA-marktplaats en bereik kopers die klaar zijn om te bouwen.",
-    "listLand": "Mijn grond aanbieden",
+    "sellQuestion": "Heb je grond te koop of te huur?",
     "back": "Terug",
-    "filters": "Filters",
-    "clearAll": "Alles wissen",
-    "areaM2": "Oppervlakte (m²)",
-    "priceEur": "Prijs (EUR)",
-    "min": "Min",
-    "max": "Max",
     "zoning": "Bestemming",
-    "allTypes": "Alle typen",
     "zone_residential": "Wonen",
-    "zone_mixed": "Gemengd",
     "zone_commercial": "Commercieel",
     "mixedUse": "Gemengd gebruik",
-    "city": "Stad",
-    "allCities": "Alle steden",
-    "minScore": "Min. geschiktheidsscore",
-    "terrainsFound": "{count, plural, one {perceel gevonden} other {percelen gevonden}}",
-    "marketTitle": "Grondmarktplaats",
-    "marketSubtitle": "Bekijk beschikbare percelen voor je modulaire project",
-    "noMatch": "Geen percelen voldoen aan je filters.",
-    "clearFilters": "Filters wissen",
     "detailsTitle": "Gegevens van je grond",
     "detailsSubtitle": "Vertel ons over je perceel, dan helpen we je de beste modulaire indeling te plannen.",
     "location": "Locatie",
@@ -1127,7 +1182,6 @@
     "utilitiesAvailable": "Beschikbare nutsvoorzieningen",
     "water": "Water",
     "electricity": "Elektriciteit",
-    "electric": "Stroom",
     "gas": "Gas",
     "sewer": "Riolering",
     "documentation": "Documenten",
@@ -1143,27 +1197,8 @@
     "layoutFamily": "Gezinswoning (9 modules)",
     "layoutCompact": "Compact huis (4 modules)",
     "startDesigning": "Begin met ontwerpen op mijn grond",
-    "status_available": "beschikbaar",
-    "status_reserved": "gereserveerd",
-    "status_sold": "verkocht",
-    "viewDetails": "Details bekijken",
-    "useTerrain": "Perceel gebruiken",
-    "area": "Oppervlakte",
-    "price": "Prijs",
-    "perM2": "EUR/m²",
-    "score": "Score",
-    "zoningStatus": "Bestemming en status",
-    "utilities": "Nutsvoorzieningen",
-    "projectCost": "Geschatte projectkosten",
-    "terrain": "Perceel",
-    "estModules": "~{count} modules (Standaard)",
-    "estTotal": "Geschat totaal",
-    "seller": "Contact verkoper",
-    "useThisTerrain": "Dit perceel gebruiken",
-    "savedFav": "❤️ Opgeslagen",
-    "saveFav": "🤍 Opslaan",
-    "mailSubject": "Vraag over {title}",
-    "contactSeller": "Verkoper contacteren"
+    "sellCta": "Schrijf ons",
+    "sellAbout": "Ik heb grond te koop of te huur."
   },
   "land": {
     "loadingMap": "Kaart laden...",
@@ -1207,6 +1242,7 @@
     "cat_house": "huis",
     "cat_studio": "studio",
     "cat_cabin": "hut",
+    "cat_office": "kantoor",
     "presetModules": "{count, plural, one {# module} other {# modules}}",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} geplaatst",
     "clearAll": "Alles wissen",
@@ -1263,7 +1299,10 @@
     "structureType": "Constructietype",
     "timberFrame": "Modulair houtskelet",
     "thermal": "Thermische prestatie",
-    "uValue": "Wand U ≈ {u} W/(m²·K) (wand 25 cm)",
+    "uValue": "Wand U ≈ {u} W/(m²·K) (wand {cm} cm)",
+    "wallOf_basic": "Seizoenswand {cm} cm, U ≈ {u}",
+    "wallOf_standard": "Wand voor het hele jaar {cm} cm, U ≈ {u}",
+    "wallOf_premium": "Beter geïsoleerde wand {cm} cm, U ≈ {u}",
     "pass": "VOLDOET",
     "uEstimate": "schatting",
     "statistics": "Projectstatistieken",
@@ -1318,7 +1357,7 @@
     "selectForSummary": "Kies een stijl om het overzicht te zien.",
     "chooseTitle": "Kies je stijlrichting",
     "chooseText": "Kies een stijl om je moodboard te maken en de materialen op alle modules toe te passen.",
-    "unlockHint": "Upgrade naar Premium om 5 extra stijlen te ontgrendelen.",
+    "unlockHint": "Upgrade naar Premium om 4 extra stijlen te ontgrendelen.",
     "upgradeUnlock": "Upgraden om te ontgrendelen",
     "select": "Deze stijl kiezen",
     "change": "Stijl wijzigen",
@@ -1335,7 +1374,7 @@
     "selectDirection": "Kies een stijlrichting om je ontwerpoverzicht te zien.",
     "allUnlocked": "Alle 8 stijlen ontgrendeld",
     "betaBonus": "(bètabonus)",
-    "freeTier": "Gratis: 3 stijlen • Premium: alle 8 stijlen",
+    "freeTier": "Gratis: 4 stijlen • Premium: alle 8 stijlen",
     "autoApply": "Elke stijl past vloer-, wand- en kleurmaterialen automatisch toe op alle modules.",
     "boardTitle": "Jouw moodboard",
     "boardText": "Verzamel inspiratie — upload foto's, plak URL's of kies uit onze bibliotheek. Sleep om te herordenen.",
@@ -1529,6 +1568,7 @@
     "velvet": "Fluweel",
     "brass": "Messing",
     "terrazzo": "Terrazzo",
+    "timber-panelling": "houten bekleding",
     "alabaster": "albast",
     "ivory": "ivoor",
     "parchment": "perkament",
@@ -1769,39 +1809,6 @@
     "white-oak": "Wit eiken",
     "smoked-oak": "Gerookt eiken",
     "grey-oak": "Grijs eiken",
-    "sunny-hillside-plot-baneasa": "Zonnige hellingkavel — Băneasa",
-    "south-facing-residential-plot-with-panoramic-city-views-quiet-neighborhood-with-mature-lime-trees-along-the-perimeter-paved-access-road-and-street-lighting-walking-distance-to-baneasa-shopping-city-and-the-american-school-ideal-for-a-modern-modular-home-with-garden-space-puz-approved-for-p-1-construction": "Op het zuiden gerichte woonkavel met panoramisch uitzicht op de stad. Rustige buurt met volwassen linden rondom, verharde toegangsweg en straatverlichting. Op loopafstand van Băneasa Shopping City en de American School. Ideaal voor een moderne modulaire woning met tuin. PUZ goedgekeurd voor P+1.",
-    "central-mixed-use-lot-cluj-napoca": "Centrale kavel voor gemengd gebruik — Cluj-Napoca",
-    "prime-location-5-min-walk-from-piata-unirii-mixed-zoning-utr-m3-allows-ground-floor-commercial-with-residential-above-street-level-visibility-heavy-foot-traffic-fiber-optic-and-5g-coverage-neighboring-buildings-renovated-perfect-for-a-showroom-office-modular-concept": "Toplocatie op 5 minuten lopen van Piața Unirii. Gemengde bestemming (UTR_M3): winkels op de begane grond met wonen erboven. Zichtlocatie met veel voetgangers. Glasvezel en 5G. Gerenoveerde buurpanden. Perfect voor een modulair showroom- en kantoorconcept.",
-    "mountain-view-estate-brasov": "Landgoed met bergzicht — Brașov",
-    "spectacular-1200-m2-estate-at-the-foot-of-tampa-mountain-with-unobstructed-views-of-postavaru-peak-bordered-by-forest-on-the-north-side-natural-spring-50m-away-gravel-access-road-maintained-by-local-association-geotechnical-study-available-perfect-for-an-eco-friendly-modular-retreat-or-b-b": "Spectaculair terrein van 1200 m² aan de voet van de Tâmpa-berg met vrij zicht op de Postăvaru-top. Aan de noordkant begrensd door bos, natuurlijke bron op 50 m. Grindweg onderhouden door een plaatselijke vereniging. Geotechnisch onderzoek beschikbaar. Perfect voor een ecologisch modulair toevluchtsoord of B&B.",
-    "commercial-corner-timisoara": "Commerciële hoekkavel — Timișoara",
-    "high-visibility-corner-lot-on-bulevardul-cetatii-in-timisoara-s-rapidly-expanding-west-side-commercial-zoning-allows-office-retail-or-hospitality-use-parking-for-15-cars-on-site-tramway-stop-50m-away-adjacent-to-new-residential-developments-with-2000-apartments-three-phase-electricity-already-connected": "Goed zichtbare hoekkavel aan de Bulevardul Cetății in het snelgroeiende westen van Timișoara. Commerciële bestemming: kantoor, winkel of horeca. Parkeren voor 15 auto's op eigen terrein. Tramhalte op 50 m. Naast nieuwbouw met ruim 2000 appartementen. Krachtstroom al aangesloten.",
-    "garden-neighborhood-plot-sibiu": "Kavel in tuinwijk — Sibiu",
-    "flat-rectangular-lot-in-sibiu-s-sought-after-selimbar-extension-new-development-zone-with-asphalt-roads-street-lighting-and-all-utilities-at-the-boundary-walk-to-promenada-mall-schools-and-dumbrava-park-neighbors-have-already-built-modern-homes-cu-certificat-de-urbanism-obtained-valid-until-2027": "Vlakke, rechthoekige kavel in de gewilde uitbreiding Șelimbăr van Sibiu. Nieuwe wijk met asfaltwegen, straatverlichting en alle nutsvoorzieningen aan de erfgrens. Op loopafstand van Promenada Mall, scholen en het Dumbrava-park. De buren hebben al moderne woningen gebouwd. CU (Certificat de Urbanism) verkregen, geldig tot 2027.",
-    "coastal-retreat-eforie-nord": "Kustretraite — Eforie Nord",
-    "seaside-plot-300m-from-the-black-sea-beach-in-eforie-nord-gentle-slope-toward-the-water-ensures-sea-views-from-any-modular-structure-perfect-for-a-vacation-home-or-glamping-business-with-high-airbnb-rental-potential-june-september-paved-road-public-water-supply-seasonal-electricity-demand-covered-by-3-phase-connection": "Kavel op 300 m van het Zwarte Zeestrand in Eforie Nord. Dankzij de lichte helling naar het water heeft elke modulaire constructie zeezicht. Perfect voor een vakantiewoning of glampingbedrijf met veel verhuurpotentieel (juni–september). Verharde weg, waterleiding, seizoensvraag naar stroom gedekt door krachtstroomaansluiting.",
-    "rural-homestead-barsana-maramures": "Landelijke hofstede — Bârsana, Maramureș",
-    "expansive-2000-m2-flat-terrain-in-the-heart-of-maramures-near-the-famous-barsana-monastery-surrounded-by-traditional-wooden-homes-apple-orchards-and-hay-fields-well-water-on-site-electricity-connected-ideal-for-a-self-sustaining-homestead-with-multiple-modules-workshop-and-garden-incredibly-affordable-at-15-m2": "Ruim vlak terrein van 2000 m² in het hart van Maramureș, bij het beroemde klooster van Bârsana. Omringd door traditionele houten huizen, appelboomgaarden en hooilanden. Waterput op het terrein, stroom aangesloten. Ideaal voor een zelfvoorzienende hofstede met meerdere modules, werkplaats en tuin. Zeer betaalbaar: €15/m².",
-    "tech-district-lot-cluj-napoca": "Kavel in de techwijk — Cluj-Napoca",
-    "in-the-heart-of-cluj-s-booming-tech-hub-near-tetarom-business-park-mixed-zoning-allows-co-working-modules-startup-offices-or-showrooms-fiber-internet-and-5g-already-connected-at-boundary-walking-distance-to-3-it-company-headquarters-plot-includes-a-small-existing-structure-60-m2-that-can-be-demolished-or-repurposed": "In het hart van de bloeiende techhub van Cluj, bij bedrijvenpark Tetarom. Gemengde bestemming: coworkingmodules, startupkantoren of showrooms. Glasvezel en 5G al aan de erfgrens. Op loopafstand van 3 IT-hoofdkantoren. Er staat een klein gebouw (60 m²) dat gesloopt of hergebruikt kan worden.",
-    "lakeside-parcel-snagov": "Perceel aan het meer — Snagov",
-    "peaceful-800-m2-lakeside-property-with-15m-direct-water-frontage-on-snagov-lake-mature-willow-trees-provide-natural-shade-private-dock-possibility-year-round-paved-road-access-from-dn1-popular-area-for-weekend-homes-strong-resale-value-25-min-drive-to-bucharest-otopeni-airport": "Rustig perceel van 800 m² met 15 m oever aan het Snagov-meer. Volwassen wilgen geven natuurlijke schaduw. Eigen steiger mogelijk. Het hele jaar bereikbaar via verharde weg vanaf de DN1. Geliefd gebied voor weekendhuizen — goede doorverkoopwaarde. 25 minuten rijden van luchthaven Otopeni.",
-    "vineyard-plot-dealu-mare-prahova": "Wijngaardkavel — Dealu Mare, Prahova",
-    "scenic-950-m2-plot-in-the-famous-dealu-mare-wine-region-south-facing-slope-with-excellent-sun-exposure-abandoned-vineyard-rows-can-be-restored-or-cleared-for-building-access-via-communal-road-stunning-views-of-the-carpathian-foothills-ideal-for-a-wine-country-modular-retreat-or-agritourism-project": "Schilderachtige kavel van 950 m² in de bekende wijnstreek Dealu Mare. Helling op het zuiden met uitstekende zon. Verlaten wijnrijen kunnen worden hersteld of gerooid om te bouwen. Toegang via een gemeenteweg. Prachtig uitzicht op de Karpatische uitlopers. Ideaal voor een modulair wijnretraite of agrotoerismeproject.",
-    "industrial-conversion-oradea": "Industriële herbestemming — Oradea",
-    "former-industrial-yard-in-oradea-s-regenerating-iosia-district-700-m2-flat-concrete-pad-minimal-site-preparation-needed-for-modular-placement-heavy-duty-electrical-connection-100-kva-neighbors-include-new-apartment-complexes-and-a-co-working-space-zoned-mixed-use-ideal-for-a-modular-office-campus-or-retail-pop-up": "Voormalig industrieterrein in de opknappende wijk Iosia in Oradea. Vlakke betonplaat van 700 m² — nauwelijks voorbereiding nodig voor modules. Zware stroomaansluiting (100 kVA). Buren: nieuwe appartementencomplexen en een coworkingruimte. Gemengde bestemming, ideaal voor een modulaire kantorencampus of pop-upwinkel.",
-    "forest-edge-retreat-rasnov": "Retraite aan de bosrand — Râșnov",
-    "idyllic-600-m2-plot-at-the-edge-of-a-spruce-forest-3-km-from-medieval-rasnov-citadel-gentle-south-facing-slope-with-views-toward-piatra-craiului-massif-quiet-no-through-traffic-road-two-neighboring-plots-already-have-modern-homes-septic-solution-required-perfect-for-a-mountain-modular-cabin-or-airbnb-retreat": "Idyllische kavel van 600 m² aan de rand van een sparrenbos, 3 km van de middeleeuwse burcht van Râșnov. Zachte zuidhelling met zicht op het Piatra Craiului-massief. Stille weg zonder doorgaand verkeer. Op twee buurkavels staan al moderne woningen. Septische voorziening nodig. Perfect voor een modulaire berghut of verhuurretraite.",
-    "bucharest": "Boekarest",
-    "brasov": "Brașov",
-    "timisoara": "Timișoara",
-    "timis": "Timiș",
-    "constanta": "Constanța",
-    "barsana": "Bârsana",
-    "maramures": "Maramureș",
-    "rasnov": "Râșnov",
-    "urlati": "Urlați",
     "hand-scraped-solid-oak-planks": "Handgeschaafde massief eiken planken",
     "solid-oak-20-mm-hand-scraped-and-oiled-widths-up-to-18-cm": "Massief eiken, 20 mm, handgeschaafd en geolied, breedtes tot 18 cm",
     "natural-oil": "Natuurlijke olie",
@@ -2044,8 +2051,9 @@
     },
     "usesSection": {
       "title": "Wat voor bijgebouw wil je?",
-      "subtitle": "We beginnen met drie: prieel, schuur en zomerkeuken. De beelden zijn conceptrenders; we hebben nog geen gebouwde projecten.",
-      "more": "Bekijk alles (nog {count})"
+      "subtitle": "Kies een maat en bekijk voorbeelden. De beelden zijn conceptrenders of AI-beelden, elk met een eigen label; we hebben nog geen gebouwde projecten.",
+      "tab": "{count, plural, one {# module} other {# modules}}",
+      "examples": "{count, plural, one {# voorbeeld} other {# voorbeelden}}"
     },
     "route": {
       "possible": {
@@ -2066,7 +2074,11 @@
       },
       "height": "De vergunningsvrije route staat hoogstens 2,50 m hoogte toe. De lage module heeft circa 1,90 m vrij; de lage verzonken module, 15 cm in de grond in een gedraineerde grindbak, heeft circa 2,20 m vrij en blijft 2,50 m boven het maaiveld. De middelhoge (3,00 m) en hoge module (3,30 m) vragen meestal een melding of een vergunning.",
       "disclaimer": "Indicatieve informatie voor Roemenië; deze vervangt geen deskundig advies. De gemeente neemt de definitieve beslissing. Voor details, wijzigingen of aanpassing aan je perceel kun je praten met een specialist uit ons team of een externe specialist met wie we samenwerken. In andere landen gelden andere regels.",
-      "disclaimerLink": "Schrijf ons"
+      "disclaimerLink": "Schrijf ons",
+      "over20": {
+        "chip": "Boven 20 m²: meestal een melding",
+        "text": "Boven 20 m² geldt de vergunningsvrije route niet meer. In een dorp, tot 50 m² samen met de andere bijgebouwen, buiten beschermde zones en dorpen in grootstedelijke gebieden, is de waarschijnlijke route een melding. In een stad of boven 50 m² is meestal een vergunning nodig. De wet noemt niet elk gebruik duidelijk, bijvoorbeeld een kantoor of een gym: vraag het schriftelijk aan de gemeente."
+      }
     },
     "sizes": {
       "title": "Bijgebouwen van modules van 3 × 3 m",
@@ -2328,19 +2340,19 @@
         "fit2": "Een kleine tafel bij de keuken",
         "fit3": "Een buitenbank, stoelen en een lage tafel",
         "metaTitle": "Tuinlounge en zomerkeuken onder één dak",
-        "metaDescription": "Twee open modules van 3 × 3 m: zomerkeuken en zithoek onder één dak. Op het platteland waarschijnlijk vergunningsvrij, met de lage module. Concept.",
+        "metaDescription": "Twee open modules van 3 × 3 m: zomerkeuken en zithoek onder één dak. Op het platteland waarschijnlijk met een melding. Concept.",
         "headline": "Buiten koken en zitten, onder één dak",
         "b1": "Wie kookt, blijft in het gesprek.",
         "b2": "Open naar de tuin of het zwembad: vanaf de bank zie je alles.",
         "b3": "Twee modules blijven onder 20 m² grondoppervlak; let op: die grens telt samen met de andere bijgebouwen op het perceel.",
         "b4": "Gevel en verlichting kies je uit de opties hieronder.",
-        "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan het werkblad en blijft op de vergunningsvrije route, als het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is de reserve. De middelhoge module is ruimer, maar vraagt meestal een melding.",
-        "route": "Waarschijnlijk vergunningsvrij (P2), onder voorwaarden. De wet noemt de zomerkeuken; een open lounge lijkt op een overdekt terras, maar dat moet nog bevestigd worden. Met glas gesloten wordt het een kamer, en verandert de route. De voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij). Water en afvoer voor de spoelbak worden apart aangesloten, door een loodgieter.",
+        "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan het werkblad en blijft onder de hoogtegrens, als de gemeente de vergunningsvrije route bevestigt en het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is de reserve. De middelhoge module is ruimer en gaat met een melding.",
+        "route": "Waarschijnlijk een melding (P3): de voorzichtige keuze. De wet noemt de zomerkeuken, maar niet de lounge, ook al lijkt die op een overdekt terras. Daarom rekenen we niet op de vergunningsvrije route. Met glas gesloten wordt het een kamer. In een stad of een beschermde zone is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Waarschijnlijk P3 (melding). Bevestigt de gemeente schriftelijk dat het vergunningsvrij kan, dan past P2, met de lage of lage verzonken module. Water en afvoer voor de spoelbak worden apart aangesloten, door een loodgieter.",
         "q1": "Past het bij een zwembad?",
         "a1": "Ja, als plek om te zitten en te koken. Een douche, een kleedruimte of de zwembadtechniek vragen andere modules en waarschijnlijk een andere vergunningsroute.",
         "q2": "Kan ik de lounge met glas sluiten?",
-        "a2": "Dat kan, met panoramische beglazing, maar een gesloten lounge wordt een kamer: de vergunningsroute verandert, waarschijnlijk naar een melding. Beslis het voor je bestelt.",
+        "a2": "Dat kan, met panoramische beglazing, maar een gesloten lounge wordt een kamer en kan een andere vergunningsroute vragen. Beslis het voor je bestelt.",
         "q3": "Hoeveel gasten passen erin?",
         "a3": "In de zitmodule passen een bank van circa 1,80 m, twee fauteuils en een salontafel; in de keuken een tafel met twee stoelen. Voor grotere maaltijden zet je er een prieel naast."
       },
@@ -2368,9 +2380,9 @@
         "b2": "Gereedschap hangt in het zicht aan de werkwand, materialen staan op de planken.",
         "b3": "De deur zit aan de voorkant, de andere drie wanden blijven dicht, voor planken en gereedschap.",
         "b4": "Dezelfde module heeft ook een indeling als schuur, als je behoeften veranderen.",
-        "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan de bank en blijft op de vergunningsvrije route, als het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is krap om staand te werken. Werk je er urenlang, dan is de middelhoge module (circa 2,40 m vrij) comfortabeler, met een melding.",
-        "route": "Waarschijnlijk vergunningsvrij (P2), nog te bevestigen. De wet noemt de schuur; een werkplaats valt onder „en dergelijke”, wat niet zeker is. Op het platteland, met de lage of lage verzonken module en zonder fundering, is de waarschijnlijke route vergunningsvrij; anders een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij). Met de middelhoge module: P3 (melding).",
+        "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan de bank en blijft onder de hoogtegrens, als de gemeente de vergunningsvrije route bevestigt en het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is krap om staand te werken. Werk je er urenlang, dan is de middelhoge module (circa 2,40 m vrij) comfortabeler, met een melding.",
+        "route": "Waarschijnlijk een melding (P3): de voorzichtige keuze. De wet noemt de schuur; een werkplaats zou onder „en dergelijke” vallen, wat niet zeker is. Daarom rekenen we niet op de vergunningsvrije route. In een stad of een beschermde zone is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Waarschijnlijk P3 (melding). Bevestigt de gemeente schriftelijk dat het vergunningsvrij kan, dan past P2, met de lage of lage verzonken module.",
         "q1": "Kan ik groot elektrisch gereedschap gebruiken?",
         "a1": "Ja, als de elektrische installatie erop berekend is. Een erkende elektricien bepaalt de stopcontacten, de zekeringen en de kabel vanaf het huis.",
         "q2": "Wat doe ik met stof en zaagsel?",
@@ -2469,33 +2481,47 @@
         "a2": "Een dak op palen, open aan de zijkanten, moet tegen wind verankerd worden. Een specialist bepaalt de verbinding met de poeren of palen, afhankelijk van waar je woont.",
         "q3": "Waar gaat het regenwater heen?",
         "a3": "Het dak is plat, met een licht afschot en een EPDM-membraan, en het water verzamelt zich aan één rand. De goot en waar het water heen gaat, kies je bij de montage."
+      },
+      "kitchen-dining-storage": {
+        "name": "Zomerkeuken, eethoek en berging",
+        "tagline": "Koken, eten en opruimen onder één dak.",
+        "intro": "Drie modules op een rij: de zomerkeuken, een overdekte eethoek en een berging met dubbele deuren.",
+        "fit1": "Een aanrecht met spoelbak en koelkast",
+        "fit2": "Een picknicktafel met twee banken, onder het dak",
+        "fit3": "Een berging met planken en plek voor de grasmaaier",
+        "metaTitle": "Zomerkeuken met overdekte eethoek en berging",
+        "metaDescription": "Een concept op drie modules van 3 × 3 m: zomerkeuken, overdekte eethoek en berging. Plattegrond, maten en de waarschijnlijke route."
+      },
+      "office-bath-terrace": {
+        "name": "Kantoor met badkamer en terras",
+        "tagline": "Werken in de tuin, zonder terug naar huis te lopen.",
+        "intro": "Drie modules op een rij: een overdekt terras, een kantoor met glas en een badkamer. Water en afvoer worden apart aangesloten.",
+        "fit1": "Een overdekt terras met twee stoelen",
+        "fit2": "Een bureau met stoel, lades en een bank",
+        "fit3": "Een badkamer met douche, wastafel en toilet",
+        "metaTitle": "Tuinkantoor met badkamer en overdekt terras",
+        "metaDescription": "Een concept op drie modules van 3 × 3 m: kantoor met glas, badkamer en overdekt terras. Plattegrond, maten en de waarschijnlijke route."
+      },
+      "lounge-kitchen-terrace": {
+        "name": "Lounge, keuken, terras en berging",
+        "tagline": "Alles voor buiten, in één vierkant.",
+        "intro": "Vier modules, twee bij twee: lounge en terras vooraan, zomerkeuken en berging erachter.",
+        "fit1": "Een buitenbank, twee stoelen en een lage tafel",
+        "fit2": "Een keuken met aanrecht, spoelbak en koelkast",
+        "fit3": "Een overdekt terras en een berging met planken",
+        "metaTitle": "Lounge, zomerkeuken, terras en berging",
+        "metaDescription": "Een concept op vier modules van 3 × 3 m, twee bij twee: lounge, zomerkeuken, terras en berging. Plattegrond, maten en de waarschijnlijke route."
+      },
+      "office-gym-bath": {
+        "name": "Kantoor, gym, badkamer en terras",
+        "tagline": "Werken, trainen en douchen in één gebouw.",
+        "intro": "Vier modules op een rij: terras, kantoor, gym en badkamer. Vloerbelasting en ventilatie van de gym vragen een specialist.",
+        "fit1": "Een overdekt terras en een kantoor met glas en een bank",
+        "fit2": "Een gym met een rek, een bank en dumbbells",
+        "fit3": "Een badkamer met douche, wastafel en toilet",
+        "metaTitle": "Tuinkantoor en gym met badkamer",
+        "metaDescription": "Een concept op vier modules van 3 × 3 m op een rij: kantoor, gym, badkamer en overdekt terras. Plattegrond, maten en de waarschijnlijke route."
       }
-    },
-    "platform": {
-      "title": "Wat je op het platform doet",
-      "subtitle": "Echte schermafbeeldingen uit een demoproject. Sommige schermen zijn nog Engelstalig; tekeningen en vergunningsroute zijn indicatief.",
-      "land": {
-        "title": "Grond",
-        "text": "Teken je zone op de kaart en plaats modules op het raster.",
-        "alt": "Kaart met getekende zone en twee geplaatste modules"
-      },
-      "model": {
-        "title": "3D",
-        "text": "Bekijk de modules in 3D en verplaats de meubels.",
-        "alt": "3D-weergave van twee ingerichte modules"
-      },
-      "render": {
-        "title": "Renders",
-        "text": "Kies standpunt en licht en genereer het beeld.",
-        "alt": "Interieurvoorbeeld bij daglicht"
-      },
-      "paperwork": {
-        "title": "Papieren",
-        "text": "Indicatieve tekeningen en de stappen van de Roemeense vergunningsroute.",
-        "alt": "Lijst met vergunningsstappen"
-      },
-      "demo": "Probeer het in het demoproject, zonder account →",
-      "credit": "Kaart © OpenStreetMap-bijdragers"
     },
     "annexPage": {
       "concept": "Concept. ModulCA heeft nog geen gebouwde bijgebouwen: de teksten en beelden beschrijven het ontwerp in de app, geen opgeleverd gebouw.",
@@ -2532,8 +2558,85 @@
     "status": {
       "first": "Eerste pakket",
       "soon": "Binnenkort",
-      "request": "Op aanvraag",
-      "legend": "De labels tonen wanneer we het dossier gaan verkopen, niet welke papieren de gemeente vraagt. „Eerste pakket”: daarmee start de verkoop, binnenkort. „Binnenkort”: volgt daarna, meestal met een melding of vergunning. „Op aanvraag”: schrijf ons, dan bespreken we het, meestal met een vergunning."
+      "request": "Op aanvraag"
+    },
+    "package": {
+      "none": "Waarschijnlijk vergunningsvrij · dossier {price}",
+      "notification": "Waarschijnlijk een melding · dossier {price}, met geschatte handtekeningen",
+      "ac": "Vergunning · dossier vanaf {price}, plus handtekeningen",
+      "note": "De route en de dossierprijs zijn de waarschijnlijke voor een perceel in een dorp, naast een huis. In een stad of aan de rand ervan is meestal een vergunning nodig. “Vergunningsvrij” betekent dat aan alle voorwaarden van de wet is voldaan, waaronder hoogstens 20 m² samen met je andere bijgebouwen en hoogstens 2,5 m hoog; de module in de beelden is circa 3 m. De dossiers zijn nog niet te koop."
+    },
+    "life": {
+      "title": "Zo zou het er bij jou uit kunnen zien",
+      "badge": "AI-beeld, ter indicatie",
+      "alt": "AI-beeld, ter indicatie: {name}, {scene}",
+      "prev": "Vorige afbeelding",
+      "next": "Volgende afbeelding",
+      "set": "Hoek {n}",
+      "house": "Klein huis: op aanvraag, meestal een bouwvergunning",
+      "more": "Bekijk een vergelijkbaar voorbeeld",
+      "ask": "Schrijf ons over het huis",
+      "scenes": {
+        "day": "overdag",
+        "morning": "in de ochtend",
+        "sunset": "bij zonsondergang",
+        "evening": "in de avond",
+        "night": "in de nacht",
+        "spring": "in de lente",
+        "autumn": "in de herfst",
+        "winter": "in de winter",
+        "rain": "in de regen",
+        "fog": "in de mist",
+        "friends": "met vrienden",
+        "dogs": "met de honden",
+        "balloons": "met de kinderen",
+        "family": "met het gezin",
+        "barbecue": "bij de barbecue",
+        "flowers": "tussen de bloemen",
+        "dark": "ook in donker hout"
+      },
+      "items": {
+        "gazebo": {
+          "name": "Tuinprieel: 1 module",
+          "text": "Vloer, palen en dak, fijn in elk seizoen. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan het hoger lijken."
+        },
+        "summer-kitchen": {
+          "name": "Zomerkeuken: 1 module",
+          "text": "Koken en eten in de tuin, onder een dak. De barbecue op de beelden is niet inbegrepen. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan ze hoger lijken."
+        },
+        "garden-office": {
+          "name": "Tuinkantoor: 1 module",
+          "text": "Eén gesloten module, in elk seizoen. De pergola in de tuin is niet inbegrepen."
+        },
+        "two-terrace": {
+          "name": "Tuinstudio: 2 modules + overdekt terras",
+          "text": "Het overdekte terras is ook een module en telt dus mee: 3 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+        },
+        "three-terrace": {
+          "name": "Grote studio: 3 modules + overdekt terras",
+          "text": "Het overdekte terras is ook een module en telt dus mee: 4 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+        },
+        "l-house": {
+          "name": "L-vormig huis: 4 modules + overdekt terras",
+          "text": "Het overdekte terras is ook een module en telt dus mee: 5 modules in totaal. Dit is een klein huis, geen bijgebouw. Bekijk het vanuit twee hoeken."
+        },
+        "garden-storage": {
+          "name": "Tuinberging: 1 module",
+          "text": "Gereedschap, dozen en de maaier op hun plek. De deuren staan wijd open, zodat je binnen kunt kijken. De regel hieronder geldt voor de lage versie, hooguit 2,5 m. Op de beelden kan ze hoger lijken."
+        },
+        "craft-workshop": {
+          "name": "Werkplaats: 1 module",
+          "text": "Eén gesloten module met een werkbank, een gereedschapswand en een glazen voorkant."
+        },
+        "sauna": {
+          "name": "Sauna met terras: 2 modules",
+          "text": "De sauna en het overdekte terras met ligstoelen zijn twee modules onder één dak. Ertussen blijft een paal van de constructie zichtbaar."
+        },
+        "guest-room": {
+          "name": "Gastenverblijf: 2 modules",
+          "text": "Een slaapkamer met een glazen voorkant en een badkamer. Er wordt geslapen, dus meestal is een bouwvergunning nodig."
+        }
+      }
     }
   },
   "viewer3d": {
@@ -2608,6 +2711,18 @@
     "house3d": "Huis in 3D"
   },
   "ui": {
+    "partition-wall": "Binnenwand",
+    "inner-door": "Binnendeur",
+    "living-room": "Woonkamer",
+    "hallway": "Gang",
+    "terrace": "Terras",
+    "gazebo": "Prieel",
+    "summer-kitchen": "Zomerkeuken",
+    "sauna": "Sauna",
+    "workshop": "Werkplaats",
+    "garden-office": "Tuinkantoor",
+    "artist-studio": "Kunstenaarsatelier",
+    "garden-lounge": "Tuinlounge",
     "with-garden": "Met tuin",
     "save-image": "Afbeelding opslaan",
     "download": "Downloaden",
@@ -2724,7 +2839,7 @@
     "preset-layouts": "Kant-en-klare inrichtingen",
     "premium": "Premium",
     "flooring-material": "Vloer",
-    "wall-color": "Wandkleur",
+    "wall-finish": "Wandafwerking",
     "fixtures-installations": "Voorzieningen en installaties",
     "toggle-fixtures-for-this-module-these-affect-cost-and-technical-drawings": "Zet voorzieningen voor deze module aan of uit. Ze beïnvloeden de prijs en de tekeningen.",
     "electrical": "Elektra",
@@ -2883,6 +2998,7 @@
     "ai-architect-consultant": "AI-adviseur",
     "neufert-based-planning-advice": "Inrichtingsadvies volgens Neufert",
     "fit": "Passend",
+    "black-and-white": "Zwart-wit",
     "mep-summary": "Overzicht installaties",
     "outlets-1-switch-panel": "stopcontacten, 1 groepenkast",
     "lighting-led-recessed": "Verlichting: LED-inbouw,",
@@ -2930,6 +3046,102 @@
     "mouse": "de muis",
     "to-look-around": "om rond te kijken",
     "walk-freely-through-rooms-no-wall-collision": "Loop vrij door de kamers; wanden houden je niet tegen",
+    "what-are-the-minimum-room-sizes-for-a-2-bedroom-home": "Wat zijn de minimale kamermaten voor een huis met 2 slaapkamers?",
+    "what-is-the-ideal-kitchen-work-triangle": "Wat is de ideale werkdriehoek in de keuken?",
+    "how-many-modules-do-i-need-for-a-family-of-4": "Hoeveel modules heb ik nodig voor een gezin van 4?",
+    "what-are-the-romanian-building-permit-requirements": "Wat zijn de eisen voor een bouwvergunning in Roemenië?",
+    "explain-optimal-solar-orientation-for-living-spaces": "Leg de beste zonoriëntatie voor woonruimtes uit",
+    "what-clearances-are-needed-around-a-dining-table": "Hoeveel vrije ruimte is er nodig rond een eettafel?",
+    "space-planning": "Ruimte-indeling",
+    "room-dimensions-clearances": "Kamermaten, vrije ruimte",
+    "furniture-layout": "Meubelopstelling",
+    "ergonomic-spacing-standards": "Ergonomische afstanden",
+    "modular-system": "Modulair systeem",
+    "3-3m-module-specifications": "Gegevens van de module van 3×3 m",
+    "romanian-regulations": "Roemeense regelgeving",
+    "building-permits-cu-setbacks": "Bouwvergunningen, CU, afstand tot de grens",
+    "sustainability": "Duurzaamheid",
+    "clt-passive-design-orientation": "CLT, passief ontwerp, oriëntatie",
+    "ai-architect": "AI-architect",
+    "neufert-standards": "Neufert-normen",
+    "powered-by-neufert-s-architects-data-the-definitive-reference-for-architectural-planning-standards-adapted-for-modular-construction": "Gebaseerd op Neufert, het naslagwerk voor maten en ontwerpnormen, aangepast aan modulair bouwen.",
+    "knowledge-base": "Kennisbank",
+    "quick-questions": "Snelle vragen",
+    "note": "Let op:",
+    "this-ai-provides-general-architectural-guidance-based-on-neufert-standards-always-verify-with-a-licensed-architect-for-your-specific-project": "Deze AI geeft algemeen architectonisch advies op basis van de Neufert-normen. Laat je eigen project altijd controleren door een bevoegde architect.",
+    "neufert-ai-architect": "Neufert AI-architect",
+    "ask-me-anything-about-architectural-planning-room-dimensions-furniture-layout-or-modular-home-design": "Vraag me alles over ruimte-indeling, kamermaten, meubelopstelling of het ontwerp van een modulair huis.",
+    "local-kb": "ModulCA-bibliotheek",
+    "articles-used-n": "Gebruikte artikelen: {n}",
+    "tell-me-about-topic": "Vertel me over {topic}",
+    "ask-about-room-dimensions-layout-advice-building-regulations": "Vraag naar kamermaten, indeling, bouwregels...",
+    "based-on-neufert-s-architects-data-press-enter-to-send-shift-enter-for-new-line": "Gebaseerd op Neufert. Enter verstuurt, Shift+Enter begint een nieuwe regel.",
+    "send": "Versturen",
+    "daily-ai-assistant-limit-reached-try-again-tomorrow": "Je hebt de daglimiet van de AI-assistent bereikt. Probeer het morgen opnieuw.",
+
+    "the-assistant-is-busy-right-now-try-again-in-a-minute-if-it-is-still-busy-come-back-later-this-question-was-not-counted": "De assistent is nu bezet. Probeer het over een minuut opnieuw; is hij dan nog bezet, kom later terug. Deze vraag telt niet mee voor je limiet.",
+    "the-ai-assistant-is-not-available-right-now-here-is-a-short-answer-from-our-library-in-english": "De AI-assistent is nu niet beschikbaar. Hier is een kort antwoord uit onze bibliotheek, in het Engels:",
+    "reset-your-password": "Wachtwoord herstellen",
+    "check-your-email-for-a-password-reset-link-it-may-take-a-minute-to-arrive": "Controleer je e-mail: daar staat een link om je wachtwoord te herstellen. Het kan een minuut duren.",
+    "back-to-sign-in": "Terug naar inloggen",
+    "enter-your-email-address-and-we-ll-send-you-a-link-to-reset-your-password": "Vul je e-mailadres in, dan sturen we je een link om je wachtwoord te herstellen.",
+    "demo-mode-password-reset-is-simulated": "Demomodus: het herstellen van het wachtwoord wordt gesimuleerd.",
+    "email-address": "E-mailadres",
+    "you-example-com": "jij@voorbeeld.nl",
+    "sending": "Bezig met versturen...",
+    "send-reset-link": "Link versturen",
+    "remember-your-password": "Weet je je wachtwoord weer?",
+    "auth-service-not-available": "Inloggen is nu niet beschikbaar",
+    "the-link-could-not-be-sent-try-again-in-a-few-minutes": "De link kon niet worden verstuurd. Probeer het over een paar minuten opnieuw.",
+    "library": "Bibliotheek",
+    "books-references": "Boeken en referenties",
+    "architecture-books-references": "Architectuurboeken en referenties",
+    "books-total-of-which-free-are-free-to-read-online-plus-standards-courses-and-curated-resources": "Boeken: {total}, waarvan {free} gratis online te lezen, plus normen, cursussen en gekozen bronnen.",
+    "free-books-via": "Gratis boeken via",
+    "and": "en",
+    "search-books-by-title-or-author": "Zoek op titel of auteur...",
+    "free-books": "Gratis boeken",
+    "essential-books": "Essentiële boeken",
+    "standards-laws": "Normen en wetten",
+    "courses": "Cursussen",
+    "websites": "Websites",
+    "free-architecture-classics": "Gratis architectuurklassiekers",
+    "these-books-are-in-the-public-domain-and-can-be-read-for-free-online-click-read-free-to-open-in-project-gutenberg-internet-archive-or-open-library-no-account-needed-zero-cost": "Deze boeken zijn rechtenvrij en gratis online te lezen. Klik op “Gratis lezen” om ze te openen in Project Gutenberg, Internet Archive of Open Library. Geen account nodig, geen kosten.",
+    "essential-reference-books": "Essentiële naslagwerken",
+    "these-are-the-must-have-books-for-architects-and-builders-most-links-go-to-amazon-where-you-can-buy-the-book-two-go-to-wikipedia-and-one-to-the-publisher-modulca-s-knowledge-articles-distill-their-key-insights-read-our-summaries-first-then-buy-the-ones-most-relevant-to-your-project": "De basisboeken voor architecten en bouwers. De meeste links gaan naar Amazon, waar je het boek kunt kopen; twee gaan naar Wikipedia en één naar de uitgever. De artikelen van ModulCA vatten de belangrijkste inzichten samen: lees eerst onze samenvattingen en koop dan de boeken die bij je project passen.",
+    "resources-n": "Bronnen: {n}",
+    "for-q": "voor “{q}”",
+    "no-resources-found": "Geen bronnen gevonden",
+    "want-ai-powered-answers-from-these-books": "Wil je AI-antwoorden op basis van deze boeken?",
+    "our-neufert-ai-consultant-draws-from-all-these-references-to-answer-your-architecture-questions-instantly": "Onze Neufert AI-adviseur gebruikt deze bronnen om je architectuurvragen direct te beantwoorden.",
+    "ask-ai-consultant": "Vraag de AI-adviseur",
+    "browse-library": "Bekijk de bibliotheek",
+    "book-covers-and-metadata-provided-by": "Boekomslagen en gegevens komen van",
+    "free-books-hosted-by": "Gratis boeken worden gehost door",
+    "read-free": "Gratis lezen",
+    "buy": "Kopen",
+    "yr": "/jr",
+    "book": "boek",
+    "course": "cursus",
+    "law": "wet",
+    "current": "Huidige editie",
+    "30-bc": "~30 v.Chr.",
+    "website": "website",
+    "practical-guides": "Praktische gidsen",
+    "step-by-step-guides-with-checklists-timelines-and-real-costs-everything-you-need-to-go-from-idea-to-move-in-no-architecture-degree-required": "Stapsgewijze gidsen met checklists, planningen en echte kosten. Alles wat je nodig hebt van idee tot verhuizing, zonder architectuurstudie.",
+    "search-guides": "Zoek gidsen...",
+    "actionable-not-academic": "Praktisch, niet theoretisch",
+    "each-guide-includes-checklists-you-can-print-real-cost-estimates-for-2026-and-links-to-official-sources-written-for-first-time-builders-and-experienced-architects-alike": "Elke gids heeft checklists om te printen, echte kostenramingen voor 2026 en links naar officiële bronnen. Geschreven voor wie voor het eerst bouwt en voor ervaren architecten.",
+    "guides-n": "Gidsen: {n}",
+    "no-guides-found": "Geen gidsen gevonden",
+    "need-help-with-your-specific-project": "Hulp nodig bij jouw project?",
+    "our-neufert-ai-consultant-can-answer-questions-about-permits-costs-regulations-and-design-tailored-to-your-situation": "Onze Neufert AI-adviseur beantwoordt vragen over vergunningen, kosten, regels en ontwerp, afgestemd op jouw situatie.",
+    "part-of-the": "Onderdeel van de",
+    "modulca-knowledge-library": "ModulCA-kennisbibliotheek",
+    "guides-are-updated-regularly-with-current-regulations-and-pricing": "De gidsen worden regelmatig bijgewerkt met de actuele regels en prijzen.",
+    "beginner": "beginner",
+    "intermediate": "gemiddeld",
+    "advanced": "gevorderd",
     "press": "Druk op",
     "to-release-cursor": "om de cursor vrij te geven",
     "click-on-any-room-name-below-to-teleport-there-instantly": "Klik op een kamernaam om er direct heen te gaan",

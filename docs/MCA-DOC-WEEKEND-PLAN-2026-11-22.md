@@ -63,7 +63,7 @@ Ai livrat 3 zile intense. Weekend-ul merită liniște. Nu-ți face program dens 
 
 #### E. Google Workspace signup (costin@modulca.eu)
 - **Când**: Când ai €6-7 disponibili
-- **De ce**: Phase 6 marketing credibility — "costin@modulca.eu" vs "costin.telefon@gmail.com" pentru outreach presă
+- **De ce**: Phase 6 marketing credibility — "costin@modulca.eu" vs o adresă personală de Gmail pentru outreach presă
 - **Cost**: ~€6/lună Google Workspace Business Starter
 - **Nu urgent**: Phase 6 e ianuarie 2027
 

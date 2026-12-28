@@ -5,6 +5,7 @@
  * plan, so plan and details cannot differ. DOM SVG in A3 paper mm.
  * Orientative: sections, screws and anchors are confirmed by the engineer.
  */
+import { isTimberLined } from "@/features/design/specs/lining";
 import type { ReactNode } from "react";
 import { MODULE_EXT_M } from "../projectData";
 import { Mark } from "./baseDetailSheet";
@@ -179,7 +180,7 @@ function SharedNode({ ox, oy }: { ox: number; oy: number }) {
 export function PlanDetailSheet({ modules }: SheetProps) {
   const multi = modules.length > 1;
   const top = AREA.y + 22;
-  const key = numbered(PLAN_KEY);
+  const key = numbered(modules.some(isTimberLined) ? PLAN_KEY.map((k) => (k.startsWith("Gips-fibră") ? `${k} sau lambriu interior 12,5 mm (camerele: A-01)` : k)) : PLAN_KEY);
   const x2 = AREA.x + (multi ? 141 : 185), x3 = AREA.x + 326;
   return (
     <g>

@@ -31,16 +31,6 @@ export const DRAWING_LABELS: Record<string, string> = {
   "foundation-detail": "FOUNDATION DETAIL",
 };
 
-export const DRAWING_SCALES: Record<string, string> = {
-  "combined-plan": "1:50",
-  "floor-plan": "1:25",
-  "section-aa": "1:25",
-  "front-elevation": "1:25",
-  "wall-detail": "1:5",
-  "mep-plan": "1:25",
-  "foundation-detail": "1:10",
-};
-
 export type FloorMat = ReturnType<typeof FLOOR_MATERIALS.find>;
 export type WallMat = ReturnType<typeof WALL_MATERIALS.find>;
 export type Preset = ReturnType<typeof getPreset>;

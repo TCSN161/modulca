@@ -2,13 +2,14 @@
 
 import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls, PerspectiveCamera, Environment } from "@react-three/drei";
+import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
 import { useDesignStore, type ModuleConfig } from "@/features/design/store";
 import { MODULE_TYPES } from "@/shared/types";
 import { FLOOR_MATERIALS, WALL_MATERIALS } from "@/features/design/layouts";
 import * as THREE from "three";
 import { useSiteLayout } from "@/features/site-layout/useSiteLayout";
 import HouseScene from "./HouseScene";
+import LocalEnvironment from "@/shared/components/LocalEnvironment";
 import { moduleEstimate } from "@/features/design/components/configure/moduleEstimate";
 import { hasWebGL, WebGLBoundary } from "@/shared/lib/webgl";
 import { heightSpec } from "@/features/design/annex/moduleHeight";
@@ -423,7 +424,7 @@ export default function Scene3D() {
         {/* Sky / environment */}
         <color attach="background" args={["#b8d4e8"]} />
         <fog attach="fog" args={["#b8d4e8", 200, 500]} />
-        <Environment preset="park" background={false} />
+        <LocalEnvironment look="outdoor" />
 
         {/* Grass ground */}
         {!garden && <GrassGround />}

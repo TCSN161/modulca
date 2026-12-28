@@ -24,7 +24,7 @@ const CORE_FACTS = `## Core Facts About ModulCA
 - Markets: Romania (active), Netherlands, Germany, France, Belgium, Spain, Italy (expansion)
 
 ## The 13 Design Steps
-1. **Choose** (/project/demo/choose) — Browse land marketplace or enter your own plot
+1. **Choose** (/project/demo/choose) — Start with a garden annex, enter your own plot, or just explore. ModulCA does not list land for sale
 2. **Land** (/project/demo/land) — Draw your building footprint on the map, place modules on grid
 3. **Design** (/project/demo/design) — View 2D floor plan with layers
 4. **Preview** (/project/demo/output) — 3D preview of your layout

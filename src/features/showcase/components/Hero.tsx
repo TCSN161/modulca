@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { imagePath } from "../uses";

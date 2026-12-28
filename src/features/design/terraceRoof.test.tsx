@@ -113,8 +113,8 @@ describe("terrace with or without a roof", () => {
 });
 
 describe("drawings", () => {
-  const elevation = (m: ModuleConfig) => svg(<FrontElevationDrawing wallColor="#fff" wallMat={undefined as never} wallConfigs={m.wallConfigs} cover={coverOf(m)} />);
-  const section = (m: ModuleConfig) => svg(<SectionAADrawing wallColor="#fff" floorColor="#fff" floorMat={undefined as never} wallConfigs={m.wallConfigs} cover={coverOf(m)} />);
+  const elevation = (m: ModuleConfig) => svg(<FrontElevationDrawing wallConfigs={m.wallConfigs} cover={coverOf(m)} />);
+  const section = (m: ModuleConfig) => svg(<SectionAADrawing wallConfigs={m.wallConfigs} cover={coverOf(m)} />);
 
   it("façade and section: deck only, posts and roof, or walls", () => {
     for (const draw of [elevation, section]) {

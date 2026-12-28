@@ -6,8 +6,10 @@ import Link from "next/link";
 import { useAuthStore } from "@/features/auth/store";
 import { saveProject } from "@/features/auth/projectService";
 import { BUILDING_PRESETS } from "@/shared/types";
+import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import { applyCells, applyTemplate } from "@/features/design/projectTemplate";
-import { findUse } from "@/features/showcase/uses";
+import { cellsOf, findUse } from "@/features/showcase/uses";
+import { GUEST_START_PATH } from "@/features/guest-project/guestProject";
 import { startDraftProject, hasDraftProject, switchProjectScope, copyStoresToProject } from "@/features/design/switchProject";
 import { DRAFT_SCOPE } from "@/shared/lib/projectScope";
 import { isPlanUiActive } from "@/features/plan-limits/client";
@@ -31,7 +33,7 @@ function NewProjectForm() {
   const tPreset = useTranslations("buildingPresets");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { userId, canCreateProject } = useAuthStore();
+  const { userId, canCreateProject, isAuthenticated, sessionChecked } = useAuthStore();
 
   // Pre-fill from URL params (arriving from dashboard template)
   const initialName = searchParams.get("name") || "";
@@ -57,6 +59,12 @@ function NewProjectForm() {
     if (n) setName(n);
     if (p && BUILDING_PRESETS.some((bp) => bp.id === p)) setPreset(p);
   }, [searchParams]);
+
+  // An old sign-in cookie let a signed-out visitor through: annexes start without an account
+  const annexLink = searchParams.get("start") === "annex";
+  useEffect(() => {
+    if (annexLink && sessionChecked && !isAuthenticated) router.replace(GUEST_START_PATH);
+  }, [annexLink, sessionChecked, isAuthenticated, router]);
 
   const handleCreate = async () => {
     setError(null);
@@ -91,7 +99,7 @@ function NewProjectForm() {
         ...(annex
           ? {}
           : use && !preset
-          ? applyCells(use.modules.map((m, col) => ({ row: 0, col, moduleType: m.type })))
+          ? applyCells(cellsOf(use).map((cell, i) => ({ ...cell, moduleType: use.modules[i].type })))
           : applyTemplate(preset)),
       };
       const result = await saveProject(userId ?? "demo", { name: name.trim(), data });
@@ -199,14 +207,17 @@ function NewProjectForm() {
                     setPreset(preset === bp.id ? null : bp.id);
                     if (error) setError(null);
                   }}
-                  className={`rounded-lg border-2 px-2 py-2 text-left transition-colors ${
+                  className={`overflow-hidden rounded-lg border-2 text-left transition-colors ${
                     preset === bp.id
                       ? "border-brand-amber-500 bg-brand-amber-50"
                       : "border-gray-100 hover:border-gray-200"
                   }`}
                 >
-                  <div className="text-xs font-semibold text-gray-700">{tPreset(`${bp.id}.label`)}</div>
-                  <div className="text-[10px] text-gray-400">{bp.cells.length} {tx("modules")}</div>
+                  <PresetPlanImage id={bp.id} />
+                  <div className="px-2 py-1.5">
+                    <div className="text-xs font-semibold text-gray-700">{tPreset(`${bp.id}.label`)}</div>
+                    <div className="text-[10px] text-gray-500">{bp.cells.length} {tx("modules")}</div>
+                  </div>
                 </button>
               ))}
             </div>
