@@ -563,4 +563,5 @@ export const WALL_MATERIALS = [
   { id: "alabaster", label: "Alabaster", color: "#F0EDE5" },
   { id: "sage", label: "Sage", color: "#8FAE8B" },
   { id: "slate", label: "Slate", color: "#7A8088" },
+  { id: "timber-panelling", label: "Timber Panelling", color: "#D9B783" }, // a lining, not a paint: specs/lining.ts
 ];

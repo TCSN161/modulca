@@ -23,7 +23,13 @@ export const LW = { thin: 0.13, mid: 0.25, cut: 0.5, heavy: 0.7 };
 export const FS = { small: 2.2, normal: 2.8, title: 4 };
 
 /** Horizontal dimension line from x1 to x2 at height y; `cm` is the real length. */
-export function DimH({ x1, x2, y, cm, ext = 0 }: { x1: number; x2: number; y: number; cm: number; ext?: number }) {
+/** White ground behind a dimension text that an axis or section line may cross (a rect, because the PDF has no paint order). */
+function TextGround({ x, y, cm, on }: { x: number; y: number; cm: number; on?: boolean }) {
+  const w = String(Math.round(cm)).length * FS.small * 0.56 + 0.8;
+  return on ? <rect x={x - w / 2} y={y - FS.small * 0.78} width={w} height={FS.small * 0.88} fill="#fff" /> : null;
+}
+
+export function DimH({ x1, x2, y, cm, ext = 0, clear }: { x1: number; x2: number; y: number; cm: number; ext?: number; clear?: boolean }) {
   return (
     <g>
       <line x1={x1} y1={y} x2={x2} y2={y} stroke="#000" strokeWidth={LW.thin} />
@@ -33,13 +39,14 @@ export function DimH({ x1, x2, y, cm, ext = 0 }: { x1: number; x2: number; y: nu
           <line x1={x - 0.9} y1={y + 0.9} x2={x + 0.9} y2={y - 0.9} stroke="#000" strokeWidth={LW.mid} />
         </g>
       ))}
+      <TextGround x={(x1 + x2) / 2} y={y - 0.9} cm={cm} on={clear} />
       <text x={(x1 + x2) / 2} y={y - 0.9} fontSize={FS.small} textAnchor="middle">{String(Math.round(cm))}</text>
     </g>
   );
 }
 
 /** Vertical dimension at x from y1 (top) to y2 (bottom). Text written horizontally, left of the line. */
-export function DimV({ x, y1, y2, cm }: { x: number; y1: number; y2: number; cm: number }) {
+export function DimV({ x, y1, y2, cm, clear }: { x: number; y1: number; y2: number; cm: number; clear?: boolean }) {
   return (
     <g>
       <line x1={x} y1={y1} x2={x} y2={y2} stroke="#000" strokeWidth={LW.thin} />
@@ -49,6 +56,7 @@ export function DimV({ x, y1, y2, cm }: { x: number; y1: number; y2: number; cm:
           <line x1={x - 0.9} y1={y + 0.9} x2={x + 0.9} y2={y - 0.9} stroke="#000" strokeWidth={LW.mid} />
         </g>
       ))}
+      <TextGround x={x - 1.2 - String(Math.round(cm)).length * FS.small * 0.28} y={(y1 + y2) / 2 + 0.8} cm={cm} on={clear} />
       <text x={x - 1.2} y={(y1 + y2) / 2 + 0.8} fontSize={FS.small} textAnchor="end">{String(Math.round(cm))}</text>
     </g>
   );
