@@ -3,7 +3,7 @@
  * components stay out: their text is already in the page's HTML.
  * clientMessages.test.ts fails if a browser component starts using one of them.
  */
-export const SERVER_ONLY = ["faq", "press", "legal", "cookies"] as const;
+export const SERVER_ONLY = ["faq", "press", "legal", "cookies", "blogPage", "galleryPage"] as const;
 /** Groups of which the browser needs only a part. */
 export const CLIENT_PART = { showcase: ["nav"] } as const;
 

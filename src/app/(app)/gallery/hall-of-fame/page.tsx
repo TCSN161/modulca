@@ -5,6 +5,7 @@
 
 import Link from "@/shared/components/SiteLink";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import Footer from "@/features/shared/components/Footer";
 import { listHallOfFame, getGallerySettings } from "@/features/gallery/service";
@@ -12,9 +13,7 @@ import GalleryCard from "@/features/gallery/components/GalleryCard";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Hall of Fame — Best ModulCA Renders",
-  description: "The highest-rated modular home renders on ModulCA — voted by the community.",
+const metadata: Metadata = {
   openGraph: {
     title: "Hall of Fame — Best ModulCA Renders",
     description: "The highest-rated modular home renders on ModulCA.",
@@ -28,7 +27,14 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("galleryPage");
+  return { ...metadata, title: t("hallMetaTitle"), description: t("hallMetaDescription") };
+}
+
 export default async function HallOfFamePage() {
+  const t = await getTranslations("galleryPage");
+  const nav = await getTranslations("nav");
   const [renders, settings] = await Promise.all([
     listHallOfFame(50),
     getGallerySettings(),
@@ -42,17 +48,17 @@ export default async function HallOfFamePage() {
           Modul<span className="text-brand-olive-700">CA</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm text-brand-gray">
-          <Link href="/gallery" className="hover:text-brand-olive-700 transition-colors">Gallery</Link>
-          <Link href="/portfolio" className="hover:text-brand-olive-700 transition-colors">Portfolio</Link>
-          <Link href="/pricing" className="hover:text-brand-olive-700 transition-colors">Pricing</Link>
+          <Link href="/gallery" className="hover:text-brand-olive-700 transition-colors">{t("gallery")}</Link>
+          <Link href="/portfolio" className="hover:text-brand-olive-700 transition-colors">{nav("portfolio")}</Link>
+          <Link href="/pricing" className="hover:text-brand-olive-700 transition-colors">{nav("pricing")}</Link>
         </nav>
         <AuthNav />
       </header>
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-4 text-xs text-brand-gray">
-        <Link href="/gallery" className="hover:text-brand-olive-700">Gallery</Link>
+        <Link href="/gallery" className="hover:text-brand-olive-700">{t("gallery")}</Link>
         <span className="mx-2">/</span>
-        <span className="text-brand-charcoal font-semibold">Hall of Fame</span>
+        <span className="text-brand-charcoal font-semibold">{t("hall")}</span>
       </div>
 
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-12 text-center">
@@ -60,14 +66,13 @@ export default async function HallOfFamePage() {
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.39 7.36H22l-6.19 4.5L18.2 21 12 16.5 5.8 21l2.39-7.14L2 9.36h7.61z" />
           </svg>
-          Hall of Fame
+          {t("hall")}
         </div>
         <h1 className="text-3xl md:text-4xl font-bold text-brand-charcoal tracking-heading mb-4">
-          The Best Renders, as Voted by You
+          {t("hallTitle")}
         </h1>
         <p className="text-base text-brand-gray max-w-2xl mx-auto">
-          These renders earned their spot through community votes. They survive the weekly
-          gallery rotation — the rest make room for fresh entries.
+          {t("hallSubtitle")}
         </p>
       </section>
 
@@ -75,10 +80,10 @@ export default async function HallOfFamePage() {
         {renders.length === 0 ? (
           <div className="rounded-[12px] bg-white border border-brand-bone-300/60 p-12 text-center">
             <p className="text-sm text-brand-gray mb-4">
-              No renders have qualified for the Hall of Fame yet. Be the first to rate some!
+              {t("hallEmpty")}
             </p>
             <Link href="/gallery" className="text-sm font-semibold text-brand-olive-700 hover:text-brand-olive-500">
-              Browse gallery →
+              {t("browse")}
             </Link>
           </div>
         ) : (

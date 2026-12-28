@@ -9,15 +9,9 @@
  */
 import { useCallback } from "react";
 import { useTranslations } from "next-intl";
+import { dataKey } from "./dataKey";
 
-export function dataKey(text: string): string {
-  return text
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+export { dataKey };
 
 export function useDataText() {
   const t = useTranslations("data");

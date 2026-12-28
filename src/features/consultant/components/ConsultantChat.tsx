@@ -10,6 +10,8 @@ import { useAuthStore } from "@/features/auth/store";
 import { getEffectiveTier, getTierConfig, type AccountTier } from "@/features/auth/types";
 import { useQuizStore } from "@/features/quiz/store";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useLocale } from "next-intl";
+import { useUiText } from "@/i18n/useUiText";
 import DetailedToggle from "./DetailedToggle";
 
 interface Message {
@@ -40,6 +42,8 @@ const KB_TOPICS = [
 
 export default function ConsultantChat() {
   const projectId = useProjectId();
+  const tx = useUiText();
+  const inEnglish = useLocale() === "en";
   const userTier = useAuthStore((s) => getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil));
   const quizProfile = useQuizStore((s) => s.profile);
   const searchParams = useSearchParams();
@@ -59,8 +63,15 @@ export default function ConsultantChat() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
+  /** Our library answers in English only: say so in the other languages. */
+  const libraryAnswer = useCallback(
+    (answer: string) => inEnglish ? answer : `${tx("The AI assistant is not available right now. Here is a short answer from our library, in English:")}\n\n${answer}`,
+    [inEnglish, tx],
+  );
+
   const sendMessage = useCallback(
-    async (text: string) => {
+    /** `english`: the same question in English, for the search in our English library. */
+    async (text: string, english: string = text) => {
       if (!text.trim() || loading) return;
 
       const userMsg: Message = { role: "user", content: text.trim() };
@@ -102,13 +113,13 @@ export default function ConsultantChat() {
           const data = await res.json().catch(() => ({}));
           setMessages([...updated, {
             role: "assistant",
-            content: data.error || "Daily AI assistant limit reached. Try again tomorrow.",
+            content: data.error || tx("Daily AI assistant limit reached. Try again tomorrow."),
           }]);
           return;
         }
 
         if (!res.ok) {
-          const localReply = getLocalAnswer(text);
+          const localReply = libraryAnswer(getLocalAnswer(english));
           setMessages([...updated, { role: "assistant", content: localReply }]);
           return;
         }
@@ -117,20 +128,20 @@ export default function ConsultantChat() {
         const data = await res.json();
         setMessages([...updated, {
           role: "assistant",
-          content: data.reply,
+          content: data.provider === "local-kb" ? libraryAnswer(data.reply) : data.reply,
           provider: data.provider,
           model: data.model,
           articlesUsed: data.articlesUsed,
         }]);
       } catch {
-        const localReply = getLocalAnswer(text);
+        const localReply = libraryAnswer(getLocalAnswer(english));
         setMessages([...updated, { role: "assistant", content: localReply }]);
       } finally {
         setLoading(false);
         inputRef.current?.focus();
       }
     },
-    [messages, loading, detailed, isPaidConsultant],
+    [messages, loading, detailed, isPaidConsultant, libraryAnswer, tx],
   );
 
   // Auto-send from ?q= query param (deep-link from library)
@@ -156,7 +167,7 @@ export default function ConsultantChat() {
           href={`/project/${projectId}/technical`}
           className="shrink-0 rounded-[12px] bg-brand-olive-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-olive-800 transition-colors"
         >
-          Back to Technical
+          {tx("Back to Technical")}
         </Link>
       </header>
 
@@ -172,19 +183,18 @@ export default function ConsultantChat() {
                 </svg>
               </div>
               <div>
-                <h2 className="text-sm font-bold text-brand-charcoal">AI Architect</h2>
-                <p className="text-[10px] text-brand-gray">Neufert Standards</p>
+                <h2 className="text-sm font-bold text-brand-charcoal">{tx("AI Architect")}</h2>
+                <p className="text-[10px] text-brand-gray">{tx("Neufert Standards")}</p>
               </div>
             </div>
             <p className="text-xs text-brand-gray leading-relaxed">
-              Powered by Neufert&apos;s Architects&apos; Data — the definitive reference for
-              architectural planning standards, adapted for modular construction.
+              {tx("Powered by Neufert's Architects' Data — the definitive reference for architectural planning standards, adapted for modular construction.")}
             </p>
           </div>
 
           {/* Knowledge Base */}
           <div className="mb-6">
-            <h3 className="label-caps mb-3">Knowledge Base</h3>
+            <h3 className="label-caps mb-3">{tx("Knowledge Base")}</h3>
             <div className="space-y-2">
               {KB_TOPICS.map((kb) => (
                 <div
@@ -193,8 +203,8 @@ export default function ConsultantChat() {
                 >
                   <span className="text-sm flex-shrink-0 mt-0.5">{kb.icon}</span>
                   <div>
-                    <div className="text-xs font-semibold text-brand-charcoal">{kb.label}</div>
-                    <div className="text-[10px] text-brand-gray">{kb.desc}</div>
+                    <div className="text-xs font-semibold text-brand-charcoal">{tx(kb.label)}</div>
+                    <div className="text-[10px] text-brand-gray">{tx(kb.desc)}</div>
                   </div>
                 </div>
               ))}
@@ -203,16 +213,16 @@ export default function ConsultantChat() {
 
           {/* Quick Questions */}
           <div className="flex-1">
-            <h3 className="label-caps mb-3">Quick Questions</h3>
+            <h3 className="label-caps mb-3">{tx("Quick Questions")}</h3>
             <div className="space-y-1.5">
               {QUICK_QUESTIONS.map((q) => (
                 <button
                   key={q}
-                  onClick={() => sendMessage(q)}
+                  onClick={() => sendMessage(tx(q), q)}
                   disabled={loading}
                   className="w-full text-left rounded-[12px] border border-brand-bone-300/60 bg-white px-3 py-2.5 text-[11px] text-brand-gray hover:border-brand-olive-400 hover:bg-brand-olive-50 transition-colors disabled:opacity-50"
                 >
-                  {q}
+                  {tx(q)}
                 </button>
               ))}
             </div>
@@ -221,14 +231,14 @@ export default function ConsultantChat() {
           {/* Disclaimer */}
           <div className="mt-4 rounded-[12px] border border-brand-olive-200 bg-brand-olive-50 p-3">
             <p className="text-[10px] text-brand-olive-700 leading-relaxed">
-              <strong>Note:</strong> This AI provides general architectural guidance based on
-              Neufert standards. Always verify with a licensed architect for your specific project.
+              <strong>{tx("Note:")}</strong>{" "}
+              {tx("This AI provides general architectural guidance based on Neufert standards. Always verify with a licensed architect for your specific project.")}
             </p>
           </div>
         </aside>
 
         {/* Chat Area */}
-        <main className="flex-1 flex flex-col">
+        <main className="flex min-w-0 flex-1 flex-col">
           {/* Messages */}
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 md:p-6">
             {messages.length === 0 && (
@@ -239,20 +249,19 @@ export default function ConsultantChat() {
                   </svg>
                 </div>
                 <h2 className="text-xl font-bold text-brand-charcoal mb-2 tracking-heading">
-                  Neufert AI Architect
+                  {tx("Neufert AI Architect")}
                 </h2>
                 <p className="text-sm text-brand-gray max-w-md mb-8">
-                  Ask me anything about architectural planning, room dimensions,
-                  furniture layout, or modular home design.
+                  {tx("Ask me anything about architectural planning, room dimensions, furniture layout, or modular home design.")}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg w-full">
                   {QUICK_QUESTIONS.slice(0, 4).map((q) => (
                     <button
                       key={q}
-                      onClick={() => sendMessage(q)}
+                      onClick={() => sendMessage(tx(q), q)}
                       className="rounded-[12px] border border-brand-bone-300 bg-white px-4 py-3.5 text-xs text-brand-gray hover:border-brand-olive-400 hover:bg-brand-olive-50 hover:text-brand-charcoal transition-all text-left shadow-card"
                     >
-                      {q}
+                      {tx(q)}
                     </button>
                   ))}
                 </div>
@@ -293,10 +302,10 @@ export default function ConsultantChat() {
                           {msg.provider === "anthropic" && "Claude"}
                           {msg.provider === "together" && "Together"}
                           {msg.provider === "pollinations" && "Pollinations"}
-                          {msg.provider === "local-kb" && "Local KB"}
+                          {msg.provider === "local-kb" && tx("Local KB")}
                         </span>
                         {msg.articlesUsed && msg.articlesUsed.length > 0 && (
-                          <span>{msg.articlesUsed.length} articles referenced</span>
+                          <span>{tx("Articles used: {n}").replace("{n}", String(msg.articlesUsed.length))}</span>
                         )}
                       </div>
                     )}
@@ -335,11 +344,14 @@ export default function ConsultantChat() {
                 {KB_TOPICS.map((kb) => (
                   <button
                     key={kb.label}
-                    onClick={() => sendMessage(`Tell me about ${kb.label.toLowerCase()}`)}
+                    onClick={() => sendMessage(
+                      tx("Tell me about {topic}").replace("{topic}", tx(kb.label).toLowerCase()),
+                      `Tell me about ${kb.label.toLowerCase()}`,
+                    )}
                     className="flex-shrink-0 flex items-center gap-1.5 rounded-full border border-brand-bone-300 bg-brand-bone-100 px-3 py-1.5 text-[11px] text-brand-gray hover:border-brand-olive-400 transition-colors"
                   >
                     <span className="text-xs">{kb.icon}</span>
-                    {kb.label}
+                    {tx(kb.label)}
                   </button>
                 ))}
               </div>
@@ -360,13 +372,14 @@ export default function ConsultantChat() {
                     sendMessage(input);
                   }
                 }}
-                placeholder="Ask about room dimensions, layout advice, building regulations..."
+                placeholder={tx("Ask about room dimensions, layout advice, building regulations...")}
                 rows={1}
                 className="flex-1 resize-none rounded-[12px] border border-brand-bone-300 px-4 py-3 text-sm bg-brand-bone-100 focus:bg-white focus:border-brand-olive-500 focus:outline-none focus:ring-1 focus:ring-brand-olive-500 transition-colors"
               />
               <button
                 onClick={() => sendMessage(input)}
                 disabled={loading || !input.trim()}
+                aria-label={tx("Send")}
                 className="shrink-0 rounded-[12px] bg-brand-olive-700 px-5 md:px-6 py-3 text-sm font-semibold text-white hover:bg-brand-olive-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {loading ? (
@@ -382,7 +395,7 @@ export default function ConsultantChat() {
               </button>
             </div>
             <p className="max-w-3xl mx-auto mt-2 text-[10px] text-brand-gray/60 text-center">
-              Based on Neufert&apos;s Architects&apos; Data. Press Enter to send, Shift+Enter for new line.
+              {tx("Based on Neufert's Architects' Data. Press Enter to send, Shift+Enter for new line.")}
             </p>
           </div>
         </main>

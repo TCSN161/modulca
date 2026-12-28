@@ -1,6 +1,8 @@
+import { getTranslations } from "next-intl/server";
 import Link from "@/shared/components/SiteLink";
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export default async function AuthLayout({ children }: { children: React.ReactNode }) {
+  const t = await getTranslations("footer");
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-gray-50 to-brand-teal-50/30 px-4">
       {/* Logo */}
@@ -18,7 +20,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
       {/* Footer */}
       <p className="mt-8 text-xs text-gray-400">
-        &copy; {new Date().getFullYear()} ModulCA. All rights reserved.
+        &copy; {new Date().getFullYear()} ModulCA. {t("allRights")}.
       </p>
     </div>
   );
