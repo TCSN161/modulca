@@ -8,7 +8,7 @@ import type { GridCell } from "../store";
 import { MODULE_TYPES, BUILDING_PRESETS, MODULE_INTERIOR_AREA } from "@/shared/types";
 import type { BuildingPreset } from "@/shared/types";
 import { useAuthStore } from "@/features/auth/store";
-import { getTierConfig } from "@/features/auth/types";
+import { getEffectiveTier, getTierConfig } from "@/features/auth/types";
 import { canAddModule, countedModules, fitsModuleLimit, moduleUsage } from "@/features/auth/moduleLimit";
 import { builtAreaM2 } from "@/features/design/sharedWalls";
 
@@ -22,7 +22,7 @@ export default function ModulePalette() {
   const { typeName } = useModuleText();
   const [presetCategory, setPresetCategory] = useState<string>("house");
 
-  const userTier = useAuthStore((s) => s.getEffectiveTier());
+  const userTier = useAuthStore((s) => getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil));
   const maxModules = getTierConfig(userTier).features.maxModules;
   const placedModules = gridCells.filter((c) => c.moduleType !== null);
   const usage = moduleUsage(placedModules); // 8.05: one terrace free per 3 rooms

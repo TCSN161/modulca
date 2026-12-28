@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { ANNEX_START_HREF } from "../links";
 import type { UseCase } from "../uses";
