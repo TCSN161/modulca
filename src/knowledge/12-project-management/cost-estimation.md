@@ -3,7 +3,7 @@ id: "cost-estimation"
 title: "Modular Construction Costs (Romania)"
 category: "project-management"
 tags: ["cost", "price", "budget", "estimate", "investment"]
-sources: ["ModulCA Market Research 2024-2025"]
+sources: ["Indicative market ranges (not verified)"]
 difficulty: "beginner"
 lastUpdated: "2026-04-10"
 proOnly: true
@@ -30,7 +30,7 @@ Cost breakdown for modular construction in Romania.
 Traditional construction in Romania: €800–1,500/m². Modular construction is cost-competitive while being 40–60% faster in total build time.
 
 ## ModulCA Application
-ModulCA's pricing model is based on the module count and specification level (Basic, Premium). Transport costs vary by distance from the factory. Assembly costs are predictable due to standardized connections.
+ModulCA's estimates use the module count and specification level (Basic, Premium). They are indicative: ModulCA has no factory and no built project, so a builder's quote sets the real price, including transport and assembly.
 
 ## References
-- ModulCA Market Research 2024-2025
+- Indicative ranges compiled by ModulCA (no survey behind them)

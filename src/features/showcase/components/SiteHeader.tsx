@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import LanguageSwitcher from "@/features/shared/components/LanguageSwitcher";

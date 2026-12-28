@@ -27,7 +27,7 @@ Maximum U-values for building elements per Romanian C107 and nZEB standards.
 | Thermal bridges | Ψ ≤ 0.05 W/mK | Junction details | — |
 
 ## ModulCA Application
-ModulCA wall assemblies achieve 0.18 W/m²K, exceeding both the C107-2005 requirement and the nZEB target. Factory-controlled construction ensures consistent insulation performance with minimal thermal bridging at junctions.
+ModulCA wall assemblies are designed for 0.18 W/m²K (calculated, not measured), exceeding both the C107-2005 requirement and the nZEB target. Factory-controlled construction ensures consistent insulation performance with minimal thermal bridging at junctions.
 
 ## References
 - Romanian C107-2005 — Thermal performance of buildings

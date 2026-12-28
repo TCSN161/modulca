@@ -32,7 +32,7 @@ Smith classifies prefab into a hierarchy of increasing factory completion:
 | **4. Sectional** | 70–85% | Large sections transported whole | Large module variants |
 | **5. Complete** | 85–95% | Fully finished, placed on foundation | Premium finish level |
 
-ModulCA operates at **Type 3–4**: 3×3m volumetric modules manufactured off-site with ~60–80% completion, transported, and assembled on the client's land.
+ModulCA designs for **Type 3–4**: 3×3m volumetric modules manufactured off-site with ~60–80% completion, transported, and assembled on the client's land.
 
 ### Design for Manufacturing & Assembly (DfMA)
 
@@ -62,4 +62,4 @@ This book validates the entire modular construction model:
 4. **Cost predictability**: Fixed factory costs vs. variable site costs
 5. **Scalability**: Once you design a module, you can produce thousands
 
-ModulCA's pricing model (€800–1,200/m²) and timeline estimates (3–6 months) directly reference the benchmarks Smith established.
+ModulCA's indicative cost range (€800–1,200/m²) and timeline estimates (3–6 months) are based on benchmarks like Smith's, not on built ModulCA projects.

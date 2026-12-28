@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useLocale, useTranslations } from "next-intl";
 
 const SHOTS = ["land", "model", "render", "paperwork"] as const;
