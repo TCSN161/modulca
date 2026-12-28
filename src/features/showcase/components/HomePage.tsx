@@ -5,7 +5,6 @@ import { estimatedBuiltAreaM2, GRID_PITCH_M, rowLength } from "@/features/design
 import { softwareAppSchema, jsonLdScript } from "@/shared/lib/schema";
 import SiteHeader from "./SiteHeader";
 import Hero from "./Hero";
-import PlatformShots from "./PlatformShots";
 import UseGroups from "./UseGroups";
 import ContactSection from "./Contact";
 import Faq from "./Faq";
@@ -46,9 +45,8 @@ export default function HomePage() {
         </section>
 
         <ProcessSteps />
-        <PlatformShots />
 
-        <section id="sizes" className="scroll-mt-20 bg-brand-bone-200 px-4 py-16 sm:py-20">
+        <section id="sizes" className="scroll-mt-20 px-4 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <h2 className="mb-3 text-2xl font-bold tracking-heading text-brand-charcoal sm:text-3xl">{t("sizes.title")}</h2>
             <p className="mb-10 max-w-2xl text-sm leading-relaxed text-brand-gray sm:text-base">{t("sizes.subtitle")}</p>
