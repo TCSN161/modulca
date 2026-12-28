@@ -1,12 +1,13 @@
-import Image from "next/image";
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import Footer from "@/features/shared/components/Footer";
 import { galleriesOfUse } from "../galleries";
-import { USE_CASES, imagePath, sizeOf, type UseCase } from "../uses";
+import { useModelPhotos } from "../usePhotos";
+import { likelyPackage } from "../packageLine";
+import { USE_CASES, sizeOf, type UseCase } from "../uses";
 import SiteHeader from "./SiteHeader";
 import PlanSvg from "./PlanSvg";
-import LifeCard from "./LifeCard";
+import LifeSlider from "./LifeSlider";
 import RouteChip from "./RouteChip";
 import UseCard, { USE_GRID } from "./UseCard";
 import { PackageNote } from "./UseGroups";
@@ -23,6 +24,9 @@ export default function UsePage({ use }: { use: UseCase }) {
   const name = t(`uses.${use.slug}.name`);
   const annex = !!use.annex;
   const galleries = galleriesOfUse(use.slug);
+  const tp = useTranslations("pricing.packages");
+  const photos = useModelPhotos(use);
+  const pack = likelyPackage(use);
   const size = sizeOf(use);
   const fmt = useFormatter(); // 5.36: 5,75 m in RO / NL
   const subject = t("contact.subjectUse", { name });
@@ -55,16 +59,27 @@ export default function UsePage({ use }: { use: UseCase }) {
             <p className="mb-6 max-w-2xl text-base leading-relaxed text-brand-gray sm:text-lg">{t(`uses.${use.slug}.intro`)}</p>
 
             <figure className="overflow-hidden rounded-[16px] border border-brand-bone-300 bg-white">
-              {use.render ? (
-                <div className="relative aspect-[4/3] lg:aspect-[16/10]">
-                  <Image src={imagePath(use.slug)} alt={t("concept.alt", { name })} fill priority sizes="(max-width: 1152px) 100vw, 1152px" className="object-cover" />
-                </div>
+              {photos.length > 0 ? (
+                <LifeSlider
+                  sets={[photos]}
+                  setLabels={[]}
+                  labels={{ gallery: name, prev: t("life.prev"), next: t("life.next") }}
+                  sizes="(max-width: 1152px) 100vw, 1152px"
+                  thumbs
+                  priority
+                />
               ) : (
                 <div className="p-6 sm:p-10">
                   <PlanSvg use={use} label={t("plan.alt", { name })} className="mx-auto max-h-[420px] w-full" />
                 </div>
               )}
               <figcaption className="px-5 py-3 text-xs leading-relaxed text-brand-gray">
+                {galleries.map((g) => <span key={g.slug} className="mb-1 block">{t(`life.items.${g.slug}.text`)}</span>)}
+                {galleries.length > 0 && (
+                  <span className="mb-1 block font-semibold text-brand-charcoal">
+                    {t(`package.${pack.route}`, { price: tp("eur", { n: pack.eur }) })}
+                  </span>
+                )}
                 {use.render ? t("concept.caption") : t("plan.caption")}
               </figcaption>
             </figure>
@@ -94,15 +109,6 @@ export default function UsePage({ use }: { use: UseCase }) {
             <p className="mt-3 text-xs text-brand-gray">{t("detail.startNote")}</p>
           </div>
         </section>
-
-        {galleries.length > 0 && (
-          <section className="px-4 pb-6">
-            <div className="mx-auto max-w-6xl space-y-6">
-              <h2 className="text-2xl font-bold tracking-heading text-brand-charcoal">{t("life.title")}</h2>
-              {galleries.map((g) => <LifeCard key={g.slug} gallery={g} link={false} />)}
-            </div>
-          </section>
-        )}
 
         <section className="px-4 py-10">
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">

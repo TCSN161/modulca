@@ -8,7 +8,8 @@
  * gallery is the picture on the card; the others load when the visitor opens them.
  *
  * These pictures are AI generated and always carry the AI label. The Blender
- * renders of uses.ts carry "Randare concept". Never mix the two.
+ * renders of uses.ts carry "Randare concept". Shown together (usePhotos.ts),
+ * the label changes with the picture.
  */
 import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
 
