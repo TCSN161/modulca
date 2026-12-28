@@ -66,7 +66,7 @@ Logica structurală contează: **în seism, forța aplicată clădirii este prop
 
 În plus, structurile ductile (lemn, metal) absorb energia seismică prin deformație elastică fără fisurare. Beton și zidăria se fisurează. Documentația post-seism din Japonia (Kobe 1995, Tohoku 2011) și din Italia (L'Aquila 2009, Amatrice 2016) confirmă că structurile lemn și metal performează sistematic mai bine.
 
-Condiția — conexiuni modul-modul și modul-fundație proiectate corect, verificate de un inginer rezistență autorizat. Este motivul pentru care colaborăm cu o rețea de verificatori de proiecte în toată țara.
+Condiția — conexiuni modul-modul și modul-fundație proiectate corect, verificate de un inginer rezistență autorizat.
 
 ## 6. Răspuns la crize climatice
 

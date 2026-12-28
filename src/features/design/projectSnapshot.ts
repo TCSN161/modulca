@@ -20,12 +20,12 @@ import {
   clearPendingSelectedProducts,
 } from "./productSelection";
 import { toPersistedRender } from "./renderStorage";
-import { DEMO_SCOPE, DRAFT_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
 import { hasSaveConflict, useSaveConflictStore } from "./saveConflict";
 import { cleanViewerPrefs } from "./viewerPrefs";
 import { copyStoresToProject } from "./switchProject";
 import { isCloudProjectId, migrateInlineRenders } from "./renderSync";
 import { useLandStore } from "@/features/land/store";
+import { DEMO_SCOPE, DRAFT_SCOPE, GUEST_SCOPE, getProjectScope } from "@/shared/lib/projectScope";
 import { planBlockFromSaveError } from "@/features/plan-limits/errors";
 import { usePlanBlockStore } from "@/features/plan-limits/blockStore";
 import { landToProjectData, landFromProjectData } from "@/features/land/persistence";
@@ -100,6 +100,8 @@ export interface ActiveProjectRef {
 
 export function getActiveProject(): ActiveProjectRef {
   if (typeof window === "undefined") return {};
+  // The saved ref is an account's project (maybe of someone who used this browser before)
+  if (getProjectScope() === GUEST_SCOPE) return {};
   try {
     const raw = localStorage.getItem(ACTIVE_PROJECT_KEY);
     const p = raw ? JSON.parse(raw) : null;
@@ -143,7 +145,8 @@ export function knownProjectName(id: string | undefined): string | undefined {
 /**
  * The project a save without an id may update: the one this tab has open. Another tab
  * may have changed the active-project key since, so it counts only in the demo (for the
- * demo's own copy). A draft has no project yet: its first save makes one.
+ * demo's own copy). A draft has no project yet: its first save makes one. A visitor's
+ * project has no row either: it gets one only through claimGuestProject.
  */
 export function getSaveTarget(): ActiveProjectRef {
   const scope = getProjectScope();
@@ -151,7 +154,7 @@ export function getSaveTarget(): ActiveProjectRef {
     const active = getActiveProject();
     return active.id && active.id === demoCopyId ? active : {};
   }
-  if (scope === DRAFT_SCOPE) return {};
+  if (scope === DRAFT_SCOPE || scope === GUEST_SCOPE) return {};
   return { id: scope, name: knownProjectName(scope) };
 }
 
@@ -185,6 +188,10 @@ async function saveNow(
   name: string | undefined,
   id?: string,
 ): Promise<ProjectResult<ProjectRecord>> {
+  // The visitor project has one way into an account: claimGuestProject
+  if (getProjectScope() === GUEST_SCOPE) {
+    return { ok: false, error: { code: "STORAGE_ERROR", message: "This project is kept only in this browser" } };
+  }
   const startedAt = Date.now();
   const targetId = id ?? getSaveTarget().id;
   if (targetId && hasSaveConflict(targetId)) {

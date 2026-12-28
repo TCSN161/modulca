@@ -131,7 +131,7 @@ _No critical blockers as of 2026-11-19 ~20:00 EET._
 - **Follow-up**: $5 top-up when Phase 2 CATUC image generation needs backup (optional)
 
 ### ✅ WaveSpeed signup — DONE 2026-11-20
-- Account: wavespeed.ai (uii.acgs.auto@gmail.com)
+- Account: wavespeed.ai (business automation inbox)
 - Key: `modulca-production`, Full access, Active, $1 credit
 - Stored: .env.local + GitHub secret `WAVESPEED_API_KEY` + Vercel Production (Secret type)
 

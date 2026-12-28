@@ -5,6 +5,8 @@ import { useDesignStore } from "../store";
 import { useAuthStore } from "@/features/auth/store";
 import { loadProject } from "@/features/auth/projectService";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { GUEST_SCOPE, isBrowserOnlyProject } from "@/shared/lib/projectScope";
+import { useGuestPrompt } from "@/features/guest-project/promptStore";
 import { planBlockFromSaveError } from "@/features/plan-limits/errors";
 import { applyProjectSnapshot, saveActiveProject, knownProjectName, rememberLoadedProject } from "../projectSnapshot";
 
@@ -27,23 +29,23 @@ export function useSaveDesign() {
   const userId = useAuthStore((s) => s.userId);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
 
-  const isCloudEligible = isAuthenticated && userId && projectId !== "demo";
+  const isCloudEligible = isAuthenticated && userId && !isBrowserOnlyProject(projectId);
 
   const handleSave = useCallback(async () => {
     // 1. Always persist to localStorage (instant)
     saveToLocalStorage();
+    // A visitor project is now kept in this browser; say so and offer an account
+    if (projectId === GUEST_SCOPE) useGuestPrompt.getState().askSave();
 
     // 2. If authenticated, also persist to Supabase
     if (isCloudEligible && userId) {
       setSaving(true);
       try {
         // Single save path: snapshot (design + land + products) + active-project binding
-        const state = useDesignStore.getState();
-        const targetId = cloudProjectIdRef.current ?? (projectId !== "demo" ? projectId : undefined);
+        const targetId = cloudProjectIdRef.current ?? projectId;
         const result = await saveActiveProject(
           userId,
-          // An existing project keeps its name; only a new one gets this
-          targetId ? knownProjectName(targetId) : `Project ${state.modules.length} modules`,
+          knownProjectName(targetId), // unknown: the row keeps its name
           targetId,
         );
 
@@ -89,7 +91,7 @@ export function useCloudLoad() {
     if (loadedRef.current) return;
     if (modules.length > 0) return; // already has data
 
-    const isCloudEligible = isAuthenticated && userId && projectId !== "demo";
+    const isCloudEligible = isAuthenticated && userId && !isBrowserOnlyProject(projectId);
 
     if (!isCloudEligible) {
       // Fall back to localStorage (existing behavior)
