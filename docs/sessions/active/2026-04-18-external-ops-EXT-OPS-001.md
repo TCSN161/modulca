@@ -43,7 +43,7 @@ Applied to both `docs/pitch/vendor-dpa-emails.md` and `docs/pitch/startup-progra
 | `dpo@modulca.ro` | `privacy@modulca.eu` | PrivacyPolicy §13 |
 | Postal `051704` (kit guess) | `051735` | PrivacyPolicy §1 + user confirm 2026-04-18 |
 | `Costin [LAST NAME]` | `Costin Muraru` | User memory `user_costin.md`; confirmed 2026-04-18 |
-| `Founder / Administrator` | `Founder & CEO` | Muraru Petria is the SRL Administrator; Costin signs external docs as Founder & CEO |
+| `Founder / Administrator` | `Founder & CEO` | the SRL has a separate administrator; Costin signs external docs as Founder & CEO |
 
 **Intentional non-changes**:
 - `acct_XXX` in `vendor-dpa-emails.md` §2 Stripe fallback subject — this is a break-glass template the user customizes only if the self-serve wizard breaks; baking a real acct ID into a reusable template reduces its value.
@@ -135,7 +135,7 @@ Appended to the bottom of `docs/pitch/startup-programs-applications.md` (new "##
 ## Decisions taken this session
 
 1. **Canonicalize to `modulca.eu`** (not `.ro`). Source of truth: PrivacyPolicy v2 DRAFT + ONE_PAGER. Commit `48f4b40`.
-2. **Signatory title = "Founder & CEO"** (not "Founder / Administrator"). Rationale: Muraru Petria is SRL Administrator (for ONRC); Costin signs external documents as Founder & CEO per user memory `user_costin.md`.
+2. **Signatory title = "Founder & CEO"** (not "Founder / Administrator"). Rationale: the SRL has a separate administrator (for ONRC); Costin signs external documents as Founder & CEO per user memory `user_costin.md`.
 3. **Postal code = 051735** (kit guess `051704` was wrong). Confirmed by PrivacyPolicy v2 DRAFT §1 + user.
 4. **Defer AWS + Google for Startups Cloud + Stripe outreach** to a second batch session. AWS needs account signup first; Google wants a partner referral to unlock Scale tier; Stripe outreach waits for acct ID.
 5. **Intentionally keep `acct_XXX` template placeholder** in `vendor-dpa-emails.md` §2 Stripe fallback subject (break-glass path; kit reuse value > pre-filled value).

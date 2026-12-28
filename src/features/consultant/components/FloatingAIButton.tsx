@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import Link from "@/shared/components/SiteLink";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useUiText } from "@/i18n/useUiText";
 

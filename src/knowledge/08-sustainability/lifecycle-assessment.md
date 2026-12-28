@@ -130,7 +130,7 @@ Modular construction naturally aligns with all three requirements.
 
 ## ModulCA Application
 
-ModulCA provides estimated carbon footprint data per module configuration, helping users understand the environmental impact of their design choices. The Enhanced 30cm wall option is flagged as "Low Carbon" when it achieves below 700 kgCO2e/m2 total lifecycle.
+ModulCA does not calculate a carbon footprint yet. A lifecycle assessment by a specialist is needed; a thicker, timber-based wall usually helps keep the total low.
 
 ## References
 

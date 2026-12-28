@@ -55,7 +55,7 @@ Additional classifications:
 | Escape routes | Non-combustible preferred | A2-s1, d0 or better |
 
 ## ModulCA Application
-ModulCA modules achieve REI 60 through factory-installed Type F gypsum board (2×12.5mm) on structural elements. External cladding options are specified to meet B-s2,d0 minimum. Fire stops are pre-installed at all module-to-module penetrations.
+ModulCA modules are designed for REI 60 (not tested yet) through factory-installed Type F gypsum board (2×12.5mm) on structural elements. External cladding options are specified to meet B-s2,d0 minimum. Fire stops are pre-installed at all module-to-module penetrations.
 
 ## References
 - EN 13501-1 — Fire classification: reaction to fire

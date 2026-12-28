@@ -4,8 +4,10 @@
  * PublishButton — reusable button that publishes a render to the public gallery.
  *
  * Used in:
- *   - /admin/engines (admin test grid) — isAdmin=true, no user_id needed
- *   - /project/[id]/render (user-generated renders) — userId passed, isAdmin=false
+ *   - /admin/engines (admin test grid) — isAdmin=true, admin accounts only
+ *   - /project/[id]/render (user-generated renders) — signed-in users
+ *
+ * The server takes the owner from the session token, never from the body.
  *
  * Input: imageDataUrl (data URL) + metadata about the render.
  * On success: shows landing page link, disables button (already published).
@@ -14,6 +16,7 @@
 import { useState } from "react";
 import { useAuthStore } from "@/features/auth/store";
 import { useUiText } from "@/i18n/useUiText";
+import { authHeaders } from "@/shared/lib/authHeaders";
 
 export interface PublishButtonProps {
   imageDataUrl: string;
@@ -35,7 +38,7 @@ export interface PublishButtonProps {
 
 export default function PublishButton(props: PublishButtonProps) {
   const tx = useUiText();
-  const { userId, userTier, isAuthenticated } = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
   const [state, setState] = useState<
     { status: "idle" }
     | { status: "loading" }
@@ -53,9 +56,7 @@ export default function PublishButton(props: PublishButtonProps) {
       const body = {
         imageDataUrl: props.imageDataUrl,
         engineId: props.engineId,
-        userId: props.isAdmin ? undefined : userId,
         isAdmin: props.isAdmin ?? false,
-        userTier: userTier ?? undefined,
         promptExcerpt: props.promptExcerpt,
         roomType: props.roomType,
         styleDirection: props.styleDirection,
@@ -68,7 +69,7 @@ export default function PublishButton(props: PublishButtonProps) {
       };
       const res = await fetch("/api/renders/publish", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify(body),
       });
       if (!res.ok) {

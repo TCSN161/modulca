@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useDataText } from "@/i18n/useDataText";
 import { useDesignStore } from "../../store";
 import { useAuthStore } from "@/features/auth/store";
+import { getEffectiveTier, hasFeature } from "@/features/auth/types";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
 import { STYLE_DIRECTIONS, getStyleDirection } from "../../styles";
 import { cn } from "@/shared/utils/cn";
@@ -30,7 +31,7 @@ export default function StylePage() {
   const [activeTab, setActiveTab] = useState<"style" | "moodboard">("style");
   const [mobileSidebar, setMobileSidebar] = useState<"left" | "right" | null>(null);
 
-  const canUploadStyle = useAuthStore((s) => s.canAccess("customStyleUpload"));
+  const canUploadStyle = useAuthStore((s) => hasFeature(getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil), "customStyleUpload"));
   const betaPromoActive = useAuthStore((s) => s.betaPromoActive);
 
   const selectedStyle = styleDirection
