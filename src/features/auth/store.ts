@@ -57,6 +57,8 @@ interface AuthStore {
   signIn: (email: string, password: string) => Promise<boolean>;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
+  /** Forget the account in this tab only. Does not call Supabase, so it is safe inside its SIGNED_OUT event. */
+  clearLocalAccount: () => void;
   setTier: (tier: AccountTier) => void;
   clearError: () => void;
 
@@ -270,6 +272,10 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   signOut: async () => {
     const sb = getSupabase();
     if (sb) await sb.auth.signOut();
+    get().clearLocalAccount();
+  },
+
+  clearLocalAccount: () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
       clearAuthCookie();
@@ -590,7 +596,9 @@ if (typeof window !== "undefined") {
         useAuthStore.getState().loadSession();
       }
       if (event === "SIGNED_OUT") {
-        useAuthStore.getState().signOut();
+        // Never signOut() here: Supabase fires SIGNED_OUT on every signOut call, also in the
+        // other open tabs, so calling it again loops forever and freezes the page.
+        useAuthStore.getState().clearLocalAccount();
       }
     });
   }
