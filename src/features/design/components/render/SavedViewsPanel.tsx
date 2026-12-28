@@ -15,6 +15,7 @@ import { getStyleDirection } from "../../styles";
 import { facadeColor, FACADE_COLORS, type SavedView } from "../../viewerPrefs";
 import { buildHouse } from "../viewer/houseModel";
 import type { ViewerCapture } from "../viewer/ViewerCanvas";
+import AiImageLabel from "@/shared/components/AiImageLabel";
 import RenderEngineBadge from "./RenderEngineBadge";
 import type { RenderResolution } from "./renderConstants";
 import { RENDER_RESOLUTIONS } from "./renderConstants";
@@ -182,9 +183,10 @@ export default function SavedViewsPanel({ projectId, resolution }: { projectId: 
             <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="saved-view-variants">
               {variants.map((v, i) => (
                 <li key={v.url}>
-                  <a href={v.url} download={`modulca-${open.view}-${i + 1}.jpg`} title={t("saved3d.download")}>
+                  <a href={v.url} download={`modulca-${open.view}-${i + 1}.jpg`} title={t("saved3d.download")} className="relative block">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={v.url} alt={`${title(open)} ${i + 1}`} className="w-full rounded-lg" />
+                    <AiImageLabel />
                   </a>
                   <RenderEngineBadge className="mt-0.5 text-center text-[10px] text-gray-500" engine={v.meta.engine} fallbackFrom={v.meta.fallbackFrom} baseNotKept={v.meta.baseNotKept} />
                   <p className="text-center text-[10px] text-gray-400">{t(`saved3d.stored.${v.stored}`)}</p>

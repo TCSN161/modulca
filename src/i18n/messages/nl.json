@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Heb ik een architectuuropleiding nodig?",
-          "answer": "Nee. De begeleide 13-stappen flow leidt je van locatieselectie tot definitieve bouwtekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
+          "answer": "Nee. De begeleide 13-stappen flow leidt je van locatieselectie tot indicatieve tekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
         },
         "q4": {
           "question": "Welke browsers worden ondersteund?",
@@ -588,7 +588,7 @@
         },
         "q4": {
           "question": "Kan ik meerdere verdiepingen hebben?",
-          "answer": "Ja — tot 2 verdiepingen worden volledig ondersteund in de huidige versie. Trapmodules en constructieve versterking worden door de configurator afgehandeld. Ontwerpen met drie verdiepingen staan op de roadmap."
+          "answer": "Nu niet. De configurator werkt alleen met gebouwen op de begane grond, zonder trap of verdieping."
         }
       },
       "pricing": {
@@ -656,7 +656,7 @@
         },
         "q3": {
           "question": "Kan ik exporteren naar CAD?",
-          "answer": "PDF-export is beschikbaar in alle betaalde abonnementen. DWG-export (voor AutoCAD/Revit) is inbegrepen in het Architect-abonnement en hoger. SketchUp- en IFC-export staan op de roadmap."
+          "answer": "PDF-export is beschikbaar in alle betaalde abonnementen. Er is geen export voor CAD-programma's (DWG, SketchUp, IFC)."
         }
       }
     }
@@ -784,8 +784,8 @@
     },
     "glance": {
       "title": "In één oogopslag",
-      "launchedLabel": "Lancering",
-      "launchedValue": "Beta: 1 mei 2026",
+      "launchedLabel": "Status",
+      "launchedValue": "Bèta in voorbereiding",
       "marketsLabel": "Markten",
       "marketsValue": "Roemenië, Nederland",
       "moduleLabel": "Modulair systeem",
@@ -836,7 +836,7 @@
       "screenshots": "Productscreenshots",
       "founderPhoto": "Oprichtersfoto + bio",
       "pitchDeck": "Pitch deck (PDF)",
-      "statusComing": "Beschikbaar vanaf 1 mei 2026",
+      "statusComing": "In voorbereiding",
       "statusOnRequest": "Op aanvraag beschikbaar",
       "statusInvestors": "Voor erkende investeerders — op aanvraag via e-mail"
     },
@@ -847,6 +847,7 @@
     }
   },
   "render": {
+    "aiImage": "AI-gegenereerde afbeelding",
     "engineUsed": "Gerenderd met {engine}",
     "fallback": "(alternatief: {failed} niet beschikbaar)",
     "baseNotKept": "De 3D-weergave is niet behouden: deze engine werkt alleen met tekst."
