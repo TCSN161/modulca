@@ -1,12 +1,13 @@
 /** 18 Dec 2026: AI picture galleries on the home page, the use pages and "Concepte". */
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
 import LifeCard from "./components/LifeCard";
+import UseCard from "./components/UseCard";
 import UseGroups from "./components/UseGroups";
 import { LIFE_GALLERIES, findGallery, gallerySize, lifeImagePath } from "./galleries";
 import { likelyRoute } from "./packageLine";
@@ -106,5 +107,46 @@ describe("gallery card", () => {
     ]);
     const house = screen.getByTestId("life-l-house");
     expect(house.closest("[role=tabpanel]")).toBeNull();
+  });
+});
+
+describe("list card", () => {
+  const card = (slug: string) => render(
+    <NextIntlClientProvider locale="ro" messages={ro}><UseCard use={findUse(slug)!} /></NextIntlClientProvider>,
+  ).container;
+  const ai = ro.render.aiImage;
+  const concept = ro.showcase.concept.badge;
+
+  it("starts with the everyday scene, the concept render is second, each with its own label", () => {
+    const el = card("gazebo");
+    expect(el.querySelectorAll("img")).toHaveLength(1);
+    expect(screen.getByText(ai)).toBeTruthy();
+    expect(screen.getByTestId("dots").children).toHaveLength(5);
+    fireEvent.click(screen.getByLabelText(ro.showcase.life.next));
+    expect(screen.getByText(concept)).toBeTruthy();
+    expect(screen.queryByText(ai)).toBeNull();
+    fireEvent.click(screen.getByLabelText(ro.showcase.life.next));
+    expect(screen.getByText(ai)).toBeTruthy();
+  });
+
+  it("changes by itself only while the mouse is on it", () => {
+    vi.useFakeTimers();
+    const el = card("gazebo");
+    const box = screen.getByTestId("dots").parentElement!;
+    act(() => { vi.advanceTimersByTime(10_000); });
+    expect(el.querySelectorAll("img")).toHaveLength(1);
+    fireEvent.pointerEnter(box, { pointerType: "mouse" });
+    act(() => { vi.advanceTimersByTime(2_000); });
+    expect(screen.getByText(concept)).toBeTruthy();
+    // waits for the picture on screen to load before the next one
+    act(() => { vi.advanceTimersByTime(10_000); });
+    expect(screen.getByText(concept)).toBeTruthy();
+    vi.useRealTimers();
+  });
+
+  it("a model with one picture has no arrows", () => {
+    card("music-room");
+    expect(screen.getByText(concept)).toBeTruthy();
+    expect(screen.queryByLabelText(ro.showcase.life.next)).toBeNull();
   });
 });

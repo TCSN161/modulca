@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import { likelyPackage } from "../packageLine";
-import { imagePath, sizeOf, type UseCase } from "../uses";
+import { useModelPhotos } from "../usePhotos";
+import { sizeOf, type UseCase } from "../uses";
+import CardPhotos from "./CardPhotos";
 import PlanSvg from "./PlanSvg";
 
 /** Two small cards per row on a phone, three on a large screen. */
@@ -15,35 +16,23 @@ export default function UseCard({ use, priority = false }: { use: UseCase; prior
   const size = sizeOf(use);
   const pack = likelyPackage(use);
   const name = t(`uses.${use.slug}.name`);
+  const href = `/uses/${use.slug}`;
+  const photos = useModelPhotos(use);
 
   return (
-    <Link
-      href={`/uses/${use.slug}`}
-      className="group flex flex-col overflow-hidden rounded-[16px] border border-brand-bone-300 bg-white shadow-card transition-shadow hover:shadow-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-olive-700"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-brand-bone-200">
-        {use.render ? (
-          <>
-            <Image
-              src={imagePath(use.slug)}
-              alt={t("concept.alt", { name })}
-              fill
-              sizes="(max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              priority={priority}
-            />
-            <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-[9px] sm:px-2.5 sm:py-1 sm:text-[11px] font-medium text-white">
-              {t("concept.badge")}
-            </span>
-          </>
-        ) : (
-          <div className="flex h-full items-center justify-center p-6">
-            <PlanSvg use={use} label={t("plan.alt", { name })} className="max-h-full w-full" />
-          </div>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-3 sm:p-5">
-        <h3 className="text-sm leading-snug sm:text-lg font-bold tracking-heading text-brand-charcoal">{name}</h3>
+    <article className="group relative flex flex-col overflow-hidden rounded-[16px] border border-brand-bone-300 bg-white shadow-card transition-shadow focus-within:outline focus-within:outline-2 focus-within:outline-brand-olive-700 hover:shadow-subtle">
+      {photos.length > 0 ? (
+        <CardPhotos slides={photos} href={href} labels={{ prev: t("life.prev"), next: t("life.next") }} priority={priority} />
+      ) : (
+        <div className="relative flex aspect-[4/3] items-center justify-center bg-brand-bone-200 p-6">
+          <PlanSvg use={use} label={t("plan.alt", { name })} className="max-h-full w-full" />
+        </div>
+      )}
+      <div className="relative flex flex-1 flex-col gap-2 p-3 sm:p-5">
+        <h3 className="text-sm leading-snug sm:text-lg font-bold tracking-heading text-brand-charcoal">
+          {/* the link covers the text part; the pictures have their own */}
+          <Link href={href} className="outline-none after:absolute after:inset-0">{name}</Link>
+        </h3>
         <p className="hidden text-sm leading-relaxed text-brand-gray sm:block">{t(`uses.${use.slug}.tagline`)}</p>
         <div className="flex items-end justify-between gap-3">
           <p className="text-xs text-brand-gray">
@@ -55,6 +44,6 @@ export default function UseCard({ use, priority = false }: { use: UseCase; prior
           {t(`package.${pack.route}`, { price: tp("eur", { n: pack.eur }) })}
         </p>
       </div>
-    </Link>
+    </article>
   );
 }
