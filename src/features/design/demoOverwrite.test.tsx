@@ -10,7 +10,7 @@ import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "./store";
 import { useLandStore } from "@/features/land/store";
 import { switchProjectScope } from "./switchProject";
-import { ACTIVE_PROJECT_KEY, getSaveTarget, saveActiveProject } from "./projectSnapshot";
+import { ACTIVE_PROJECT_KEY, forgetLoadedProjects, getSaveTarget, saveActiveProject } from "./projectSnapshot";
 import { setProjectScope } from "@/shared/lib/projectScope";
 import CloudSaveButton from "./components/shared/CloudSaveButton";
 
@@ -29,6 +29,7 @@ const button = () => render(<NextIntlClientProvider locale="en" messages={en}><C
 beforeEach(async () => {
   vi.useFakeTimers();
   localStorage.clear();
+  forgetLoadedProjects();
   localStorage.setItem("modulca-projects", JSON.stringify([{ id: OWN, name: "My annex", data: {} }]));
   localStorage.setItem(ACTIVE_PROJECT_KEY, JSON.stringify({ id: OWN, name: "My annex" }));
   useAuthStore.setState({ isAuthenticated: true, userId: "u1" });
