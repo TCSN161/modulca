@@ -88,9 +88,14 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+// Only the paths that may need a session. On Vercel every run of this file is a billed function call,
+// and the old "everything except _next" pattern also ran it for each picture, 3D model, public page and bot probe.
+// The values must be plain constants (Next.js reads them at build time). A new private page must be added here.
 export const config = {
   matcher: [
-    // Match all paths except static files and _next
-    "/((?!_next/static|_next/image|favicon.ico).*)",
+    "/dashboard/:path*",
+    "/project/((?!demo/).*)", // the demo project is public
+    "/express",
+    "/admin", // the pages under /admin/ check the administrator themselves
   ],
 };
