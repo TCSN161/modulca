@@ -1,7 +1,7 @@
 /**
  * Which consultant providers run, in which order (17 Dec 2026, Costin).
  *
- *   free plans            → free pool only (Groq → Pollinations); "detailed" is ignored.
+ *   free plans            → free pool only (Groq); "detailed" is ignored.
  *   paid, default         → cheap Claude (Haiku) → Mistral (EU) → gpt-nano → free pool.
  *   paid, "detailed"      → Sonnet first, then the default chain.
  *   paid, over budget     → default chain only ("detailed" is switched off, not blocked).
@@ -11,7 +11,8 @@ import type { BudgetLevel } from "@/shared/server/costCap";
 
 export type ConsultantLevel = "free" | "premium" | "architect";
 
-export const FREE_POOL = ["groq", "pollinations"] as const;
+/** Groq only: Pollinations gave wrong legal answers in broken Romanian (28 Dec 2026). Busy → the user is asked to retry. */
+export const FREE_POOL = ["groq"] as const;
 export const CHEAP_CHAIN = ["anthropic", "mistral", "openai", ...FREE_POOL] as const;
 export const DETAILED_FIRST = "anthropic-detailed";
 

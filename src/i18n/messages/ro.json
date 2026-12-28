@@ -3078,6 +3078,8 @@
     "based-on-neufert-s-architects-data-press-enter-to-send-shift-enter-for-new-line": "După manualul Neufert. Enter trimite, Shift+Enter trece pe rând nou.",
     "send": "Trimite",
     "daily-ai-assistant-limit-reached-try-again-tomorrow": "Ai atins limita zilnică a asistentului AI. Încearcă din nou mâine.",
+
+    "the-assistant-is-busy-right-now-try-again-in-a-minute-if-it-is-still-busy-come-back-later-this-question-was-not-counted": "Asistentul e ocupat acum. Încearcă din nou peste un minut; dacă e tot ocupat, revino mai târziu. Întrebarea aceasta nu s-a scăzut din limita ta.",
     "the-ai-assistant-is-not-available-right-now-here-is-a-short-answer-from-our-library-in-english": "Asistentul AI nu este disponibil acum. Iată un răspuns scurt din biblioteca noastră, în engleză:",
     "reset-your-password": "Resetează parola",
     "check-your-email-for-a-password-reset-link-it-may-take-a-minute-to-arrive": "Verifică emailul: ți-am trimis un link pentru resetarea parolei. Poate dura un minut până ajunge.",

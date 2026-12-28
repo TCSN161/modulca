@@ -10,7 +10,6 @@
  *   mistral             Mistral Small 4    (EU-hosted fallback, MISTRAL_API_KEY, paid "Scale" plan)
  *   openai              gpt-5.4-nano       (fallback)
  *   groq                gpt-oss-120b       (free, small daily limit for the whole org)
- *   pollinations        free, no key       (last cloud fallback)
  *   together            not in any chain (free tier ended Jul 2026), kept for re-enable
  */
 import {
@@ -112,17 +111,6 @@ export const ALL_PROVIDERS: Record<string, Provider> = {
     }),
     extractReply: openAiReply,
   },
-  pollinations: {
-    id: "pollinations",
-    url: "https://text.pollinations.ai/openai",
-    model: "openai",
-    buildHeaders: () => ({ "Content-Type": "application/json" }),
-    buildBody: (messages, maxTokens) => ({ messages, model: "openai", max_tokens: maxTokens }),
-    extractReply: (data: any) => {
-      const msg = data?.choices?.[0]?.message;
-      return msg?.content || msg?.reasoning_content || null;
-    },
-  },
 };
 
 export function providerKey(p: Provider): string | undefined {
@@ -157,12 +145,6 @@ export async function runProvider(p: Provider, input: RunInput): Promise<Provide
     const err = await response.text().catch(() => "");
     console.error(`[consultant] ${p.id} error ${response.status}:`, err.slice(0, 200));
     return null;
-  }
-  // Pollinations may return plain text; the others return JSON
-  const contentType = response.headers.get("content-type") || "";
-  if (!contentType.includes("application/json")) {
-    const text = await response.text();
-    return text.trim() ? { text } : null;
   }
   const data = await response.json();
   const text = p.extractReply(data);
