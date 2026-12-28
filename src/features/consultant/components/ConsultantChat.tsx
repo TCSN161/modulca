@@ -7,7 +7,7 @@ import StepNav from "@/features/design/components/shared/StepNav";
 import { getLocalAnswer } from "../neufertKB";
 import { authHeaders } from "../authHeaders";
 import { useAuthStore } from "@/features/auth/store";
-import { getTierConfig, type AccountTier } from "@/features/auth/types";
+import { getEffectiveTier, getTierConfig, type AccountTier } from "@/features/auth/types";
 import { useQuizStore } from "@/features/quiz/store";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import DetailedToggle from "./DetailedToggle";
@@ -40,7 +40,7 @@ const KB_TOPICS = [
 
 export default function ConsultantChat() {
   const projectId = useProjectId();
-  const userTier = useAuthStore((s) => s.getEffectiveTier());
+  const userTier = useAuthStore((s) => getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil));
   const quizProfile = useQuizStore((s) => s.profile);
   const searchParams = useSearchParams();
   const [messages, setMessages] = useState<Message[]>([]);
