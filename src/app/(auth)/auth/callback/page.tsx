@@ -61,7 +61,8 @@ export default function AuthCallbackPage() {
           (event, session) => {
             console.log("[ModulCA] Auth callback event:", event);
 
-            if (event === "PASSWORD_RECOVERY") {
+            // Supabase may have read the link before we listened: then any session event is the reset link
+            if (event === "PASSWORD_RECOVERY" || (isRecovery && session)) {
               subscription.unsubscribe();
               setAuthCookie();
               redirectTo("/update-password");
@@ -76,11 +77,6 @@ export default function AuthCallbackPage() {
               if (session) {
                 subscription.unsubscribe();
                 setAuthCookie();
-                // Supabase may have read the link before we listened: then only this event comes
-                if (isRecovery) {
-                  redirectTo("/update-password");
-                  return;
-                }
                 redirectTo(takeReturnTo() ?? "/dashboard");
                 return;
               }
