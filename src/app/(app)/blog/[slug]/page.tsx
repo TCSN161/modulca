@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import {
   getLocalizedArticle,
   getAllLocalizedSlugs,
+  HIDDEN_SLUGS,
   LANGUAGE_BADGE,
 } from "@/features/blog/locale";
 import { ArticleLanguageSwitcher } from "@/features/blog/ArticleLanguageSwitcher";
@@ -58,6 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogArticlePage({ params }: Props) {
   const { slug } = await params;
+  if (HIDDEN_SLUGS.has(slug)) redirect("/blog"); // temporary (307), until rewritten
   const locale = (await getLocale()) as Locale;
   const article = getLocalizedArticle(slug, locale);
   if (!article) notFound();
