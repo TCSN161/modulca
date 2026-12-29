@@ -116,8 +116,8 @@ export default function LandDesigner() {
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={1} />
-        <div className="flex items-center gap-2 md:gap-3 shrink-0">
+        <StepNav activeStep={1} heading />
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
           <AuthNav />
         </div>
       </header>

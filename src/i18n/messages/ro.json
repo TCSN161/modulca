@@ -982,6 +982,9 @@
     "confirm": "Ca să confirmi, mai răspunde la: {fields}"
   },
   "steps": {
+    "allSteps": "Toți pașii",
+    "previousStep": "Pasul anterior: {name}",
+    "nextStep": "Pasul următor: {name}",
     "loading": "Se încarcă pasul...",
     "choose": "Alegere",
     "land": "Teren",
@@ -1020,7 +1023,7 @@
     "tierFeature": "Funcție {tier}",
     "premiumFeature": "Funcție Premium",
     "upgrade": "Treci la {tier} ca să deblochezi această funcție.",
-    "startingAt": "De la €{price}/lună",
+    "startingAt": "De la {price}/lună",
     "seePlans": "Vezi planurile"
   },
   "moduleTypes": {
@@ -2817,6 +2820,8 @@
     "house3d": "Casa în 3D"
   },
   "ui": {
+    "specifications": "Date tehnice",
+    "close": "Închide",
     "partition-wall": "Perete interior",
     "inner-door": "Ușă interioară",
     "living-room": "Living",

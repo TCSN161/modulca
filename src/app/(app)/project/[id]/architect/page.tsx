@@ -58,7 +58,7 @@ export default function ArchitectPage() {
               href={`/project/${projectId}/presentation`}
               className="text-xs text-gray-400 hover:text-brand-teal-700 transition-colors"
             >
-              &larr; {tx("Back to Project")}
+              &larr; <span className="sr-only sm:not-sr-only">{tx("Back to Project")}</span>
             </Link>
             <div className="h-4 w-px bg-gray-200" />
             <h1 className="text-sm font-bold text-brand-teal-800">

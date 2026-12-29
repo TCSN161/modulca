@@ -268,13 +268,14 @@ export default function ModuleFloorPlan({ module }: Props) {
     const positionClasses: Record<string, string> = {
       top: "absolute -top-12 left-1/2 -translate-x-1/2",
       bottom: "absolute -bottom-12 left-1/2 -translate-x-1/2",
-      left: "absolute top-1/2 -translate-y-1/2 -left-[76px]",
-      right: "absolute top-1/2 -translate-y-1/2 -right-[76px]",
+      // beside the plan, one under another: in a row they covered the furniture
+      left: "absolute top-1/2 -translate-y-1/2 right-full mr-1 flex-col",
+      right: "absolute top-1/2 -translate-y-1/2 left-full ml-1 flex-col",
     };
 
     return (
       <div className={`${positionClasses[position]} flex items-center gap-0.5`}>
-        <span className="text-[9px] font-bold text-gray-400 mr-0.5 w-3">{sideLabel}</span>
+        <span className="text-[9px] font-bold text-gray-400 mr-0.5 w-3 text-center">{sideLabel}</span>
         {cycle.map((type) => {
           const isActive = current === type;
           return (
@@ -305,9 +306,10 @@ export default function ModuleFloorPlan({ module }: Props) {
         3000MM
       </div>
 
-      <div className="relative" style={{ margin: "16px 80px" }}>
+      {/* on a phone the plan shrinks, so all four walls stay on the screen */}
+      <div className="relative mx-12 my-[52px] w-[min(324px,calc(100vw-8rem))] md:mx-20">
         {/* Dimension label right */}
-        <div className="absolute -right-16 top-1/2 -translate-y-1/2 rotate-90 text-xs font-medium text-brand-teal-500 tracking-wider whitespace-nowrap">
+        <div className="absolute -right-[88px] top-1/2 hidden -translate-y-1/2 rotate-90 md:block text-xs font-medium text-brand-teal-500 tracking-wider whitespace-nowrap">
           3000MM
         </div>
 
@@ -318,9 +320,8 @@ export default function ModuleFloorPlan({ module }: Props) {
         <WallPicker side="east" position="right" />
 
         <svg
-          width={SIZE + WALL * 2}
-          height={SIZE + WALL * 2}
-          className="rounded-lg"
+          viewBox={`0 0 ${SIZE + WALL * 2} ${SIZE + WALL * 2}`}
+          className="block h-auto w-full rounded-lg"
         >
           {/* Inner floor area */}
           <rect
@@ -422,7 +423,7 @@ export default function ModuleFloorPlan({ module }: Props) {
         <div className="mb-2 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
           {tx("Wall Types")}
         </div>
-        <div className="grid grid-cols-6 gap-3 text-[10px] text-gray-600">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6 text-[10px] text-gray-600">
           <div className="flex flex-col items-center gap-1.5">
             <WallTypeIcon type="solid" color={color} />
             <span className="font-semibold">{tx("Full Wall")}</span>

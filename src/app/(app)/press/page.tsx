@@ -93,7 +93,7 @@ export default function PressPage() {
               <span className="mx-2">/</span>
               <span>{t("breadcrumbCurrent")}</span>
             </nav>
-            <h1 className="mb-4 text-4xl font-bold tracking-heading text-brand-charcoal md:text-5xl">
+            <h1 className="mb-4 hyphens-auto break-words text-3xl font-bold tracking-heading text-brand-charcoal sm:text-4xl md:text-5xl">
               {t("hero.title")}
             </h1>
             <p className="max-w-3xl text-lg text-brand-gray">
