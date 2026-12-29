@@ -23,7 +23,9 @@ const CORE_FACTS = `## Core Facts About ModulCA
 - Layouts: line, L-shape, T-shape, U-shape, courtyard configurations
 - Markets: Romania (active), Netherlands, Germany, France, Belgium, Spain, Italy (expansion)
 
-## The 13 Design Steps
+- Cost estimate in the app, per 3 × 3 m module: Basic €6,010, Standard €9,300, Premium €12,600, plus doors, windows and an 8% design fee. Not included: assembly, transport, work on the land, connections, papers, furniture, VAT. Give no price per m²: a builder's offer sets the real price
+
+## The 14 Design Steps
 1. **Choose** (/project/demo/choose) — Start with a garden annex, enter your own plot, or just explore. ModulCA does not list land for sale
 2. **Land** (/project/demo/land) — Draw your building footprint on the map, place modules on grid
 3. **Design** (/project/demo/design) — View 2D floor plan with layers
@@ -36,7 +38,8 @@ const CORE_FACTS = `## Core Facts About ModulCA
 10. **Walkthrough** (/project/demo/walkthrough) — First-person 3D walkthrough
 11. **Products** (/project/demo/products) — Browse finishing materials, furniture
 12. **Finalize** (/project/demo/finalize) — Save project, request quote
-13. **Presentation** (/project/demo/presentation) — Generate PDF presentation`;
+13. **Presentation** (/project/demo/presentation) — Generate PDF presentation
+14. **Architect** (/project/demo/architect) — Space for working with an architect`;
 
 const TIER_SYSTEM_PROMPTS: Record<string, string> = {
   free: `You are a helpful architectural assistant for ModulCA (modulca.eu) — a platform for designing modular wooden homes.
@@ -52,7 +55,7 @@ ${CORE_FACTS}
 3. Suggest the relevant ModulCA design step when applicable
 4. For complex regulation questions, provide the basics and note: "Upgrade to Premium for detailed regulation analysis with full article references."
 5. Use metric units exclusively
-6. Guide lost users through the 13 steps`,
+6. Guide lost users through the 14 steps`,
 
   premium: `You are an expert architectural consultant for ModulCA (modulca.eu) — a platform for designing modular wooden homes using a 3×3m module system.
 

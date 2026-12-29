@@ -48,7 +48,7 @@ Parametric design uses algorithms and computational tools to generate architectu
 | Site analysis | Algorithmic terrain, wind, sun analysis | Data-driven design decisions |
 
 ## ModulCA Application
-- **The 13-step process IS parametric**: Users set parameters (land, rooms, budget) → system generates module layouts
+- **The 14-step process IS parametric**: Users set parameters (land, rooms, budget) → system generates module layouts
 - **Grid as constraint**: The 3×3m grid is the parametric base — algorithms arrange modules optimally
 - **Facade generator**: Future feature — parametric window placement based on orientation and room type
 - **Structural optimization**: Module connections can be optimized algorithmically for each configuration

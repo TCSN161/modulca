@@ -3,34 +3,45 @@ id: "cost-estimation"
 title: "Modular Construction Costs (Romania)"
 category: "project-management"
 tags: ["cost", "price", "budget", "estimate", "investment"]
-sources: ["Indicative market ranges (not verified)"]
+sources: ["ModulCA price estimate (indicative)"]
 difficulty: "beginner"
-lastUpdated: "2026-04-10"
+lastUpdated: "2026-12-29"
 proOnly: true
 relatedArticles: ["ro-building-permit"]
 ---
 
-# Modular Construction Costs (Romania 2024–2025)
+# Modular Construction Costs (Romania)
 
 ## Overview
-Cost breakdown for modular construction in Romania.
+There is no single price per square metre for a modular building. It depends on the size, the finishes, the land and the distance. This article shows what the ModulCA estimate covers and what you must add to it.
 
-## Cost Breakdown
+## What the App's Cost Estimate Means
 
-| Component | Cost per m² | Notes |
-|-----------|-------------|-------|
-| Basic module | €800–1,200/m² | Structure + insulation + finishes |
-| Premium module | €1,200–1,800/m² | High-end finishes, smart home |
-| Foundation | €50–100/m² | Screw piles or strip |
-| Transport | €500–2,000/module | Distance-dependent |
-| Assembly | €100–200/m² | Crane + labor |
-| **Total turnkey** | **€1,000–2,000/m²** | Depending on specification |
+| Finish level | Price per 3 × 3 m module | Outside wall |
+|---|---|---|
+| Basic | €6,010 | 19.5 cm, for seasonal use |
+| Standard | €9,300 | 25 cm, all year |
+| Premium | €12,600 | 30 cm, better insulated |
 
-## Comparison
-Traditional construction in Romania: €800–1,500/m². Modular construction is cost-competitive while being 40–60% faster in total build time.
+- The estimate covers making the modules. Doors, windows and wall changes are added or taken off, and a shared wall lowers the price by about €1,500.
+- An 8% design fee is added.
+- **Not included:** assembly, transport, work on the land, connections to the utilities, papers, furniture and VAT.
+- The figures are indicative. ModulCA has no factory and no built project yet, so a builder's written offer sets the real price.
 
-## ModulCA Application
-ModulCA's estimates use the module count and specification level (Basic, Premium). They are indicative: ModulCA has no factory and no built project, so a builder's quote sets the real price, including transport and assembly.
+## What to Add to the Estimate
 
-## References
-- Indicative ranges compiled by ModulCA (no survey behind them)
+Ask for a written price for each line:
+
+1. Foundation and preparing the land
+2. Transport of the modules
+3. Crane and assembly
+4. Connections: electricity, water, sewage
+5. Project, approvals and permit fees
+6. Furniture and appliances
+7. VAT
+8. A reserve for the unexpected
+
+## Tips
+- Compare offers line by line, with the same list for every builder.
+- Ask what the price does not include.
+- Tie the payments to finished stages.
