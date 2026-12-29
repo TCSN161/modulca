@@ -36,11 +36,11 @@ export const PROBES: Probe[] = [
   c("Ce pantă trebuie să aibă țeava de scurgere?", /min 1% slope/),
   c("Ce lățime minimă are blatul la o bucătărie de afară?", /Min counter run \| 1\.50 m/),
   c("Câte prize trebuie în dormitor?", /Socket outlets \(bedroom\) \| 4–6/),
-  c("Cât durează construcția unei case modulare față de una clasică?", /Total construction time/),
+  c("Cât durează construcția unei case modulare față de una clasică?", /Can work overlap\?/),
   c("Ce izolație se pune sub placă la o casă pasivă?", /15–20 cm XPS under slab/),
   c("What air tightness does a passive house need?", /max 0\.6 ACH50/),
   c("How much does it cost to connect to the municipal sewer?", /Sewage \(municipal\) \| 1–3 months/),
-  c("How much of construction waste is saved by building in a factory?", /5–10% \(optimized cutting\)/),
+  c("How do I compare a modular offer with a traditional construction offer?", /what is included/),
   c("What reverberation time should a living room have?", /0\.4-0\.6s/),
   c("How tall should a hedge be for privacy from the neighbours?", /Living hedge \(laurel, thuja\) \| 1\.50-3\.00 m/),
 ];

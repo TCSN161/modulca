@@ -793,28 +793,24 @@
       "knowledgeLabel": "Bază de cunoștințe",
       "knowledgeValue": "212 articole, 17 categorii",
       "aiLabel": "Motoare AI",
-      "aiValue": "19 furnizori de randare, 4 consultanți",
+      "aiValue": "Imagini și sfaturi de la mai mulți furnizori AI",
       "tiersLabel": "Planuri",
       "tiersValue": "Explorer (gratuit) → Constructor (149,90 €/lună)"
     },
     "thesis": {
-      "title": "Teza de piață",
+      "title": "Piața",
       "romania": {
-        "title": "Piața modulară din România",
-        "p1": "~60.000 autorizații noi pentru locuințe individuale/an",
-        "p2": "Cost mediu la cheie: 1.000–2.000 €/m²",
-        "p3": "Cererea migrează de la beton la lemn (stimulente EU Green Deal)",
-        "p4": "Cota modularului: <3% astăzi, estimată la 8–12% până în 2030"
+        "title": "România",
+        "p1": "35.667 de autorizații pentru clădiri rezidențiale în 2024 (sursa: INS)",
+        "p2": "Începem cu anexe mici din lemn: birou de grădină, atelier, saună"
       },
       "netherlands": {
-        "title": "Piața modulară din Olanda",
-        "p1": "Țintă guvernamentală: 100.000 locuințe noi/an până în 2030",
-        "p2": "Deficit de ~390.000 locuințe (date SCP 2024)",
-        "p3": "Kwaliteitsborger (2024) + regulile BENG favorizează calitatea din fabrică",
-        "p4": "Modularul este o prioritate în finanțarea Woningbouw Impuls"
+        "title": "Olanda",
+        "p1": "Lipsesc circa 384.000 de locuințe, 4,6% din total, în 2026 (sursa: Volkshuisvesting Nederland)",
+        "p2": "Obiectiv: 100.000 de locuințe noi pe an (sursa: Rijksoverheid)"
       },
       "moat": {
-        "title": "Avantaj tehnologic",
+        "title": "Ce oferă ModulCA",
         "p1": "Reunește într-un singur loc: configurator 3D, randări AI, cost orientativ și ghid pentru traseul de autorizare",
         "p2": "Bază de cunoștințe cu 212 articole, folosită ca sursă de consultantul AI",
         "p3": "Mai mulți furnizori AI, ca să nu depindem de unul singur și să ținem costurile sub control",

@@ -793,28 +793,24 @@
       "knowledgeLabel": "Knowledge base",
       "knowledgeValue": "212 articles, 17 categories",
       "aiLabel": "AI engines",
-      "aiValue": "19 render providers, 4 consultants",
+      "aiValue": "Images and advice from several AI providers",
       "tiersLabel": "Tiers",
       "tiersValue": "Explorer (free) → Constructor (€149.90/mo)"
     },
     "thesis": {
-      "title": "The market thesis",
+      "title": "The market",
       "romania": {
-        "title": "Romania modular market",
-        "p1": "~60,000 new single-family permits/year",
-        "p2": "Average turnkey build cost: €1,000–2,000/m²",
-        "p3": "Demand shifting from concrete to timber (EU Green Deal incentives)",
-        "p4": "Modular share: <3% today, projected 8–12% by 2030"
+        "title": "Romania",
+        "p1": "35,667 permits for residential buildings in 2024 (source: INS, the Romanian statistics institute)",
+        "p2": "We start with small timber annexes: garden office, studio, sauna"
       },
       "netherlands": {
-        "title": "Netherlands modular market",
-        "p1": "Government target: 100,000 new homes/year through 2030",
-        "p2": "Shortage of ~390,000 homes (2024 SCP data)",
-        "p3": "Kwaliteitsborger (2024) + BENG rules favor factory-built quality",
-        "p4": "Modular a priority in Woningbouw Impuls funding"
+        "title": "The Netherlands",
+        "p1": "About 384,000 homes short, 4.6% of the total, in 2026 (source: Volkshuisvesting Nederland)",
+        "p2": "Goal: 100,000 new homes a year (source: Rijksoverheid)"
       },
       "moat": {
-        "title": "Technology moat",
+        "title": "What ModulCA offers",
         "p1": "Brings together in one place: 3D configurator, AI renders, indicative cost and a guide to the permit route",
         "p2": "212-article knowledge base, used as a source by the AI consultant",
         "p3": "Several AI providers, so we do not depend on a single one and keep costs under control",

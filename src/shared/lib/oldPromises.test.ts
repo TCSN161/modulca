@@ -8,6 +8,13 @@ import { upgradeEmailHtml } from "./email-templates";
 const NOT_BUILT = /white-label|account manager|client dashboard|team|dwg|dxf|4k|custom sizes|real pricing/i;
 
 describe("no old promises", () => {
+  it.each([["ro", ro], ["en", en], ["nl", nl]])("%s: market figures on the press page name their source", (_l, m) => {
+    const { romania, netherlands } = m.press.thesis;
+    for (const line of [...Object.values(romania), ...Object.values(netherlands)]) {
+      if (/\d/.test(line)) expect(line).toMatch(/\((sursa|source|bron): /);
+    }
+  });
+
   it.each([["ro", ro], ["en", en], ["nl", nl]])("%s: the press page announces no passed date", (_l, m) => {
     expect(JSON.stringify([m.press.glance.launchedValue, m.press.mediaKit])).not.toMatch(/20\d\d/);
   });
