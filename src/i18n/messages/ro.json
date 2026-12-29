@@ -90,39 +90,71 @@
       "metaTitle": "Politica de cookie-uri",
       "metaDescription": "Politica ModulCA privind cookie-urile — lista detaliată a cookie-urilor folosite, scopul, durata și opțiunile tale de consimțământ.",
       "title": "Politica de cookie-uri",
+      "date": "29 decembrie 2026",
       "table": {
         "cookie": "Cookie",
         "source": "Sursă",
         "purpose": "Scop",
         "duration": "Durată"
       },
-      "sections": {
-        "whatAre": {
-          "title": "1. Ce sunt cookie-urile?"
+      "intro": "Aici vezi ce păstrează site-ul în browserul tău, de ce și cât timp. Lista a fost verificată pe site la 29 decembrie 2026.",
+      "essential": {
+        "title": "1. Strict necesare",
+        "text": "Fără ele site-ul nu merge cum trebuie. Nu depind de alegerea ta din banner."
+      },
+      "analytics": {
+        "title": "2. Statistici, numai dacă apeși „Accept”",
+        "text": "Ne arată cum e folosit site-ul. Dacă apeși „Refuz”, nu se încarcă, iar site-ul merge la fel."
+      },
+      "always": {
+        "title": "3. Fără cookie-uri, la fiecare vizită",
+        "vercel": "Vercel Analytics și Speed Insights: numărul de vizite și viteza paginilor. Nu pun cookie-uri.",
+        "sentry": "Sentry: rapoarte când apare o eroare. La circa 1% din vizite și la erori, înregistrează și cum se mișcă pagina, cu textele ascunse. Pune o notă în browser, care se șterge când închizi fila."
+      },
+      "storage": {
+        "title": "4. Memoria browserului",
+        "text": "Tot în browser păstrăm conectarea la cont, proiectul la care lucrezi, alegerea ta din banner și câteva preferințe. Le poți șterge din setările browserului. Atenție: un proiect nesalvat în cont se pierde."
+      },
+      "change": {
+        "title": "5. Te-ai răzgândit?",
+        "text": "Apasă butonul. Ștergem alegerea și cookie-urile de statistici ale site-ului, apoi te întrebăm din nou. Pe cele puse de Microsoft pe adresele lui le poți șterge din browser.",
+        "button": "Schimbă alegerea"
+      },
+      "questions": {
+        "title": "6. Întrebări",
+        "text": "Scrie-ne la {email}. Mai multe despre datele tale:",
+        "link": "Politica de confidențialitate"
+      },
+      "rows": {
+        "auth": {
+          "source": "ModulCA",
+          "purpose": "Ține minte că ești conectat",
+          "duration": "30 de zile"
         },
-        "choices": {
-          "title": "2. Opțiunile tale"
+        "locale": {
+          "source": "ModulCA",
+          "purpose": "Limba aleasă de tine",
+          "duration": "1 an"
         },
-        "essential": {
-          "title": "3. Cookie-uri esențiale (întotdeauna active)"
+        "stripe": {
+          "source": "Stripe",
+          "purpose": "Plata și protecția la fraudă, numai pe pagina de plată Stripe",
+          "duration": "Stabilită de Stripe"
         },
-        "analytics": {
-          "title": "4. Cookie-uri de analiză (opt-in)"
+        "ga": {
+          "source": "Google Analytics",
+          "purpose": "Câți vizitatori avem și ce pagini văd",
+          "duration": "Cel mult 2 ani"
         },
-        "cookieless": {
-          "title": "5. Analiză fără cookie-uri (fără date personale)"
+        "clarity": {
+          "source": "Microsoft Clarity",
+          "purpose": "Înregistrează cum e folosită pagina",
+          "duration": "1 an, respectiv 1 zi"
         },
-        "localStorage": {
-          "title": "6. localStorage (tehnic, nu cookie-uri)"
-        },
-        "thirdParty": {
-          "title": "7. Procesatori terți"
-        },
-        "dnt": {
-          "title": "8. Do Not Track (DNT)"
-        },
-        "questions": {
-          "title": "9. Întrebări sau preocupări"
+        "ms": {
+          "source": "Microsoft (clarity.ms, bing.com)",
+          "purpose": "Recunoaște browserul în serviciile Microsoft",
+          "duration": "Până la circa 13 luni"
         }
       }
     },
