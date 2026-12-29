@@ -9,8 +9,11 @@ import { sendLead, type SendOutcome } from "../client";
 import { LEADS_UI as T } from "../i18n";
 import { Field, Honeypot, SendError, TextField } from "./fields";
 
-/** 6.05 — small feedback button on every project step: what went wrong, which page, optional email. */
-export default function FeedbackButton() {
+/**
+ * 6.05 — small feedback button on every project step: what went wrong, which page, optional email.
+ * `docked`: inside the step bar; otherwise it floats, only on pages without a step bar (see StepHelp).
+ */
+export default function FeedbackButton({ docked = false }: { docked?: boolean }) {
   const lang = useLocale() as Locale;
   const pathname = usePathname() ?? "/";
   const projectId = useProjectId();
@@ -44,12 +47,16 @@ export default function FeedbackButton() {
   };
 
   return (
-    <div ref={root} className="fixed bottom-[8.5rem] left-3 z-40 md:bottom-6 md:left-6">
+    <div ref={root} className={docked ? "md:relative" : "fixed bottom-[8.5rem] left-3 z-40 md:bottom-6 md:left-6 md:[body:has([data-step-help])_&]:hidden max-md:[body:has([data-step-help-phone])_&]:hidden"}>
       {open && (
         <div
           role="dialog"
           aria-label={T.fbOpen[lang]}
-          className="absolute bottom-12 left-0 w-[min(20rem,calc(100vw-1.5rem))] rounded-[16px] border border-brand-bone-300 bg-white p-4 shadow-2xl"
+          className={`rounded-[16px] border border-brand-bone-300 bg-white p-4 shadow-2xl ${
+            docked
+              ? "fixed inset-x-3 bottom-[8.5rem] z-[1200] text-left md:absolute md:bottom-auto md:inset-x-auto md:right-0 md:top-11 md:w-80"
+              : "absolute bottom-12 left-0 w-[min(20rem,calc(100vw-1.5rem))]"
+          }`}
           data-testid="feedback-panel"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
@@ -76,11 +83,19 @@ export default function FeedbackButton() {
         type="button"
         onClick={toggle}
         aria-expanded={open}
+        aria-label={docked ? T.fbOpen[lang] : undefined}
         title={T.fbOpen[lang]}
         data-testid="feedback-button"
-        className="rounded-full border border-brand-bone-300 bg-white/95 px-3 py-2 text-xs font-semibold text-brand-charcoal shadow-md hover:bg-brand-bone-100"
+        className={docked
+          ? "flex h-9 min-w-9 items-center justify-center rounded-full border border-brand-bone-300 bg-white text-xs font-semibold text-brand-charcoal hover:bg-brand-bone-100 2xl:px-3"
+          : "rounded-full border border-brand-bone-300 bg-white/95 px-3 py-2 text-xs font-semibold text-brand-charcoal shadow-md hover:bg-brand-bone-100"}
       >
-        {T.fbShort[lang]}
+        {docked && (
+          <svg className="h-4 w-4 2xl:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+          </svg>
+        )}
+        <span className={docked ? "hidden 2xl:inline" : undefined}>{T.fbShort[lang]}</span>
       </button>
     </div>
   );
