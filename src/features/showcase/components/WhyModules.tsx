@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import Link from "@/shared/components/SiteLink";
 
 const POINTS = ["combine", "grow", "system", "timber"] as const;
 /** `better` marks who does better on that row: the container wins two of them, and we say so. */
@@ -51,6 +52,9 @@ export default function WhyModules() {
           ))}
         </ul>
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-brand-charcoal">{t("compare.when")}</p>
+        <Link href="/blog/container-or-timber-module" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-olive-700 underline">
+          {t("compare.more")}
+        </Link>
         <p className="mt-3 max-w-3xl text-xs leading-relaxed text-brand-gray">{t("compare.note")}</p>
       </div>
     </section>
