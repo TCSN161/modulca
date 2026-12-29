@@ -102,12 +102,11 @@ describe("gallery card", () => {
     expect(screen.getByTestId("package-life-l-house").textContent).toBe("Casă mică: la cerere, de regulă autorizație");
   });
 
-  it("home page: galleries in every group, the L house under five modules", () => {
+  it("home page: a large card only for a build without a small card, the L house under five modules", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
     expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
-      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop", "life-music-room", "life-library", "life-playroom"],
-      ["life-office-terrace", "life-sauna", "life-guest-room", "life-lounge", "life-art-studio", "life-home-gym"], ["life-two-terrace", "life-kitchen-dining-storage"], ["life-three-terrace", "life-lounge-kitchen-terrace"], ["life-l-house"],
+      ["life-garden-office"], [], [], [], ["life-l-house"],
     ]);
     const tabs = screen.getAllByRole("tab");
     expect(tabs[4].textContent).toBe("5 module1 exemplu");
