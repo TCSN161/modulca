@@ -7,12 +7,13 @@ import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useUiText } from "@/i18n/useUiText";
 
 /**
- * Floating "Ask AI" button — appears on every project step.
+ * "Ask AI" button — appears on every project step. `docked`: inside the step bar;
+ * otherwise it floats, only on pages without a step bar (see StepHelp).
  * Opens a small tooltip with a link to the full Neufert AI Consultant page.
  * Hidden when already on the consultant page, and on phones: there the bottom bar has
  * its own AI link and this button covered it, together with the "next step" button.
  */
-export default function FloatingAIButton() {
+export default function FloatingAIButton({ docked = false }: { docked?: boolean }) {
   const projectId = useProjectId();
   const tx = useUiText();
   const pathname = usePathname();
@@ -34,10 +35,10 @@ export default function FloatingAIButton() {
   if (isConsultantPage) return null;
 
   return (
-    <div ref={ref} className="hidden md:block fixed bottom-6 right-6 z-50">
+    <div ref={ref} className={`hidden md:block ${docked ? "relative" : "fixed bottom-6 right-6 z-50 [body:has([data-step-help])_&]:hidden"}`}>
       {/* Tooltip */}
       {open && (
-        <div className="absolute bottom-16 right-0 w-72 rounded-[16px] bg-white shadow-2xl border border-brand-bone-300/60 p-4 animate-fade-in">
+        <div className={`absolute right-0 w-72 rounded-[16px] bg-white shadow-2xl border border-brand-bone-300/60 p-4 animate-fade-in ${docked ? "top-11 z-[1200]" : "bottom-16"}`}>
           <div className="flex items-center gap-2.5 mb-3">
             <div className="h-9 w-9 rounded-[10px] bg-brand-olive-100 flex items-center justify-center">
               <svg className="w-4.5 h-4.5 text-brand-olive-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -71,27 +72,28 @@ export default function FloatingAIButton() {
       {/* FAB */}
       <button
         onClick={() => setOpen(!open)}
-        className={`group flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-200 ${
+        aria-expanded={open}
+        className={`group flex items-center justify-center rounded-full transition-all duration-200 ${docked ? "h-9 w-9" : "h-14 w-14 shadow-lg"} ${
           open
-            ? "bg-brand-bone-200 text-brand-gray rotate-45 shadow-card"
-            : "bg-brand-olive-700 text-white hover:bg-brand-olive-800 hover:shadow-xl hover:scale-105"
+            ? "bg-brand-bone-200 text-brand-gray"
+            : "bg-brand-olive-700 text-white hover:bg-brand-olive-800"
         }`}
         aria-label={tx("Ask the AI consultant")}
         title={tx("Ask the AI consultant")}
       >
         {open ? (
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className={docked ? "h-5 w-5" : "h-6 w-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         ) : (
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className={docked ? "h-5 w-5" : "h-6 w-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
           </svg>
         )}
       </button>
 
       {/* Pulse animation on first load */}
-      {!open && (
+      {!open && !docked && (
         <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-olive-400 opacity-75"></span>
           <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-brand-olive-500"></span>
