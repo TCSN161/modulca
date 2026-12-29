@@ -576,11 +576,11 @@
         "title": "Het 3×3m modulaire systeem",
         "q1": {
           "question": "Waarom 3×3m modules?",
-          "answer": "3×3m is het optimale punt voor prefabricage: past op standaardvrachtwagens zonder vergunningen voor breed transport, produceert 9m² bruto / ~7m² bruikbare vloeroppervlakte (een typische footprint voor één kamer) en laat zich elegant plannen tot woningen van 2–12 modules. Wanddikte is 15cm (interieur) tot 30cm (geïsoleerd exterieur)."
+          "answer": "Een module van 3 × 3 m is aan de buitenkant 9 m², ongeveer een kleine kamer. Je begrijpt en combineert hem makkelijk, van een klein bijgebouw tot een klein huis. Met 3 m breedte is een kant-en-klare module meestal breder dan een gewone vrachtwagen (2,55 m), dus voor het vervoer kan een speciale vergunning nodig zijn. De producent regelt dit."
         },
         "q2": {
           "question": "Kan ik modules combineren tot open ruimtes?",
-          "answer": "Ja. Binnenwanden tussen modules zijn optioneel en dragende kolommen staan in de hoeken, dus twee aangrenzende modules geven 6×3m open ruimte, drie geven 9×3m, enzovoort. De configurator regelt dit automatisch."
+          "answer": "Ja. De wand tussen twee modules kan weg. Twee modules zijn aan de buitenkant 5,75 × 3 m en drie zijn 8,5 × 3 m, omdat modules naast elkaar een wand delen. De producent en een ingenieur bevestigen de constructie."
         },
         "q3": {
           "question": "Wat is het constructieve systeem?",
@@ -648,11 +648,11 @@
         "title": "AI en technologie",
         "q1": {
           "question": "Welke AI gebruikt ModulCA?",
-          "answer": "Meerdere engines. Voor renders: FLUX, Stable Diffusion, DALL-E 3, Leonardo, Imagen 3, Runway — automatisch geselecteerd per abonnement en onderwerp. Voor de architectuurconsultant: Groq Llama 3.3 (gratis), OpenAI GPT-4o-mini (Premium), Anthropic Claude (Architect). Alle tekstgeneratie is gegrond in onze kennisbank met 212 artikelen."
+          "answer": "Meerdere engines, van verschillende aanbieders. Voor beelden wordt de engine automatisch gekozen, op basis van je abonnement, het soort beeld en wat beschikbaar is. De AI-adviseur gebruikt onze bibliotheek met artikelen. AI kan fouten maken: controleer belangrijke dingen bij een specialist."
         },
         "q2": {
           "question": "Zijn mijn ontwerpgegevens privé?",
-          "answer": "Ja. Projecten worden opgeslagen in je account (Supabase EU-regio) en worden nooit gedeeld met derden of gebruikt om AI-modellen te trainen. Je kunt je gegevens op elk moment exporteren of verwijderen."
+          "answer": "Opgeslagen projecten staan in je account, in een database in de Europese Unie. Als je de AI om een beeld of antwoord vraagt, gaan de tekst en beelden die je stuurt naar de aanbieder die ze verwerkt. Schrijf daar dus geen persoonsgegevens. Beelden die je zelf in de galerij publiceert, kan iedereen zien. Je kunt je gegevens in je account downloaden en vragen om je account te verwijderen."
         },
         "q3": {
           "question": "Kan ik exporteren naar CAD?",

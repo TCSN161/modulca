@@ -576,11 +576,11 @@
         "title": "Sistemul modular de 3×3m",
         "q1": {
           "question": "De ce module de 3×3m?",
-          "answer": "3×3m este punctul optim pentru prefabricare: se încadrează pe camioane standard fără autorizații pentru transport agabaritic, produce 9m² brut / ~7m² utili (amprenta tipică a unei camere), și se planifică elegant în case de 2–12 module. Grosimea pereților este de 15cm (interior) până la 30cm (exterior izolat)."
+          "answer": "Un modul de 3 × 3 m are 9 m² la exterior și cam cât o cameră mică. E ușor de înțeles și de combinat, de la o anexă mică la o casă mică. La 3 m lățime, un modul gata montat depășește de regulă lățimea obișnuită a unui camion (2,55 m), așa că transportul poate cere autorizație specială. Îl stabilește producătorul."
         },
         "q2": {
           "question": "Pot combina module pentru spații open-plan?",
-          "answer": "Da. Pereții interiori dintre module sunt opționali, iar stâlpii de rezistență sunt în colțuri, așa că două module adiacente îți oferă un spațiu deschis de 6×3m, trei îți oferă 9×3m și așa mai departe. Configuratorul gestionează automat acest lucru."
+          "answer": "Da. Peretele dintre două module poate lipsi. Două module au la exterior 5,75 × 3 m, iar trei au 8,5 × 3 m, pentru că modulele vecine împart un perete. Structura o confirmă producătorul și un inginer."
         },
         "q3": {
           "question": "Care este sistemul structural?",
@@ -648,11 +648,11 @@
         "title": "AI și tehnologie",
         "q1": {
           "question": "Ce AI folosește ModulCA?",
-          "answer": "Mai multe motoare. Pentru randări: FLUX, Stable Diffusion, DALL-E 3, Leonardo, Imagen 3, Runway — selectate automat după plan și subiect. Pentru consultantul arhitectural: Groq Llama 3.3 (plan gratuit), OpenAI GPT-4o-mini (Premium), Anthropic Claude (Arhitect). Toată generarea de text este ancorată în baza noastră de cunoștințe cu 212 articole."
+          "answer": "Mai multe motoare, de la furnizori diferiți. Pentru imagini, motorul se alege automat, după plan, tipul imaginii și ce este disponibil. Consultantul AI se folosește de biblioteca noastră de articole. AI-ul poate greși: verifică lucrurile importante cu un specialist."
         },
         "q2": {
           "question": "Datele mele de design sunt private?",
-          "answer": "Da. Proiectele sunt stocate în contul tău (regiunea UE a Supabase) și nu sunt niciodată împărtășite cu terți sau folosite pentru antrenarea modelelor AI. Îți poți exporta sau șterge datele oricând."
+          "answer": "Proiectele salvate stau în contul tău, într-o bază de date din Uniunea Europeană. Când ceri o imagine sau un răspuns de la AI, textul și imaginile trimise ajung la furnizorul care le prelucrează, așa că nu scrie acolo date personale. Imaginile pe care alegi să le publici în galerie pot fi văzute de oricine. Îți poți descărca datele din cont și poți cere ștergerea contului."
         },
         "q3": {
           "question": "Pot exporta în CAD?",
