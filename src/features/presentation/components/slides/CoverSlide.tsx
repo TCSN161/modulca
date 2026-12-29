@@ -73,7 +73,7 @@ export default function CoverSlide(props: SlideContext) {
             <span>
               {t.num(totalAreaSqm)} m² {t("cover.totalArea").toLowerCase()}
             </span>
-            <span>{t("cover.styleLine", { style: styleName })}</span>
+            <span>{styleName ? t("cover.styleLine", { style: styleName }) : t("cover.styleLineNone")}</span>
             <span>{t("cover.finishLine", { finish: finishName })}</span>
           </div>
           <div

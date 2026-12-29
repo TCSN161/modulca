@@ -113,7 +113,7 @@ export function useRenderEngine({
       if (!raw) {
         setAiError(
           inputMode === "scene"
-            ? "The 3D view is not available yet. Wait for the scene to load. / Vizualizarea 3D nu este gata."
+            ? "The 3D view is not available yet. Wait for the scene to load."
             : "Choose an image first.",
         );
         return false;

@@ -243,7 +243,7 @@ export default function DrawingPresentation({
             drawingType={slide.drawingType}
             wallTier={levelTier}
             levelTier={levelTier}
-            projectName="ModulCA Project"
+            projectName={tx("ModulCA Project")}
             lang={lang}
             tx={tx}
           />

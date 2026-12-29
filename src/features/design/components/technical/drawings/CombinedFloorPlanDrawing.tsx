@@ -40,7 +40,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, lang = "
   if (modules.length === 0) {
     return (
       <text x={400} y={400} textAnchor="middle" fontSize="14" fill="#999">
-        No modules configured
+        {tx("No modules configured yet.")}
       </text>
     );
   }
@@ -113,8 +113,8 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, lang = "
             <PlanFurniture
               items={furniture.map((raw) => applyOverride(raw, overrides[raw.id]))}
               room={[
-                `${isCoveredTerrace(mod) ? "COVERED " : ""}${tx(moduleType?.label || mod.moduleType).toUpperCase()}`,
-                single ? "9.00 m²" : `${(ROOM_INTERIOR_M * ROOM_INTERIOR_M).toFixed(2)} m² net`,
+                tx(isCoveredTerrace(mod) ? "Covered terrace" : moduleType?.label || mod.moduleType).toUpperCase(),
+                single ? "9.00 m²" : `${(ROOM_INTERIOR_M * ROOM_INTERIOR_M).toFixed(2)} ${tx("m² net")}`,
                 // the name the user gave; not the room type once more
                 sameName(mod.label, moduleType?.label || mod.moduleType) ? "" : tx(mod.label),
               ].filter(Boolean)}
@@ -229,7 +229,7 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, lang = "
               {moduleCount(modules.length, lang)}
             </text>
             <text x={lx} y={ly + 8 + usedTypes.length * 14 + 26} fontSize="6" fill="#555">
-              {Number.isInteger(totalArea) ? totalArea.toFixed(0) : totalArea.toFixed(2)} m&sup2; total
+              {Number.isInteger(totalArea) ? totalArea.toFixed(0) : totalArea.toFixed(2)} {tx("m² total")}
             </text>
           </g>
         );

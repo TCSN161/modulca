@@ -70,7 +70,8 @@ export interface SlideContext {
   moduleCount: number;
   totalAreaSqm: number;
   usableAreaSqm: number;
-  styleName: string;
+  /** null = the user has not chosen a style */
+  styleName: string | null;
   finishName: string;
   savedRenders: { id: string; imageUrl: string; label: string }[];
   coverRenderIndex: number;

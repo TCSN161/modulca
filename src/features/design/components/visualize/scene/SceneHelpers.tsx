@@ -4,6 +4,7 @@ import { useRef, useEffect, Component } from "react";
 import type { ReactNode } from "react";
 import * as THREE from "three";
 import type { ThreeEvent } from "@react-three/fiber";
+import { useUiText } from "@/i18n/useUiText";
 import { MODULE_SIZE, WALL_HEIGHT } from "./constants";
 
 /* ------------------------------------------------------------------ */
@@ -46,6 +47,7 @@ export class CanvasErrorBoundary extends Component<CanvasErrorBoundaryProps, Can
 /* ------------------------------------------------------------------ */
 
 export function CanvasErrorFallback() {
+  const tx = useUiText();
   return (
     <div
       style={{
@@ -58,9 +60,9 @@ export function CanvasErrorFallback() {
       }}
     >
       <div style={{ textAlign: "center", color: "#888", fontSize: 14 }}>
-        <p style={{ fontWeight: 600 }}>3D view failed to load</p>
+        <p style={{ fontWeight: 600 }}>{tx("3D view failed to load")}</p>
         <p style={{ fontSize: 12, marginTop: 4 }}>
-          Try switching modules or refreshing the page.
+          {tx("Try switching modules or refreshing the page.")}
         </p>
       </div>
     </div>

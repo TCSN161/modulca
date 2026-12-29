@@ -14,6 +14,7 @@ import { PRODUCT_CATALOG } from "@/assets";
 import type { ProductLine } from "@/features/design/projectCost";
 import { FLOOR_MATERIALS, WALL_MATERIALS, getPreset, fallbackPreset, presetText } from "@/features/design/layouts";
 import { generateLabel } from "@/features/design/moduleDefaults";
+import { isAutoRenderDescription, shownRenderLabel } from "@/features/design/components/render/renderText";
 import { dataText, type DataText } from "./dataText";
 import { en, type PresentationMessages } from "./en";
 import { ro } from "./ro";
@@ -53,6 +54,10 @@ export interface PresentationT {
   data: (text: string) => string;
   /** 8.05: "BEDROOM02" → "Dormitor 2"; a name the user typed stays */
   room: (m: { moduleType: string; label: string }) => string;
+  /** Name of a saved render: the room and, when one was chosen, the style */
+  renderLabel: (r: { moduleType: string; label: string }) => string;
+  /** Description of a saved render; the automatic one is English only, so RO / NL leave it out */
+  renderNote: (description?: string) => string;
   /** 8.05: layout preset name ("l-shape" → "Bucătărie în L") */
   layout: (moduleType: string, presetId: string) => string;
   /** 8.05: floor / wall material id → name */
@@ -108,6 +113,8 @@ export function presentationT(localeInput: string | null | undefined, data: Data
     if (no === null || !/^\d*$/.test(no) || !lookup(messages, `moduleType.${moduleType}`)) return label;
     return no ? `${t.moduleType(moduleType)} ${Number(no)}` : t.moduleType(moduleType);
   };
+  t.renderLabel = (r) => shownRenderLabel(r, (moduleType, label) => t.room({ moduleType, label }), t.data);
+  t.renderNote = (d = "") => (locale !== "en" && isAutoRenderDescription(d) ? "" : d);
   t.layout = (moduleType, presetId) => {
     const p = getPreset(moduleType, presetId) ?? fallbackPreset(moduleType);
     return p ? presetText(p, locale, moduleType).name.replace(/ \(Default\)$/, "") : presetId;

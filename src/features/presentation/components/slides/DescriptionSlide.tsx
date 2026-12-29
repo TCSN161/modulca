@@ -45,8 +45,8 @@ export default function DescriptionSlide(props: DescriptionSlideProps) {
           className="text-base leading-relaxed mb-6"
           style={{ color: tmpl.text, opacity: 0.8 }}
         >
-          {t("description.paragraph", {
-            style: styleName.toLowerCase(), count: moduleCount, area: t.num(totalAreaSqm),
+          {t(styleName ? "description.paragraph" : "description.paragraphNoStyle", {
+            style: styleName?.toLowerCase() ?? "", count: moduleCount, area: t.num(totalAreaSqm),
             usable: t.num(usableAreaSqm), rooms, finish: finishName.toLowerCase(),
           })}
         </p>
@@ -67,8 +67,8 @@ export default function DescriptionSlide(props: DescriptionSlideProps) {
           <StatTile
             tmpl={tmpl}
             label={t("description.designStyle")}
-            value={styleName}
-            subtext={styleTagline ? t.data(styleTagline) : t("description.styleFallback")}
+            value={styleName ?? t("common.noStyle")}
+            subtext={styleTagline ? t.data(styleTagline) : t("description.styleLater")}
           />
           <StatTile
             tmpl={tmpl}

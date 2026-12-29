@@ -8,6 +8,7 @@ import {
   Polygon as LeafletPolygon,
   Polygon,
   CircleMarker,
+  ZoomControl,
   useMapEvents,
   useMap,
 } from "react-leaflet";
@@ -167,15 +168,18 @@ function FitBounds() {
 export default function MapView() {
   const { mapCenter, mapZoom, mapLayer, polygon, phase } = useLandStore();
   const tile = TILE_LAYERS[mapLayer];
+  const t = useTranslations("land");
 
   return (
     <MapContainer
       center={[mapCenter.lat, mapCenter.lng]}
       zoom={mapZoom}
       maxZoom={22}
+      zoomControl={false}
       className="h-full w-full"
       style={{ height: "100%", width: "100%" }}
     >
+      <ZoomControl position="topleft" zoomInTitle={t("zoomIn")} zoomOutTitle={t("zoomOut")} />
       <TileLayer
         key={mapLayer}
         url={tile.url}
