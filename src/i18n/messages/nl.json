@@ -793,28 +793,24 @@
       "knowledgeLabel": "Kennisbank",
       "knowledgeValue": "212 artikelen, 17 categorieën",
       "aiLabel": "AI-engines",
-      "aiValue": "19 render-aanbieders, 4 consultants",
+      "aiValue": "Beelden en advies van meerdere AI-aanbieders",
       "tiersLabel": "Abonnementen",
       "tiersValue": "Explorer (gratis) → Constructor (€ 149,90/mnd)"
     },
     "thesis": {
-      "title": "De marktthese",
+      "title": "De markt",
       "romania": {
-        "title": "Roemeense modulaire markt",
-        "p1": "~60.000 nieuwe eengezinsvergunningen/jaar",
-        "p2": "Gemiddelde turn-keykosten: € 1.000–2.000/m²",
-        "p3": "Vraag verschuift van beton naar hout (EU Green Deal-stimulansen)",
-        "p4": "Modulair aandeel: <3% vandaag, verwacht 8–12% in 2030"
+        "title": "Roemenië",
+        "p1": "35.667 vergunningen voor woongebouwen in 2024 (bron: INS, het Roemeense statistiekbureau)",
+        "p2": "We beginnen met kleine houten bijgebouwen: tuinkantoor, atelier, sauna"
       },
       "netherlands": {
-        "title": "Nederlandse modulaire markt",
-        "p1": "Overheidsdoel: 100.000 nieuwe woningen/jaar tot 2030",
-        "p2": "Tekort van ~390.000 woningen (SCP-data 2024)",
-        "p3": "Kwaliteitsborger (2024) + BENG-regels bevoordelen fabriekskwaliteit",
-        "p4": "Modulair is een prioriteit in de financiering Woningbouw Impuls"
+        "title": "Nederland",
+        "p1": "Tekort van circa 384.000 woningen, 4,6% van het totaal, in 2026 (bron: Volkshuisvesting Nederland)",
+        "p2": "Doel: 100.000 nieuwe woningen per jaar (bron: Rijksoverheid)"
       },
       "moat": {
-        "title": "Technologische voorsprong",
+        "title": "Wat ModulCA biedt",
         "p1": "Brengt samen op één plek: 3D-configurator, AI-renders, indicatieve kosten en een gids voor het vergunningstraject",
         "p2": "Kennisbank met 212 artikelen, door de AI-consultant als bron gebruikt",
         "p3": "Meerdere AI-aanbieders, zodat we niet van één afhankelijk zijn en de kosten beheersbaar blijven",
