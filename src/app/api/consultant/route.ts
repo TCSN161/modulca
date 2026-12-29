@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { withLegalNote } from "./legalNote";
 import { devLog } from "@/shared/lib/devLog";
 import { ALL_PROVIDERS, needsKey, providerKey, runProvider } from "./providers";
 import { pickProviderChain } from "./routing";
@@ -171,7 +172,7 @@ export async function POST(req: NextRequest) {
           if (isPaidConsultantProvider(provider.id)) {
             await recordUserCost(ctx, result?.costUsd ?? CONSULTANT_EST_COST_USD[provider.id]);
           }
-          const trimmedReply = reply.trim();
+          const trimmedReply = withLegalNote(question, reply.trim());
 
           // Cache single-turn responses
           if (cacheKey) {
