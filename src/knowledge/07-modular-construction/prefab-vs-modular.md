@@ -48,4 +48,4 @@ Understanding the differences between construction methods helps clients make in
 | **Volumetric modular** | Speed is critical, quality must be consistent, relocatability valued |
 
 ## ModulCA Application
-ModulCA uses **volumetric modular construction** on a standardized 3×3m grid. ModulCA has no built project yet.
+ModulCA designs on a standardized 3×3m grid. The same design can be built as **complete modules**, from **prefabricated panels** assembled on the plot, or **on site** from zero. The producer says which ways they offer, the price and the time. ModulCA has no built project yet.

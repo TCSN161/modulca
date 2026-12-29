@@ -1222,7 +1222,7 @@
     "livePreview": "Live Preview",
     "moduleCount": "{count, plural, one {Module} other {Modules}}",
     "totalUsable": "{total}m² total / {usable}m² usable",
-    "gridTip": "Click on the grid to add modules. Each square represents a 3x3m prefabricated unit.",
+    "gridTip": "Click on the grid to add modules. Each square is one 3×3 m module.",
     "nextDesign": "Next: Design →",
     "backToChoose": "← Back to Choose",
     "searchAddress": "Search Address",
@@ -1659,6 +1659,23 @@
           "text": "Timber lets through far less heat than steel, and the insulation sits inside the wall."
         }
       },
+      "build": {
+        "title": "Three ways to build it",
+        "text": "The module is a design rule, not always a box that arrives finished. The plan stays the same; you choose the way of building with the producer.",
+        "whole": {
+          "title": "Complete modules",
+          "text": "Made in a workshop and delivered finished, one by one. Fewer days of work in your garden. You need a road, a gate and space for a crane."
+        },
+        "panels": {
+          "title": "Prefabricated panels",
+          "text": "Walls, floor and roof are made in a workshop and assembled at your place. Easier to bring in when the road or the gate is narrow."
+        },
+        "site": {
+          "title": "Built on site",
+          "text": "Built from zero, right in your garden. No very large parts to bring in, but the work at your place takes longer and depends on the weather."
+        },
+        "note": "Each producer says which ways they offer, at what price and how long it takes. If your paperwork requires an annex that can be dismantled, the joints must come apart, whichever way you choose."
+      },
       "compare": {
         "title": "Compared with a converted container",
         "text": "A shipping container is made to carry goods. It can become a place to spend time in, but with extra work. Here are the differences, good and bad.",
@@ -1693,7 +1710,12 @@
         "transport": {
           "title": "Transport",
           "container": "Standard width, easy to move on an ordinary truck.",
-          "module": "At 3 m wide, transport may need a special permit."
+          "module": "A complete module, 3 m wide, may need a special permit. Panels are easier to transport."
+        },
+        "access": {
+          "title": "Difficult access",
+          "container": "It arrives whole, so it needs a road, a gate and space to unload.",
+          "module": "It can be brought in as panels or built on site."
         },
         "ready": {
           "title": "How soon you have it",
@@ -1739,13 +1761,13 @@
       },
       "produce": {
         "title": "It gets built",
-        "who": "By a producer",
-        "text": "After you accept a quote and the paperwork is in order. The producer sets the lead time."
+        "who": "In a workshop or in your garden",
+        "text": "Complete modules, panels or built on site. After you accept a quote and the paperwork is in order; the producer sets the lead time."
       },
       "deliver": {
         "title": "It gets delivered",
         "who": "Producer and transport",
-        "text": "Check access early: road width, gate, space for a crane."
+        "text": "Check the road and the gate early. Complete modules also need space for a crane."
       },
       "move": {
         "title": "You move in",
@@ -1766,7 +1788,7 @@
       },
       "transport": {
         "title": "Transport and assembly",
-        "text": "Distance, site access and the crane. Check early how wide the road and gate are and where the crane can stand."
+        "text": "It depends on how you build: complete modules, panels or on site. Distance, road, gate and space for a crane matter too."
       },
       "utilities": {
         "title": "Utility connections",
@@ -1803,6 +1825,10 @@
       "included": {
         "q": "What is included?",
         "a": "It differs between producers. Ask for a list of included, excluded and separately paid items: foundation, transport, crane, connections, paperwork, VAT."
+      },
+      "ways": {
+        "q": "Do the modules only come ready-made?",
+        "a": "No. The annex can be made from complete modules brought one by one, from prefabricated panels assembled at your place, or built from zero on site. You choose with the producer, by access, price and time. ModulCA designs; the producer builds."
       },
       "built": {
         "q": "Have you built these models?",

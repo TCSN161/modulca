@@ -25,7 +25,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       },
       {
         heading: "Față în față",
-        body: "Un container standard are 2,44 m lățime la exterior și circa 2,33 m în interior, înainte de izolație. Modulul nostru are 3 m la exterior și circa 2,5 m în interior, cu izolația socotită în perete.\n\nLa container, geamurile și camerele mai mari se obțin tăind oțelul și întărind structura. La modul, ele sunt prevăzute din proiect.\n\nContainerul câștigă la transport și la timp: are lățime standard, încape pe un camion obișnuit și există deja. Modulul se face la comandă, iar la 3 m lățime transportul poate cere autorizație specială."
+        body: "Un container standard are 2,44 m lățime la exterior și circa 2,33 m în interior, înainte de izolație. Modulul nostru are 3 m la exterior și circa 2,5 m în interior, cu izolația socotită în perete.\n\nLa container, geamurile și camerele mai mari se obțin tăind oțelul și întărind structura. La modul, ele sunt prevăzute din proiect.\n\nContainerul câștigă la transport și la timp: are lățime standard, încape pe un camion obișnuit și există deja. Modulul se face la comandă. Un modul complet, de 3 m lățime, poate cere autorizație specială la transport; panourile sau construirea la fața locului ocolesc problema."
       },
       {
         heading: "Spațiul din interior se micșorează",
@@ -42,6 +42,10 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       {
         heading: "Întreabă ce a transportat",
         body: "Un container folosit poate să fi dus substanțe chimice, iar podeaua din lemn poate să fie tratată împotriva insectelor. Placa metalică de pe ușă arată cum a fost tratată podeaua, dar nu și ce s-a transportat: asta întreabă-l pe vânzător, în scris. Sursele nu sunt de acord cât de mult contează. Pentru un loc în care dormi, varianta prudentă e să verifici podeaua, apoi să o izolezi cu un strat protector sau să o schimbi."
+      },
+      {
+        heading: "Modulul nu vine doar gata făcut",
+        body: "Containerul ajunge în curte întreg. Un modul din lemn se poate face în trei feluri, după același plan:\n\n• Module complete, aduse unul câte unul. Ai mai puține zile de lucru în curte, dar ai nevoie de drum, poartă și loc pentru macara.\n\n• Panouri prefabricate: pereții, podeaua și acoperișul se fac în atelier și se montează la tine. Sunt mai ușor de adus când accesul e îngust.\n\n• Construit de la zero, la fața locului. Nu aduci piese foarte mari, dar lucrul în curte durează mai mult și depinde de vreme.\n\nProducătorul spune ce variante face și la ce preț. Dacă actele cer o anexă demontabilă, îmbinările trebuie să se poată desface, oricare ar fi varianta."
       },
       {
         heading: "Ce să știi despre modulul din lemn",
@@ -84,7 +88,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       },
       {
         heading: "Side by side",
-        body: "A standard container is 2.44 m wide outside and about 2.33 m inside, before insulation. Our module is 3 m wide outside and about 2.5 m inside, with the insulation counted in the wall.\n\nIn a container, windows and larger rooms mean cutting the steel and reinforcing the structure. In a module they are part of the design.\n\nThe container wins on transport and time: it has a standard width, fits an ordinary truck and already exists. The module is made to order, and at 3 m wide transport may need a special permit."
+        body: "A standard container is 2.44 m wide outside and about 2.33 m inside, before insulation. Our module is 3 m wide outside and about 2.5 m inside, with the insulation counted in the wall.\n\nIn a container, windows and larger rooms mean cutting the steel and reinforcing the structure. In a module they are part of the design.\n\nThe container wins on transport and time: it has a standard width, fits an ordinary truck and already exists. The module is made to order. A complete module, 3 m wide, may need a special transport permit; panels or building on site avoid the problem."
       },
       {
         heading: "The space inside gets smaller",
@@ -101,6 +105,10 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       {
         heading: "Ask where it has been",
         body: "A used container may have carried chemicals, and its timber floor may have been treated against insects. The metal plate on the door shows how the floor was treated, but not what was carried: ask the seller for that, in writing. Sources do not agree on how much this matters. The careful choice for a place to sleep is to check the floor, then seal or replace it."
+      },
+      {
+        heading: "A module does not only come ready-made",
+        body: "A container arrives whole. A timber module can be made in three ways, from the same plan:\n\n• Complete modules, brought one by one. Fewer days of work in your garden, but you need a road, a gate and space for a crane.\n\n• Prefabricated panels: walls, floor and roof are made in a workshop and assembled at your place. Easier to bring in when access is narrow.\n\n• Built from zero, on site. No very large parts to bring in, but the work in your garden takes longer and depends on the weather.\n\nThe producer says which ways they offer and at what price. If your paperwork requires an annex that can be dismantled, the joints must come apart, whichever way you choose."
       },
       {
         heading: "What to know about a timber module",
@@ -143,7 +151,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       },
       {
         heading: "Naast elkaar",
-        body: "Een standaardcontainer is buiten 2,44 m breed en binnen ongeveer 2,33 m, zonder isolatie. Onze module is buiten 3 m breed en binnen ongeveer 2,5 m, met de isolatie in de wand meegerekend.\n\nBij een container betekenen ramen en grotere kamers dat je het staal opensnijdt en de constructie versterkt. Bij een module zitten ze in het ontwerp.\n\nDe container wint op vervoer en tijd: hij heeft een standaardbreedte, past op een gewone vrachtwagen en bestaat al. De module wordt op bestelling gemaakt, en met 3 m breedte kan voor het vervoer een speciale vergunning nodig zijn."
+        body: "Een standaardcontainer is buiten 2,44 m breed en binnen ongeveer 2,33 m, zonder isolatie. Onze module is buiten 3 m breed en binnen ongeveer 2,5 m, met de isolatie in de wand meegerekend.\n\nBij een container betekenen ramen en grotere kamers dat je het staal opensnijdt en de constructie versterkt. Bij een module zitten ze in het ontwerp.\n\nDe container wint op vervoer en tijd: hij heeft een standaardbreedte, past op een gewone vrachtwagen en bestaat al. De module wordt op bestelling gemaakt. Voor een complete module van 3 m breed kan een speciale vervoersvergunning nodig zijn; met panelen of bouwen ter plaatse speelt dat niet."
       },
       {
         heading: "De ruimte binnen wordt kleiner",
@@ -160,6 +168,10 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       {
         heading: "Vraag wat erin is vervoerd",
         body: "In een gebruikte container kunnen chemicaliën zijn vervoerd, en de houten vloer kan tegen insecten zijn behandeld. Het metalen plaatje op de deur toont hoe de vloer is behandeld, maar niet wat er is vervoerd: vraag dat schriftelijk aan de verkoper. Bronnen zijn het niet eens over hoe zwaar dit weegt. Voor een slaapplek is de voorzichtige keuze: de vloer laten controleren en daarna afdichten of vervangen."
+      },
+      {
+        heading: "Een module komt niet alleen kant-en-klaar",
+        body: "Een container komt in één stuk aan. Een houten module kan op drie manieren worden gemaakt, volgens dezelfde plattegrond:\n\n• Complete modules, één voor één gebracht. Minder werkdagen in je tuin, maar je hebt een weg, een poort en plek voor een kraan nodig.\n\n• Geprefabriceerde panelen: wanden, vloer en dak worden in een werkplaats gemaakt en bij jou gemonteerd. Makkelijker te brengen als de toegang smal is.\n\n• Vanaf nul gebouwd, ter plaatse. Geen heel grote delen om aan te voeren, maar het werk in je tuin duurt langer en hangt af van het weer.\n\nDe producent zegt welke manieren hij aanbiedt en voor welke prijs. Vragen je papieren om een demontabel bijgebouw, dan moeten de verbindingen los kunnen, welke manier je ook kiest."
       },
       {
         heading: "Wat je over een houten module moet weten",
