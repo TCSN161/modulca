@@ -562,7 +562,7 @@ export default function LibraryPage() {
               <button
                 onClick={() => { setShowBookmarks(!showBookmarks); setActiveCategoryId(null); setActiveArticle(null); setSearch(""); }}
                 className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
-                  showBookmarks ? "bg-amber-500 text-white" : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                  showBookmarks ? "bg-amber-700 text-white" : "bg-amber-50 text-amber-700 hover:bg-amber-100"
                 }`}
               >
                 <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" /></svg>
@@ -787,7 +787,7 @@ export default function LibraryPage() {
                     ))}
                     <Link
                       href="/library/books"
-                      className="inline-block text-xs text-green-600 hover:underline mt-1"
+                      className="inline-block text-xs text-green-800 hover:underline mt-1"
                     >
                       {t("sections.browseFreeBooks")}
                     </Link>
@@ -810,12 +810,12 @@ export default function LibraryPage() {
                         className="flex items-center justify-between gap-2 text-xs text-amber-700 hover:text-amber-900 hover:underline group"
                       >
                         <span className="line-clamp-1 flex-1">→ {book.title}</span>
-                        {book.cost && <span className="shrink-0 text-[10px] text-amber-500 group-hover:text-amber-700">{book.cost}</span>}
+                        {book.cost && <span className="shrink-0 text-[10px] text-amber-800 group-hover:text-amber-900">{book.cost}</span>}
                       </a>
                     ))}
                     <Link
                       href="/library/books"
-                      className="inline-block text-xs text-amber-600 hover:underline mt-1"
+                      className="inline-block text-xs text-amber-800 hover:underline mt-1"
                     >
                       {t("sections.browseAllBooks")}
                     </Link>

@@ -88,6 +88,12 @@ const config: Config = {
           storage: "#8E99A4",
         },
       },
+      /* Grey TEXT only (borders and backgrounds keep Tailwind's greys): the
+         default 400 has a contrast of 2.5 on white, WCAG AA asks for 4.5.
+         On dark panels use text-gray-300 or lighter. */
+      textColor: {
+        gray: { 400: "#656C7A", 500: "#5B6270" },
+      },
       fontFamily: {
         sans: ["Manrope", "Inter", "system-ui", "-apple-system", "sans-serif"],
       },

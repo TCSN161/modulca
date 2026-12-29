@@ -389,7 +389,7 @@ export default function StylePage() {
 
               {/* Color Palette */}
               <section className="mb-8">
-                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-500 uppercase tracking-[0.08em]">
+                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
                   {t("palette")}
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 md:gap-5">
@@ -409,7 +409,7 @@ export default function StylePage() {
 
               {/* Primary Materials — circular swatches */}
               <section className="mb-8">
-                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-500 uppercase tracking-[0.08em]">
+                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
                   {t("materials")}
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 md:gap-5">

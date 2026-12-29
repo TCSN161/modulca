@@ -183,7 +183,7 @@ export default function PlansSection() {
                 )}
 
                 <div className="mb-3">
-                  <h3 className="text-base font-bold" style={{ color: tier.color }}>
+                  <h3 className="text-base font-bold" style={{ color: `color-mix(in srgb, ${tier.color} 60%, black)` }}>
                     {tierLabel}
                   </h3>
                   <p className="mt-1 text-xs leading-snug text-gray-500">{tierDescription}</p>
@@ -311,13 +311,13 @@ export default function PlansSection() {
           <h2 className="text-lg font-bold text-brand-teal-800 text-center mb-6">
             {t("compare.title")}
           </h2>
-          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white" tabIndex={0} role="region" aria-label={t("compare.title")}>
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50">
                   <th className="py-3 px-4 text-left font-semibold text-gray-700 w-[200px]">{t("compare.feature")}</th>
                   {VISIBLE_TIERS.map((tier) => (
-                    <th key={tier.id} className="py-3 px-3 text-center font-semibold" style={{ color: tier.color }}>
+                    <th key={tier.id} className="py-3 px-3 text-center font-semibold" style={{ color: `color-mix(in srgb, ${tier.color} 60%, black)` }}>
                       {t(`tier.${tier.id as VisibleTierId}.label`)}
                     </th>
                   ))}

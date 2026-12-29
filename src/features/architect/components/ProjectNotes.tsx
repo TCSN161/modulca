@@ -99,7 +99,7 @@ export default function ProjectNotes() {
         {filtered.length === 0 ? (
           <div className="rounded-xl border-2 border-dashed border-gray-200 p-8 text-center">
             <p className="text-sm text-gray-400">{tx("No notes yet")}</p>
-            <p className="mt-1 text-xs text-gray-300">{tx("Add meeting notes, decisions, reminders")}</p>
+            <p className="mt-1 text-xs text-gray-500">{tx("Add meeting notes, decisions, reminders")}</p>
           </div>
         ) : (
           filtered.map((note) => {

@@ -155,7 +155,7 @@ export default async function BlogPage() {
         {/* CTA */}
         <div className="mt-12 rounded-xl bg-brand-teal-800 p-8 text-center text-white">
           <h2 className="text-xl font-bold mb-2">{t("ctaTitle")}</h2>
-          <p className="text-brand-teal-200 text-sm mb-5">
+          <p className="text-brand-teal-100 text-sm mb-5">
             {t("ctaText")}
           </p>
           <Link
