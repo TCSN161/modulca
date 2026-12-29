@@ -576,11 +576,11 @@
         "title": "The 3×3m module system",
         "q1": {
           "question": "Why 3×3m modules?",
-          "answer": "3×3m is the sweet spot for prefabrication: fits on standard trucks without wide-load permits, produces 9m² gross / ~7m² usable floor area (a typical single-room footprint), and plans cleanly into houses of 2–12 modules. Wall thickness is 15cm (interior) to 30cm (exterior insulated)."
+          "answer": "A 3 × 3 m module has 9 m² outside, about the size of a small room. It is easy to understand and to combine, from a small annex to a small house. At 3 m wide, a finished module is usually wider than a standard truck (2.55 m), so transport may need a special permit. The manufacturer settles this."
         },
         "q2": {
           "question": "Can I combine modules into open-plan spaces?",
-          "answer": "Yes. Interior walls between modules are optional and load-bearing columns are in the corners, so two adjacent modules give you 6×3m open space, three give you 9×3m, and so on. The configurator handles this automatically."
+          "answer": "Yes. The wall between two modules can be left out. Two modules measure 5.75 × 3 m outside and three measure 8.5 × 3 m, because neighbouring modules share a wall. The manufacturer and an engineer confirm the structure."
         },
         "q3": {
           "question": "What's the structural system?",
@@ -648,11 +648,11 @@
         "title": "AI & technology",
         "q1": {
           "question": "What AI does ModulCA use?",
-          "answer": "Multiple engines. For renders: FLUX, Stable Diffusion, DALL-E 3, Leonardo, Imagen 3, Runway — auto-selected by tier and subject. For the architectural consultant: Groq Llama 3.3 (free tier), OpenAI GPT-4o-mini (Premium), Anthropic Claude (Architect). All text generation is grounded in our 212-article knowledge base."
+          "answer": "Several engines, from different providers. For images, the engine is chosen automatically, by plan, type of image and what is available. The AI consultant uses our library of articles. AI can be wrong: check important things with a specialist."
         },
         "q2": {
           "question": "Is my design data private?",
-          "answer": "Yes. Projects are stored in your account (Supabase EU region) and are never shared with third parties or used to train AI models. You can export or delete your data at any time."
+          "answer": "Saved projects are kept in your account, in a database in the European Union. When you ask the AI for an image or an answer, the text and images you send go to the provider that processes them, so do not write personal data there. Images you choose to publish in the gallery can be seen by anyone. You can download your data from your account and ask for the account to be deleted."
         },
         "q3": {
           "question": "Can I export to CAD?",
