@@ -51,10 +51,22 @@ describe("/project/new (BUG-ST10)", () => {
     });
     const data = mockSave.mock.calls[0][1].data;
     expect(data.gridCells).toEqual([
-      { row: 0, col: 0, moduleType: "sauna" },
-      { row: 0, col: 1, moduleType: "gazebo" },
+      { row: 0, col: 0, moduleType: "sauna", layoutPreset: "cabin" },
+      { row: 0, col: 1, moduleType: "gazebo", layoutPreset: "loungers" },
     ]);
     expect(data.modules).toHaveLength(2);
+  });
+
+  it("?use=garden-storage gives the low shed of the page, not a high workshop with a bench", async () => {
+    query.value = "use=garden-storage";
+    render(<NewProjectPage />);
+    fireEvent.change(screen.getByLabelText("Project Name"), { target: { value: "Magazie" } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Create Project" }));
+    });
+    const data = mockSave.mock.calls[0][1].data;
+    expect(data.modules).toHaveLength(1);
+    expect(data.modules[0]).toMatchObject({ moduleType: "workshop", layoutPreset: "garden-shed", heightVariant: "sunk" });
   });
 
   it("5.17: 'I want an annex' creates an empty project and opens the annex entry", async () => {

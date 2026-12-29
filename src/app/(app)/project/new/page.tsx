@@ -38,7 +38,7 @@ function NewProjectForm() {
   // Pre-fill from URL params (arriving from dashboard template)
   const initialName = searchParams.get("name") || "";
   const initialPreset = searchParams.get("preset");
-  // /uses/[slug] → same module types, in a row
+  // /uses/[slug] → same modules, with the layout and the height shown on that page
   const use = findUse(searchParams.get("use"));
 
   const [name, setName] = useState(initialName);
@@ -99,7 +99,10 @@ function NewProjectForm() {
         ...(annex
           ? {}
           : use && !preset
-          ? applyCells(cellsOf(use).map((cell, i) => ({ ...cell, moduleType: use.modules[i].type })))
+          ? applyCells(
+              cellsOf(use).map((cell, i) => ({ ...cell, moduleType: use.modules[i].type, layoutPreset: use.modules[i].preset })),
+              use.height,
+            )
           : applyTemplate(preset)),
       };
       const result = await saveProject(userId ?? "demo", { name: name.trim(), data });
