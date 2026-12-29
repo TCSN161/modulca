@@ -16,6 +16,13 @@ describe("legal note on permit answers", () => {
     expect(withLegalNote("Heb ik een building permit nodig?", "Dat hangt af van het perceel.")).toContain("geen juridisch advies");
   });
 
+  it("replaces a copied note in the wrong language", () => {
+    const en = withLegalNote("Do I need a building permit?", "It depends.").split("\n\n")[1];
+    const fixed = withLegalNote(q, `Depinde dacă terenul este la sat.\n\n${en}`);
+    expect(fixed).toContain("nu consultanță juridică");
+    expect(fixed).not.toContain("legal advice");
+  });
+
   it("is not added to other questions", () => {
     expect(withLegalNote("Minimum bedroom size?", "9 m².")).toBe("9 m².");
   });

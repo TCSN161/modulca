@@ -27,8 +27,14 @@ export function dropUnfinishedEnd(text: string): string {
   return end > t.length / 2 ? t.slice(0, end) : t + "…";
 }
 
-/** Adds the disclaimer to an answer about permits when the engine left it out. */
+/**
+ * Gives an answer about permits its disclaimer, in the language of the answer. Engines leave it
+ * out, or copy the English one under a Romanian answer (both seen live, 29 Dec 2026).
+ */
 export function withLegalNote(question: string, reply: string): string {
-  if (!isCatucQuestion(question) || HAS_NOTE.test(reply)) return reply;
-  return `${reply}\n\n${NOTE[languageOf(reply)]}`;
+  if (!isCatucQuestion(question)) return reply;
+  const copied = Object.values(NOTE).find((n) => reply.trimEnd().endsWith(n));
+  if (!copied && HAS_NOTE.test(reply)) return reply;
+  const body = (copied ? reply.trimEnd().slice(0, -copied.length) : reply).trimEnd();
+  return `${body}\n\n${NOTE[languageOf(body)]}`;
 }
