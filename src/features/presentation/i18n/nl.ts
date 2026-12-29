@@ -43,9 +43,9 @@ export const nl: PresentationMessages = {
     next: { label: "Volgende stappen", desc: "Contact, planning, bouwers" },
   },
   template: {
-    minimal: { label: "Minimaal wit", desc: "Strak, modern — geïnspireerd door Zaha Hadid Architects" },
-    bold: { label: "Donker contrast", desc: "Gedurfd, dramatisch — geïnspireerd door BIG (Bjarke Ingels)" },
-    classic: { label: "Klassiek architectonisch", desc: "Traditioneel, elegant — geïnspireerd door Foster + Partners" },
+    minimal: { label: "Minimaal wit", desc: "Strak en modern, met veel wit" },
+    bold: { label: "Donker contrast", desc: "Gedurfd, met een donkere achtergrond" },
+    classic: { label: "Klassiek architectonisch", desc: "Traditioneel en elegant" },
     luxury: { label: "Luxe vastgoed", desc: "Premium, exclusief — geïnspireerd door high-end vastgoedmarketing" },
     architect: { label: "Architectuurportfolio", desc: "Strak, technisch — geïnspireerd door vergunningsdossiers" },
   },

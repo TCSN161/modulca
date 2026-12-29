@@ -31,7 +31,7 @@ export const ro: PresentationMessages = {
   },
   slide: {
     cover: { label: "Copertă", desc: "Numele proiectului, randare principală, data" },
-    description: { label: "Descrierea proiectului", desc: "Prezentare generată automat a designului" },
+    description: { label: "Descrierea proiectului", desc: "Prezentare generată automat a proiectului" },
     site: { label: "Plan de situație", desc: "Locație, suprafața terenului, coordonate" },
     floorplan: { label: "Plan parter", desc: "Desen tehnic, dispunerea modulelor" },
     vision: { label: "Viziune de design", desc: "Direcție de stil, moodboard, paletă" },
@@ -43,9 +43,9 @@ export const ro: PresentationMessages = {
     next: { label: "Pașii următori", desc: "Contact, calendar, constructori" },
   },
   template: {
-    minimal: { label: "Minimal alb", desc: "Curat, modern — inspirat de Zaha Hadid Architects" },
-    bold: { label: "Contrast întunecat", desc: "Îndrăzneț, dramatic — inspirat de BIG (Bjarke Ingels)" },
-    classic: { label: "Arhitectural clasic", desc: "Tradițional, elegant — inspirat de Foster + Partners" },
+    minimal: { label: "Minimal alb", desc: "Curat și modern, cu mult spațiu alb" },
+    bold: { label: "Contrast întunecat", desc: "Îndrăzneț, cu fundal închis" },
+    classic: { label: "Arhitectural clasic", desc: "Tradițional și elegant" },
     luxury: { label: "Imobiliar de lux", desc: "Premium, exclusiv — inspirat de marketingul imobiliar de top" },
     architect: { label: "Portofoliu de arhitectură", desc: "Curat, tehnic — inspirat de documentațiile de autorizare" },
   },

@@ -19,9 +19,9 @@ export const LEVEL_INTRO: Record<"P3" | "P4", LocalText> = {
     nl: "Je project heeft een melding bij het gemeentehuis nodig (art. 294 CATUC): middelhoge of hoge module, meer dan 20 m² of met fundering. De documentatie wordt door ontwerpers ondertekend.",
   },
   P4: {
-    ro: "Proiectul tău are nevoie de autorizație de construire: zonă urbană, zonă protejată, zonă metropolitană, peste 50 m² sau extravilan. Traseul: certificat de urbanism → avize → DTAC → autorizație.",
-    en: "Your project needs a building permit: urban area, protected zone, metropolitan area, over 50 m² or outside the built-up area. The route: planning certificate → approvals → DTAC → permit.",
-    nl: "Je project heeft een bouwvergunning nodig: stedelijk gebied, beschermd gebied, metropolitaan gebied, meer dan 50 m² of buiten de bebouwde kom. De route: stedenbouwkundig attest → adviezen → DTAC → vergunning.",
+    ro: "Proiectul tău are nevoie de autorizație de construire: zonă urbană, zonă protejată, zonă metropolitană, peste 50 m² sau extravilan. Traseul: certificat de urbanism → avize → PAC (fostul DTAC) → autorizație.",
+    en: "Your project needs a building permit: urban area, protected zone, metropolitan area, over 50 m² or outside the built-up area. The route: planning certificate → approvals → PAC (formerly DTAC) → permit.",
+    nl: "Je project heeft een bouwvergunning nodig: stedelijk gebied, beschermd gebied, metropolitaan gebied, meer dan 50 m² of buiten de bebouwde kom. De route: stedenbouwkundig attest → adviezen → PAC (voorheen DTAC) → vergunning.",
   },
 };
 

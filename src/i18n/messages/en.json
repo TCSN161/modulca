@@ -618,7 +618,7 @@
         },
         "q2": {
           "question": "How does the Romanian building permit process work?",
-          "answer": "It depends on what you build. A small annex in a village may need no formalities or only a notification: see “How much does my annex cost?”. When a permit is needed, the steps are, in short: (1) Certificat de Urbanism (CU) from primărie — 30 days, (2) Technical project (DTAC) signed by an architect, (3) Utility approvals (avize), (4) Autorizație de Construire — valid 12 months, (5) Construction with on-site supervision (diriginte de șantier), (6) Final inspection + cadastral registration (intabulare)."
+          "answer": "It depends on what you build. A small annex in a village may need no formalities or only a notification: see “How much does my annex cost?”. When a permit is needed, the steps are, in short: (1) the urbanism certificate (certificat de urbanism, CU), within 15 working days; (2) the approvals the certificate asks for; (3) the permit project (PAC, formerly DTAC), signed by an architect and the engineers needed; (4) the building permit, within 30 days of a complete file; you have 3 years to start the works; (5) construction; (6) the completion handover and the land book entry. The terms are from Romanian Law 169/2026. The town hall decides."
         },
         "q3": {
           "question": "How does the Dutch building permit process work?",
@@ -1018,6 +1018,9 @@
     "reload": "Reload"
   },
   "featureGate": {
+    "freeAccountTitle": "With a free account",
+    "freeAccount": "Create a free account to use this feature.",
+    "createAccount": "Create account",
     "tierFeature": "{tier} Feature",
     "premiumFeature": "Premium Feature",
     "upgrade": "Upgrade to {tier} to unlock this feature.",

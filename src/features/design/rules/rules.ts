@@ -54,9 +54,9 @@ export const ROOM_RULES: LayoutRule[] = [
     id: "GEN-03", rooms: "any", severity: "block",
     check: { type: "doorSwing", clearHeight: 210, tolerance: TOLERANCE },
     text: {
-      ro: "Nimic în raza de deschidere a ușii.",
-      en: "Door swing area stays free.",
-      nl: "Het draaivlak van de deur blijft vrij.",
+      ro: "Raza de deschidere a ușii trebuie să fie liberă.",
+      en: "The door swing area must stay free.",
+      nl: "Het draaivlak van de deur moet vrij blijven.",
     },
     source: "CODE; KB:doors-windows", status: "draft",
   },

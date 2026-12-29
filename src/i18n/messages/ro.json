@@ -618,7 +618,7 @@
         },
         "q2": {
           "question": "Cum funcționează procesul de autorizare în România?",
-          "answer": "Depinde de ce construiești. O anexă mică, la sat, poate merge fără formalități sau doar cu notificare: vezi „Cât costă anexa mea?”. Când e nevoie de autorizație, pașii sunt, pe scurt: (1) Certificat de Urbanism (CU) de la primărie — 30 de zile, (2) Proiectul tehnic (DTAC) semnat de un arhitect, (3) Avize de utilități, (4) Autorizație de Construire — valabilă 12 luni, (5) Execuție cu supraveghere (diriginte de șantier), (6) Recepție finală + intabulare cadastrală."
+          "answer": "Depinde de ce construiești. O anexă mică, la sat, poate merge fără formalități sau doar cu notificare: vezi „Cât costă anexa mea?”. Când e nevoie de autorizație, pașii sunt, pe scurt: (1) certificatul de urbanism (CU), în cel mult 15 zile lucrătoare; (2) avizele cerute în certificat; (3) proiectul pentru autorizare (PAC, fostul DTAC), semnat de arhitect și de inginerii necesari; (4) autorizația de construire, în cel mult 30 de zile de la dosarul complet; ai 3 ani să începi lucrările; (5) construcția; (6) recepția și înscrierea în cartea funciară. Termenele sunt din Legea 169/2026. Primăria decide."
         },
         "q3": {
           "question": "Cum funcționează procesul de autorizare în Olanda?",
@@ -1018,6 +1018,9 @@
     "reload": "Reîncarcă"
   },
   "featureGate": {
+    "freeAccountTitle": "Cu un cont gratuit",
+    "freeAccount": "Fă-ți un cont gratuit ca să folosești această funcție.",
+    "createAccount": "Creează cont",
     "tierFeature": "Funcție {tier}",
     "premiumFeature": "Funcție Premium",
     "upgrade": "Treci la {tier} ca să deblochezi această funcție.",

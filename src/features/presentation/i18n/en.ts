@@ -44,9 +44,9 @@ export const en = {
     next: { label: "Next Steps", desc: "Contact, timeline, builder info" },
   },
   template: {
-    minimal: { label: "Minimal White", desc: "Clean, modern — inspired by Zaha Hadid Architects" },
-    bold: { label: "Dark Contrast", desc: "Bold, dramatic — inspired by BIG (Bjarke Ingels)" },
-    classic: { label: "Classic Architectural", desc: "Traditional, elegant — inspired by Foster + Partners" },
+    minimal: { label: "Minimal White", desc: "Clean and modern, with plenty of white space" },
+    bold: { label: "Dark Contrast", desc: "Bold, with a dark background" },
+    classic: { label: "Classic Architectural", desc: "Traditional and elegant" },
     luxury: { label: "Real Estate Luxury", desc: "Premium, exclusive — inspired by high-end real estate marketing" },
     architect: { label: "Architecture Portfolio", desc: "Clean, technical — inspired by architectural submission documents" },
   },

@@ -38,6 +38,22 @@ describe("FeatureGate upgrade prompt (1.10 QA)", () => {
     }
   });
 
+  it("a visitor is asked for a free account, not for a plan", () => {
+    useAuthStore.setState({ userTier: "guest_free" });
+    for (const [locale, messages] of [["ro", ro], ["en", en], ["nl", nl]] as const) {
+      const { unmount } = render(
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <FeatureGate requires="furnitureOverrides"><p>furniture</p></FeatureGate>
+        </NextIntlClientProvider>,
+      );
+      const link = screen.getByTestId("feature-gate-upgrade");
+      expect(link.getAttribute("href")).toMatch(/^\/register/);
+      expect(link.textContent).toContain(messages.featureGate.createAccount);
+      expect(screen.queryByText(/Explorer/)).toBeNull();
+      unmount();
+    }
+  });
+
   it("Premium sees the feature, no prompt", () => {
     useAuthStore.setState({ userTier: "premium" });
     mount("en", en);
