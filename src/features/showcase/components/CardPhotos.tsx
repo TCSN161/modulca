@@ -62,7 +62,7 @@ export default function CardPhotos({ slides, href, labels, priority }: {
         <>
           <button type="button" aria-label={labels.prev} onClick={() => go(at - 1)} className={`${ARROW} left-2`}>‹</button>
           <button type="button" aria-label={labels.next} onClick={() => go(at + 1)} className={`${ARROW} right-2`}>›</button>
-          <span aria-hidden="true" data-testid="dots" className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex justify-center gap-1">
+          <span aria-hidden="true" data-testid="dots" className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex flex-wrap justify-center gap-1 px-3">
             {slides.map((s, i) => (
               <span key={s.src} className={`h-1.5 w-1.5 rounded-full shadow ${i === at ? "bg-white" : "bg-white/50"}`} />
             ))}

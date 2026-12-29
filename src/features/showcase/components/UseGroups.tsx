@@ -3,6 +3,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { galleriesOfSize, gallerySize } from "../galleries";
 import { USE_GROUPS, sizeOf } from "../uses";
 import LifeCard from "./LifeCard";
+import OtherSizes from "./OtherSizes";
 import UseCard, { USE_GRID } from "./UseCard";
 import UseTabs from "./UseTabs";
 
@@ -35,6 +36,7 @@ export default function UseGroups() {
             </div>
           )}
           {galleries.map((g) => <div key={g.slug} className="mt-4 sm:mt-6"><LifeCard gallery={g} /></div>)}
+          <OtherSizes modules={modules} />
         </>
       ),
     };
