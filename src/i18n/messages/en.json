@@ -982,6 +982,9 @@
     "confirm": "To confirm, also answer: {fields}"
   },
   "steps": {
+    "allSteps": "All steps",
+    "previousStep": "Previous step: {name}",
+    "nextStep": "Next step: {name}",
     "loading": "Loading step...",
     "choose": "Choose",
     "land": "Land",
@@ -1020,7 +1023,7 @@
     "tierFeature": "{tier} Feature",
     "premiumFeature": "Premium Feature",
     "upgrade": "Upgrade to {tier} to unlock this feature.",
-    "startingAt": "Starting at €{price}/month",
+    "startingAt": "Starting at {price}/month",
     "seePlans": "See plans"
   },
   "moduleTypes": {

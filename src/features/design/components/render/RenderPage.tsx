@@ -442,7 +442,7 @@ export default function RenderPage() {
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={7} />
+        <StepNav activeStep={7} heading />
         <button onClick={handleSave} className={`rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors ${saved ? "bg-green-600" : "bg-brand-teal-800 hover:bg-brand-teal-700"}`}>{saved ? tx("Saved!") : tx("Save")}</button>
       </header>
 
@@ -459,7 +459,7 @@ export default function RenderPage() {
             </button>
           );
         })}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto hidden items-center gap-2 md:flex">
           <Link href={`/project/${projectId}/visualize`} className="text-sm text-gray-500 hover:text-brand-teal-800">← {tx("Back to Visualize")}</Link>
           <Link href={`/project/${projectId}/technical`} className="rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600">{tx("Technical Drawings")} →</Link>
         </div>

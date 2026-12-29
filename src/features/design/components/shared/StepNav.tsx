@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
@@ -28,65 +28,120 @@ const STEP_SLUGS = [
 interface StepNavProps {
   /** Zero-based index of the active step */
   activeStep: number;
+  /** The page has no visible main title: the step name becomes the page's h1. */
+  heading?: boolean;
 }
 
-export default function StepNav({ activeStep }: StepNavProps) {
+const Arrow = ({ back }: { back?: boolean }) => (
+  <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden>
+    <path strokeLinecap="round" strokeLinejoin="round" d={back ? "M15 19l-7-7 7-7" : "M9 5l7 7-7 7"} />
+  </svg>
+);
+
+/**
+ * Where you are, in large type, with the neighbouring steps left and right (1.10, asked by Costin:
+ * fourteen small names in a row did not fit any screen). The middle opens the list of all steps.
+ * On phones the neighbours are in MobileStepFooter.
+ */
+export default function StepNav({ activeStep, heading }: StepNavProps) {
   const projectId = useProjectId();
   const t = useTranslations("steps");
-  const bar = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
-  // The bar scrolls sideways on most screens: bring the active step into its middle,
-  // again when the width changes (the buttons on the right appear after loading).
   useEffect(() => {
-    const nav = bar.current;
-    const active = nav?.querySelector<HTMLElement>("[aria-current=step]");
-    if (!nav || !active) return;
-    const center = () => {
-      const n = nav.getBoundingClientRect();
-      const a = active.getBoundingClientRect();
-      nav.scrollLeft += a.left + a.width / 2 - (n.left + n.width / 2);
+    if (!open) return;
+    const outside = (e: PointerEvent) => {
+      if (!nav.current?.contains(e.target as Node)) setOpen(false);
     };
-    center();
-    if (typeof ResizeObserver === "undefined") return;
-    const watch = new ResizeObserver(center);
-    watch.observe(nav);
-    return () => watch.disconnect();
-  }, [activeStep]);
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  const href = (i: number) => `/project/${projectId}/${STEP_SLUGS[i].slug}`;
+  const name = t(STEP_SLUGS[activeStep].slug);
+  const Name = heading ? "h1" : "span";
+
+  const neighbour = (i: number, back: boolean) =>
+    STEP_SLUGS[i] ? (
+      <Link
+        href={href(i)}
+        aria-label={t(back ? "previousStep" : "nextStep", { name: t(STEP_SLUGS[i].slug) })}
+        className={cn(
+          "hidden h-10 min-w-0 flex-1 basis-0 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-brand-gray transition-colors hover:bg-brand-olive-50 hover:text-brand-olive-700 md:flex",
+          back && "justify-end",
+        )}
+      >
+        {back && <Arrow back />}
+        <span className="hidden truncate lg:inline">{t(STEP_SLUGS[i].slug)}</span>
+        {!back && <Arrow />}
+      </Link>
+    ) : (
+      <span className="hidden flex-1 basis-0 md:block" />
+    );
 
   return (
     <>
-      <nav ref={bar} className="flex-1 overflow-x-auto mx-1 md:mx-4 scrollbar-none">
-        <div className="flex items-center gap-1 md:gap-1 min-w-max md:justify-center">
+      <nav ref={nav} aria-label={t("allSteps")} className="relative mx-1 flex min-w-0 flex-1 items-center justify-center gap-1 md:mx-4 md:gap-2">
+        {neighbour(activeStep - 1, true)}
+        <button
+          ref={button}
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          title={t("allSteps")}
+          data-testid="step-current"
+          className="flex h-10 min-w-0 items-center gap-1.5 rounded-lg bg-brand-olive-100 px-2.5 text-brand-olive-700 transition-colors hover:bg-brand-olive-50 md:gap-2 md:px-4"
+        >
+          <span className="shrink-0 text-xs font-semibold tabular-nums">
+            {activeStep + 1}<span className="hidden font-normal sm:inline">/{STEP_SLUGS.length}</span>
+          </span>
+          <Name className="truncate text-[15px] font-bold md:text-lg">{name}</Name>
+          <svg className={cn("h-3.5 w-3.5 shrink-0 transition-transform", open && "rotate-180")} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        {neighbour(activeStep + 1, false)}
+
+        <ol
+          hidden={!open}
+          data-testid="step-list"
+          className={cn(
+            "z-[70] max-h-[70vh] gap-1 overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl",
+            // the phone header is narrow between the logo and the button: use the whole screen
+            "fixed inset-x-3 top-16 grid-cols-2 md:absolute md:inset-x-auto md:left-1/2 md:top-12 md:w-[26rem] md:-translate-x-1/2",
+            open && "grid",
+          )}
+        >
           {STEP_SLUGS.map((step, i) => (
-            <Link
-              key={step.slug}
-              aria-current={i === activeStep ? "step" : undefined}
-              href={`/project/${projectId}/${step.slug}`}
-              className={cn(
-                "font-semibold uppercase transition-colors whitespace-nowrap rounded-md inline-flex items-center",
-                // Mobile: bigger touch targets (min 32px height)
-                "text-[11px] px-2 py-1.5 min-h-[32px]",
-                // Desktop
-                "md:text-[10px] md:px-1.5 md:py-1.5 md:min-h-0 md:tracking-[0.05em]",
-                i === activeStep
-                  ? "text-brand-olive-700 bg-brand-olive-100 border-b-2 border-brand-olive-700"
-                  : i < activeStep
-                    ? "text-brand-charcoal hover:text-brand-olive-700 hover:bg-brand-olive-50"
-                    : "text-brand-gray/50 hover:text-brand-gray",
-              )}
-            >
-              {/* Mobile: number + label for nearby steps */}
-              <span className="md:hidden flex items-center gap-0.5">
-                <span>{i + 1}</span>
-                {i === activeStep && (
-                  <span className="text-[9px] ml-0.5">{t(step.slug)}</span>
+            <li key={step.slug}>
+              <Link
+                href={href(i)}
+                aria-current={i === activeStep ? "step" : undefined}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm md:min-h-[40px]",
+                  i === activeStep
+                    ? "bg-brand-olive-100 font-bold text-brand-olive-700"
+                    : "text-brand-charcoal hover:bg-brand-olive-50",
                 )}
-              </span>
-              {/* Desktop: full label */}
-              <span className="hidden md:inline">{i + 1}. {t(step.slug)}</span>
-            </Link>
+              >
+                <span className="w-5 shrink-0 text-right text-xs tabular-nums text-brand-gray">{i + 1}</span>
+                {t(step.slug)}
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </nav>
       <StepHelp />
     </>

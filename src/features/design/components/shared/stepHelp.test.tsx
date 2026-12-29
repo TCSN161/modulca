@@ -23,6 +23,20 @@ describe("Feedback and AI buttons have their own place (5.50)", () => {
     expect(container.querySelector("[aria-current=step]")?.getAttribute("href")).toContain("/render");
   });
 
+  it("shows the current step large, its neighbours, and opens the list of all steps", () => {
+    show(<StepNav activeStep={7} heading />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Randare");
+    expect(screen.getByLabelText("Pasul anterior: Vizualizare").getAttribute("href")).toContain("/visualize");
+    expect(screen.getByLabelText("Pasul următor: Tehnic").getAttribute("href")).toContain("/technical");
+    const list = screen.getByTestId("step-list");
+    expect(list.hidden).toBe(true);
+    fireEvent.click(screen.getByTestId("step-current"));
+    expect(list.hidden).toBe(false);
+    expect(list.querySelectorAll("a")).toHaveLength(14);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(list.hidden).toBe(true);
+  });
+
   it("the phone bar holds the feedback button and opens the form", () => {
     const { container } = show(<MobileStepFooter activeStep={7} />);
     expect(container.querySelector("[data-step-help-phone]")).not.toBeNull();

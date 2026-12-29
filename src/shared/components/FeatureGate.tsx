@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useMoney } from "@/i18n/useMoney";
 import { useAuthStore } from "@/features/auth/store";
 import type { FeatureAccess } from "@/features/auth/types";
 import { withReturnTo } from "@/shared/lib/returnTo";
@@ -44,6 +45,7 @@ export default function FeatureGate({
   const allowed = useAuthStore((s) => hasFeature(getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil), requires));
   const sessionChecked = useAuthStore((s) => s.sessionChecked);
   const t = useTranslations("featureGate");
+  const { eur } = useMoney();
   const locale = useLocale();
   const pathname = usePathname();
   if (allowed) {
@@ -98,7 +100,7 @@ export default function FeatureGate({
       </p>
       {tierConfig?.priceMonthly && (
         <p className="mt-2 text-xs font-bold text-brand-amber-600">
-          {t("startingAt", { price: String(tierConfig.priceMonthly) })}
+          {t("startingAt", { price: eur(tierConfig.priceMonthly) })}
         </p>
       )}
       {/* 1.10 QA: the prompt had no way to the upgrade page */}

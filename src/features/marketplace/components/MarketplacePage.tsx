@@ -47,7 +47,7 @@ export default function MarketplacePage() {
         <StepNav activeStep={0} />
         {/* 1.08: the annex entry needs no land; this button took people off the route */}
         {mode !== "annex" && (
-          <Link href={`/project/${projectId}/land`} className="shrink-0 rounded-lg bg-brand-olive-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-olive-800 transition-colors">
+          <Link href={`/project/${projectId}/land`} className="hidden shrink-0 rounded-lg bg-brand-olive-700 px-4 py-2 text-sm md:block font-semibold text-white hover:bg-brand-olive-800 transition-colors">
             {tx("nextDrawLand")}
           </Link>
         )}

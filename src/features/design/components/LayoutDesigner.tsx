@@ -8,8 +8,6 @@ import ProjectStats from "./ProjectStats";
 import ProjectLayers, { DEFAULT_LAYERS, type LayerVisibility } from "./ProjectLayers";
 import StepNav from "./shared/StepNav";
 import MobileStepFooter from "./shared/MobileStepFooter";
-import { useDesignStats } from "../store";
-import { useMoney } from "@/i18n/useMoney";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { useLandDesignSync } from "@/features/design/hooks/useLandDesignSync";
 
@@ -20,9 +18,6 @@ export default function LayoutDesigner() {
   const [mobilePanel, setMobilePanel] = useState<"none" | "layers" | "stats">("none");
 
   useLandDesignSync();
-  // on a phone the costs are behind a round button, so the total is always in the bottom bar too
-  const total = useDesignStats().totalEstimate;
-  const { eur } = useMoney();
 
   return (
     <div className="flex h-screen flex-col bg-gray-50">
@@ -33,7 +28,7 @@ export default function LayoutDesigner() {
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={2} />
+        <StepNav activeStep={2} heading />
         <div className="flex items-center gap-2 md:gap-3">
           <Link
             href={`/project/${projectId}/land`}
@@ -43,7 +38,7 @@ export default function LayoutDesigner() {
           </Link>
           <Link
             href={`/project/${projectId}/output`}
-            className="rounded-lg bg-brand-amber-500 px-3 md:px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-brand-amber-600"
+            className="hidden md:block rounded-lg bg-brand-amber-500 px-3 md:px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-brand-amber-600"
           >
             {t("preview")}
           </Link>
@@ -110,7 +105,7 @@ export default function LayoutDesigner() {
           </div>
         </div>
       )}
-      <MobileStepFooter activeStep={2} info={total > 0 ? eur(total) : undefined} />
+      <MobileStepFooter activeStep={2} />
     </div>
   );
 }

@@ -157,7 +157,7 @@ export default function TechnicalPage() {
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={8} />
+        <StepNav activeStep={8} heading />
         <div className="flex items-center gap-3">
           <button onClick={handleSave} className={`rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors ${saved ? "bg-green-600" : "bg-brand-teal-800 hover:bg-brand-teal-700"}`}>
             {saved ? tx("Saved!") : tx("Save")}
@@ -438,7 +438,7 @@ export default function TechnicalPage() {
           </div>
 
           {/* Zoom controls overlay */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-lg bg-white/90 px-3 py-2 shadow-md border border-gray-200 backdrop-blur-sm print-hide">
+          <div className="absolute bottom-4 left-2 flex items-center gap-0.5 rounded-lg bg-white/90 px-1 py-2 md:left-1/2 md:-translate-x-1/2 md:gap-2 md:px-3 shadow-md border border-gray-200 backdrop-blur-sm print-hide">
             <button
               onClick={() => setZoom((z) => Math.max(25, z - 25))}
               className="rounded px-2 py-1 text-sm font-medium text-gray-600 hover:bg-gray-100"
@@ -535,6 +535,7 @@ export default function TechnicalPage() {
       <div className="fixed bottom-36 right-3 flex flex-col gap-2 md:hidden z-40 print-hide">
         <button
           onClick={() => setMobilePanel(mobilePanel === "drawings" ? "none" : "drawings")}
+          aria-label={tx("Drawing Set")}
           className="h-12 w-12 rounded-full bg-brand-teal-800 text-white shadow-lg flex items-center justify-center"
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -543,6 +544,7 @@ export default function TechnicalPage() {
         </button>
         <button
           onClick={() => setMobilePanel(mobilePanel === "specs" ? "none" : "specs")}
+          aria-label={tx("Specifications")}
           className="h-12 w-12 rounded-full bg-brand-amber-500 text-white shadow-lg flex items-center justify-center"
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

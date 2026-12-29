@@ -982,6 +982,9 @@
     "confirm": "Beantwoord ter bevestiging ook: {fields}"
   },
   "steps": {
+    "allSteps": "Alle stappen",
+    "previousStep": "Vorige stap: {name}",
+    "nextStep": "Volgende stap: {name}",
     "loading": "Stap laden...",
     "choose": "Keuze",
     "land": "Grond",
@@ -1020,7 +1023,7 @@
     "tierFeature": "{tier}-functie",
     "premiumFeature": "Premium-functie",
     "upgrade": "Upgrade naar {tier} om deze functie te ontgrendelen.",
-    "startingAt": "Vanaf €{price}/maand",
+    "startingAt": "Vanaf {price}/maand",
     "seePlans": "Bekijk abonnementen"
   },
   "moduleTypes": {
@@ -2817,6 +2820,8 @@
     "house3d": "Huis in 3D"
   },
   "ui": {
+    "specifications": "Technische gegevens",
+    "close": "Sluiten",
     "partition-wall": "Binnenwand",
     "inner-door": "Binnendeur",
     "living-room": "Woonkamer",
