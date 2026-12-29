@@ -2,9 +2,11 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import type { FeatureAccess } from "@/features/auth/types";
+import { withReturnTo } from "@/shared/lib/returnTo";
 import { getEffectiveTier, getTierConfig, hasFeature } from "@/features/auth/types";
 
 /**
@@ -42,6 +44,8 @@ export default function FeatureGate({
   const allowed = useAuthStore((s) => hasFeature(getEffectiveTier(s.userTier, s.betaInvitedAt, s.bonusPremiumUntil), requires));
   const sessionChecked = useAuthStore((s) => s.sessionChecked);
   const t = useTranslations("featureGate");
+  const locale = useLocale();
+  const pathname = usePathname();
   if (allowed) {
     return <>{children}</>;
   }
@@ -64,6 +68,10 @@ export default function FeatureGate({
   });
 
   const tierConfig = requiredTier ? getTierConfig(requiredTier) : null;
+  // Same names as on /pricing: "Arhitect" in Romanian, "Explorer" everywhere.
+  const tierName = requiredTier === "architect" && locale === "ro" ? "Arhitect" : tierConfig?.label || "Premium";
+  // A free account is enough: ask for the account, not for a plan.
+  const needsAccount = requiredTier === "free";
 
   return (
     <div className="rounded-xl border-2 border-dashed border-gray-200 bg-gray-50/50 p-6 text-center">
@@ -83,10 +91,10 @@ export default function FeatureGate({
         </svg>
       </div>
       <p className="text-sm font-semibold text-gray-700">
-        {tierConfig ? t("tierFeature", { tier: tierConfig.label }) : t("premiumFeature")}
+        {needsAccount ? t("freeAccountTitle") : tierConfig ? t("tierFeature", { tier: tierName }) : t("premiumFeature")}
       </p>
       <p className="mt-1 text-xs text-gray-500">
-        {t("upgrade", { tier: tierConfig?.label || "Premium" })}
+        {needsAccount ? t("freeAccount") : t("upgrade", { tier: tierName })}
       </p>
       {tierConfig?.priceMonthly && (
         <p className="mt-2 text-xs font-bold text-brand-amber-600">
@@ -95,11 +103,11 @@ export default function FeatureGate({
       )}
       {/* 1.10 QA: the prompt had no way to the upgrade page */}
       <Link
-        href="/pricing"
+        href={needsAccount ? withReturnTo("/register", pathname) : "/pricing"}
         className="mt-3 inline-block rounded-full bg-brand-amber-500 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-amber-600"
         data-testid="feature-gate-upgrade"
       >
-        {t("seePlans")} →
+        {needsAccount ? t("createAccount") : t("seePlans")} →
       </Link>
     </div>
   );

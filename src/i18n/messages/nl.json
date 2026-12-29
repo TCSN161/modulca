@@ -618,7 +618,7 @@
         },
         "q2": {
           "question": "Hoe verloopt het Roemeense vergunningsproces?",
-          "answer": "Het hangt af van wat je bouwt. Een klein bijgebouw in een dorp kan vergunningsvrij zijn of alleen een melding vragen: zie “Wat kost mijn bijgebouw?”. Als een vergunning nodig is, zijn de stappen in het kort: (1) Certificat de Urbanism (CU) van primărie — 30 dagen, (2) Technisch project (DTAC) getekend door een architect, (3) Goedkeuringen nutsvoorzieningen (avize), (4) Autorizație de Construire — 12 maanden geldig, (5) Bouw met toezicht op de bouwplaats (diriginte de șantier), (6) Eindcontrole + kadastrale registratie (intabulare)."
+          "answer": "Het hangt af van wat je bouwt. Een klein bijgebouw in een dorp kan vergunningsvrij zijn of alleen een melding vragen: zie “Wat kost mijn bijgebouw?”. Als een vergunning nodig is, zijn de stappen in het kort: (1) het stedenbouwkundig attest (certificat de urbanism, CU), binnen 15 werkdagen; (2) de adviezen die het attest vraagt; (3) het vergunningsproject (PAC, voorheen DTAC), ondertekend door een architect en de nodige ingenieurs; (4) de bouwvergunning, binnen 30 dagen na een volledig dossier; je hebt 3 jaar om te beginnen; (5) de bouw; (6) de oplevering en de inschrijving in het kadaster. De termijnen komen uit de Roemeense wet 169/2026. De gemeente beslist."
         },
         "q3": {
           "question": "Hoe verloopt het Nederlandse vergunningsproces?",
@@ -1018,6 +1018,9 @@
     "reload": "Opnieuw laden"
   },
   "featureGate": {
+    "freeAccountTitle": "Met een gratis account",
+    "freeAccount": "Maak een gratis account om deze functie te gebruiken.",
+    "createAccount": "Account aanmaken",
     "tierFeature": "{tier}-functie",
     "premiumFeature": "Premium-functie",
     "upgrade": "Upgrade naar {tier} om deze functie te ontgrendelen.",
