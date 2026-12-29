@@ -1,5 +1,5 @@
 -- Migration 024: visitors cannot read who published a gallery image (1.10 MAIN, 2026-12-29).
--- NOT APPLIED YET. Needs Costin's OK, and the site code of the same PR live first
+-- Applied on production 2026-12-29 with Costin's OK, after the site code of the same PR
 -- (src/features/gallery/service.ts reads named columns; an older `select *` would fail).
 -- Before: the "anyone can view" policy opens whole rows, so the public key could read
 -- user_id (the account id) and user_tier of every published render.

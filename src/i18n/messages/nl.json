@@ -2090,8 +2090,73 @@
       "subtitle": "Begin met één module en combineer. Maten zijn buitenmaten; binnen blijft per module circa 2,5 × 2,5 m over.",
       "m1": "Prieel, schuur of zomerkeuken.",
       "m2": "Een bijgebouw met terras of badkamer. Blijft onder 20 m².",
+      "m3": "Meerdere functies op een rij, met een terras ertussen of aan het eind. Meer dan 20 m².",
       "m4": "Meerdere functies onder één dak. Boven 20 m², dus een andere vergunningsroute.",
+      "m5": "Een klein huis, met het terras beschut in de hoek.",
       "note": "De hoge module is 3,30 m totaal, de middelhoge 3,00 m; de lage en de lage verzonken variant zijn hoogstens 2,50 m boven het maaiveld. Dit zijn ontwerpmaten, nog niet door een constructeur gecontroleerd."
+    },
+    "why": {
+      "title": "Waarom houten modules",
+      "subtitle": "Een module is een onderdeel van een systeem. Je combineert hem naar je behoefte, in plaats van je behoefte in een kant-en-klare doos te passen.",
+      "points": {
+        "combine": {
+          "title": "Te combineren zoals je wilt",
+          "text": "Op een rij, in een L of in een vierkant. Dezelfde module kan een kantoor, werkplaats, buitenkeuken, logeerkamer of overdekt terras zijn."
+        },
+        "grow": {
+          "title": "Je kunt de volgende stap plannen",
+          "text": "Begin met één module en teken meteen de plek voor de tweede. Hoe ze aansluiten, bepaal je met de producent."
+        },
+        "system": {
+          "title": "Een systeem, geen eenmalig ontwerp",
+          "text": "Dezelfde maten en regels voor plannen, kosten en papieren. Verander iets in 3D en zie meteen wat er wijzigt."
+        },
+        "timber": {
+          "title": "Hout, geschikt om in te verblijven",
+          "text": "Hout laat veel minder warmte door dan staal, en de isolatie zit in de wand."
+        }
+      },
+      "compare": {
+        "title": "Vergeleken met een omgebouwde container",
+        "text": "Een zeecontainer is gemaakt voor vracht. Je kunt er een verblijfsruimte van maken, maar met extra werk. Dit zijn de verschillen, goed en slecht.",
+        "container": "Container",
+        "module": "Houten module",
+        "better": "hier geschikter",
+        "when": "Wanneer een container beter is: voor opslag, een bouwplaats of iets wat je vaak verplaatst. Voor een plek om te wonen, te werken of gasten te ontvangen vinden wij een houten module geschikter.",
+        "note": "Container: maten volgens de norm ISO 668. Module: ontwerpmaten. We hebben nog geen gebouwde module, en de constructie en isolatie zijn nog niet door een ingenieur gecontroleerd."
+      },
+      "rows": {
+        "inside": {
+          "title": "Breedte binnen",
+          "container": "Ongeveer 2,33 m, zonder isolatie. Isolatie aan de binnenkant maakt dat kleiner.",
+          "module": "Ongeveer 2,5 m, met de isolatie in de wand meegerekend."
+        },
+        "walls": {
+          "title": "Wanden",
+          "container": "Staal, dat warmte makkelijk geleidt. Zonder goede isolatie kan condens ontstaan.",
+          "module": "Houten frame, met ruimte voor isolatie tussen de stijlen."
+        },
+        "openings": {
+          "title": "Ramen en deuren",
+          "container": "Worden in het staal gesneden. De wanden dragen mee, dus grote openingen vragen versterking.",
+          "module": "Zitten in het ontwerp, waar je ze nodig hebt."
+        },
+        "join": {
+          "title": "Grotere ruimtes",
+          "container": "De wanden tussen twee containers worden weggesneden en de constructie wordt versterkt.",
+          "module": "De wand tussen modules kan in het ontwerp vervallen."
+        },
+        "transport": {
+          "title": "Vervoer",
+          "container": "Standaardbreedte, makkelijk te verplaatsen met een gewone vrachtwagen.",
+          "module": "Met 3 m breedte kan voor het vervoer een speciale vergunning nodig zijn."
+        },
+        "ready": {
+          "title": "Hoe snel je hem hebt",
+          "container": "Hij bestaat al; de verbouwing kost eigen tijd.",
+          "module": "Op bestelling gemaakt. De producent geeft de levertijd."
+        }
+      }
     },
     "process": {
       "title": "Zo werkt het, in 4 stappen",
