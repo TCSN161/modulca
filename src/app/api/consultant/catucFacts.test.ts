@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { MODULE_HEIGHTS } from "@/features/design/annex/moduleHeight";
+import { getSystemPrompt } from "./engine";
 import { CATUC_FACTS, isCatucAware, isCatucQuestion, isPreCatucContent } from "./catucFacts";
 
 describe("CATUC facts block (BUG-ST13)", () => {
@@ -17,6 +19,18 @@ describe("CATUC facts block (BUG-ST13)", () => {
     const bills = CATUC_FACTS.indexOf("NOT LAW, not in force");
     expect(bills).toBeGreaterThan(-1);
     for (const b of ["L597/2026", "L638/2026"]) expect(CATUC_FACTS.indexOf(b)).toBeGreaterThan(bills);
+  });
+
+  it("annexes: rural only, and the standard module is over the 2.5 m limit", () => {
+    for (const s of ["ONLY IN RURAL AREAS", "art. 294(2)(a)(i)", "In a town or city", "does NOT meet the 2.5 m limit"]) expect(CATUC_FACTS).toContain(s);
+    // the heights told to the model are those of the product
+    expect(MODULE_HEIGHTS.standard.totalM).toBeCloseTo(3.3);
+    expect(MODULE_HEIGHTS.sunk.totalM).toBeCloseTo(2.5);
+    for (const tier of ["free", "premium", "architect"]) {
+      const p = getSystemPrompt(tier);
+      expect(p).toContain("standard module 2.70m clear inside, 3.30m in total");
+      expect(p).not.toMatch(/CLT or timber|CLT\/timber|SIP panels/);
+    }
   });
 
   it("detects CATUC / permit questions with or without diacritics", () => {
