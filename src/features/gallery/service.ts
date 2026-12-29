@@ -7,7 +7,7 @@
  */
 
 import { createClient } from "@supabase/supabase-js";
-import { rowToRender, type GallerySettings, type PublicRender } from "./types";
+import { PUBLIC_RENDER_COLUMNS, rowToRender, type GallerySettings, type PublicRender } from "./types";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
@@ -26,7 +26,7 @@ export async function listRecentRenders(limit = 100): Promise<PublicRender[]> {
   try {
     const { data, error } = await sb
       .from("public_renders")
-      .select("*")
+      .select(PUBLIC_RENDER_COLUMNS)
       .in("status", ["active", "hall-of-fame"])
       .not("image_url", "is", null)
       .order("created_at", { ascending: false })
@@ -36,7 +36,7 @@ export async function listRecentRenders(limit = 100): Promise<PublicRender[]> {
       console.warn("[gallery] recent renders fetch failed:", error.message);
       return [];
     }
-    return (data || []).map((r) => rowToRender(r as Record<string, unknown>));
+    return (data || []).map((r) => rowToRender(r as unknown as Record<string, unknown>));
   } catch (err) {
     console.warn("[gallery] recent renders threw:", err);
     return [];
@@ -50,13 +50,13 @@ export async function listHallOfFame(limit = 30): Promise<PublicRender[]> {
   try {
     const { data, error } = await sb
       .from("public_renders")
-      .select("*")
+      .select(PUBLIC_RENDER_COLUMNS)
       .eq("status", "hall-of-fame")
       .not("image_url", "is", null)
       .order("score_weighted", { ascending: false })
       .limit(limit);
     if (error) return [];
-    return (data || []).map((r) => rowToRender(r as Record<string, unknown>));
+    return (data || []).map((r) => rowToRender(r as unknown as Record<string, unknown>));
   } catch {
     return [];
   }
@@ -69,11 +69,11 @@ export async function getRenderBySlug(slug: string): Promise<PublicRender | null
   try {
     const { data, error } = await sb
       .from("public_renders")
-      .select("*")
+      .select(PUBLIC_RENDER_COLUMNS)
       .eq("slug", slug)
       .maybeSingle();
     if (error || !data) return null;
-    return rowToRender(data as Record<string, unknown>);
+    return rowToRender(data as unknown as Record<string, unknown>);
   } catch {
     return null;
   }
@@ -89,7 +89,7 @@ export async function listRelatedRenders(
   try {
     const { data, error } = await sb
       .from("public_renders")
-      .select("*")
+      .select(PUBLIC_RENDER_COLUMNS)
       .in("status", ["active", "hall-of-fame"])
       .neq("id", render.id)
       .not("image_url", "is", null)
@@ -97,7 +97,7 @@ export async function listRelatedRenders(
       .order("score_weighted", { ascending: false })
       .limit(limit);
     if (error) return [];
-    return (data || []).map((r) => rowToRender(r as Record<string, unknown>));
+    return (data || []).map((r) => rowToRender(r as unknown as Record<string, unknown>));
   } catch {
     return [];
   }
