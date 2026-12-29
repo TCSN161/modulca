@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
 import {
   faqPageSchema,
   productOfferSchema,
@@ -7,35 +9,23 @@ import {
   SITE_URL,
 } from "@/shared/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Prices — ModulCA",
-  description:
-    "Building one annex: packages paid once (coming soon). Designing often: subscriptions from €19.99 a month. The account is free.",
-  alternates: { canonical: `${SITE_URL}/pricing` },
-  openGraph: {
-    title: "Prices — ModulCA",
-    description:
-      "The account is for designing, free to start. The package is for building an annex and is paid once (coming soon).",
-    url: `${SITE_URL}/pricing`,
-    images: [
-      {
-        url: "/og?title=Prices&subtitle=Building+an+annex+or+designing+often",
-        width: 1200,
-        height: 630,
-        alt: "ModulCA prices",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Prices — ModulCA",
-    description:
-      "The account is for designing, free to start. The package is for building an annex and is paid once (coming soon).",
-    images: [
-      "/og?title=Prices&subtitle=Building+an+annex+or+designing+often",
-    ],
+const META: Record<"title" | "description", Record<Locale, string>> = {
+  title: { en: "Prices", ro: "Prețuri", nl: "Prijzen" },
+  description: {
+    en: "Building one annex: packages paid once (coming soon). Designing often: subscriptions from €19.99 a month. The account is free.",
+    ro: "Construiești o anexă: pachete plătite o singură dată (în curând). Proiectezi des: abonamente de la 19,99 € pe lună. Contul e gratuit.",
+    nl: "Eén bijgebouw bouwen: pakketten die je één keer betaalt (binnenkort). Vaak ontwerpen: abonnementen vanaf € 19,99 per maand. Het account is gratis.",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = (await getLocale()) as Locale;
+  return {
+    title: META.title[lang],
+    description: META.description[lang],
+    alternates: { canonical: `${SITE_URL}/pricing` },
+  };
+}
 
 /* ── Structured data — Product offers + page FAQ ────────────── */
 

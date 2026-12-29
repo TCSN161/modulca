@@ -9,6 +9,7 @@ import {
   breadcrumbListSchema,
   jsonLdScript,
   SITE_URL,
+  SHARE_IMAGE,
   type FAQEntry,
 } from "@/shared/lib/schema";
 
@@ -22,13 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t("ogTitle"),
       description: t("ogDescription"),
       url: `${SITE_URL}/faq`,
-      images: [
-        {
-          url: "/og?title=Frequently+Asked+Questions&subtitle=Everything+about+ModulCA",
-          width: 1200,
-          height: 630,
-        },
-      ],
+      images: [SHARE_IMAGE],
     },
   };
 }
