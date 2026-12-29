@@ -2637,6 +2637,42 @@
         "guest-room": {
           "name": "Gastenverblijf: 2 modules",
           "text": "Een slaapkamer met een glazen voorkant en een badkamer. Er wordt geslapen, dus meestal is een bouwvergunning nodig."
+        },
+        "music-room": {
+          "name": "Muziekkamer: 1 module",
+          "text": "Eén gesloten module, met ruimte voor instrumenten en een zithoek. Geluidsisolatie spreek je af met de producent."
+        },
+        "library": {
+          "name": "Bibliotheek: 1 module",
+          "text": "Een volle boekenkast, een fauteuil en een vensterbank, in één gesloten module met een glazen voorkant."
+        },
+        "playroom": {
+          "name": "Speelkamer: 1 module",
+          "text": "Een tafel, een bank en stoelen voor spelletjes en huiswerk, in één gesloten module."
+        },
+        "office-terrace": {
+          "name": "Kantoor met terras: 2 modules",
+          "text": "Een gesloten kantoor en een overdekt terras, dat ook een module is."
+        },
+        "lounge": {
+          "name": "Lounge en poolhouse: 2 modules",
+          "text": "De zomerkeuken en de zithoek zijn twee open modules onder één dak. Het zwembad is niet inbegrepen."
+        },
+        "art-studio": {
+          "name": "Kunstatelier: 2 modules",
+          "text": "Eén module om te werken, met een ezel en planken, en één met een bureau en een rustplek."
+        },
+        "home-gym": {
+          "name": "Thuisgym: 2 modules",
+          "text": "Eén module voor toestellen en één vrij voor oefeningen op de grond. De toestellen zijn niet inbegrepen."
+        },
+        "kitchen-dining-storage": {
+          "name": "Zomerkeuken, eethoek en berging: 3 modules",
+          "text": "Twee open modules, om te koken en te eten, en een gesloten berging aan het eind."
+        },
+        "lounge-kitchen-terrace": {
+          "name": "Lounge, keuken, terras en berging: 4 modules",
+          "text": "Vier modules in een vierkant: zithoek en terras vooraan, keuken en berging erachter."
         }
       }
     }

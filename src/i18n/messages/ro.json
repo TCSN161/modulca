@@ -2637,6 +2637,42 @@
         "guest-room": {
           "name": "Casă de oaspeți: 2 module",
           "text": "Un dormitor cu front de sticlă și o baie. Se doarme în ea, deci cere de regulă autorizație."
+        },
+        "music-room": {
+          "name": "Cameră de muzică: 1 modul",
+          "text": "Un modul închis, cu loc pentru instrumente și un colț de stat. Izolarea fonică se stabilește cu producătorul."
+        },
+        "library": {
+          "name": "Bibliotecă: 1 modul",
+          "text": "Un raft plin, un fotoliu și o bancă la fereastră, într-un modul închis cu front de sticlă."
+        },
+        "playroom": {
+          "name": "Sală de jocuri: 1 modul",
+          "text": "O masă, o bancă și scaune pentru jocuri și lecții, într-un modul închis."
+        },
+        "office-terrace": {
+          "name": "Birou cu terasă: 2 module",
+          "text": "Un birou închis și o terasă acoperită, care este tot un modul."
+        },
+        "lounge": {
+          "name": "Lounge și pool house: 2 module",
+          "text": "Bucătăria de vară și locul de stat sunt două module deschise sub același acoperiș. Piscina nu e inclusă."
+        },
+        "art-studio": {
+          "name": "Atelier de artist: 2 module",
+          "text": "Un modul pentru lucru, cu șevalet și rafturi, și unul pentru birou și odihnă."
+        },
+        "home-gym": {
+          "name": "Sală de sport: 2 module",
+          "text": "Un modul pentru aparate și unul liber, pentru exerciții la sol. Aparatele nu sunt incluse."
+        },
+        "kitchen-dining-storage": {
+          "name": "Bucătărie de vară, masă și magazie: 3 module",
+          "text": "Două module deschise, pentru gătit și masă, și o magazie închisă la capăt."
+        },
+        "lounge-kitchen-terrace": {
+          "name": "Lounge, bucătărie, terasă și magazie: 4 module",
+          "text": "Patru module în pătrat: loc de stat și terasă în față, bucătărie și magazie în spate."
         }
       }
     }
