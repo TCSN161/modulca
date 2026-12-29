@@ -23,9 +23,7 @@ export interface PublicRender {
   estimatedCostEur: number | null;
   showPrice: boolean;
 
-  userId: string | null;
   isAdmin: boolean;
-  userTier: string | null;
 
   status: RenderStatus;
   ratingSum: number;
@@ -72,6 +70,13 @@ export function formatCost(eur: number | null): string {
   }).format(eur);
 }
 
+/**
+ * Columns the public pages may read. Never user_id or user_tier: the pages are
+ * open to anybody, and migration 024 takes these two away from visitors.
+ */
+export const PUBLIC_RENDER_COLUMNS =
+  "id, slug, image_url, thumb_url, file_size_kb, engine_id, prompt_excerpt, latency_ms, room_type, style_direction, finish_level, module_count, area_sqm, estimated_cost_eur, show_price, is_admin, status, rating_sum, rating_count, view_count, score_weighted, country, created_at, updated_at";
+
 export function rowToRender(row: Record<string, unknown>): PublicRender {
   return {
     id: row.id as string,
@@ -89,9 +94,7 @@ export function rowToRender(row: Record<string, unknown>): PublicRender {
     areaSqm: (row.area_sqm as number) || null,
     estimatedCostEur: (row.estimated_cost_eur as number) || null,
     showPrice: (row.show_price as boolean) ?? true,
-    userId: (row.user_id as string) || null,
     isAdmin: (row.is_admin as boolean) ?? false,
-    userTier: (row.user_tier as string) || null,
     status: (row.status as RenderStatus) || "active",
     ratingSum: (row.rating_sum as number) ?? 0,
     ratingCount: (row.rating_count as number) ?? 0,

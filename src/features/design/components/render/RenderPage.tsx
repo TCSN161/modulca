@@ -14,7 +14,7 @@ import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 
 import type { LightingMode, CameraAngle, RenderMode, ViewMode, PromptTemplate, RenderResolution, AiEngine, RenderInputMode } from "./renderConstants";
-import { AI_ENGINES, PROMPT_TEMPLATES, RENDER_RESOLUTIONS, STYLE_PINS } from "./renderConstants";
+import { AI_ENGINES, ENGINE_HINTS, engineHint, PROMPT_TEMPLATES, RENDER_RESOLUTIONS, STYLE_PINS } from "./renderConstants";
 import { useLocale, useTranslations } from "next-intl";
 import { useRenderEngine, readApiError } from "./useRenderEngine";
 import { planBlockFromRender } from "@/features/plan-limits/errors";
@@ -593,7 +593,7 @@ export default function RenderPage() {
                     </option>
                   ))}
                 </select>
-                {aiEngine !== "auto" && <p className="mt-1 text-[10px] text-gray-400">{tx(AI_ENGINES[aiEngine].description)}</p>}
+                {aiEngine !== "auto" && <p className="mt-1 text-[10px] text-gray-400">{tx(engineHint(aiEngine))} {tx(ENGINE_HINTS.fallback)}</p>}
               </details>
 
               {/* Render input — text2img / 3D img2img / uploaded img2img (BUG-ST03) */}

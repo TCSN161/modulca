@@ -72,7 +72,8 @@ export default function EngineComparisonPage() {
 
   const loadBudget = useCallback(async () => {
     try {
-      const res = await fetch("/api/ai-render/budget");
+      const res = await fetch("/api/ai-render/budget", { headers: await authHeaders() });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: BudgetSummary = await res.json();
       setBudget(data);
       setShowBudget(true);
@@ -107,6 +108,7 @@ export default function EngineComparisonPage() {
       const res = await fetch(`/api/ai-render/compare?${params}`, {
         headers: await authHeaders(),
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: CompareResponse = await res.json();
       setResults(data);
     } catch (err) {

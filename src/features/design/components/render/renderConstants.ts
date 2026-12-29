@@ -22,47 +22,51 @@ export type AiEngine =
   | "gemini";
 
 export type EngineCapability = "text2img" | "img2img";
-export type EngineTier = "free" | "low-cost" | "mid" | "premium";
 
 export interface EngineMetadata {
   label: string;
-  description: string;
   speed: string;
   capabilities: EngineCapability[];
-  costPerImage: number;
-  tier: EngineTier;
-  freeQuota: string;
-  euCompliant: boolean;
 }
 
+/** What a client needs to know about an engine; prices, quotas and suppliers' terms stay in docs/AI_PROVIDERS.md. */
+export const ENGINE_HINTS = {
+  picture: "Can start from your 3D view or your photo.",
+  text: "Makes the image from your description only.",
+  fallback: "If it is not available, we use another one automatically.",
+} as const;
+
+export const engineHint = (engine: AiEngine): string =>
+  AI_ENGINES[engine].capabilities.includes("img2img") ? ENGINE_HINTS.picture : ENGINE_HINTS.text;
+
 export const AI_ENGINES: Record<AiEngine, EngineMetadata> = {
-  auto:        { label: "Auto (Best Available)", description: "Smart routing by tier & task type", speed: "", capabilities: ["text2img", "img2img"], costPerImage: 0, tier: "free", freeQuota: "", euCompliant: true },
+  auto:        { label: "Auto (Best Available)", speed: "", capabilities: ["text2img", "img2img"] },
   // ── Image → Image, keeps the 3D geometry (bake-off 3.06, 3.07) ──
-  "cloudflare-klein":    { label: "FLUX.2 klein (Cloudflare)", description: "Free, keeps the 3D view; default for Image → Image", speed: "Fast", capabilities: ["img2img"], costPerImage: 0, tier: "free", freeQuota: "CF daily pool", euCompliant: true },
-  "replicate-depth":     { label: "FLUX Depth (Replicate)", description: "Uses the depth map of your 3D view; only when funded", speed: "Medium", capabilities: ["img2img"], costPerImage: 0.025, tier: "mid", freeQuota: "Paid", euCompliant: false },
-  "stability-structure": { label: "Stability Structure", description: "Keeps the structure of the 3D view; only when funded", speed: "Medium", capabilities: ["img2img"], costPerImage: 0.05, tier: "premium", freeQuota: "Paid", euCompliant: false },
-  gemini:      { label: "Nano Banana (Google)", description: "Paid, keeps the 3D view; limited access (others fall back to Auto)", speed: "Medium", capabilities: ["text2img", "img2img"], costPerImage: 0.05, tier: "premium", freeQuota: "Paid", euCompliant: false },
+  "cloudflare-klein":    { label: "FLUX.2 klein (Cloudflare)", speed: "Fast", capabilities: ["img2img"] },
+  "replicate-depth":     { label: "FLUX Depth (Replicate)", speed: "Medium", capabilities: ["img2img"] },
+  "stability-structure": { label: "Stability Structure", speed: "Medium", capabilities: ["img2img"] },
+  gemini:      { label: "Nano Banana (Google)", speed: "Medium", capabilities: ["text2img", "img2img"] },
   // ── Free ──
-  together:    { label: "Together.ai FLUX",  description: "Free 3 months, FLUX Schnell + Kontext img2img", speed: "Fast", capabilities: ["text2img", "img2img"], costPerImage: 0, tier: "free", freeQuota: "Free 3 months", euCompliant: false },
-  cloudflare:  { label: "Cloudflare AI",     description: "Free forever (10K/day), EU regions, FLUX", speed: "Fast", capabilities: ["text2img"], costPerImage: 0, tier: "free", freeQuota: "10K neurons/day forever", euCompliant: true },
-  huggingface: { label: "Hugging Face",      description: "Free open-source FLUX & SDXL models", speed: "Medium", capabilities: ["text2img"], costPerImage: 0.001, tier: "free", freeQuota: "Free tier monthly", euCompliant: false },
-  pollinations:{ label: "Pollinations AI",   description: "Free, no account needed", speed: "Fast", capabilities: ["text2img"], costPerImage: 0, tier: "free", freeQuota: "Unlimited forever", euCompliant: false },
+  together:    { label: "Together.ai FLUX",  speed: "Fast", capabilities: ["text2img", "img2img"] },
+  cloudflare:  { label: "Cloudflare AI",     speed: "Fast", capabilities: ["text2img"] },
+  huggingface: { label: "Hugging Face",      speed: "Medium", capabilities: ["text2img"] },
+  pollinations:{ label: "Pollinations AI",   speed: "Fast", capabilities: ["text2img"] },
   // ── Low-cost ──
-  fal:         { label: "fal.ai",            description: "Fastest inference, img2img + text2img + upscale", speed: "Fast", capabilities: ["text2img", "img2img"], costPerImage: 0.003, tier: "low-cost", freeQuota: "Free tier", euCompliant: false },
-  fireworks:   { label: "Fireworks AI",      description: "Best GDPR (EU rep, SOC 2). FLUX $0.0014/img", speed: "Fast", capabilities: ["text2img"], costPerImage: 0.0014, tier: "low-cost", freeQuota: "$5 credits", euCompliant: true },
-  segmind:     { label: "Segmind",           description: "Cheapest upscaling ($0.005), SDXL", speed: "Medium", capabilities: ["text2img"], costPerImage: 0.005, tier: "low-cost", freeQuota: "Free signup credits", euCompliant: false },
-  deepinfra:   { label: "DeepInfra",         description: "Fast FLUX inference, DeepStart startup program", speed: "Fast", capabilities: ["text2img"], costPerImage: 0.015, tier: "low-cost", freeQuota: "Free tier", euCompliant: false },
+  fal:         { label: "fal.ai",            speed: "Fast", capabilities: ["text2img", "img2img"] },
+  fireworks:   { label: "Fireworks AI",      speed: "Fast", capabilities: ["text2img"] },
+  segmind:     { label: "Segmind",           speed: "Medium", capabilities: ["text2img"] },
+  deepinfra:   { label: "DeepInfra",         speed: "Fast", capabilities: ["text2img"] },
   // ── Mid ──
-  replicate:   { label: "Replicate",         description: "ControlNet img2img, largest model ecosystem", speed: "Medium", capabilities: ["text2img", "img2img"], costPerImage: 0.003, tier: "mid", freeQuota: "Free tier", euCompliant: false },
-  leonardo:    { label: "Leonardo.ai",       description: "Photorealistic with alchemy, 150 free/day", speed: "Medium", capabilities: ["text2img"], costPerImage: 0.03, tier: "mid", freeQuota: "$5 credits", euCompliant: false },
+  replicate:   { label: "Replicate",         speed: "Medium", capabilities: ["text2img", "img2img"] },
+  leonardo:    { label: "Leonardo.ai",       speed: "Medium", capabilities: ["text2img"] },
   // ── Premium ──
-  blackforest: { label: "Black Forest Labs", description: "FLUX creators, German (EU/GDPR), best FLUX quality", speed: "Medium", capabilities: ["text2img"], costPerImage: 0.003, tier: "premium", freeQuota: "Credit-based", euCompliant: true },
-  stability:   { label: "Stability AI",      description: "img2img — uses 3D scene as structural base", speed: "Medium", capabilities: ["text2img", "img2img"], costPerImage: 0.04, tier: "premium", freeQuota: "25 credits", euCompliant: false },
-  openai:      { label: "OpenAI GPT Image",  description: "Premium quality, GPT Image + DALL-E 3", speed: "Medium", capabilities: ["text2img"], costPerImage: 0.02, tier: "premium", freeQuota: "Existing key", euCompliant: false },
+  blackforest: { label: "Black Forest Labs", speed: "Medium", capabilities: ["text2img"] },
+  stability:   { label: "Stability AI",      speed: "Medium", capabilities: ["text2img", "img2img"] },
+  openai:      { label: "OpenAI GPT Image",  speed: "Medium", capabilities: ["text2img"] },
   // ── Ultra-cheap ──
-  prodia:      { label: "Prodia",            description: "Ultra-fast $0.002/img, 1000 free calls", speed: "Fast", capabilities: ["text2img"], costPerImage: 0.002, tier: "low-cost", freeQuota: "1000 free calls", euCompliant: false },
+  prodia:      { label: "Prodia",            speed: "Fast", capabilities: ["text2img"] },
   // ── Always available ──
-  "ai-horde":  { label: "AI Horde",          description: "Free community GPUs, reliable fallback", speed: "Slow", capabilities: ["text2img"], costPerImage: 0, tier: "free", freeQuota: "Unlimited (community)", euCompliant: false },
+  "ai-horde":  { label: "AI Horde",          speed: "Slow", capabilities: ["text2img"] },
 };
 
 export const PROMPT_TEMPLATES: Record<PromptTemplate, { label: string; description: string; suffix: string }> = {
