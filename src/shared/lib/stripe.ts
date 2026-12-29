@@ -1,11 +1,12 @@
 "use client";
 
-import { loadStripe } from "@stripe/stripe-js";
 import { authHeaders } from "@/shared/lib/authHeaders";
 
 /**
- * Stripe client singleton.
- * Uses server-side Checkout Sessions via /api/stripe/checkout.
+ * Stripe from the browser: server-side Checkout Sessions via /api/stripe/checkout.
+ * The card is typed on Stripe's own page, so Stripe's script is NOT loaded here:
+ * importing @stripe/stripe-js puts Stripe cookies on every visitor of /pricing,
+ * even after "Refuz" (measured on the site, 29 Dec 2026).
  *
  * Set NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY in .env.local to activate.
  * In demo mode (no key), upgrade happens locally without payment.
@@ -14,15 +15,6 @@ import { authHeaders } from "@/shared/lib/authHeaders";
 const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "";
 
 export const isStripeConfigured = !!STRIPE_KEY;
-
-let stripePromise: ReturnType<typeof loadStripe> | null = null;
-
-export function getStripe() {
-  if (!stripePromise && STRIPE_KEY) {
-    stripePromise = loadStripe(STRIPE_KEY);
-  }
-  return stripePromise;
-}
 
 /**
  * Stripe Price IDs — set in env after creating products in Stripe Dashboard.
