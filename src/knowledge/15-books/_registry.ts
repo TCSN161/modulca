@@ -6,7 +6,7 @@
  *
  * Integration:
  *   - Open Library API → covers + "Read Free Online" links (via ISBN/OLID)
- *   - Amazon affiliate links → paid books (tag=modulca-21)
+ *   - Amazon links → paid books (plain links, no affiliate tag)
  *   - Direct links → Archive.org library scans (public domain), Wikipedia (in copyright)
  *
  * Add a book → add entry here + optional .md summary in this folder.
@@ -199,7 +199,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     regions: [],
   },
 
-  /* ── PAID — Essential References (affiliate links) ──────── */
+  /* ── PAID — Essential References ──────── */
   {
     id: "neufert-architects-data",
     title: "Neufert — Architects' Data (5th English Edition)",
@@ -208,7 +208,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9781119284352",
-    url: "https://www.amazon.com/dp/111928435X?tag=modulca-21",
+    url: "https://www.amazon.com/dp/111928435X",
     regions: [],
   },
   {
@@ -219,7 +219,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9781119583080",
-    url: "https://www.amazon.com/dp/111958308X?tag=modulca-21",
+    url: "https://www.amazon.com/dp/111958308X",
     regions: [],
   },
   {
@@ -230,7 +230,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9781118745083",
-    url: "https://www.amazon.com/dp/1118745086?tag=modulca-21",
+    url: "https://www.amazon.com/dp/1118745086",
     regions: [],
   },
   {
@@ -241,7 +241,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9780195019193",
-    url: "https://www.amazon.com/dp/0195019199?tag=modulca-21",
+    url: "https://www.amazon.com/dp/0195019199",
     regions: [],
   },
   {
@@ -252,7 +252,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9780470163344",
-    url: "https://www.amazon.com/dp/0470163348?tag=modulca-21",
+    url: "https://www.amazon.com/dp/0470163348",
     regions: [],
   },
   {
@@ -263,7 +263,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9780070163874",
-    url: "https://www.amazon.com/dp/0070163871?tag=modulca-21",
+    url: "https://www.amazon.com/dp/0070163871",
     regions: [],
   },
   {
@@ -284,7 +284,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9780714848747",
-    url: "https://www.amazon.com/dp/0714848743?tag=modulca-21",
+    url: "https://www.amazon.com/dp/0714848743",
     regions: [],
   },
   {
@@ -295,7 +295,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9780470275610",
-    url: "https://www.amazon.com/dp/0470275618?tag=modulca-21",
+    url: "https://www.amazon.com/dp/0470275618",
     regions: [],
   },
   {
@@ -306,7 +306,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9781423604976",
-    url: "https://www.amazon.com/dp/1423604970?tag=modulca-21",
+    url: "https://www.amazon.com/dp/1423604970",
     regions: [],
   },
   {
@@ -317,7 +317,7 @@ export const BOOK_REGISTRY: KBSource[] = [
     type: "book",
     free: false,
     isbn: "9780080993591",
-    url: "https://www.amazon.com/dp/0080993591?tag=modulca-21",
+    url: "https://www.amazon.com/dp/0080993591",
     regions: [],
   },
 ];
@@ -366,7 +366,7 @@ export function getFreeReadableBooks(): KBSource[] {
   return BOOK_REGISTRY.filter((b) => b.free && b.type === "book");
 }
 
-/** Get all paid books (with affiliate links) */
+/** Get all paid books */
 export function getPaidBooks(): KBSource[] {
   return BOOK_REGISTRY.filter((b) => !b.free && b.type === "book");
 }

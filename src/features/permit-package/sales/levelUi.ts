@@ -40,8 +40,8 @@ export const SOON_UI = {
   contains: { ro: "Ce va conține pachetul", en: "What the package will contain", nl: "Wat het pakket zal bevatten" },
   why: { ro: "De ce nu se încadrează la P2", en: "Why it does not fit P2", nl: "Waarom het niet onder P2 valt" },
   lowerHint: {
-    ro: "Vrei pachetul P2, disponibil acum? Alege modulul jos (cel mult 2,5 m), sub 20 m², fără fundație de beton, în mediul rural.",
-    en: "Want package P2, available now? Choose the low module (at most 2.5 m), under 20 m², without a concrete foundation, in a rural area.",
-    nl: "Wil je pakket P2, nu beschikbaar? Kies de lage module (hoogstens 2,5 m), onder 20 m², zonder betonnen fundering, in landelijk gebied.",
+    ro: "Vrei pachetul fără formalități (P2)? Alege modulul jos (cel mult 2,5 m), sub 20 m², fără fundație de beton, în mediul rural.",
+    en: "Want the package without formalities (P2)? Choose the low module (at most 2.5 m), under 20 m², without a concrete foundation, in a rural area.",
+    nl: "Wil je het pakket zonder formaliteiten (P2)? Kies de lage module (hoogstens 2,5 m), onder 20 m², zonder betonnen fundering, in landelijk gebied.",
   },
 } satisfies Record<string, LocalText>;
