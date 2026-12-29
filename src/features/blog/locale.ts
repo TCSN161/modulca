@@ -41,6 +41,7 @@ const SOURCES: Record<ArticleLocale, BlogArticle[]> = {
  * Hidden until rewritten (Costin, 27 Dec 2026): these April articles rest on market
  * figures, taxes and platform features without a checked source. Their old addresses
  * lead to /blog. Take a slug out only when its text has been checked.
+ * 29 Dec 2026: the English April articles with the same problem joined them.
  */
 export const HIDDEN_SLUGS: ReadonlySet<string> = new Set([
   "casa-modulara-romania",
@@ -48,6 +49,16 @@ export const HIDDEN_SLUGS: ReadonlySet<string> = new Set([
   "permis-constructie-romania",
   "cost-casa-modulara-2026",
   "proiect-casa-3d-ai",
+  "modular-home-costs-romania-2026",
+  "solar-panels-romania-2026",
+  "passive-house-worth-it",
+  "choosing-architect-romania",
+  "building-regulations-romania-2026", // written on the repealed law
+  "building-regulations-netherlands-2026",
+  "eu-green-building-standards",
+  "clt-timber-construction",
+  "small-house-big-living",
+  "foundation-types-modular",
 ]);
 
 /** Build a slug → set-of-languages map once, for fast availability lookups. */
