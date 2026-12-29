@@ -18,13 +18,13 @@ export const TRACKER_UI = {
     "Stappen om te bouwen in Roemenië (CATUC, Wet 169/2026)",
   ),
   city: t("Orașul / comuna", "Your city / municipality", "Uw stad / gemeente"),
-  cityPlaceholder: t("Alegeți localitatea...", "Select your city...", "Kies uw gemeente..."),
+  cityPlaceholder: t("Alege localitatea...", "Select your city...", "Kies uw gemeente..."),
   /** {done} of {total} */
   progress: t("{done} din {total} pași făcuți", "{done} of {total} steps completed", "{done} van {total} stappen klaar"),
   stepsFor: t("Pașii pentru acest traseu", "Steps for this route", "Stappen voor deze route"),
   stepsForLikely: t("Pașii pentru traseul probabil", "Steps for the likely route", "Stappen voor de waarschijnlijke route"),
   genericSteps: t(
-    "Ruta nu e încă stabilită: lista generală de pași. Răspundeți la întrebările de mai sus ca să vedeți pașii rutei voastre.",
+    "Ruta nu e încă stabilită: lista generală de pași. Răspunde la întrebările de mai sus ca să vezi pașii rutei tale.",
     "Route not settled yet: general step list. Answer the questions above to see the steps of your route.",
     "Route nog niet bepaald: algemene stappenlijst. Beantwoord de vragen hierboven om de stappen van uw route te zien.",
   ),

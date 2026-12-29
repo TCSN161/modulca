@@ -61,7 +61,7 @@ export function teamLeadEmail(lead: Lead, opts: { stored: boolean }): { subject:
     subject: `${lead.kind === "contact" && lead.topic === "regularization" ? "[Regularizare] " : ""}${title}: ${detail}`.slice(0, 150),
     html: layout("ro", `<h2 style="margin:0 0 12px;font-size:18px;">${title}</h2><table>${rows}</table>
 ${lead.message ? `<p style="margin:16px 0 0;padding:12px;background:#f3f4f6;border-radius:8px;white-space:pre-wrap;">${esc(lead.message)}</p>` : ""}
-<p style="margin:16px 0 0;font-size:12px;color:#6b7280;">${lead.email ? "Răspunde direct la acest e-mail: ajunge la vizitator. Termen promis pe site: 24 de ore lucrătoare." : "Fără adresă de răspuns."}${p ? " Datele proiectului vin din browser și nu sunt verificate." : ""}${opts.stored ? "" : " Nu s-a salvat în baza de date: acest e-mail este singura copie."}</p>`),
+<p style="margin:16px 0 0;font-size:12px;color:#6b7280;">${lead.email ? "Răspunde direct la acest e-mail: ajunge la vizitator. Termen promis pe site: 24 de ore, în zilele lucrătoare." : "Fără adresă de răspuns."}${p ? " Datele proiectului vin din browser și nu sunt verificate." : ""}${opts.stored ? "" : " Nu s-a salvat în baza de date: acest e-mail este singura copie."}</p>`),
   };
 }
 

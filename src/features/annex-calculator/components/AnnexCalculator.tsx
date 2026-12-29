@@ -123,6 +123,7 @@ export default function AnnexCalculator({ lang }: { lang: Lang }) {
             <p className="mt-1 text-2xl font-bold text-brand-olive-700">{projectEur}</p>
             <p className="mt-1 text-sm font-semibold text-brand-charcoal">{PROJECT_LABEL[r.project.route][lang]}</p>
             <p className="mt-1 text-sm text-brand-gray">{T.projectGets[lang]}</p>
+            <p className="mt-1 text-sm font-medium text-brand-charcoal">{T.projectNotOnSale[lang]}</p>
             <p className="mt-1 text-xs text-brand-gray">
               {T.projectFees[lang]} {T.projectInstallations[lang]}
             </p>

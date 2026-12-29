@@ -42,7 +42,7 @@ const project: RouteStep = {
   required: true,
   title: t("Proiect de execuție", "Execution project", "Uitvoeringsontwerp"),
   text: t(
-    "Codul presupune un proiect de execuție, care intră în cartea tehnică. Nu spune clar cine îl poate semna: întrebați un arhitect sau primăria înainte de lucrări.",
+    "Codul presupune un proiect de execuție, care intră în cartea tehnică. Nu spune clar cine îl poate semna: întreabă un arhitect sau primăria înainte de lucrări.",
     "The code assumes an execution project, which goes into the technical file. It does not clearly say who may sign it: ask an architect or the town hall before the works.",
     "De wet gaat uit van een uitvoeringsontwerp, dat in het technisch dossier komt. Wie het mag ondertekenen staat er niet duidelijk in: vraag het vóór de werken aan een architect of aan het gemeentehuis.",
   ),
@@ -55,9 +55,9 @@ export const F1_STEPS: RouteStep[] = [
   {
     id: "check",
     required: true,
-    title: t("Verificați condițiile", "Check the conditions", "Controleer de voorwaarden"),
+    title: t("Verifică condițiile", "Check the conditions", "Controleer de voorwaarden"),
     text: t(
-      "Toate odată: mediu rural; anexă exterioară unei locuințe unifamiliale; cel mult 20 mp cumulat; înălțime 2,5 m; fără fundație, provizorie, demontabilă; structură de lemn sau metal; respectă PUG, regulamentul local și Codul civil. Prudent: adunați și anexele deja existente.",
+      "Toate odată: mediu rural; anexă exterioară unei locuințe unifamiliale; cel mult 20 mp cumulat; înălțime 2,5 m; fără fundație, provizorie, demontabilă; structură de lemn sau metal; respectă PUG, regulamentul local și Codul civil. Prudent: adună și anexele deja existente.",
       "All at once: rural area; an annex outside a single-family house; at most 20 m² in total; height 2.5 m; no foundation, temporary, demountable; wood or metal structure; local plan, local rules and Civil Code respected. To be safe, count existing annexes too.",
       "Allemaal tegelijk: landelijk gebied; een bijgebouw buiten een eengezinswoning; samen hoogstens 20 m²; hoogte 2,5 m; zonder fundering, tijdelijk, demontabel; houten of metalen constructie; gemeentelijk plan, lokale regels en Burgerlijk Wetboek nageleefd. Tel voor de zekerheid ook bestaande bijgebouwen mee.",
     ),
@@ -73,7 +73,7 @@ export const F1_STEPS: RouteStep[] = [
     required: true,
     title: t("Declarare la primărie și impozit", "Declare it for tax", "Aangifte voor de belasting"),
     text: t(
-      "Anexa se declară pe propria răspundere și se impozitează potrivit Codului fiscal. Codul o numește construcție temporară; scoaterea din evidențe se face tot prin declarație.",
+      "Anexa se declară pe propria răspundere și se impozitează potrivit Codului fiscal. Codul o numește construcție temporară; scoaterea din evidențe se face tot prin declarie.",
       "The annex is declared on your own responsibility and taxed under the Fiscal Code. The code calls it a temporary construction; it is removed from the records by the same kind of declaration.",
       "Het bijgebouw wordt op eigen verantwoordelijkheid aangegeven en belast volgens het Fiscaal Wetboek. De wet noemt het een tijdelijk bouwwerk; uitschrijving gebeurt met eenzelfde verklaring.",
     ),
@@ -92,9 +92,9 @@ export const F2_STEPS: RouteStep[] = [
   {
     id: "check",
     required: true,
-    title: t("Verificați condițiile", "Check the conditions", "Controleer de voorwaarden"),
+    title: t("Verifică condițiile", "Check the conditions", "Controleer de voorwaarden"),
     text: t(
-      "Terasă exterioară demontabilă sau pergolă, în interiorul proprietății, în afara zonelor construite protejate. Textul nu pune limită de suprafață aici. O terasă acoperită sau un foișor cu acoperiș fix poate intra în alt regim: întrebați primăria.",
+      "Terasă exterioară demontabilă sau pergolă, în interiorul proprietății, în afara zonelor construite protejate. Textul nu pune limită de suprafață aici. O terasă acoperită sau un foișor cu acoperiș fix poate intra în alt regim: întreabă primăria.",
       "A demountable outdoor terrace or a pergola, inside your property, outside protected built zones. The text sets no area limit here. A covered terrace or a gazebo with a fixed roof may fall under another route: ask the town hall.",
       "Een demontabel buitenterras of een pergola, op eigen terrein, buiten beschermde bebouwde zones. De tekst stelt hier geen oppervlaktegrens. Een overdekt terras of een paviljoen met vast dak kan onder een andere procedure vallen: vraag het aan het gemeentehuis.",
     ),
