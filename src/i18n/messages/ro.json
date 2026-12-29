@@ -2055,7 +2055,10 @@
       "title": "Ce fel de anexă vrei?",
       "subtitle": "Alege mărimea și vezi exemple. Terasa acoperită se numără ca modul. Imaginile sunt randări concept sau imagini generate cu AI, fiecare cu eticheta ei; nu avem încă proiecte construite.",
       "tab": "{count, plural, one {# modul} few {# module} other {# de module}}",
-      "examples": "{count, plural, one {# exemplu} few {# exemple} other {# de exemple}}"
+      "examples": "{count, plural, one {# exemplu} few {# exemple} other {# de exemple}}",
+      "otherTitle": "Vezi și alte mărimi",
+      "otherText": "Idei mai mici sau mai mari pentru grădina ta. Apasă pe o imagine ca să vezi grupa ei.",
+      "otherOpen": "{count, plural, one {Vezi exemplele cu # modul} few {Vezi exemplele cu # module} other {Vezi exemplele cu # de module}}"
     },
     "route": {
       "possible": {
