@@ -1,121 +1,82 @@
 ---
 id: "modulca-13-steps"
-title: "The 13 Steps — ModulCA Design Process"
+title: "The Steps of a ModulCA Design"
 category: "modulca"
-tags: ["modulca", "13-steps", "design-flow", "process", "guide"]
+tags: ["modulca", "14-steps", "design-flow", "process", "guide"]
 sources: ["ModulCA Internal Documentation"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["modulca-platform", "modulca-module-system", "design-process"]
 ---
 
-# The 13 Steps — ModulCA Design Process
+# The Steps of a ModulCA Design
 
 ## Overview
-ModulCA guides you through 13 steps to design your modular home. Each step builds on the previous one, taking you from choosing land to a complete presentation-ready project.
+ModulCA has 14 steps, from the first idea to a presentation you can show to an architect or a builder. You can go back to any step. Some functions need a free account or a paid plan.
 
-## The 13 Steps
+## The 14 Steps
 
-### Step 1: Land Selection 🗺️
-**What**: Choose or analyze your building plot
-**You do**: Enter your land location, dimensions, and shape
-**The system**: Shows the plot on a map, calculates buildable area, checks orientation
-**Key info needed**: Land dimensions, location, any restrictions from Certificat de Urbanism (CU)
+### Step 1: Choose
+Pick how you start: a ready-made annex model, your own land or a blank page.
 
-### Step 2: Starting Point 🏡
-**What**: Choose how to start: a garden annex, your own plot, or a free canvas
-**You do**: Enter your plot details, or pick a ready-made model
-**The system**: Opens the matching route. ModulCA does not list land for sale
-**Output**: Project started
+### Step 2: Land
+Draw or enter your land and place the 3 × 3 m modules on it. ModulCA does not list land for sale.
 
-### Step 3: Design (Layout) 📐
-**What**: Design your floor plan using 3×3m modules
-**You do**: Drag and drop modules onto a grid, assign room functions
-**The system**: Validates layout, calculates areas, checks minimum room sizes
-**Key decisions**: Number of modules, room layout, open-plan vs. separate rooms
-**Module types**: Living, bedroom, kitchen, bathroom, office, corridor, stairs, utility
+### Step 3: Plan
+See the floor plan, the areas, the price level and the cost estimate.
 
-### Step 4: Output (Preview) 👁️
-**What**: Review your design in 2D with dimensions and areas
-**You do**: Check room sizes, circulation, and overall layout
-**The system**: Shows floor plan with dimensions, total area, room schedule
-**Output**: Verified floor plan ready for styling
+### Step 4: Preview
+Look at the whole design before you go on.
 
-### Step 5: Style Selection 🎨
-**What**: Choose the architectural style and visual direction
-**You do**: Browse style options, select mood board elements
-**The system**: Shows style-matched material palettes and facade options
-**Styles**: Modern minimalist, Scandinavian, Mediterranean, Industrial, Traditional, Organic
+### Step 5: Style
+Choose a style direction. It sets the materials and colours for all modules.
 
-### Step 6: Configure ⚙️
-**What**: Configure detailed room specifications
-**You do**: Choose finish levels, floor materials, wall finishes per room
-**The system**: Updates cost estimates based on selections
-**Finish levels**: Basic (€800-1,200/m²), Premium (€1,200-1,800/m²)
+### Step 6: Configure
+Set the walls, doors, windows, floor and wall finishes for each module.
 
-### Step 7: Visualize 🏠
-**What**: Explore your design in interactive 3D
-**You do**: Walk through the 3D model, check spatial feel
-**The system**: Renders 3D model with furniture, materials, and lighting
-**Features**: Rotate, zoom, enter rooms, see furniture placement
+### Step 7: Visualize
+Walk around the rooms in 3D and move the furniture.
 
-### Step 8: Render 🖼️
-**What**: Generate photorealistic images of your home
-**You do**: Choose camera angles, time of day, season
-**The system**: AI generates photorealistic exterior and interior renders
-**Providers**: Multiple AI image providers with automatic fallback
-**Output**: High-quality images for visualization and presentation
+### Step 8: Render
+Make images of your design. AI images are concepts and can contain mistakes.
 
-### Step 9: Technical 📋
-**What**: Review technical specifications and construction details
-**You do**: Explore the knowledge base, check structural details
-**The system**: Shows technical drawings, construction details, regulations
-**Includes**: Floor plans, sections, elevations, wall details, MEP layouts, foundation plans
+### Step 9: Technical
+See indicative sheets: plans, a section, the main facade, a wall detail, installations and a foundation detail. They do not replace a signed project.
 
-### Step 10: Walkthrough 🚶
-**What**: Immersive walkthrough experience
-**You do**: Walk through your home in first-person view
-**The system**: 3D walkthrough with realistic proportions and materials
-**Features**: First-person camera, room-to-room navigation
+### Step 10: Walkthrough
+Walk through the building at eye level.
 
-### Step 11: Products 🛒
-**What**: Select products, fixtures, and finishes from the marketplace
-**You do**: Browse and select kitchen appliances, bathroom fixtures, flooring, etc.
-**The system**: Calculates product costs, shows installation details
-**Output**: Product specification list with costs
+### Step 11: Products
+Pick example products, with indicative prices that suppliers have not confirmed.
 
-### Step 12: Finalize ✅
-**What**: Review and confirm your complete project
-**You do**: Final review of all selections, costs, and specifications
-**The system**: Generates project summary with total cost estimate
-**Output**: Complete project specification ready for presentation
+### Step 12: Finalize
+Check the summary and the cost estimate, and save the project.
 
-### Step 13: Presentation 📑
-**What**: Generate professional PDF presentation
-**You do**: Choose presentation format and content
-**The system**: Creates PDF with floor plans, renders, specs, and costs
-**Use for**: Building permit applications, contractor quotes, bank financing, personal records
+### Step 13: Presentation
+Prepare a presentation to discuss with an architect, a builder or your family.
 
-## How the Neufert AI Helps at Each Step
+### Step 14: Architect
+A space for working with an architect on your project.
 
-| Step | How I Can Help |
-|------|---------------|
-| 1. Land | Analyze site orientation, check Romanian/Dutch regulations, advise on setbacks |
-| 2. Starting point | Compare models, explain specifications |
-| 3. Design | Recommend room sizes (Neufert standards), check minimum areas, suggest layouts |
-| 4. Output | Verify dimensions meet building code requirements |
-| 5. Style | Explain architectural styles, recommend based on your preferences |
-| 6. Configure | Advise on materials, insulation, finishes |
-| 7-8. Visualize/Render | Explain design choices, suggest improvements |
-| 9. Technical | Explain construction details, regulations, standards |
-| 10. Walkthrough | Comment on spatial qualities, ergonomics |
-| 11. Products | Recommend fixtures, explain specifications |
-| 12-13. Finalize/Present | Review completeness, suggest presentation improvements |
+## What the App's Cost Estimate Means
 
-## Tips for Best Results
-1. **Start with your needs**: How many people? How many bedrooms? Work from home?
-2. **Check your CU first**: The Certificat de Urbanism defines what you can build
-3. **Think about orientation**: South-facing living areas get the most sunlight
-4. **Don't over-build**: Modular means you can add modules later
-5. **Ask me anything**: I know Neufert standards, Romanian/Dutch regulations, and modular construction
+| Finish level | Price per 3 × 3 m module | Outside wall |
+|---|---|---|
+| Basic | €6,010 | 19.5 cm, for seasonal use |
+| Standard | €9,300 | 25 cm, all year |
+| Premium | €12,600 | 30 cm, better insulated |
+
+- The estimate covers making the modules. Doors, windows and wall changes are added or taken off, and a shared wall lowers the price by about €1,500.
+- An 8% design fee is added.
+- **Not included:** assembly, transport, work on the land, connections to the utilities, papers, furniture and VAT.
+- The figures are indicative. ModulCA has no factory and no built project yet, so a builder's written offer sets the real price.
+
+## The AI Consultant
+You can ask questions about room sizes, furniture, materials and permits. The answers are for information. An architect, an engineer and the town hall decide what applies to your project.
+
+## Tips
+1. **Start with your needs:** what will you use the building for, and how often?
+2. **Ask the town hall early:** it tells you what you may build on your land.
+3. **Think about orientation:** in Romania, windows to the south get the most sun.
+4. **Start small:** you can plan the place for a later module.
