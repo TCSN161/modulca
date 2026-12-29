@@ -5,12 +5,14 @@ category: "sustainability"
 tags: ["solar", "photovoltaic", "heat-pump", "renewable", "energy", "pv"]
 sources: ["EU EPBD Recast", "Casa Verde Program (Romania)"]
 difficulty: "intermediate"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: true
 relatedArticles: ["energy-performance", "passive-house", "solar-orientation"]
 ---
 
 # Renewable Energy for Homes
+
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
 
 ## Overview
 EU regulations (EPBD recast) increasingly require renewable energy in new buildings. Both Romania and the Netherlands have programs supporting residential renewable energy. For modular homes, the key systems are solar PV, heat pumps, and solar thermal.
@@ -25,7 +27,6 @@ EU regulations (EPBD recast) increasingly require renewable energy in new buildi
 | Annual yield (Romania) | 1,100-1,350 kWh/kWp | South-facing, 30-35° tilt |
 | Annual yield (Netherlands) | 850-1,000 kWh/kWp | South-facing, 35° tilt |
 | System cost | €1,000-1,500/kWp installed | Declining annually |
-| Payback period | 5-8 years (RO), 6-9 years (NL) | With net metering/subsidies |
 | Lifespan | 25-30 years | Performance warranty |
 
 ## Heat Pumps
@@ -59,17 +60,15 @@ EU regulations (EPBD recast) increasingly require renewable energy in new buildi
 ### Romania
 | Program | Benefit | Status |
 |---------|---------|--------|
-| Casa Verde PV | Up to 20,000 RON (~€4,000) for PV | Active |
-| Casa Verde Heat Pump | Up to 16,000 RON (~€3,200) | Active |
+| Casa Verde (AFM) | Support for solar panels and other systems | Opens in rounds: check the AFM site |
 | Net metering (prosumer) | Sell excess to grid | Active, regulated |
 | Green certificates | Additional income from production | For larger systems |
 
 ### Netherlands
 | Program | Benefit | Status |
 |---------|---------|--------|
-| Salderingsregeling | Net metering (being phased out) | Until ~2027 |
-| ISDE subsidy | €500-2,500 for heat pump | Active |
-| ISDE subsidy | €500-1,500 for solar boiler | Active |
+| Salderingsregeling | Net metering | Ends on 1 January 2027 |
+| ISDE subsidy | Support for heat pumps and solar boilers | Check RVO for the current amounts |
 | Aardgasvrij policy | No gas connections for new builds | Since 2018 |
 
 ## ModulCA Application

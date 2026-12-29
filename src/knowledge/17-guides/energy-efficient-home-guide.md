@@ -5,19 +5,21 @@ category: "guides"
 tags: ["energy", "nZEB", "passive-house", "insulation", "solar"]
 sources: ["Directiva EPBD 2024/1275", "Romanian Normativ C107/2005 (revised 2023)", "Legea 372/2005 privind performanta energetica", "Passive House Institute standards"]
 difficulty: "beginner"
-lastUpdated: "2026-04-15"
+lastUpdated: "2026-12-29"
 proOnly: false
 ---
 
 # How to Build an Energy-Efficient Home in 2026
 
-Energy efficiency is no longer optional. Since January 2021, all new buildings in the EU must meet nearly Zero-Energy Building (nZEB) standards. In Romania, this is enforced through the C107 thermal normative and the energy performance certification system. This guide explains what these requirements mean in practice and how to exceed them cost-effectively.
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
+
+Energy efficiency is no longer optional. Since January 2021, all new buildings in the EU must meet nearly Zero-Energy Building (nZEB) standards. In Romania, this is enforced through the C107 thermal normative and the energy performance certification system. This guide explains what these requirements mean in practice.
 
 ## Why Energy Efficiency Matters Now
 
 ### Financial Impact
 
-A well-insulated, energy-efficient home in Romania typically costs **200–600 EUR/year** to heat and cool, compared to **1,200–2,500 EUR/year** for a standard-built home. Over 30 years, this difference adds up to **30,000–60,000 EUR** in savings — far exceeding the upfront investment.
+A well-insulated home needs less energy every year. How much you save depends on the size, the climate, the way you live and the energy price: ask an energy auditor for a calculation.
 
 ### Regulatory Requirements
 
@@ -68,7 +70,6 @@ The upcoming EU standard (mandatory for new buildings from 2030):
 | Primary energy | max 100 kWh/sqm/yr | max 60 kWh/sqm/yr | ~0 (renewables) |
 | Air tightness | ~3–5 ACH50 | max 0.6 ACH50 | ~1.0 ACH50 |
 | Renewables | min 30% | Recommended | 100% |
-| Cost premium | Baseline | +10–20% | +15–25% |
 
 ---
 
@@ -160,15 +161,15 @@ Common thermal bridges to address:
 
 ### Heating Systems
 
-| System | Annual Cost (120 sqm) | Install Cost (EUR) | CO2 Emissions | Best For |
-|--------|----------------------|-------------------|---------------|----------|
-| Air-source heat pump | 200–400 EUR | 4,000–8,000 | Very low | Most projects |
-| Ground-source heat pump | 150–300 EUR | 8,000–15,000 | Very low | Large plots, cold zones |
-| Gas condensing boiler | 400–700 EUR | 2,000–4,000 | Moderate | Where gas is available |
-| Pellet boiler | 300–500 EUR | 3,000–6,000 | Low (biomass) | Rural areas |
-| Electric radiant panels | 500–900 EUR | 1,500–3,000 | Depends on grid | Small, well-insulated homes |
+| System | CO2 Emissions | Best For |
+|--------|---------------|----------|
+| Air-source heat pump | Very low | Most projects |
+| Ground-source heat pump | Very low | Large plots, cold zones |
+| Gas condensing boiler | Moderate | Where gas is available |
+| Pellet boiler | Low (biomass) | Rural areas |
+| Electric radiant panels | Depends on grid | Small, well-insulated homes |
 
-**2026 Recommendation:** Air-source heat pumps are now the default choice for new construction in Romania. They provide both heating and cooling, qualify for green subsidies, and with a COP (Coefficient of Performance) of 3.5–4.5, they deliver 3.5–4.5 kWh of heat for every 1 kWh of electricity consumed.
+**A common choice:** Air-source heat pumps provide both heating and cooling, and with a COP (Coefficient of Performance) of 3.5–4.5, they deliver 3.5–4.5 kWh of heat for every 1 kWh of electricity consumed.
 
 ### Heat Distribution
 
@@ -201,22 +202,16 @@ In Romania's increasingly hot summers, cooling matters:
 
 ### Solar Photovoltaic (PV) Panels
 
-Solar PV is now the most cost-effective renewable energy investment for Romanian homes.
-
-| Parameter | Typical Values (2026) |
+| Parameter | Typical Values |
 |-----------|---------------------|
 | System size for 120 sqm home | 5–8 kWp |
 | Annual production (Romania avg) | 5,500–7,500 kWh |
-| Installation cost | 4,000–7,000 EUR |
-| Annual electricity savings | 500–900 EUR |
-| Simple payback period | 5–8 years |
 | Panel lifespan | 25–30 years |
-| Net savings over lifetime | 10,000–20,000 EUR |
 
 **Key decisions:**
 - [ ] Grid-connected (prosumator) or off-grid with batteries
 - [ ] Prosumator scheme: feed excess to grid, receive credit on future bills
-- [ ] Battery storage (5–10 kWh): adds 3,000–6,000 EUR but provides energy independence
+- [ ] Battery storage (5–10 kWh): adds cost, but lets you use more of your own electricity
 - [ ] Optimal orientation: south-facing, 30–35 degree tilt for Romania
 - [ ] Avoid shading from trees, neighboring buildings, or chimneys
 
@@ -227,13 +222,11 @@ Solar PV is now the most cost-effective renewable energy investment for Romanian
 - Installation cost: 1,500–3,000 EUR
 - Can be combined with or replaced by a heat pump with a hot water tank
 
-**Note:** With heat pump prices falling, dedicated solar thermal systems are becoming less common. A heat pump with a 200–300 L hot water tank often makes more financial sense.
+**Note:** A heat pump with a hot water tank can do the same job. Compare the two offers.
 
-### Government Subsidies (Romania 2026)
+### Government Subsidies (Romania)
 
-- [ ] **Casa Verde Fotovoltaice:** Up to 20,000 RON (~4,000 EUR) for residential PV systems
-- [ ] **Casa Verde Clasic:** Subsidies for heat pumps, solar thermal, and other green systems
-- [ ] **AFM (Administratia Fondului pentru Mediu):** Various programs — check current sessions
+- [ ] Programmes and amounts change every year: check the site of **AFM** (Administratia Fondului pentru Mediu) for what is open now
 - [ ] Application windows open periodically — register early as funds are limited
 
 ---
@@ -276,24 +269,11 @@ Even if you build to current nZEB standards, consider these upgrades to avoid co
 
 ---
 
-## Cost-Benefit Summary: Is It Worth It?
+## Is It Worth It?
 
-### Extra Cost for Energy Efficiency (vs Minimum Code)
+Insulation, windows and airtightness are hard to change later, so decide on them first. Equipment, such as a heat pump or solar panels, can be added or replaced.
 
-| Upgrade | Extra Cost (120 sqm home) | Annual Savings | Payback |
-|---------|--------------------------|----------------|---------|
-| Triple glazing (vs double) | 1,500–2,500 EUR | 100–200 EUR | 10–15 years |
-| +5 cm wall insulation | 800–1,200 EUR | 80–150 EUR | 7–12 years |
-| Heat pump (vs gas boiler) | 2,000–4,000 EUR | 200–400 EUR | 6–12 years |
-| HRV ventilation | 2,000–5,000 EUR | 150–300 EUR | 10–15 years |
-| 6 kWp solar PV | 5,000–7,000 EUR | 500–900 EUR | 6–10 years |
-| **Total package** | **11,000–20,000 EUR** | **1,000–2,000 EUR/yr** | **7–12 years** |
-
-After the payback period, you save 1,000–2,000 EUR every year for the remaining life of the building (50+ years). The total lifetime benefit is **50,000–100,000 EUR** from an investment of 11,000–20,000 EUR.
-
-### Property Value Impact
-
-Energy-efficient homes command a 5–15% premium in the Romanian real estate market. An A-rated energy certificate versus a C-rated one can mean 10,000–20,000 EUR in resale value for a typical home.
+To compare, ask for two prices for each upgrade (with and without it) and ask an energy auditor how much energy it saves in your home.
 
 ---
 
@@ -329,7 +309,7 @@ Energy-efficient homes command a 5–15% premium in the Romanian real estate mar
 
 ## How ModulCA Helps with Energy Efficiency
 
-Modular homes built in factory conditions inherently achieve better air tightness and insulation consistency than site-built alternatives. ModulCA lets you choose finishes and see an indicative cost. It does not calculate energy performance: an energy auditor checks nZEB.
+ModulCA lets you choose finishes and see an indicative cost. It does not calculate energy performance: an energy auditor checks nZEB.
 
 ---
 

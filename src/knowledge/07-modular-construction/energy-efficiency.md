@@ -5,7 +5,7 @@ category: "modular-construction"
 tags: ["energy", "insulation", "nZEB", "passive-house", "U-value", "thermal", "sustainability"]
 sources: ["EPBD 2024/1275", "C107-2005", "Passive House Institute"]
 difficulty: "intermediate"
-lastUpdated: "2026-04-16"
+lastUpdated: "2026-12-29"
 proOnly: true
 relatedArticles: ["ro-thermal-c107", "wall-buildup", "sustainability"]
 ---
@@ -103,14 +103,13 @@ Interior Plasterboard (15mm)
 
 Annual heating energy for a 72m2 modular home (8 modules) in Bucharest:
 
-| Configuration | Heating Demand | Annual Cost (gas) | Annual Cost (heat pump) |
-|--------------|---------------|-------------------|----------------------|
-| Standard 25cm | 4,680 kWh | €375 | €156 |
-| Enhanced 30cm | 2,520 kWh | €202 | €84 |
-| Passive House | 1,080 kWh | €86 | €36 |
-| Romanian average traditional | 8,640 kWh | €691 | €288 |
+| Configuration | Heating Demand |
+|--------------|---------------|
+| Standard 25cm | 4,680 kWh |
+| Enhanced 30cm | 2,520 kWh |
+| Passive House | 1,080 kWh |
 
-*Based on Bucharest climate data (HDD = 2,800), gas at €0.08/kWh, heat pump COP = 3.0*
+*Rough estimate for the Bucharest climate, not a calculation for your project. An energy auditor does that.*
 
 ## Renewable Energy Integration
 
@@ -120,15 +119,13 @@ Modular roofs are ideal for solar integration:
 |----------------------|------------------|-------------------|-----------------|
 | 72 m2 | 8-10 kWp | 10,400-13,000 kWh | 70-90% |
 
-With battery storage (5-10 kWh), a modular home can achieve near-zero energy bills.
+A battery lets you use more of your own electricity.
 
 ## Energy Performance Certificate (EPC)
 
 In Romania, all new buildings require an EPC (Certificat de Performanta Energetica):
-- **Class A** (< 75 kWh/m2a): ModulCA Enhanced wall + heat pump
-- **Class B** (75-150 kWh/m2a): ModulCA Standard wall
+- **Class**: the auditor sets it for the finished building; ModulCA does not calculate it
 - **Certification**: Must be issued by authorized energy auditor
-- **Cost**: €200-500 for residential buildings
 - **Validity**: 10 years
 
 ## ModulCA Application

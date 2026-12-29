@@ -5,12 +5,14 @@ category: "interior-design"
 tags: ["interior", "materials", "finishes", "flooring", "wall", "countertop"]
 sources: ["Neufert Architects Data", "Various interior design references"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["natural-materials-biophilic", "color-theory"]
 ---
 
 # Interior Materials & Finishes
+
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
 
 ## Overview
 Material choices define how a space looks, feels, sounds, and ages. The right combination of floor, wall, and surface materials creates the character of each room. For modular homes, materials must be factory-installable, transport-resistant, and durable.

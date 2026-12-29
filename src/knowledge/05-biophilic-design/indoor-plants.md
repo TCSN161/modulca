@@ -5,12 +5,14 @@ category: "biophilic-design"
 tags: ["biophilic", "plants", "green-wall", "air-quality", "interior-landscaping"]
 sources: ["NASA Clean Air Study", "WELL Building Standard v2"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["biophilic-principles", "natural-materials-biophilic"]
 ---
 
 # Indoor Plants & Green Walls
+
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
 
 ## Overview
 Indoor plants are the most accessible biophilic design strategy. They improve air quality, reduce stress, increase productivity, and add visual complexity and life to interior spaces. From a single pot plant to full living walls, every level of greenery contributes to occupant wellbeing.

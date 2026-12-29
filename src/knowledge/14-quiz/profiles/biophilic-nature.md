@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "profile", "biophilic", "nature", "green", "sustainable"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["biophilic-principles", "renewable-energy", "nzeb-standards"]
 ---
@@ -53,4 +53,4 @@ A typical Biophilic Nature home uses **6-9 modules** (each 3x3m = 9m2):
 
 ## Budget Indicator
 
-**High range: 1800-2400 EUR/m2.** Green systems (living walls, green roof, rainwater harvesting, greenhouse) add significant cost above standard construction. However, reduced operational costs (energy, water) and increased property value provide strong long-term return. Total for a 7-module home (63m2 usable): approximately 113,000-151,000 EUR structure and finishes.
+**Budget level: high (Premium finish).** Green systems (living walls, green roof, rainwater harvesting, greenhouse) add significant cost above standard construction. However, reduced operational costs (energy, water) can offset part of it over time. The cost estimate in the app shows the price for your own design.

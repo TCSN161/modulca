@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "budget", "timeline", "constraints", "land"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["modular-principles"]
 ---
@@ -16,13 +16,13 @@ Real-world factors like budget, timeline, and site conditions shape what is achi
 
 ## Questions
 
-### Q1: What is your approximate budget per square meter of built area?
+### Q1: What finish level do you have in mind?
 - **Type:** single-choice
 - **Options:**
-  - A) 800-1200 EUR/m2 - economy range, standard finishes
-  - B) 1200-1600 EUR/m2 - mid range, good quality materials
-  - C) 1600-2000 EUR/m2 - premium range, high-end finishes
-  - D) 2000+ EUR/m2 - luxury range, bespoke materials and systems
+  - A) Economy - simple finishes, the lowest cost
+  - B) Standard - good quality materials
+  - C) Premium - high-end finishes
+  - D) Luxury - bespoke materials and systems
 - **Scoring:** budget_tier: A=economy, B=mid, C=premium, D=luxury
 - **Affects:** material grade, system complexity, finish level, profile feasibility filtering
 

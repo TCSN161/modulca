@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "profile", "traditional", "romanian", "vernacular"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["vernacular-romanian", "vernacular-romanian", "clt-timber"]
 ---
@@ -52,4 +52,4 @@ A typical Traditional Romanian home uses **5-7 modules** (each 3x3m = 9m2):
 
 ## Budget Indicator
 
-**Mid-Low range: 1000-1400 EUR/m2.** Standard timber materials and traditional forms are cost-effective. Savings from familiar construction techniques and locally available materials. Carved details and shutters add modest cost. Total for a 5-module home (45m2 usable): approximately 45,000-63,000 EUR structure and finishes.
+**Budget level: low to mid (Basic or Standard finish).** Standard timber materials and traditional forms are cost-effective. Savings from familiar construction techniques and locally available materials. Carved details and shutters add modest cost. The cost estimate in the app shows the price for your own design.

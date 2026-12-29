@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "profile", "organic", "natural", "biophilic"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["biophilic-principles", "natural-materials-biophilic", "clt-timber"]
 ---
@@ -52,4 +52,4 @@ A typical Warm Organic home uses **5-7 modules** (each 3x3m = 9m2):
 
 ## Budget Indicator
 
-**Mid-High range: 1400-1900 EUR/m2.** Natural materials like solid wood, stone, and clay plaster carry a premium over synthetic alternatives, but longevity and low maintenance offset initial costs. Total for a 5-module home (45m2 usable): approximately 63,000-85,000 EUR structure and finishes.
+**Budget level: mid to high (Standard or Premium finish).** Natural materials like solid wood, stone, and clay plaster carry a premium over synthetic alternatives, but longevity and low maintenance offset initial costs. The cost estimate in the app shows the price for your own design.
