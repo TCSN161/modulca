@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllSlugs } from "@/features/blog/articles";
+import { getAllLocalizedSlugs } from "@/features/blog/locale";
 import { ARTICLES } from "@/knowledge/_index";
 import { USE_CASES } from "@/features/showcase/uses";
 
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   /* Blog articles */
-  const blogPages: MetadataRoute.Sitemap = getAllSlugs().map((slug) => ({
+  const blogPages: MetadataRoute.Sitemap = getAllLocalizedSlugs().map((slug) => ({
     url: `${SITE_URL}/blog/${slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
