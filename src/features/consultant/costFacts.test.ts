@@ -28,3 +28,14 @@ describe("our cost texts follow the app", () => {
     expect(text).not.toMatch(/12 months/);
   });
 });
+
+describe("no building price per square metre without a source", () => {
+  const dir = path.join(process.cwd(), "src/knowledge/14-quiz");
+  const quiz = [...fs.readdirSync(`${dir}/profiles`).map((f) => `14-quiz/profiles/${f}`), ...fs.readdirSync(`${dir}/sections`).map((f) => `14-quiz/sections/${f}`)].filter((f) => f.endsWith(".md"));
+
+  it.each(quiz)("%s", (f) => expect(article(f)).not.toMatch(/EUR|€/));
+
+  it("the style quiz asks for a finish level, not for a price", () => {
+    expect(fs.readFileSync(path.join(process.cwd(), "src/features/quiz/questions.ts"), "utf8")).not.toMatch(/€/);
+  });
+});

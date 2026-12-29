@@ -5,12 +5,14 @@ category: "sustainability"
 tags: ["insulation", "thermal", "materials", "mineral-wool", "eps", "wood-fiber", "sheep-wool"]
 sources: ["Neufert Architects Data", "C107/2005"]
 difficulty: "intermediate"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["u-values", "passive-house", "wall-buildup"]
 ---
 
 # Insulation Materials Comparison
+
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
 
 ## Overview
 Choosing the right insulation material affects thermal performance, moisture behavior, fire safety, sustainability, and cost. For modular timber construction, the insulation must be compatible with wood framing and factory installation.

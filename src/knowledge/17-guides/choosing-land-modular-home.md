@@ -5,11 +5,13 @@ category: "guides"
 tags: ["land", "plot", "modular", "site-selection"]
 sources: ["Legea 169/2026 (CATUC)", "Codul Civil Roman", "Normativ NP 074 privind documentatii de urbanism"]
 difficulty: "beginner"
-lastUpdated: "2026-04-15"
+lastUpdated: "2026-12-29"
 proOnly: false
 ---
 
 # How to Choose Land for a Modular Home
+
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
 
 Choosing the right plot of land is the single most important decision in your modular home project. A bad site can add tens of thousands of euros in unexpected costs or make modular delivery impossible. This guide covers everything you need to evaluate before buying.
 
@@ -205,17 +207,9 @@ Stop and reconsider if you encounter any of these:
 
 ---
 
-## Land Price Ranges in Romania (2026 Estimates)
+## Land Prices
 
-| Location | Price per sqm (EUR) | Typical Plot Size |
-|----------|-------------------|-------------------|
-| Rural village | 5–20 | 500–2,000 sqm |
-| Periurban (near city) | 20–80 | 400–1,000 sqm |
-| Small city suburb | 30–100 | 300–800 sqm |
-| Major city suburb (Cluj, Timisoara) | 80–200 | 300–600 sqm |
-| Bucharest periurban | 50–150 | 300–600 sqm |
-
-**Budget tip:** A 500 sqm plot in a periurban area (20–40 km from a major city) typically offers the best value for modular homes: cheaper land, easier delivery access, and reasonable utility connections.
+Prices differ a lot, even between neighbouring villages. Look at current listings in the area, ask what similar plots were sold for, and add the cost of access and utilities before you compare two plots.
 
 ---
 

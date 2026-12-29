@@ -5,11 +5,13 @@ category: "guides"
 tags: ["checklist", "first-home", "planning", "budget"]
 sources: ["Romanian National Housing Agency (ANL)", "Noua Casa Program Guidelines 2025", "ANCE Romania"]
 difficulty: "beginner"
-lastUpdated: "2026-04-15"
+lastUpdated: "2026-12-29"
 proOnly: false
 ---
 
 # First-Time Home Builder Checklist: Everything You Need
+
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
 
 Building your first home is one of the biggest financial and emotional commitments you will ever make. This checklist covers every step from the first idea to moving in, with practical guidance tailored to Romania's market in 2026. Follow it in order and you will avoid the mistakes that cost first-time builders thousands of euros and months of delays.
 
@@ -42,22 +44,14 @@ This is the most critical planning step. Be honest and conservative.
 | Furniture and appliances | 5–10% | Kitchen, bathroom, living room |
 | Contingency reserve | 10–15% | Unexpected costs (always have this) |
 
-### Budget Examples for Romania 2026
-
-| Project Type | Land (periurban) | Construction | Total Budget |
-|-------------|-----------------|-------------|-------------|
-| Modest 80 sqm (P) | 15,000 EUR | 50,000 EUR | 80,000 EUR |
-| Standard 120 sqm (P+1) | 20,000 EUR | 80,000 EUR | 120,000 EUR |
-| Comfortable 160 sqm (P+1) | 25,000 EUR | 110,000 EUR | 170,000 EUR |
-
 **Golden rule:** Your contingency reserve (10–15% of total budget) is not optional. Every build encounters unexpected costs. If you cannot afford the contingency, reduce your scope until you can.
 
 ### Explore Financing
 
-- [ ] Calculate how much you can borrow: banks typically lend up to 75–80% of property value
-- [ ] Check your eligibility for **Noua Casa** (government-backed mortgage): up to 70,000 EUR for new construction, 5% down payment
-- [ ] Compare bank offers: BRD, BCR, Banca Transilvania, ING, Raiffeisen are the main players
-- [ ] Factor in interest rates: fixed-rate for first 5 years is recommended (IRCC-linked loans are risky)
+- [ ] Calculate how much you can borrow: ask the bank how much of the value it covers
+- [ ] Check your eligibility for **Noua Casa** (government-backed mortgage): the conditions change from year to year
+- [ ] Compare offers from several banks: interest, fees and total cost
+- [ ] Ask what happens to your payment if the interest changes
 - [ ] Calculate your monthly payment comfort: do not exceed 35% of net household income
 - [ ] Consider a **credit pentru constructie** (construction loan) that converts to mortgage upon completion
 - [ ] Get a pre-approval from your bank before buying land
@@ -85,7 +79,7 @@ This is the most critical planning step. Be honest and conservative.
   - [ ] Request a Certificat de Urbanism (CU) to check buildability
 - [ ] Commission an **extras de Carte Funciara** for your preferred plot
 - [ ] Have a lawyer review the ownership documents
-- [ ] Negotiate the price (periurban land is negotiable; 10–20% below asking is common)
+- [ ] Negotiate the price
 - [ ] Sign the **antecontract** (preliminary contract) with a deposit (typically 10%)
 - [ ] Complete the purchase at the notar (notary) and register in Cartea Funciara
 
@@ -305,7 +299,7 @@ Update this weekly. If any category exceeds budget, reduce another category or u
 
 1. **No contingency budget.** Every project has surprises. Budget 10–15% extra.
 2. **Paying too much upfront.** Never pay more than 30% before seeing progress. Tie payments to milestones.
-3. **Skipping the geotechnical study.** A 500 EUR study can prevent a 15,000 EUR foundation problem.
+3. **Skipping the geotechnical study.** A study costs far less than repairing a foundation.
 4. **Not hiring an independent diriginte.** The builder's recommended diriginte may not protect your interests.
 5. **Choosing the cheapest quote.** The cheapest builder often becomes the most expensive through delays, rework, and hidden extras.
 6. **No written contract.** Everything must be in writing: scope, price, timeline, penalties, warranty.

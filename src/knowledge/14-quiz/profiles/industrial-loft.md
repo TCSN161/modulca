@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "profile", "industrial", "loft", "urban"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["industrial-style", "space-planning", "circular-economy"]
 ---
@@ -52,4 +52,4 @@ A typical Industrial Loft home uses **5-8 modules** (each 3x3m = 9m2):
 
 ## Budget Indicator
 
-**Mid range: 1300-1700 EUR/m2.** Steel framing and industrial glazing can match or slightly exceed timber costs, but minimal interior finishing (exposed surfaces) provides savings. Corten and raw concrete age well with zero maintenance. Total for a 6-module home (54m2 usable): approximately 70,000-92,000 EUR structure and finishes.
+**Budget level: mid (Standard finish).** Steel framing and industrial glazing can match or slightly exceed timber costs, but minimal interior finishing (exposed surfaces) provides savings. Corten and raw concrete age well with zero maintenance. The cost estimate in the app shows the price for your own design.

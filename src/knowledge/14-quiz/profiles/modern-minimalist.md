@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "profile", "modern", "minimalist"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["minimalism", "space-planning", "doors-windows"]
 ---
@@ -51,4 +51,4 @@ A typical Modern Minimalist home uses **4-6 modules** (each 3x3m = 9m2):
 
 ## Budget Indicator
 
-**Mid-High range: 1400-1800 EUR/m2.** Premium glazing and concealed storage systems increase cost above standard mid-range. Savings come from restrained material palette and efficient module count. Total for a 4-module home (36m2 usable): approximately 50,000-65,000 EUR structure and finishes.
+**Budget level: mid to high (Standard or Premium finish).** Premium glazing and concealed storage systems increase cost above standard mid-range. Savings come from restrained material palette and efficient module count. The cost estimate in the app shows the price for your own design.
