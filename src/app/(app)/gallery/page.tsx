@@ -17,23 +17,9 @@ import GalleryCard from "@/features/gallery/components/GalleryCard";
 
 export const revalidate = 300;
 
-const metadata: Metadata = {
-  openGraph: {
-    title: "ModulCA Gallery — Latest Modular Home Renders",
-    description: "Fresh AI-powered modular home designs from our community.",
-    images: [
-      {
-        url: "/og?title=ModulCA+Gallery&subtitle=Latest+AI-powered+modular+home+renders",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-};
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("galleryPage");
-  return { ...metadata, title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription") };
 }
 
 export default async function GalleryPage() {

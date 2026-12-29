@@ -8,6 +8,7 @@ import {
   breadcrumbListSchema,
   jsonLdScript,
   SITE_URL,
+  SHARE_IMAGE,
 } from "@/shared/lib/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,13 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t("ogTitle"),
       description: t("ogDescription"),
       url: `${SITE_URL}/press`,
-      images: [
-        {
-          url: "/og?title=Press+%26+Investors&subtitle=Modular+Construction+Platform",
-          width: 1200,
-          height: 630,
-        },
-      ],
+      images: [SHARE_IMAGE],
     },
   };
 }

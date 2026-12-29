@@ -5,6 +5,9 @@
  */
 
 export const SITE_URL = "https://www.modulca.eu";
+
+/** Picture shown when a page is shared (Facebook, LinkedIn, WhatsApp). No text on it, so it fits every language. */
+export const SHARE_IMAGE = { url: "/images/share.jpg", width: 1200, height: 630, alt: "ModulCA" };
 export const ORG_NAME = "ModulCA";
 export const ORG_LEGAL = "ModulCA";
 export const ORG_DESC =

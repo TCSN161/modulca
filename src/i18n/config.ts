@@ -18,6 +18,13 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
+/**
+ * For requests that name no language: search engines and link previews usually
+ * read pages this way. The site is for Romania first, so search results and
+ * shared links are in Romanian. A browser always names its languages.
+ */
+export const UNSTATED_LOCALE: Locale = "ro";
+
 /** Display labels per locale (for switcher UI) */
 export const LOCALE_LABELS: Record<Locale, { native: string; english: string; flag: string }> = {
   en: { native: "English", english: "English", flag: "🇬🇧" },
@@ -34,7 +41,7 @@ export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 /**
  * Domain-based locale mapping.
  * When a request arrives on modulca.ro, default to "ro" unless cookie overrides.
- * When on modulca.nl, default to "nl". Otherwise default to "en".
+ * When on modulca.nl, default to "nl". Otherwise see detectLocale().
  */
 export const DOMAIN_LOCALE_MAP: Record<string, Locale> = {
   "modulca.ro": "ro",
@@ -45,7 +52,8 @@ export const DOMAIN_LOCALE_MAP: Record<string, Locale> = {
 };
 
 /**
- * Detect locale from cookie → Accept-Language header → domain → default.
+ * Detect locale from cookie → domain → Accept-Language header → default
+ * (Romanian when the request names no language at all).
  * Used in middleware and server components.
  */
 export function detectLocale(input: {
@@ -64,14 +72,16 @@ export function detectLocale(input: {
     if (DOMAIN_LOCALE_MAP[domain]) return DOMAIN_LOCALE_MAP[domain];
   }
 
-  // 3. Accept-Language header (first preferred match)
-  if (input.acceptLanguage) {
-    const prefs = input.acceptLanguage
-      .split(",")
-      .map((s) => s.split(";")[0].trim().toLowerCase().split("-")[0]);
-    for (const p of prefs) {
-      if ((LOCALES as readonly string[]).includes(p)) return p as Locale;
-    }
+  // 3. No language named (search engines, link previews)
+  const accepted = input.acceptLanguage?.trim();
+  if (!accepted || accepted === "*") return UNSTATED_LOCALE;
+
+  // 4. Accept-Language header (first preferred match)
+  const prefs = accepted
+    .split(",")
+    .map((s) => s.split(";")[0].trim().toLowerCase().split("-")[0]);
+  for (const p of prefs) {
+    if ((LOCALES as readonly string[]).includes(p)) return p as Locale;
   }
 
   return DEFAULT_LOCALE;
