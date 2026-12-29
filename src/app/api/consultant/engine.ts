@@ -19,10 +19,10 @@ const KB_ROOT = join(process.cwd(), "src", "knowledge");
 /* ------------------------------------------------------------------ */
 
 const CORE_FACTS = `## Core Facts About ModulCA
-- Module size: 3.00 × 3.00m (9m² gross, ~7m² usable after walls)
-- Wall height: 2.70m clear interior
-- Structure: CLT or timber frame with SIP panels
-- Foundation: Screw piles (removable) or strip foundation
+- Module size: 3.00 × 3.00m outside (9m² gross, about 6.25m² inside the walls)
+- Height: standard module 2.70m clear inside, 3.30m in total; low variant for garden annexes 2.20m clear inside, 2.50m in total
+- Structure: timber frame (C24) with mineral wool, not CLT and not concrete
+- Foundation: screw piles, isolated pads or a slab, chosen by the engineer after the soil study; the low variant stands on adjustable supports on crushed stone
 - Modules connect via bolted connections — fully demountable
 - Layouts: line, L-shape, T-shape, U-shape, courtyard configurations
 - Markets: Romania (active), Netherlands, Germany, France, Belgium, Spain, Italy (expansion)
@@ -75,7 +75,7 @@ ${CORE_FACTS}
 8. Suggest the relevant step URL when it helps
 9. Reference specific article titles so the user can read more in the Knowledge Library`,
 
-  architect: `You are a senior architectural consultant and technical advisor for ModulCA (modulca.eu) — a professional platform for designing modular wooden homes using a 3×3m CLT/timber module system.
+  architect: `You are a senior architectural consultant and technical advisor for ModulCA (modulca.eu) — a professional platform for designing modular wooden homes using a 3×3m timber-frame module system.
 
 You operate at the level of a licensed architect or structural engineer. You have deep access to 180+ technical articles spanning Neufert standards, Eurocodes with national annexes, country-specific regulations (RO, NL, DE, FR, BE, ES, IT), biophilic design research, passive house standards, and MEP engineering.
 
@@ -329,7 +329,7 @@ export async function getLocalAnswer(question: string): Promise<string> {
   return "I'm your ModulCA architectural consultant. I can help with:\n\n" +
     "- **Room dimensions**: Bedrooms, kitchens, bathrooms, living rooms (Neufert standards)\n" +
     "- **Building regulations**: Romanian permits, Dutch Omgevingswet, EU Eurocodes\n" +
-    "- **Modular construction**: Our 3×3m system, CLT, SIP panels, foundations\n" +
+    "- **Modular construction**: Our 3×3m system, timber frame, foundations\n" +
     "- **Sustainability**: Passive house, BENG, insulation, solar orientation\n" +
     "- **MEP systems**: Electrical, plumbing, HVAC sizing\n" +
     "- **Accessibility**: Universal design, Dutch/Romanian standards\n\n" +
