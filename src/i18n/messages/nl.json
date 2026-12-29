@@ -576,11 +576,11 @@
         "title": "Het 3×3m modulaire systeem",
         "q1": {
           "question": "Waarom 3×3m modules?",
-          "answer": "3×3m is het optimale punt voor prefabricage: past op standaardvrachtwagens zonder vergunningen voor breed transport, produceert 9m² bruto / ~7m² bruikbare vloeroppervlakte (een typische footprint voor één kamer) en laat zich elegant plannen tot woningen van 2–12 modules. Wanddikte is 15cm (interieur) tot 30cm (geïsoleerd exterieur)."
+          "answer": "Een module van 3 × 3 m is aan de buitenkant 9 m², ongeveer een kleine kamer. Je begrijpt en combineert hem makkelijk, van een klein bijgebouw tot een klein huis. Met 3 m breedte is een kant-en-klare module meestal breder dan een gewone vrachtwagen (2,55 m), dus voor het vervoer kan een speciale vergunning nodig zijn. De producent regelt dit."
         },
         "q2": {
           "question": "Kan ik modules combineren tot open ruimtes?",
-          "answer": "Ja. Binnenwanden tussen modules zijn optioneel en dragende kolommen staan in de hoeken, dus twee aangrenzende modules geven 6×3m open ruimte, drie geven 9×3m, enzovoort. De configurator regelt dit automatisch."
+          "answer": "Ja. De wand tussen twee modules kan weg. Twee modules zijn aan de buitenkant 5,75 × 3 m en drie zijn 8,5 × 3 m, omdat modules naast elkaar een wand delen. De producent en een ingenieur bevestigen de constructie."
         },
         "q3": {
           "question": "Wat is het constructieve systeem?",
@@ -648,11 +648,11 @@
         "title": "AI en technologie",
         "q1": {
           "question": "Welke AI gebruikt ModulCA?",
-          "answer": "Meerdere engines. Voor renders: FLUX, Stable Diffusion, DALL-E 3, Leonardo, Imagen 3, Runway — automatisch geselecteerd per abonnement en onderwerp. Voor de architectuurconsultant: Groq Llama 3.3 (gratis), OpenAI GPT-4o-mini (Premium), Anthropic Claude (Architect). Alle tekstgeneratie is gegrond in onze kennisbank met 212 artikelen."
+          "answer": "Meerdere engines, van verschillende aanbieders. Voor beelden wordt de engine automatisch gekozen, op basis van je abonnement, het soort beeld en wat beschikbaar is. De AI-adviseur gebruikt onze bibliotheek met artikelen. AI kan fouten maken: controleer belangrijke dingen bij een specialist."
         },
         "q2": {
           "question": "Zijn mijn ontwerpgegevens privé?",
-          "answer": "Ja. Projecten worden opgeslagen in je account (Supabase EU-regio) en worden nooit gedeeld met derden of gebruikt om AI-modellen te trainen. Je kunt je gegevens op elk moment exporteren of verwijderen."
+          "answer": "Opgeslagen projecten staan in je account, in een database in de Europese Unie. Als je de AI om een beeld of antwoord vraagt, gaan de tekst en beelden die je stuurt naar de aanbieder die ze verwerkt. Schrijf daar dus geen persoonsgegevens. Beelden die je zelf in de galerij publiceert, kan iedereen zien. Je kunt je gegevens in je account downloaden en vragen om je account te verwijderen."
         },
         "q3": {
           "question": "Kan ik exporteren naar CAD?",
@@ -1267,7 +1267,9 @@
     "rotation": "Rasterrotatie",
     "resetZero": "Terug naar 0°",
     "placeModules": "Modules plaatsen",
-    "redraw": "Vlak opnieuw tekenen"
+    "redraw": "Vlak opnieuw tekenen",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen"
   },
   "design": {
     "backToLand": "← Terug naar grond",
@@ -1458,7 +1460,7 @@
     "urban-workspace": "Stedelijke werkplek",
     "warm-contemporary-living": "Warme eigentijdse woonkamer",
     "textured-bedroom": "Slaapkamer met texturen",
-    "sage-walnut-bathroom": "Badkamer in salie en noten",
+    "bathroom": "Badkamer",
     "mediterranean-villa": "Mediterrane villa",
     "sun-drenched-interior": "Zonovergoten interieur",
     "terracotta-kitchen": "Terracottakeuken",
@@ -1467,7 +1469,7 @@
     "japanese-garden-room": "Japanse tuinkamer",
     "romanian-heritage": "Roemeens erfgoed",
     "warm-timber-interior": "Warm houten interieur",
-    "prispa-living": "Wonen op de prispa",
+    "simple-living-room": "Eenvoudige woonkamer",
     "biophilic-living-room": "Biofiele woonkamer",
     "organic-bedroom": "Organische slaapkamer",
     "nature-kitchen": "Natuurkeuken",
@@ -2051,9 +2053,12 @@
     },
     "usesSection": {
       "title": "Wat voor bijgebouw wil je?",
-      "subtitle": "Kies een maat en bekijk voorbeelden. De beelden zijn conceptrenders of AI-beelden, elk met een eigen label; we hebben nog geen gebouwde projecten.",
+      "subtitle": "Kies een maat en bekijk voorbeelden. Een overdekt terras telt als module. De beelden zijn conceptrenders of AI-beelden, elk met een eigen label; we hebben nog geen gebouwde projecten.",
       "tab": "{count, plural, one {# module} other {# modules}}",
-      "examples": "{count, plural, one {# voorbeeld} other {# voorbeelden}}"
+      "examples": "{count, plural, one {# voorbeeld} other {# voorbeelden}}",
+      "otherTitle": "Bekijk ook andere maten",
+      "otherText": "Kleinere of grotere ideeën voor je tuin. Kies een beeld om die groep te zien.",
+      "otherOpen": "{count, plural, one {Bekijk de voorbeelden met # module} other {Bekijk de voorbeelden met # modules}}"
     },
     "route": {
       "possible": {
@@ -2085,8 +2090,73 @@
       "subtitle": "Begin met één module en combineer. Maten zijn buitenmaten; binnen blijft per module circa 2,5 × 2,5 m over.",
       "m1": "Prieel, schuur of zomerkeuken.",
       "m2": "Een bijgebouw met terras of badkamer. Blijft onder 20 m².",
+      "m3": "Meerdere functies op een rij, met een terras ertussen of aan het eind. Meer dan 20 m².",
       "m4": "Meerdere functies onder één dak. Boven 20 m², dus een andere vergunningsroute.",
+      "m5": "Een klein huis, met het terras beschut in de hoek.",
       "note": "De hoge module is 3,30 m totaal, de middelhoge 3,00 m; de lage en de lage verzonken variant zijn hoogstens 2,50 m boven het maaiveld. Dit zijn ontwerpmaten, nog niet door een constructeur gecontroleerd."
+    },
+    "why": {
+      "title": "Waarom houten modules",
+      "subtitle": "Een module is een onderdeel van een systeem. Je combineert hem naar je behoefte, in plaats van je behoefte in een kant-en-klare doos te passen.",
+      "points": {
+        "combine": {
+          "title": "Te combineren zoals je wilt",
+          "text": "Op een rij, in een L of in een vierkant. Dezelfde module kan een kantoor, werkplaats, buitenkeuken, logeerkamer of overdekt terras zijn."
+        },
+        "grow": {
+          "title": "Je kunt de volgende stap plannen",
+          "text": "Begin met één module en teken meteen de plek voor de tweede. Hoe ze aansluiten, bepaal je met de producent."
+        },
+        "system": {
+          "title": "Een systeem, geen eenmalig ontwerp",
+          "text": "Dezelfde maten en regels voor plannen, kosten en papieren. Verander iets in 3D en zie meteen wat er wijzigt."
+        },
+        "timber": {
+          "title": "Hout, geschikt om in te verblijven",
+          "text": "Hout laat veel minder warmte door dan staal, en de isolatie zit in de wand."
+        }
+      },
+      "compare": {
+        "title": "Vergeleken met een omgebouwde container",
+        "text": "Een zeecontainer is gemaakt voor vracht. Je kunt er een verblijfsruimte van maken, maar met extra werk. Dit zijn de verschillen, goed en slecht.",
+        "container": "Container",
+        "module": "Houten module",
+        "better": "hier geschikter",
+        "when": "Wanneer een container beter is: voor opslag, een bouwplaats of iets wat je vaak verplaatst. Voor een plek om te wonen, te werken of gasten te ontvangen vinden wij een houten module geschikter.",
+        "note": "Container: maten volgens de norm ISO 668. Module: ontwerpmaten. We hebben nog geen gebouwde module, en de constructie en isolatie zijn nog niet door een ingenieur gecontroleerd."
+      },
+      "rows": {
+        "inside": {
+          "title": "Breedte binnen",
+          "container": "Ongeveer 2,33 m, zonder isolatie. Isolatie aan de binnenkant maakt dat kleiner.",
+          "module": "Ongeveer 2,5 m, met de isolatie in de wand meegerekend."
+        },
+        "walls": {
+          "title": "Wanden",
+          "container": "Staal, dat warmte makkelijk geleidt. Zonder goede isolatie kan condens ontstaan.",
+          "module": "Houten frame, met ruimte voor isolatie tussen de stijlen."
+        },
+        "openings": {
+          "title": "Ramen en deuren",
+          "container": "Worden in het staal gesneden. De wanden dragen mee, dus grote openingen vragen versterking.",
+          "module": "Zitten in het ontwerp, waar je ze nodig hebt."
+        },
+        "join": {
+          "title": "Grotere ruimtes",
+          "container": "De wanden tussen twee containers worden weggesneden en de constructie wordt versterkt.",
+          "module": "De wand tussen modules kan in het ontwerp vervallen."
+        },
+        "transport": {
+          "title": "Vervoer",
+          "container": "Standaardbreedte, makkelijk te verplaatsen met een gewone vrachtwagen.",
+          "module": "Met 3 m breedte kan voor het vervoer een speciale vergunning nodig zijn."
+        },
+        "ready": {
+          "title": "Hoe snel je hem hebt",
+          "container": "Hij bestaat al; de verbouwing kost eigen tijd.",
+          "module": "Op bestelling gemaakt. De producent geeft de levertijd."
+        }
+      }
     },
     "process": {
       "title": "Zo werkt het, in 4 stappen",
@@ -2609,16 +2679,16 @@
           "text": "Eén gesloten module, in elk seizoen. De pergola in de tuin is niet inbegrepen."
         },
         "two-terrace": {
-          "name": "Tuinstudio: 2 modules + overdekt terras",
-          "text": "Het overdekte terras is ook een module en telt dus mee: 3 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+          "name": "Tuinstudio: 3 modules, met overdekt terras",
+          "text": "Twee gesloten modules en een overdekt terras, dat ook een module is. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
         },
         "three-terrace": {
-          "name": "Grote studio: 3 modules + overdekt terras",
-          "text": "Het overdekte terras is ook een module en telt dus mee: 4 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+          "name": "Grote studio: 4 modules, met overdekt terras",
+          "text": "Drie gesloten modules en een overdekt terras, dat ook een module is. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
         },
         "l-house": {
-          "name": "L-vormig huis: 4 modules + overdekt terras",
-          "text": "Het overdekte terras is ook een module en telt dus mee: 5 modules in totaal. Dit is een klein huis, geen bijgebouw. Bekijk het vanuit twee hoeken."
+          "name": "L-vormig huis: 5 modules, met overdekt terras",
+          "text": "Vier gesloten modules en een overdekt terras, dat ook een module is. Dit is een klein huis, geen bijgebouw. Bekijk het vanuit twee hoeken."
         },
         "garden-storage": {
           "name": "Tuinberging: 1 module",
@@ -2635,6 +2705,42 @@
         "guest-room": {
           "name": "Gastenverblijf: 2 modules",
           "text": "Een slaapkamer met een glazen voorkant en een badkamer. Er wordt geslapen, dus meestal is een bouwvergunning nodig."
+        },
+        "music-room": {
+          "name": "Muziekkamer: 1 module",
+          "text": "Eén gesloten module, met ruimte voor instrumenten en een zithoek. Geluidsisolatie spreek je af met de producent."
+        },
+        "library": {
+          "name": "Bibliotheek: 1 module",
+          "text": "Een volle boekenkast, een fauteuil en een vensterbank, in één gesloten module met een glazen voorkant."
+        },
+        "playroom": {
+          "name": "Speelkamer: 1 module",
+          "text": "Een tafel, een bank en stoelen voor spelletjes en huiswerk, in één gesloten module."
+        },
+        "office-terrace": {
+          "name": "Kantoor met terras: 2 modules",
+          "text": "Een gesloten kantoor en een overdekt terras, dat ook een module is."
+        },
+        "lounge": {
+          "name": "Lounge en poolhouse: 2 modules",
+          "text": "De zomerkeuken en de zithoek zijn twee open modules onder één dak. Het zwembad is niet inbegrepen."
+        },
+        "art-studio": {
+          "name": "Kunstatelier: 2 modules",
+          "text": "Eén module om te werken, met een ezel en planken, en één met een bureau en een rustplek."
+        },
+        "home-gym": {
+          "name": "Thuisgym: 2 modules",
+          "text": "Eén module voor toestellen en één vrij voor oefeningen op de grond. De toestellen zijn niet inbegrepen."
+        },
+        "kitchen-dining-storage": {
+          "name": "Zomerkeuken, eethoek en berging: 3 modules",
+          "text": "Twee open modules, om te koken en te eten, en een gesloten berging aan het eind."
+        },
+        "lounge-kitchen-terrace": {
+          "name": "Lounge, keuken, terras en berging: 4 modules",
+          "text": "Vier modules in een vierkant: zithoek en terras vooraan, keuken en berging erachter."
         }
       }
     }
@@ -2749,7 +2855,6 @@
     "save": "Opslaan",
     "saved": "Opgeslagen!",
     "saving": "Opslaan...",
-    "go-to-step-1": "Ga naar stap 1",
     "no-modules-configured-yet": "Nog geen modules ingesteld.",
     "loading-3d-scene": "3D-beeld laden...",
     "choose-style": "Kies stijl",
@@ -3464,6 +3569,57 @@
     "design-your-first-modular-home-for-free-upgrade-anytime": "Gratis ontwerpen. Upgraden kan altijd.",
     "full-design-experience-everything-to-plan-your-modular-home": "Alle ontwerptools, voor je bijgebouw of huis.",
     "professional-toolkit-manage-clients-projects-and-collaborate": "Tools voor professionals: klanten, projecten, samenwerking.",
-    "enterprise-solution-unlimited-projects-white-label-dedicated-support": "Voor bedrijven: onbeperkt projecten, eigen merk, vaste ondersteuning."
+    "enterprise-solution-unlimited-projects-white-label-dedicated-support": "Voor bedrijven: onbeperkt projecten, eigen merk, vaste ondersteuning.",
+    "place-modules": "Modules plaatsen",
+    "your-project-has-no-modules-yet": "Je project heeft nog geen modules",
+    "place-at-least-one-module-in-the-land-step-the-summary-and-the-estimated-price-will-then-appear-here": "Plaats minstens één module in de stap Grond. Daarna verschijnen hier het overzicht en de geschatte prijs.",
+    "black-steel": "Zwart staal",
+    "dark-fir": "Donker sparrenhout",
+    "deep-green": "Diepgroen",
+    "forest-green": "Bosgroen",
+    "gunmetal": "Donker metaalgrijs",
+    "iron": "IJzer",
+    "light-grey": "Lichtgrijs",
+    "explorer-free": "Explorer (gratis)",
+    "1-saved-project": "1 opgeslagen project",
+    "basic-ai-renders": "Eenvoudige AI-renders",
+    "pdf-exports": "PDF-export",
+    "premium-19-99-mo": "Premium: € 19,99/maand",
+    "10-projects": "10 projecten",
+    "hd-ai-renders": "AI-renders in HD",
+    "priority-support": "Voorrang bij hulp",
+    "ai-consultant": "AI-adviseur",
+    "covered-terrace": "Overdekt terras",
+    "chief-architect": "Stadsarchitect",
+    "phone": "Telefoon",
+    "address": "Adres",
+    "email": "E-mail",
+    "1-sink": "1 (spoelbak)",
+    "3-shower-vanity-toilet": "3 (douche, wastafel, toilet)",
+    "3d-view-failed-to-load": "De 3D-weergave is niet geladen",
+    "try-switching-modules-or-refreshing-the-page": "Kies een andere module of vernieuw de pagina.",
+    "pdf-or-slide-generation-may-have-encountered-an-issue": "Mogelijk ging er iets mis bij het maken van de PDF of de slides.",
+    "the-render-engine-may-have-timed-out-try-again-or-reduce-image-quality": "Mogelijk duurde het renderen te lang. Probeer het opnieuw of kies een lagere kwaliteit.",
+    "technical-drawing-generation-may-have-failed-try-again": "Mogelijk zijn de technische tekeningen niet gemaakt. Probeer het opnieuw.",
+    "the-3d-viewer-may-have-encountered-a-webgl-issue-try-reloading": "Mogelijk had de 3D-weergave een WebGL-probleem. Laad de pagina opnieuw.",
+    "the-3d-walkthrough-may-have-run-into-a-canvas-or-memory-issue": "Mogelijk had de 3D-rondgang te weinig geheugen.",
+    "the-3d-view-is-not-available-yet-wait-for-the-scene-to-load": "De 3D-weergave is nog niet klaar. Wacht tot de scène is geladen.",
+    "choose-an-image-first": "Kies eerst een afbeelding.",
+    "unexpected-response-from-ai-try-again": "Onverwacht antwoord van de AI. Probeer het opnieuw.",
+    "network-error-please-try-again": "Netwerkfout. Probeer het opnieuw.",
+    "fast": "snel",
+    "medium": "gemiddeld",
+    "slow": "langzaam",
+    "can-start-from-your-3d-view-or-your-photo": "Kan beginnen met je 3D-weergave of je foto.",
+    "makes-the-image-from-your-description-only": "Maakt het beeld alleen uit je beschrijving.",
+    "if-it-is-not-available-we-use-another-one-automatically": "Is deze niet beschikbaar, dan gebruiken we automatisch een andere.",
+    "ai-returned-an-empty-image-try-a-shorter-prompt": "De AI stuurde geen afbeelding terug. Probeer een kortere tekst.",
+    "ai-generation-timed-out-after-90-seconds-the-engine-may-be-overloaded-please-try-again-or-use-a-simpler-prompt": "Het renderen duurde langer dan 90 seconden. Probeer het opnieuw of gebruik een eenvoudigere tekst.",
+    "interior-15cm": "Binnenwand (15 cm)",
+    "standard-exterior-25cm": "Buitenwand standaard (25 cm)",
+    "enhanced-insulation-30cm": "Betere isolatie (30 cm)",
+    "modulca-project": "ModulCA-project",
+    "m2-net": "m² netto",
+    "m2-total": "m² totaal"
   }
 }

@@ -26,7 +26,7 @@ describe("home page entries", () => {
   });
 
   it("shows every example once, by number of modules, gazebo, shed and summer kitchen first", () => {
-    expect(USE_GROUPS.map((g) => [g.modules, g.uses.length])).toEqual([[1, 7], [2, 6], [3, 2], [4, 2]]);
+    expect(USE_GROUPS.map((g) => [g.modules, g.uses.length])).toEqual([[1, 7], [2, 6], [3, 2], [4, 2], [5, 0]]);
     expect(USE_GROUPS.flatMap((g) => g.uses)).toHaveLength(USE_CASES.length);
     expect(USE_GROUPS[0].uses.slice(0, 3).map((u) => u.slug)).toEqual(["gazebo", "garden-storage", "summer-kitchen"]);
     expect(USE_CASES.every((u) => u.render && existsSync(`public${imagePath(u.slug)}`))).toBe(true);
@@ -76,20 +76,20 @@ describe("examples section", () => {
         <UseGroups />
       </NextIntlClientProvider>,
     );
-    // every example (its title and its picture), plus the nine galleries that lead to a use page
+    // every example (its title and its picture), plus the closed office gallery
     expect(new Set([...container.querySelectorAll("a[href^='/uses/']")].map((a) => a.getAttribute("href")))).toEqual(new Set(USE_CASES.map((u) => `/uses/${u.slug}`)));
-    expect(container.querySelectorAll("a[href^='/uses/']")).toHaveLength(USE_CASES.length * 2 + 9);
+    expect(container.querySelectorAll("a[href^='/uses/']")).toHaveLength(USE_CASES.length * 2 + 1);
     expect(container.textContent).not.toMatch(/showcase\.|pricing\./);
     const tabs = screen.getAllByRole("tab");
     const shown = () => [...container.querySelectorAll("[role=tabpanel]")].map((p) => !p.hasAttribute("hidden"));
-    expect(shown()).toEqual([true, false, false, false]);
+    expect(shown()).toEqual([true, false, false, false, false]);
     fireEvent.keyDown(tabs[0], { key: "ArrowRight" });
-    expect(shown()).toEqual([false, true, false, false]);
+    expect(shown()).toEqual([false, true, false, false, false]);
     expect(document.activeElement).toBe(tabs[1]);
     fireEvent.keyDown(tabs[1], { key: "End" });
-    expect(shown()).toEqual([false, false, false, true]);
-    fireEvent.keyDown(tabs[3], { key: "ArrowRight" });
-    expect(shown()).toEqual([true, false, false, false]);
+    expect(shown()).toEqual([false, false, false, false, true]);
+    fireEvent.keyDown(tabs[4], { key: "ArrowRight" });
+    expect(shown()).toEqual([true, false, false, false, false]);
     fireEvent.click(tabs[2]);
     expect(tabs[2].getAttribute("aria-selected")).toBe("true");
     cleanup();

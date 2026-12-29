@@ -576,11 +576,11 @@
         "title": "The 3×3m module system",
         "q1": {
           "question": "Why 3×3m modules?",
-          "answer": "3×3m is the sweet spot for prefabrication: fits on standard trucks without wide-load permits, produces 9m² gross / ~7m² usable floor area (a typical single-room footprint), and plans cleanly into houses of 2–12 modules. Wall thickness is 15cm (interior) to 30cm (exterior insulated)."
+          "answer": "A 3 × 3 m module has 9 m² outside, about the size of a small room. It is easy to understand and to combine, from a small annex to a small house. At 3 m wide, a finished module is usually wider than a standard truck (2.55 m), so transport may need a special permit. The manufacturer settles this."
         },
         "q2": {
           "question": "Can I combine modules into open-plan spaces?",
-          "answer": "Yes. Interior walls between modules are optional and load-bearing columns are in the corners, so two adjacent modules give you 6×3m open space, three give you 9×3m, and so on. The configurator handles this automatically."
+          "answer": "Yes. The wall between two modules can be left out. Two modules measure 5.75 × 3 m outside and three measure 8.5 × 3 m, because neighbouring modules share a wall. The manufacturer and an engineer confirm the structure."
         },
         "q3": {
           "question": "What's the structural system?",
@@ -648,11 +648,11 @@
         "title": "AI & technology",
         "q1": {
           "question": "What AI does ModulCA use?",
-          "answer": "Multiple engines. For renders: FLUX, Stable Diffusion, DALL-E 3, Leonardo, Imagen 3, Runway — auto-selected by tier and subject. For the architectural consultant: Groq Llama 3.3 (free tier), OpenAI GPT-4o-mini (Premium), Anthropic Claude (Architect). All text generation is grounded in our 212-article knowledge base."
+          "answer": "Several engines, from different providers. For images, the engine is chosen automatically, by plan, type of image and what is available. The AI consultant uses our library of articles. AI can be wrong: check important things with a specialist."
         },
         "q2": {
           "question": "Is my design data private?",
-          "answer": "Yes. Projects are stored in your account (Supabase EU region) and are never shared with third parties or used to train AI models. You can export or delete your data at any time."
+          "answer": "Saved projects are kept in your account, in a database in the European Union. When you ask the AI for an image or an answer, the text and images you send go to the provider that processes them, so do not write personal data there. Images you choose to publish in the gallery can be seen by anyone. You can download your data from your account and ask for the account to be deleted."
         },
         "q3": {
           "question": "Can I export to CAD?",
@@ -1267,14 +1267,16 @@
     "rotation": "Grid Rotation",
     "resetZero": "Reset to 0°",
     "placeModules": "Place Modules",
-    "redraw": "Redraw Area"
+    "redraw": "Redraw Area",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "design": {
     "backToLand": "← Back to Land",
     "preview": "Preview →",
     "showLayers": "Project layers",
     "showStats": "Project statistics",
-    "noModules": "No modules placed. Go back to Step 1 to place modules.",
+    "noModules": "No modules placed. Go back to the Land step to place modules.",
     "north": "NORTH",
     "scale": "SCALE 1:50",
     "wallTitle": "{side}: {type} (click to change)",
@@ -1592,9 +1594,12 @@
     },
     "usesSection": {
       "title": "What kind of annex do you want?",
-      "subtitle": "Choose a size and see examples. The images are concept renders or AI-generated images, each with its own label; we have no built projects yet.",
+      "subtitle": "Choose a size and see examples. A covered terrace counts as a module. The images are concept renders or AI-generated images, each with its own label; we have no built projects yet.",
       "tab": "{count, plural, one {# module} other {# modules}}",
-      "examples": "{count, plural, one {# example} other {# examples}}"
+      "examples": "{count, plural, one {# example} other {# examples}}",
+      "otherTitle": "See other sizes too",
+      "otherText": "Smaller or bigger ideas for your garden. Select a picture to see its group.",
+      "otherOpen": "{count, plural, one {See the examples with # module} other {See the examples with # modules}}"
     },
     "route": {
       "possible": {
@@ -1626,8 +1631,73 @@
       "subtitle": "Start with one module and combine. Dimensions are exterior; one module leaves about 2.5 × 2.5 m inside.",
       "m1": "Gazebo, shed or summer kitchen.",
       "m2": "An annex with a terrace or a bathroom. Stays under 20 m².",
+      "m3": "Several uses in a row, with a terrace between them or at the end. Over 20 m².",
       "m4": "Several functions under one roof. Over 20 m², so a different permit route.",
+      "m5": "A small house, with the terrace sheltered in the corner.",
       "note": "The tall module is 3.30 m in total, the medium one 3.00 m; the low and low sunk variants are at most 2.50 m above ground. These are design dimensions, not yet checked by an engineer."
+    },
+    "why": {
+      "title": "Why timber modules",
+      "subtitle": "A module is one piece of a system. You combine it to fit your needs, instead of fitting your needs into a ready-made box.",
+      "points": {
+        "combine": {
+          "title": "Combines the way you need",
+          "text": "In a row, in an L or in a square. The same module can be an office, a workshop, a summer kitchen, a guest room or a covered terrace."
+        },
+        "grow": {
+          "title": "You can plan the next stage",
+          "text": "Start with one module and draw the place for the second from day one. You settle how they connect with the manufacturer."
+        },
+        "system": {
+          "title": "A system, not a one-off",
+          "text": "The same sizes and rules for plans, cost and paperwork. Change something in 3D and see at once what it affects."
+        },
+        "timber": {
+          "title": "Timber, suited to living in",
+          "text": "Timber lets through far less heat than steel, and the insulation sits inside the wall."
+        }
+      },
+      "compare": {
+        "title": "Compared with a converted container",
+        "text": "A shipping container is made to carry goods. It can become a place to spend time in, but with extra work. Here are the differences, good and bad.",
+        "container": "Container",
+        "module": "Timber module",
+        "better": "better suited here",
+        "when": "When a container is better: for storage, a building site or something you move often. For a place where you live, work or have guests, we think a timber module suits better.",
+        "note": "Container: sizes from the ISO 668 standard. Module: design sizes. We do not have a built module yet, and no engineer has checked the structure and insulation."
+      },
+      "rows": {
+        "inside": {
+          "title": "Width inside",
+          "container": "About 2.33 m, before insulation. Insulation placed inside makes it smaller.",
+          "module": "About 2.5 m, with the insulation counted in the wall."
+        },
+        "walls": {
+          "title": "Walls",
+          "container": "Steel, which conducts heat easily. Without good insulation, condensation can appear.",
+          "module": "Timber frame, with room for insulation between the studs."
+        },
+        "openings": {
+          "title": "Windows and doors",
+          "container": "Cut into the steel. The walls help carry the load, so large openings need reinforcement.",
+          "module": "Part of the design, where you need them."
+        },
+        "join": {
+          "title": "Larger spaces",
+          "container": "The walls between two containers are cut and the structure is reinforced.",
+          "module": "The wall between modules can be left out by design."
+        },
+        "transport": {
+          "title": "Transport",
+          "container": "Standard width, easy to move on an ordinary truck.",
+          "module": "At 3 m wide, transport may need a special permit."
+        },
+        "ready": {
+          "title": "How soon you have it",
+          "container": "It already exists; the conversion takes its own time.",
+          "module": "Made to order. The manufacturer gives the lead time."
+        }
+      }
     },
     "process": {
       "title": "How it works, in 4 steps",
@@ -2150,16 +2220,16 @@
           "text": "One closed module, in every season. The pergola in the garden is not included."
         },
         "two-terrace": {
-          "name": "Garden studio: 2 modules + covered terrace",
-          "text": "The covered terrace is a module too, so it counts: 3 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+          "name": "Garden studio: 3 modules, with covered terrace",
+          "text": "Two closed modules and a covered terrace, which is a module too. With a place to sleep it becomes a small house and usually needs a building permit."
         },
         "three-terrace": {
-          "name": "Large studio: 3 modules + covered terrace",
-          "text": "The covered terrace is a module too, so it counts: 4 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+          "name": "Large studio: 4 modules, with covered terrace",
+          "text": "Three closed modules and a covered terrace, which is a module too. With a place to sleep it becomes a small house and usually needs a building permit."
         },
         "l-house": {
-          "name": "L-shaped house: 4 modules + covered terrace",
-          "text": "The covered terrace is a module too, so it counts: 5 modules in total. This is a small house, not an annex. See it from two angles."
+          "name": "L-shaped house: 5 modules, with covered terrace",
+          "text": "Four closed modules and a covered terrace, which is a module too. This is a small house, not an annex. See it from two angles."
         },
         "garden-storage": {
           "name": "Garden storage: 1 module",
@@ -2176,6 +2246,42 @@
         "guest-room": {
           "name": "Guest house: 2 modules",
           "text": "A bedroom with a glass front and a bathroom. People sleep in it, so it usually needs a building permit."
+        },
+        "music-room": {
+          "name": "Music room: 1 module",
+          "text": "One closed module, with room for instruments and a corner to sit. Sound insulation is agreed with the producer."
+        },
+        "library": {
+          "name": "Library: 1 module",
+          "text": "A full bookcase, an armchair and a window seat, in one closed module with a glass front."
+        },
+        "playroom": {
+          "name": "Games room: 1 module",
+          "text": "A table, a bench and chairs for games and homework, in one closed module."
+        },
+        "office-terrace": {
+          "name": "Office with terrace: 2 modules",
+          "text": "A closed office and a covered terrace, which is a module too."
+        },
+        "lounge": {
+          "name": "Lounge and pool house: 2 modules",
+          "text": "The summer kitchen and the sitting area are two open modules under one roof. The pool is not included."
+        },
+        "art-studio": {
+          "name": "Artist studio: 2 modules",
+          "text": "One module to work in, with an easel and shelves, and one with a desk and a place to rest."
+        },
+        "home-gym": {
+          "name": "Home gym: 2 modules",
+          "text": "One module for equipment and one left free for floor exercises. The equipment is not included."
+        },
+        "kitchen-dining-storage": {
+          "name": "Summer kitchen, dining and storage: 3 modules",
+          "text": "Two open modules, for cooking and eating, and a closed shed at the end."
+        },
+        "lounge-kitchen-terrace": {
+          "name": "Lounge, kitchen, terrace and storage: 4 modules",
+          "text": "Four modules in a square: sitting area and terrace in front, kitchen and shed behind."
         }
       }
     }

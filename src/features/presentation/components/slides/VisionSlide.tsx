@@ -41,13 +41,13 @@ export default function VisionSlide(props: VisionSlideProps) {
         {/* Style + palette */}
         <div className="md:col-span-2">
           <h3 className="text-xl font-bold mb-2" style={{ color: tmpl.text }}>
-            {styleName}
+            {styleName ?? t("common.noStyle")}
           </h3>
           <p
             className="text-sm leading-relaxed mb-6"
             style={{ color: tmpl.text, opacity: 0.6 }}
           >
-            {styleDescription ? t.data(styleDescription) : t("vision.fallback")}
+            {styleDescription ? t.data(styleDescription) : t("vision.noStyle")}
           </p>
 
           {palette && palette.length > 0 && (

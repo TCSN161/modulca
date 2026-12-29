@@ -576,11 +576,11 @@
         "title": "Sistemul modular de 3×3m",
         "q1": {
           "question": "De ce module de 3×3m?",
-          "answer": "3×3m este punctul optim pentru prefabricare: se încadrează pe camioane standard fără autorizații pentru transport agabaritic, produce 9m² brut / ~7m² utili (amprenta tipică a unei camere), și se planifică elegant în case de 2–12 module. Grosimea pereților este de 15cm (interior) până la 30cm (exterior izolat)."
+          "answer": "Un modul de 3 × 3 m are 9 m² la exterior și cam cât o cameră mică. E ușor de înțeles și de combinat, de la o anexă mică la o casă mică. La 3 m lățime, un modul gata montat depășește de regulă lățimea obișnuită a unui camion (2,55 m), așa că transportul poate cere autorizație specială. Îl stabilește producătorul."
         },
         "q2": {
           "question": "Pot combina module pentru spații open-plan?",
-          "answer": "Da. Pereții interiori dintre module sunt opționali, iar stâlpii de rezistență sunt în colțuri, așa că două module adiacente îți oferă un spațiu deschis de 6×3m, trei îți oferă 9×3m și așa mai departe. Configuratorul gestionează automat acest lucru."
+          "answer": "Da. Peretele dintre două module poate lipsi. Două module au la exterior 5,75 × 3 m, iar trei au 8,5 × 3 m, pentru că modulele vecine împart un perete. Structura o confirmă producătorul și un inginer."
         },
         "q3": {
           "question": "Care este sistemul structural?",
@@ -648,11 +648,11 @@
         "title": "AI și tehnologie",
         "q1": {
           "question": "Ce AI folosește ModulCA?",
-          "answer": "Mai multe motoare. Pentru randări: FLUX, Stable Diffusion, DALL-E 3, Leonardo, Imagen 3, Runway — selectate automat după plan și subiect. Pentru consultantul arhitectural: Groq Llama 3.3 (plan gratuit), OpenAI GPT-4o-mini (Premium), Anthropic Claude (Arhitect). Toată generarea de text este ancorată în baza noastră de cunoștințe cu 212 articole."
+          "answer": "Mai multe motoare, de la furnizori diferiți. Pentru imagini, motorul se alege automat, după plan, tipul imaginii și ce este disponibil. Consultantul AI se folosește de biblioteca noastră de articole. AI-ul poate greși: verifică lucrurile importante cu un specialist."
         },
         "q2": {
           "question": "Datele mele de design sunt private?",
-          "answer": "Da. Proiectele sunt stocate în contul tău (regiunea UE a Supabase) și nu sunt niciodată împărtășite cu terți sau folosite pentru antrenarea modelelor AI. Îți poți exporta sau șterge datele oricând."
+          "answer": "Proiectele salvate stau în contul tău, într-o bază de date din Uniunea Europeană. Când ceri o imagine sau un răspuns de la AI, textul și imaginile trimise ajung la furnizorul care le prelucrează, așa că nu scrie acolo date personale. Imaginile pe care alegi să le publici în galerie pot fi văzute de oricine. Îți poți descărca datele din cont și poți cere ștergerea contului."
         },
         "q3": {
           "question": "Pot exporta în CAD?",
@@ -1267,7 +1267,9 @@
     "rotation": "Rotirea grilei",
     "resetZero": "Revino la 0°",
     "placeModules": "Așază module",
-    "redraw": "Redesenează zona"
+    "redraw": "Redesenează zona",
+    "zoomIn": "Apropie",
+    "zoomOut": "Depărtează"
   },
   "design": {
     "backToLand": "← Înapoi la teren",
@@ -1458,7 +1460,7 @@
     "urban-workspace": "Spațiu de lucru urban",
     "warm-contemporary-living": "Living contemporan cald",
     "textured-bedroom": "Dormitor cu texturi",
-    "sage-walnut-bathroom": "Baie în salvie și nuc",
+    "bathroom": "Baie",
     "mediterranean-villa": "Vilă mediteraneană",
     "sun-drenched-interior": "Interior însorit",
     "terracotta-kitchen": "Bucătărie cu teracotă",
@@ -1467,7 +1469,7 @@
     "japanese-garden-room": "Cameră spre grădina japoneză",
     "romanian-heritage": "Moștenire românească",
     "warm-timber-interior": "Interior cald din lemn",
-    "prispa-living": "Viață pe prispă",
+    "simple-living-room": "Living simplu",
     "biophilic-living-room": "Living biofilic",
     "organic-bedroom": "Dormitor organic",
     "nature-kitchen": "Bucătărie în natură",
@@ -2051,9 +2053,12 @@
     },
     "usesSection": {
       "title": "Ce fel de anexă vrei?",
-      "subtitle": "Alege mărimea și vezi exemple. Imaginile sunt randări concept sau imagini generate cu AI, fiecare cu eticheta ei; nu avem încă proiecte construite.",
+      "subtitle": "Alege mărimea și vezi exemple. Terasa acoperită se numără ca modul. Imaginile sunt randări concept sau imagini generate cu AI, fiecare cu eticheta ei; nu avem încă proiecte construite.",
       "tab": "{count, plural, one {# modul} few {# module} other {# de module}}",
-      "examples": "{count, plural, one {# exemplu} few {# exemple} other {# de exemple}}"
+      "examples": "{count, plural, one {# exemplu} few {# exemple} other {# de exemple}}",
+      "otherTitle": "Vezi și alte mărimi",
+      "otherText": "Idei mai mici sau mai mari pentru grădina ta. Apasă pe o imagine ca să vezi grupa ei.",
+      "otherOpen": "{count, plural, one {Vezi exemplele cu # modul} few {Vezi exemplele cu # module} other {Vezi exemplele cu # de module}}"
     },
     "route": {
       "possible": {
@@ -2085,8 +2090,73 @@
       "subtitle": "Începi cu un modul și compui. Dimensiunile sunt la exterior; într-un modul rămân circa 2,5 × 2,5 m în interior.",
       "m1": "Foișor, magazie sau bucătărie de vară.",
       "m2": "Anexă cu terasă sau cu baie. Rămâne sub 20 m².",
+      "m3": "Mai multe funcțiuni la rând, cu terasă între ele sau la capăt. Peste 20 m².",
       "m4": "Mai multe funcțiuni sub același acoperiș. Peste 20 m², deci alt regim de avizare.",
+      "m5": "O casă mică, cu terasa la adăpost în colț.",
       "note": "Modulul înalt are 3,30 m total, cel mediu 3,00 m; variantele joasă și joasă îngropată au cel mult 2,50 m peste teren. Dimensiunile sunt de proiectare și nu au fost verificate de un inginer."
+    },
+    "why": {
+      "title": "De ce module din lemn",
+      "subtitle": "Un modul e o piesă dintr-un sistem. O combini după nevoile tale, nu îți potrivești nevoile după o cutie gata făcută.",
+      "points": {
+        "combine": {
+          "title": "Se combină după nevoie",
+          "text": "În rând, în L sau în pătrat. Același modul poate fi birou, atelier, bucătărie de vară, cameră de oaspeți sau terasă acoperită."
+        },
+        "grow": {
+          "title": "Poți gândi și etapa următoare",
+          "text": "Începi cu un modul și desenezi din prima locul pentru al doilea. Legătura dintre ele o stabilești cu producătorul."
+        },
+        "system": {
+          "title": "Un sistem, nu un unicat",
+          "text": "Aceleași mărimi și reguli pentru planuri, cost și acte. Schimbi ceva în 3D și vezi pe loc ce se modifică."
+        },
+        "timber": {
+          "title": "Lemn, potrivit pentru locuit",
+          "text": "Lemnul lasă să treacă mult mai puțină căldură decât oțelul, iar izolația stă în grosimea peretelui."
+        }
+      },
+      "compare": {
+        "title": "Față de un container transformat",
+        "text": "Containerul maritim e făcut să ducă marfă. Se poate transforma în spațiu de stat, dar cu lucrări în plus. Iată diferențele, cu bune și rele.",
+        "container": "Container",
+        "module": "Modul din lemn",
+        "better": "mai potrivit aici",
+        "when": "Când e mai bun un container: pentru depozitare, organizare de șantier sau ceva ce muți des. Pentru un loc în care stai, lucrezi sau primești oaspeți, credem că modulul din lemn e mai potrivit.",
+        "note": "Container: mărimi după standardul ISO 668. Modul: mărimi de proiectare. Nu avem încă un modul construit, iar structura și izolația nu au fost verificate de un inginer."
+      },
+      "rows": {
+        "inside": {
+          "title": "Lățimea în interior",
+          "container": "Circa 2,33 m, înainte de izolație. Izolația pusă înăuntru o micșorează.",
+          "module": "Circa 2,5 m, cu izolația socotită în perete."
+        },
+        "walls": {
+          "title": "Pereții",
+          "container": "Oțel, care conduce ușor căldura. Fără izolație bine făcută poate apărea condens.",
+          "module": "Cadru de lemn, cu loc pentru izolație între stâlpi."
+        },
+        "openings": {
+          "title": "Geamuri și uși",
+          "container": "Se taie în oțel. Pereții ajută la rezistență, deci golurile mari cer întăriri.",
+          "module": "Prevăzute din proiect, unde ai nevoie de ele."
+        },
+        "join": {
+          "title": "Spații mai mari",
+          "container": "Se taie pereții dintre două containere și se întărește structura.",
+          "module": "Peretele dintre module poate lipsi din proiect."
+        },
+        "transport": {
+          "title": "Transport",
+          "container": "Are lățime standard și se mută ușor cu un camion obișnuit.",
+          "module": "La 3 m lățime, transportul poate cere autorizație specială."
+        },
+        "ready": {
+          "title": "Cât de repede îl ai",
+          "container": "Există deja; transformarea durează separat.",
+          "module": "Se face la comandă. Termenul îl dă producătorul."
+        }
+      }
     },
     "process": {
       "title": "Cum lucrăm, în 4 pași",
@@ -2609,16 +2679,16 @@
           "text": "Un modul închis, în toate anotimpurile. Pergola din grădină nu e inclusă."
         },
         "two-terrace": {
-          "name": "Studio de grădină: 2 module + terasă acoperită",
-          "text": "Terasa acoperită este tot un modul, deci se numără: 3 module în total. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
+          "name": "Studio de grădină: 3 module, cu terasă acoperită",
+          "text": "Două module închise și o terasă acoperită, care este tot un modul. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
         },
         "three-terrace": {
-          "name": "Studio mare: 3 module + terasă acoperită",
-          "text": "Terasa acoperită este tot un modul, deci se numără: 4 module în total. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
+          "name": "Studio mare: 4 module, cu terasă acoperită",
+          "text": "Trei module închise și o terasă acoperită, care este tot un modul. Dacă vrei și loc de dormit, devine casă mică și cere de regulă autorizație."
         },
         "l-house": {
-          "name": "Casă în L: 4 module + terasă acoperită",
-          "text": "Terasa acoperită este tot un modul, deci se numără: 5 module în total. Este o casă mică, nu o anexă. Vezi casa din două unghiuri."
+          "name": "Casă în L: 5 module, cu terasă acoperită",
+          "text": "Patru module închise și o terasă acoperită, care este tot un modul. Este o casă mică, nu o anexă. Vezi casa din două unghiuri."
         },
         "garden-storage": {
           "name": "Magazie de grădină: 1 modul",
@@ -2635,6 +2705,42 @@
         "guest-room": {
           "name": "Casă de oaspeți: 2 module",
           "text": "Un dormitor cu front de sticlă și o baie. Se doarme în ea, deci cere de regulă autorizație."
+        },
+        "music-room": {
+          "name": "Cameră de muzică: 1 modul",
+          "text": "Un modul închis, cu loc pentru instrumente și un colț de stat. Izolarea fonică se stabilește cu producătorul."
+        },
+        "library": {
+          "name": "Bibliotecă: 1 modul",
+          "text": "Un raft plin, un fotoliu și o bancă la fereastră, într-un modul închis cu front de sticlă."
+        },
+        "playroom": {
+          "name": "Sală de jocuri: 1 modul",
+          "text": "O masă, o bancă și scaune pentru jocuri și lecții, într-un modul închis."
+        },
+        "office-terrace": {
+          "name": "Birou cu terasă: 2 module",
+          "text": "Un birou închis și o terasă acoperită, care este tot un modul."
+        },
+        "lounge": {
+          "name": "Lounge și pool house: 2 module",
+          "text": "Bucătăria de vară și locul de stat sunt două module deschise sub același acoperiș. Piscina nu e inclusă."
+        },
+        "art-studio": {
+          "name": "Atelier de artist: 2 module",
+          "text": "Un modul pentru lucru, cu șevalet și rafturi, și unul pentru birou și odihnă."
+        },
+        "home-gym": {
+          "name": "Sală de sport: 2 module",
+          "text": "Un modul pentru aparate și unul liber, pentru exerciții la sol. Aparatele nu sunt incluse."
+        },
+        "kitchen-dining-storage": {
+          "name": "Bucătărie de vară, masă și magazie: 3 module",
+          "text": "Două module deschise, pentru gătit și masă, și o magazie închisă la capăt."
+        },
+        "lounge-kitchen-terrace": {
+          "name": "Lounge, bucătărie, terasă și magazie: 4 module",
+          "text": "Patru module în pătrat: loc de stat și terasă în față, bucătărie și magazie în spate."
         }
       }
     }
@@ -2749,7 +2855,6 @@
     "save": "Salvează",
     "saved": "Salvat!",
     "saving": "Se salvează...",
-    "go-to-step-1": "Mergi la pasul 1",
     "no-modules-configured-yet": "Niciun modul configurat încă.",
     "loading-3d-scene": "Se încarcă vederea 3D...",
     "choose-style": "Alege stilul",
@@ -3464,6 +3569,57 @@
     "design-your-first-modular-home-for-free-upgrade-anytime": "Proiectezi gratuit. Poți schimba planul oricând.",
     "full-design-experience-everything-to-plan-your-modular-home": "Toate uneltele de proiectare, pentru anexa sau casa ta.",
     "professional-toolkit-manage-clients-projects-and-collaborate": "Unelte pentru profesioniști: clienți, proiecte, colaborare.",
-    "enterprise-solution-unlimited-projects-white-label-dedicated-support": "Pentru firme: proiecte nelimitate, marcă proprie, suport dedicat."
+    "enterprise-solution-unlimited-projects-white-label-dedicated-support": "Pentru firme: proiecte nelimitate, marcă proprie, suport dedicat.",
+    "place-modules": "Așază module",
+    "your-project-has-no-modules-yet": "Proiectul tău nu are încă module",
+    "place-at-least-one-module-in-the-land-step-the-summary-and-the-estimated-price-will-then-appear-here": "Așază cel puțin un modul în pasul Teren. Apoi apar aici rezumatul și prețul estimat.",
+    "black-steel": "Oțel negru",
+    "dark-fir": "Brad închis",
+    "deep-green": "Verde intens",
+    "forest-green": "Verde pădure",
+    "gunmetal": "Gri metalic închis",
+    "iron": "Fier",
+    "light-grey": "Gri deschis",
+    "explorer-free": "Explorer (gratuit)",
+    "1-saved-project": "1 proiect salvat",
+    "basic-ai-renders": "Randări AI de bază",
+    "pdf-exports": "Export PDF",
+    "premium-19-99-mo": "Premium: 19,99 €/lună",
+    "10-projects": "10 proiecte",
+    "hd-ai-renders": "Randări AI în HD",
+    "priority-support": "Asistență cu prioritate",
+    "ai-consultant": "Consultant AI",
+    "covered-terrace": "Terasă acoperită",
+    "chief-architect": "Arhitect-șef",
+    "phone": "Telefon",
+    "address": "Adresă",
+    "email": "E-mail",
+    "1-sink": "1 (chiuvetă)",
+    "3-shower-vanity-toilet": "3 (duș, lavoar, toaletă)",
+    "3d-view-failed-to-load": "Vederea 3D nu s-a încărcat",
+    "try-switching-modules-or-refreshing-the-page": "Alege alt modul sau reîncarcă pagina.",
+    "pdf-or-slide-generation-may-have-encountered-an-issue": "Este posibil ca PDF-ul sau slide-urile să nu se fi generat corect.",
+    "the-render-engine-may-have-timed-out-try-again-or-reduce-image-quality": "Este posibil ca randarea să fi durat prea mult. Încearcă din nou sau alege o calitate mai mică.",
+    "technical-drawing-generation-may-have-failed-try-again": "Este posibil ca desenele tehnice să nu se fi generat. Încearcă din nou.",
+    "the-3d-viewer-may-have-encountered-a-webgl-issue-try-reloading": "Este posibil ca vederea 3D să fi avut o problemă WebGL. Reîncarcă pagina.",
+    "the-3d-walkthrough-may-have-run-into-a-canvas-or-memory-issue": "Este posibil ca turul 3D să fi rămas fără memorie.",
+    "the-3d-view-is-not-available-yet-wait-for-the-scene-to-load": "Vederea 3D nu este gata. Așteaptă să se încarce scena.",
+    "choose-an-image-first": "Alege întâi o imagine.",
+    "unexpected-response-from-ai-try-again": "Răspuns neașteptat de la AI. Încearcă din nou.",
+    "network-error-please-try-again": "Eroare de rețea. Încearcă din nou.",
+    "fast": "rapid",
+    "medium": "mediu",
+    "slow": "lent",
+    "can-start-from-your-3d-view-or-your-photo": "Poate porni de la vederea 3D sau de la fotografia ta.",
+    "makes-the-image-from-your-description-only": "Face imaginea doar din descrierea ta.",
+    "if-it-is-not-available-we-use-another-one-automatically": "Dacă nu e disponibil, folosim automat altul.",
+    "ai-returned-an-empty-image-try-a-shorter-prompt": "AI-ul nu a trimis nicio imagine. Încearcă un text mai scurt.",
+    "ai-generation-timed-out-after-90-seconds-the-engine-may-be-overloaded-please-try-again-or-use-a-simpler-prompt": "Randarea a depășit 90 de secunde. Încearcă din nou sau folosește un text mai simplu.",
+    "interior-15cm": "Interior (15 cm)",
+    "standard-exterior-25cm": "Exterior standard (25 cm)",
+    "enhanced-insulation-30cm": "Izolație mai bună (30 cm)",
+    "modulca-project": "Proiect ModulCA",
+    "m2-net": "m² utili",
+    "m2-total": "m² în total"
   }
 }

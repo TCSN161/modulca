@@ -3,6 +3,7 @@
 import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 import { STEP_SLUGS } from "./StepNav";
+import FeedbackButton from "@/features/leads/components/FeedbackButton";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 
 interface MobileStepFooterProps {
@@ -40,15 +41,18 @@ export default function MobileStepFooter({ activeStep, info }: MobileStepFooterP
         <span className="w-16" />
       )}
 
-      <div className="text-center min-w-0 px-1">
-        <div className="text-[11px] font-bold text-brand-charcoal">
-          {activeStep + 1}/{STEP_SLUGS.length}
-        </div>
-        {info && (
-          <div className="text-xs font-bold text-brand-teal-800 whitespace-nowrap" suppressHydrationWarning data-testid="mobile-step-info">
-            {info}
+      <div className="flex min-w-0 items-center gap-1.5" data-step-help-phone>
+        <div className="text-center min-w-0 px-1">
+          <div className="text-[11px] font-bold text-brand-charcoal">
+            {activeStep + 1}/{STEP_SLUGS.length}
           </div>
-        )}
+          {info && (
+            <div className="text-xs font-bold text-brand-teal-800 whitespace-nowrap" suppressHydrationWarning data-testid="mobile-step-info">
+              {info}
+            </div>
+          )}
+        </div>
+        <FeedbackButton docked />
       </div>
 
       {nextStep ? (

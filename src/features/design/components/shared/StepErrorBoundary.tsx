@@ -60,7 +60,7 @@ export default function StepErrorBoundary({
           {tx("Your project is saved in this browser and will not be lost.")}
         </p>
         {hint && (
-          <p className="text-xs text-gray-400 mb-1">{hint}</p>
+          <p className="text-xs text-gray-400 mb-1">{tx(hint)}</p>
         )}
         {error.digest && (
           <p className="text-xs text-gray-400 mb-6 font-mono">

@@ -86,7 +86,6 @@ export default function PresentationPage() {
   const userTier = useAuthStore((s) => s.getEffectiveTier());
   const [template, setTemplate] = useState<PresentationTemplate>("minimal");
   const [slides, setSlides] = useState<SlideToggle[]>(SLIDE_IDS.map((id) => ({ id, enabled: true })));
-  const [projectName, setProjectName] = useProjectName(projectId); // BUG-ST07
   const [clientName, setClientName] = useState("");
   const [activeSlide, setActiveSlide] = useState<SlideId>("cover");
   const [coverRenderIndex, setCoverRenderIndex] = useState(0);
@@ -97,6 +96,7 @@ export default function PresentationPage() {
   const [localeOverride, setLocaleOverride] = useState<string | null>(null);
   const locale = toPresentationLocale(localeOverride ?? uiLocale);
   const t = usePresentationT(locale);
+  const [projectName, setProjectName] = useProjectName(projectId, t("common.defaultProjectName")); // BUG-ST07
 
   // Next steps: translated defaults until the user edits a step
   const [editedSteps, setEditedSteps] = useState<Record<number, NextStep>>({});
@@ -116,7 +116,7 @@ export default function PresentationPage() {
   const style = styleDirection ? getStyleDirection(styleDirection) : null;
   const tmpl = { id: template, ...TEMPLATES[template], label: t(`template.${template}.label`) };
   const finishName = t.finish(finishLevel);
-  const styleName = style ? t.data(style.label) : t("common.defaultStyle");
+  const styleName = style ? t.data(style.label) : null;
   const enabledSlides = slides.filter((s) => s.enabled);
   const isOn = (id: SlideId) => activeSlide === id && slides.find((s) => s.id === id)?.enabled;
   const num = (id: SlideId) => enabledSlides.findIndex((s) => s.id === id) + 1;
@@ -138,12 +138,12 @@ export default function PresentationPage() {
         format: "pdf",
         scale: 2,
         orientation: "landscape",
-        filename: presentationFileName(projectName).replace(/\.pdf$/, ""),
+        filename: presentationFileName(projectName, "pdf", t("ui.fileSuffix")).replace(/\.pdf$/, ""),
       });
     } finally {
       setExporting(false);
     }
-  }, [projectName]);
+  }, [projectName, t]);
 
   const handleShareLink = useCallback(() => {
     navigator.clipboard.writeText(window.location.href);
@@ -173,7 +173,7 @@ export default function PresentationPage() {
         <div className="text-center">
           <p className="text-gray-500">{t("ui.noModules")}</p>
           <Link href={`/project/${projectId}/land`} className="mt-4 inline-block rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white">
-            {t("ui.goStep1")}
+            {t("ui.placeModules")}
           </Link>
         </div>
       </div>
@@ -181,7 +181,7 @@ export default function PresentationPage() {
   }
 
   // captions in the presentation's language ("BEDROOM02" → "Dormitor 2")
-  const renders = savedRenders.map((r) => ({ ...r, label: t.room(r) }));
+  const renders = savedRenders.map((r) => ({ ...r, label: t.renderLabel(r), description: t.renderNote(r.description) }));
 
   /** Props every slide receives (SlideContext) */
   const ctx: SlideContext = {
@@ -467,7 +467,7 @@ export default function PresentationPage() {
             <div className="space-y-1 text-xs text-gray-600">
               <div className="flex justify-between"><span>{t("ui.statModules")}</span><span className="font-medium">{modules.length}</span></div>
               <div className="flex justify-between"><span>{t("ui.statArea")}</span><span className="font-medium">{t.num(cost.totalArea)} m²</span></div>
-              <div className="flex justify-between"><span>{t("ui.statStyle")}</span><span className="font-medium">{styleName}</span></div>
+              <div className="flex justify-between"><span>{t("ui.statStyle")}</span><span className="font-medium">{styleName ?? t("common.noStyle")}</span></div>
               <div className="flex justify-between"><span>{t("ui.statTotal")}</span><span className="font-bold text-brand-amber-600">{t.eur(cost.grandTotal)}</span></div>
             </div>
           </div>

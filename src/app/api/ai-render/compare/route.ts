@@ -21,8 +21,10 @@ import { wavespeedEngine } from "../engines/wavespeed";
 import { runwayEngine } from "../engines/runway";
 import type { AiRenderEngine, AiRenderRequest, PolicyFlags } from "../engines/types";
 import { getServerTier } from "@/shared/server/serverTier";
+import { isAdminRequest } from "@/shared/server/admin";
 import { quotaExceededResponse } from "@/shared/server/quota";
 import { engineTierFor, consumeRenderUnits, refundRenderUnits } from "../engines/renderTier";
+import { isEngineDisabled } from "../engines/killSwitch";
 
 import { devLog } from "@/shared/lib/devLog";
 export const dynamic = "force-dynamic";
@@ -78,9 +80,14 @@ const DEFAULT_POLICY: PolicyFlags = {
  *
  * Returns JSON with results from all engines (base64 images + metadata).
  * Uses small dimensions by default to save credits.
+ * Admins only (Bearer): one call sends the prompt to every engine at once.
+ * Engines stopped with AI_ENGINES_DISABLED stay stopped here too.
  */
 export async function GET(req: NextRequest) {
   try {
+  if (!(await isAdminRequest(req))) {
+    return NextResponse.json({ error: "Admin account required" }, { status: 403, headers: { "Cache-Control": "no-store" } });
+  }
   const { searchParams } = req.nextUrl;
   const prompt = searchParams.get("prompt") || "modern scandinavian living room, natural light, minimalist furniture";
   const width = Number(searchParams.get("width") || "512");
@@ -104,6 +111,7 @@ export async function GET(req: NextRequest) {
   } else if (tierFilter === "paid") {
     selectedEngines = selectedEngines.filter((e) => !e.freeTier);
   }
+  selectedEngines = selectedEngines.filter((e) => !isEngineDisabled(e.id));
   // Non-paying callers (guests, free, beta promo) never reach paid engines.
   if (!payingTier) selectedEngines = selectedEngines.filter((e) => e.freeTier);
 

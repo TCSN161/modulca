@@ -7,6 +7,9 @@ import nl from "./messages/nl.json";
 import { dataKey } from "./useDataText";
 import { getPresetsForType, presetText, FLOOR_MATERIALS, WALL_MATERIALS } from "@/features/design/layouts";
 import { STYLE_PINS, PROMPT_TEMPLATES, RENDER_RESOLUTIONS } from "@/features/design/components/render/renderConstants";
+import { AI_ENGINES, ENGINE_HINTS } from "@/features/design/components/render/renderConstants";
+import { WALL_THICKNESS_SPECS } from "@/features/design/store";
+import { FURNITURE_COLORS } from "@/features/design/styles";
 import { MODULE_TYPES } from "@/shared/types";
 import { BOOK_REGISTRY } from "@/knowledge/15-books/_registry";
 import { ARTICLES } from "@/knowledge/_index";
@@ -45,6 +48,13 @@ const inData = [
   ...Object.values(STYLE_PINS).flat().flatMap((p) => [p.label, p.cat]),
   ...Object.values(PROMPT_TEMPLATES).flatMap((p) => [p.label, p.description]),
   ...Object.values(RENDER_RESOLUTIONS).map((r) => r.label),
+  ...Object.values(AI_ENGINES).map((e) => e.speed),
+  ...Object.values(ENGINE_HINTS),
+  ...Object.values(WALL_THICKNESS_SPECS).map((s) => s.label),
+  ...Object.values(FURNITURE_COLORS).flat().map((c) => c.label),
+  // hints of the error pages of the steps, and errors a render can end with
+  ...sources("src/app").flatMap((f) => [...readFileSync(f, "utf8").matchAll(/\bhint="([^"]+)"/g)].map((m) => m[1])),
+  ...[...readFileSync("src/features/design/components/render/useRenderEngine.ts", "utf8").matchAll(/setAiError\(\s*(?:inputMode === "scene"\s*\?\s*)?"([^"]+)"(?:\s*:\s*"([^"]+)")?/g)].flatMap((m) => m.slice(1).filter(Boolean)),
 ];
 
 describe("useUiText: no English left in the project steps", () => {

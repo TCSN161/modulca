@@ -13,6 +13,7 @@ import { BUILDING_PRESETS, type BuildingPreset } from "@/shared/types";
 import type { GridCell } from "@/features/land/types";
 import { useLandStore } from "@/features/land/store";
 import { useDesignStore } from "./store";
+import type { HeightVariant } from "./annex/moduleHeight";
 
 export function findPreset(id: string | null | undefined): BuildingPreset | undefined {
   return id ? BUILDING_PRESETS.find((p) => p.id === id) : undefined;
@@ -32,10 +33,13 @@ export function applyTemplate(presetId: string | null | undefined): Record<strin
   return { preset: preset.id, ...applyCells(presetCells(preset)) };
 }
 
-/** Put these modules on the land + design stores and return the projects.data to save. */
-export function applyCells(cells: GridCell[]): Record<string, unknown> {
+/** Put these modules on the land + design stores (all of one height) and return the projects.data to save. */
+export function applyCells(cells: GridCell[], height?: HeightVariant): Record<string, unknown> {
   useLandStore.getState().setGridCells(cells);
   useDesignStore.getState().setModulesFromGrid(cells, 0);
+  if (height && height !== "standard") {
+    for (const c of cells) useDesignStore.getState().updateModuleConfig(c.row, c.col, { heightVariant: height });
+  }
   return {
     gridCells: cells,
     gridRotation: 0,

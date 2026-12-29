@@ -2,7 +2,7 @@
  * AI picture galleries on the public site (Costin, 18 Dec 2026).
  *
  * One line = one picture. To remove a picture, delete its line; to add one, put
- * the file in public/images/life/<slug>/<file>.webp (about 1400 px wide, under
+ * the file in public/images/life/<slug>/<file>.webp (1100 to 1400 px wide, under
  * 200 KB, no metadata) and add a line. `scene` is the short caption and the alt
  * text: showcase.life.scenes.<scene> in src/i18n/messages. The first line of a
  * gallery is the picture on the card; the others load when the visitor opens them.
@@ -57,6 +57,16 @@ export const LIFE_GALLERIES: LifeGallery[] = [
     ]],
   },
   {
+    // The office with its covered terrace, as in uses.ts. First of the two office galleries: its first picture is on the card.
+    slug: "office-terrace", use: "garden-office", cells: row(2),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
     slug: "garden-office", use: "garden-office", cells: row(1),
     sets: [[
       { file: "life-dogs", scene: "dogs" },
@@ -86,6 +96,33 @@ export const LIFE_GALLERIES: LifeGallery[] = [
     ]],
   },
   {
+    slug: "music-room", use: "music-room", cells: row(1),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
+    slug: "library", use: "library", cells: row(1),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
+    slug: "playroom", use: "playroom", cells: row(1),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
     slug: "sauna", use: "sauna", cells: row(2),
     sets: [[
       { file: "day", scene: "day" },
@@ -104,10 +141,45 @@ export const LIFE_GALLERIES: LifeGallery[] = [
     ]],
   },
   {
+    slug: "lounge", use: "lounge", cells: row(2),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
+    slug: "art-studio", use: "art-studio", cells: row(2),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
+    slug: "home-gym", use: "home-gym", cells: row(2),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
+    ]],
+  },
+  {
     slug: "two-terrace", use: "office-bath-terrace", cells: row(3),
     sets: [[
       { file: "day", scene: "day" },
       { file: "evening", scene: "evening" },
+      { file: "winter", scene: "winter" },
+    ]],
+  },
+  {
+    slug: "kitchen-dining-storage", use: "kitchen-dining-storage", cells: row(3),
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
       { file: "winter", scene: "winter" },
     ]],
   },
@@ -117,6 +189,15 @@ export const LIFE_GALLERIES: LifeGallery[] = [
       { file: "day", scene: "day" },
       { file: "evening", scene: "evening" },
       { file: "autumn", scene: "autumn" },
+    ]],
+  },
+  {
+    slug: "lounge-kitchen-terrace", use: "lounge-kitchen-terrace", cells: [...row(2), { row: 1, col: 0 }, { row: 1, col: 1 }],
+    sets: [[
+      { file: "day", scene: "day" },
+      { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
     ]],
   },
   {
@@ -149,12 +230,12 @@ export const lifeImagePath = (slug: string, file: string) => `/images/life/${slu
 
 export const findGallery = (slug: string) => LIFE_GALLERIES.find((g) => g.slug === slug);
 
-/** Galleries with a package line of their own, by number of modules. The small house stands alone. */
-export const galleriesOfSize = (modules: number) => LIFE_GALLERIES.filter((g) => g.use && g.cells.length === modules);
+/** Galleries by number of modules, covered terrace included. */
+export const galleriesOfSize = (modules: number) => LIFE_GALLERIES.filter((g) => g.cells.length === modules);
 
 export const galleriesOfUse = (use: string) => LIFE_GALLERIES.filter((g) => g.use === use);
 
-export function gallerySize({ cells }: LifeGallery) {
+export function gallerySize({ cells }: Pick<LifeGallery, "cells">) {
   const span = (k: "row" | "col") => Math.max(...cells.map((c) => c[k])) + 1;
   return { widthM: rowLength(span("col")), depthM: rowLength(span("row")), areaM2: builtAreaM2(cells) };
 }

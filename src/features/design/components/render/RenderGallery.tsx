@@ -19,7 +19,7 @@ function PinVisual({ pin }: { pin: StylePin }) {
         // eslint-disable-next-line @next/next/no-img-element -- local /public photo, onError fallback
         <img
           src={img.url}
-          alt={img.productName}
+          alt={tx(img.productName)}
           loading="lazy"
           onError={() => setFailed(true)}
           className="absolute inset-0 h-full w-full object-cover"

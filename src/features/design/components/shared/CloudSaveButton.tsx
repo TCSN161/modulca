@@ -107,8 +107,9 @@ function AccountSaveButton() {
       {showNameInput ? (
         <input
           type="text"
-          value={projectName}
-          onChange={(e) => setProjectName(e.target.value)}
+          value={projectName === DEFAULT_NAME ? "" : projectName}
+          placeholder={t("untitled")}
+          onChange={(e) => setProjectName(e.target.value || DEFAULT_NAME)}
           onBlur={() => setShowNameInput(false)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {

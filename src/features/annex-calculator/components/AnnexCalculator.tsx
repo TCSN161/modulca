@@ -148,9 +148,9 @@ export default function AnnexCalculator({ lang }: { lang: Lang }) {
             ))}
           </div>
           <p className="mt-3 text-sm text-brand-charcoal">
-            {fill((r.lowModule ? T.heightLow : T.heightTall)[lang], { h: r.heightM.toLocaleString(lang) })}
+            {fill((r.lowModule ? T.heightLow : r.type.height ? T.heightChosen : T.heightTall)[lang], { h: r.heightM.toLocaleString(lang) })}
           </p>
-          {r.unnamedUse && <p className="mt-2 text-sm text-brand-charcoal">{T.unnamedUse[lang]}</p>}
+          {r.unnamedUse && <p className="mt-2 text-sm text-brand-charcoal">{(r.unnamedUse === "garden-lounge" ? T.unnamedLounge : T.unnamedUse)[lang]}</p>}
           {r.routeAssumed && <p className="mt-2 text-sm text-brand-gray">{T.assumed[lang]}</p>}
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-brand-gray">
             {notes.map((n) => (

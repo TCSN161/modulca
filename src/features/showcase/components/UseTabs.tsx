@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 
 export interface UseTab {
   id: string;
@@ -12,6 +12,7 @@ export interface UseTab {
 /**
  * Examples by number of modules. Every panel is in the HTML (search engines
  * read them all), only the chosen one shows. Arrow keys, Home and End move.
+ * Anything in a panel with data-open-tab="<id>" opens that tab (OtherSizes).
  * Texts come from the server: the browser gets no `showcase` messages.
  */
 export default function UseTabs({ tabs, label }: { tabs: UseTab[]; label: string }) {
@@ -27,9 +28,19 @@ export default function UseTabs({ tabs, label }: { tabs: UseTab[]; label: string
     refs.current[next]?.focus();
   };
 
+  const onPanelClick = (e: MouseEvent) => {
+    const id = (e.target as HTMLElement).closest<HTMLElement>("[data-open-tab]")?.dataset.openTab;
+    const next = tabs.findIndex((tab) => tab.id === id);
+    if (next < 0) return;
+    setOpen(next);
+    refs.current[next]?.focus({ preventScroll: true });
+    // after the new panel is shown: the page has another height by then
+    requestAnimationFrame(() => refs.current[next]?.scrollIntoView?.({ block: "start" }));
+  };
+
   return (
     <>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="mb-6 grid grid-cols-4 gap-2 sm:flex sm:gap-3">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="mb-6 grid grid-cols-5 gap-1.5 sm:flex sm:gap-3">
         {tabs.map((tab, i) => (
           <button
             key={tab.id}
@@ -41,19 +52,19 @@ export default function UseTabs({ tabs, label }: { tabs: UseTab[]; label: string
             aria-controls={`uses-panel-${tab.id}`}
             tabIndex={i === open ? 0 : -1}
             onClick={() => setOpen(i)}
-            className={`min-h-[52px] rounded-[12px] border px-1 py-2 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-olive-700 sm:px-6 ${
+            className={`min-h-[52px] scroll-mt-24 rounded-[12px] border px-1 py-2 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-olive-700 sm:px-6 ${
               i === open
                 ? "border-brand-olive-700 bg-brand-olive-700 text-white"
                 : "border-brand-bone-400 bg-white text-brand-charcoal hover:border-brand-olive-700"
             }`}
           >
-            <span className="block text-sm font-bold sm:text-base">{tab.label}</span>
+            <span className="block whitespace-nowrap text-xs font-bold sm:text-base">{tab.label}</span>
             <span className={`block text-[11px] sm:text-xs ${i === open ? "text-white" : "text-brand-gray"}`}>{tab.count}</span>
           </button>
         ))}
       </div>
       {tabs.map((tab, i) => (
-        <div key={tab.id} role="tabpanel" id={`uses-panel-${tab.id}`} aria-labelledby={`uses-tab-${tab.id}`} hidden={i !== open}>
+        <div key={tab.id} role="tabpanel" id={`uses-panel-${tab.id}`} aria-labelledby={`uses-tab-${tab.id}`} hidden={i !== open} onClick={onPanelClick}>
           {tab.panel}
         </div>
       ))}

@@ -6,10 +6,12 @@ import { NextIntlClientProvider } from "next-intl";
 import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
+import CardPhotos from "./components/CardPhotos";
 import LifeCard from "./components/LifeCard";
 import UseCard from "./components/UseCard";
 import UseGroups from "./components/UseGroups";
 import { LIFE_GALLERIES, findGallery, gallerySize, lifeImagePath } from "./galleries";
+import { OTHER_SIZES } from "./otherSizes";
 import { likelyRoute } from "./packageLine";
 import { findUse } from "./uses";
 
@@ -47,7 +49,9 @@ describe("gallery data", () => {
   it("counts the covered terrace as a module", () => {
     expect(LIFE_GALLERIES.map((g) => [g.slug, g.cells.length, gallerySize(g).areaM2])).toEqual([
       ["gazebo", 1, 9], ["summer-kitchen", 1, 9], ["garden-storage", 1, 9],
-      ["garden-office", 1, 9], ["craft-workshop", 1, 9], ["sauna", 2, 17.25], ["guest-room", 2, 17.25], ["two-terrace", 3, 25.5], ["three-terrace", 4, 33.75], ["l-house", 5, 41.31],
+      ["office-terrace", 2, 17.25], ["garden-office", 1, 9], ["craft-workshop", 1, 9], ["music-room", 1, 9], ["library", 1, 9], ["playroom", 1, 9],
+      ["sauna", 2, 17.25], ["guest-room", 2, 17.25], ["lounge", 2, 17.25], ["art-studio", 2, 17.25], ["home-gym", 2, 17.25],
+      ["two-terrace", 3, 25.5], ["kitchen-dining-storage", 3, 25.5], ["three-terrace", 4, 33.75], ["lounge-kitchen-terrace", 4, 33.06], ["l-house", 5, 41.31],
     ]);
   });
 
@@ -99,14 +103,42 @@ describe("gallery card", () => {
     expect(screen.getByTestId("package-life-l-house").textContent).toBe("Casă mică: la cerere, de regulă autorizație");
   });
 
-  it("home page: galleries in every group, the L house after the tabs", () => {
+  it("home page: a large card only for a build without a small card, the L house under five modules", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
     expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
-      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop"], ["life-sauna", "life-guest-room"], ["life-two-terrace"], ["life-three-terrace"],
+      ["life-garden-office"], [], [], [], ["life-l-house"],
     ]);
-    const house = screen.getByTestId("life-l-house");
-    expect(house.closest("[role=tabpanel]")).toBeNull();
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs[4].textContent).toBe("5 module1 exemplu");
+    expect(panels[4].textContent).toContain("8,5 × 5,75 m · 41,31 m²");
+  });
+
+  it("a covered terrace counts as a module: the name says the same number as the size line", () => {
+    for (const { showcase: s } of [ro, en, nl]) for (const g of LIFE_GALLERIES) {
+      expect(s.life.items[g.slug as keyof typeof s.life.items].name, g.slug).toMatch(new RegExp(`: ${g.cells.length} modul`));
+    }
+  });
+});
+
+describe("other sizes", () => {
+  it("shows every other size once in each group, smallest first, with a picture we have", () => {
+    for (const [group, pics] of Object.entries(OTHER_SIZES)) {
+      const sizes = pics.map((p) => findGallery(p.slug)!.cells.length);
+      expect(sizes, group).toEqual([1, 2, 3, 4, 5].filter((n) => n !== Number(group)));
+      for (const p of pics) expect(findGallery(p.slug)!.sets.flat(), group).toContainEqual({ file: p.file, scene: p.scene });
+    }
+  });
+
+  it("carries the AI label and opens the group of that size", () => {
+    render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
+    const cards = within(screen.getByTestId("other-sizes-1")).getAllByRole("button");
+    expect(cards).toHaveLength(4);
+    for (const c of cards) expect(c.textContent).toContain(ro.showcase.life.badge);
+    fireEvent.click(within(cards[1]).getByText("Vezi exemplele cu 3 module →"));
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((x) => x.getAttribute("aria-selected"))).toEqual(["false", "false", "true", "false", "false"]);
+    expect(document.activeElement).toBe(tabs[2]);
   });
 });
 
@@ -145,7 +177,8 @@ describe("list card", () => {
   });
 
   it("a model with one picture has no arrows", () => {
-    card("music-room");
+    const slide = { src: "/images/uses/music-room.jpg", alt: concept, badge: concept };
+    render(<CardPhotos slides={[slide]} href="/uses/music-room" labels={{ prev: ro.showcase.life.prev, next: ro.showcase.life.next }} priority={false} />);
     expect(screen.getByText(concept)).toBeTruthy();
     expect(screen.queryByLabelText(ro.showcase.life.next)).toBeNull();
   });

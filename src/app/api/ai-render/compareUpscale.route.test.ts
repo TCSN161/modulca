@@ -9,7 +9,10 @@ const h = vi.hoisted(() => ({
   engineCalls: [] as Array<{ id: string; tier?: string; userId?: string }>,
   okEngines: new Set<string>(),
   prodiaOk: true,
+  admin: true,
 }));
+
+vi.mock("@/shared/server/admin", () => ({ isAdminRequest: vi.fn(async () => h.admin) }));
 
 vi.mock("@/shared/server/serverTier", () => ({ getServerTier: vi.fn(async () => h.ctx) }));
 vi.mock("@/shared/server/quota", () => ({
@@ -50,10 +53,39 @@ function nextReq(url: string, init?: RequestInit) {
 beforeEach(() => {
   h.ctx = { userId: "u1", tier: "free", effectiveTier: "premium", quotaSubject: "user:u1" };
   h.budget = 99; h.consumed = 0; h.refunds = 0; h.engineCalls = [];
-  h.okEngines = new Set(["cloudflare", "pollinations", "fal"]); h.prodiaOk = true;
+  h.okEngines = new Set(["cloudflare", "pollinations", "fal"]); h.prodiaOk = true; h.admin = true;
+  vi.unstubAllEnvs();
+  vi.stubEnv("AI_ENGINES_DISABLED", "");
 });
 
 describe("/api/ai-render/compare server tier + quota", () => {
+  it("is for admins only: anybody else gets 403, no engine runs, nothing is consumed", async () => {
+    h.admin = false;
+    const { GET } = await import("./compare/route");
+    const res = await GET(nextReq("http://x/api/ai-render/compare?engines=cloudflare"));
+    expect(res.status).toBe(403);
+    expect(h.engineCalls).toHaveLength(0);
+    expect(h.consumed).toBe(0);
+  });
+
+  it("does not wake up an engine that was stopped", async () => {
+    vi.stubEnv("AI_ENGINES_DISABLED", "pollinations");
+    const { GET } = await import("./compare/route");
+    const res = await GET(nextReq("http://x/api/ai-render/compare?engines=cloudflare,pollinations"));
+    expect(res.status).toBe(200);
+    expect(h.engineCalls.map((c) => c.id)).toEqual(["cloudflare"]);
+    expect(h.consumed).toBe(1);
+  });
+
+  it("the spending summary is for admins only", async () => {
+    const { GET } = await import("./budget/route");
+    expect((await GET(nextReq("http://x/api/ai-render/budget"))).status).toBe(200);
+    h.admin = false;
+    const res = await GET(nextReq("http://x/api/ai-render/budget"));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "Admin account required" });
+  });
+
   it("non-paying user never reaches paid engines, even with ?tier=paid", async () => {
     const { GET } = await import("./compare/route");
     const res = await GET(nextReq("http://x/api/ai-render/compare?engines=cloudflare,fal&tier=all"));

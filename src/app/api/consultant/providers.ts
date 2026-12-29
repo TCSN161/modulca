@@ -12,6 +12,7 @@
  *   groq                gpt-oss-120b       (free, small daily limit for the whole org)
  *   together            not in any chain (free tier ended Jul 2026), kept for re-enable
  */
+import { dropUnfinishedEnd } from "./legalNote";
 import {
   CONSULTANT_CLAUDE_CHEAP_EFFORT,
   CONSULTANT_CLAUDE_CHEAP_MODEL,
@@ -97,7 +98,10 @@ export const ALL_PROVIDERS: Record<string, Provider> = {
     model: "openai/gpt-oss-120b",
     keyEnv: "GROQ_API_KEY",
     buildHeaders: bearer,
-    buildBody: (messages, maxTokens) => ({ model: "openai/gpt-oss-120b", messages, max_tokens: maxTokens, temperature: 0.7 }),
+    // Thinking counts against max_tokens: keep it low, or long answers are cut. Low temperature: law facts must stay exact.
+    buildBody: (messages, maxTokens) => ({
+      model: "openai/gpt-oss-120b", messages, max_tokens: maxTokens, temperature: 0.3, reasoning_effort: "low",
+    }),
     extractReply: openAiReply,
   },
   together: {
@@ -150,5 +154,7 @@ export async function runProvider(p: Provider, input: RunInput): Promise<Provide
   const text = p.extractReply(data);
   if (!text || !text.trim()) return null;
   const usage = usageFromOpenAiShape(data);
-  return { text, costUsd: usage ? costFromUsage(p.model, usage) : undefined };
+  const cut = data?.choices?.[0]?.finish_reason === "length";
+  if (cut) console.warn(`[consultant] ${p.id} answer cut by the length limit`);
+  return { text: cut ? dropUnfinishedEnd(text) : text, costUsd: usage ? costFromUsage(p.model, usage) : undefined };
 }
