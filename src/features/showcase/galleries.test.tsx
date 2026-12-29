@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
+import CardPhotos from "./components/CardPhotos";
 import LifeCard from "./components/LifeCard";
 import UseCard from "./components/UseCard";
 import UseGroups from "./components/UseGroups";
@@ -47,7 +48,9 @@ describe("gallery data", () => {
   it("counts the covered terrace as a module", () => {
     expect(LIFE_GALLERIES.map((g) => [g.slug, g.cells.length, gallerySize(g).areaM2])).toEqual([
       ["gazebo", 1, 9], ["summer-kitchen", 1, 9], ["garden-storage", 1, 9],
-      ["garden-office", 1, 9], ["craft-workshop", 1, 9], ["sauna", 2, 17.25], ["guest-room", 2, 17.25], ["two-terrace", 3, 25.5], ["three-terrace", 4, 33.75], ["l-house", 5, 41.31],
+      ["office-terrace", 2, 17.25], ["garden-office", 1, 9], ["craft-workshop", 1, 9], ["music-room", 1, 9], ["library", 1, 9], ["playroom", 1, 9],
+      ["sauna", 2, 17.25], ["guest-room", 2, 17.25], ["lounge", 2, 17.25], ["art-studio", 2, 17.25], ["home-gym", 2, 17.25],
+      ["two-terrace", 3, 25.5], ["kitchen-dining-storage", 3, 25.5], ["three-terrace", 4, 33.75], ["lounge-kitchen-terrace", 4, 33.06], ["l-house", 5, 41.31],
     ]);
   });
 
@@ -103,7 +106,8 @@ describe("gallery card", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
     expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
-      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop"], ["life-sauna", "life-guest-room"], ["life-two-terrace"], ["life-three-terrace"], ["life-l-house"],
+      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop", "life-music-room", "life-library", "life-playroom"],
+      ["life-office-terrace", "life-sauna", "life-guest-room", "life-lounge", "life-art-studio", "life-home-gym"], ["life-two-terrace", "life-kitchen-dining-storage"], ["life-three-terrace", "life-lounge-kitchen-terrace"], ["life-l-house"],
     ]);
     const tabs = screen.getAllByRole("tab");
     expect(tabs[4].textContent).toBe("5 module1 exemplu");
@@ -152,7 +156,8 @@ describe("list card", () => {
   });
 
   it("a model with one picture has no arrows", () => {
-    card("music-room");
+    const slide = { src: "/images/uses/music-room.jpg", alt: concept, badge: concept };
+    render(<CardPhotos slides={[slide]} href="/uses/music-room" labels={{ prev: ro.showcase.life.prev, next: ro.showcase.life.next }} priority={false} />);
     expect(screen.getByText(concept)).toBeTruthy();
     expect(screen.queryByLabelText(ro.showcase.life.next)).toBeNull();
   });

@@ -2176,6 +2176,42 @@
         "guest-room": {
           "name": "Guest house: 2 modules",
           "text": "A bedroom with a glass front and a bathroom. People sleep in it, so it usually needs a building permit."
+        },
+        "music-room": {
+          "name": "Music room: 1 module",
+          "text": "One closed module, with room for instruments and a corner to sit. Sound insulation is agreed with the producer."
+        },
+        "library": {
+          "name": "Library: 1 module",
+          "text": "A full bookcase, an armchair and a window seat, in one closed module with a glass front."
+        },
+        "playroom": {
+          "name": "Games room: 1 module",
+          "text": "A table, a bench and chairs for games and homework, in one closed module."
+        },
+        "office-terrace": {
+          "name": "Office with terrace: 2 modules",
+          "text": "A closed office and a covered terrace, which is a module too."
+        },
+        "lounge": {
+          "name": "Lounge and pool house: 2 modules",
+          "text": "The summer kitchen and the sitting area are two open modules under one roof. The pool is not included."
+        },
+        "art-studio": {
+          "name": "Artist studio: 2 modules",
+          "text": "One module to work in, with an easel and shelves, and one with a desk and a place to rest."
+        },
+        "home-gym": {
+          "name": "Home gym: 2 modules",
+          "text": "One module for equipment and one left free for floor exercises. The equipment is not included."
+        },
+        "kitchen-dining-storage": {
+          "name": "Summer kitchen, dining and storage: 3 modules",
+          "text": "Two open modules, for cooking and eating, and a closed shed at the end."
+        },
+        "lounge-kitchen-terrace": {
+          "name": "Lounge, kitchen, terrace and storage: 4 modules",
+          "text": "Four modules in a square: sitting area and terrace in front, kitchen and shed behind."
         }
       }
     }
