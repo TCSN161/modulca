@@ -1,284 +1,222 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useDataText } from "@/i18n/useDataText";
+import { cn } from "@/shared/utils/cn";
 import { useDesignStore } from "../../store";
 import type { MoodboardPin } from "../../store";
 import { STYLE_DIRECTIONS } from "../../styles";
+import BoardFolders from "./BoardFolders";
+import { foldersOf, linkProblem, loadsAsImage, shrinkUpload } from "./boardImages";
 
-function pinId() {
-  return `pin-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-}
+const pinId = () => `pin-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+const BTN = "inline-flex min-h-[40px] items-center rounded-lg border px-3 text-sm font-medium transition-colors";
+const PLAIN = "border-gray-300 text-gray-700 hover:bg-gray-100";
 
-/** Heights cycle for masonry effect */
-const HEIGHTS = [180, 220, 160, 200, 240, 170];
+const CURATED = STYLE_DIRECTIONS.flatMap((style) =>
+  [...style.moodImages, ...style.renderImages].map((img) => ({ url: img.url, label: `${style.label} — ${img.label}`, styleId: style.id })),
+);
+
+type Notice = "badLink" | "pinterestPage" | "badFile" | null;
 
 export default function Moodboard() {
-  const moodboardPins = useDesignStore((s) => s.moodboardPins);
-  const addMoodboardPin = useDesignStore((s) => s.addMoodboardPin);
-  const removeMoodboardPin = useDesignStore((s) => s.removeMoodboardPin);
+  const pins = useDesignStore((s) => s.moodboardPins);
+  const addPin = useDesignStore((s) => s.addMoodboardPin);
+  const setPins = useDesignStore((s) => s.reorderMoodboardPins);
   const styleDirection = useDesignStore((s) => s.styleDirection);
   const t = useTranslations("style");
   const d = useDataText();
 
   // Pin labels are stored in English ("Style — Photo"); translate for display only
-  const shownLabel = (label: string) =>
-    label === "Web image" ? t("webImage") : label.split(" — ").map(d).join(" — ");
+  const shownLabel = (label: string) => (label === "Web image" ? t("webImage") : label.split(" — ").map(d).join(" — "));
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [active, setActive] = useState<string | null>(null);
+  /** A new folder is remembered here until its first picture arrives. */
+  const [emptyFolders, setEmptyFolders] = useState<string[]>([]);
   const [urlInput, setUrlInput] = useState("");
-  const [showUrlInput, setShowUrlInput] = useState(false);
+  const [showUrl, setShowUrl] = useState(false);
   const [showCurated, setShowCurated] = useState(false);
-  const [dragOverId, setDragOverId] = useState<string | null>(null);
-  const dragItemRef = useRef<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<Notice>(null);
+  const [removed, setRemoved] = useState<{ pin: MoodboardPin; at: number } | null>(null);
+  const [dragOver, setDragOver] = useState<string | null>(null);
+  const dragged = useRef<string | null>(null);
 
-  // Collect curated images from all styles
-  const curatedImages = STYLE_DIRECTIONS.flatMap((style) => [
-    ...style.moodImages.map((img) => ({
-      url: img.url,
-      label: `${style.label} — ${img.label}`,
-      styleId: style.id,
-    })),
-    ...style.renderImages.map((img) => ({
-      url: img.url,
-      label: `${style.label} — ${img.label}`,
-      styleId: style.id,
-    })),
-  ]);
-
-  // Filter curated: show selected style first, then others
-  const sortedCurated = [...curatedImages].sort((a, b) => {
-    if (styleDirection) {
-      if (a.styleId === styleDirection && b.styleId !== styleDirection) return -1;
-      if (b.styleId === styleDirection && a.styleId !== styleDirection) return 1;
-    }
-    return 0;
-  });
-
-  /** Auto-populate moodboard with all curated images for the selected style */
-  const handleAutoPopulate = useCallback(() => {
-    if (!styleDirection) return;
-    const styleImages = curatedImages.filter((img) => img.styleId === styleDirection);
-    let added = 0;
-    for (const img of styleImages) {
-      if (moodboardPins.some((p) => p.imageUrl === img.url)) continue;
-      addMoodboardPin({
-        id: pinId(),
-        imageUrl: img.url,
-        label: img.label,
-        source: "curated",
-      });
-      added++;
-    }
-    return added;
-  }, [styleDirection, curatedImages, moodboardPins, addMoodboardPin]);
-
-  const handleFileUpload = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const files = e.target.files;
-      if (!files) return;
-      Array.from(files).forEach((file) => {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const pin: MoodboardPin = {
-            id: pinId(),
-            imageUrl: reader.result as string,
-            label: file.name.replace(/\.[^.]+$/, ""),
-            source: "upload",
-          };
-          addMoodboardPin(pin);
-        };
-        reader.readAsDataURL(file);
-      });
-      // Reset input so same file can be re-selected
-      e.target.value = "";
-    },
-    [addMoodboardPin]
+  const folders = useMemo(() => [...new Set([...foldersOf(pins), ...emptyFolders])], [pins, emptyFolders]);
+  const shown = active === null ? pins : pins.filter((p) => p.folder === active);
+  const curated = useMemo(
+    () => [...CURATED].sort((a, b) => Number(b.styleId === styleDirection) - Number(a.styleId === styleDirection)),
+    [styleDirection],
   );
 
-  const handleAddUrl = useCallback(() => {
+  const add = (imageUrl: string, label: string, source: MoodboardPin["source"]) =>
+    addPin({ id: pinId(), imageUrl, label, source, ...(active ? { folder: active } : {}) });
+
+  const addFiles = async (files: File[]) => {
+    if (files.length === 0) return;
+    setBusy(true);
+    setNotice(null);
+    for (const file of files) {
+      const url = await shrinkUpload(file);
+      if (url) add(url, file.name.replace(/\.[^.]+$/, ""), "upload");
+      else setNotice("badFile");
+    }
+    setBusy(false);
+  };
+
+  // Ctrl+V with a copied picture, anywhere on the board except in a text field
+  const addFilesRef = useRef(addFiles);
+  useEffect(() => {
+    addFilesRef.current = addFiles;
+  });
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const files = Array.from(e.clipboardData?.files ?? []).filter((f) => f.type.startsWith("image/"));
+      if (files.length > 0) void addFilesRef.current(files);
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, []);
+
+  const addLink = async () => {
     const url = urlInput.trim();
     if (!url) return;
-    const pin: MoodboardPin = {
-      id: pinId(),
-      imageUrl: url,
-      label: "Web image",
-      source: "url",
-    };
-    addMoodboardPin(pin);
+    const problem = linkProblem(url);
+    if (problem) return setNotice(problem === "pinterestPage" ? "pinterestPage" : "badLink");
+    setBusy(true);
+    const ok = await loadsAsImage(url);
+    setBusy(false);
+    if (!ok) return setNotice("badLink");
+    add(url, "Web image", "url");
+    setNotice(null);
     setUrlInput("");
-    setShowUrlInput(false);
-  }, [urlInput, addMoodboardPin]);
+    setShowUrl(false);
+  };
 
-  const handleAddCurated = useCallback(
-    (url: string, label: string) => {
-      // Don't add duplicates
-      if (moodboardPins.some((p) => p.imageUrl === url)) return;
-      const pin: MoodboardPin = {
-        id: pinId(),
-        imageUrl: url,
-        label,
-        source: "curated",
-      };
-      addMoodboardPin(pin);
-    },
-    [addMoodboardPin, moodboardPins]
-  );
+  const fillWithStyle = () => {
+    for (const img of CURATED) {
+      if (img.styleId === styleDirection && !pins.some((p) => p.imageUrl === img.url)) add(img.url, img.label, "curated");
+    }
+  };
 
-  // Drag reorder handlers
-  const handleDragStart = useCallback((id: string) => {
-    dragItemRef.current = id;
-  }, []);
+  const remove = (pin: MoodboardPin) => {
+    setRemoved({ pin, at: pins.indexOf(pin) });
+    setPins(pins.filter((p) => p.id !== pin.id));
+    if (pin.folder) setEmptyFolders((f) => [...f, pin.folder!]);
+  };
+  const undoRemove = () => {
+    if (!removed) return;
+    const next = [...pins];
+    next.splice(removed.at, 0, removed.pin);
+    setPins(next);
+    setRemoved(null);
+  };
 
-  const handleDragOver = useCallback(
-    (e: React.DragEvent, id: string) => {
-      e.preventDefault();
-      if (dragItemRef.current && dragItemRef.current !== id) {
-        setDragOverId(id);
-      }
-    },
-    []
-  );
+  const moveTo = (id: string, folder: string) => {
+    const from = pins.find((p) => p.id === id)?.folder;
+    if (from) setEmptyFolders((f) => [...f, from]);
+    setPins(pins.map((p) => (p.id === id ? { ...p, folder: folder || undefined } : p)));
+  };
+  const renameFolder = (from: string, to: string) => {
+    setPins(pins.map((p) => (p.folder === from ? { ...p, folder: to } : p)));
+    setEmptyFolders((f) => [...f.filter((x) => x !== from), to]);
+    setActive(to);
+  };
+  /** The folder goes, its pictures stay on the board. */
+  const dissolveFolder = (folder: string) => {
+    setPins(pins.map((p) => (p.folder === folder ? { ...p, folder: undefined } : p)));
+    setEmptyFolders((f) => f.filter((x) => x !== folder));
+    setActive(null);
+  };
 
-  const handleDrop = useCallback(
-    (targetId: string) => {
-      const srcId = dragItemRef.current;
-      if (!srcId || srcId === targetId) {
-        setDragOverId(null);
-        return;
-      }
-      const pins = [...moodboardPins];
-      const srcIdx = pins.findIndex((p) => p.id === srcId);
-      const tgtIdx = pins.findIndex((p) => p.id === targetId);
-      if (srcIdx === -1 || tgtIdx === -1) {
-        setDragOverId(null);
-        return;
-      }
-      const [moved] = pins.splice(srcIdx, 1);
-      pins.splice(tgtIdx, 0, moved);
-      useDesignStore.getState().reorderMoodboardPins(pins);
-      dragItemRef.current = null;
-      setDragOverId(null);
-    },
-    [moodboardPins]
-  );
-
-  const handleDragEnd = useCallback(() => {
-    dragItemRef.current = null;
-    setDragOverId(null);
-  }, []);
+  const dropOn = (targetId: string) => {
+    const from = pins.findIndex((p) => p.id === dragged.current);
+    const to = pins.findIndex((p) => p.id === targetId);
+    setDragOver(null);
+    dragged.current = null;
+    if (from === -1 || to === -1 || from === to) return;
+    const next = [...pins];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    setPins(next);
+  };
 
   return (
-    <div>
-      {/* Header + actions */}
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-brand-teal-800">
-            {t("boardTitle")}
-          </h2>
-          <p className="text-sm text-gray-500">
-            {t("boardText")}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowCurated(!showCurated)}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-              showCurated
-                ? "border-brand-amber-500 bg-brand-amber-50 text-brand-amber-700"
-                : "border-gray-300 text-gray-600 hover:bg-gray-100"
-            }`}
-          >
-            {showCurated ? t("hideLibrary") : t("browseLibrary")}
-          </button>
-          {styleDirection && (
-            <button
-              onClick={handleAutoPopulate}
-              className="rounded-lg border border-brand-teal-300 bg-brand-teal-50 px-3 py-1.5 text-xs font-medium text-brand-teal-700 hover:bg-brand-teal-100 transition-colors"
-              title={t("autoFillTitle")}
-            >
-              {t("autoFill")}
-            </button>
-          )}
-          <button
-            onClick={() => setShowUrlInput(!showUrlInput)}
-            className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-100 transition-colors"
-          >
-            {t("pasteUrl")}
-          </button>
-          <button
-            onClick={() => fileInputRef.current?.click()}
-            className="rounded-lg bg-brand-teal-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-teal-700 transition-colors"
-          >
-            {t("uploadPhotos")}
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleFileUpload}
-            className="hidden"
-          />
-        </div>
+    <div
+      onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); }}
+      onDrop={(e) => {
+        if (e.dataTransfer.files.length === 0) return;
+        e.preventDefault();
+        void addFiles(Array.from(e.dataTransfer.files));
+      }}
+    >
+      <h2 className="text-lg font-bold text-brand-teal-800">{t("boardTitle")}</h2>
+      <p className="mb-3 text-sm text-gray-500">{t("boardText")}</p>
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => fileInput.current?.click()} className={cn(BTN, "border-brand-olive-700 bg-brand-olive-700 text-white")}>{t("uploadPhotos")}</button>
+        <button type="button" onClick={() => { setShowUrl(!showUrl); setNotice(null); }} aria-expanded={showUrl} className={cn(BTN, PLAIN)}>{t("pasteUrl")}</button>
+        <button type="button" onClick={() => setShowCurated(!showCurated)} aria-expanded={showCurated} className={cn(BTN, PLAIN)}>{showCurated ? t("hideLibrary") : t("browseLibrary")}</button>
+        {styleDirection && <button type="button" onClick={fillWithStyle} title={t("autoFillTitle")} className={cn(BTN, PLAIN)}>{t("autoFill")}</button>}
+        <input
+          ref={fileInput}
+          type="file"
+          accept="image/*"
+          multiple
+          aria-label={t("uploadPhotos")}
+          className="hidden"
+          onChange={(e) => {
+            void addFiles(Array.from(e.target.files ?? []));
+            e.target.value = ""; // the same file can be chosen again
+          }}
+        />
       </div>
 
-      {/* URL input */}
-      {showUrlInput && (
-        <div className="mb-4 flex items-center gap-2">
-          <input
-            type="url"
-            value={urlInput}
-            onChange={(e) => setUrlInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleAddUrl()}
-            placeholder="https://example.com/image.jpg"
-            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500"
-          />
-          <button
-            onClick={handleAddUrl}
-            className="rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600"
-          >
-            {t("add")}
-          </button>
-        </div>
+      {showUrl && (
+        <form className="mb-4" onSubmit={(e) => { e.preventDefault(); void addLink(); }}>
+          <div className="flex items-center gap-2">
+            <input type="url" value={urlInput} onChange={(e) => setUrlInput(e.target.value)} aria-label={t("pasteUrl")} placeholder="https://example.com/image.jpg" className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-gray-300 px-3 text-base sm:text-sm" />
+            <button type="submit" disabled={busy} className="btn-primary min-h-[44px] px-4 text-sm">{t("add")}</button>
+          </div>
+          <p className="mt-2 text-xs text-gray-500">{t("linkHelp")}</p>
+        </form>
       )}
 
-      {/* Curated library grid */}
+      <div role="status">
+        {busy && <p className="mb-3 text-sm text-gray-600">{t("working")}</p>}
+        {notice && <p className="mb-3 rounded-lg bg-brand-amber-50 p-3 text-sm text-brand-charcoal">{t(`problem_${notice}`)}</p>}
+        {removed && (
+          <p className="mb-3 flex items-center gap-3 text-sm text-gray-600">
+            {t("removed")}
+            <button type="button" onClick={undoRemove} className="min-h-[40px] font-semibold text-brand-olive-700 underline">{t("undoRemove")}</button>
+          </p>
+        )}
+      </div>
+
+      <BoardFolders
+        folders={folders}
+        active={active}
+        total={pins.length}
+        countOf={(f) => pins.filter((p) => p.folder === f).length}
+        onOpen={setActive}
+        onCreate={(name) => { setEmptyFolders((f) => [...f, name]); setActive(name); }}
+        onRename={renameFolder}
+        onDissolve={dissolveFolder}
+      />
+
       {showCurated && (
         <div className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4">
-          <h3 className="mb-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
-            {t("curatedTitle")}
-          </h3>
-          <div className="grid grid-cols-4 gap-2">
-            {sortedCurated.map((img) => {
-              const alreadyAdded = moodboardPins.some(
-                (p) => p.imageUrl === img.url
-              );
+          <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">{t("curatedTitle")}</h3>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {curated.map((img) => {
+              const have = pins.some((p) => p.imageUrl === img.url);
               return (
-                <button
-                  key={img.url}
-                  onClick={() => handleAddCurated(img.url, img.label)}
-                  disabled={alreadyAdded}
-                  className={`group relative overflow-hidden rounded-lg border transition-all ${
-                    alreadyAdded
-                      ? "border-green-300 opacity-60"
-                      : "border-gray-200 hover:border-brand-amber-400 hover:shadow-md"
-                  }`}
-                >
-                  <div className="aspect-[4/3] w-full">
-                    <img
-                      src={img.url}
-                      alt={shownLabel(img.label)}
-                      className="h-full w-full object-cover"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = "none";
-                      }}
-                    />
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-black/50 px-2 py-1 text-[9px] text-white backdrop-blur-sm">
-                    {alreadyAdded ? t("added") : shownLabel(img.label)}
-                  </div>
+                <button key={img.url} type="button" onClick={() => add(img.url, img.label, "curated")} disabled={have} className={cn("overflow-hidden rounded-lg border bg-white text-left", have ? "border-green-300 opacity-60" : "border-gray-200 hover:border-brand-olive-700")}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.url} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <span className="block px-2 py-1.5 text-xs text-gray-700">{have ? t("added") : shownLabel(img.label)}</span>
                 </button>
               );
             })}
@@ -286,93 +224,42 @@ export default function Moodboard() {
         </div>
       )}
 
-      {/* Moodboard pins — Pinterest masonry */}
-      {moodboardPins.length === 0 ? (
-        <div
-          onClick={() => fileInputRef.current?.click()}
-          className="flex min-h-[300px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 text-center hover:border-brand-amber-400 hover:bg-brand-amber-50/30 transition-colors"
-        >
-          <svg
-            className="mb-3 h-12 w-12 text-gray-300"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={1}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-            />
-          </svg>
-          <p className="text-sm font-medium text-gray-500">
-            {t("startBoard")}
-          </p>
-          <p className="mt-1 text-xs text-gray-400">
-            {t("startBoardText")}
-          </p>
-        </div>
+      {shown.length === 0 ? (
+        <button type="button" onClick={() => fileInput.current?.click()} className="flex min-h-[220px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 text-center hover:border-brand-olive-700">
+          <span className="text-sm font-medium text-gray-700">{active ? t("emptyFolder") : t("startBoard")}</span>
+          <span className="mt-1 text-xs text-gray-500">{t("startBoardText")}</span>
+        </button>
       ) : (
-        <div
-          style={{
-            columns: moodboardPins.length <= 2 ? 2 : 3,
-            columnGap: "12px",
-          }}
-        >
-          {moodboardPins.map((pin, i) => (
-            <div
+        <ul className="columns-2 gap-3 lg:columns-3" data-testid="board-pictures">
+          {shown.map((pin) => (
+            <li
               key={pin.id}
               draggable
-              onDragStart={() => handleDragStart(pin.id)}
-              onDragOver={(e) => handleDragOver(e, pin.id)}
-              onDrop={() => handleDrop(pin.id)}
-              onDragEnd={handleDragEnd}
-              className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-lg border bg-white shadow-sm transition-all cursor-grab active:cursor-grabbing ${
-                dragOverId === pin.id
-                  ? "border-brand-amber-500 ring-2 ring-brand-amber-200"
-                  : "border-gray-200 hover:shadow-md"
-              }`}
+              onDragStart={() => { dragged.current = pin.id; }}
+              onDragOver={(e) => { e.preventDefault(); if (dragged.current && dragged.current !== pin.id) setDragOver(pin.id); }}
+              onDrop={() => dropOn(pin.id)}
+              onDragEnd={() => { dragged.current = null; setDragOver(null); }}
+              className={cn("relative mb-3 break-inside-avoid overflow-hidden rounded-lg border bg-white", dragOver === pin.id ? "border-brand-amber-500 ring-2 ring-brand-amber-200" : "border-gray-200")}
             >
-              <div
-                className="w-full overflow-hidden"
-                style={{ height: HEIGHTS[i % HEIGHTS.length] }}
-              >
-                <img
-                  src={pin.imageUrl}
-                  alt={shownLabel(pin.label)}
-                  className="h-full w-full object-cover"
-                  onError={(e) => {
-                    const el = e.target as HTMLImageElement;
-                    el.style.display = "none";
-                    el.parentElement!.style.backgroundColor = "#e5e7eb";
-                  }}
-                />
-              </div>
-              <div className="flex items-center justify-between px-3 py-2">
-                <span className="text-xs font-medium text-gray-700 truncate">
-                  {shownLabel(pin.label)}
-                </span>
-                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-medium text-gray-400">
-                  {t(`source_${pin.source}`)}
-                </span>
-              </div>
-              {/* Remove button */}
-              <button
-                onClick={() => removeMoodboardPin(pin.id)}
-                className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-red-500"
-              >
-                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={pin.imageUrl} alt={shownLabel(pin.label)} className="block min-h-[60px] w-full bg-gray-100" />
+              <button type="button" onClick={() => remove(pin)} aria-label={`${t("removePicture")}: ${shownLabel(pin.label)}`} className="absolute right-1.5 top-1.5 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-lg text-white hover:bg-red-600">
+                <span aria-hidden="true">×</span>
               </button>
-            </div>
+              <div className="p-2">
+                <p className="truncate text-xs text-gray-700">{shownLabel(pin.label)}</p>
+                {folders.length > 0 && (
+                  <select value={pin.folder ?? ""} onChange={(e) => moveTo(pin.id, e.target.value)} aria-label={`${t("moveToFolder")}: ${shownLabel(pin.label)}`} className="mt-1 min-h-[40px] w-full rounded-md border border-gray-200 bg-white px-2 text-xs text-gray-700">
+                    <option value="">{t("noFolder")}</option>
+                    {folders.map((f) => <option key={f} value={f}>{f}</option>)}
+                  </select>
+                )}
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-
-      <div className="mt-4 text-center text-xs text-gray-400">
-        {t("pins", { count: moodboardPins.length })}
-      </div>
+      <p className="mt-4 text-center text-xs text-gray-500">{t("pins", { count: pins.length })}</p>
     </div>
   );
 }

@@ -56,6 +56,8 @@ export interface MoodboardPin {
   imageUrl: string; // base64 data URL or external URL
   label: string;
   source: "upload" | "curated" | "url";
+  /** Folder on the inspiration board; none = only under "All". */
+  folder?: string;
 }
 
 export interface SavedRender {
@@ -661,10 +663,10 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
 /* ------------------------------------------------------------------ */
 
 if (typeof window !== "undefined") {
-  // Auto-save whenever modules change
+  // Auto-save whenever modules or the inspiration board change
   useDesignStore.subscribe(
     (state, prev) => {
-      if ((state.modules !== prev.modules || state.landBaseline !== prev.landBaseline) && state.modules.length > 0) {
+      if ((state.modules !== prev.modules || state.landBaseline !== prev.landBaseline || state.moodboardPins !== prev.moodboardPins) && state.modules.length > 0) {
         state.saveToLocalStorage();
       }
     },
