@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Heb ik een architectuuropleiding nodig?",
-          "answer": "Nee. De begeleide 13-stappen flow leidt je van locatieselectie tot indicatieve tekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
+          "answer": "Nee. We begeleiden je stap voor stap, van perceel tot indicatieve tekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
         },
         "q4": {
           "question": "Welke browsers worden ondersteund?",
@@ -618,7 +618,7 @@
         },
         "q2": {
           "question": "Hoe verloopt het Roemeense vergunningsproces?",
-          "answer": "Zes stappen: (1) Certificat de Urbanism (CU) van primărie — 30 dagen, (2) Technisch project (DTAC) getekend door een architect, (3) Goedkeuringen nutsvoorzieningen (avize), (4) Autorizație de Construire — 12 maanden geldig, (5) Bouw met toezicht op de bouwplaats (diriginte de șantier), (6) Eindcontrole + kadastrale registratie (intabulare)."
+          "answer": "Het hangt af van wat je bouwt. Een klein bijgebouw in een dorp kan vergunningsvrij zijn of alleen een melding vragen: zie “Wat kost mijn bijgebouw?”. Als een vergunning nodig is, zijn de stappen in het kort: (1) Certificat de Urbanism (CU) van primărie — 30 dagen, (2) Technisch project (DTAC) getekend door een architect, (3) Goedkeuringen nutsvoorzieningen (avize), (4) Autorizație de Construire — 12 maanden geldig, (5) Bouw met toezicht op de bouwplaats (diriginte de șantier), (6) Eindcontrole + kadastrale registratie (intabulare)."
         },
         "q3": {
           "question": "Hoe verloopt het Nederlandse vergunningsproces?",

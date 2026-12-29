@@ -83,7 +83,7 @@ export const AC_STEPS: RouteStep[] = [
     required: false,
     title: t("Aviz de securitate la incendiu", "Fire safety approval", "Brandveiligheidsadvies"),
     text: t(
-      "Doar dacă certificatul de urbanism îl cere. Nu presupuneți că o anexă mică este scutită sau obligată.",
+      "Doar dacă certificatul de urbanism îl cere. Nu presupune că o anexă mică este scutită sau obligată.",
       "Only if the urbanism certificate asks for it. Do not assume a small annex is either exempt or bound.",
       "Alleen als het stedenbouwkundig attest dit vraagt. Ga er niet van uit dat een klein bijgebouw vrijgesteld of verplicht is.",
     ),
@@ -157,7 +157,7 @@ export const AC_STEPS: RouteStep[] = [
     required: false,
     title: t("Diriginte de șantier", "Site supervisor", "Bouwtoezichter"),
     text: t(
-      "Verifică execuția pentru beneficiar și este independent de proiectant și constructor. Întrebați arhitectul dacă este obligatoriu pentru lucrarea dumneavoastră.",
+      "Verifică execuția pentru beneficiar și este independent de proiectant și constructor. Întreabă arhitectul dacă este obligatoriu pentru lucrarea ta.",
       "Checks the works on the owner's behalf, independently of designer and builder. Ask the architect whether it is mandatory for your works.",
       "Controleert de uitvoering namens de opdrachtgever, onafhankelijk van ontwerper en aannemer. Vraag de architect of dit voor uw werken verplicht is.",
     ),
@@ -170,7 +170,7 @@ export const AC_STEPS: RouteStep[] = [
     required: true,
     title: t("Înștiințare de începere și panou", "Start notice and site panel", "Startkennisgeving en bouwbord"),
     text: t(
-      "Înștiințați primăria emitentă și I.S.C. despre data începerii; proiectantul introduce documentele în Registrul Național al Construcțiilor; panoul se pune cel târziu la începere. Se pot executa în regie proprie doar anumite lucrări parter (garaje, terase, anexe gospodărești).",
+      "Înștiințează primăria emitentă și I.S.C. despre data începerii; proiectantul introduce documentele în Registrul Național al Construcțiilor; panoul se pune cel târziu la începere. Se pot executa în regie proprie doar anumite lucrări parter (garaje, terase, anexe gospodărești).",
       "Notify the issuing authority and the ISC of the start date; the designer enters the documents in the National Construction Register; put up the panel by the start. Only some ground-floor works may be self-built (garages, terraces, household annexes).",
       "Meld de startdatum aan de vergunningverlener en de ISC; de ontwerper voert de documenten in het Nationaal Bouwregister in; plaats het bord uiterlijk bij de start. Alleen bepaalde werken op de begane grond mogen in zelfbouw (garages, terrassen, bijgebouwen).",
     ),

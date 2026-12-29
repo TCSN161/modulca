@@ -6,7 +6,7 @@ function check(text: StepText, articles: string[]): RouteStep {
   return {
     id: "check",
     required: true,
-    title: t("Verificați condițiile", "Check the conditions", "Controleer de voorwaarden"),
+    title: t("Verifică condițiile", "Check the conditions", "Controleer de voorwaarden"),
     text,
     documents: [
       t("Documentația de urbanism aplicabilă terenului", "Urbanism documents that apply to the plot", "Stedenbouwkundige documenten die voor het perceel gelden"),
@@ -91,7 +91,7 @@ const start: RouteStep = {
   required: true,
   title: t("Începerea lucrărilor", "Start of works", "Start van de werken"),
   text: t(
-    "Începeți abia după termenul de mai jos; puneți panoul de identificare la loc vizibil. Lucrările se pot face de antreprenor sau în regie proprie. Formularul F-NOT_02 menționează alt mod de calcul: folosiți data mai târzie și întrebați primăria.",
+    "Începe abia după termenul de mai jos; pune panoul de identificare la loc vizibil. Lucrările se pot face de antreprenor sau în regie proprie. Formularul F-NOT_02 menționează alt mod de calcul: folosește data mai târzie și întreabă primăria.",
     "Start only after the term below and put up the site panel where it can be seen. A contractor or self-build may do the works. Form F-NOT_02 words the start date differently: use the later date and ask the town hall.",
     "Begin pas na de onderstaande termijn en plaats het bouwbord zichtbaar. Een aannemer of zelfbouw mag de werken uitvoeren. Formulier F-NOT_02 omschrijft de startdatum anders: neem de latere datum en vraag het gemeentehuis.",
   ),
@@ -115,7 +115,7 @@ const reception: RouteStep = {
   required: true,
   title: t("Recepția la terminarea lucrărilor", "Completion handover", "Oplevering"),
   text: t(
-    "Invitați reprezentantul primăriei (F-NOT_07, unde declarați și data începerii). Copia procesului-verbal se înregistrează în Registrul Național al Construcțiilor; până funcționează, se trimite la I.S.C.",
+    "Invită reprezentantul primăriei (F-NOT_07, unde declari și data începerii). Copia procesului-verbal se înregistrează în Registrul Național al Construcțiilor; până funcționează, se trimite la I.S.C.",
     "Invite a town hall representative (form F-NOT_07, which also states the start date). A copy of the report is registered in the National Construction Register; until that works, send it to the ISC.",
     "Nodig een vertegenwoordiger van het gemeentehuis uit (formulier F-NOT_07, met ook de startdatum). Een kopie van het proces-verbaal wordt in het Nationaal Bouwregister opgenomen; zolang dat niet werkt, stuurt u het naar de ISC.",
   ),
@@ -150,7 +150,7 @@ const common = [project, submit, decision, start, reception, landBook];
 export const N1_STEPS: RouteStep[] = [
   check(
     t(
-      "Anexă nouă, exterioară unei locuințe unifamiliale, în intravilan rural, în afara zonelor protejate și a zonelor de protecție, nu într-o localitate rurală din zonă metropolitană; cel mult 50 mp cumulat, inclusiv cele sub 20 mp cu fundație. Prudent: adunați și anexele existente.",
+      "Anexă nouă, exterioară unei locuințe unifamiliale, în intravilan rural, în afara zonelor protejate și a zonelor de protecție, nu într-o localitate rurală din zonă metropolitană; cel mult 50 mp cumulat, inclusiv cele sub 20 mp cu fundație. Prudent: adună și anexele existente.",
       "A new annex outside a single-family house, in a rural built-up area, outside protected and monument-protection zones, not in a rural place of a metropolitan area; at most 50 m² in total, including those under 20 m² with a foundation. To be safe, count existing annexes too.",
       "Een nieuw bijgebouw buiten een eengezinswoning, in landelijk binnengebied, buiten beschermde zones, niet in een landelijke plaats van een grootstedelijk gebied; samen hoogstens 50 m², ook die onder 20 m² met fundering. Tel voor de zekerheid ook bestaande bijgebouwen mee.",
     ),
@@ -162,7 +162,7 @@ export const N1_STEPS: RouteStep[] = [
 export const N2_STEPS: RouteStep[] = [
   check(
     t(
-      "Extindere sau schimbare de destinație a unor încăperi dintr-o clădire existentă, pentru grup sanitar sau cameră tehnică de cel mult 25 mp, în afara zonelor construite protejate și de protecție a monumentelor. Dacă un modul nou lipit de casă intră aici nu e confirmat: întrebați primăria.",
+      "Extindere sau schimbare de destinație a unor încăperi dintr-o clădire existentă, pentru grup sanitar sau cameră tehnică de cel mult 25 mp, în afara zonelor construite protejate și de protecție a monumentelor. Dacă un modul nou lipit de casă intră aici nu e confirmat: întreabă primăria.",
       "Extending or changing the use of rooms in an existing building to make a bathroom or technical room of at most 25 m², outside protected built and monument-protection zones. Whether a new module joined to the house counts is not confirmed: ask the town hall.",
       "Uitbreiding of functiewijziging van ruimten in een bestaand gebouw voor een sanitaire of technische ruimte van hoogstens 25 m², buiten beschermde bebouwde zones en monumentenzones. Of een nieuwe module tegen het huis meetelt is niet bevestigd: vraag het gemeentehuis.",
     ),

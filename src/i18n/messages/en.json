@@ -565,7 +565,7 @@
         },
         "q3": {
           "question": "Do I need architectural training?",
-          "answer": "No. The 13-step guided flow walks you from site selection to indicative drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
+          "answer": "No. We guide you step by step, from the plot to indicative drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
         },
         "q4": {
           "question": "What browsers are supported?",
@@ -618,7 +618,7 @@
         },
         "q2": {
           "question": "How does the Romanian building permit process work?",
-          "answer": "Six steps: (1) Certificat de Urbanism (CU) from primărie — 30 days, (2) Technical project (DTAC) signed by an architect, (3) Utility approvals (avize), (4) Autorizație de Construire — valid 12 months, (5) Construction with on-site supervision (diriginte de șantier), (6) Final inspection + cadastral registration (intabulare)."
+          "answer": "It depends on what you build. A small annex in a village may need no formalities or only a notification: see “How much does my annex cost?”. When a permit is needed, the steps are, in short: (1) Certificat de Urbanism (CU) from primărie — 30 days, (2) Technical project (DTAC) signed by an architect, (3) Utility approvals (avize), (4) Autorizație de Construire — valid 12 months, (5) Construction with on-site supervision (diriginte de șantier), (6) Final inspection + cadastral registration (intabulare)."
         },
         "q3": {
           "question": "How does the Dutch building permit process work?",

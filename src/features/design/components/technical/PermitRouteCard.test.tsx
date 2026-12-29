@@ -56,7 +56,7 @@ describe("5.12 PermitRouteCard with an annex design", () => {
     renderCard({});
     expect(screen.getByTestId("permit-route").textContent).toBe("Probabil: Fără formalități");
     expect(screen.getByTestId("permit-route-assumed").textContent).toContain("într-un sat");
-    expect(screen.getByTestId("permit-route-card").textContent).toContain("Ca să confirmați");
+    expect(screen.getByTestId("permit-route-card").textContent).toContain("Ca să confirmi");
   });
 
   it("no answers, a use the research puts on notification → likely notification", () => {
@@ -79,7 +79,7 @@ describe("5.12 PermitRouteCard with an annex design", () => {
   it("questions show the annex type (with coming-soon stubs), attached and commercial use", () => {
     let last: Partial<RouteInputs> = {};
     renderCard(answers, (n) => { last = n; });
-    fireEvent.click(screen.getByRole("button", { name: /Răspundeți/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Răspunde/ }));
     const type = screen.getByLabelText("Ce fel de anexă?") as HTMLSelectElement;
     expect(type.value).toBe("shed-workshop");
     expect(type.textContent).toContain("Garaj (în curând)");
@@ -104,7 +104,7 @@ describe("5.13 PermitRouteCard fixed-roof question", () => {
   it("is asked only for a terrace / pergola, and a fixed roof drops F2", () => {
     let last: Partial<RouteInputs> = {};
     const { rerender } = renderCard({ ...answers, annexType: "sauna" });
-    fireEvent.click(screen.getByRole("button", { name: /Răspundeți/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Răspunde/ }));
     expect(screen.queryByLabelText(/Acoperiș fix/)).toBeNull();
     const pergola = { ...answers, annexType: "terrace-pergola" as const, setting: "urban" as const, fixedRoof: false };
     rerender(

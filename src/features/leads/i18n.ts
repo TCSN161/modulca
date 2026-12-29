@@ -7,9 +7,9 @@ type T = Record<Locale, string>;
 export const LEADS_UI = {
   metaTitle: { ro: "Contact", en: "Contact", nl: "Contact" },
   metaDescription: {
-    ro: "Scrie echipei ModulCA despre anexa ta, preț sau autorizare. Răspundem în 24 de ore lucrătoare.",
-    en: "Write to the ModulCA team about your garden building, price or permit. We reply within 24 working hours.",
-    nl: "Schrijf het ModulCA-team over je bijgebouw, prijs of vergunning. We antwoorden binnen 24 werkuren.",
+    ro: "Scrie echipei ModulCA despre anexa ta, preț sau autorizare. Răspundem în 24 de ore, în zilele lucrătoare.",
+    en: "Write to the ModulCA team about your garden building, price or permit. We reply within 24 hours on working days.",
+    nl: "Schrijf het ModulCA-team over je bijgebouw, prijs of vergunning. We antwoorden op werkdagen binnen 24 uur.",
   },
   title: { ro: "Scrie-ne", en: "Write to us", nl: "Schrijf ons" },
   intro: {
@@ -18,9 +18,9 @@ export const LEADS_UI = {
     nl: "Vertel ons wat je wilt bouwen, waar, en wat nog niet duidelijk is.",
   },
   replyTime: {
-    ro: "Răspundem în 24 de ore lucrătoare (luni–vineri).",
-    en: "We reply within 24 working hours (Monday–Friday).",
-    nl: "We antwoorden binnen 24 werkuren (maandag–vrijdag).",
+    ro: "Răspundem în 24 de ore, în zilele lucrătoare (luni–vineri).",
+    en: "We reply within 24 hours on working days (Monday–Friday).",
+    nl: "We antwoorden op werkdagen binnen 24 uur (maandag–vrijdag).",
   },
   directEmail: { ro: "Sau direct pe e-mail:", en: "Or directly by email:", nl: "Of rechtstreeks per e-mail:" },
 

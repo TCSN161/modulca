@@ -33,7 +33,7 @@ export const BOT_TEXTS: Record<Locale, BotTexts> = {
       "Ca să te sunăm, răspunde la acest mesaj cu numele și telefonul tău (de ex.: Ion Popescu, 0722 123 456). " +
       "Le folosim doar ca să te contactăm pentru ofertă.",
     offerNeedPhone: "Nu am găsit un număr de telefon. Răspunde la acest mesaj cu numele și telefonul (de ex.: Ion Popescu, 0722 123 456).",
-    offerThanks: "Mulțumim! Am primit cererea. Te sunăm în cel mult 24 de ore lucrătoare.",
+    offerThanks: "Mulțumim! Am primit cererea. Te sunăm în cel mult 24 de ore, în zilele lucrătoare.",
     offerFailed: `Nu am putut trimite cererea acum. Scrie-ne la ${MAIL} sau încearcă mai târziu.`,
     offerLimit: "Ai trimis deja cererea azi. Te sunăm noi.",
     limitChat: `Ai ajuns la limita de mesaje pentru azi. Revino mâine sau continuă pe ${SITE}`,
@@ -52,7 +52,7 @@ export const BOT_TEXTS: Record<Locale, BotTexts> = {
       "So we can call you, reply to this message with your name and phone number (e.g. John Smith, +40 722 123 456). " +
       "We use them only to contact you about the quote.",
     offerNeedPhone: "I couldn't find a phone number. Reply to this message with your name and phone (e.g. John Smith, +40 722 123 456).",
-    offerThanks: "Thank you! We got your request and will call you within 24 working hours.",
+    offerThanks: "Thank you! We got your request and will call you within 24 hours on working days.",
     offerFailed: `We couldn't send your request right now. Write to us at ${MAIL} or try again later.`,
     offerLimit: "You already sent a request today. We will call you.",
     limitChat: `You reached today's message limit. Come back tomorrow or continue at ${SITE}`,
@@ -71,7 +71,7 @@ export const BOT_TEXTS: Record<Locale, BotTexts> = {
       "Zodat we je kunnen bellen: beantwoord dit bericht met je naam en telefoonnummer (bijv. Jan Jansen, +31 6 12345678). " +
       "We gebruiken ze alleen om je over de offerte te bellen.",
     offerNeedPhone: "Ik vond geen telefoonnummer. Beantwoord dit bericht met je naam en telefoon (bijv. Jan Jansen, +31 6 12345678).",
-    offerThanks: "Bedankt! We hebben je aanvraag ontvangen en bellen je binnen 24 werkuren.",
+    offerThanks: "Bedankt! We hebben je aanvraag ontvangen en bellen je op werkdagen binnen 24 uur.",
     offerFailed: `We konden je aanvraag nu niet versturen. Mail ons op ${MAIL} of probeer het later.`,
     offerLimit: "Je hebt vandaag al een aanvraag gestuurd. Wij bellen je.",
     limitChat: `Je hebt de berichtenlimiet van vandaag bereikt. Kom morgen terug of ga verder op ${SITE}`,

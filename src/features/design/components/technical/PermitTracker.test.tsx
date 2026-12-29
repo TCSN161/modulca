@@ -66,7 +66,7 @@ describe("PermitTracker route card (PT-3)", () => {
   it("starts as 'not enough answers', becomes notification, then AC over 150 m², and is saved", () => {
     renderTracker();
     expect(screen.getByTestId("permit-route").textContent).toBe("Încă nu sunt destule răspunsuri");
-    fireEvent.click(screen.getByText("Răspundeți la întrebări"));
+    fireEvent.click(screen.getByText("Răspunde la întrebări"));
     pick("Unde este terenul?", "rural-intravilan");
     pick("Regim de înălțime", "P");
     pick("Subsol?", "no");

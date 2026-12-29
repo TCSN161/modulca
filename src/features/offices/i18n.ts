@@ -106,9 +106,9 @@ export const OFFICES_UI = {
 
   formTitle: { ro: "Hai să vorbim", en: "Let's talk", nl: "Laten we praten" },
   formText: {
-    ro: "Spune-ne pe scurt ce proiecte faci. Îți răspundem în 24 de ore lucrătoare.",
-    en: "Tell us briefly what projects you do. We reply within 24 working hours.",
-    nl: "Vertel ons kort welke projecten je doet. We antwoorden binnen 24 werkuren.",
+    ro: "Spune-ne pe scurt ce proiecte faci. Îți răspundem în 24 de ore, în zilele lucrătoare.",
+    en: "Tell us briefly what projects you do. We reply within 24 hours on working days.",
+    nl: "Vertel ons kort welke projecten je doet. We antwoorden op werkdagen binnen 24 uur.",
   },
   office: { ro: "Biroul (opțional)", en: "Office (optional)", nl: "Bureau (optioneel)" },
   plan: { ro: "Planul care te interesează", en: "Plan you are interested in", nl: "Abonnement dat je interesseert" },

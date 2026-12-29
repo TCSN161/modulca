@@ -35,7 +35,7 @@
     "howItWorks": "Cum funcționează",
     "forBuilders": "Pentru constructori",
     "toggleMenu": "Deschide meniul",
-    "startDesigning": "Începe designul — gratuit",
+    "startDesigning": "Începe proiectul, gratuit",
     "bottom": {
       "home": "Acasă",
       "dashboard": "Panou",
@@ -272,7 +272,7 @@
       "redirecting": "Se redirecționează...",
       "getConstructor": "Alege Constructor",
       "contactCustom": "Scrie-ne",
-      "upgradeTo": "Upgrade la {tier}",
+      "upgradeTo": "Treci la {tier}",
       "getTier": "Alege {tier}",
       "upgrade": "Upgrade",
       "getStarted": "Începe",
@@ -367,7 +367,7 @@
       "title": "Întrebări?",
       "q1": {
         "question": "Pot schimba planul oricând?",
-        "answer": "Da. Poți face upgrade sau downgrade oricând. Modificările intră în vigoare imediat."
+        "answer": "Da. Poți trece oricând la alt plan. Modificările intră în vigoare imediat."
       },
       "q2": {
         "question": "Ce este Bonusul Beta?",
@@ -447,7 +447,7 @@
       "noAccount": "Nu ai cont?",
       "createAccount": "Creează unul",
       "signUpFree": "Creează cont gratuit",
-      "skipDemo": "Sari peste — încearcă demo-ul fără cont",
+      "skipDemo": "Încearcă demo-ul, fără cont",
       "demoNotice": "Mod demo — conturile sunt stocate local în browserul tău."
     },
     "signUp": {
@@ -539,17 +539,17 @@
   },
   "faq": {
     "metaTitle": "Întrebări frecvente",
-    "metaDescription": "Tot ce trebuie să știi despre designul caselor modulare cu ModulCA — sistem modular 3×3m, prețuri, autorizații de construcție pentru România și Olanda, cronologie și multe altele.",
+    "metaDescription": "Tot ce trebuie să știi despre anexele și casele modulare proiectate cu ModulCA — sistem modular 3×3m, prețuri, autorizații de construcție pentru România și Olanda, cronologie și multe altele.",
     "ogTitle": "ModulCA — Întrebări frecvente",
     "ogDescription": "Răspunsuri despre sistemul modular 3×3m, prețuri, autorizații în România și Olanda, cronologie și construcție.",
     "breadcrumbHome": "Acasă",
     "breadcrumbCurrent": "Întrebări frecvente",
     "title": "Întrebări frecvente",
-    "subtitle": "Tot ce vrei să știi despre designul caselor modulare, platforma ModulCA, autorizațiile de construcție din România și Olanda și procesul de construcție în sine.",
+    "subtitle": "Răspunsuri despre anexe și case mici din module, platforma ModulCA, actele din România și Olanda și construcția în sine.",
     "cta": {
       "title": "Mai ai întrebări?",
-      "description": "Consultantul nostru AI te poate ajuta să designezi, să înțelegi reglementările și să estimezi costurile — gratuit.",
-      "startFree": "Începe designul gratuit",
+      "description": "Consultantul nostru AI te ajută gratuit să alegi, să înțelegi regulile și să estimezi costurile.",
+      "startFree": "Începe gratuit",
       "comparePlans": "Compară planurile"
     },
     "groups": {
@@ -557,7 +557,7 @@
         "title": "Platforma și cum funcționează",
         "q1": {
           "question": "Ce este ModulCA?",
-          "answer": "ModulCA este o platformă de design pentru construcții modulare din lemn. Plasezi module de 3×3 m pe teren, configurezi camere și finisaje și primești vizualizări 3D, randări AI, desene orientative și o estimare de cost."
+          "answer": "ModulCA este o platformă de proiectare pentru construcții modulare din lemn. Plasezi module de 3×3 m pe teren, configurezi camere și finisaje și primești vizualizări 3D, randări AI, desene orientative și o estimare de cost."
         },
         "q2": {
           "question": "Cui se adresează ModulCA?",
@@ -565,11 +565,11 @@
         },
         "q3": {
           "question": "Am nevoie de pregătire în arhitectură?",
-          "answer": "Nu. Fluxul ghidat în 13 pași te conduce de la selectarea terenului până la planșe orientative. Consultantul AI îți explică reglementările, dimensiunile și compromisurile într-un limbaj accesibil. Arhitecții profesioniști primesc instrumente avansate în planul Arhitect."
+          "answer": "Nu. Te ghidăm pas cu pas, de la teren până la planșe orientative. Consultantul AI îți explică regulile și dimensiunile pe înțelesul tău. Planul Arhitect are unelte în plus, pentru profesioniști."
         },
         "q4": {
           "question": "Ce browsere sunt acceptate?",
-          "answer": "Browserele moderne evergreen — Chrome, Edge, Safari, Firefox, Brave. Turul 3D necesită WebGL 2 (standard din 2017). Modul VR necesită un headset compatibil WebXR (Meta Quest, Vision Pro)."
+          "answer": "Chrome, Edge, Safari, Firefox și Brave, într-o versiune recentă. Turul 3D merge pe aproape orice calculator sau telefon din ultimii ani. Modul VR cere o cască compatibilă, de exemplu Meta Quest."
         }
       },
       "modules": {
@@ -613,12 +613,12 @@
       "permits": {
         "title": "Autorizații de construcție și reglementări",
         "q1": {
-          "question": "Pot construi efectiv o casă designată în ModulCA?",
+          "question": "Pot construi ce am proiectat în ModulCA?",
           "answer": "Posibil, dacă terenul și regulile locale permit. Platforma produce materiale orientative; proiectul pentru autorizare trebuie întocmit și semnat de un arhitect autorizat în țara în care construiești, pe care îl alegi tu."
         },
         "q2": {
           "question": "Cum funcționează procesul de autorizare în România?",
-          "answer": "Șase pași: (1) Certificat de Urbanism (CU) de la primărie — 30 de zile, (2) Proiectul tehnic (DTAC) semnat de un arhitect, (3) Avize de utilități, (4) Autorizație de Construire — valabilă 12 luni, (5) Execuție cu supraveghere (diriginte de șantier), (6) Recepție finală + intabulare cadastrală."
+          "answer": "Depinde de ce construiești. O anexă mică, la sat, poate merge fără formalități sau doar cu notificare: vezi „Cât costă anexa mea?”. Când e nevoie de autorizație, pașii sunt, pe scurt: (1) Certificat de Urbanism (CU) de la primărie — 30 de zile, (2) Proiectul tehnic (DTAC) semnat de un arhitect, (3) Avize de utilități, (4) Autorizație de Construire — valabilă 12 luni, (5) Execuție cu supraveghere (diriginte de șantier), (6) Recepție finală + intabulare cadastrală."
         },
         "q3": {
           "question": "Cum funcționează procesul de autorizare în Olanda?",
@@ -651,7 +651,7 @@
           "answer": "Mai multe motoare, de la furnizori diferiți. Pentru imagini, motorul se alege automat, după plan, tipul imaginii și ce este disponibil. Consultantul AI se folosește de biblioteca noastră de articole. AI-ul poate greși: verifică lucrurile importante cu un specialist."
         },
         "q2": {
-          "question": "Datele mele de design sunt private?",
+          "question": "Proiectele mele sunt private?",
           "answer": "Proiectele salvate stau în contul tău, într-o bază de date din Uniunea Europeană. Când ceri o imagine sau un răspuns de la AI, textul și imaginile trimise ajung la furnizorul care le prelucrează, așa că nu scrie acolo date personale. Imaginile pe care alegi să le publici în galerie pot fi văzute de oricine. Îți poți descărca datele din cont și poți cere ștergerea contului."
         },
         "q3": {
@@ -690,9 +690,9 @@
       "loading": "Se încarcă articolul...",
       "lockedTitle": "Conținut Premium",
       "lockedDescription": "Conținutul complet al articolului este disponibil pentru abonații Premium și Arhitect.",
-      "upgradeButton": "Upgrade la Premium",
+      "upgradeButton": "Treci la Premium",
       "truncated": "Articol trunchiat în planul gratuit.",
-      "truncatedUpgrade": "Upgrade la Premium",
+      "truncatedUpgrade": "Treci la Premium",
       "truncatedSuffix": " pentru conținutul integral.",
       "askConsultant": "Întreabă consultantul AI despre „{title}”",
       "relatedArticles": "Articole similare",
@@ -726,7 +726,7 @@
     "footer": {
       "version": "Biblioteca de cunoștințe ModulCA v2.0 — {articles} articole despre standardele Neufert, reglementări UE și {regions} coduri naționale",
       "upgradePrefix": "",
-      "upgradeLink": "Upgrade la Premium",
+      "upgradeLink": "Treci la Premium",
       "upgradeSuffix": " pentru acces complet la articole și consultanță AI aprofundată"
     }
   },
@@ -739,7 +739,7 @@
     },
     "stats": {
       "featuredProjects": "Proiecte recomandate",
-      "modulesDesigned": "Module designate",
+      "modulesDesigned": "Module proiectate",
       "totalArea": "Suprafață totală",
       "avgAssembly": "Asamblare medie",
       "days": "{days} zile"
@@ -766,9 +766,9 @@
       "clearFilters": "Șterge filtrele"
     },
     "cta": {
-      "title": "Gata să-ți designezi casa modulară?",
-      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje și obține o estimare orientativă de cost.",
-      "startFree": "Începe designul — gratuit",
+      "title": "Vrei să încerci cu anexa ta?",
+      "description": "Așezi modulele pe teren, alegi finisajele și vezi un cost orientativ. Gratuit.",
+      "startFree": "Începe gratuit",
       "askAi": "Întreabă arhitectul AI"
     }
   },
@@ -780,7 +780,7 @@
     "breadcrumbCurrent": "Presă",
     "hero": {
       "title": "Presă și relații cu investitorii",
-      "subtitle": "ModulCA este o platformă digitală pentru designul și vizualizarea caselor modulare din lemn — construită pentru piețele din România și Olanda, pregătită pentru tranziția energetică a UE."
+      "subtitle": "ModulCA este o platformă digitală pentru proiectarea și vizualizarea caselor modulare din lemn — construită pentru piețele din România și Olanda, pregătită pentru tranziția energetică a UE."
     },
     "glance": {
       "title": "Pe scurt",
@@ -823,8 +823,8 @@
     },
     "founder": {
       "title": "Din partea fondatorului",
-      "p1": "Locuințele din Europa Centrală au devenit inaccesibile pentru o întreagă generație. Soluția nu înseamnă mai mult beton — ci case mai bine inginerite, construite mai rapid și mai sustenabile, designate cu instrumente pe care cumpărătorii de azi chiar le folosesc.",
-      "p2": "ModulCA este platforma pe care mi-am dorit să existe în anii în care am designat case modulare manual. Combinăm rigoarea bazată pe grilă a arhitecturii modulare profesionale cu accesibilitatea software-ului de consum și puterea AI-ului modern — astfel încât următoarele 100.000 de locuințe românești și olandeze să poată fi designate într-o după-amiază, autorizate în săptămâni și construite în luni, nu în ani.",
+      "p1": "Locuințele din Europa Centrală au devenit inaccesibile pentru o întreagă generație. Soluția nu înseamnă mai mult beton — ci case mai bine gândite, construite mai rapid și mai sustenabil, desenate cu instrumente pe care cumpărătorii de azi chiar le folosesc.",
+      "p2": "ModulCA este platforma pe care mi-am dorit să existe în anii în care am desenat case modulare manual. Combinăm rigoarea bazată pe grilă a arhitecturii modulare profesionale cu accesibilitatea software-ului de consum și puterea AI-ului modern — astfel încât următoarele 100.000 de locuințe românești și olandeze să poată fi desenate într-o după-amiază, autorizate în săptămâni și construite în luni, nu în ani.",
       "signature": "— Costin, Fondator"
     },
     "mediaKit": {
@@ -899,8 +899,8 @@
   },
   "permitRoute": {
     "title": "Traseu probabil de autorizare",
-    "edit": "Răspundeți la întrebări",
-    "hide": "Ascundeți întrebările",
+    "edit": "Răspunde la întrebări",
+    "hide": "Ascunde întrebările",
     "route": {
       "ac": "Autorizație de construire (AC)",
       "notification": "Notificare (procedură simplificată)",
@@ -908,7 +908,7 @@
       "unknown": "Încă nu sunt destule răspunsuri"
     },
     "fields": {
-      "kind": "Ce construiți?",
+      "kind": "Ce construiești?",
       "levels": "Regim de înălțime",
       "basement": "Subsol?",
       "grossAreaM2": "Suprafață desfășurată (mp)",
@@ -937,7 +937,7 @@
       "no": "Nu",
       "unset": "—"
     },
-    "areaFromDesign": "Din proiectul dumneavoastră: {area} mp",
+    "areaFromDesign": "Din proiectul tău: {area} mp",
     "heightFromDesign": "Din proiect: modul {variant}, ~{height} m înălțime totală",
     "variant": {
       "standard": "înalt / standard",
@@ -945,7 +945,7 @@
       "low": "jos (≤ 2,5 m)",
       "sunk": "jos îngropat (≤ 2,5 m, cuvă de pietriș)"
     },
-    "missing": "Mai răspundeți la: {fields}",
+    "missing": "Mai răspunde la: {fields}",
     "articles": "CATUC: {list}",
     "reason": {
       "notRural": "Notificarea este doar pentru intravilanul din mediul rural.",
@@ -965,7 +965,7 @@
       "sanitaryTechnicalOver25": "Grupul sanitar sau camera tehnică depășește 25 mp."
     },
     "note": {
-      "cuDecides": "Doar traseu probabil: decide certificatul de urbanism (CU) pentru terenul dumneavoastră (art. 257).",
+      "cuDecides": "Doar traseu probabil: decide certificatul de urbanism (CU) pentru terenul tău (art. 257).",
       "metropolitanHouse": "Zonă metropolitană: textul legii exclude doar anexele, nu și casa. Aplicarea de către primării nu este încă clară; CU-ul arată regimul.",
       "notificationProject": "Proiectul trebuie să fie un proiect-tip sau un proiect individual al unui arhitect cu drept de semnătură, avizat de arhitectul-șef de județ.",
       "notificationStudies": "Studiul geotehnic și cel topografic rămân obligatorii (art. 298 alin. (3)).",
@@ -978,12 +978,12 @@
       "sanitaryTechnicalNewModule": "Nu este încă clar dacă un modul nou adăugat contează drept „extindere a încăperilor” unei clădiri existente.",
       "lowModuleHeight": "Cu modulul jos (≤ 2,5 m, acoperiș plat) anexa ar putea intra la „fără formalități”; modulul standard are ~3,0 m.",
       "terracePergolaMaybeNone": "Dacă terasa sau pergola este demontabilă, fără acoperiș fix, și terenul nu e în zonă protejată, s-ar putea să nu fie nevoie de nicio formalitate (art. 299 alin. (2) lit. b) pct. 4). O terasă acoperită este numită separat (art. 299 alin. (2) lit. c)).",
-      "cumulativeArea": "Limitele de 20 și 50 mp sunt „cumulat”: adunați și anexele care există deja pe teren, până confirmă primăria ce se adună.",
-      "kitchenBathExtension": "Art. 294 alin. (2) lit. b) pct. (iv) permite notificare pentru „extinderea bucătăriei” sau „a băii”; nu e clar dacă se aplică și caselor. Întrebați primăria sau un arhitect."
+      "cumulativeArea": "Limitele de 20 și 50 mp sunt „cumulat”: adună și anexele care există deja pe teren, până confirmă primăria ce se adună.",
+      "kitchenBathExtension": "Art. 294 alin. (2) lit. b) pct. (iv) permite notificare pentru „extinderea bucătăriei” sau „a băii”; nu e clar dacă se aplică și caselor. Întreabă primăria sau un arhitect."
     },
     "likely": "Probabil: {route}",
     "likelyWhen": "Valabil pentru un modul demontabil, separat de casă, într-un sat, în afara zonelor protejate și metropolitane.",
-    "confirm": "Ca să confirmați, mai răspundeți la: {fields}"
+    "confirm": "Ca să confirmi, mai răspunde la: {fields}"
   },
   "steps": {
     "loading": "Se încarcă pasul...",
@@ -1353,7 +1353,7 @@
     "upload": "Încarcă o fotografie de inspirație",
     "removePhoto": "Șterge fotografia",
     "keywords": "Cuvinte cheie",
-    "designSummary": "Rezumatul designului",
+    "designSummary": "Rezumatul stilului",
     "floor": "Pardoseală",
     "wall": "Perete",
     "selectForSummary": "Alege un stil ca să vezi rezumatul.",
@@ -1373,7 +1373,7 @@
     "currentTier": "Categoria stilului",
     "tier_free": "gratuit",
     "tier_premium": "premium",
-    "selectDirection": "Alege o direcție de stil ca să vezi rezumatul designului.",
+    "selectDirection": "Alege o direcție de stil ca să vezi rezumatul stilului.",
     "allUnlocked": "Toate cele 8 stiluri sunt deblocate",
     "betaBonus": "(bonus beta)",
     "freeTier": "Plan gratuit: 4 stiluri • Premium: toate cele 8",
@@ -2187,7 +2187,7 @@
     },
     "steps": {
       "title": "Alegi, se produce, se livrează, te muți",
-      "subtitle": "ModulCA este platforma de design. Producția și montajul le face un producător pe care îl alegi; nu avem încă producători parteneri anunțați.",
+      "subtitle": "ModulCA este platforma de proiectare. Producția și montajul le face un producător pe care îl alegi; nu avem încă producători parteneri anunțați.",
       "choose": {
         "title": "Alegi",
         "who": "În platformă",
@@ -2811,7 +2811,7 @@
     "saveForRender": "Salvează pentru randare",
     "saved": "Salvat",
     "structureNote": "Desen schematic, nu proiect de rezistență.",
-    "structureTeaser": "Cadrul de lemn al designului tău: stâlpi, cadre de perete, grinzi de pardoseală și acoperiș.",
+    "structureTeaser": "Cadrul de lemn al proiectului tău: stâlpi, cadre de perete, grinzi de pardoseală și acoperiș.",
     "loadError": "Vederea 3D nu s-a putut încărca.",
     "editRoom": "Editează camera",
     "house3d": "Casa în 3D"
