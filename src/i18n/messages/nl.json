@@ -2051,7 +2051,7 @@
     },
     "usesSection": {
       "title": "Wat voor bijgebouw wil je?",
-      "subtitle": "Kies een maat en bekijk voorbeelden. De beelden zijn conceptrenders of AI-beelden, elk met een eigen label; we hebben nog geen gebouwde projecten.",
+      "subtitle": "Kies een maat en bekijk voorbeelden. Een overdekt terras telt als module. De beelden zijn conceptrenders of AI-beelden, elk met een eigen label; we hebben nog geen gebouwde projecten.",
       "tab": "{count, plural, one {# module} other {# modules}}",
       "examples": "{count, plural, one {# voorbeeld} other {# voorbeelden}}"
     },
@@ -2609,16 +2609,16 @@
           "text": "Eén gesloten module, in elk seizoen. De pergola in de tuin is niet inbegrepen."
         },
         "two-terrace": {
-          "name": "Tuinstudio: 2 modules + overdekt terras",
-          "text": "Het overdekte terras is ook een module en telt dus mee: 3 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+          "name": "Tuinstudio: 3 modules, met overdekt terras",
+          "text": "Twee gesloten modules en een overdekt terras, dat ook een module is. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
         },
         "three-terrace": {
-          "name": "Grote studio: 3 modules + overdekt terras",
-          "text": "Het overdekte terras is ook een module en telt dus mee: 4 modules in totaal. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
+          "name": "Grote studio: 4 modules, met overdekt terras",
+          "text": "Drie gesloten modules en een overdekt terras, dat ook een module is. Met een slaapplek wordt het een klein huis en is er meestal een bouwvergunning nodig."
         },
         "l-house": {
-          "name": "L-vormig huis: 4 modules + overdekt terras",
-          "text": "Het overdekte terras is ook een module en telt dus mee: 5 modules in totaal. Dit is een klein huis, geen bijgebouw. Bekijk het vanuit twee hoeken."
+          "name": "L-vormig huis: 5 modules, met overdekt terras",
+          "text": "Vier gesloten modules en een overdekt terras, dat ook een module is. Dit is een klein huis, geen bijgebouw. Bekijk het vanuit twee hoeken."
         },
         "garden-storage": {
           "name": "Tuinberging: 1 module",

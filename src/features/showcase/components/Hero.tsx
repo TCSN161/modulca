@@ -1,7 +1,6 @@
 import Link from "@/shared/components/SiteLink";
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { imagePath } from "../uses";
 import { ANNEX_START_HREF } from "../links";
 
 const SMALL_LINK =
@@ -9,25 +8,27 @@ const SMALL_LINK =
 
 /**
  * One button (18 Dec 2026): a visitor sees in 10 seconds what we do and where to click.
- * Desktop: wide render behind the text (hero-gazebo.jpg, building on the right).
- * Below lg: the 4:3 render on top, whole building visible, text under it.
+ * The garden studio of three modules in the evening (Costin, 29 Dec 2026): an annex, not the L house,
+ * because the button says "I want an annex". AI picture, so it carries the AI label.
+ * Desktop: behind the text, building on the right. Below lg: on top, text under it.
  */
 export default function Hero() {
   const t = useTranslations("showcase");
-  const common = { alt: t("concept.alt", { name: t("uses.gazebo.name") }), fill: true, sizes: "100vw", priority: true };
-  const { props: wide } = getImageProps({ ...common, src: imagePath("hero-gazebo") });
-  const { props: small } = getImageProps({ ...common, src: imagePath("gazebo") });
 
   return (
     <section className="relative lg:flex lg:min-h-[78vh] lg:items-center">
       <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
-        <picture>
-          <source media="(min-width: 1024px)" srcSet={wide.srcSet} sizes="100vw" />
-          <img {...small} alt={common.alt} className="object-cover lg:object-top" />
-        </picture>
+        <Image
+          src="/images/hero-garden-studio.webp"
+          alt={t("life.alt", { name: t("life.items.two-terrace.name"), scene: t("life.scenes.evening") })}
+          fill
+          sizes="100vw"
+          priority
+          className="object-cover object-[85%_50%] lg:object-[50%_60%]"
+        />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-black/75 via-black/20 to-transparent lg:block" />
         <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white">
-          {t("concept.badge")}
+          {t("life.badge")}
         </span>
       </div>
       <div className="relative mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">

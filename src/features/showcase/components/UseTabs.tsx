@@ -29,7 +29,7 @@ export default function UseTabs({ tabs, label }: { tabs: UseTab[]; label: string
 
   return (
     <>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="mb-6 grid grid-cols-4 gap-2 sm:flex sm:gap-3">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="mb-6 grid grid-cols-5 gap-1.5 sm:flex sm:gap-3">
         {tabs.map((tab, i) => (
           <button
             key={tab.id}
@@ -47,7 +47,7 @@ export default function UseTabs({ tabs, label }: { tabs: UseTab[]; label: string
                 : "border-brand-bone-400 bg-white text-brand-charcoal hover:border-brand-olive-700"
             }`}
           >
-            <span className="block text-sm font-bold sm:text-base">{tab.label}</span>
+            <span className="block whitespace-nowrap text-xs font-bold sm:text-base">{tab.label}</span>
             <span className={`block text-[11px] sm:text-xs ${i === open ? "text-white" : "text-brand-gray"}`}>{tab.count}</span>
           </button>
         ))}

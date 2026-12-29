@@ -99,14 +99,21 @@ describe("gallery card", () => {
     expect(screen.getByTestId("package-life-l-house").textContent).toBe("Casă mică: la cerere, de regulă autorizație");
   });
 
-  it("home page: galleries in every group, the L house after the tabs", () => {
+  it("home page: galleries in every group, the L house under five modules", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
     expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
-      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop"], ["life-sauna", "life-guest-room"], ["life-two-terrace"], ["life-three-terrace"],
+      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop"], ["life-sauna", "life-guest-room"], ["life-two-terrace"], ["life-three-terrace"], ["life-l-house"],
     ]);
-    const house = screen.getByTestId("life-l-house");
-    expect(house.closest("[role=tabpanel]")).toBeNull();
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs[4].textContent).toBe("5 module1 exemplu");
+    expect(panels[4].textContent).toContain("8,5 × 5,75 m · 41,31 m²");
+  });
+
+  it("a covered terrace counts as a module: the name says the same number as the size line", () => {
+    for (const { showcase: s } of [ro, en, nl]) for (const g of LIFE_GALLERIES) {
+      expect(s.life.items[g.slug as keyof typeof s.life.items].name, g.slug).toMatch(new RegExp(`: ${g.cells.length} modul`));
+    }
   });
 });
 
