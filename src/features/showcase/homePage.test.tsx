@@ -76,9 +76,9 @@ describe("examples section", () => {
         <UseGroups />
       </NextIntlClientProvider>,
     );
-    // every example (its title and its picture), plus the eighteen galleries that lead to a use page
+    // every example (its title and its picture), plus the closed office gallery
     expect(new Set([...container.querySelectorAll("a[href^='/uses/']")].map((a) => a.getAttribute("href")))).toEqual(new Set(USE_CASES.map((u) => `/uses/${u.slug}`)));
-    expect(container.querySelectorAll("a[href^='/uses/']")).toHaveLength(USE_CASES.length * 2 + 18);
+    expect(container.querySelectorAll("a[href^='/uses/']")).toHaveLength(USE_CASES.length * 2 + 1);
     expect(container.textContent).not.toMatch(/showcase\.|pricing\./);
     const tabs = screen.getAllByRole("tab");
     const shown = () => [...container.querySelectorAll("[role=tabpanel]")].map((p) => !p.hasAttribute("hidden"));

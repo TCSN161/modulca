@@ -1596,7 +1596,10 @@
       "title": "What kind of annex do you want?",
       "subtitle": "Choose a size and see examples. A covered terrace counts as a module. The images are concept renders or AI-generated images, each with its own label; we have no built projects yet.",
       "tab": "{count, plural, one {# module} other {# modules}}",
-      "examples": "{count, plural, one {# example} other {# examples}}"
+      "examples": "{count, plural, one {# example} other {# examples}}",
+      "otherTitle": "See other sizes too",
+      "otherText": "Smaller or bigger ideas for your garden. Select a picture to see its group.",
+      "otherOpen": "{count, plural, one {See the examples with # module} other {See the examples with # modules}}"
     },
     "route": {
       "possible": {

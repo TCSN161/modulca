@@ -2055,7 +2055,10 @@
       "title": "Wat voor bijgebouw wil je?",
       "subtitle": "Kies een maat en bekijk voorbeelden. Een overdekt terras telt als module. De beelden zijn conceptrenders of AI-beelden, elk met een eigen label; we hebben nog geen gebouwde projecten.",
       "tab": "{count, plural, one {# module} other {# modules}}",
-      "examples": "{count, plural, one {# voorbeeld} other {# voorbeelden}}"
+      "examples": "{count, plural, one {# voorbeeld} other {# voorbeelden}}",
+      "otherTitle": "Bekijk ook andere maten",
+      "otherText": "Kleinere of grotere ideeën voor je tuin. Kies een beeld om die groep te zien.",
+      "otherOpen": "{count, plural, one {Bekijk de voorbeelden met # module} other {Bekijk de voorbeelden met # modules}}"
     },
     "route": {
       "possible": {

@@ -11,6 +11,7 @@ import LifeCard from "./components/LifeCard";
 import UseCard from "./components/UseCard";
 import UseGroups from "./components/UseGroups";
 import { LIFE_GALLERIES, findGallery, gallerySize, lifeImagePath } from "./galleries";
+import { OTHER_SIZES } from "./otherSizes";
 import { likelyRoute } from "./packageLine";
 import { findUse } from "./uses";
 
@@ -102,12 +103,11 @@ describe("gallery card", () => {
     expect(screen.getByTestId("package-life-l-house").textContent).toBe("Casă mică: la cerere, de regulă autorizație");
   });
 
-  it("home page: galleries in every group, the L house under five modules", () => {
+  it("home page: a large card only for a build without a small card, the L house under five modules", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
     expect(panels.map((p) => within(p).queryAllByTestId(/^life-/).map((x) => x.dataset.testid))).toEqual([
-      ["life-gazebo", "life-summer-kitchen", "life-garden-storage", "life-garden-office", "life-craft-workshop", "life-music-room", "life-library", "life-playroom"],
-      ["life-office-terrace", "life-sauna", "life-guest-room", "life-lounge", "life-art-studio", "life-home-gym"], ["life-two-terrace", "life-kitchen-dining-storage"], ["life-three-terrace", "life-lounge-kitchen-terrace"], ["life-l-house"],
+      ["life-garden-office"], [], [], [], ["life-l-house"],
     ]);
     const tabs = screen.getAllByRole("tab");
     expect(tabs[4].textContent).toBe("5 module1 exemplu");
@@ -118,6 +118,27 @@ describe("gallery card", () => {
     for (const { showcase: s } of [ro, en, nl]) for (const g of LIFE_GALLERIES) {
       expect(s.life.items[g.slug as keyof typeof s.life.items].name, g.slug).toMatch(new RegExp(`: ${g.cells.length} modul`));
     }
+  });
+});
+
+describe("other sizes", () => {
+  it("shows every other size once in each group, smallest first, with a picture we have", () => {
+    for (const [group, pics] of Object.entries(OTHER_SIZES)) {
+      const sizes = pics.map((p) => findGallery(p.slug)!.cells.length);
+      expect(sizes, group).toEqual([1, 2, 3, 4, 5].filter((n) => n !== Number(group)));
+      for (const p of pics) expect(findGallery(p.slug)!.sets.flat(), group).toContainEqual({ file: p.file, scene: p.scene });
+    }
+  });
+
+  it("carries the AI label and opens the group of that size", () => {
+    render(<NextIntlClientProvider locale="ro" messages={ro}><UseGroups /></NextIntlClientProvider>);
+    const cards = within(screen.getByTestId("other-sizes-1")).getAllByRole("button");
+    expect(cards).toHaveLength(4);
+    for (const c of cards) expect(c.textContent).toContain(ro.showcase.life.badge);
+    fireEvent.click(within(cards[1]).getByText("Vezi exemplele cu 3 module →"));
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((x) => x.getAttribute("aria-selected"))).toEqual(["false", "false", "true", "false", "false"]);
+    expect(document.activeElement).toBe(tabs[2]);
   });
 });
 
