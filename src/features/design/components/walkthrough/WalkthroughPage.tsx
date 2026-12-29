@@ -35,7 +35,7 @@ const WalkthroughScene = dynamic(() => import("./WalkthroughScene"), {
 /** Dynamically-loaded XR store reference (avoids loading XR SDK on standard mode) */
 let xrStoreRef: { enterVR: () => void } | null = null;
 
-async function enterVRSession() {
+async function enterVRSession(tx: (text: string) => string) {
   if (!xrStoreRef) {
     const { xrStore } = await import("./WalkthroughScene");
     xrStoreRef = xrStore;
@@ -44,7 +44,7 @@ async function enterVRSession() {
     xrStoreRef.enterVR();
   } catch (err) {
     console.error("[VR] Failed to enter session:", err);
-    alert("VR not supported on this device. Requires a WebXR-compatible headset (Meta Quest, Vision Pro, etc.)");
+    alert(tx("VR not supported on this device. Requires a WebXR-compatible headset (Meta Quest, Vision Pro, etc.)"));
   }
 }
 
@@ -284,7 +284,7 @@ export default function WalkthroughPage() {
             href={`/project/${projectId}/land`}
             className="mt-4 inline-block rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600"
           >
-            {tx("Go to Step 1")}
+            {tx("Place modules")}
           </Link>
         </div>
       </div>
@@ -414,7 +414,7 @@ export default function WalkthroughPage() {
               onChange={(e) => {
                 const next = e.target.value as WalkthroughQuality;
                 if (next === "cinematic" && !canUseCinematic) {
-                  alert("Cinematic mode requires Premium plan. Upgrade in Pricing.");
+                  alert(tx("Cinematic mode requires Premium plan. Upgrade in Pricing."));
                   return;
                 }
                 setWalkthroughQuality(next);
@@ -441,10 +441,10 @@ export default function WalkthroughPage() {
             <button
               onClick={() => {
                 if (!canUseVR) {
-                  alert("VR mode is available with the Architect plan. Upgrade in Pricing.");
+                  alert(tx("VR mode is available with the Architect plan. Upgrade in Pricing."));
                   return;
                 }
-                enterVRSession();
+                enterVRSession(tx);
               }}
               className={`w-full rounded-lg border-2 px-4 py-2.5 text-sm font-bold transition-colors flex items-center justify-center gap-2 ${
                 canUseVR

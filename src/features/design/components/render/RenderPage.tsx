@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useDesignStore, useDesignStats, type SavedRender } from "../../store";
 import { useSaveDesign } from "../../hooks/useSaveDesign";
 import { getStyleDirection } from "../../styles";
+import { autoRenderLabel, shownRenderLabel } from "./renderText";
 import { presetText, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { getModuleLayout } from "../../layoutRotation";
 import { MODULE_TYPES } from "@/shared/types";
@@ -241,20 +242,19 @@ export default function RenderPage() {
   // BUG-ST36: the SavedRender for the image on screen (metadata of that image, not the current UI choice)
   const makeAiRender = useCallback((imageUrl: string): SavedRender => {
     const usedMode = aiEngineMeta?.inputMode ?? inputMode;
-    const styleName = style?.label || "Modern";
     const moduleName = currentMod?.label || "Module";
     const modeLabel = usedMode === "scene" ? "3D scene conversion" : usedMode === "upload" ? "photo conversion" : "AI text-to-image";
     const engineName = aiEngineMeta?.engine || "AI";
     const resLabel = RENDER_RESOLUTIONS[renderResolution]?.label || "Standard";
     const description = [
-      `${styleName} interior design visualization of ${moduleName}.`,
+      `${style ? `${style.label} interior` : "Interior"} design visualization of ${moduleName}.`,
       `Generated via ${modeLabel} using ${engineName} engine at ${resLabel} resolution.`,
       aiPrompt ? `Style prompt: "${aiPrompt.slice(0, 150)}${aiPrompt.length > 150 ? "..." : ""}"` : "",
     ].filter(Boolean).join(" ");
     return {
       id: `render-${Date.now()}`,
       imageUrl,
-      label: `${moduleName} — ${styleName} AI Render`,
+      label: autoRenderLabel(moduleName, style?.label),
       engine: engineName,
       moduleType: currentMod?.moduleType || "unknown",
       createdAt: new Date().toISOString(),
@@ -426,7 +426,7 @@ export default function RenderPage() {
         <div className="text-center">
           <p className="text-gray-500">{tx("No modules configured yet.")}</p>
           <Link href={`/project/${projectId}/land`} className="mt-4 inline-block rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white">
-            {tx("Go to Step 1")}
+            {tx("Place modules")}
           </Link>
         </div>
       </div>
@@ -589,11 +589,11 @@ export default function RenderPage() {
                 >
                   {engineKeys.map((key) => (
                     <option key={key} value={key}>
-                      {key === "auto" ? tx("Automatic (recommended)") : AI_ENGINES[key].label}{AI_ENGINES[key].speed ? ` (${AI_ENGINES[key].speed})` : ""}
+                      {key === "auto" ? tx("Automatic (recommended)") : AI_ENGINES[key].label}{AI_ENGINES[key].speed ? ` (${tx(AI_ENGINES[key].speed)})` : ""}
                     </option>
                   ))}
                 </select>
-                {aiEngine !== "auto" && <p className="mt-1 text-[10px] text-gray-400">{AI_ENGINES[aiEngine].description}</p>}
+                {aiEngine !== "auto" && <p className="mt-1 text-[10px] text-gray-400">{tx(AI_ENGINES[aiEngine].description)}</p>}
               </details>
 
               {/* Render input — text2img / 3D img2img / uploaded img2img (BUG-ST03) */}
@@ -816,7 +816,7 @@ export default function RenderPage() {
                   {renderMode === "ai" && !aiImageUrl && !aiLoading && shownSaved && (
                     <div className="absolute inset-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={shownSaved.imageUrl} alt={shownSaved.label} className="h-full w-full object-cover rounded-2xl" />
+                      <img src={shownSaved.imageUrl} alt={shownRenderLabel(shownSaved, roomLabel, tx)} className="h-full w-full object-cover rounded-2xl" />
                       <AiImageLabel className="bottom-3 left-3" />
                       <button type="button" onClick={() => setShownSavedId(null)} className="absolute right-3 top-3 rounded-full bg-black/50 px-3 py-1 text-xs text-white">
                         ✕ 3D
@@ -842,7 +842,7 @@ export default function RenderPage() {
               <RenderStatusBar
                 aiMode={renderMode === "ai"}
                 loading={aiLoading}
-                error={planBlockFromRender(aiErrorInfo?.status ?? 0, aiErrorInfo?.code) ? tPlan("locked.renderBlocked") : aiError}
+                error={planBlockFromRender(aiErrorInfo?.status ?? 0, aiErrorInfo?.code) ? tPlan("locked.renderBlocked") : aiError && tx(aiError)}
                 showPreviewHint={!templateImage && !(renderMode === "ai" && (aiImageUrl || shownSaved))}
                 engineLabel={aiEngine === "auto" ? "AI" : AI_ENGINES[aiEngine].label}
                 elapsed={aiElapsed}
@@ -864,9 +864,9 @@ export default function RenderPage() {
                     {[...savedRenders].reverse().map((r) => (
                       <button key={r.id} type="button" onClick={() => { resetAiImage(); setShownSavedId(r.id); }}
                         className={`h-14 w-24 flex-shrink-0 overflow-hidden rounded-md border-2 ${shownSavedId === r.id ? "border-brand-amber-500" : "border-transparent"}`}
-                        title={r.label}>
+                        title={shownRenderLabel(r, roomLabel, tx)}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={r.imageUrl} alt={r.label} className="h-full w-full object-cover" />
+                        <img src={r.imageUrl} alt={shownRenderLabel(r, roomLabel, tx)} className="h-full w-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -900,7 +900,7 @@ export default function RenderPage() {
                 </div>
                 <div className="text-xs text-gray-500">{tx("Type")}: {typeName(currentMod.moduleType)}</div>
                 <div className="text-xs text-gray-500">{tx("Layout")}: {preset ? presetText(preset, lang, currentMod.moduleType).name : currentMod.layoutPreset}</div>
-                <div className="text-xs text-gray-500">{tx("Style")}: {tx(style?.label || "Default")}</div>
+                <div className="text-xs text-gray-500">{tx("Style")}: {tx(style?.label || "Not selected")}</div>
               </div>
 
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
@@ -1115,7 +1115,7 @@ export default function RenderPage() {
                           <div className="h-4 w-4 rounded" style={{ backgroundColor: moduleType?.color || "#888" }} />
                           <span className="text-sm font-semibold text-brand-teal-800">{roomLabel(currentMod.moduleType, currentMod.label)}</span>
                         </div>
-                        <div className="text-xs text-gray-500">{tx("Style")}: {tx(style?.label || "Default")}</div>
+                        <div className="text-xs text-gray-500">{tx("Style")}: {tx(style?.label || "Not selected")}</div>
                       </div>
                       <div className="rounded-lg bg-gray-50 p-3 space-y-2">
                         <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Cost Summary")}</div>

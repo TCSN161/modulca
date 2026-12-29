@@ -181,7 +181,7 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
                                 ? "bg-brand-teal-600 text-white"
                                 : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                             }`}
-                            title={`${spec.label} — U=${spec.uValue} W/(m²·K)${spec.costPerWall > 0 ? ` +${eur(spec.costPerWall)}` : ""}`}
+                            title={`${tx(spec.label)} — U=${spec.uValue} W/(m²·K)${spec.costPerWall > 0 ? ` +${eur(spec.costPerWall)}` : ""}`}
                           >
                             {t}cm
                           </button>
@@ -249,7 +249,7 @@ export default function ConfigurePage() {
         <div className="text-center">
           <p className="text-gray-500">{tx("No modules configured yet.")}</p>
           <Link href={`/project/${projectId}/land`} className="mt-4 btn-accent inline-block">
-            {tx("Go to Step 1")}
+            {tx("Place modules")}
           </Link>
         </div>
       </div>

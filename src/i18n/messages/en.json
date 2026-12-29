@@ -1267,14 +1267,16 @@
     "rotation": "Grid Rotation",
     "resetZero": "Reset to 0°",
     "placeModules": "Place Modules",
-    "redraw": "Redraw Area"
+    "redraw": "Redraw Area",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "design": {
     "backToLand": "← Back to Land",
     "preview": "Preview →",
     "showLayers": "Project layers",
     "showStats": "Project statistics",
-    "noModules": "No modules placed. Go back to Step 1 to place modules.",
+    "noModules": "No modules placed. Go back to the Land step to place modules.",
     "north": "NORTH",
     "scale": "SCALE 1:50",
     "wallTitle": "{side}: {type} (click to change)",

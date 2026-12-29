@@ -139,7 +139,7 @@ export default function TechnicalPage() {
             href={`/project/${projectId}/land`}
             className="mt-4 inline-block rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600"
           >
-            {tx("Go to Step 1")}
+            {tx("Place modules")}
           </Link>
         </div>
         {/* the tracker works without modules (draft, saved in the browser) */}
@@ -427,7 +427,7 @@ export default function TechnicalPage() {
                   module={currentMod}
                   allModules={modules}
                   drawingType={activeDrawing}
-                  projectName="ModulCA Project"
+                  projectName={tx("ModulCA Project")}
                   wallTier={wallTier}
                   levelTier={levelTier}
                   lang={lang}
@@ -501,7 +501,7 @@ export default function TechnicalPage() {
                     </div>
                     <div className="text-xs text-gray-600">
                       {tx("Water points")}:{" "}
-                      {currentMod.moduleType === "kitchen" ? "1 (sink)" : "3 (shower, vanity, toilet)"}
+                      {currentMod.moduleType === "kitchen" ? tx("1 (sink)") : tx("3 (shower, vanity, toilet)")}
                     </div>
                   </>
                 )}

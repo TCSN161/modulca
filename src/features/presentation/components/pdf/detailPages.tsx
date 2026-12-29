@@ -51,11 +51,11 @@ export function renderPages(c: PdfCtx): Pages {
                   </Text>
                 </View>
                 <Text style={{ fontSize: 8, fontWeight: "bold", color: theme.text, marginTop: 4 }}>
-                  {truncateWords(t.room(render), CAPTION_LABEL_MAX)}
+                  {truncateWords(t.renderLabel(render), CAPTION_LABEL_MAX)}
                 </Text>
-                {render.description ? (
+                {t.renderNote(render.description) ? (
                   <Text style={{ fontSize: 7, color: theme.text, opacity: 0.6, marginTop: 2, lineHeight: 1.4 }}>
-                    {truncateWords(render.description, CAPTION_DESC_MAX)}
+                    {truncateWords(t.renderNote(render.description), CAPTION_DESC_MAX)}
                   </Text>
                 ) : null}
                 <Text style={{ fontSize: 7, color: theme.text, opacity: 0.4, marginTop: 2 }}>

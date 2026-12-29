@@ -77,7 +77,7 @@ export default function VisualizePage() {
         <div className="text-center">
           <p className="text-gray-500">{tx("No modules configured yet.")}</p>
           <Link href={`/project/${projectId}/land`} className="mt-4 btn-accent inline-block">
-            {tx("Go to Step 1")}
+            {tx("Place modules")}
           </Link>
         </div>
       </div>

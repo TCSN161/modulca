@@ -52,7 +52,7 @@ export function coverPages(c: PdfCtx): Pages {
 export function descriptionPages(c: PdfCtx): Pages {
   const { props: p, t, s, theme } = c;
   const roomList = t.rooms(houseRooms(p.modules));
-  const styleName = p.style ? t.data(p.style.label) : t("common.defaultStyle");
+  const styleName = p.style ? t.data(p.style.label) : null;
   const card = (k: string, value: string, sub: string) => (
     <View style={{ ...s.card, width: "46%" }}>
       <Text style={{ fontSize: 8, color: theme.accent, fontWeight: "bold" }}>{k.toUpperCase()}</Text>
@@ -65,15 +65,15 @@ export function descriptionPages(c: PdfCtx): Pages {
       <View style={s.accentBar} />
       <Text style={s.sectionTitle}>{t("description.title")}</Text>
       <Text style={{ ...s.body, marginTop: 16, lineHeight: 1.8 }}>
-        {t("description.paragraph", {
-          style: styleName.toLowerCase(), count: p.cost.totalModules, area: t.num(p.cost.totalArea),
+        {t(styleName ? "description.paragraph" : "description.paragraphNoStyle", {
+          style: styleName?.toLowerCase() ?? "", count: p.cost.totalModules, area: t.num(p.cost.totalArea),
           usable: t.num(p.cost.floorArea), rooms: roomList, finish: c.finishName.toLowerCase(),
         })}
       </Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
         {card(t("description.configuration"), t("common.modules", { count: p.cost.totalModules }), roomList)}
         {card(t("description.totalArea"), `${t.num(p.cost.totalArea)} m²`, t("description.usableInterior", { usable: t.num(p.cost.floorArea) }))}
-        {card(t("description.designStyle"), styleName, p.style ? t.data(p.style.tagline) : t("description.styleFallback"))}
+        {card(t("description.designStyle"), styleName ?? t("common.noStyle"), p.style ? t.data(p.style.tagline) : t("description.styleLater"))}
         {card(t("description.investment"), t.eur(p.cost.grandTotal), t("description.investmentSub", {
           finish: c.finishName, perM2: t.eur(p.cost.grandTotal / (p.cost.totalArea || 1)),
         }))}

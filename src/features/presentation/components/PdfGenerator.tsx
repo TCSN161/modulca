@@ -74,7 +74,7 @@ export default function PdfDownloadButton(props: PdfDocumentProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = presentationFileName(props.projectName); // BUG-ST07
+      a.download = presentationFileName(props.projectName, "pdf", t("ui.fileSuffix")); // BUG-ST07
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

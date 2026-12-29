@@ -60,7 +60,8 @@ export interface SlideData {
 
   /* ── Style ── */
   styleId: string | null;
-  styleName: string;
+  /** null = the user has not chosen a style */
+  styleName: string | null;
   styleDescription: string | undefined;
   styleTagline: string | undefined;
 
@@ -164,7 +165,7 @@ export function useSlideData(opts: Options): SlideData {
     usableAreaSqm: stats.floorArea,
     totalEstimateEur: stats.totalEstimate,
     styleId: styleDirection,
-    styleName: style?.label || "Modern",
+    styleName: style?.label ?? null,
     styleDescription: style?.description,
     styleTagline: style?.tagline,
     finishId: finishLevel,

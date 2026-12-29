@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import type { ReactElement } from "react";
 import en from "@/i18n/messages/en.json";
 import ro from "@/i18n/messages/ro.json";
+import nl from "@/i18n/messages/nl.json";
 
 const { mockList } = vi.hoisted(() => ({ mockList: vi.fn() }));
 vi.mock("@/features/auth/projectService", () => ({
@@ -20,6 +21,7 @@ vi.mock("next/navigation", () => ({
 import FinalizePage from "./FinalizePage";
 import { useAuthStore } from "@/features/auth/store";
 import { useDesignStore } from "../../store";
+import { setProjectScope } from "@/shared/lib/projectScope";
 import { setSelectedProducts } from "../../productSelection";
 import { computeProjectCost } from "../../projectCost";
 
@@ -66,6 +68,40 @@ describe("FinalizePage (BUG-ST08 + ST12)", () => {
     expect(text).toContain("12,5 m² utili"); // 2 × 6.25 m²; not 7 m² per module
     expect(text).toContain(ro.design.estimateNote);
     expect(text).toContain("3 proiecte salvate");
+    expect(text).toContain("Proiectul tău e gata!");
+    expect(text).toContain("Neales"); // no style chosen
     for (const old of ["CLT", "Demo Location", "Excluding land", "Project Summary", "Total Area"]) expect(text).not.toContain(old);
+  });
+
+  it.each([
+    ["en", en, "Your project has no modules yet", "Your Design is Complete!", "Place modules"],
+    ["ro", ro, "Proiectul tău nu are încă module", "Proiectul tău e gata!", "Așază module"],
+    ["nl", nl, "Je project heeft nog geen modules", "Je ontwerp is klaar!", "Modules plaatsen"],
+  ] as const)("0 modules (%s): not called complete, no price, link to the Land step", async (locale, messages, title, complete, link) => {
+    useDesignStore.setState({ modules: [] });
+    await act(async () => {
+      baseRender(<NextIntlClientProvider locale={locale} messages={messages}><FinalizePage /></NextIntlClientProvider>);
+    });
+    const text = screen.getByTestId("finalize-empty").textContent ?? "";
+    expect(text).toContain(title);
+    expect(document.body.textContent).not.toContain(complete);
+    expect(document.body.textContent).not.toContain("€");
+    expect(screen.getByText(link).getAttribute("href")).toBe("/project/p1/land");
+  });
+
+  it("a stored default name is shown in the user's language, a typed one stays", async () => {
+    const nameField = async (name: string) => {
+      localStorage.setItem("modulca-active-project", JSON.stringify({ id: "p1", name }));
+      setProjectScope("p1");
+      let view!: ReturnType<typeof baseRender>;
+      await act(async () => {
+        view = baseRender(<NextIntlClientProvider locale="ro" messages={ro}><FinalizePage /></NextIntlClientProvider>);
+      });
+      const value = (screen.getByRole("textbox") as HTMLInputElement).value;
+      view.unmount();
+      return value;
+    };
+    expect(await nameField("Untitled Project")).toBe("Proiectul meu");
+    expect(await nameField("Casa Ana")).toBe("Casa Ana");
   });
 });

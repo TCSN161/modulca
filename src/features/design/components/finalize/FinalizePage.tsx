@@ -10,11 +10,15 @@ import { isCloudProjectId } from "@/features/design/renderSync";
 import { listProjectsSettled } from "@/features/auth/projectService";
 import { computeProjectCost } from "../../projectCost";
 import { getSelectedProducts, subscribeSelectedProducts, type SelectedProduct } from "../../productSelection";
+import FinalizeEmpty from "./FinalizeEmpty";
 import FinalizeProducts from "./FinalizeProducts";
 import { saveActiveProject, getSaveTarget } from "../../projectSnapshot";
 import { MODULE_TYPES, FINISH_LEVELS } from "@/shared/types";
+import { isDefaultProjectName } from "../../defaultProjectName";
+import { useProjectReady } from "../../hooks/useProjectReady";
 import DesignHeader from "../shared/DesignHeader";
 import MobileStepFooter from "../shared/MobileStepFooter";
+import StepSkeleton from "../shared/StepSkeleton";
 import { useProjectId } from "@/shared/hooks/useProjectId";
 import { GUEST_SCOPE } from "@/shared/lib/projectScope";
 import { patchGuestMeta, readGuestMeta } from "@/features/guest-project/guestProject";
@@ -36,6 +40,7 @@ export default function FinalizePage() {
   const { typeName } = useModuleText();
   const td = useTranslations("design");
   const projectId = useProjectId();
+  const projectReady = useProjectReady(); // no "no modules" flash while the project loads
   const modules = useDesignStore((s) => s.modules);
   const finishLevel = useDesignStore((s) => s.finishLevel);
   const styleDirection = useDesignStore((s) => s.styleDirection);
@@ -73,7 +78,7 @@ export default function FinalizePage() {
   // Resuming an existing project: this tab's project, not the last one opened in any tab
   useEffect(() => {
     const name = projectId === GUEST_SCOPE ? readGuestMeta().name : getSaveTarget().name;
-    if (name) setProjectName(name);
+    if (name && !isDefaultProjectName(name)) setProjectName(name);
   }, [projectId]);
 
   const handleSaveProject = useCallback(async () => {
@@ -112,6 +117,9 @@ export default function FinalizePage() {
 
     setSaving(false);
   }, [userId, projectId, projectName, canCreateProject]);
+
+  // Nothing placed yet: there is no design to call complete, and no price
+  if (modules.length === 0) return projectReady ? <FinalizeEmpty projectId={projectId} /> : <StepSkeleton />;
 
   // Module type summary
   const typeCounts: Record<string, number> = {};
@@ -304,20 +312,20 @@ export default function FinalizePage() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div className="bg-white/10 rounded-lg p-4">
-                  <div className="text-sm font-semibold mb-1">Explorer (Free)</div>
+                  <div className="text-sm font-semibold mb-1">{tx("Explorer (Free)")}</div>
                   <ul className="text-xs text-brand-teal-200 space-y-1">
-                    <li>- 1 saved project</li>
-                    <li>- Basic AI renders</li>
-                    <li>- PDF exports</li>
+                    <li>- {tx("1 saved project")}</li>
+                    <li>- {tx("Basic AI renders")}</li>
+                    <li>- {tx("PDF exports")}</li>
                   </ul>
                 </div>
                 <div className="bg-white/10 rounded-lg p-4 ring-2 ring-brand-amber-400">
-                  <div className="text-sm font-semibold mb-1 text-brand-amber-400">Premium &mdash; &euro;19.99/mo</div>
+                  <div className="text-sm font-semibold mb-1 text-brand-amber-400">{tx("Premium — €19.99/mo")}</div>
                   <ul className="text-xs text-brand-teal-200 space-y-1">
-                    <li>- 10 projects</li>
-                    <li>- HD AI renders</li>
-                    <li>- Priority support</li>
-                    <li>- AI Consultant</li>
+                    <li>- {tx("10 projects")}</li>
+                    <li>- {tx("HD AI renders")}</li>
+                    <li>- {tx("Priority support")}</li>
+                    <li>- {tx("AI Consultant")}</li>
                   </ul>
                 </div>
               </div>

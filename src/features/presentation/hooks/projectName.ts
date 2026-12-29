@@ -6,68 +6,70 @@
  *
  * Source order: cloud project record (projects.name, by URL id) → the
  * active-project ref in localStorage (only when its id matches, or on /demo)
- * → DEFAULT_PROJECT_NAME. A name the user typed in the field always wins.
+ * → the default name in the presentation's language, also instead of a stored
+ * default ("Untitled Project"). A name the user typed in the field always wins.
  */
 
 import { useEffect, useRef, useState } from "react";
 import { getActiveProject, type ActiveProjectRef } from "@/features/design/projectSnapshot";
 import { loadProject } from "@/features/auth/projectService";
-import { useUiText } from "@/i18n/useUiText";
+import { isDefaultProjectName } from "@/features/design/defaultProjectName";
 import { useAuthStore } from "@/features/auth/store";
 import { isBrowserOnlyProject } from "@/shared/lib/projectScope";
 
 export const DEFAULT_PROJECT_NAME = "My Modular Home";
 
 const clean = (s: unknown) => (typeof s === "string" && s.trim() ? s.trim() : null);
+/** A name somebody typed: not empty and not a default of the app */
+const given = (s: unknown) => { const c = clean(s); return isDefaultProjectName(c) ? null : c; };
 
 /** Pure: pick the best name we know for `projectId`. */
 export function pickProjectName(
   projectId: string,
   active: ActiveProjectRef,
   cloudName?: string | null,
-  /** The default name in the UI language. */
+  /** The default name in the language shown. */
   fallback: string = DEFAULT_PROJECT_NAME,
 ): string {
-  const fromCloud = clean(cloudName);
+  const fromCloud = given(cloudName);
   if (fromCloud) return fromCloud;
   const activeMatches = !active.id || active.id === projectId || projectId === "demo";
-  const fromActive = activeMatches ? clean(active.name) : null;
+  const fromActive = activeMatches ? given(active.name) : null;
   return fromActive ?? fallback;
 }
 
 /** "Smoke Test 1.03" → "Smoke_Test_1.03_Presentation.pdf" (no path/reserved chars). */
-export function presentationFileName(projectName: string, ext = "pdf"): string {
+export function presentationFileName(projectName: string, ext = "pdf", suffix = "Presentation"): string {
   const base = (clean(projectName) ?? DEFAULT_PROJECT_NAME)
     .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "")
     .replace(/\s+/g, "_")
     .slice(0, 80) || "ModulCA";
-  return `${base}_Presentation.${ext}`;
+  return `${base}_${suffix}.${ext}`;
 }
 
 /** Project name state for the presentation page, resolved from the snapshot. */
-export function useProjectName(projectId: string): [string, (name: string) => void] {
+export function useProjectName(projectId: string, fallback: string): [string, (name: string) => void] {
   const userId = useAuthStore((s) => s.userId);
-  const tx = useUiText();
-  const fallback = tx("My Modular Home");
-  const [name, setName] = useState(fallback);
+  /** null = no name of its own: the default is shown */
+  const [name, setName] = useState<string | null>(null);
   const edited = useRef(false);
 
   useEffect(() => {
     const active = getActiveProject();
-    if (!edited.current) setName(pickProjectName(projectId, active, null, fallback));
+    if (!edited.current) setName(pickProjectName(projectId, active, null, "") || null);
     if (!userId || isBrowserOnlyProject(projectId)) return;
     let alive = true;
     loadProject(userId, projectId)
       .then((r) => {
-        if (alive && r.ok && !edited.current) setName(pickProjectName(projectId, active, r.value.name, fallback));
+        if (alive && r.ok && !edited.current) setName(pickProjectName(projectId, active, r.value.name, "") || null);
       })
       .catch(() => { /* keep the local name */ });
     return () => { alive = false; };
-  }, [projectId, userId, fallback]);
+  }, [projectId, userId]);
 
   const setByUser = (n: string) => {
     edited.current = true;
     setName(n);
   };
-  return [name, setByUser];
+  return [name ?? fallback, setByUser];
 }

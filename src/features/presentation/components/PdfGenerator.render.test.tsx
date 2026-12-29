@@ -126,6 +126,13 @@ describe("3.08 — RO PDF, costs, captions, fallback", () => {
     expect(textOf(costPages(c))).toContain("Sumar costuri");
   });
 
+  it("no style chosen: the PDF says so instead of naming one", () => {
+    const c = ctx("ro");
+    const text = textOf(descriptionPages(c));
+    expect(text).toContain("Neales");
+    expect(text).not.toMatch(/modern\b/i);
+  });
+
   it("ST31: per-m² product priced on the usable area; total = computeProjectCost grandTotal", () => {
     const c = ctx("ro");
     const t = c.t;
