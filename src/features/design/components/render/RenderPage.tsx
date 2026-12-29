@@ -833,7 +833,7 @@ export default function RenderPage() {
                     </div>
                   )}
                   {/* Camera badge */}
-                  <div className="absolute top-3 right-3 rounded-full bg-black/30 px-3 py-1 text-[10px] font-medium text-white uppercase backdrop-blur-sm">
+                  <div className="absolute top-3 right-3 rounded-full bg-black/70 px-3 py-1 text-[10px] font-medium text-white uppercase backdrop-blur-sm">
                     {tx(PRESET_LABELS[camera].en)} · {tx(lighting)}
                   </div>
                 </div>

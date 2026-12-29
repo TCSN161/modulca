@@ -46,7 +46,7 @@ export default function DetailedToggle({ checked, onChange, capped }: Props) {
           className="h-4 w-4 rounded border-brand-bone-300 text-brand-olive-700 focus:ring-brand-olive-500 disabled:opacity-40"
         />
         <span className="font-semibold">{t.label}</span>
-        <span className="hidden md:inline text-brand-gray/60">— {t.hint}</span>
+        <span className="hidden md:inline text-brand-gray">— {t.hint}</span>
       </label>
       {capped && <p className="text-[11px] text-brand-amber-700">{t.capped}</p>}
     </div>

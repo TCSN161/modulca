@@ -47,7 +47,7 @@ function BookCard({ book }: { book: KBSource }) {
           </div>
         )}
         {book.free && (
-          <div className="absolute top-1 left-1 rounded-full bg-green-500 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
+          <div className="absolute top-1 left-1 rounded-full bg-green-700 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
             {tx("FREE")}
           </div>
         )}

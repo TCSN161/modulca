@@ -149,7 +149,7 @@ export default async function RenderLandingPage({
           {/* Details + CTA */}
           <aside className="md:col-span-2">
             <div className="rounded-[16px] bg-white border border-brand-bone-300/60 shadow-card p-6">
-              <p className="text-[10px] font-bold text-brand-olive-500 uppercase tracking-[0.08em] mb-1">
+              <p className="text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em] mb-1">
                 Modular home render
               </p>
               <h1 className="text-xl font-bold text-brand-charcoal tracking-heading mb-4">

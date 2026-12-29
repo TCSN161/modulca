@@ -302,14 +302,14 @@ export default function ModuleFloorPlan({ module }: Props) {
   return (
     <div className="flex flex-col items-center">
       {/* Dimension label top */}
-      <div className="mb-1 text-xs font-medium text-brand-teal-500 tracking-wider">
+      <div className="mb-1 text-xs font-medium text-brand-teal-700 tracking-wider">
         3000MM
       </div>
 
       {/* on a phone the plan shrinks, so all four walls stay on the screen */}
       <div className="relative mx-12 my-[52px] w-[min(324px,calc(100vw-8rem))] md:mx-20">
         {/* Dimension label right */}
-        <div className="absolute -right-[88px] top-1/2 hidden -translate-y-1/2 rotate-90 md:block text-xs font-medium text-brand-teal-500 tracking-wider whitespace-nowrap">
+        <div className="absolute -right-[88px] top-1/2 hidden -translate-y-1/2 rotate-90 md:block text-xs font-medium text-brand-teal-700 tracking-wider whitespace-nowrap">
           3000MM
         </div>
 
@@ -412,8 +412,8 @@ export default function ModuleFloorPlan({ module }: Props) {
 
       {/* Module label */}
       <div
-        className="mt-3 inline-flex rounded-md px-3 py-1 text-xs font-bold text-white"
-        style={{ backgroundColor: color }}
+        className="mt-3 inline-flex rounded-md px-3 py-1 text-xs font-bold text-brand-charcoal"
+        style={{ backgroundColor: `color-mix(in srgb, ${color} 40%, white)` }}
       >
         {roomLabel(module.moduleType, module.label)}
       </div>

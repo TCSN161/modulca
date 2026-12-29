@@ -130,7 +130,7 @@ export default function ChangeOrders() {
         {project.changeOrders.length === 0 ? (
           <div className="rounded-xl border-2 border-dashed border-gray-200 p-8 text-center">
             <p className="text-sm text-gray-400">{tx("No change orders yet")}</p>
-            <p className="mt-1 text-xs text-gray-300">{tx("Changes after design freeze should be tracked here")}</p>
+            <p className="mt-1 text-xs text-gray-500">{tx("Changes after design freeze should be tracked here")}</p>
           </div>
         ) : (
           [...project.changeOrders].reverse().map((co) => {

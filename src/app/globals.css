@@ -87,7 +87,7 @@
 
   /* Label style — uppercase, semibold, tracked */
   .label-caps {
-    @apply text-[10px] font-bold uppercase tracking-[0.08em] text-brand-olive-500;
+    @apply text-[10px] font-bold uppercase tracking-[0.08em] text-brand-olive-700;
   }
 
   /* Card base */
@@ -98,5 +98,15 @@
 
   .card-hover {
     @apply card hover:shadow-subtle hover:border-brand-olive-300;
+  }
+}
+
+/* iPhones zoom into any field with text under 16px and stay zoomed.
+   Pages can be pinch-zoomed again (no maximum-scale), so fix the cause here. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }

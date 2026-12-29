@@ -791,7 +791,7 @@ export default function WalkthroughPage() {
           onClick={() => setAutoTour(true)}
           disabled={autoTour}
           className={`rounded-full px-4 py-3 text-sm font-bold shadow-lg ${
-            autoTour ? "bg-green-500 text-white" : "bg-white text-brand-teal-800 border border-gray-200"
+            autoTour ? "bg-green-700 text-white" : "bg-white text-brand-teal-800 border border-gray-200"
           }`}
         >
           {autoTour ? tx("Touring...") : tx("Auto Tour")}

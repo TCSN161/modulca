@@ -369,7 +369,7 @@ export default function QuizPage() {
             </div>
 
             {/* Keyboard hint */}
-            <p className="mt-4 text-center text-[10px] text-gray-300">
+            <p className="mt-4 text-center text-[10px] text-gray-500">
               {fill(T.keyHint[lang], question.options.length)}
             </p>
           </>

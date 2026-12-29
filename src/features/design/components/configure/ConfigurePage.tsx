@@ -94,8 +94,8 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
           {tx("Module Info")}
         </h3>
         <div
-          className="mb-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-bold text-white"
-          style={{ backgroundColor: mt?.color ?? "#888" }}
+          className="mb-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-bold text-brand-charcoal"
+          style={{ backgroundColor: `color-mix(in srgb, ${mt?.color ?? "#888888"} 40%, white)` }}
         >
           {mt?.icon} {roomLabel(mod.moduleType, mod.label)}
         </div>

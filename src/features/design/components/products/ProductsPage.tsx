@@ -197,7 +197,7 @@ function ProductDetailModal({
 
           {/* Price */}
           <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-[#E8913A]">
+            <span className="text-2xl font-bold text-brand-olive-700">
               {eur(product.price)}
             </span>
             <span className="text-sm text-gray-400">{d(product.unit)}</span>
@@ -365,13 +365,13 @@ export default function ProductsPage() {
       <div className="flex items-center justify-between h-12 px-3 md:px-6 bg-white border-b border-gray-200 shrink-0">
         <Link
           href={`/project/${projectId}/walkthrough`}
-          className="text-sm text-[#1B3A4B] hover:text-[#E8913A] transition-colors flex items-center gap-1"
+          className="text-sm text-[#1B3A4B] hover:text-brand-olive-700 transition-colors flex items-center gap-1"
         >
           <span>&larr;</span> {t("back")}
         </Link>
         <Link
           href={`/project/${projectId}/finalize`}
-          className="text-sm font-medium text-[#E8913A] hover:text-[#d07e2e] transition-colors flex items-center gap-1"
+          className="text-sm font-medium text-brand-olive-700 hover:text-brand-olive-800 transition-colors flex items-center gap-1"
         >
           {t("finalize")} <span>&rarr;</span>
         </Link>
@@ -542,7 +542,7 @@ export default function ProductsPage() {
                     }>
                       <div className="flex items-baseline justify-between mt-3">
                         <div className="flex items-baseline gap-1">
-                          <span className="text-[#E8913A] font-bold text-base">
+                          <span className="text-brand-olive-700 font-bold text-base">
                             {eur(product.price)}
                           </span>
                           <span className="text-[10px] text-gray-400">{d(product.unit)}</span>
@@ -586,7 +586,7 @@ export default function ProductsPage() {
               </p>
               <button
                 onClick={() => setSearchQuery("")}
-                className="mt-2 text-sm text-[#E8913A] hover:underline"
+                className="mt-2 text-sm text-brand-olive-700 hover:underline"
               >
                 {t("clearSearch")}
               </button>
@@ -602,7 +602,7 @@ export default function ProductsPage() {
               {t("selected")}
             </h3>
             {selectedProducts.length > 0 && (
-              <span className="ml-auto text-xs font-semibold text-white bg-[#E8913A] rounded-full w-5 h-5 flex items-center justify-center">
+              <span className="ml-auto text-xs font-semibold text-white bg-brand-olive-700 rounded-full w-5 h-5 flex items-center justify-center">
                 {selectedProducts.length}
               </span>
             )}
@@ -649,7 +649,7 @@ export default function ProductsPage() {
                       {product.brand && (
                         <p className="text-[9px] text-gray-400">{product.brand}</p>
                       )}
-                      <p className="text-[10px] text-[#E8913A] font-semibold">
+                      <p className="text-[10px] text-brand-olive-700 font-semibold">
                         {eur(product.price)} &times;{" "}
                         {line?.unit === "m2" ? `${num(line.quantity)} m²` : s.quantity} ={" "}
                         {eur(line?.total ?? product.price * s.quantity)}
@@ -759,7 +759,7 @@ export default function ProductsPage() {
           <div className="mt-5 space-y-2">
             <Link
               href={`/project/${projectId}/finalize`}
-              className="block w-full py-3 rounded-lg bg-[#E8913A] text-white text-sm font-semibold text-center hover:bg-[#d07e2e] transition-colors"
+              className="block w-full py-3 rounded-lg bg-brand-olive-700 text-white text-sm font-semibold text-center hover:bg-brand-olive-800 transition-colors"
             >
               {t("proceed")}
             </Link>

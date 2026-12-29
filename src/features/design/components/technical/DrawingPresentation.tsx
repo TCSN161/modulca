@@ -147,7 +147,7 @@ export default function DrawingPresentation({
         <div className="flex items-center gap-3">
           <button
             onClick={onClose}
-            className="rounded-lg p-2 text-gray-400 hover:bg-gray-800 hover:text-white transition-colors"
+            className="rounded-lg p-2 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -155,7 +155,7 @@ export default function DrawingPresentation({
           </button>
           <div>
             <h2 className="text-sm font-bold text-white">{tx("Technical Drawing Set")}</h2>
-            <p className="text-[10px] text-gray-400">
+            <p className="text-[10px] text-gray-300">
               {slide.moduleLabel} &mdash; {slide.drawingLabel}
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function DrawingPresentation({
 
         <div className="flex items-center gap-2">
           {/* Slide counter */}
-          <span className="text-xs text-gray-400 font-medium mr-2">
+          <span className="text-xs text-gray-300 font-medium mr-2">
             {currentIndex + 1} / {total}
           </span>
 
@@ -198,7 +198,7 @@ export default function DrawingPresentation({
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
               gi === currentModuleGroupIdx
                 ? "bg-white/10 text-white"
-                : "text-gray-400 hover:text-gray-200 hover:bg-white/5"
+                : "text-gray-300 hover:text-gray-200 hover:bg-white/5"
             }`}
           >
             <div
@@ -221,7 +221,7 @@ export default function DrawingPresentation({
               className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 di === drawingWithinModule
                   ? "bg-brand-teal-800 text-white"
-                  : "text-gray-500 hover:text-gray-300 hover:bg-white/5"
+                  : "text-gray-300 hover:text-gray-300 hover:bg-white/5"
               }`}
             >
               {tx(dt.label)}
@@ -282,10 +282,10 @@ export default function DrawingPresentation({
 
       {/* Keyboard hint */}
       <div className="flex items-center justify-center py-2 bg-gray-900 border-t border-gray-800">
-        <span className="text-[10px] text-gray-500">
-          {tx("Use")} <kbd className="px-1 py-0.5 rounded bg-gray-800 text-gray-400 text-[9px] font-mono">&#8592;</kbd>{" "}
-          <kbd className="px-1 py-0.5 rounded bg-gray-800 text-gray-400 text-[9px] font-mono">&#8594;</kbd> {tx("to navigate ·")}
-          <kbd className="px-1 py-0.5 rounded bg-gray-800 text-gray-400 text-[9px] font-mono">ESC</kbd> {tx("to close")}
+        <span className="text-[10px] text-gray-300">
+          {tx("Use")} <kbd className="px-1 py-0.5 rounded bg-gray-800 text-gray-300 text-[9px] font-mono">&#8592;</kbd>{" "}
+          <kbd className="px-1 py-0.5 rounded bg-gray-800 text-gray-300 text-[9px] font-mono">&#8594;</kbd> {tx("to navigate ·")}
+          <kbd className="px-1 py-0.5 rounded bg-gray-800 text-gray-300 text-[9px] font-mono">ESC</kbd> {tx("to close")}
         </span>
       </div>
     </div>

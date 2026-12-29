@@ -64,7 +64,7 @@ export default async function GalleryCard({
           <AiImageLabel />
           </>
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-xs text-brand-gray/60">
+          <div className="w-full h-full flex items-center justify-center text-xs text-brand-gray">
             {t("archived")}
           </div>
         )}
@@ -73,7 +73,7 @@ export default async function GalleryCard({
       {/* Info */}
       <div className="p-3">
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[10px] font-bold text-brand-olive-500 uppercase tracking-[0.08em]">
+          <span className="text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
             {render.engineId}
           </span>
           {render.ratingCount > 0 && (

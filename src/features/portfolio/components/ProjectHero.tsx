@@ -41,7 +41,7 @@ export default function ProjectHero({ project }: Props) {
 
           {/* Content — 40% */}
           <div className="md:col-span-2">
-            <p className="text-xs font-bold text-brand-olive-500 uppercase tracking-[0.1em] mb-2">
+            <p className="text-xs font-bold text-brand-olive-700 uppercase tracking-[0.1em] mb-2">
               {project.location}
             </p>
             <h1 className="text-3xl md:text-4xl font-bold text-brand-charcoal tracking-heading mb-2">

@@ -303,7 +303,7 @@ export default function ConsultantChat() {
                     )}
                     <div className="whitespace-pre-wrap">{msg.content}</div>
                     {msg.provider && (
-                      <div className="mt-2 pt-2 border-t border-brand-bone-200/60 flex items-center gap-2 text-[10px] text-brand-gray/60">
+                      <div className="mt-2 pt-2 border-t border-brand-bone-200/60 flex items-center gap-2 text-[10px] text-brand-gray">
                         <span className="inline-flex items-center gap-1 rounded-full bg-brand-bone-100 px-2 py-0.5">
                           {msg.provider === "groq" && "Groq"}
                           {msg.provider === "openai" && "OpenAI"}
@@ -401,7 +401,7 @@ export default function ConsultantChat() {
                 )}
               </button>
             </div>
-            <p className="max-w-3xl mx-auto mt-2 text-[10px] text-brand-gray/60 text-center">
+            <p className="max-w-3xl mx-auto mt-2 text-[10px] text-brand-gray text-center">
               {tx("Based on Neufert's Architects' Data. Press Enter to send, Shift+Enter for new line.")}
             </p>
           </div>
