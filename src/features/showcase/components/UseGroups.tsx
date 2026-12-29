@@ -1,6 +1,6 @@
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
-import { findGallery, galleriesOfSize } from "../galleries";
+import { galleriesOfSize, gallerySize } from "../galleries";
 import { USE_GROUPS, sizeOf } from "../uses";
 import LifeCard from "./LifeCard";
 import UseCard, { USE_GRID } from "./UseCard";
@@ -8,20 +8,18 @@ import UseTabs from "./UseTabs";
 
 /**
  * Home page: every example, grouped by the number of modules, then the AI
- * gallery of that size. The first group is open. The L-shaped house comes right
- * after the groups, outside the tabs, so that nobody misses it.
+ * gallery of that size. The first group is open. A covered terrace counts as a
+ * module everywhere, so the L-shaped house has its own group: five modules (Costin, 29 Dec 2026).
  */
 export default function UseGroups() {
   const t = useTranslations("showcase");
   const fmt = useFormatter();
-  const house = findGallery("l-house");
 
   const tabs = USE_GROUPS.map(({ modules, uses }) => {
-    const sizes = new Set(uses.map((u) => {
-      const s = sizeOf(u);
+    const galleries = galleriesOfSize(modules);
+    const sizes = new Set([...uses.map(sizeOf), ...galleries.map(gallerySize)].map((s) => {
       return t("size.short", { width: fmt.number(s.widthM), depth: fmt.number(s.depthM), area: fmt.number(s.areaM2) });
     }));
-    const galleries = galleriesOfSize(modules);
     return {
       id: `m${modules}`,
       label: t("usesSection.tab", { count: modules }),
@@ -29,9 +27,11 @@ export default function UseGroups() {
       panel: (
         <>
           <p className="mb-4 text-sm font-semibold text-brand-charcoal">{fmt.list(sizes, { type: "disjunction" })}</p>
-          <div className={uses.length > 2 ? USE_GRID : "grid gap-4 sm:grid-cols-2 sm:gap-6"}>
-            {uses.map((u) => <UseCard key={u.slug} use={u} />)}
-          </div>
+          {uses.length > 0 && (
+            <div className={uses.length > 2 ? USE_GRID : "grid gap-4 sm:grid-cols-2 sm:gap-6"}>
+              {uses.map((u) => <UseCard key={u.slug} use={u} />)}
+            </div>
+          )}
           {galleries.map((g) => <div key={g.slug} className="mt-4 sm:mt-6"><LifeCard gallery={g} /></div>)}
         </>
       ),
@@ -41,7 +41,6 @@ export default function UseGroups() {
   return (
     <>
       <UseTabs tabs={tabs} label={t("usesSection.title")} />
-      {house && <div className="mt-8 sm:mt-10"><LifeCard gallery={house} /></div>}
       <PackageNote />
     </>
   );

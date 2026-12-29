@@ -1592,7 +1592,7 @@
     },
     "usesSection": {
       "title": "What kind of annex do you want?",
-      "subtitle": "Choose a size and see examples. The images are concept renders or AI-generated images, each with its own label; we have no built projects yet.",
+      "subtitle": "Choose a size and see examples. A covered terrace counts as a module. The images are concept renders or AI-generated images, each with its own label; we have no built projects yet.",
       "tab": "{count, plural, one {# module} other {# modules}}",
       "examples": "{count, plural, one {# example} other {# examples}}"
     },
@@ -2150,16 +2150,16 @@
           "text": "One closed module, in every season. The pergola in the garden is not included."
         },
         "two-terrace": {
-          "name": "Garden studio: 2 modules + covered terrace",
-          "text": "The covered terrace is a module too, so it counts: 3 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+          "name": "Garden studio: 3 modules, with covered terrace",
+          "text": "Two closed modules and a covered terrace, which is a module too. With a place to sleep it becomes a small house and usually needs a building permit."
         },
         "three-terrace": {
-          "name": "Large studio: 3 modules + covered terrace",
-          "text": "The covered terrace is a module too, so it counts: 4 modules in total. With a place to sleep it becomes a small house and usually needs a building permit."
+          "name": "Large studio: 4 modules, with covered terrace",
+          "text": "Three closed modules and a covered terrace, which is a module too. With a place to sleep it becomes a small house and usually needs a building permit."
         },
         "l-house": {
-          "name": "L-shaped house: 4 modules + covered terrace",
-          "text": "The covered terrace is a module too, so it counts: 5 modules in total. This is a small house, not an annex. See it from two angles."
+          "name": "L-shaped house: 5 modules, with covered terrace",
+          "text": "Four closed modules and a covered terrace, which is a module too. This is a small house, not an annex. See it from two angles."
         },
         "garden-storage": {
           "name": "Garden storage: 1 module",

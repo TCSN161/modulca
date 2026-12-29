@@ -231,8 +231,8 @@ export const USE_CASES: UseCase[] = [
 /** 6.04: the use pages that carry the full marketing copy (E1 annex types). */
 export const ANNEX_USES = USE_CASES.filter((u) => u.annex);
 
-/** 18 Dec 2026: the home page shows every example, grouped by the number of modules. */
-export const USE_GROUPS = [1, 2, 3, 4].map((modules) => ({
+/** 18 Dec 2026: the home page shows every example, grouped by the number of modules. Five: only the L-shaped house (galleries.ts). */
+export const USE_GROUPS = [1, 2, 3, 4, 5].map((modules) => ({
   modules,
   uses: USE_CASES.filter((u) => u.modules.length === modules),
 }));

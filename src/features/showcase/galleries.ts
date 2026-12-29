@@ -149,8 +149,8 @@ export const lifeImagePath = (slug: string, file: string) => `/images/life/${slu
 
 export const findGallery = (slug: string) => LIFE_GALLERIES.find((g) => g.slug === slug);
 
-/** Galleries with a package line of their own, by number of modules. The small house stands alone. */
-export const galleriesOfSize = (modules: number) => LIFE_GALLERIES.filter((g) => g.use && g.cells.length === modules);
+/** Galleries by number of modules, covered terrace included. */
+export const galleriesOfSize = (modules: number) => LIFE_GALLERIES.filter((g) => g.cells.length === modules);
 
 export const galleriesOfUse = (use: string) => LIFE_GALLERIES.filter((g) => g.use === use);
 
