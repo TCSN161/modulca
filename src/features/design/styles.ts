@@ -72,7 +72,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Birch Dining Table", description: "Solid birch, tapered legs", color: "#D4B896", category: "furniture" },
     ],
     moodColors: ["#F5F3EF", "#D4A76A", "#8FA68A", "#E8DFD0"],
-    heroImage: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80", label: "Living Space" },
       { url: "https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=400&q=80", label: "Detail" },
@@ -117,7 +117,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Concrete Planter", description: "Geometric concrete vessels", color: "#B0AFA8", category: "fixture" },
     ],
     moodColors: ["#3A3A3A", "#B0AFA8", "#B5654A", "#8B5E3C"],
-    heroImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80", label: "Living Space" },
       { url: "https://images.unsplash.com/photo-1581783898377-1c85bf937427?w=400&q=80", label: "Detail" },
@@ -162,7 +162,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Fluted Glass Panel", description: "Privacy partition, bronze frame", color: "#D4DDD2", category: "furniture" },
     ],
     moodColors: ["#7B5B3A", "#8FAE8B", "#F2EBD9", "#C4735C"],
-    heroImage: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=400&q=80", label: "Living Space" },
       { url: "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=400&q=80", label: "Detail" },
@@ -209,7 +209,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Rattan Armchair", description: "Woven rattan, curved back", color: "#C8B896", category: "furniture" },
     ],
     moodColors: ["#FAF6F0", "#C4735C", "#5B8FA8", "#D4C5A9"],
-    heroImage: "https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?w=400&q=80", label: "Courtyard" },
       { url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80", label: "Living Space" },
@@ -256,7 +256,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Tatami Mat", description: "Woven rush, natural border", color: "#C8B896", category: "furniture" },
     ],
     moodColors: ["#F5F0E8", "#3A3228", "#8B9E6B", "#C8B896"],
-    heroImage: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&q=80", label: "Living Space" },
       { url: "https://images.unsplash.com/photo-1580237541049-2d715a09486e?w=400&q=80", label: "Detail" },
@@ -303,7 +303,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Pine Bench", description: "Solid fir, traditional form", color: "#C4A882", category: "furniture" },
     ],
     moodColors: ["#8B6914", "#F5F0E0", "#A04030", "#4A6B3A"],
-    heroImage: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&q=80", label: "Heritage Home" },
       { url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80", label: "Interior" },
@@ -350,7 +350,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Cork Stool", description: "Solid cork, organic shape", color: "#C4A872", category: "furniture" },
     ],
     moodColors: ["#5A7A4A", "#B5A898", "#A8C090", "#8B7355"],
-    heroImage: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=80", label: "Green Interior" },
       { url: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=400&q=80", label: "Natural Light" },
@@ -397,7 +397,7 @@ export const STYLE_DIRECTIONS: StyleDirection[] = [
       { label: "Vintage Console", description: "Mid-century walnut, hairpin legs", color: "#7B5B3A", category: "furniture" },
     ],
     moodColors: ["#2A8B8B", "#D4A030", "#8B3A5A", "#D8C8A8"],
-    heroImage: "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80",
+    heroImage: "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=70&auto=format",
     moodImages: [
       { url: "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=400&q=80", label: "Living Space" },
       { url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80", label: "Detail" },

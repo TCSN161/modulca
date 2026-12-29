@@ -18,7 +18,7 @@ Published in 1977, *A Pattern Language* by **Christopher Alexander** and colleag
 
 This book inspired the entire "design patterns" movement in software engineering (GoF patterns), and remains the most comprehensive catalog of human-centered design solutions.
 
-> 📖 [Buy on Amazon →](https://www.amazon.com/dp/0195019199?tag=modulca-21) (~€35–45)
+> 📖 [Buy on Amazon →](https://www.amazon.com/dp/0195019199?tag=modulca-21)
 
 ## How Patterns Work
 
