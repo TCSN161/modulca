@@ -28,7 +28,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "what-is-modular-construction",
     title: "What Is Modular Construction? A Complete Guide for 2026",
     excerpt:
-      "Modular construction is transforming how we build homes. Learn about the benefits, costs, and timeline of modular building in Romania and beyond.",
+      "How modular building works, what it does well, and how to start a first design.",
     date: "2026-03-15",
     author: "ModulCA Team",
     readMinutes: 5,
@@ -36,15 +36,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     sections: [
       {
         heading: "The Rise of Modular Construction",
-        body: "Modular construction has grown from a niche alternative into a mainstream building method adopted across Europe. Instead of building everything on-site, modular homes are assembled from prefabricated room-sized units (modules) manufactured in controlled factory environments.\n\nThis approach dramatically reduces construction time, waste, and weather-related delays while improving quality control.",
+        body: "Instead of building everything on-site, modular homes are assembled from prefabricated room-sized units (modules) manufactured in controlled factory environments.\n\nWork done under a roof depends less on the weather and is easier to check.",
       },
       {
         heading: "How Does It Work?",
-        body: "The process starts with designing your layout using standard 3×3 meter modules. Each module represents a functional room — bedroom, bathroom, kitchen, living area, or utility space.\n\nModules are manufactured in parallel with site preparation, then transported and assembled on your foundation. A typical modular home can be move-in ready in 8-12 weeks, compared to 6-12 months for traditional construction.",
+        body: "The process starts with designing your layout using standard 3×3 meter modules. Each module represents a functional room — bedroom, bathroom, kitchen, living area, or utility space.\n\nModules are manufactured in parallel with site preparation, then transported and assembled on your foundation. Because the two run at the same time, less of the work happens on your land.",
       },
       {
         heading: "Benefits for Romanian Homeowners",
-        body: "Romania's construction sector faces skilled labor shortages and rising material costs. Modular construction addresses both by standardizing the build process and optimizing material usage.\n\nKey benefits include 30-50% faster delivery, 10-20% cost savings, consistent quality, and significantly less construction waste. The method also supports energy-efficient designs that meet or exceed Romanian building codes.",
+        body: "Repeating the same module means the same details, checked the same way every time. Materials are cut in one place, so offcuts are easier to reuse, and there is less traffic and noise on your land.\n\nHow much time or money you save depends on the project: the size, the access for the truck, the ground and the finishes. Ask for a written offer before you compare.",
       },
       {
         heading: "Getting Started with ModulCA",
@@ -82,9 +82,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "ai-architecture-future-home-design",
-    title: "How AI Is Changing Home Design: From Renders to Building Permits",
+    title: "How AI Is Changing Home Design",
     excerpt:
-      "Artificial intelligence is revolutionizing architecture. See how AI renders, automated drawings, and smart design tools are making home building easier.",
+      "What AI images and automatic drawings can do for your first design, and what they cannot.",
     date: "2026-04-05",
     author: "ModulCA Team",
     readMinutes: 4,
@@ -96,11 +96,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         heading: "AI-Powered Visualization",
-        body: "Traditional architectural renders require expensive software, specialized skills, and hours of work. AI changes this equation entirely.\n\nModulCA uses multiple AI engines to generate photorealistic interior and exterior renders from your module layout. Choose from different styles — modern, traditional, Scandinavian, industrial — and see a concept of your future home within seconds. AI images are concepts and can contain mistakes.",
+        body: "Traditional architectural renders need special software, skill and hours of work. AI makes a first image much quicker.\n\nModulCA uses multiple AI engines to generate photorealistic interior and exterior renders from your module layout. Choose from different styles — modern, traditional, Scandinavian, industrial — and see a concept of your future home in a short time. AI images are concepts and can contain mistakes.",
       },
       {
         heading: "Automated Technical Drawings",
-        body: "Technical drawings are essential for construction and permits, but traditionally require CAD expertise. ModulCA automatically generates six types of drawings from your design: floor plans, sections, elevations, wall details, MEP layouts, and foundation plans.\n\nThese drawings are indicative and can be exported as PDF. There is no DWG export, and they do not replace a signed permit project.",
+        body: "Technical drawings are essential for construction and permits, but traditionally require CAD expertise. ModulCA draws indicative sheets from your design: floor plans, a section, the main facade, a wall detail, an installations plan and a foundation detail.\n\nThese drawings are indicative and can be exported as PDF. There is no DWG export, and they do not replace a signed permit project.",
       },
       {
         heading: "The Future: AI-Assisted Building",
@@ -112,7 +112,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "biophilic-design-homes",
     title: "Biophilic Design: How Nature Makes Better Homes",
     excerpt:
-      "Discover the 14 patterns of biophilic design and how integrating nature into your home improves health, wellbeing, and property value.",
+      "Discover the 14 patterns of biophilic design and how integrating nature into your home can make it a calmer place to live.",
     date: "2026-04-08",
     author: "ModulCA Team",
     readMinutes: 6,
@@ -120,15 +120,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     sections: [
       {
         heading: "What Is Biophilic Design?",
-        body: "Biophilic design is an architectural approach rooted in the idea that humans have an innate need to connect with nature. The term comes from biologist E.O. Wilson's biophilia hypothesis, which suggests that our wellbeing is deeply tied to our relationship with the natural world. In residential architecture, biophilic design translates this principle into concrete strategies: maximizing natural light, incorporating plants and water features, using natural materials, and creating visual connections to the outdoors.\n\nResearch summarised by the World Green Building Council links biophilic design elements to lower stress, better concentration and better mood. For homeowners, this means a house that doesn't just look beautiful but actively supports your physical and mental health every day.",
+        body: "Biophilic design is an architectural approach rooted in the idea that humans have an innate need to connect with nature. The term comes from biologist E.O. Wilson's biophilia hypothesis, which suggests that our wellbeing is deeply tied to our relationship with the natural world. In residential architecture, biophilic design translates this principle into concrete strategies: maximizing natural light, incorporating plants and water features, using natural materials, and creating visual connections to the outdoors.\n\nResearch summarised by the World Green Building Council links biophilic design elements to lower stress, better concentration and better mood. For homeowners, this means a house that doesn't just look beautiful but is also pleasant to live in.",
       },
       {
         heading: "The 14 Patterns of Biophilic Design",
         body: "Terrapin Bright Green identified 14 patterns of biophilic design, grouped into three categories. The first group, Nature in the Space, includes direct experiences like visual connection with nature, non-visual sensory stimuli (birdsong, scent of wood), non-rhythmic sensory stimuli, thermal airflow variability, presence of water, dynamic and diffuse light, and connection to natural systems like seasonal change.\n\nThe second group, Natural Analogues, covers indirect references to nature: biomorphic forms and patterns, material connection with nature (wood, stone, wool), and complexity and order found in fractal geometries. The third group, Nature of the Space, addresses spatial configurations that evoke natural environments: prospect (open views), refuge (sheltered nooks), mystery (partially obscured views that invite exploration), and risk/peril (safe exposure to height or depth). A well-designed home incorporates elements from all three categories.\n\nYou don't need to implement all 14 patterns to benefit. Even integrating three or four can meaningfully improve your living experience. Start with maximizing daylight, using natural materials for surfaces you touch daily, and ensuring at least one room has a strong visual connection to your garden or surrounding landscape.",
       },
       {
-        heading: "Health Benefits Backed by Science",
-        body: "The evidence for biophilic design's health benefits is substantial. Studies link more daylight and views of greenery at home to better health and wellbeing. Heart rate and cortisol levels measurably decrease in spaces with natural materials and plants.\n\nFor children, biophilic homes support better sleep patterns and improved concentration. For older adults, natural light exposure helps regulate circadian rhythms and reduces the risk of seasonal depression. In Romania, where winters can be long and grey, designing homes that maximize southern exposure and bring nature indoors is especially valuable for year-round wellbeing.",
+        heading: "Light, Views and Wellbeing",
+        body: "Studies link more daylight and views of greenery to better wellbeing. A house is not a treatment, but light and a view of the garden make daily life more pleasant.\n\nIn Romania, where winters can be long and grey, designing homes that maximize southern exposure and bring nature indoors is especially valuable for year-round wellbeing.",
       },
       {
         heading: "Practical Tips for Your Modular Home",
@@ -282,7 +282,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "modular-home-myths",
     title: "7 Myths About Modular Homes (Debunked)",
     excerpt:
-      "Modular homes are just trailers? They fall apart? They all look the same? We debunk the 7 most common myths about modular construction with facts.",
+      "Modular homes are just trailers? They fall apart? They all look the same? A short answer to each of the 7 most common myths about modular building.",
     date: "2026-04-11",
     author: "ModulCA Team",
     readMinutes: 6,
@@ -290,19 +290,19 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     sections: [
       {
         heading: "Myth 1: Modular Homes Are Just Fancy Trailers",
-        body: "This is the most persistent and most wrong misconception. Mobile homes (trailers) are built on a permanent chassis and are designed to be moved. Modular homes are permanent structures built to the same building codes as any traditional home. They sit on permanent foundations, have standard utility connections, and are legally classified as real estate, not vehicles.\n\nThe confusion stems from the fact that both involve factory production and transport. But the similarities end there. Modular homes use the same materials as traditional construction — concrete foundations, timber or steel frames, brick or render facades — and must pass identical building inspections. In Romania, a modular home requires the same building permit and undergoes the same ISC (Inspectoratul de Stat in Constructii) inspections as a conventionally built house.",
+        body: "This is the most persistent and most wrong misconception. Mobile homes (trailers) are built on a permanent chassis and are designed to be moved. Modular homes are buildings: they sit on foundations, connect to the utilities and follow the same building rules as any other home.\n\nThe confusion stems from the fact that both involve factory production and transport. But the similarities end there. Modular homes use the same materials as traditional construction — concrete foundations, timber or steel frames, render or timber facades. In Romania, a modular house needs a building permit like any other house; small annexes can follow simpler rules.",
       },
       {
         heading: "Myth 2: They Don't Last as Long",
-        body: "Modular homes have the same lifespan as traditionally built homes — 50 to 100+ years with proper maintenance. In fact, several factors give them a durability advantage. Factory construction means materials are never exposed to rain during the building process, preventing moisture damage that plagues many traditional builds. Structural connections are engineered and quality-controlled in factory conditions, ensuring consistent joint strength.\n\nCLT modular homes in particular have demonstrated exceptional longevity. Timber buildings in Scandinavia and Japan have stood for centuries. The key to durability is proper design, quality materials, and good maintenance — none of which are unique to either construction method. Your modular home's foundation, waterproofing, and ventilation design matter far more for longevity than whether it was assembled on-site or in a factory.",
+        body: "How long a home lasts does not depend on where it was assembled. Building under a roof helps, because the materials stay dry while they are put together, and the joints are easier to check.\n\nTimber buildings in Scandinavia and Japan have stood for centuries. The key to durability is proper design, quality materials, and good maintenance — none of which are unique to either construction method. Your modular home's foundation, waterproofing, and ventilation design matter far more for longevity than whether it was assembled on-site or in a factory.",
       },
       {
         heading: "Myth 3: They All Look the Same / Myth 4: Limited Customization",
-        body: "Early modular construction did suffer from repetitive designs, but today's modular homes are highly customizable. By combining different module types, sizes, and configurations, you can create thousands of unique floor plans. Exterior finishes range from traditional render and brick to modern timber cladding, metal panels, and green walls. Interior layouts are fully customizable within the module grid.\n\nThe ModulCA platform demonstrates this flexibility directly — you can arrange modules in L-shapes or U-shapes and add terraces (ground floor only for now). Window placement and material choices mean no two ModulCA designs need look alike. The modular grid is a design framework, not a design limitation, much like how LEGO blocks enable infinite creativity despite standardized dimensions.",
+        body: "Early modular construction did suffer from repetitive designs, but today's modular homes are highly customizable. By combining different module types, sizes, and configurations, you can create many different floor plans. Exterior finishes range from traditional render and brick to modern timber cladding, metal panels, and green walls. Interior layouts are fully customizable within the module grid.\n\nThe ModulCA platform demonstrates this flexibility directly — you can arrange modules in L-shapes or U-shapes and add terraces (ground floor only for now). Window placement and material choices mean no two ModulCA designs need look alike. The modular grid is a design framework, not a design limitation, much like how LEGO blocks enable infinite creativity despite standardized dimensions.",
       },
       {
         heading: "Myth 5: Poor Quality / Myth 6: Bad Resale Value / Myth 7: Not Energy Efficient",
-        body: "Quality in modular construction is actually easier to control than on-site building. Factory environments eliminate weather variables, enable consistent material storage conditions, and allow quality inspections at every stage. Many modular factories operate under ISO 9001 quality management systems with documented inspection protocols that exceed typical on-site practices.\n\nRegarding resale value, modular homes are appraised and sold identically to traditional homes. Many banks in Romania lend for modular homes on a permanent foundation; check the terms with your bank. As modular building becomes more mainstream, any residual perception discount is disappearing. In markets like Sweden and the Netherlands, modular homes command market-rate prices with no discount.\n\nEnergy efficiency is another area where modular excels. The factory-controlled airtight construction, precision-fitted insulation, and absence of thermal bridges make it easier to achieve high energy performance ratings. Many modular homes achieve A or A+ energy ratings. Combined with a heat pump and solar panels, a modular home can easily reach nearly Zero Energy Building (nZEB) standards, outperforming the majority of traditionally built homes in Romania.",
+        body: "Quality in modular construction is actually easier to control than on-site building. Factory environments eliminate weather variables, enable consistent material storage conditions, and allow quality inspections at every stage. Ask the producer what is checked, when, and what papers you receive.\n\nResale value depends on the same things as for any home: the place, the condition and the papers. If you need a loan, ask your bank about its terms for modular homes before you order.\n\nEnergy use depends on the insulation, the windows, the airtightness and the heating, not on the building method. The joints between modules need special care, because heat can escape there. Ask for the wall build-up and its U-value.",
       },
     ],
   },
@@ -310,7 +310,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "smart-home-modular",
     title: "Smart Home Tech for Modular Buildings",
     excerpt:
-      "Modular construction is ideal for smart home integration. Learn about pre-wiring during factory build, automation systems, costs, and the best tech for 2026.",
+      "Modular construction is ideal for smart home integration. What to plan before the walls are closed, and how to keep your options open.",
     date: "2026-04-11",
     author: "ModulCA Team",
     readMinutes: 5,
@@ -318,7 +318,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     sections: [
       {
         heading: "Why Modular Homes and Smart Tech Are a Perfect Match",
-        body: "Factory-built modules offer a unique advantage for smart home integration: all wiring, conduits, and infrastructure can be installed during the manufacturing phase under controlled conditions. This means cables are routed cleanly through walls and ceilings before panels are closed, sensors are embedded precisely where needed, and all connections are tested before the module leaves the factory.\n\nIn traditional construction, smart home wiring is often an afterthought that requires chasing cables into finished walls or relying on wireless solutions with their inherent reliability issues. With modular construction, you can specify your smart home requirements upfront and have everything pre-installed, resulting in a cleaner, more reliable, and cheaper installation than retrofitting.",
+        body: "Factory-built modules offer a unique advantage for smart home integration: all wiring, conduits, and infrastructure can be installed during the manufacturing phase under controlled conditions. This means cables are routed cleanly through walls and ceilings before panels are closed, sensors are embedded precisely where needed, and all connections are tested before the module leaves the factory.\n\nIn traditional construction, smart home wiring is often an afterthought that requires chasing cables into finished walls or relying on wireless solutions with their inherent reliability issues. With modular construction, you can specify your smart home requirements upfront and have everything pre-installed, which is simpler than opening finished walls later.",
       },
       {
         heading: "Essential Smart Home Systems",
@@ -326,11 +326,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         heading: "Costs and Planning",
-        body: "Smart home integration in a modular home typically costs €3,000-15,000 depending on the scope. A basic package covering smart lighting, thermostat, and security runs €3,000-5,000. A mid-range system adding energy monitoring, motorized blinds, and distributed audio costs €5,000-10,000. A premium installation with KNX bus wiring, whole-home automation, and custom programming can reach €10,000-15,000 or more.\n\nThe key to controlling costs is planning during the design phase. Every smart feature specified before factory production is 30-50% cheaper to install than retrofitting later. At minimum, even if you don't want smart features now, have your modules built with Category 6A ethernet cabling to every room and empty conduits in walls for future sensor wiring. This future-proofing adds less than €500 to your build cost and saves thousands if you upgrade later.",
+        body: "The cost depends on how much you want to control: lighting and heating only, or also blinds, sound and security. Ask your electrician for a price per system, so you can add them one at a time.\n\nDecide during the design phase. Even if you don't want smart features now, ask for network cabling to every room and empty conduits in the walls, so you can add sensors later without opening them.",
       },
       {
         heading: "Integration with ModulCA",
-        body: "ModulCA's MEP (Mechanical, Electrical, Plumbing) drawing is an indicative schema and does not plan smart home wiring. List your smart home needs early and ask your electrician to include conduits, panel capacity and network cabling in the execution project.\n\nAs smart home technology evolves rapidly, we recommend focusing on robust infrastructure (wiring, network, power) rather than specific devices, which can be upgraded over time. A well-wired modular home built in 2026 will easily accommodate the smart home technologies of 2036.",
+        body: "ModulCA's MEP (Mechanical, Electrical, Plumbing) drawing is an indicative schema and does not plan smart home wiring. List your smart home needs early and ask your electrician to include conduits, panel capacity and network cabling in the execution project.\n\nAs smart home technology evolves rapidly, we recommend focusing on robust infrastructure (wiring, network, power) rather than specific devices, which can be upgraded over time. Good wiring and spare conduits make later changes easier.",
       },
     ],
   },
@@ -447,13 +447,3 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
 ];
-
-/** Get a single article by slug */
-export function getArticle(slug: string): BlogArticle | undefined {
-  return BLOG_ARTICLES.find((a) => a.slug === slug);
-}
-
-/** Get all slugs for static generation */
-export function getAllSlugs(): string[] {
-  return BLOG_ARTICLES.map((a) => a.slug);
-}
