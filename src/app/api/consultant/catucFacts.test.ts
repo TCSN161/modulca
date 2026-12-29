@@ -33,6 +33,12 @@ describe("CATUC facts block (BUG-ST13)", () => {
     }
   });
 
+  it("asks for all three annex cases, notification included, when the locality is unknown", () => {
+    const facts = CATUC_FACTS;
+    expect(facts).toContain("give all THREE cases");
+    expect(facts).toMatch(/\(2\) village, taller than 2\.5 m[^;]*→ notification, not a permit/);
+  });
+
   it("detects CATUC / permit questions with or without diacritics", () => {
     expect(isCatucQuestion("Ce spune CATUC (Legea 169/2026) despre o casă modulară?")).toBe(true);
     expect(isCatucQuestion("Am nevoie de autorizație de construire?")).toBe(true);
