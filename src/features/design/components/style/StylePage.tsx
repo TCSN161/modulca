@@ -157,6 +157,7 @@ export default function StylePage() {
           value={styleDescription}
           onChange={(e) => setStyleDescription(e.target.value)}
           placeholder={t("describeShort")}
+          aria-label={t("describeShort")}
           className="w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700 placeholder-gray-400 focus:border-brand-amber-500 focus:outline-none resize-none"
           rows={4}
         />
@@ -207,6 +208,7 @@ export default function StylePage() {
             value={styleDescription}
             onChange={(e) => setStyleDescription(e.target.value)}
             placeholder={t("describeLong")}
+            aria-label={t("describeLong")}
             className="w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700 placeholder-gray-400 focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500 resize-none"
             rows={5}
           />
@@ -314,6 +316,8 @@ export default function StylePage() {
                       {/* Hero image */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden">
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={style.heroImage}
                           alt={d(style.label)}
                           className="absolute inset-0 h-full w-full object-cover"
@@ -487,6 +491,8 @@ export default function StylePage() {
                       style={{ backgroundColor: selectedStyle.moodColors[i] }}
                     >
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={img.url}
                         alt={d(img.label)}
                         className="absolute inset-0 h-full w-full object-cover"

@@ -588,6 +588,7 @@ export default function LibraryPage() {
                   setRegionFilter(null);
                 }}
                 placeholder={t("search.placeholder")}
+                aria-label={t("search.placeholder")}
                 className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-9 text-sm text-gray-700 placeholder:text-gray-400 focus:border-brand-teal-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-teal-800"
               />
               {search && (
