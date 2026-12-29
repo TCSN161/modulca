@@ -39,6 +39,11 @@ describe("CATUC facts block (BUG-ST13)", () => {
     expect(facts).toMatch(/\(2\) village, taller than 2\.5 m[^;]*→ notification, not a permit/);
   });
 
+  it("adds up the two notification terms and keeps the studies for houses only", () => {
+    expect(CATUC_FACTS).toContain("15 calendar days AFTER those 15 working days have ended");
+    expect(CATUC_FACTS).toContain("do not say they are mandatory for the notification of an outbuilding");
+  });
+
   it("detects CATUC / permit questions with or without diacritics", () => {
     expect(isCatucQuestion("Ce spune CATUC (Legea 169/2026) despre o casă modulară?")).toBe(true);
     expect(isCatucQuestion("Am nevoie de autorizație de construire?")).toBe(true);
