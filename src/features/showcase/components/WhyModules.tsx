@@ -2,6 +2,8 @@ import { useTranslations } from "next-intl";
 import Link from "@/shared/components/SiteLink";
 
 const POINTS = ["combine", "grow", "system", "timber"] as const;
+/** Costin, 29 Dec 2026: complete modules are one way of three, panels and building on site are the others. */
+const WAYS = ["whole", "panels", "site"] as const;
 /** `better` marks who does better on that row: the container wins two of them, and we say so. */
 const ROWS = [
   { id: "inside", better: "module" },
@@ -9,6 +11,7 @@ const ROWS = [
   { id: "openings", better: "module" },
   { id: "join", better: "module" },
   { id: "transport", better: "container" },
+  { id: "access", better: "module" },
   { id: "ready", better: "container" },
 ] as const;
 
@@ -32,6 +35,18 @@ export default function WhyModules() {
             </li>
           ))}
         </ul>
+
+        <h3 className="mb-2 mt-12 text-xl font-bold tracking-heading text-brand-charcoal sm:text-2xl">{t("build.title")}</h3>
+        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-brand-gray sm:text-base">{t("build.text")}</p>
+        <ul className="grid gap-4 sm:grid-cols-3" data-testid="build-ways">
+          {WAYS.map((k) => (
+            <li key={k} className="rounded-[12px] border border-brand-bone-300 bg-white p-5">
+              <h4 className="mb-1 text-base font-bold text-brand-charcoal">{t(`build.${k}.title`)}</h4>
+              <p className="text-sm leading-relaxed text-brand-gray">{t(`build.${k}.text`)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-brand-charcoal">{t("build.note")}</p>
 
         <h3 className="mb-2 mt-12 text-xl font-bold tracking-heading text-brand-charcoal sm:text-2xl">{t("compare.title")}</h3>
         <p className="mb-6 max-w-2xl text-sm leading-relaxed text-brand-gray sm:text-base">{t("compare.text")}</p>

@@ -20,6 +20,9 @@ const CORE_FACTS = `## Core Facts About ModulCA
 - Structure: timber frame (C24) with mineral wool, not CLT and not concrete
 - Foundation: screw piles, isolated pads or a slab, chosen by the engineer after the soil study; the low variant stands on adjustable supports on crushed stone
 - Modules connect via bolted connections — fully demountable
+- Three ways to build the same design: complete modules brought one by one, prefabricated panels assembled on the plot, or built from zero on site. Never say that modules only come ready-made. The producer says which ways they offer, the price and the time; if access is narrow, suggest panels or building on site
+- Transport: a complete 3 m wide module is wider than the usual 2.55 m limit for a truck, so it may need a special permit
+- ModulCA designs; a producer builds. No ModulCA module has been built yet
 - Layouts: line, L-shape, T-shape, U-shape, courtyard configurations
 - Markets: Romania (active), Netherlands, Germany, France, Belgium, Spain, Italy (expansion)
 

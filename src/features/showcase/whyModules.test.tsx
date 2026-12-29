@@ -17,8 +17,16 @@ describe.each([["ro", ro], ["en", en], ["nl", nl]] as const)("why timber modules
     expect(rows).toHaveLength(Object.keys(why.rows).length);
     const winners = rows.map((r) => within(r).getByRole("img").parentElement!.textContent!.replace(" ✓", ""));
     expect(winners.filter((w) => w === why.compare.container)).toHaveLength(2);
-    expect(winners.filter((w) => w === why.compare.module)).toHaveLength(4);
+    expect(winners.filter((w) => w === why.compare.module)).toHaveLength(5);
     expect(screen.getByText(why.compare.when)).toBeTruthy();
+  });
+
+  it("shows that a module does not only come ready-made", () => {
+    render(<NextIntlClientProvider locale={locale} messages={messages}><WhyModules /></NextIntlClientProvider>);
+    const { build } = messages.showcase.why;
+    const ways = within(screen.getByTestId("build-ways")).getAllByRole("listitem").map((li) => li.textContent);
+    expect(ways).toEqual([build.whole, build.panels, build.site].map((w) => w.title + w.text));
+    expect(messages.showcase.faq.ways.a).toMatch(/la fața locului|on site|ter plaatse/);
   });
 
   it("says that no module is built or checked yet", () => {

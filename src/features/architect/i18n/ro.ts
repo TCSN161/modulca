@@ -393,7 +393,7 @@ export const RO: Record<string, string> = {
   "12-month review done": "Verificare la 12 luni făcută",
   "Post-occupancy review completed": "Verificarea după mutare este încheiată",
   "Module dimensions fit transport": "Modulul încape la transport",
-  "Each module ≤3.5m wide × 3.5m high × 12m long for standard road transport": "Fiecare modul ≤3,5 m lățime × 3,5 m înălțime × 12 m lungime, pentru transport rutier obișnuit",
+  "Complete modules wider than 2.55m may need a special transport permit; panels or building on site avoid it": "Modulele complete mai late de 2,55 m pot cere autorizație specială de transport; panourile sau construirea la fața locului o evită",
   "Transport route surveyed": "Rută de transport verificată",
   "Route from factory to site checked for clearance, turns, bridge loads": "Ruta de la fabrică la teren, verificată: înălțimi libere, viraje, sarcini pe poduri",
   "Lifting points designed": "Puncte de ridicare proiectate",

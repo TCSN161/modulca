@@ -1222,7 +1222,7 @@
     "livePreview": "Live voorbeeld",
     "moduleCount": "{count, plural, one {module} other {modules}}",
     "totalUsable": "{total} m² totaal / {usable} m² bruikbaar",
-    "gridTip": "Klik op het raster om modules toe te voegen. Elk vierkant is een geprefabriceerde unit van 3×3 m.",
+    "gridTip": "Klik op het raster om modules toe te voegen. Elk vierkant is een module van 3×3 m.",
     "nextDesign": "Volgende: ontwerp →",
     "backToChoose": "← Terug naar keuze",
     "searchAddress": "Adres zoeken",
@@ -2118,6 +2118,23 @@
           "text": "Hout laat veel minder warmte door dan staal, en de isolatie zit in de wand."
         }
       },
+      "build": {
+        "title": "Drie manieren om te bouwen",
+        "text": "De module is een ontwerpregel, niet altijd een doos die kant-en-klaar aankomt. De plattegrond blijft gelijk; de bouwwijze kies je met de producent.",
+        "whole": {
+          "title": "Complete modules",
+          "text": "Gemaakt in een werkplaats en kant-en-klaar gebracht, één voor één. Minder werkdagen in je tuin. Je hebt een weg, een poort en plek voor een kraan nodig."
+        },
+        "panels": {
+          "title": "Geprefabriceerde panelen",
+          "text": "Wanden, vloer en dak worden in een werkplaats gemaakt en bij jou gemonteerd. Makkelijker te brengen als de weg of de poort smal is."
+        },
+        "site": {
+          "title": "Ter plaatse gebouwd",
+          "text": "Vanaf nul gebouwd, in je tuin. Geen heel grote delen om aan te voeren, maar het werk bij jou duurt langer en hangt af van het weer."
+        },
+        "note": "Elke producent zegt welke manieren hij aanbiedt, voor welke prijs en hoe lang het duurt. Vragen je papieren om een demontabel bijgebouw, dan moeten de verbindingen los kunnen, welke manier je ook kiest."
+      },
       "compare": {
         "title": "Vergeleken met een omgebouwde container",
         "text": "Een zeecontainer is gemaakt voor vracht. Je kunt er een verblijfsruimte van maken, maar met extra werk. Dit zijn de verschillen, goed en slecht.",
@@ -2152,7 +2169,12 @@
         "transport": {
           "title": "Vervoer",
           "container": "Standaardbreedte, makkelijk te verplaatsen met een gewone vrachtwagen.",
-          "module": "Met 3 m breedte kan voor het vervoer een speciale vergunning nodig zijn."
+          "module": "Voor een complete module van 3 m breed kan een speciale vergunning nodig zijn. Panelen zijn makkelijker te vervoeren."
+        },
+        "access": {
+          "title": "Moeilijke toegang",
+          "container": "Hij komt in één stuk, dus er is een weg, een poort en plek om te lossen nodig.",
+          "module": "Kan in panelen worden gebracht of ter plaatse worden gebouwd."
         },
         "ready": {
           "title": "Hoe snel je hem hebt",
@@ -2198,13 +2220,13 @@
       },
       "produce": {
         "title": "Produceren",
-        "who": "Bij een producent",
-        "text": "Na een geaccepteerde offerte en de benodigde papieren. De producent bepaalt de levertijd."
+        "who": "In een werkplaats of in je tuin",
+        "text": "Complete modules, panelen of ter plaatse gebouwd. Na een geaccepteerde offerte en de benodigde papieren; de producent bepaalt de levertijd."
       },
       "deliver": {
         "title": "Leveren",
         "who": "Producent en transport",
-        "text": "Controleer op tijd de toegang: wegbreedte, poort, ruimte voor een kraan."
+        "text": "Controleer op tijd de weg en de poort. Complete modules vragen ook ruimte voor een kraan."
       },
       "move": {
         "title": "Intrekken",
@@ -2225,7 +2247,7 @@
       },
       "transport": {
         "title": "Transport en montage",
-        "text": "Afstand, toegang tot het terrein en de kraan. Controleer op tijd de breedte van de weg en de poort en de plek voor de kraan."
+        "text": "Hangt af van de bouwwijze: complete modules, panelen of ter plaatse. Ook afstand, weg, poort en plek voor een kraan tellen mee."
       },
       "utilities": {
         "title": "Aansluitingen",
@@ -2262,6 +2284,10 @@
       "included": {
         "q": "Wat is inbegrepen?",
         "a": "Dat verschilt per producent. Vraag een lijst met inbegrepen, niet inbegrepen en apart betaald: fundering, transport, kraan, aansluitingen, papieren, btw."
+      },
+      "ways": {
+        "q": "Komen de modules alleen kant-en-klaar?",
+        "a": "Nee. Het bijgebouw kan uit complete modules bestaan, één voor één gebracht, uit geprefabriceerde panelen die bij jou worden gemonteerd, of vanaf nul ter plaatse worden gebouwd. Je kiest met de producent, op toegang, prijs en tijd. ModulCA ontwerpt; de producent bouwt."
       },
       "built": {
         "q": "Hebben jullie deze modellen al gebouwd?",

@@ -58,7 +58,7 @@ Modules must maintain structural integrity during transport. Romanian road regul
 - **Length**: 16.50m for articulated trucks
 - **Weight**: 40 tonnes maximum GVW
 
-A 3x3m module fits within standard transport dimensions without special permits.
+A complete 3x3m module is wider than 2.55 m, so its transport may need a special permit. Panels, or building on site, avoid the wide load.
 
 ### Foundation Interface
 

@@ -32,13 +32,13 @@ Smith classifies prefab into a hierarchy of increasing factory completion:
 | **4. Sectional** | 70–85% | Large sections transported whole | Large module variants |
 | **5. Complete** | 85–95% | Fully finished, placed on foundation | Premium finish level |
 
-ModulCA designs for **Type 3–4**: 3×3m volumetric modules manufactured off-site with ~60–80% completion, transported, and assembled on the client's land.
+ModulCA designs for **Type 3–4**: 3×3m volumetric modules manufactured off-site with ~60–80% completion, transported, and assembled on the client's land. The same design can also be built from panels or on site.
 
 ### Design for Manufacturing & Assembly (DfMA)
 
 Smith emphasizes designing for the factory, not just the building:
 - **Standardized dimensions** → ModulCA's 3×3m grid
-- **Transport constraints** → Module max width 3.5m (road legal EU)
+- **Transport constraints** → Usual max load width 2.55m; wider modules may need a special transport permit
 - **Lifting points** → Crane-ready connection details
 - **Tolerance management** → Factory precision ±2mm vs. site ±10mm
 - **Connection design** → How modules join structurally

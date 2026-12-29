@@ -355,7 +355,7 @@ export interface DfmaTemplate {
 
 export const DFMA_CHECKLIST_TEMPLATES: DfmaTemplate[] = [
   // Transport
-  { id: "dfma-t1", category: "transport", label: "Module dimensions fit transport", description: "Each module ≤3.5m wide × 3.5m high × 12m long for standard road transport", phaseRelevant: ["concept-design", "detailed-design"], critical: true },
+  { id: "dfma-t1", category: "transport", label: "Module dimensions fit transport", description: "Complete modules wider than 2.55m may need a special transport permit; panels or building on site avoid it", phaseRelevant: ["concept-design", "detailed-design"], critical: true },
   { id: "dfma-t2", category: "transport", label: "Transport route surveyed", description: "Route from factory to site checked for clearance, turns, bridge loads", phaseRelevant: ["procurement", "factory-site"], critical: true },
   { id: "dfma-t3", category: "transport", label: "Lifting points designed", description: "Structural lifting points specified for crane operations", phaseRelevant: ["technical-manufacturing"], critical: true },
   { id: "dfma-t4", category: "transport", label: "Transport reinforcement specified", description: "Temporary bracing for transport loads detailed", phaseRelevant: ["technical-manufacturing"], critical: false },

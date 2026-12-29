@@ -1222,7 +1222,7 @@
     "livePreview": "În timp real",
     "moduleCount": "{count, plural, one {modul} few {module} other {de module}}",
     "totalUsable": "{total} m² în total / {usable} m² utili",
-    "gridTip": "Apasă pe grilă ca să adaugi module. Fiecare pătrat este un modul prefabricat de 3×3 m.",
+    "gridTip": "Apasă pe grilă ca să adaugi module. Fiecare pătrat este un modul de 3×3 m.",
     "nextDesign": "Înainte: plan →",
     "backToChoose": "← Înapoi la alegere",
     "searchAddress": "Caută adresa",
@@ -2118,6 +2118,23 @@
           "text": "Lemnul lasă să treacă mult mai puțină căldură decât oțelul, iar izolația stă în grosimea peretelui."
         }
       },
+      "build": {
+        "title": "Trei feluri de a o construi",
+        "text": "Modulul e o regulă de proiectare, nu neapărat o cutie care vine gata făcută. Planul rămâne același, iar felul de construire îl alegi cu producătorul.",
+        "whole": {
+          "title": "Module complete",
+          "text": "Se fac în atelier și vin gata, unul câte unul. Ai mai puține zile de lucru în curte. Ai nevoie de drum, poartă și loc pentru macara."
+        },
+        "panels": {
+          "title": "Panouri prefabricate",
+          "text": "Pereții, podeaua și acoperișul se fac în atelier și se montează la tine. Sunt mai ușor de adus când drumul sau poarta sunt înguste."
+        },
+        "site": {
+          "title": "Construit la fața locului",
+          "text": "Se ridică de la zero, direct în curte. Nu ai de adus piese foarte mari, dar lucrul la tine durează mai mult și depinde de vreme."
+        },
+        "note": "Fiecare producător spune ce variante face, la ce preț și în ce termen. Dacă actele tale cer o anexă demontabilă, îmbinările trebuie să se poată desface, oricare ar fi varianta."
+      },
       "compare": {
         "title": "Față de un container transformat",
         "text": "Containerul maritim e făcut să ducă marfă. Se poate transforma în spațiu de stat, dar cu lucrări în plus. Iată diferențele, cu bune și rele.",
@@ -2152,7 +2169,12 @@
         "transport": {
           "title": "Transport",
           "container": "Are lățime standard și se mută ușor cu un camion obișnuit.",
-          "module": "La 3 m lățime, transportul poate cere autorizație specială."
+          "module": "Un modul complet, de 3 m lățime, poate cere autorizație specială. Panourile sunt mai ușor de transportat."
+        },
+        "access": {
+          "title": "Acces greu în curte",
+          "container": "Vine întreg, deci are nevoie de drum, poartă și loc de descărcat.",
+          "module": "Se poate aduce în panouri sau construi la fața locului."
         },
         "ready": {
           "title": "Cât de repede îl ai",
@@ -2198,13 +2220,13 @@
       },
       "produce": {
         "title": "Se produce",
-        "who": "La producător",
-        "text": "După oferta acceptată și actele necesare. Termenul îl dă producătorul."
+        "who": "La producător sau în curte",
+        "text": "Module complete, panouri sau construcție la fața locului. După oferta acceptată și actele necesare; termenul îl dă producătorul."
       },
       "deliver": {
         "title": "Se livrează",
         "who": "Producător și transport",
-        "text": "Verifică din timp accesul: lățimea drumului, poarta, loc pentru macara."
+        "text": "Verifică din timp drumul și poarta. Pentru module complete ai nevoie și de loc pentru macara."
       },
       "move": {
         "title": "Te muți",
@@ -2225,7 +2247,7 @@
       },
       "transport": {
         "title": "Transport și montaj",
-        "text": "Distanța, accesul pe teren și macaraua. Verifică din timp lățimea drumului, poarta și locul pentru macara."
+        "text": "Diferă după cum construiești: module complete, panouri sau la fața locului. Contează și distanța, drumul, poarta și locul pentru macara."
       },
       "utilities": {
         "title": "Racorduri",
@@ -2262,6 +2284,10 @@
       "included": {
         "q": "Ce include?",
         "a": "Diferă de la un producător la altul. Cere o listă cu inclus, neinclus și plătit separat: fundație, transport, macara, racorduri, acte, TVA."
+      },
+      "ways": {
+        "q": "Modulele vin doar gata făcute?",
+        "a": "Nu. Anexa se poate face din module complete, aduse unul câte unul, din panouri prefabricate montate la tine sau construită de la zero, la fața locului. Alegi împreună cu producătorul, după acces, preț și termen. ModulCA proiectează; construcția o face producătorul."
       },
       "built": {
         "q": "Ați construit deja aceste modele?",

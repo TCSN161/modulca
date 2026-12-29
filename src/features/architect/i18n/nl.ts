@@ -393,7 +393,7 @@ export const NL: Record<string, string> = {
   "12-month review done": "Controle na 12 maanden gedaan",
   "Post-occupancy review completed": "Evaluatie na ingebruikname afgerond",
   "Module dimensions fit transport": "Modulematen passen bij transport",
-  "Each module ≤3.5m wide × 3.5m high × 12m long for standard road transport": "Elke module ≤3,5 m breed × 3,5 m hoog × 12 m lang voor normaal wegtransport",
+  "Complete modules wider than 2.55m may need a special transport permit; panels or building on site avoid it": "Voor complete modules breder dan 2,55 m kan een speciale vervoersvergunning nodig zijn; met panelen of bouwen ter plaatse niet",
   "Transport route surveyed": "Transportroute gecontroleerd",
   "Route from factory to site checked for clearance, turns, bridge loads": "Route van fabriek naar kavel gecontroleerd op doorgang, bochten en brugbelasting",
   "Lifting points designed": "Hijspunten ontworpen",
