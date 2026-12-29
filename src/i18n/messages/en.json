@@ -1663,8 +1663,73 @@
       "subtitle": "Start with one module and combine. Dimensions are exterior; one module leaves about 2.5 × 2.5 m inside.",
       "m1": "Gazebo, shed or summer kitchen.",
       "m2": "An annex with a terrace or a bathroom. Stays under 20 m².",
+      "m3": "Several uses in a row, with a terrace between them or at the end. Over 20 m².",
       "m4": "Several functions under one roof. Over 20 m², so a different permit route.",
+      "m5": "A small house, with the terrace sheltered in the corner.",
       "note": "The tall module is 3.30 m in total, the medium one 3.00 m; the low and low sunk variants are at most 2.50 m above ground. These are design dimensions, not yet checked by an engineer."
+    },
+    "why": {
+      "title": "Why timber modules",
+      "subtitle": "A module is one piece of a system. You combine it to fit your needs, instead of fitting your needs into a ready-made box.",
+      "points": {
+        "combine": {
+          "title": "Combines the way you need",
+          "text": "In a row, in an L or in a square. The same module can be an office, a workshop, a summer kitchen, a guest room or a covered terrace."
+        },
+        "grow": {
+          "title": "You can plan the next stage",
+          "text": "Start with one module and draw the place for the second from day one. You settle how they connect with the manufacturer."
+        },
+        "system": {
+          "title": "A system, not a one-off",
+          "text": "The same sizes and rules for plans, cost and paperwork. Change something in 3D and see at once what it affects."
+        },
+        "timber": {
+          "title": "Timber, suited to living in",
+          "text": "Timber lets through far less heat than steel, and the insulation sits inside the wall."
+        }
+      },
+      "compare": {
+        "title": "Compared with a converted container",
+        "text": "A shipping container is made to carry goods. It can become a place to spend time in, but with extra work. Here are the differences, good and bad.",
+        "container": "Container",
+        "module": "Timber module",
+        "better": "better suited here",
+        "when": "When a container is better: for storage, a building site or something you move often. For a place where you live, work or have guests, we think a timber module suits better.",
+        "note": "Container: sizes from the ISO 668 standard. Module: design sizes. We do not have a built module yet, and no engineer has checked the structure and insulation."
+      },
+      "rows": {
+        "inside": {
+          "title": "Width inside",
+          "container": "About 2.33 m, before insulation. Insulation placed inside makes it smaller.",
+          "module": "About 2.5 m, with the insulation counted in the wall."
+        },
+        "walls": {
+          "title": "Walls",
+          "container": "Steel, which conducts heat easily. Without good insulation, condensation can appear.",
+          "module": "Timber frame, with room for insulation between the studs."
+        },
+        "openings": {
+          "title": "Windows and doors",
+          "container": "Cut into the steel. The walls help carry the load, so large openings need reinforcement.",
+          "module": "Part of the design, where you need them."
+        },
+        "join": {
+          "title": "Larger spaces",
+          "container": "The walls between two containers are cut and the structure is reinforced.",
+          "module": "The wall between modules can be left out by design."
+        },
+        "transport": {
+          "title": "Transport",
+          "container": "Standard width, easy to move on an ordinary truck.",
+          "module": "At 3 m wide, transport may need a special permit."
+        },
+        "ready": {
+          "title": "How soon you have it",
+          "container": "It already exists; the conversion takes its own time.",
+          "module": "Made to order. The manufacturer gives the lead time."
+        }
+      }
     },
     "process": {
       "title": "How it works, in 4 steps",

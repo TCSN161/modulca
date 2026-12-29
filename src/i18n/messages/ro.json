@@ -2122,8 +2122,73 @@
       "subtitle": "Începi cu un modul și compui. Dimensiunile sunt la exterior; într-un modul rămân circa 2,5 × 2,5 m în interior.",
       "m1": "Foișor, magazie sau bucătărie de vară.",
       "m2": "Anexă cu terasă sau cu baie. Rămâne sub 20 m².",
+      "m3": "Mai multe funcțiuni la rând, cu terasă între ele sau la capăt. Peste 20 m².",
       "m4": "Mai multe funcțiuni sub același acoperiș. Peste 20 m², deci alt regim de avizare.",
+      "m5": "O casă mică, cu terasa la adăpost în colț.",
       "note": "Modulul înalt are 3,30 m total, cel mediu 3,00 m; variantele joasă și joasă îngropată au cel mult 2,50 m peste teren. Dimensiunile sunt de proiectare și nu au fost verificate de un inginer."
+    },
+    "why": {
+      "title": "De ce module din lemn",
+      "subtitle": "Un modul e o piesă dintr-un sistem. O combini după nevoile tale, nu îți potrivești nevoile după o cutie gata făcută.",
+      "points": {
+        "combine": {
+          "title": "Se combină după nevoie",
+          "text": "În rând, în L sau în pătrat. Același modul poate fi birou, atelier, bucătărie de vară, cameră de oaspeți sau terasă acoperită."
+        },
+        "grow": {
+          "title": "Poți gândi și etapa următoare",
+          "text": "Începi cu un modul și desenezi din prima locul pentru al doilea. Legătura dintre ele o stabilești cu producătorul."
+        },
+        "system": {
+          "title": "Un sistem, nu un unicat",
+          "text": "Aceleași mărimi și reguli pentru planuri, cost și acte. Schimbi ceva în 3D și vezi pe loc ce se modifică."
+        },
+        "timber": {
+          "title": "Lemn, potrivit pentru locuit",
+          "text": "Lemnul lasă să treacă mult mai puțină căldură decât oțelul, iar izolația stă în grosimea peretelui."
+        }
+      },
+      "compare": {
+        "title": "Față de un container transformat",
+        "text": "Containerul maritim e făcut să ducă marfă. Se poate transforma în spațiu de stat, dar cu lucrări în plus. Iată diferențele, cu bune și rele.",
+        "container": "Container",
+        "module": "Modul din lemn",
+        "better": "mai potrivit aici",
+        "when": "Când e mai bun un container: pentru depozitare, organizare de șantier sau ceva ce muți des. Pentru un loc în care stai, lucrezi sau primești oaspeți, credem că modulul din lemn e mai potrivit.",
+        "note": "Container: mărimi după standardul ISO 668. Modul: mărimi de proiectare. Nu avem încă un modul construit, iar structura și izolația nu au fost verificate de un inginer."
+      },
+      "rows": {
+        "inside": {
+          "title": "Lățimea în interior",
+          "container": "Circa 2,33 m, înainte de izolație. Izolația pusă înăuntru o micșorează.",
+          "module": "Circa 2,5 m, cu izolația socotită în perete."
+        },
+        "walls": {
+          "title": "Pereții",
+          "container": "Oțel, care conduce ușor căldura. Fără izolație bine făcută poate apărea condens.",
+          "module": "Cadru de lemn, cu loc pentru izolație între stâlpi."
+        },
+        "openings": {
+          "title": "Geamuri și uși",
+          "container": "Se taie în oțel. Pereții ajută la rezistență, deci golurile mari cer întăriri.",
+          "module": "Prevăzute din proiect, unde ai nevoie de ele."
+        },
+        "join": {
+          "title": "Spații mai mari",
+          "container": "Se taie pereții dintre două containere și se întărește structura.",
+          "module": "Peretele dintre module poate lipsi din proiect."
+        },
+        "transport": {
+          "title": "Transport",
+          "container": "Are lățime standard și se mută ușor cu un camion obișnuit.",
+          "module": "La 3 m lățime, transportul poate cere autorizație specială."
+        },
+        "ready": {
+          "title": "Cât de repede îl ai",
+          "container": "Există deja; transformarea durează separat.",
+          "module": "Se face la comandă. Termenul îl dă producătorul."
+        }
+      }
     },
     "process": {
       "title": "Cum lucrăm, în 4 pași",

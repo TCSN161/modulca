@@ -235,7 +235,7 @@ export const galleriesOfSize = (modules: number) => LIFE_GALLERIES.filter((g) =>
 
 export const galleriesOfUse = (use: string) => LIFE_GALLERIES.filter((g) => g.use === use);
 
-export function gallerySize({ cells }: LifeGallery) {
+export function gallerySize({ cells }: Pick<LifeGallery, "cells">) {
   const span = (k: "row" | "col") => Math.max(...cells.map((c) => c[k])) + 1;
   return { widthM: rowLength(span("col")), depthM: rowLength(span("row")), areaM2: builtAreaM2(cells) };
 }
