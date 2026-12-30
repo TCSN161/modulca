@@ -18,14 +18,14 @@ export function AuthNav({ hideDemo = false }: { hideDemo?: boolean } = {}) {
       <div className="flex items-center gap-3">
         <Link
           href="/login"
-          className="text-sm font-medium text-brand-gray transition-colors hover:text-brand-charcoal"
+          className="text-xs font-medium text-brand-gray sm:text-sm transition-colors hover:text-brand-charcoal"
         >
           {t("login")}
         </Link>
         {!hideDemo && (
           <Link
             href="/project/demo/choose"
-            className="rounded-[12px] bg-brand-olive-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-olive-800"
+            className="whitespace-nowrap rounded-[12px] bg-brand-olive-700 px-3 py-2.5 text-xs sm:px-5 sm:text-sm font-semibold text-white transition-colors hover:bg-brand-olive-800"
           >
             {t("tryFreeDemo")}
           </Link>

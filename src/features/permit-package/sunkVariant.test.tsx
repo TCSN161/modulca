@@ -76,12 +76,14 @@ describe("5.28 R11 §5 site checklist", () => {
     expect(normalizeSiteAnswers({ waterTable: "maybe", floodZone: "no", x: "yes" })).toEqual({ floodZone: "no" });
   });
   it("P2 eligibility: sunk needs the checklist; a failed site recommends the medium module", () => {
-    expect(p2Eligibility(sunk, DOSSIER)).toEqual({ ok: true, reasons: [] });
-    expect(p2Eligibility(sunk, { ...DOSSIER, siteChecks: {} }).reasons).toEqual(["site-check-incomplete"]);
-    expect(p2Eligibility(sunk, { ...DOSSIER, siteChecks: { ...PASS, floodZone: "yes" } }).reasons).toEqual(["site-check-failed"]);
+    // a gazebo: the law names it (the sample office goes to notification whatever its height)
+    const gazebo = (m: typeof sunk) => m.map((x) => ({ ...x, moduleType: "gazebo", layoutPreset: "picnic" }));
+    expect(p2Eligibility(gazebo(sunk), DOSSIER)).toEqual({ ok: true, reasons: [] });
+    expect(p2Eligibility(gazebo(sunk), { ...DOSSIER, siteChecks: {} }).reasons).toEqual(["site-check-incomplete"]);
+    expect(p2Eligibility(gazebo(sunk), { ...DOSSIER, siteChecks: { ...PASS, floodZone: "yes" } }).reasons).toEqual(["site-check-failed"]);
     expect(BLOCK_UI["site-check-failed"].ro).toContain("modulul mediu");
     // The plain low module does not ask the checklist.
-    expect(p2Eligibility(SAMPLE_MODULES, { ...DOSSIER, siteChecks: {} }).ok).toBe(true);
+    expect(p2Eligibility(gazebo(SAMPLE_MODULES), { ...DOSSIER, siteChecks: {} }).ok).toBe(true);
   });
 });
 
