@@ -18,7 +18,7 @@ relatedArticles: ["proportion-and-scale", "design-process", "space-planning"]
 
 Every architecture student worldwide studies this book in their first year.
 
-> 📖 [Buy on Amazon →](https://www.amazon.com/dp/1118745086?tag=modulca-21)
+> 📖 [Buy on Amazon →](https://www.amazon.com/dp/1118745086)
 
 ## Core Concepts
 
@@ -63,4 +63,4 @@ Ching teaches you to *see* architecture — to understand why some spaces feel r
 
 Ching also wrote **Building Construction Illustrated** — the visual guide to *how* buildings are actually put together (foundations, framing, roofing, MEP). Together, these two books cover design *intent* and construction *reality*.
 
-> 📖 [Building Construction Illustrated →](https://www.amazon.com/dp/111958308X?tag=modulca-21)
+> 📖 [Building Construction Illustrated →](https://www.amazon.com/dp/111958308X)

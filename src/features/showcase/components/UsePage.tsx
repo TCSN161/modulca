@@ -93,17 +93,14 @@ export default function UsePage({ use }: { use: UseCase }) {
               ))}
             </dl>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href={startHref} className="btn-primary min-h-[44px] justify-center px-7 py-3 text-center text-sm">
+                {t("detail.start")}
+              </Link>
               {annex && (
-                <Link href={ANNEX_START_HREF} className="btn-primary min-h-[44px] justify-center px-7 py-3 text-center text-sm">
+                <Link href={ANNEX_START_HREF} className="btn-outline min-h-[44px] justify-center px-7 py-3 text-center text-sm">
                   {t("annexPage.ctaButton")}
                 </Link>
               )}
-              <Link
-                href={startHref}
-                className={`${annex ? "btn-outline" : "btn-primary"} min-h-[44px] justify-center px-7 py-3 text-center text-sm`}
-              >
-                {t("detail.start")}
-              </Link>
               <ContactButtons subject={subject} />
             </div>
             <p className="mt-3 text-xs text-brand-gray">{t("detail.startNote")}</p>

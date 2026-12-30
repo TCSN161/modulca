@@ -14,12 +14,17 @@ import Moodboard from "./Moodboard";
 import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useAnnexPackageHref } from "@/features/annex-calculator/useAnnexPackageHref";
+import { DOSSIER_TEXT } from "@/features/annex-calculator/annexDossierText";
+import { uiLocale } from "../../rules/uiText";
 
 export default function StylePage() {
   const projectId = useProjectId();
   const t = useTranslations("style");
   const d = useDataText();
   const locale = useLocale();
+  const lang = uiLocale(locale);
+  const packageHref = useAnnexPackageHref();
   const styleDirection = useDesignStore((s) => s.styleDirection);
   const styleDescription = useDesignStore((s) => s.styleDescription);
   const stylePhoto = useDesignStore((s) => s.stylePhoto);
@@ -300,6 +305,12 @@ export default function StylePage() {
                   </span>
                 )}
               </p>
+              {packageHref && !canUsePremiumStyles && (
+                <p className="mb-5 rounded-xl border border-brand-bone-300 bg-white px-4 py-3 text-sm text-gray-600" data-testid="style-annex-note">
+                  {DOSSIER_TEXT.stylesNote[lang]}{" "}
+                  <Link href={packageHref} className="font-semibold text-brand-teal-800 underline">{DOSSIER_TEXT.lockCta[lang]}</Link>
+                </p>
+              )}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {STYLE_DIRECTIONS.map((style) => {
                   const isPremiumStyle = style.tier === "premium";
@@ -349,7 +360,9 @@ export default function StylePage() {
                         <p className="mt-1.5 text-[11px] text-gray-500 leading-relaxed line-clamp-2">
                           {d(style.description)}
                         </p>
-                        {isLocked ? (
+                        {isLocked && packageHref ? (
+                          <p className="mt-3 rounded-lg bg-gray-100 px-3 py-2 text-center text-xs font-semibold text-gray-600">{DOSSIER_TEXT.styleLocked[lang]}</p>
+                        ) : isLocked ? (
                           <Link
                             href="/pricing"
                             className="mt-3 block w-full rounded-lg border-2 border-brand-amber-400 px-3 py-2 text-center text-xs font-semibold text-brand-amber-600 hover:bg-brand-amber-50 transition-colors"

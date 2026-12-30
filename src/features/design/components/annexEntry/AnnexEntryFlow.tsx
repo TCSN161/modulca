@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { uiLocale } from "../../rules/uiText";
 import { SOON_TEXT, type AnnexKind } from "../../annex/annexTypes";
-import { HEIGHT_ORDER, HEIGHT_TEXT, recommendTaller, recommendText, type HeightVariant } from "../../annex/moduleHeight";
+import { HEIGHT_ORDER, HEIGHT_TEXT, heightTitle, recommendTaller, recommendText, type HeightVariant } from "../../annex/moduleHeight";
 import { getPresetsForType, presetText } from "../../layouts";
 import {
   ANNEX_ENTRY_TYPES,
@@ -14,13 +14,23 @@ import {
   placedModuleCount,
   startAnnexProject,
 } from "../../annex/annexStart";
-import { ANNEX_ENTRY_TEXT as T, fill } from "../../annex/annexEntryText";
+import { ANNEX_ENTRY_TEXT as T, HEIGHT_PLAIN, fill } from "../../annex/annexEntryText";
 import { CATALOG_TEXT, routeLine } from "../../annex/annexCatalogText";
+import { annexDossier } from "@/features/annex-calculator/annexDossier";
+import { DOSSIER_ROUTE, dossierPrice } from "@/features/annex-calculator/annexDossierText";
+import { useMoney } from "@/i18n/useMoney";
 import PresetPlanThumb from "./PresetPlanThumb";
 import GuestEntryNote from "@/features/guest-project/components/GuestEntryNote";
 import { GUEST_SCOPE } from "@/shared/lib/projectScope";
 
 type Step = 1 | 2 | 3;
+
+/** Papers and file price of one choice. A shed and a workshop share a room type but not the papers. */
+function paperLines(roomType: string, height: HeightVariant, presetId?: string) {
+  const one = (layoutPreset?: string) => annexDossier([{ row: 0, col: 0, moduleType: roomType, heightVariant: height, layoutPreset }])!;
+  if (roomType !== "workshop" || presetId) return [{ label: null, price: one(presetId) }];
+  return [{ label: T.shed, price: one("garden-shed") }, { label: T.workshop, price: one() }];
+}
 
 /**
  * 5.17 — "Vreau o anexă": annex type → module height → furnished preset,
@@ -32,7 +42,8 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
   const lang = uiLocale(useLocale());
   const [step, setStep] = useState<Step>(1);
   const [kind, setKind] = useState<AnnexKind | null>(null);
-  const [height, setHeight] = useState<HeightVariant>("standard");
+  const [height, setHeight] = useState<HeightVariant | null>(null); // nothing chosen for the person: the height decides the papers
+  const { eur } = useMoney();
   const [presetId, setPresetId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   // read once: the stores hold this project's data when the Choose step renders
@@ -50,13 +61,13 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
 
   const pickType = (k: AnnexKind) => {
     setKind(k);
-    setHeight("standard");
+    setHeight(null);
     setPresetId(null);
     setStep(2);
   };
 
   const create = () => {
-    if (!annex?.roomType || !presetId) return;
+    if (!annex?.roomType || !height || !presetId) return;
     setStarting(true);
     startAnnexProject({ roomType: annex.roomType, height, presetId });
     router.push(`/project/${projectId}/design`);
@@ -124,11 +135,11 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
         {step === 2 && annex && (
           <section>
             <h1 className="mb-1 text-2xl font-bold tracking-heading text-brand-charcoal">{T.heightTitle[lang]}</h1>
-            <p className="mb-6 text-sm text-brand-gray">{annex.label[lang]}</p>
+            <p className="mb-6 text-sm text-brand-gray">{annex.label[lang]}. {T.heightSubtitle[lang]}</p>
             <div className="space-y-2" role="radiogroup" aria-label={HEIGHT_TEXT.label[lang]}>
               {HEIGHT_ORDER.map((v) => {
                 const ok = allowedHeights(annex).includes(v);
-                const rec = recommendTaller(height, allowedHeights(annex)) === v;
+                const rec = !!height && recommendTaller(height, allowedHeights(annex)) === v;
                 return (
                   <button
                     key={v}
@@ -138,38 +149,56 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                     disabled={!ok}
                     data-testid={`annex-height-${v}`}
                     onClick={() => setHeight(v)}
-                    className={`flex w-full items-center justify-between rounded-[12px] border-2 bg-white px-4 py-3 text-left text-sm transition-all ${
-                      height === v ? "border-brand-amber-500 bg-brand-amber-50 font-semibold text-brand-teal-800" : "border-brand-bone-300 text-brand-charcoal"
+                    className={`flex w-full flex-col gap-2 rounded-[12px] border-2 px-4 py-3 text-left text-sm transition-all sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${
+                      height === v ? "border-brand-amber-500 bg-brand-amber-50 text-brand-teal-800" : "border-brand-bone-300 bg-white text-brand-charcoal"
                     } ${ok ? "hover:border-brand-olive-400" : "cursor-not-allowed opacity-50"}`}
                   >
-                    <span>
-                      {HEIGHT_TEXT[v][lang]}
-                      {!ok && <span className="mt-0.5 block text-[11px] font-normal text-amber-700">{T.lowNotAllowed[lang]}</span>}
+                    <span className="min-w-0">
+                      <span className="flex flex-wrap items-center gap-2 text-base font-bold">
+                        {height === v && <span aria-hidden className="text-brand-amber-600">✓</span>}
+                        {heightTitle(v, lang)}
+                        {rec && <span className="rounded bg-brand-teal-800 px-2 py-0.5 text-[11px] font-semibold text-white">{HEIGHT_TEXT.recommended[lang]}</span>}
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-brand-gray">{HEIGHT_PLAIN[v][lang]}</span>
+                      {!ok && <span className="mt-0.5 block text-xs text-amber-700">{T.lowNotAllowed[lang]}</span>}
                     </span>
-                    {height === v && <span className="text-brand-amber-500">✓</span>}
-                    {rec && <span className="ml-2 shrink-0 rounded bg-brand-teal-800 px-2 py-0.5 text-[11px] font-semibold text-white">{HEIGHT_TEXT.recommended[lang]}</span>}
+                    {ok && annex.roomType && (
+                      <span className="shrink-0 space-y-1 sm:max-w-[45%] sm:text-right" data-testid={`annex-height-papers-${v}`}>
+                        {paperLines(annex.roomType, v).map((l) => (
+                          <span key={l.label?.en ?? "one"} className="block text-xs">
+                            <span className="block font-semibold text-brand-teal-800">{l.label && `${l.label[lang]}: `}{DOSSIER_ROUTE[l.price.route][lang]}</span>
+                            <span className="block text-brand-gray">{dossierPrice(l.price, lang, eur)}</span>
+                          </span>
+                        ))}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
             {(() => {
-              const next = recommendTaller(height, allowedHeights(annex));
+              const next = height ? recommendTaller(height, allowedHeights(annex)) : undefined;
               return next ? <p className="mt-3 text-xs font-semibold text-brand-teal-800" data-testid="annex-entry-recommend">{recommendText(next)[lang]}</p> : null;
             })()}
-            <p className="mt-3 text-xs leading-relaxed text-brand-gray" data-testid="annex-entry-low-note">{HEIGHT_TEXT.note[lang]}</p>
-            <div className="mt-6 flex justify-end">
-              <button type="button" onClick={() => setStep(3)} className="btn-primary px-6 py-2.5 text-sm" data-testid="annex-height-next">
+            <p className="mt-3 text-xs leading-relaxed text-brand-gray" data-testid="annex-price-note">{T.heightPriceNote[lang]}</p>
+            <details className="mt-3 text-xs text-brand-gray">
+              <summary className="cursor-pointer py-2 font-semibold text-brand-teal-800">{T.heightRules[lang]}</summary>
+              <p className="leading-relaxed" data-testid="annex-entry-low-note">{HEIGHT_TEXT.note[lang]}</p>
+            </details>
+            <div className="mt-6 flex items-center justify-end gap-4">
+              {!height && <span className="text-xs text-brand-gray">{T.heightPick[lang]}</span>}
+              <button type="button" onClick={() => setStep(3)} disabled={!height} className="btn-primary shrink-0 px-6 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50" data-testid="annex-height-next">
                 {T.next[lang]} →
               </button>
             </div>
           </section>
         )}
 
-        {step === 3 && annex && (
+        {step === 3 && annex && height && (
           <section>
             <h1 className="mb-1 text-2xl font-bold tracking-heading text-brand-charcoal">{T.presetTitle[lang]}</h1>
             <p className="mb-6 text-sm text-brand-gray">
-              {annex.label[lang]} · {HEIGHT_TEXT[height][lang]}. {T.presetSubtitle[lang]}
+              {annex.label[lang]} · {heightTitle(height, lang)}. {T.presetSubtitle[lang]}
             </p>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2" role="radiogroup" aria-label={T.presetTitle[lang]}>
               {presets.map((p) => {
@@ -207,6 +236,11 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                 {fill(T.replaceWarn[lang], existing)}
               </p>
             )}
+            {presetId && annex.roomType && paperLines(annex.roomType, height, presetId).map((l) => (
+              <p key="papers" className="mt-4 text-sm text-brand-charcoal" data-testid="annex-papers">
+                <strong className="text-brand-teal-800">{DOSSIER_ROUTE[l.price.route][lang]}</strong> · {dossierPrice(l.price, lang, eur)}
+              </p>
+            ))}
             <p className="mt-4 text-xs text-brand-gray">{T.afterNote[lang]}</p>
             <div className="mt-6 flex justify-end">
               <button

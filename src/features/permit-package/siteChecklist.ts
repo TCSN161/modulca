@@ -146,9 +146,9 @@ export const SITE_CHECK_UI = {
     nl: "De lage verzonken module staat 15 cm onder het maaiveld in een gedraineerde grindbak (≈ 0,55 m graven, geen beton). Dit werkt alleen op een terrein dat water afvoert. Beantwoord alle vragen vóór de bestelling.",
   },
   failed: {
-    ro: "Terenul nu trece verificarea pentru modulul jos îngropat. Vă recomandăm modulul mediu (3,00 m, ~2,40 m liber, pe reazeme deasupra terenului; notificare, P3).",
-    en: "The site does not pass the check for the low sunk module. We recommend the medium module (3.00 m, ~2.40 m clear, on supports above ground; notification, P3).",
-    nl: "Het terrein voldoet niet aan de controle voor de lage verzonken module. We raden de middelhoge module aan (3,00 m, ~2,40 m vrij, op steunen boven het maaiveld; melding, P3).",
+    ro: "Terenul nu trece verificarea pentru modulul jos îngropat. Vă recomandăm modulul mediu (3,00 m, ~2,40 m liber, pe reazeme deasupra terenului; cu notificare).",
+    en: "The site does not pass the check for the low sunk module. We recommend the medium module (3.00 m, ~2.40 m clear, on supports above ground; with a notification).",
+    nl: "Het terrein voldoet niet aan de controle voor de lage verzonken module. We raden de middelhoge module aan (3,00 m, ~2,40 m vrij, op steunen boven het maaiveld; met een melding).",
   },
   passed: {
     ro: "Terenul trece verificarea. Un inginer confirmă detaliul bazei înainte de execuție.",

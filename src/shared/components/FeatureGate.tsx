@@ -8,6 +8,9 @@ import { useMoney } from "@/i18n/useMoney";
 import { useAuthStore } from "@/features/auth/store";
 import type { FeatureAccess } from "@/features/auth/types";
 import { withReturnTo } from "@/shared/lib/returnTo";
+import { useAnnexPackageHref } from "@/features/annex-calculator/useAnnexPackageHref";
+import { DOSSIER_TEXT } from "@/features/annex-calculator/annexDossierText";
+import { uiLocale } from "@/features/design/rules/uiText";
 import { getEffectiveTier, getTierConfig, hasFeature } from "@/features/auth/types";
 
 /**
@@ -48,6 +51,7 @@ export default function FeatureGate({
   const { eur } = useMoney();
   const locale = useLocale();
   const pathname = usePathname();
+  const packageHref = useAnnexPackageHref();
   if (allowed) {
     return <>{children}</>;
   }
@@ -74,6 +78,9 @@ export default function FeatureGate({
   const tierName = requiredTier === "architect" && locale === "ro" ? "Arhitect" : tierConfig?.label || "Premium";
   // A free account is enough: ask for the account, not for a plan.
   const needsAccount = requiredTier === "free";
+  // Someone building an annex needs the paper file, not a plan: the lock says so and leads there.
+  const annexHref = needsAccount ? null : packageHref;
+  const lang = uiLocale(locale);
 
   return (
     <div className="rounded-xl border-2 border-dashed border-gray-200 bg-gray-50/50 p-6 text-center">
@@ -96,21 +103,26 @@ export default function FeatureGate({
         {needsAccount ? t("freeAccountTitle") : tierConfig ? t("tierFeature", { tier: tierName }) : t("premiumFeature")}
       </p>
       <p className="mt-1 text-xs text-gray-500">
-        {needsAccount ? t("freeAccount") : t("upgrade", { tier: tierName })}
+        {needsAccount ? t("freeAccount") : annexHref ? DOSSIER_TEXT.lockText[lang] : t("upgrade", { tier: tierName })}
       </p>
-      {tierConfig?.priceMonthly && (
+      {!annexHref && !!tierConfig?.priceMonthly && (
         <p className="mt-2 text-xs font-bold text-brand-amber-600">
           {t("startingAt", { price: eur(tierConfig.priceMonthly) })}
         </p>
       )}
       {/* 1.10 QA: the prompt had no way to the upgrade page */}
       <Link
-        href={needsAccount ? withReturnTo("/register", pathname) : "/pricing"}
+        href={needsAccount ? withReturnTo("/register", pathname) : annexHref ?? "/pricing"}
         className="mt-3 inline-block rounded-full bg-brand-amber-500 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-amber-600"
         data-testid="feature-gate-upgrade"
       >
-        {needsAccount ? t("createAccount") : t("seePlans")} →
+        {needsAccount ? t("createAccount") : annexHref ? DOSSIER_TEXT.lockCta[lang] : t("seePlans")} →
       </Link>
+      {annexHref && (
+        <Link href="/pricing" className="mt-2 block py-1 text-xs text-gray-500 underline" data-testid="feature-gate-plans">
+          {t("seePlans")}
+        </Link>
+      )}
     </div>
   );
 }

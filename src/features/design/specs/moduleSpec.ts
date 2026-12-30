@@ -70,10 +70,10 @@ export const DIMENSION_ROWS: SpecRow[] = [
 export const HEIGHT_VARIANTS: HeightVariant[] = HEIGHT_ORDER;
 
 export const HEIGHT_ROW_TEXT: Record<HeightVariant, LocalText> = {
-  low: { ro: "Modul jos (P2)", en: "Low module (P2)", nl: "Lage module (P2)" },
-  sunk: { ro: "Modul jos îngropat (P2, cuvă de pietriș)", en: "Low sunk module (P2, gravel dish)", nl: "Lage verzonken module (P2, grindbak)" },
-  medium: { ro: "Modul mediu (P3)", en: "Medium module (P3)", nl: "Middelhoge module (P3)" },
-  standard: { ro: "Modul înalt / standard (P3)", en: "Tall / standard module (P3)", nl: "Hoge / standaardmodule (P3)" },
+  low: { ro: "Modul jos", en: "Low module", nl: "Lage module" },
+  sunk: { ro: "Modul jos îngropat (cuvă de pietriș)", en: "Low sunk module (gravel dish)", nl: "Lage verzonken module (grindbak)" },
+  medium: { ro: "Modul mediu", en: "Medium module", nl: "Middelhoge module" },
+  standard: { ro: "Modul înalt / standard", en: "Tall / standard module", nl: "Hoge / standaardmodule" },
 };
 
 /** "2,70 m liber · 3,30 m total" — P2 heights (low, sunk) say "≤ 2,50 m total". */

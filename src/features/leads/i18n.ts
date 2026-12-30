@@ -68,6 +68,13 @@ export const LEADS_UI = {
   },
   quoteSend: { ro: "Trimite cererea", en: "Send request", nl: "Aanvraag versturen" },
   quoteSent: { ro: "Am primit cererea de ofertă.", en: "We received your quote request.", nl: "We hebben je offerteaanvraag ontvangen." },
+  fileTitle: { ro: "Cere dosarul anexei", en: "Ask for the annex file", nl: "Vraag het dossier van je bijgebouw aan" },
+  fileText: {
+    ro: "Cererea nu te obligă la nimic și nu plătești acum.",
+    en: "The request does not bind you to anything and you do not pay now.",
+    nl: "De aanvraag verplicht je tot niets en je betaalt nu niet.",
+  },
+  sumFile: { ro: "Dosarul cerut", en: "File asked for", nl: "Aangevraagd dossier" },
   consultTitle: { ro: "Vreau să discutăm", en: "Ask for a call", nl: "Een gesprek aanvragen" },
   consultText: {
     ro: "Spune-ne când te putem contacta și ce vrei să lămurim.",

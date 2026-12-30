@@ -49,11 +49,11 @@ export const DOSSIER_FIELD_UI: Record<DossierField | "landBookNo", { label: Loca
 };
 
 export const DOSSIER_UI = {
-  title: { ro: "Dosarul clientului — pachet P2", en: "Client dossier — package P2", nl: "Klantdossier — pakket P2" },
+  title: { ro: "Datele tale pentru dosar", en: "Your details for the file", nl: "Je gegevens voor het dossier" },
   intro: {
-    ro: "Cerem doar ce intră în documentele P2. Fără CNP sau act de identitate (acestea apar abia la notificare, P3).",
-    en: "We ask only what goes into the P2 documents. No personal ID number or ID card (those come only with the notification, P3).",
-    nl: "We vragen alleen wat in de P2-documenten komt. Geen persoonsnummer of identiteitskaart (die pas bij de melding, P3).",
+    ro: "Cerem doar ce intră în documente. Fără CNP sau act de identitate (acestea apar abia la notificare).",
+    en: "We ask only what goes into the documents. No personal ID number or ID card (those come only with the notification).",
+    nl: "We vragen alleen wat in de documenten komt. Geen persoonsnummer of identiteitskaart (die pas bij de melding).",
   },
   yes: { ro: "Da", en: "Yes", nl: "Ja" },
   no: { ro: "Nu", en: "No", nl: "Nee" },

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -7,7 +7,11 @@ import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
 import { useAuthStore } from "@/features/auth/store";
+import { useDesignStore } from "@/features/design/store";
 import FeatureGate from "./FeatureGate";
+
+const nav = vi.hoisted(() => ({ path: "/" }));
+vi.mock("next/navigation", async (orig) => ({ ...(await orig<object>()), usePathname: () => nav.path }));
 
 const mount = (locale: string, messages: Record<string, unknown>) =>
   render(
@@ -52,6 +56,21 @@ describe("FeatureGate upgrade prompt (1.10 QA)", () => {
       expect(screen.queryByText(/Explorer/)).toBeNull();
       unmount();
     }
+  });
+
+  it("in an annex project the lock leads to the annex file, with the plans as a second choice", () => {
+    nav.path = "/project/p1/technical";
+    useDesignStore.getState().setModulesFromGrid([{ row: 0, col: 0, moduleType: "gazebo" }], 0);
+    const { unmount } = mount("ro", ro);
+    expect(screen.getByTestId("feature-gate-upgrade").getAttribute("href")).toBe("/project/p1/package");
+    expect(screen.getByTestId("feature-gate-plans").getAttribute("href")).toBe("/pricing");
+    expect(screen.queryByText(/lună/)).toBeNull();
+    unmount();
+    // a house keeps the plan
+    useDesignStore.getState().setModulesFromGrid([{ row: 0, col: 0, moduleType: "bedroom" }], 0);
+    mount("ro", ro);
+    expect(screen.getByTestId("feature-gate-upgrade").getAttribute("href")).toBe("/pricing");
+    nav.path = "/";
   });
 
   it("Premium sees the feature, no prompt", () => {

@@ -16,7 +16,7 @@ relatedArticles: ["modular-principles", "clt-timber", "sip-panels", "steel-frame
 
 *Prefab Architecture: A Guide to Modular Design and Construction* (2010) by **Ryan E. Smith** is the most comprehensive academic treatment of prefabricated and modular construction. It covers the full spectrum from panelized systems to volumetric modules — exactly what ModulCA builds.
 
-> 📖 [Buy on Amazon →](https://www.amazon.com/dp/0470275618?tag=modulca-21)
+> 📖 [Buy on Amazon →](https://www.amazon.com/dp/0470275618)
 
 ## Key Topics
 
