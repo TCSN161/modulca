@@ -6,10 +6,15 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import StepNav from "@/features/design/components/shared/StepNav";
 import MobileStepFooter from "@/features/design/components/shared/MobileStepFooter";
+import dynamic from "next/dynamic";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { GUEST_SCOPE } from "@/shared/lib/projectScope";
 import AnnexEntryFlow from "@/features/design/components/annexEntry/AnnexEntryFlow";
 import AnnexEntryCard from "@/features/design/components/annexEntry/AnnexEntryCard";
 import { useMoney } from "@/i18n/useMoney";
+
+/** Only here: it brings the whole public model list with it. */
+const GuestUseStart = dynamic(() => import("@/features/guest-project/components/GuestUseStart"), { ssr: false });
 
 type LandMode = "choose" | "have-land" | "play" | "annex";
 
@@ -22,6 +27,7 @@ export default function MarketplacePage() {
   const router = useRouter();
   const tx = useTranslations("choose");
   const [mode, setMode] = useState<LandMode>("choose");
+  const [useSlug, setUseSlug] = useState<string | null>(null);
 
   // "Let me play" mode — redirect to Land page with no params
   useEffect(() => {
@@ -32,8 +38,11 @@ export default function MarketplacePage() {
 
   // 5.17: /project/[id]/choose?start=annex opens the annex entry directly (from /project/new)
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("start") === "annex") setMode("annex");
-  }, []);
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("start") === "annex") setMode("annex");
+    // "Try this model" from a public page, without an account
+    else if (projectId === GUEST_SCOPE) setUseSlug(q.get("use"));
+  }, [projectId]);
 
   return (
     <div className="flex h-screen flex-col bg-gray-50">
@@ -46,7 +55,7 @@ export default function MarketplacePage() {
         </Link>
         <StepNav activeStep={0} />
         {/* 1.08: the annex entry needs no land; this button took people off the route */}
-        {mode !== "annex" && (
+        {mode !== "annex" && !useSlug && (
           <Link href={`/project/${projectId}/land`} className="hidden shrink-0 rounded-lg bg-brand-olive-700 px-4 py-2 text-sm md:block font-semibold text-white hover:bg-brand-olive-800 transition-colors">
             {tx("nextDrawLand")}
           </Link>
@@ -54,14 +63,16 @@ export default function MarketplacePage() {
       </header>
 
       {/* Mode Chooser — shown initially */}
-      {mode === "choose" ? (
+      {useSlug ? (
+        <GuestUseStart slug={useSlug} />
+      ) : mode === "choose" ? (
         <LandModeChooser onSelect={setMode} />
       ) : mode === "annex" ? (
         <AnnexEntryFlow projectId={projectId} onBack={() => setMode("choose")} />
       ) : mode === "have-land" ? (
         <HaveLandFlow onBack={() => setMode("choose")} />
       ) : null}
-      {mode === "annex" ? <div className="h-16 shrink-0 md:hidden" /> : <MobileStepFooter activeStep={0} />}
+      {mode === "annex" || useSlug ? <div className="h-16 shrink-0 md:hidden" /> : <MobileStepFooter activeStep={0} />}
     </div>
   );
 }

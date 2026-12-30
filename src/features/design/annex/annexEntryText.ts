@@ -4,6 +4,7 @@
  * moduleHeight.ts; only the entry's own words live here.
  */
 import type { LocalText } from "../rules/types";
+import type { HeightVariant } from "./moduleHeight";
 
 export const ANNEX_ENTRY_TEXT = {
   cardTitle: { ro: "Vreau o anexă", en: "I want an annex", nl: "Ik wil een bijgebouw" },
@@ -23,7 +24,21 @@ export const ANNEX_ENTRY_TEXT = {
     en: "One 3 × 3 m module (9 m² built area), below the 20 m² annex threshold.",
     nl: "Eén module van 3 × 3 m (9 m² bebouwd), onder de grens van 20 m² voor bijgebouwen.",
   },
-  heightTitle: { ro: "Ce înălțime are modulul?", en: "How tall is the module?", nl: "Hoe hoog is de module?" },
+  heightTitle: { ro: "Cât de înalt vrei să fie înăuntru?", en: "How high should it be inside?", nl: "Hoe hoog moet het binnen zijn?" },
+  heightSubtitle: {
+    ro: "De înălțime depind și actele de care ai nevoie, și prețul dosarului.",
+    en: "The height also decides which papers you need and the price of the file.",
+    nl: "De hoogte bepaalt ook welke papieren je nodig hebt en de prijs van het dossier.",
+  },
+  heightPick: { ro: "Alege o înălțime ca să continui.", en: "Pick a height to continue.", nl: "Kies een hoogte om verder te gaan." },
+  heightPriceNote: {
+    ro: "Prețurile sunt pentru dosarul cu acte, nu pentru construcție. Sunt cele probabile pentru un teren la sat, lângă o casă, în afara zonelor protejate și a satelor din zone metropolitane. Dosarele nu sunt încă în vânzare. Decizia finală aparține primăriei.",
+    en: "The prices are for the paper file, not for the building. They are the likely ones for a plot in a village, next to a house, outside protected zones and villages in metropolitan areas. The files are not on sale yet. The town hall makes the final decision.",
+    nl: "De prijzen zijn voor het dossier, niet voor het gebouw. Ze gelden waarschijnlijk voor een perceel in een dorp, naast een huis, buiten beschermde zones en dorpen in grootstedelijke gebieden. De dossiers zijn nog niet te koop. De gemeente beslist uiteindelijk.",
+  },
+  heightRules: { ro: "Detalii despre înălțimi și reguli", en: "Details about heights and rules", nl: "Meer over hoogtes en regels" },
+  shed: { ro: "Magazie", en: "Shed", nl: "Schuur" },
+  workshop: { ro: "Atelier", en: "Workshop", nl: "Werkplaats" },
   lowNotAllowed: {
     ro: "Modulul jos nu se potrivește acestui tip (înălțime prea mică înăuntru).",
     en: "The low module does not suit this type (too little height inside).",
@@ -59,5 +74,29 @@ export const ANNEX_ENTRY_TEXT = {
     nl: "Ik wil een bijgebouw (< 20 m², zonder kaarttekening)",
   },
 } satisfies Record<string, LocalText>;
+
+/** What each height feels like, in plain words. Numbers come from moduleHeight.ts (heightTitle). */
+export const HEIGHT_PLAIN: Record<HeightVariant, LocalText> = {
+  low: {
+    ro: "Bun pentru depozitare sau pentru stat jos. Ușa e joasă: cei înalți se apleacă.",
+    en: "Good for storage or for sitting. The door is low: tall people have to bend.",
+    nl: "Goed voor opslag of om te zitten. De deur is laag: lange mensen moeten bukken.",
+  },
+  sunk: {
+    ro: "Stai în picioare fără să te apleci. Modulul stă puțin în pământ, pe pietriș: se sapă, iar terenul trebuie verificat înainte.",
+    en: "You can stand without bending. The module sits slightly in the ground, on gravel: some digging, and the plot must be checked first.",
+    nl: "Je kunt rechtop staan. De module staat iets in de grond, op grind: er wordt gegraven en het terrein moet eerst worden gecontroleerd.",
+  },
+  medium: {
+    ro: "Aproape ca într-o cameră obișnuită. Potrivit și dacă stai mult înăuntru.",
+    en: "Almost like an ordinary room. Suitable for spending a lot of time inside.",
+    nl: "Bijna als een gewone kamer. Ook geschikt als je er lang bent.",
+  },
+  standard: {
+    ro: "Cel mai mult spațiu deasupra capului, ca într-o casă cu tavanul înalt.",
+    en: "The most headroom, like a house with a high ceiling.",
+    nl: "De meeste ruimte boven je hoofd, zoals in een huis met een hoog plafond.",
+  },
+};
 
 export const fill = (s: string, n: number | string) => s.replace("{n}", String(n));

@@ -25,7 +25,7 @@ describe("P3DossierForm", () => {
   });
   it("EN / NL labels and the metropolitan warning", () => {
     const { unmount } = render(<P3DossierForm lang="en" onChange={() => {}} value={{ metropolitan: "yes" }} />);
-    expect(screen.getByText(/building permit \(P4\) is needed/)).toBeTruthy();
+    expect(screen.getByText(/building permit is needed/)).toBeTruthy();
     unmount();
     render(<P3DossierForm lang="nl" onChange={() => {}} />);
     expect(screen.getByText("Persoonsgegevens")).toBeTruthy();

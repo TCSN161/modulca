@@ -88,14 +88,14 @@ export const BLOCK_UI: Record<P2BlockReason, LocalText> = {
     nl: "Het project heeft nog geen modules. Sla het project op en kom terug.",
   },
   "not-low": {
-    ro: "Pachetul P2 este doar pentru modulul jos sau jos îngropat (cel mult 2,5 m peste teren). Alege una dintre ele sau un pachet de notificare (P3).",
-    en: "Package P2 is only for the low or low sunk module (at most 2.5 m above ground). Choose one of them or a notification package (P3).",
-    nl: "Pakket P2 is alleen voor de lage of lage verzonken module (hoogstens 2,5 m boven het maaiveld). Kies er een of een meldingspakket (P3).",
+    ro: "„Fără formalități” merge doar cu modulul jos sau jos îngropat (cel mult 2,5 m peste teren). Alege unul dintre ele sau dosarul cu notificare.",
+    en: "\"No formalities\" works only with the low or low sunk module (at most 2.5 m above ground). Choose one of them or the file with a notification.",
+    nl: "\"Zonder formaliteiten\" kan alleen met de lage of lage verzonken module (hoogstens 2,5 m boven het maaiveld). Kies er een of het dossier met melding.",
   },
   area: {
-    ro: "Anexa, împreună cu celelalte anexe de pe teren, depășește 20 m². Este nevoie de notificare (P3) sau autorizație (P4).",
-    en: "Together with the other annexes on the plot, the annex exceeds 20 m². A notification (P3) or permit (P4) is needed.",
-    nl: "Samen met de andere bijgebouwen op het perceel is het bijgebouw groter dan 20 m². Een melding (P3) of vergunning (P4) is nodig.",
+    ro: "Anexa, împreună cu celelalte anexe de pe teren, depășește 20 m². Este nevoie de notificare sau autorizație.",
+    en: "Together with the other annexes on the plot, the annex exceeds 20 m². A notification or permit is needed.",
+    nl: "Samen met de andere bijgebouwen op het perceel is het bijgebouw groter dan 20 m². Een melding of vergunning is nodig.",
   },
   urban: {
     ro: "„Fără formalități” se aplică doar în mediul rural. În oraș este nevoie de notificare sau autorizație.",
@@ -103,9 +103,9 @@ export const BLOCK_UI: Record<P2BlockReason, LocalText> = {
     nl: "\"Zonder formaliteiten\" geldt alleen in landelijk gebied. In een stad is een melding of vergunning nodig.",
   },
   protected: {
-    ro: "Terenul este într-o zonă protejată: este nevoie de autorizație de construire (P4).",
-    en: "The plot is in a protected zone: a building permit (P4) is needed.",
-    nl: "Het perceel ligt in een beschermd gebied: een bouwvergunning (P4) is nodig.",
+    ro: "Terenul este într-o zonă protejată: este nevoie de autorizație de construire.",
+    en: "The plot is in a protected zone: a building permit is needed.",
+    nl: "Het perceel ligt in een beschermd gebied: een bouwvergunning is nodig.",
   },
   foundation: {
     ro: "O fundație de beton nu se încadrează la „fără formalități”.",
@@ -118,9 +118,9 @@ export const BLOCK_UI: Record<P2BlockReason, LocalText> = {
     nl: "Lage verzonken module: beantwoord alle vragen van de terreincontrole.",
   },
   "site-check-failed": {
-    ro: "Terenul nu trece verificarea pentru modulul jos îngropat (apă, infiltrare, dren, inundabilitate sau argilă). Vă recomandăm modulul mediu (3,00 m, notificare P3).",
-    en: "The site does not pass the check for the low sunk module (water, infiltration, drain, flooding or clay). We recommend the medium module (3.00 m, notification P3).",
-    nl: "Het terrein voldoet niet aan de controle voor de lage verzonken module (water, infiltratie, drain, overstroming of klei). We raden de middelhoge module aan (3,00 m, melding P3).",
+    ro: "Terenul nu trece verificarea pentru modulul jos îngropat (apă, infiltrare, dren, inundabilitate sau argilă). Vă recomandăm modulul mediu (3,00 m, cu notificare).",
+    en: "The site does not pass the check for the low sunk module (water, infiltration, drain, flooding or clay). We recommend the medium module (3.00 m, with a notification).",
+    nl: "Het terrein voldoet niet aan de controle voor de lage verzonken module (water, infiltratie, drain, overstroming of klei). We raden de middelhoge module aan (3,00 m, met een melding).",
   },
   "dossier-incomplete": {
     ro: "Completează și salvează dosarul clientului.",

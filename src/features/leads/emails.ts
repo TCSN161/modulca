@@ -43,7 +43,7 @@ export function teamLeadEmail(lead: Lead, opts: { stored: boolean }): { subject:
   // No name or address in the subject: it is written to the server log.
   const detail = p ? `${p.type}, ${p.areaM2} m²` : lead.kind === "contact" ? TOPIC_RO[lead.topic] : lead.kind === "feedback" ? lead.page : "";
   // Telegram bot /oferta (features/telegram): sent as feedback from page "/telegram", name + phone in the message.
-  const title = lead.kind === "feedback" && lead.page === "/telegram" ? "Cerere de ofertă din Telegram" : KIND_RO[lead.kind];
+  const title = p?.file ? "Cerere de dosar pentru anexă" : lead.kind === "feedback" && lead.page === "/telegram" ? "Cerere de ofertă din Telegram" : KIND_RO[lead.kind];
   const rows = [
     row("Nume", "name" in lead ? lead.name : undefined),
     row("E-mail", lead.email),
@@ -54,6 +54,7 @@ export function teamLeadEmail(lead: Lead, opts: { stored: boolean }): { subject:
     row("Proiect", "projectId" in lead ? lead.projectId : undefined),
     p ? row("Tip", p.type) + row("Mărime", `${p.modules} module, ${p.areaM2} m²${p.heightM ? `, înălțime ${p.heightM} m` : ""}`)
       + row("Finisaj", p.finish) + row("Estimare în platformă", `${Math.round(p.estimateEur)} EUR`)
+      + (p.file ? row("Dosarul cerut", `${ROUTE_RO[p.file.route]}, preț afișat ${p.file.eur} EUR`) : "")
       + row("Ruta de autorizare", ROUTE_RO[p.route]) + (p.route === "unknown" && p.likelyRoute ? row("Ruta posibilă pentru acest tip", LIKELY_RO[p.likelyRoute]) : "") : "",
   ].join("");
   return {

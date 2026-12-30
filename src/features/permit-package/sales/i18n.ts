@@ -2,7 +2,7 @@
 import type { LocalText } from "../types";
 
 export const SALES_UI = {
-  pageTitle: { ro: "Pachetul P2 — anexă fără formalități", en: "Package P2 — annex with no formalities", nl: "Pakket P2 — bijgebouw zonder formaliteiten" },
+  pageTitle: { ro: "Dosarul anexei: fără formalități", en: "Annex file: no formalities", nl: "Dossier bijgebouw: zonder formaliteiten" },
   pageIntro: {
     ro: "Documentația pentru o anexă sub 20 m² în mediul rural (art. 299 CATUC): memoriu, fișa de conformitate, planșe cu cartuș, listă de materiale, instrucțiuni, PV de recepție, cartea tehnică.",
     en: "The documentation for an annex under 20 m² in a rural area (art. 299 CATUC): technical report, compliance sheet, drawings with title block, materials list, instructions, handover record, building logbook.",
@@ -35,7 +35,7 @@ export const SALES_UI = {
   preview: { ro: "Previzualizare PDF (neplătit)", en: "Preview PDF (unpaid)", nl: "Voorbeeld-PDF (onbetaald)" },
   pay: { ro: "Plătește și descarcă", en: "Pay and download", nl: "Betalen en downloaden" },
   redirecting: { ro: "Se deschide plata…", en: "Opening the payment…", nl: "Betaling wordt geopend…" },
-  download: { ro: "Descarcă pachetul P2 (PDF)", en: "Download the P2 package (PDF)", nl: "P2-pakket downloaden (PDF)" },
+  download: { ro: "Descarcă dosarul (PDF)", en: "Download the file (PDF)", nl: "Dossier downloaden (PDF)" },
   generating: { ro: "Se generează…", en: "Generating…", nl: "Bezig met genereren…" },
   paid: { ro: "Plătit — mulțumim! Pachetul se poate descărca oricând de aici.", en: "Paid — thank you! You can download the package here at any time.", nl: "Betaald — bedankt! Je kunt het pakket hier altijd downloaden." },
   checking: { ro: "Verificăm plata…", en: "Checking the payment…", nl: "Betaling wordt gecontroleerd…" },
@@ -45,7 +45,7 @@ export const SALES_UI = {
     nl: "De betaling is nog niet bevestigd. Laad de pagina over een minuut opnieuw.",
   },
   cancelled: { ro: "Plata a fost anulată. Nu s-a încasat nimic.", en: "The payment was cancelled. Nothing was charged.", nl: "De betaling is geannuleerd. Er is niets afgeschreven." },
-  blockedTitle: { ro: "Proiectul nu se încadrează (încă) la P2", en: "The project does not fit P2 (yet)", nl: "Het project past (nog) niet bij P2" },
+  blockedTitle: { ro: "Proiectul nu se încadrează (încă) la „fără formalități”", en: "The project does not fit \"no formalities\" (yet)", nl: "Het project past (nog) niet bij \"zonder formaliteiten\"" },
   error: { ro: "Ceva n-a mers. Încearcă din nou.", en: "Something went wrong. Please try again.", nl: "Er ging iets mis. Probeer het opnieuw." },
   signIn: { ro: "Autentifică-te pentru a cumpăra pachetul.", en: "Sign in to buy the package.", nl: "Log in om het pakket te kopen." },
   saveProject: {
@@ -68,13 +68,13 @@ export const SALES_UI = {
     en: "Automatically generated draft — to be checked by an architect. The documents are in Romanian (for Romanian authorities).",
     nl: "Automatisch gegenereerd concept — door een architect na te kijken. De documenten zijn in het Roemeens (voor Roemeense overheden).",
   },
-  entryTitle: { ro: "Documentația P2 pentru anexă", en: "P2 documentation for the annex", nl: "P2-documentatie voor het bijgebouw" },
+  entryTitle: { ro: "Dosarul anexei: fără formalități", en: "Annex file: no formalities", nl: "Dossier bijgebouw: zonder formaliteiten" },
   entryText: {
     ro: "Dosarul clientului, previzualizare gratuită, plată și descărcare.",
     en: "Client dossier, free preview, payment and download.",
     nl: "Klantdossier, gratis voorbeeld, betaling en download.",
   },
-  entryCta: { ro: "Deschide pachetul P2", en: "Open the P2 package", nl: "P2-pakket openen" },
+  entryCta: { ro: "Deschide dosarul", en: "Open the file", nl: "Dossier openen" },
   back: { ro: "Înapoi la Finalizare", en: "Back to Finalize", nl: "Terug naar Afronden" },
 } satisfies Record<string, LocalText>;
 
@@ -90,10 +90,10 @@ export const SALES_UI_P3 = {
     en: "The documentation is signed by an architect before it is filed. The package is the project ready to sign; the architect's and engineer's signatures are not included in the amount paid here.",
     nl: "De documentatie wordt door een architect ondertekend voordat ze wordt ingediend. Het pakket is het project klaar om te ondertekenen; de handtekeningen van architect en ingenieur zijn niet inbegrepen in het bedrag dat je hier betaalt.",
   },
-  entryTitle: { ro: "Documentația P3 pentru anexă (notificare)", en: "P3 documentation for the annex (notification)", nl: "P3-documentatie voor het bijgebouw (melding)" },
-  entryCta: { ro: "Deschide pachetul P3", en: "Open the P3 package", nl: "P3-pakket openen" },
-  download: { ro: "Descarcă pachetul P3 (PDF)", en: "Download the P3 package (PDF)", nl: "P3-pakket downloaden (PDF)" },
-  blockedTitle: { ro: "Proiectul nu se încadrează (încă) la P3", en: "The project does not fit P3 (yet)", nl: "Het project past (nog) niet bij P3" },
+  entryTitle: { ro: "Dosarul anexei: cu notificare", en: "Annex file: with a notification", nl: "Dossier bijgebouw: met een melding" },
+  entryCta: { ro: "Deschide dosarul", en: "Open the file", nl: "Dossier openen" },
+  download: { ro: "Descarcă dosarul (PDF)", en: "Download the file (PDF)", nl: "Dossier downloaden (PDF)" },
+  blockedTitle: { ro: "Proiectul nu se încadrează (încă) la notificare", en: "The project does not fit a notification (yet)", nl: "Het project past (nog) niet bij een melding" },
   ourPart: { ro: "Partea ModulCA (se plătește aici)", en: "ModulCA's part (paid here)", nl: "Deel van ModulCA (hier te betalen)" },
   signatures: {
     ro: "Semnături arhitect și inginer, facturate direct de ei",
@@ -103,8 +103,8 @@ export const SALES_UI_P3 = {
   approx: { ro: "aproximativ", en: "approximately", nl: "ongeveer" },
   total: { ro: "Total estimat", en: "Estimated total", nl: "Geschat totaal" },
   payNow: { ro: "De plată aici", en: "To pay here", nl: "Hier te betalen" },
-  credit: { ro: "Credit pachet P2 plătit", en: "Credit for the paid P2 package", nl: "Tegoed voor het betaalde P2-pakket" },
-  freeUpgrade: { ro: "Treci la P3 gratuit", en: "Upgrade to P3 for free", nl: "Gratis naar P3" },
+  credit: { ro: "Scădem dosarul fără formalități, deja plătit", en: "Minus the no-formalities file, already paid", nl: "Min het dossier zonder formaliteiten, al betaald" },
+  freeUpgrade: { ro: "Treci gratuit la dosarul cu notificare", en: "Move to the notification file for free", nl: "Gratis naar het dossier met melding" },
   draftNote: {
     ro: "Ciornă generată automat, de verificat și semnat de arhitect. Documentele sunt în limba română (se depun la autorități românești).",
     en: "Automatically generated draft, to be checked and signed by an architect. The documents are in Romanian (for Romanian authorities).",

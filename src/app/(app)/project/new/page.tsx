@@ -8,8 +8,9 @@ import { saveProject } from "@/features/auth/projectService";
 import { BUILDING_PRESETS } from "@/shared/types";
 import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import { applyCells, applyTemplate } from "@/features/design/projectTemplate";
-import { cellsOf, findUse } from "@/features/showcase/uses";
-import { GUEST_START_PATH } from "@/features/guest-project/guestProject";
+import { findUse } from "@/features/showcase/uses";
+import { cellsWithLayout } from "@/features/guest-project/startUse";
+import { GUEST_START_PATH, guestUsePath } from "@/features/guest-project/guestProject";
 import { startDraftProject, hasDraftProject, switchProjectScope, copyStoresToProject } from "@/features/design/switchProject";
 import { DRAFT_SCOPE } from "@/shared/lib/projectScope";
 import { isPlanUiActive } from "@/features/plan-limits/client";
@@ -60,11 +61,11 @@ function NewProjectForm() {
     if (p && BUILDING_PRESETS.some((bp) => bp.id === p)) setPreset(p);
   }, [searchParams]);
 
-  // An old sign-in cookie let a signed-out visitor through: annexes start without an account
-  const annexLink = searchParams.get("start") === "annex";
+  // An old sign-in cookie let a signed-out visitor through: annexes and public models start without an account
+  const guestPath = searchParams.get("start") === "annex" ? GUEST_START_PATH : use ? guestUsePath(use.slug) : null;
   useEffect(() => {
-    if (annexLink && sessionChecked && !isAuthenticated) router.replace(GUEST_START_PATH);
-  }, [annexLink, sessionChecked, isAuthenticated, router]);
+    if (guestPath && sessionChecked && !isAuthenticated) router.replace(guestPath);
+  }, [guestPath, sessionChecked, isAuthenticated, router]);
 
   const handleCreate = async () => {
     setError(null);
@@ -99,10 +100,7 @@ function NewProjectForm() {
         ...(annex
           ? {}
           : use && !preset
-          ? applyCells(
-              cellsOf(use).map((cell, i) => ({ ...cell, moduleType: use.modules[i].type, layoutPreset: use.modules[i].preset })),
-              use.height,
-            )
+          ? applyCells(cellsWithLayout(use), use.height)
           : applyTemplate(preset)),
       };
       const result = await saveProject(userId ?? "demo", { name: name.trim(), data });

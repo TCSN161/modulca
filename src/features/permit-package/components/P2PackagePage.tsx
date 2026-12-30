@@ -4,7 +4,7 @@
  * 5.24 — /project/[id]/package: sell the P2 package of one project.
  * Dossier form (A) → server quote (price by group, eligibility) → free
  * watermarked preview → Stripe TEST Checkout → download with the dossier data.
- * Hidden ("not open yet") while PACKAGE_SALES_ENABLED is off on the server.
+ * While PACKAGE_SALES_ENABLED is off on the server: route, public price, a request without payment, contents.
  * 5.34: the title follows the level the project needs (levels.ts
  * levelForSite); P3 / P4 are not on sale → a "coming soon" card with contents.
  * 5.35: P3 is sold too when the server says so (quote.level = "P3", flag
@@ -32,6 +32,9 @@ import { LEVEL_TITLE } from "../sales/levelUi";
 import {
   buildP3SaleInputs, P3_BLOCK_UI, P3_SOFT_REASONS, packageLevel, p3SaleEligibility, withoutPersonalP3,
 } from "../sales/eligibilityP3";
+import { useAnnexDossier } from "@/features/annex-calculator/useAnnexDossier";
+import QuoteRequest from "@/features/leads/components/QuoteRequest";
+import AnnexFileCard from "./AnnexFileCard";
 import PackageLevelSoon from "./PackageLevelSoon";
 import PackagePrice, { money } from "./PackagePrice";
 import {
@@ -40,6 +43,8 @@ import {
 import BillingForm from "@/features/invoicing/components/BillingForm";
 import { billingErrors, EMPTY_BILLING } from "@/features/invoicing/buyer";
 import type { BillingInput } from "@/features/invoicing/types";
+
+const LEVEL_OF_ROUTE = { none: "P2", notification: "P3", ac: "P4" } as const;
 
 type Busy = null | "preview" | "pay" | "download" | "checking";
 type Notice = null | "cancelled" | "notConfirmed" | "error" | "signIn" | "saveProject" | "ordersNotReady";
@@ -141,7 +146,10 @@ export default function P2PackagePage() {
   const serverOk = q?.eligibility?.ok ?? false;
   // 5.34: the level from the same route logic as the generator (P2 / P3 / P4); 5.35: P3 sold when the server says so.
   const routeLevel = useMemo(() => packageLevel(modules, dossier), [modules, dossier]);
-  const level = p3Sale ? "P3" : routeLevel;
+  // Sales off: the same route as the price on the page (a use the law does not name goes to notification).
+  const file = useAnnexDossier(projectId);
+  const salesOff = !!q && !q.enabled;
+  const level = p3Sale ? "P3" : salesOff && file && routeLevel !== "P4" ? LEVEL_OF_ROUTE[file.route] : routeLevel;
   const forSale = level === "P2" || p3Sale;
   // 5.35: the P2 credit covers P3 → no Stripe, no billing data.
   const freeUpgrade = p3Sale && q?.quote?.amountCents === 0;
@@ -199,16 +207,17 @@ export default function P2PackagePage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <DesignHeader activeStep={11} />
-      <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
+      <main className="mx-auto max-w-3xl px-4 pt-6 pb-24 space-y-5">
         <div>
           <Link href={`/project/${projectId}/finalize`} className="text-xs text-brand-teal-800 hover:underline">← {SALES_UI.back[lang]}</Link>
           <h1 className="mt-2 text-xl font-bold text-brand-teal-800" data-testid="package-title" data-level={level}>{LEVEL_TITLE[level][lang]}</h1>
-          {forSale && <p className="mt-1 text-sm text-gray-600">{T.pageIntro[lang]}</p>}
+          {forSale && !(salesOff && file) && <p className="mt-1 text-sm text-gray-600">{T.pageIntro[lang]}</p>}
           {p3Sale && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900" data-testid="p3-sign-note">{SALES_UI_P3.signNote[lang]}</p>}
         </div>
 
         {!q && <p className="text-sm text-gray-500">{SALES_UI.loading[lang]}</p>}
-        {q && !q.enabled && forSale && (
+        {salesOff && <AnnexFileCard projectId={projectId} />}
+        {salesOff && forSale && !file && (
           <p className="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-600" data-testid="p2-not-open">{SALES_UI.notAvailable[lang]}</p>
         )}
 
@@ -287,7 +296,9 @@ export default function P2PackagePage() {
             </section>}
           </>
         )}
-        {q && !q.enabled && !forSale && <PackageLevelSoon level={level} lang={lang} reasons={hardBlocks} />}
+        {salesOff && (file || !forSale) && <PackageLevelSoon level={level} lang={lang} reasons={hardBlocks} />}
+        {/* one form on the page: the annex file card has its own request */}
+        {q && !(salesOff && file) && <QuoteRequest />}
       </main>
     </div>
   );

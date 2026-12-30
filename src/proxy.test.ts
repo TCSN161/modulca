@@ -26,8 +26,15 @@ describe("proxy: what a visitor without an account can open", () => {
     expect(redirectedTo("/project/guest/design")).toBeNull();
   });
 
+  it("a public model opens without an account", () => {
+    for (const u of USE_CASES) {
+      expect(redirectedTo(`/project/new?use=${u.slug}`)).toBe(`https://www.modulca.eu/project/guest/choose?use=${u.slug}`);
+    }
+  });
+
   it("any other new project leads a new visitor to sign-up and keeps the choice", () => {
-    expect(redirectedTo("/project/new?use=sauna")).toContain("/register?returnTo=%2Fproject%2Fnew%3Fuse%3Dsauna");
+    expect(redirectedTo("/project/new?preset=house-compact")).toContain("/register?returnTo=%2Fproject%2Fnew%3Fpreset%3Dhouse-compact");
+    expect(redirectedTo("/project/new?use=//evil.example")).toContain("/register?returnTo=");
   });
 
   it("saved projects and the save page still ask for sign-in", () => {

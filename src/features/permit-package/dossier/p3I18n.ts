@@ -2,7 +2,7 @@
 import type { LocalText } from "../types";
 
 export const P3_UI = {
-  title: { ro: "Date pentru notificare (P3) — date personale", en: "Notification data (P3) — personal data", nl: "Gegevens voor de melding (P3) — persoonsgegevens" },
+  title: { ro: "Date pentru notificare — date personale", en: "Notification data — personal data", nl: "Gegevens voor de melding — persoonsgegevens" },
   intro: {
     ro: "Formularul de notificare F-NOT_01 cere datele de identificare ale beneficiarului. Toate câmpurile sunt opționale: ce lăsați gol se tipărește cu puncte și îl completați de mână pe formular.",
     en: "The notification form F-NOT_01 asks for the beneficiary's identification data. Every field is optional: what you leave empty is printed as a dotted line and you fill it in by hand on the form.",
@@ -10,9 +10,9 @@ export const P3_UI = {
   },
   personalBadge: { ro: "Date personale", en: "Personal data", nl: "Persoonsgegevens" },
   retention: {
-    ro: "Folosim aceste date numai pentru documentele P3 ale acestui proiect (F-NOT_01, F-NOT_07). Se păstrează cu proiectul, vizibile doar pentru dumneavoastră, cât timp contul este activ; se șterg când goliți câmpurile (butonul de mai jos), când ștergeți proiectul sau în cel mult 30 de zile de la ștergerea contului. Nu le transmitem nimănui.",
-    en: "We use this data only for this project's P3 documents (F-NOT_01, F-NOT_07). It is kept with the project, visible only to you, while your account is active; it is deleted when you clear the fields (button below), delete the project, or within 30 days of deleting your account. We do not share it with anyone.",
-    nl: "We gebruiken deze gegevens alleen voor de P3-documenten van dit project (F-NOT_01, F-NOT_07). Ze worden bij het project bewaard, alleen voor u zichtbaar, zolang uw account actief is; ze worden verwijderd wanneer u de velden leegmaakt (knop hieronder), het project verwijdert, of binnen 30 dagen na het verwijderen van uw account. We delen ze met niemand.",
+    ro: "Folosim aceste date numai pentru documentele de notificare ale acestui proiect (F-NOT_01, F-NOT_07). Se păstrează cu proiectul, vizibile doar pentru dumneavoastră, cât timp contul este activ; se șterg când goliți câmpurile (butonul de mai jos), când ștergeți proiectul sau în cel mult 30 de zile de la ștergerea contului. Nu le transmitem nimănui.",
+    en: "We use this data only for this project's notification documents (F-NOT_01, F-NOT_07). It is kept with the project, visible only to you, while your account is active; it is deleted when you clear the fields (button below), delete the project, or within 30 days of deleting your account. We do not share it with anyone.",
+    nl: "We gebruiken deze gegevens alleen voor de meldingsdocumenten van dit project (F-NOT_01, F-NOT_07). Ze worden bij het project bewaard, alleen voor u zichtbaar, zolang uw account actief is; ze worden verwijderd wanneer u de velden leegmaakt (knop hieronder), het project verwijdert, of binnen 30 dagen na het verwijderen van uw account. We delen ze met niemand.",
   },
   cnp: { ro: "CNP", en: "Personal numeric code (CNP)", nl: "Persoonlijk identificatienummer (CNP)" },
   cnpInvalid: { ro: "CNP-ul nu pare valid (13 cifre, cifra de control).", en: "The CNP does not look valid (13 digits, check digit).", nl: "Het CNP lijkt niet geldig (13 cijfers, controlecijfer)." },
@@ -40,23 +40,23 @@ export const P3_UI = {
     nl: "Maakt de gemeente deel uit van een metropolitane zone?",
   },
   metropolitanWarn: {
-    ro: "În localitățile rurale din zonele metropolitane anexa nu se poate face prin notificare: este nevoie de autorizație de construire (P4).",
-    en: "In rural localities of metropolitan zones the annex cannot go by notification: a building permit (P4) is needed.",
-    nl: "In landelijke plaatsen van metropolitane zones kan het bijgebouw niet via een melding: een bouwvergunning (P4) is nodig.",
+    ro: "În localitățile rurale din zonele metropolitane anexa nu se poate face prin notificare: este nevoie de autorizație de construire.",
+    en: "In rural localities of metropolitan zones the annex cannot go by notification: a building permit is needed.",
+    nl: "In landelijke plaatsen van metropolitane zones kan het bijgebouw niet via een melding: een bouwvergunning is nodig.",
   },
   extravilanWarn: {
-    ro: "În extravilan notificarea nu se aplică: este nevoie de autorizație de construire (P4).",
-    en: "Outside the built-up area the notification does not apply: a building permit (P4) is needed.",
-    nl: "Buiten de bebouwde kom geldt de melding niet: een bouwvergunning (P4) is nodig.",
+    ro: "În extravilan notificarea nu se aplică: este nevoie de autorizație de construire.",
+    en: "Outside the built-up area the notification does not apply: a building permit is needed.",
+    nl: "Buiten de bebouwde kom geldt de melding niet: een bouwvergunning is nodig.",
   },
   plotAreaM2: { ro: "Suprafața terenului din CF (m²)", en: "Plot area from the land book (m²)", nl: "Perceeloppervlakte volgens het kadaster (m²)" },
   utr: { ro: "UTR / reglementare PUG (dacă o știți)", en: "Zoning unit (UTR) if you know it", nl: "Bestemmingszone (UTR) als u die kent" },
   extract: { ro: "Extras de carte funciară (cel mult 30 de zile)", en: "Land book extract (at most 30 days old)", nl: "Uittreksel uit het kadaster (hoogstens 30 dagen oud)" },
   extractDate: { ro: "Data extrasului", en: "Extract date", nl: "Datum van het uittreksel" },
   extractUpload: {
-    ro: "Încărcarea extrasului va fi disponibilă la deschiderea pachetului P3. Până atunci îl atașați pe hârtie la notificare.",
-    en: "Uploading the extract will be available when package P3 opens. Until then you attach it on paper to the notification.",
-    nl: "Het uittreksel uploaden kan zodra pakket P3 opent. Tot dan voegt u het op papier bij de melding.",
+    ro: "Încărcarea extrasului va fi disponibilă când dosarul cu notificare intră în vânzare. Până atunci îl atașați pe hârtie la notificare.",
+    en: "Uploading the extract will be available when the file with a notification goes on sale. Until then you attach it on paper to the notification.",
+    nl: "Het uittreksel uploaden kan zodra het dossier met melding te koop is. Tot dan voegt u het op papier bij de melding.",
   },
   clear: { ro: "Șterge datele personale", en: "Clear personal data", nl: "Persoonsgegevens wissen" },
   clearHint: {

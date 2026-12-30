@@ -12,6 +12,8 @@ const META_KEY = "modulca-guest-project";
 const INTENT_MS = 24 * 60 * 60 * 1000;
 
 export const GUEST_START_PATH = `/project/${GUEST_SCOPE}/choose?start=annex`;
+/** A public model opened without an account ("Try this model"). */
+export const guestUsePath = (slug: string) => `/project/${GUEST_SCOPE}/choose?use=${encodeURIComponent(slug)}`;
 export const SAVE_PROJECT_PATH = "/save-project";
 
 export interface GuestMeta {
