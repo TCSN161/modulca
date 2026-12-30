@@ -10,6 +10,7 @@
  */
 import type { ModuleConfig } from "@/features/design/store";
 import { buildP3Inputs, levelFor, levelForSite, p3Eligibility, type GeneratedLevel } from "../levels";
+import { usesNeedNotification } from "@/features/annex-calculator/annexDossier";
 import { isDossierComplete, type P2Dossier } from "../dossier/types";
 import { P3_PERSONAL_KEYS } from "../dossier/p3";
 import type { LocalText, PackageInputs } from "../types";
@@ -44,7 +45,7 @@ export function buildP3SaleInputs(
 /** Does the project need P3 (not P2, not P4)? The same switch as the page title (levels.ts). */
 export function fitsP2(modules: ModuleConfig[], dossier: P2Dossier): boolean {
   const { project, site } = buildP2Inputs(modules, dossier, { projectId: "check" });
-  return levelFor(project, site.otherAnnexesM2 ?? 0) === "P2";
+  return levelFor(project, site.otherAnnexesM2 ?? 0) === "P2" && !usesNeedNotification(modules);
 }
 
 export function p3SaleEligibility(modules: ModuleConfig[], dossier: P2Dossier): P3SaleEligibility {
@@ -119,5 +120,7 @@ export const P3_BLOCK_UI: Record<P3SaleBlockReason, LocalText> = {
 export function packageLevel(modules: ModuleConfig[], dossier: P2Dossier): GeneratedLevel {
   if (!modules.length) return "P2";
   const { project, site } = buildP2Inputs(modules, dossier, { projectId: "level" });
-  return levelForSite(project, site);
+  const level = levelForSite(project, site);
+  // a low sauna, office or workshop: the height allows no formalities, the use does not
+  return level === "P2" && usesNeedNotification(modules) ? "P3" : level;
 }

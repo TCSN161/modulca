@@ -23,7 +23,7 @@ export interface DossierModule {
 /** Rooms that may stand beside an annex, but do not make a project an annex by themselves. */
 const COMPANIONS: Record<string, CalcKind> = { terrace: "terrace-pergola", bathroom: "bathroom" };
 
-function useOf(m: DossierModule): CalcKind | null {
+function useOf(m: Pick<DossierModule, "moduleType" | "layoutPreset">): CalcKind | null {
   const kind = annexKindForRoomType(m.moduleType);
   if (kind === "shed-workshop") return m.layoutPreset === "garden-shed" ? "shed" : "workshop";
   // a gazebo furnished as a lounge is a lounge: the law does not name it
@@ -44,6 +44,14 @@ function needsNotification(k: CalcKind): boolean {
   return annexType(k as AnnexKind)?.likelyRoute?.route === "N1";
 }
 
+/** At least one module has a use the law does not name (sauna, office, workshop, lounge…). Also the checkout rule (sales/eligibility.ts). */
+export function usesNeedNotification(modules: Pick<DossierModule, "moduleType" | "layoutPreset">[]): boolean {
+  return modules.some((m) => {
+    const use = useOf(m);
+    return use !== null && needsNotification(use);
+  });
+}
+
 /** Null for a house. `answers`: what the person said in the permit questions; only the plot answers are used. */
 export function annexDossier(modules: DossierModule[], answers: Partial<RouteInputs> = {}): ProjectPrice | null {
   if (!isAnnexProject(modules)) return null;
@@ -57,7 +65,7 @@ export function annexDossier(modules: DossierModule[], answers: Partial<RouteInp
     setting, protectedZone, metropolitanZone, annexLightweight, attached, commercialUse,
   };
   const found = (likelyAnnexRoute(inputs) ?? checkPermitRoute(inputs)).route;
-  const route = found === "none" && uses.some(needsNotification) ? "notification" : found;
+  const route = found === "none" && usesNeedNotification(modules) ? "notification" : found;
   const dearest = [...uses].sort((a, b) => projectGroup(b).localeCompare(projectGroup(a)))[0];
   return projectPrice(route, dearest);
 }

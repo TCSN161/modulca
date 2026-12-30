@@ -23,6 +23,8 @@ const DOSSIER = normalizeDossier({
   p3: { intravilan: "yes", metropolitan: "no", cnp: "1800101221144", domicile: "Str. X 1" },
 });
 const mod = (over: Partial<ModuleConfig> = {}) => ({ ...SAMPLE_MODULES[0], ...over }) as ModuleConfig;
+/** A low gazebo: fits "no formalities" by height and by use. */
+const LOW = mod({ moduleType: "gazebo", layoutPreset: "picnic" });
 const MEDIUM = [mod({ heightVariant: "medium" })];
 
 describe("P3 flags", () => {
@@ -112,7 +114,7 @@ describe("P3 eligibility", () => {
   });
 
   it("a project that fits P2 is not sold as P3", () => {
-    expect(p3SaleEligibility([mod()], DOSSIER).reasons).toContain("fits-p2");
+    expect(p3SaleEligibility([LOW], DOSSIER).reasons).toContain("fits-p2");
   });
 
   it("P4 cases block: metropolitan, extravilan, urban, protected, > 50 m²", () => {
@@ -266,7 +268,7 @@ describe("sale state", () => {
   it("flag on: a low project stays P2; a paid P3 stays P3 whatever the design says now", async () => {
     vi.stubEnv("PACKAGE_SALES_ENABLED", "1");
     vi.stubEnv("PACKAGE_SALES_P3_ENABLED", "1");
-    expect(await saleLevel(ctx([], [mod()]))).toBe("P2");
+    expect(await saleLevel(ctx([], [LOW]))).toBe("P2");
     expect(await saleLevel(ctx([paid({ id: "z", level: "P3" })], [mod()]))).toBe("P3");
   });
 });

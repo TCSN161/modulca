@@ -3,6 +3,9 @@ import { readFile } from "fs/promises";
 import { join } from "path";
 import { notFound } from "next/navigation";
 import Link from "@/shared/components/SiteLink";
+import { getLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
+import { ARTICLE_TEXT as T, OLD_LAW_ARTICLES, categoryLabel, countryLabel, levelLabel } from "@/features/library/articleText";
 import { ARTICLES, REGIONS } from "@/knowledge/_index";
 import { CATEGORY_DEFINITIONS } from "@/knowledge/_taxonomy";
 
@@ -39,18 +42,18 @@ export async function generateMetadata({
   const article = ARTICLES.find((a) => a.id === articleId);
   if (!article) return { title: "Article Not Found — ModulCA" };
 
+  const lang = (await getLocale()) as Locale;
   const region = article.region ? REGIONS.find((r) => r.code === article.region) : null;
-  const catDef = CATEGORY_DEFINITIONS.find((c) => c.id === article.category);
+  const category = categoryLabel(article.category, lang);
   const description = [
-    article.title,
-    region ? `Building regulations for ${region.name}.` : "",
-    catDef ? `Part of ${catDef.label}.` : "",
-    `Difficulty: ${article.difficulty}.`,
-    article.sources.length > 0 ? `Sources: ${article.sources.slice(0, 3).join(", ")}.` : "",
+    `${article.title}.`,
+    region ? `${category}: ${countryLabel(region.code, region.name, lang)}.` : `${category}.`,
+    article.sources.length > 0 ? `${T.sources[lang]} ${article.sources.slice(0, 3).join(", ")}.` : "",
   ].filter(Boolean).join(" ");
 
   return {
-    title: `${article.title} — ModulCA Knowledge Library`,
+    title: `${article.title} · ${T.library[lang]} ModulCA`,
+    ...(OLD_LAW_ARTICLES.includes(article.id) ? { robots: { index: false, follow: true } } : {}),
     description: description.slice(0, 160),
     keywords: article.tags,
     openGraph: {
@@ -59,7 +62,7 @@ export async function generateMetadata({
       type: "article",
       images: [
         {
-          url: `/og?title=${encodeURIComponent(article.title)}&subtitle=${encodeURIComponent(catDef?.label || "Knowledge Library")}`,
+          url: `/og?title=${encodeURIComponent(article.title)}&subtitle=${encodeURIComponent(category)}`,
           width: 1200,
           height: 630,
         },
@@ -146,13 +149,15 @@ export default async function ArticlePage({
   const article = ARTICLES.find((a) => a.id === articleId);
   if (!article || !article.filePath) return notFound();
 
+  const lang = (await getLocale()) as Locale;
   const region = article.region ? REGIONS.find((r) => r.code === article.region) : null;
   const catDef = CATEGORY_DEFINITIONS.find((c) => c.id === article.category);
+  const oldLaw = OLD_LAW_ARTICLES.includes(article.id);
 
   // Load content
   let content = "";
   try {
-    const raw = await readFile(join(KB_ROOT, article.filePath), "utf-8");
+    const raw = (await readFile(join(KB_ROOT, article.filePath), "utf-8")).replace(/\r\n/g, "\n");
     const match = raw.match(/^---\n[\s\S]*?\n---\n([\s\S]*)$/);
     content = match ? match[1].trim() : raw.trim();
   } catch {
@@ -183,11 +188,11 @@ export default async function ArticlePage({
     "@type": "Article",
     headline: article.title,
     author: { "@type": "Organization", name: "ModulCA" },
-    publisher: { "@type": "Organization", name: "ModulCA", url: "https://modulca.eu" },
+    publisher: { "@type": "Organization", name: "ModulCA", url: "https://www.modulca.eu" },
     dateModified: article.lastUpdated,
-    description: article.sources.join(", "),
+    inLanguage: "en",
     keywords: article.tags.join(", "),
-    mainEntityOfPage: `https://modulca.eu/library/${article.id}`,
+    mainEntityOfPage: `https://www.modulca.eu/library/${article.id}`,
   };
 
   return (
@@ -204,13 +209,13 @@ export default async function ArticlePage({
           <div className="flex items-center gap-3">
             <Link href="/" className="text-lg font-bold text-brand-charcoal">ModulCA</Link>
             <span className="text-xs text-gray-400">|</span>
-            <Link href="/library" className="text-sm text-gray-500 hover:text-brand-teal-800">Library</Link>
+            <Link href="/library" className="text-sm text-gray-500 hover:text-brand-teal-800">{T.library[lang]}</Link>
           </div>
           <Link
             href="/register"
             className="rounded-lg bg-brand-teal-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-teal-800 transition-colors"
           >
-            Sign Up Free
+            {T.signUp[lang]}
           </Link>
         </div>
       </header>
@@ -218,11 +223,11 @@ export default async function ArticlePage({
       <main className="mx-auto max-w-3xl px-4 py-8">
         {/* Breadcrumb */}
         <nav className="mb-6 text-xs text-gray-400">
-          <Link href="/library" className="hover:text-brand-teal-800">Library</Link>
+          <Link href="/library" className="hover:text-brand-teal-800">{T.library[lang]}</Link>
           <span className="mx-1.5">›</span>
           {catDef && (
             <>
-              <span>{catDef.icon} {catDef.label}</span>
+              <span>{catDef.icon} {categoryLabel(catDef.id, lang)}</span>
               <span className="mx-1.5">›</span>
             </>
           )}
@@ -235,11 +240,11 @@ export default async function ArticlePage({
         {/* Badges */}
         <div className="mt-3 flex flex-wrap gap-2">
           <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${difficultyColor(article.difficulty)}`}>
-            {article.difficulty}
+            {levelLabel(article.difficulty, lang)}
           </span>
           {region && (
             <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
-              {region.flag} {region.name}
+              {region.flag} {countryLabel(region.code, region.name, lang)}
             </span>
           )}
           {article.proOnly && (
@@ -248,23 +253,32 @@ export default async function ArticlePage({
             </span>
           )}
           <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-500">
-            {readingTime} min read
+            {readingTime} {T.readTime[lang]}
           </span>
           <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-400">
-            Updated {article.lastUpdated}
+            {T.updated[lang]} {article.lastUpdated}
           </span>
         </div>
 
         {/* Sources */}
         {article.sources.length > 0 && (
           <div className="mt-4">
-            <span className="text-xs font-bold uppercase text-gray-400">Sources: </span>
+            <span className="text-xs font-bold uppercase text-gray-400">{T.sources[lang]} </span>
             <span className="text-xs text-gray-500">{article.sources.join(" · ")}</span>
           </div>
         )}
 
+        {lang !== "en" && <p className="mt-4 rounded-lg bg-white px-4 py-3 text-sm text-gray-600">{T.inEnglish[lang]}</p>}
+        {oldLaw && (
+          <p className="mt-4 rounded-lg border border-brand-amber-300 bg-brand-amber-50 px-4 py-3 text-sm text-gray-800">
+            {T.oldLaw[lang]}{" "}
+            <Link href="/calculator-anexa" className="font-semibold text-brand-teal-800 underline">{T.oldLawLink[lang]}</Link>
+          </p>
+        )}
+
         {/* Article content (free portion) */}
         <article
+          lang="en"
           className="mt-8 prose-sm"
           dangerouslySetInnerHTML={{ __html: freeContentHtml }}
         />
@@ -277,27 +291,26 @@ export default async function ArticlePage({
           <div className="rounded-2xl border-2 border-dashed border-brand-teal-200 bg-white p-8 text-center shadow-sm">
             <div className="mb-3 text-3xl">📖</div>
             <h3 className="mb-2 text-lg font-bold text-gray-900">
-              Continue Reading
+              {T.continue[lang]}
             </h3>
             <p className="mb-1 text-sm text-gray-600">
-              You&apos;re seeing {Math.round(FREE_RATIO * 100)}% of this article.
-              Sign up for free to read more, or upgrade to Premium for full access to all {ARTICLES.length} articles.
+              {T.gate[lang]}
             </p>
             <p className="mb-5 text-xs text-gray-400">
-              {wordCount} words · {readingTime} min read · {article.tags.slice(0, 5).join(", ")}
+              {wordCount} {T.words[lang]} · {readingTime} {T.readTime[lang]} · {article.tags.slice(0, 5).join(", ")}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href="/register"
                 className="rounded-xl bg-brand-teal-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-teal-800 transition-colors"
               >
-                Sign Up Free
+                {T.signUp[lang]}
               </Link>
               <Link
                 href="/pricing"
                 className="rounded-xl border border-brand-teal-200 bg-white px-6 py-2.5 text-sm font-semibold text-brand-teal-800 hover:bg-brand-teal-50 transition-colors"
               >
-                View Premium Plans
+                {T.plans[lang]}
               </Link>
             </div>
           </div>
@@ -308,15 +321,15 @@ export default async function ArticlePage({
           <div className="flex items-start gap-3">
             <span className="text-2xl">🤖</span>
             <div>
-              <h4 className="text-sm font-bold text-brand-teal-800">Have questions about this topic?</h4>
+              <h4 className="text-sm font-bold text-brand-teal-800">{T.askTitle[lang]}</h4>
               <p className="mt-1 text-xs text-gray-600">
-                Our AI architectural consultant can answer detailed questions about {article.title.toLowerCase()}, with references to standards and regulations.
+                {T.askText[lang]}
               </p>
               <Link
-                href={`/project/demo/consultant?q=${encodeURIComponent(`Tell me about ${article.title}`)}`}
+                href={`/project/demo/consultant?q=${encodeURIComponent(`${T.question[lang]} ${article.title}`)}`}
                 className="mt-2 inline-block text-xs font-semibold text-brand-teal-700 hover:underline"
               >
-                Ask AI Consultant →
+                {T.ask[lang]} →
               </Link>
             </div>
           </div>
@@ -325,7 +338,7 @@ export default async function ArticlePage({
         {/* Related articles */}
         {relatedArticles.length > 0 && (
           <div className="mt-8">
-            <h3 className="mb-3 text-sm font-bold text-gray-700 uppercase tracking-wider">Related Articles</h3>
+            <h3 className="mb-3 text-sm font-bold text-gray-700 uppercase tracking-wider">{T.related[lang]}</h3>
             <div className="grid gap-2 sm:grid-cols-2">
               {relatedArticles.map((rel) => rel && (
                 <Link
@@ -345,13 +358,13 @@ export default async function ArticlePage({
       {/* Footer */}
       <footer className="border-t border-gray-100 bg-white py-6 text-center">
         <p className="text-xs text-gray-400">
-          ModulCA Knowledge Library — {ARTICLES.length} articles on architecture, regulations & modular construction
+          ModulCA · {T.library[lang]}
         </p>
         <div className="mt-2 flex justify-center gap-4 text-xs text-gray-400">
-          <Link href="/library" className="hover:text-brand-teal-800">All Articles</Link>
-          <Link href="/pricing" className="hover:text-brand-teal-800">Pricing</Link>
-          <Link href="/quiz" className="hover:text-brand-teal-800">Style Quiz</Link>
-          <Link href="/" className="hover:text-brand-teal-800">ModulCA Home</Link>
+          <Link href="/library" className="hover:text-brand-teal-800">{T.allArticles[lang]}</Link>
+          <Link href="/pricing" className="hover:text-brand-teal-800">{T.pricing[lang]}</Link>
+          <Link href="/quiz" className="hover:text-brand-teal-800">{categoryLabel("quiz", lang)}</Link>
+          <Link href="/" className="hover:text-brand-teal-800">{T.home[lang]}</Link>
         </div>
       </footer>
     </div>

@@ -2,13 +2,15 @@
  * 5.24 — can this project be sold as P2 ("fără formalități", art. 299 (2) c))?
  * Pure; used by the API (before checkout and before download) and by the UI.
  * Blocks: no modules, not a P2 height (low / sunk low), > 20 m² cumulated,
- * urban, protected zone, a concrete foundation, or an incomplete dossier.
+ * urban, protected zone, a concrete foundation, a use the law does not name
+ * (the same list as the public price), or an incomplete dossier.
  * 5.28: the sunk low module also needs the R11 §5 site checklist answered
  * and passed (siteChecklist.ts); a failed site → recommend the medium module. "Unknown" answers the
  * dossier does not ask (next to a house, PUG) are left for the compliance sheet.
  */
 import type { ModuleConfig } from "@/features/design/store";
 import { isP2Height, isSunk } from "@/features/design/annex/moduleHeight";
+import { usesNeedNotification } from "@/features/annex-calculator/annexDossier";
 import { evaluateSiteChecks } from "../siteChecklist";
 import { checkArt299 } from "../conformity";
 import { applySiteChecks } from "../sitePlan";
@@ -17,7 +19,7 @@ import { buildProjectData } from "../projectData";
 import type { FoundationVariant, LocalText, PackageInputs } from "../types";
 
 export type P2BlockReason =
-  | "no-modules" | "not-low" | "area" | "urban" | "protected" | "foundation" | "dossier-incomplete"
+  | "no-modules" | "not-low" | "use" | "area" | "urban" | "protected" | "foundation" | "dossier-incomplete"
   | "site-check-incomplete" | "site-check-failed";
 
 /** Reasons the user fixes by filling in the form (shown as a hint, not as a red block). */
@@ -68,6 +70,7 @@ export function p2Eligibility(modules: ModuleConfig[], dossier: P2Dossier, found
   const inp = buildP2Inputs(modules, dossier, { projectId: "check", foundation });
   const reasons = new Set<P2BlockReason>();
   if (!isP2Height(inp.project.heightVariant)) reasons.add("not-low");
+  if (usesNeedNotification(modules)) reasons.add("use");
   for (const item of checkArt299(inp)) {
     const r = FAIL_REASON[item.id];
     if (r && item.status === "fail") reasons.add(r);
@@ -91,6 +94,11 @@ export const BLOCK_UI: Record<P2BlockReason, LocalText> = {
     ro: "„Fără formalități” merge doar cu modulul jos sau jos îngropat (cel mult 2,5 m peste teren). Alege unul dintre ele sau dosarul cu notificare.",
     en: "\"No formalities\" works only with the low or low sunk module (at most 2.5 m above ground). Choose one of them or the file with a notification.",
     nl: "\"Zonder formaliteiten\" kan alleen met de lage of lage verzonken module (hoogstens 2,5 m boven het maaiveld). Kies er een of het dossier met melding.",
+  },
+  use: {
+    ro: "Legea nu numește această folosire printre anexele fără formalități (de exemplu saună, birou, atelier). Dosarul potrivit este cel cu notificare.",
+    en: "The law does not name this use among the annexes without formalities (for example a sauna, an office or a workshop). The matching file is the one with a notification.",
+    nl: "De wet noemt dit gebruik niet bij de bijgebouwen zonder formaliteiten (bijvoorbeeld een sauna, kantoor of werkplaats). Het passende dossier is dat met een melding.",
   },
   area: {
     ro: "Anexa, împreună cu celelalte anexe de pe teren, depășește 20 m². Este nevoie de notificare sau autorizație.",
