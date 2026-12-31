@@ -35,6 +35,7 @@ export const LIFE_GALLERIES: LifeGallery[] = [
       { file: "evening", scene: "evening" },
       { file: "autumn", scene: "autumn" },
       { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
     ]],
   },
   {
@@ -172,7 +173,9 @@ export const LIFE_GALLERIES: LifeGallery[] = [
     sets: [[
       { file: "day", scene: "day" },
       { file: "evening", scene: "evening" },
+      { file: "autumn", scene: "autumn" },
       { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
     ]],
   },
   {
@@ -189,6 +192,8 @@ export const LIFE_GALLERIES: LifeGallery[] = [
       { file: "day", scene: "day" },
       { file: "evening", scene: "evening" },
       { file: "autumn", scene: "autumn" },
+      { file: "winter", scene: "winter" },
+      { file: "dark", scene: "dark" },
     ]],
   },
   {
