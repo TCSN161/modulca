@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { config, proxy } from "./proxy";
 import { USE_CASES } from "@/features/showcase/uses";
+import { BUSINESS_USES } from "@/features/showcase/business";
 
 const visit = (path: string) => proxy(new NextRequest(new URL(path, "https://www.modulca.eu")));
 const redirectedTo = (path: string) => visit(path).headers.get("location");
@@ -11,7 +12,7 @@ const redirectedTo = (path: string) => visit(path).headers.get("location");
 describe("proxy: what a visitor without an account can open", () => {
   it("every page the public site links to is open", () => {
     const publicPages = ["/", "/portfolio", "/pricing", "/faq", "/privacy", "/terms", "/cookies", "/blog", "/library", "/calculator-anexa"];
-    for (const path of [...publicPages, ...USE_CASES.map((u) => `/uses/${u.slug}`)]) {
+    for (const path of [...publicPages, ...[...USE_CASES, ...BUSINESS_USES].map((u) => `/uses/${u.slug}`)]) {
       expect(redirectedTo(path), path).toBeNull();
     }
   });

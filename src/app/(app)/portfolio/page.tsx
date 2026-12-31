@@ -9,6 +9,7 @@ import { getTranslations } from "next-intl/server";
 import Footer from "@/features/shared/components/Footer";
 import SiteHeader from "@/features/showcase/components/SiteHeader";
 import UseCard, { USE_GRID } from "@/features/showcase/components/UseCard";
+import BusinessSection from "@/features/showcase/components/BusinessCard";
 import LifeCard from "@/features/showcase/components/LifeCard";
 import { PackageNote } from "@/features/showcase/components/UseGroups";
 import ContactSection from "@/features/showcase/components/Contact";
@@ -38,6 +39,7 @@ export default function ConceptsPage() {
               <UseCard key={u.slug} use={u} />
             ))}
           </div>
+          <BusinessSection />
           <h2 className="mb-6 mt-12 text-2xl font-bold tracking-heading text-brand-charcoal">{t("life.title")}</h2>
           <div className="space-y-6">
             {LIFE_GALLERIES.map((g) => <LifeCard key={g.slug} gallery={g} />)}
