@@ -9,9 +9,9 @@ import { LEAD_TOPICS, REGULARIZATION_TOPIC } from "./topics";
 /** Bump when the newsletter consent text changes (stored with every subscription). */
 export const CONSENT_VERSION = "2026-12-12";
 
-const text = (max: number) => z.string().trim().max(max);
-const oneLine = (max: number) => text(max).transform((s) => s.replace(/[\r\n\t]+/g, " "));
-const email = z.string().trim().toLowerCase().max(254).pipe(z.email());
+export const text = (max: number) => z.string().trim().max(max);
+export const oneLine = (max: number) => text(max).transform((s) => s.replace(/[\r\n\t]+/g, " "));
+export const email = z.string().trim().toLowerCase().max(254).pipe(z.email());
 /** At least 6 digits: enough to call back, whatever the spacing or the +40 / 0040 prefix. */
 const hasPhone = (p?: string) => (p ?? "").replace(/\D/g, "").length >= 6;
 

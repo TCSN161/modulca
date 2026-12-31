@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth/store";
 import { getTierConfig } from "@/features/auth/types";
 import { getSupabase } from "@/shared/lib/supabase";
+import WithdrawalLink from "@/features/withdrawal/components/WithdrawalLink";
 
 /**
  * Account Settings page — GDPR user rights UI.
@@ -139,6 +140,7 @@ export default function AccountSettingsPage() {
               <dd className="text-brand-gray text-xs font-mono">{userId.slice(0, 8)}...</dd>
             </div>
           </dl>
+          <WithdrawalLink className="mt-4 inline-block text-sm text-brand-olive-700 underline" />
         </section>
 
         {/* GDPR: Export data */}

@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import SiteHeader from "@/features/showcase/components/SiteHeader";
 import PackagesSection from "@/features/pricing/components/PackagesSection";
 import PlansSection from "@/features/pricing/components/PlansSection";
+import Footer from "@/features/shared/components/Footer";
 
 /** 18 Dec 2026: two parts. Packages (building one annex, paid once) first, then subscriptions. */
 export default function PricingPage() {
@@ -17,6 +18,8 @@ export default function PricingPage() {
         <PackagesSection />
         <PlansSection />
       </div>
+      {/* Phones: the layout footer is desktop only, and the withdrawal link must be here too */}
+      <div className="md:hidden"><Footer /></div>
     </div>
   );
 }
