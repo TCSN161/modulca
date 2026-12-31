@@ -56,7 +56,7 @@ function check(step: string, error: { message?: string } | null | undefined) {
 }
 
 /** Every file under `folder`, sub-folders included. */
-async function listFiles(sb: Db, bucket: string, folder: string): Promise<string[]> {
+export async function listFiles(sb: Db, bucket: string, folder: string): Promise<string[]> {
   const out: string[] = [];
   for (let offset = 0; ; offset += PAGE) {
     const { data, error } = await sb.storage.from(bucket).list(folder, { limit: PAGE, offset });
@@ -74,7 +74,7 @@ async function listFiles(sb: Db, bucket: string, folder: string): Promise<string
   }
 }
 
-async function removeFiles(sb: Db, bucket: string, paths: string[]) {
+export async function removeFiles(sb: Db, bucket: string, paths: string[]) {
   for (let i = 0; i < paths.length; i += PAGE) {
     const { error } = await sb.storage.from(bucket).remove(paths.slice(i, i + PAGE));
     check("remove files", error);

@@ -2,9 +2,34 @@
 
 import { useEffect, useState } from "react";
 import { authHeaders } from "@/shared/lib/authHeaders";
+import type { RetentionReport } from "@/features/retention/purge";
 import type { PurgeEntry, PurgeReport } from "./purge";
 
-type Data = PurgeReport & { purgeEnabled: boolean };
+type Data = PurgeReport & { purgeEnabled: boolean; retentionEnabled?: boolean; retention?: RetentionReport };
+
+function RetentionLines({ r, on }: { r: RetentionReport; on: boolean }) {
+  const { kept } = r.trash;
+  const lines = [
+    ["AI log older than 90 days", r.aiLog.due, r.aiLog.error],
+    ["Cached pictures older than 90 days", r.pictureCache.due, r.pictureCache.error],
+    ["Projects in the trash for more than 30 days", r.trash.due, r.trash.error],
+  ] as const;
+  return (
+    <div className="mt-4 border-t border-brand-bone-300/60 pt-3">
+      <p className="mb-2 text-brand-gray">
+        {on ? "Old data: cleaning is ON, the next daily run deletes these." : "Old data: cleaning is OFF, nothing is deleted. This is what would go."}
+      </p>
+      <ul className="space-y-1 text-brand-charcoal">
+        {lines.map(([label, due, error]) => (
+          <li key={label}>{label}: <b>{due}</b>{error && <span className="text-red-600"> ({error})</span>}</li>
+        ))}
+        <li className="text-brand-gray">
+          Of these projects we keep: {kept.ordered} with an order, {kept.usedByCopy} with pictures used by a copy, {kept.accountClosing} of accounts being closed.
+        </li>
+      </ul>
+    </div>
+  );
+}
 
 const REASONS: Record<string, string> = {
   old_request: "Requested before automatic deletion existed: decide by hand",
@@ -67,6 +92,7 @@ export function AccountDeletionsCard() {
               ))}
             </ul>
             {data.truncated && <p className="mt-2 text-amber-700">Only the 200 oldest requests are shown.</p>}
+            {data.retention && <RetentionLines r={data.retention} on={data.retentionEnabled === true} />}
           </>
         )}
       </div>
