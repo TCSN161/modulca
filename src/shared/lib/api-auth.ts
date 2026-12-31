@@ -23,6 +23,24 @@ export interface AuthenticatedUser {
   createdAt?: string | null;
 }
 
+/** The caller's access token (Bearer header, else the Supabase cookie). NOT verified: use getAuthenticatedUser first. */
+export function getAccessToken(req: Request): string | null {
+  // Try Authorization header first (API clients, fetch with auth token)
+  const authHeader = req.headers.get("authorization");
+  if (authHeader?.startsWith("Bearer ")) return authHeader.slice(7).trim() || null;
+
+  // Fallback: parse Supabase cookie (cookies set by @supabase/ssr client)
+  const match = (req.headers.get("cookie") || "").match(/sb-[^=]+-auth-token=([^;]+)/);
+  if (!match) return null;
+  try {
+    // Cookie value is a JSON array; first element is the access token
+    const parsed = JSON.parse(decodeURIComponent(match[1])) as unknown;
+    return Array.isArray(parsed) && typeof parsed[0] === "string" ? parsed[0] : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Extracts and verifies the Supabase session from the request.
  * Accepts `Authorization: Bearer <token>` header OR Supabase cookies.
@@ -31,32 +49,7 @@ export interface AuthenticatedUser {
 export async function getAuthenticatedUser(req: NextRequest): Promise<AuthenticatedUser | null> {
   if (!SUPABASE_URL || !ANON_KEY) return null;
 
-  // Try Authorization header first (API clients, fetch with auth token)
-  const authHeader = req.headers.get("authorization") || req.headers.get("Authorization");
-  let token: string | null = null;
-
-  if (authHeader?.startsWith("Bearer ")) {
-    token = authHeader.slice(7).trim();
-  }
-
-  // Fallback: parse Supabase cookie (cookies set by @supabase/ssr client)
-  if (!token) {
-    const cookieHeader = req.headers.get("cookie") || "";
-    const match = cookieHeader.match(/sb-[^=]+-auth-token=([^;]+)/);
-    if (match) {
-      try {
-        const decoded = decodeURIComponent(match[1]);
-        // Cookie value is a JSON array; first element is the access token
-        const parsed = JSON.parse(decoded) as [string, ...unknown[]];
-        if (Array.isArray(parsed) && typeof parsed[0] === "string") {
-          token = parsed[0];
-        }
-      } catch {
-        // Fall through; token stays null
-      }
-    }
-  }
-
+  const token = getAccessToken(req);
   if (!token) return null;
 
   // Verify token via Supabase using anon key + token

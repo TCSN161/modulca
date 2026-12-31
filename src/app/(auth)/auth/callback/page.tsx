@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { callbackHasError, goToPage, isRecoveryCallback } from "@/shared/lib/authCallback";
 import { getSupabase } from "@/shared/lib/supabase";
 import { takeReturnTo } from "@/shared/lib/returnTo";
+import { accountBlockedText, isBlockedCallback } from "@/features/account-deletion/blockedText";
 import { afterSignIn } from "@/features/guest-project/guestProject";
 import { Loader2 } from "lucide-react";
 
@@ -52,6 +53,12 @@ export default function AuthCallbackPage() {
       // Never offer a new password on an older session when the reset link itself was refused
       if (isRecovery && callbackHasError(window.location.search, hash)) {
         setError("This link has expired or was already used. Please ask for a new one.");
+        return;
+      }
+
+      // Google sign-in to an account that waits for deletion comes back with an error, not a session
+      if (isBlockedCallback(window.location.search, hash)) {
+        setError(accountBlockedText());
         return;
       }
 

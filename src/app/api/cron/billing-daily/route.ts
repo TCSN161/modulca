@@ -7,6 +7,7 @@
  *    Stripe balance credits only with a TEST key (sk_test_/rk_test_), never live.
  * 4. Purge referral IP hashes older than 30 days.
  * 5. Inactivity: DRY RUN report only (counts + masked samples). Sends nothing, deletes nothing, writes no markers.
+ * 6. Account deletions past the 30-day grace: report only; erases with ACCOUNT_PURGE_ENABLED=1 (features/account-deletion).
  * `?dry=1` → no writes at all (report only).
  */
 
@@ -20,6 +21,8 @@ import { isMissingSchema, syncPlanLimits } from "@/features/plan-limits/server";
 import { candidateCutoff, inactivityStage, type InactivityStage } from "@/features/plan-limits/inactivity";
 import { isStripeTestKey } from "@/features/referral/rules";
 import { processReferrals, type StripeLike } from "@/features/referral/server";
+import { countStates, runAccountPurge } from "@/features/account-deletion/purge";
+import { isPurgeEnabled } from "@/features/account-deletion/rules";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -110,6 +113,15 @@ export async function GET(req: NextRequest) {
     }
     report.inactivity = { mode: "dry-run", note: "no emails sent, nothing deleted", counts, samples };
   }
+
+  // 6. account deletions (last: a slow run must not hold back the jobs above)
+  const purge = await runAccountPurge(sb, {
+    now,
+    execute: !dry && isPurgeEnabled(),
+    stripe: key ? new Stripe(key, { apiVersion: "2026-08-26.dahlia" }) : null,
+  });
+  report.accountDeletions = purge;
+  if (purge.accounts.length) console.log("[billing-daily] account deletions:", purge.mode, countStates(purge));
 
   return NextResponse.json(report, { headers: { "Cache-Control": "no-store" } });
 }
