@@ -1538,6 +1538,26 @@
       "planEnded": "Your plan has ended. Projects over the {tier} limit are locked (read-only), not deleted."
     }
   },
+  "trash": {
+    "link": "Deleted projects",
+    "title": "Deleted projects",
+    "back": "Your projects",
+    "intro": "These are the projects you deleted. You can bring them back at any time, with their renders.",
+    "introDays": "These are the projects you deleted. You can bring them back for {days} days. After that they may be deleted permanently, with their renders.",
+    "loading": "Loading",
+    "empty": "You have no deleted projects.",
+    "deletedOn": "Deleted on {date}",
+    "keptUntil": "We keep it at least until {date}",
+    "restore": "Restore",
+    "restoring": "Restoring…",
+    "restored": "“{name}” is back in your projects.",
+    "restoreFailed": "The project could not be restored. Please try again.",
+    "loadFailed": "We could not load your deleted projects.",
+    "retry": "Try again",
+    "signIn": "Log in to see your deleted projects.",
+    "signInLink": "Log in",
+    "planNote": "If your plan already has the maximum number of projects, a restored project may come back locked: you can view it, but not change it."
+  },
   "referral": {
     "back": "← Dashboard",
     "navLink": "Invite a friend",
