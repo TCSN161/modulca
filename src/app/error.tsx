@@ -3,6 +3,7 @@
 import * as Sentry from "@sentry/nextjs";
 import Link from "next/link";
 import { useEffect } from "react";
+import { useUiText } from "@/i18n/useUiText";
 
 export default function Error({
   error,
@@ -11,6 +12,7 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const tx = useUiText();
   useEffect(() => {
     console.error("[ModulCA Error]", error);
     Sentry.captureException(error);
@@ -35,21 +37,20 @@ export default function Error({
               </svg>
             </div>
           </div>
-          <p className="mt-2 text-[10px] uppercase tracking-widest text-brand-gray">
-            Something went wrong
+          <p className="mt-2 text-xs uppercase tracking-widest text-brand-gray">
+            {tx("Something went wrong")}
           </p>
         </div>
 
         <h1 className="mb-2 text-2xl font-bold tracking-heading text-brand-charcoal md:text-3xl">
-          Construction Error
+          {tx("This page could not be shown")}
         </h1>
         <p className="mb-2 text-sm text-brand-gray md:text-base">
-          Something unexpected happened. Don&apos;t worry — your design data is
-          saved locally, and our engineers have been notified.
+          {tx("Try again. If you were working on a project, what you saved in this browser is still here.")}
         </p>
         {error.digest && (
           <p className="mb-6 font-mono text-xs text-brand-gray">
-            Error ID: {error.digest}
+            {tx("Error code:")} {error.digest}
           </p>
         )}
 
@@ -58,23 +59,23 @@ export default function Error({
             onClick={reset}
             className="rounded-lg bg-brand-amber-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-amber-600"
           >
-            Try Again
+            {tx("Try Again")}
           </button>
           <Link
             href="/"
             className="rounded-lg border border-brand-bone-300 bg-white px-6 py-3 text-sm font-semibold text-brand-charcoal transition-colors hover:bg-brand-bone-100"
           >
-            Back to Home
+            {tx("Back to Home")}
           </Link>
         </div>
 
         <p className="mt-8 text-xs text-brand-gray">
-          If this persists, contact{" "}
+          {tx("If it happens again, write to us:")}{" "}
           <a
-            href="mailto:support@modulca.eu"
+            href="mailto:contact@modulca.eu"
             className="underline hover:text-brand-charcoal"
           >
-            support@modulca.eu
+            contact@modulca.eu
           </a>
           .
         </p>

@@ -864,6 +864,26 @@
     "articleCtaButton": "Start de gratis demo"
   },
   "galleryPage": {
+    "render": {
+      "notFound": "Afbeelding niet gevonden",
+      "label": "Render van een modulair huis",
+      "description": "AI-beeld, ter indicatie. Bekijk de details en begin je eigen project op ModulCA.",
+      "archivedLong": "Deze afbeelding is gearchiveerd bij de wisseling van de galerij.",
+      "design": "Beeld gemaakt met {engine}",
+      "room": "Kamer",
+      "style": "Stijl",
+      "finish": "Afwerking",
+      "modules": "Modules",
+      "area": "Oppervlakte",
+      "cost": "Geschatte kosten",
+      "engine": "AI-engine",
+      "published": "Gepubliceerd",
+      "ask": "Wil je zelf een project beginnen?",
+      "cta": "Begin gratis",
+      "similar": "Vergelijkbare beelden",
+      "concepts": "Concepten",
+      "pricing": "Prijzen"
+    },
     "metaTitle": "Galerij — nieuwste ModulCA-renders",
     "metaDescription": "Bekijk de nieuwste AI-renders van modulaire huizen op ModulCA.",
     "hallMetaTitle": "Best beoordeelde ModulCA-renders",
@@ -2058,6 +2078,47 @@
     "unavailable": "Het aanbevelingsprogramma is nu niet beschikbaar.",
     "loading": "Laden…"
   },
+  "system": {
+    "loginDescription": "Log in bij ModulCA voor je projecten, beelden en tekeningen.",
+    "registerDescription": "Begin gratis aan je bijgebouw. Accounts die tot en met 31 januari 2027 zijn gemaakt, krijgen 3 maanden Premium gratis.",
+    "titles": {
+      "login": "Inloggen",
+      "register": "Maak een gratis account",
+      "saveProject": "Bewaar je bijgebouw",
+      "dashboard": "Je projecten",
+      "consultant": "Consultant",
+      "package": "Het dossier van je bijgebouw",
+      "marketplace": "Kiezen"
+    },
+    "notFound": {
+      "metaTitle": "Pagina niet gevonden",
+      "metaDescription": "Deze pagina bestaat niet op ModulCA.",
+      "badge": "Pagina niet gevonden",
+      "title": "Deze pagina bestaat niet",
+      "text": "Misschien is ze verplaatst of klopt het adres niet. Vanaf hier kun je verder.",
+      "home": "Startpagina",
+      "start": "Ik wil een bijgebouw",
+      "more": "Of bekijk",
+      "links": {
+        "concepts": {
+          "label": "Concepten",
+          "desc": "Ideeën voor bijgebouwen, nog niet gebouwd"
+        },
+        "pricing": {
+          "label": "Prijzen",
+          "desc": "Abonnementen en dossiers"
+        },
+        "faq": {
+          "label": "Vragen",
+          "desc": "Korte antwoorden over vergunning en kosten"
+        },
+        "contact": {
+          "label": "Contact",
+          "desc": "Vertel ons wat je zoekt"
+        }
+      }
+    }
+  },
   "showcase": {
     "business": {
       "title": "Voor bedrijven en evenementen",
@@ -2950,6 +3011,42 @@
     "house3d": "Huis in 3D"
   },
   "ui": {
+    "your-vote-is-saved-on-your-own-image-it-counts-half": "Je stem is bewaard. Bij je eigen beeld telt die half.",
+    "thank-you-for-your-vote": "Bedankt voor je stem!",
+    "the-vote-could-not-be-saved-please-try-again": "De stem kon niet worden bewaard. Probeer het opnieuw.",
+    "average-rating": "Gemiddelde score:",
+    "give-this-many-stars": "Geef zoveel sterren:",
+    "something-went-wrong": "Er ging iets mis",
+    "this-page-could-not-be-shown": "Deze pagina kon niet worden getoond",
+    "try-again-if-you-were-working-on-a-project-what-you-saved-in-this-browser-is-still-here": "Probeer het opnieuw. Werkte je aan een project, dan is wat je in deze browser hebt bewaard er nog.",
+    "error-code": "Foutcode:",
+    "back-to-home": "Naar de startpagina",
+    "if-it-happens-again-write-to-us": "Gebeurt het weer, schrijf ons dan:",
+    "you-could-not-be-signed-in": "Inloggen is niet gelukt",
+    "please-try-again": "Probeer het opnieuw.",
+    "this-link-has-expired-or-was-already-used-please-ask-for-a-new-one": "Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.",
+    "signing-in-took-too-long-please-try-again": "Inloggen duurde te lang. Probeer het opnieuw.",
+    "signing-you-in": "Je wordt ingelogd...",
+    "you-will-be-taken-on-automatically": "Je gaat automatisch verder.",
+    "the-password-must-have-at-least-6-characters": "Het wachtwoord moet minstens 6 tekens hebben.",
+    "the-two-passwords-are-not-the-same": "De twee wachtwoorden zijn niet gelijk.",
+    "the-new-password-must-be-different-from-the-old-one": "Het nieuwe wachtwoord moet anders zijn dan het oude.",
+    "the-password-could-not-be-changed-ask-for-a-new-link-and-try-again": "Het wachtwoord kon niet worden gewijzigd. Vraag een nieuwe link aan en probeer het opnieuw.",
+    "password-changed": "Wachtwoord gewijzigd",
+    "your-new-password-is-active-we-are-taking-you-to-your-projects": "Je nieuwe wachtwoord is actief. We brengen je naar je projecten...",
+    "go-to-your-projects": "Naar je projecten",
+    "set-a-new-password": "Kies een nieuw wachtwoord",
+    "choose-a-strong-password-for-your-account": "Kies een sterk wachtwoord voor je account.",
+    "we-are-checking-your-link-if-it-takes-too-long": "We controleren je link. Duurt het te lang,",
+    "ask-for-a-new-one": "vraag dan een nieuwe aan",
+    "demo-mode-the-password-is-not-really-changed": "Demomodus: het wachtwoord wordt niet echt gewijzigd.",
+    "new-password": "Nieuw wachtwoord",
+    "the-new-password-once-more": "Het nieuwe wachtwoord nogmaals",
+    "at-least-6-characters": "Minstens 6 tekens",
+    "type-it-again": "Typ het nogmaals",
+    "changing": "Wordt gewijzigd...",
+    "change-the-password": "Wachtwoord wijzigen",
+    "no-votes-yet": "Nog geen stemmen",
     "specifications": "Technische gegevens",
     "close": "Sluiten",
     "partition-wall": "Binnenwand",

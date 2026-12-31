@@ -41,7 +41,7 @@ describe("/auth/callback", () => {
     async (event) => {
       auth.event = event;
       window.history.replaceState(null, "", "/auth/callback?flow=recovery");
-      render(<CallbackPage />);
+      render(<NextIntlClientProvider locale="en" messages={en}><CallbackPage /></NextIntlClientProvider>);
       await waitFor(() => expect(goToPage).toHaveBeenCalled());
       expect(goToPage.mock.calls).toEqual([["/update-password"]]);
     },
@@ -49,19 +49,19 @@ describe("/auth/callback", () => {
 
   it("links sent before this change still work through the hash", async () => {
     window.history.replaceState(null, "", "/auth/callback#access_token=x&type=recovery");
-    render(<CallbackPage />);
+    render(<NextIntlClientProvider locale="en" messages={en}><CallbackPage /></NextIntlClientProvider>);
     await waitFor(() => expect(goToPage.mock.calls).toEqual([["/update-password"]]));
   });
 
   it("an ordinary sign-in still opens the dashboard", async () => {
     window.history.replaceState(null, "", "/auth/callback");
-    render(<CallbackPage />);
+    render(<NextIntlClientProvider locale="en" messages={en}><CallbackPage /></NextIntlClientProvider>);
     await waitFor(() => expect(goToPage.mock.calls).toEqual([["/dashboard"]]));
   });
 
   it("an expired reset link never offers a new password on the session already open", async () => {
     window.history.replaceState(null, "", "/auth/callback?flow=recovery#error=access_denied&error_code=otp_expired");
-    render(<CallbackPage />);
+    render(<NextIntlClientProvider locale="en" messages={en}><CallbackPage /></NextIntlClientProvider>);
     expect(await screen.findByText(/link has expired/)).toBeInTheDocument();
     expect(goToPage).not.toHaveBeenCalled();
   });

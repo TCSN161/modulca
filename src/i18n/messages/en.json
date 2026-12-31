@@ -864,6 +864,26 @@
     "articleCtaButton": "Start Free Demo"
   },
   "galleryPage": {
+    "render": {
+      "notFound": "Image not found",
+      "label": "Modular home render",
+      "description": "AI-generated image, for guidance only. See the details and start your own project on ModulCA.",
+      "archivedLong": "This image was archived when the gallery rotated.",
+      "design": "Image made with {engine}",
+      "room": "Room",
+      "style": "Style",
+      "finish": "Finish",
+      "modules": "Modules",
+      "area": "Area",
+      "cost": "Estimated cost",
+      "engine": "AI engine",
+      "published": "Published",
+      "ask": "Want to start a project of your own?",
+      "cta": "Start for free",
+      "similar": "Similar images",
+      "concepts": "Concepts",
+      "pricing": "Prices"
+    },
     "metaTitle": "Gallery — Latest ModulCA Renders",
     "metaDescription": "Browse the latest AI-generated modular home renders on ModulCA. Filter by engine, room, and style to see what's possible.",
     "hallMetaTitle": "Hall of Fame — Best ModulCA Renders",
@@ -1598,6 +1618,47 @@
     "termsLink": "Terms and conditions",
     "unavailable": "The referral programme is not available right now.",
     "loading": "Loading…"
+  },
+  "system": {
+    "loginDescription": "Sign in to ModulCA for your projects, images and drawings.",
+    "registerDescription": "Start your garden annex for free. Accounts created until 31 January 2027 get 3 months of Premium for free.",
+    "titles": {
+      "login": "Sign in",
+      "register": "Create a free account",
+      "saveProject": "Save your annex",
+      "dashboard": "Your projects",
+      "consultant": "Consultant",
+      "package": "The annex file",
+      "marketplace": "Choose"
+    },
+    "notFound": {
+      "metaTitle": "Page not found",
+      "metaDescription": "This page does not exist on ModulCA.",
+      "badge": "Page not found",
+      "title": "This page does not exist",
+      "text": "It may have moved, or the address may be mistyped. You can go on from here.",
+      "home": "Home page",
+      "start": "I want an annex",
+      "more": "Or see",
+      "links": {
+        "concepts": {
+          "label": "Concepts",
+          "desc": "Annex ideas, not yet built"
+        },
+        "pricing": {
+          "label": "Prices",
+          "desc": "Plans and files"
+        },
+        "faq": {
+          "label": "Questions",
+          "desc": "Short answers about permits and costs"
+        },
+        "contact": {
+          "label": "Contact",
+          "desc": "Tell us what you are looking for"
+        }
+      }
+    }
   },
   "showcase": {
     "business": {

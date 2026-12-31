@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import en from "@/i18n/messages/en.json";
 
 /** Browser side: every page that calls a protected route sends the session token. */
 const sb = vi.hoisted(() => {
@@ -41,11 +43,11 @@ describe("protected routes called from the browser", () => {
 
   it("a password change asks for the confirmation email", async () => {
     const { default: Page } = await import("@/app/(auth)/update-password/page");
-    render(<Page />);
-    const button = screen.getByRole("button", { name: "Update Password" });
+    render(<NextIntlClientProvider locale="en" messages={en}><Page /></NextIntlClientProvider>);
+    const button = screen.getByRole("button", { name: "Change the password" });
     await waitFor(() => expect(button).toBeEnabled());
     fireEvent.change(screen.getByLabelText("New password"), { target: { value: "pw-for-test" } });
-    fireEvent.change(screen.getByLabelText("Confirm new password"), { target: { value: "pw-for-test" } });
+    fireEvent.change(screen.getByLabelText("The new password once more"), { target: { value: "pw-for-test" } });
     fireEvent.click(button);
     await waitFor(() => expect(callTo("/api/email/send")).toBeTruthy());
     const init = callTo("/api/email/send")!;

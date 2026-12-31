@@ -10,6 +10,9 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { dataKey } from "@/i18n/dataKey";
+import { getStyleDirection } from "@/features/design/styles";
 import { AuthNav } from "@/features/auth/components/AuthNav";
 import Footer from "@/features/shared/components/Footer";
 import {
@@ -31,16 +34,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const render = await getRenderBySlug(slug);
-  if (!render) return { title: "Render not found" };
+  const t = await getTranslations("galleryPage.render");
+  if (!render) return { title: t("notFound") };
 
   const title = render.promptExcerpt
-    ? `${render.promptExcerpt.slice(0, 60)} — ModulCA`
-    : `Modular home render · ${render.engineId}`;
-  const description =
-    `AI-generated modular home render` +
-    (render.roomType ? ` of a ${render.roomType}` : "") +
-    (render.styleDirection ? ` in ${render.styleDirection} style` : "") +
-    `. View the design behind it and create your own on ModulCA.`;
+    ? render.promptExcerpt.slice(0, 60)
+    : t("design", { engine: render.engineId });
+  const description = t("description");
 
   return {
     title,
@@ -65,6 +65,15 @@ export default async function RenderLandingPage({
   const { slug } = await params;
   const render = await getRenderBySlug(slug);
   if (!render) notFound();
+  const t = await getTranslations("galleryPage.render");
+  const gallery = (await getTranslations("galleryPage"))("gallery");
+  const fmt = await getFormatter();
+  // Stored ids (room, style) in the visitor's language, as on GalleryCard.
+  const rooms = await getTranslations("moduleTypes");
+  const data = await getTranslations("data");
+  const room = render.roomType && rooms.has(render.roomType) ? rooms(render.roomType) : render.roomType;
+  const styleLabel = render.styleDirection && (getStyleDirection(render.styleDirection as never)?.label ?? render.styleDirection);
+  const style = styleLabel && data.has(dataKey(styleLabel)) ? (data.raw(dataKey(styleLabel)) as string) : styleLabel;
 
   const [related, settings] = await Promise.all([
     listRelatedRenders(render, 4),
@@ -96,15 +105,15 @@ export default async function RenderLandingPage({
           Modul<span className="text-brand-olive-700">CA</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm text-brand-gray">
-          <Link href="/gallery" className="hover:text-brand-olive-700 transition-colors">Gallery</Link>
-          <Link href="/portfolio" className="hover:text-brand-olive-700 transition-colors">Portfolio</Link>
-          <Link href="/pricing" className="hover:text-brand-olive-700 transition-colors">Pricing</Link>
+          <Link href="/gallery" className="hover:text-brand-olive-700 transition-colors">{gallery}</Link>
+          <Link href="/portfolio" className="hover:text-brand-olive-700 transition-colors">{t("concepts")}</Link>
+          <Link href="/pricing" className="hover:text-brand-olive-700 transition-colors">{t("pricing")}</Link>
         </nav>
         <AuthNav />
       </header>
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-4 text-xs text-brand-gray">
-        <Link href="/gallery" className="hover:text-brand-olive-700">Gallery</Link>
+        <Link href="/gallery" className="hover:text-brand-olive-700">{gallery}</Link>
         <span className="mx-2">/</span>
         <span className="text-brand-charcoal font-semibold">
           {render.promptExcerpt?.slice(0, 40) || render.slug}
@@ -120,7 +129,7 @@ export default async function RenderLandingPage({
                 <>
                 <Image
                   src={render.imageUrl}
-                  alt={render.promptExcerpt || "ModulCA render"}
+                  alt={render.promptExcerpt || t("label")}
                   fill
                   sizes="(max-width: 768px) 100vw, 60vw"
                   className="object-cover"
@@ -130,7 +139,7 @@ export default async function RenderLandingPage({
                 </>
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-sm text-brand-gray">
-                  This render was archived after the gallery rotation.
+                  {t("archivedLong")}
                 </div>
               )}
             </div>
@@ -149,36 +158,36 @@ export default async function RenderLandingPage({
           {/* Details + CTA */}
           <aside className="md:col-span-2">
             <div className="rounded-[16px] bg-white border border-brand-bone-300/60 shadow-card p-6">
-              <p className="text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em] mb-1">
-                Modular home render
+              <p className="text-xs font-bold text-brand-olive-700 uppercase tracking-[0.08em] mb-1">
+                {t("label")}
               </p>
               <h1 className="text-xl font-bold text-brand-charcoal tracking-heading mb-4">
-                {render.promptExcerpt?.slice(0, 80) || `Design by ${render.engineId}`}
+                {render.promptExcerpt?.slice(0, 80) || t("design", { engine: render.engineId })}
               </h1>
 
               <dl className="space-y-2 text-sm">
                 {render.roomType && (
-                  <MetaRow label="Room" value={render.roomType} />
+                  <MetaRow label={t("room")} value={room ?? render.roomType} />
                 )}
                 {render.styleDirection && (
-                  <MetaRow label="Style" value={render.styleDirection} />
+                  <MetaRow label={t("style")} value={style ?? render.styleDirection} />
                 )}
                 {render.finishLevel && (
-                  <MetaRow label="Finish" value={render.finishLevel} />
+                  <MetaRow label={t("finish")} value={render.finishLevel} />
                 )}
                 {render.moduleCount && (
-                  <MetaRow label="Modules" value={`${render.moduleCount} × 3×3m`} />
+                  <MetaRow label={t("modules")} value={`${render.moduleCount} × 3×3m`} />
                 )}
                 {render.areaSqm && (
-                  <MetaRow label="Area" value={`${render.areaSqm} m²`} />
+                  <MetaRow label={t("area")} value={`${fmt.number(render.areaSqm)} m²`} />
                 )}
                 {showPrice && render.estimatedCostEur && (
-                  <MetaRow label="Est. cost" value={formatCost(render.estimatedCostEur)} />
+                  <MetaRow label={t("cost")} value={formatCost(render.estimatedCostEur)} />
                 )}
-                <MetaRow label="Engine" value={render.engineId} />
+                <MetaRow label={t("engine")} value={render.engineId} />
                 <MetaRow
-                  label="Published"
-                  value={new Date(render.createdAt).toLocaleDateString("en-US", {
+                  label={t("published")}
+                  value={fmt.dateTime(new Date(render.createdAt), {
                     day: "numeric",
                     month: "short",
                     year: "numeric",
@@ -188,13 +197,13 @@ export default async function RenderLandingPage({
 
               <div className="mt-6 pt-6 border-t border-brand-bone-300/60">
                 <p className="text-sm text-brand-gray mb-4">
-                  Want your own modular home designed like this?
+                  {t("ask")}
                 </p>
                 <Link
                   href="/project/new"
                   className="btn-primary w-full text-center py-3"
                 >
-                  Design Your Own — Free
+                  {t("cta")}
                 </Link>
               </div>
             </div>
@@ -205,7 +214,7 @@ export default async function RenderLandingPage({
       {related.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 md:px-8 py-16">
           <h2 className="text-lg font-bold text-brand-charcoal tracking-heading mb-4">
-            Similar renders
+            {t("similar")}
           </h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
             {related.map((r) => (

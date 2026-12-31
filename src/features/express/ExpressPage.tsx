@@ -117,7 +117,7 @@ export default function ExpressPage() {
 
       {!isAuthenticated && (
         <p className="mt-4 rounded-lg bg-brand-amber-500/10 p-3 text-sm text-gray-800">
-          {t.signIn} <Link className="font-semibold underline" href="/login?redirect=/express">→</Link>
+          {t.signIn} <Link className="font-semibold underline" href="/login?returnTo=/express">→</Link>
         </p>
       )}
 
