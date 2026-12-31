@@ -185,11 +185,11 @@ export async function listProjectsSettled(
 }
 
 /** List soft-deleted projects (trash) — requires migration 008 */
-export async function listDeletedProjects(userId: string): Promise<ProjectRecord[]> {
+export async function listDeletedProjects(userId: string): Promise<ProjectResult<ProjectRecord[]>> {
   const sb = getSupabase();
 
   if (!sb || isDemoMode) {
-    return loadLocalProjects().filter((p) => !!p.deleted_at);
+    return { ok: true, value: loadLocalProjects().filter((p) => !!p.deleted_at) };
   }
 
   const { data, error } = await sb
@@ -201,12 +201,12 @@ export async function listDeletedProjects(userId: string): Promise<ProjectRecord
 
   if (error) {
     // Pre-migration-008 DBs have no deleted_at column — trash folder is empty
-    if (isMissingColumnError(error)) return [];
+    if (isMissingColumnError(error)) return { ok: true, value: [] };
     console.warn("[projectService] listDeleted error:", error.message);
-    return [];
+    return { ok: false, error: { code: "SUPABASE_ERROR", message: error.message } };
   }
 
-  return (data ?? []) as ProjectRecord[];
+  return { ok: true, value: (data ?? []) as ProjectRecord[] };
 }
 
 /** Save (create or update) a project */
@@ -459,15 +459,18 @@ export async function restoreProject(userId: string, projectId: string): Promise
     return { ok: true, value: true };
   }
 
-  const { error } = await sb
+  const { data, error } = await sb
     .from("projects")
     .update({ deleted_at: null })
     .eq("id", projectId)
-    .eq("user_id", userId);
+    .eq("user_id", userId)
+    .select("id");
 
-  if (error) {
-    console.warn("[projectService] restore error:", error.message);
-    return { ok: false, error: { code: "SUPABASE_ERROR", message: error.message } };
+  // No row back = the project is no longer there (deleted for good meanwhile)
+  if (error || !data?.length) {
+    const message = error?.message ?? "project not found";
+    console.warn("[projectService] restore error:", message);
+    return { ok: false, error: { code: "SUPABASE_ERROR", message } };
   }
   return { ok: true, value: true };
 }

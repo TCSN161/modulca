@@ -1997,6 +1997,26 @@
       "planEnded": "Planul tău s-a încheiat. Proiectele peste limita planului {tier} sunt blocate (doar citire), nu șterse."
     }
   },
+  "trash": {
+    "link": "Proiecte șterse",
+    "title": "Proiecte șterse",
+    "back": "Proiectele tale",
+    "intro": "Aici sunt proiectele pe care le-ai șters. Le poți aduce înapoi oricând, cu tot cu randări.",
+    "introDays": "Aici sunt proiectele pe care le-ai șters. Le poți aduce înapoi timp de {days} de zile. După aceea se pot șterge definitiv, cu tot cu randări.",
+    "loading": "Se încarcă",
+    "empty": "Nu ai niciun proiect șters.",
+    "deletedOn": "Șters pe {date}",
+    "keptUntil": "Îl păstrăm cel puțin până pe {date}",
+    "restore": "Recuperează",
+    "restoring": "Se recuperează…",
+    "restored": "„{name}” e din nou printre proiectele tale.",
+    "restoreFailed": "Recuperarea nu a reușit. Încearcă din nou.",
+    "loadFailed": "Nu am putut încărca proiectele șterse.",
+    "retry": "Încearcă din nou",
+    "signIn": "Autentifică-te ca să îți vezi proiectele șterse.",
+    "signInLink": "Autentificare",
+    "planNote": "Dacă planul tău are deja numărul maxim de proiecte, proiectul recuperat poate reveni blocat: îl vezi, dar nu îl poți modifica."
+  },
   "referral": {
     "back": "← Panou de control",
     "navLink": "Invită un prieten",

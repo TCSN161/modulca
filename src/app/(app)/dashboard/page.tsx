@@ -66,6 +66,7 @@ export default function DashboardPage() {
   const tPlan = useTranslations("plan");
   const { plan: planRaw, active: planActive, reload: reloadPlan } = usePlanProjects(authReady && !!userId);
   const tRef = useTranslations("referral");
+  const tTrash = useTranslations("trash");
   const { data: referral } = useReferral(authReady && !!userId);
   const plan = planActive ? planRaw : null;
   const lockedById = new Map((plan?.projects ?? []).filter((p) => p.locked).map((p) => [p.id, p]));
@@ -434,13 +435,14 @@ export default function DashboardPage() {
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (confirm(tx("Delete this project? This cannot be undone."))) {
+                            if (confirm(tPlan("view.deleteConfirm"))) {
                               handleDelete(project.id);
                             }
                           }}
                           disabled={deletingId === project.id}
-                          className="p-1.5 rounded-lg text-brand-bone-400 hover:text-red-500 hover:bg-red-50 transition-colors opacity-0 group-hover:opacity-100"
+                          className="p-1.5 rounded-lg text-brand-bone-400 hover:text-red-500 hover:bg-red-50 transition-colors sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
                           title={tx("Delete project")}
+                          aria-label={tx("Delete project")}
                         >
                           {deletingId === project.id ? (
                             <div className="h-4 w-4 animate-spin rounded-full border-2 border-red-400 border-t-transparent" />
@@ -491,6 +493,12 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
+
+          {isAuthenticated && (
+            <Link href="/dashboard/trash" className="mt-4 inline-block py-2 text-xs font-semibold text-brand-olive-700 hover:text-brand-olive-900">
+              {tTrash("link")} →
+            </Link>
+          )}
 
           {/* Subscription Management */}
           {isAuthenticated && (

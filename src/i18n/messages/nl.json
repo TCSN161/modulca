@@ -1997,6 +1997,26 @@
       "planEnded": "Je abonnement is afgelopen. Projecten boven de {tier}-limiet zijn vergrendeld (alleen lezen), niet verwijderd."
     }
   },
+  "trash": {
+    "link": "Verwijderde projecten",
+    "title": "Verwijderde projecten",
+    "back": "Je projecten",
+    "intro": "Dit zijn de projecten die je hebt verwijderd. Je kunt ze altijd terughalen, met de renders.",
+    "introDays": "Dit zijn de projecten die je hebt verwijderd. Je kunt ze {days} dagen lang terughalen. Daarna kunnen ze definitief worden gewist, met de renders.",
+    "loading": "Laden",
+    "empty": "Je hebt geen verwijderde projecten.",
+    "deletedOn": "Verwijderd op {date}",
+    "keptUntil": "We bewaren het minstens tot {date}",
+    "restore": "Terughalen",
+    "restoring": "Bezig met terughalen…",
+    "restored": "“{name}” staat weer bij je projecten.",
+    "restoreFailed": "Terughalen is niet gelukt. Probeer het opnieuw.",
+    "loadFailed": "We konden je verwijderde projecten niet laden.",
+    "retry": "Opnieuw proberen",
+    "signIn": "Log in om je verwijderde projecten te zien.",
+    "signInLink": "Inloggen",
+    "planNote": "Als je abonnement al het maximale aantal projecten heeft, kan een teruggehaald project vergrendeld terugkomen: je kunt het bekijken, maar niet wijzigen."
+  },
   "referral": {
     "back": "← Dashboard",
     "navLink": "Nodig een vriend uit",
