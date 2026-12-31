@@ -10,6 +10,7 @@ import { authHeaders } from "@/shared/lib/authHeaders";
 import { INVITE_CODE_STORAGE_KEY } from "@/features/beta/claim";
 import { REFERRAL_CODE_STORAGE_KEY, readStoredReferralCode, encodeStoredReferralCode } from "@/features/referral/client";
 import { projectLimitText } from "@/shared/i18n/quotaText";
+import { accountBlockedText } from "@/features/account-deletion/blockedText";
 import type { Locale } from "@/i18n/config";
 
 /**
@@ -214,7 +215,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
     if (error) {
       console.error("[ModulCA] SignIn error:", error.message);
-      set({ loading: false, error: error.message });
+      set({ loading: false, error: error.code === "user_banned" ? accountBlockedText() : error.message });
       return false;
     }
 
