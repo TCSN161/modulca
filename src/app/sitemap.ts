@@ -3,6 +3,7 @@ import { getAllLocalizedSlugs } from "@/features/blog/locale";
 import { OLD_LAW_ARTICLES } from "@/features/library/articleText";
 import { ARTICLES } from "@/knowledge/_index";
 import { USE_CASES } from "@/features/showcase/uses";
+import { BUSINESS_USES } from "@/features/showcase/business";
 
 export const dynamic = "force-static";
 
@@ -49,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  const usePages: MetadataRoute.Sitemap = USE_CASES.map((u) => ({
+  const usePages: MetadataRoute.Sitemap = [...USE_CASES, ...BUSINESS_USES].map((u) => ({
     url: `${SITE_URL}/uses/${u.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

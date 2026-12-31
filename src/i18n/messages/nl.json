@@ -2059,6 +2059,73 @@
     "loading": "Laden…"
   },
   "showcase": {
+    "business": {
+      "title": "Voor bedrijven en evenementen",
+      "text": "Dezelfde houten module, met een luik dat omhoog opent en een verkoopbalie. Dit zijn concepten: we hebben er nog geen gebouwd.",
+      "homeLink": "Heb je een bedrijf of organiseer je evenementen? Bekijk de modules met verkoopluik",
+      "back": "Alle concepten voor bedrijven",
+      "cardLine": "Concept · meestal vergunningsplichtig",
+      "inside": "Binnen",
+      "modelHeight": "Hoogte in het model",
+      "caption": "Concept, geen gerealiseerd gebouw. AI-beelden op basis van ons eigen 3D-model: één module van 3 × 3 m met een plat dak. Mensen, omgeving en afwerking zijn ter indicatie.",
+      "base": "Een luik dat omhoog opent, een verkoopbalie en een aparte personeelsdeur",
+      "services": "Stroom, water, ventilatie en apparatuur worden apart ontworpen, passend bij je activiteit. Ze zijn niet bij de module inbegrepen.",
+      "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+      "contactTitle": "Vertel ons wat je wilt verkopen, en waar",
+      "contactText": "Schrijf ons welke activiteit, welke plaats en welke periode: het hele jaar of maar een paar weken. Een foto van de plek helpt.",
+      "items": {
+        "christmas-chalet": {
+          "name": "Kerstmarktkraam",
+          "tagline": "Glühwein, peperkoek en cadeaus.",
+          "intro": "Plaats voor glühwein, peperkoek en cadeaus. 's Avonds gaat het luik dicht en blijft de koopwaar binnen. Voor marktorganisatoren, gemeenten en kleine makers.",
+          "fit1": "Twee ketels voor warme dranken",
+          "fit2": "Planken voor cadeaus en bekers",
+          "fit3": "Plaats voor slingers en lampjes rond het luik",
+          "metaTitle": "Houten kerstmarktkraam van 3 × 3 m",
+          "metaDescription": "Concept voor een kerstmarktkraam: één houten module van 3 × 3 m met luik en verkoopbalie. Beelden en een indicatie over de vergunning."
+        },
+        "takeaway-coffee": {
+          "name": "Koffie to go",
+          "tagline": "Espressomachine en gebaksvitrine, binnen handbereik van één persoon.",
+          "intro": "Espressomachine, molens, spoelbak en gebaksvitrine, binnen handbereik van één persoon. Voor wie een kleine koffiezaak begint of een tweede verkooppunt wil.",
+          "fit1": "Espressomachine en molens",
+          "fit2": "Gebaksvitrine",
+          "fit3": "Spoelbak en planken voor koffie",
+          "metaTitle": "Koffie to go in een houten module van 3 × 3 m",
+          "metaDescription": "Concept voor koffie to go in één houten module van 3 × 3 m, met luik, balie en gebaksvitrine. Beelden, wat erin past en de vergunning."
+        },
+        "street-food": {
+          "name": "Fastfood",
+          "tagline": "Een kleine keuken, voor een plek waar je langer blijft.",
+          "intro": "Een kleine keuken met bakplaat, friteuse, afzuigkap en warmhoudvitrine. Een alternatief voor een foodtrailer, voor een plek waar je langer blijft.",
+          "fit1": "Elektrische bakplaat en friteuse, met een afzuigkap erboven",
+          "fit2": "Warmhoudvitrine op de balie",
+          "fit3": "Spoelbak en werkblad",
+          "metaTitle": "Fastfood in een houten module van 3 × 3 m",
+          "metaDescription": "Concept voor fastfood in één houten module van 3 × 3 m, met afzuigkap, warmhoudvitrine en balie. Beelden, wat erin past en de vergunning."
+        },
+        "local-products": {
+          "name": "Kraam met streekproducten",
+          "tagline": "Groente, honing, kaas en brood, rechtstreeks van de teler.",
+          "intro": "Schuine kisten voor groente en fruit aan de voorkant, planken voor honing, jam, kaas en brood binnen. Voor telers, verenigingen en markten.",
+          "fit1": "Vier schuine kisten aan de voorkant",
+          "fit2": "Planken voor potten en brood",
+          "fit3": "Een balie om te verkopen en in te pakken",
+          "metaTitle": "Houten kraam voor streekproducten, 3 × 3 m",
+          "metaDescription": "Concept voor een kraam met streekproducten: één houten module van 3 × 3 m met schuine kisten, planken en luik. Beelden en vergunning."
+        },
+        "ticket-booth": {
+          "name": "Kassahokje",
+          "tagline": "Kaartjes en informatie, beschut.",
+          "intro": "Plaats voor twee verkoopplekken achter glas, met een scherm en een ticketprinter. Voor festivals, musea, parken en sportterreinen.",
+          "fit1": "Twee verkoopplekken",
+          "fit2": "Glas naar het publiek, onder het luik",
+          "fit3": "Een plank voor folders en materiaal",
+          "metaTitle": "Houten kassahokje, één module van 3 × 3 m",
+          "metaDescription": "Concept voor een kassahokje in één houten module van 3 × 3 m, voor festivals, musea en parken. Beelden, wat erin past en de vergunning."
+        }
+      }
+    },
     "meta": {
       "title": "ModulCA — Meer ruimte in je tuin",
       "description": "Houten bijgebouwen voor je tuin: ontdek welke papieren je nodig hebt, hoe het eruitziet en wat het ongeveer kost. Gratis."

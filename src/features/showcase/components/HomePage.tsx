@@ -47,6 +47,9 @@ export default function HomePage() {
             <h2 className="mb-3 text-2xl font-bold tracking-heading text-brand-charcoal sm:text-3xl">{t("usesSection.title")}</h2>
             <p className="mb-6 max-w-2xl text-sm leading-relaxed text-brand-gray sm:text-base">{t("usesSection.subtitle")}</p>
             <UseGroups />
+            <Link href="/portfolio#business" data-testid="home-business" className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-olive-700 hover:underline">
+              {t("business.homeLink")} →
+            </Link>
           </div>
         </section>
 

@@ -1,0 +1,99 @@
+import Link from "@/shared/components/SiteLink";
+import { useFormatter, useTranslations } from "next-intl";
+import Footer from "@/features/shared/components/Footer";
+import { BUSINESS_SIZE, BUSINESS_USES, type BusinessUse } from "../business";
+import { BusinessCard, useBusinessPhotos } from "./BusinessCard";
+import { ContactButtons } from "./Contact";
+import LifeSlider from "./LifeSlider";
+import SiteHeader from "./SiteHeader";
+import { USE_GRID } from "./UseCard";
+
+/** /uses/[slug] for a business concept: pictures, size, what fits, permits, contact. No price and no guest project. */
+export default function BusinessUsePage({ use }: { use: BusinessUse }) {
+  const t = useTranslations("showcase");
+  const fmt = useFormatter();
+  const item = (key: string) => t(`business.items.${use.slug}.${key}`);
+  const name = item("name");
+  const subject = t("contact.subjectUse", { name });
+  const { widthM, depthM, areaM2, insideM2, heightM } = BUSINESS_SIZE;
+  const facts = [
+    { label: t("detail.exterior"), value: `${fmt.number(widthM)} × ${fmt.number(depthM)} m` },
+    { label: t("detail.area"), value: `${fmt.number(areaM2)} m²` },
+    { label: t("business.inside"), value: `≈ ${fmt.number(insideM2)} m²` },
+    { label: t("business.modelHeight"), value: `${fmt.number(heightM)} m` },
+  ];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-brand-bone-100">
+      <SiteHeader />
+      <main className="flex-1">
+        <section className="px-4 pb-10 pt-6 sm:pt-10">
+          <div className="mx-auto max-w-6xl">
+            <Link href="/portfolio#business" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-olive-700 hover:underline">
+              ← {t("business.back")}
+            </Link>
+            <h1 className="mb-3 mt-2 text-3xl font-extrabold tracking-heading text-brand-charcoal sm:text-5xl">{name}</h1>
+            <p className="mb-6 max-w-2xl text-base leading-relaxed text-brand-gray sm:text-lg">{item("intro")}</p>
+            <figure className="overflow-hidden rounded-[16px] border border-brand-bone-300 bg-white">
+              <LifeSlider
+                sets={[useBusinessPhotos(use)]}
+                setLabels={[]}
+                labels={{ gallery: name, prev: t("life.prev"), next: t("life.next") }}
+                sizes="(max-width: 1152px) 100vw, 1152px"
+                thumbs
+                priority
+              />
+              <figcaption className="px-5 py-3 text-xs leading-relaxed text-brand-gray">{t("business.caption")}</figcaption>
+            </figure>
+            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {facts.map((f) => (
+                <div key={f.label} className="rounded-[12px] border border-brand-bone-300 bg-white p-4">
+                  <dt className="text-xs text-brand-gray">{f.label}</dt>
+                  <dd className="mt-1 text-lg font-bold text-brand-charcoal">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="px-4 pb-10">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+            <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
+              <h2 className="mb-4 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.fits")}</h2>
+              <ul className="space-y-2 text-sm leading-relaxed text-brand-gray">
+                {[item("fit1"), item("fit2"), item("fit3"), t("business.base")].map((text) => (
+                  <li key={text} className="flex gap-2"><span className="text-brand-olive-700">✓</span>{text}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t("business.services")}</p>
+            </div>
+            <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
+              <h2 className="mb-3 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.route")}</h2>
+              <span className="inline-block rounded-full bg-orange-100 px-2.5 py-1 text-[11px] font-semibold leading-tight text-orange-900">{t("route.permit.chip")}</span>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t("business.permit")}</p>
+              <p className="mt-3 text-xs leading-relaxed text-brand-gray">{t("route.disclaimer")}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="px-4 pb-10">
+          <div className="mx-auto max-w-3xl rounded-[16px] border border-brand-bone-300 bg-white p-6 text-center sm:p-10">
+            <h2 className="mb-3 text-2xl font-bold tracking-heading text-brand-charcoal sm:text-3xl">{t("business.contactTitle")}</h2>
+            <p className="mx-auto mb-6 max-w-xl text-sm leading-relaxed text-brand-gray sm:text-base">{t("business.contactText")}</p>
+            <ContactButtons subject={subject} className="justify-center" />
+          </div>
+        </section>
+
+        <section className="px-4 pb-16">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="mb-6 text-2xl font-bold tracking-heading text-brand-charcoal">{t("detail.related")}</h2>
+            <div className={USE_GRID}>
+              {BUSINESS_USES.filter((b) => b.slug !== use.slug).map((b) => <BusinessCard key={b.slug} use={b} />)}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

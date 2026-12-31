@@ -1,0 +1,70 @@
+/** 31 Dec 2026: business concepts (serving hatch). AI label on every picture, texts in RO / EN / NL, no price, no promise on permits. */
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import ro from "@/i18n/messages/ro.json";
+import en from "@/i18n/messages/en.json";
+import nl from "@/i18n/messages/nl.json";
+import { checkPermitRoute } from "@/features/design/permits/route";
+import { BUSINESS_USES, businessImagePath } from "./business";
+import BusinessSection from "./components/BusinessCard";
+import BusinessUsePage from "./components/BusinessUsePage";
+import { findUse } from "./uses";
+
+const LANGS = [["ro", ro], ["en", en], ["nl", nl]] as const;
+const files = BUSINESS_USES.flatMap((b) => b.pictures.map((p) => businessImagePath(b.slug, p)));
+
+afterEach(cleanup);
+
+describe("business concepts", () => {
+  it("lists every picture file once; web copies are small and carry no metadata", () => {
+    const onDisk = readdirSync("public/images/business").flatMap((d) => readdirSync(`public/images/business/${d}`).map((f) => `/images/business/${d}/${f}`));
+    expect([...files].sort()).toEqual(onDisk.sort());
+    for (const f of files) {
+      expect(statSync(`public${f}`).size, f).toBeLessThan(200_000);
+      expect(/EXIF[\s\S]{4}Exif|XMP [\s\S]{4}<|ICCP/.test(readFileSync(`public${f}`).toString("latin1")), f).toBe(false);
+    }
+  });
+
+  it("does not share an address with an annex", () => {
+    for (const b of BUSINESS_USES) expect(findUse(b.slug), b.slug).toBeUndefined();
+  });
+
+  it("the permit text agrees with our rules: commercial use needs a permit", () => {
+    expect(checkPermitRoute({ kind: "annex", commercialUse: true }).route).toBe("ac");
+  });
+
+  it.each(LANGS)("%s: short unique meta texts, no prices", (_, m) => {
+    const items = Object.values(m.showcase.business.items);
+    expect(Object.keys(m.showcase.business.items)).toEqual(BUSINESS_USES.map((b) => b.slug));
+    expect(new Set(items.map((i) => i.metaTitle)).size).toBe(items.length);
+    for (const i of items) {
+      expect(i.metaTitle.length, i.metaTitle).toBeLessThanOrEqual(60);
+      expect(i.metaDescription.length, i.metaDescription).toBeLessThanOrEqual(160);
+    }
+    expect(JSON.stringify(m.showcase.business)).not.toMatch(/€|\bEUR\b|\blei\b|\bRON\b/);
+  });
+
+  it.each(LANGS)("%s: every page shows the AI label, the permit note and contact, but no guest project", (locale, messages) => {
+    for (const use of BUSINESS_USES) {
+      const { container } = render(<NextIntlClientProvider locale={locale} messages={messages}><BusinessUsePage use={use} /></NextIntlClientProvider>);
+      const s = messages.showcase;
+      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(s.business.items[use.slug as keyof typeof s.business.items].name);
+      expect(screen.getByText(s.life.badge)).toBeTruthy();
+      fireEvent.click(screen.getAllByLabelText(s.life.next)[0]);
+      expect(screen.getByText(s.life.badge)).toBeTruthy();
+      expect(container.textContent).toContain(s.business.permit);
+      expect(container.querySelector("a[href^='/contact?about=']")).toBeTruthy();
+      expect(container.querySelector("a[href^='/project/new?use=']")).toBeNull();
+      expect(container.textContent).not.toMatch(/showcase\.|business\./);
+      cleanup();
+    }
+  });
+
+  it("the section has one labelled card per concept", () => {
+    render(<NextIntlClientProvider locale="ro" messages={ro}><BusinessSection /></NextIntlClientProvider>);
+    expect(screen.getAllByRole("article")).toHaveLength(BUSINESS_USES.length);
+    expect(screen.getAllByText(ro.render.aiImage)).toHaveLength(BUSINESS_USES.length);
+  });
+});

@@ -2059,6 +2059,73 @@
     "loading": "Se încarcă…"
   },
   "showcase": {
+    "business": {
+      "title": "Pentru afaceri și evenimente",
+      "text": "Același modul din lemn, cu o trapă care se deschide în sus și un blat de servire. Sunt concepte: nu am construit încă niciunul.",
+      "homeLink": "Ai o afacere sau organizezi evenimente? Vezi căsuțele cu ghișeu",
+      "back": "Toate conceptele pentru afaceri",
+      "cardLine": "Concept · de regulă cu autorizație",
+      "inside": "La interior",
+      "modelHeight": "Înălțime în model",
+      "caption": "Concept, nu o construcție realizată. Imagini făcute cu AI, după modelul nostru 3D: un modul de 3 × 3 m, cu acoperiș plat. Oamenii, decorul și finisajele sunt orientative.",
+      "base": "Trapă care se deschide în sus, blat de servire și ușă separată pentru personal",
+      "services": "Curentul, apa, ventilația și dotările se proiectează separat, după activitatea ta. Nu sunt incluse în modul.",
+      "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+      "contactTitle": "Spune-ne ce ai vrea să vinzi și unde",
+      "contactText": "Scrie-ne activitatea, localitatea și perioada: tot anul sau numai câteva săptămâni. O poză cu locul ne ajută.",
+      "items": {
+        "christmas-chalet": {
+          "name": "Căsuță de târg de Crăciun",
+          "tagline": "Vin fiert, turtă dulce și daruri.",
+          "intro": "Loc pentru vin fiert, turtă dulce și daruri. Seara, trapa se închide și marfa rămâne înăuntru. Pentru organizatori de târguri, primării și mici producători.",
+          "fit1": "Două recipiente pentru băuturi calde",
+          "fit2": "Rafturi pentru daruri și căni",
+          "fit3": "Loc pentru ghirlande și lumini în jurul trapei",
+          "metaTitle": "Căsuță de târg de Crăciun din lemn, 3 × 3 m",
+          "metaDescription": "Concept de căsuță pentru târgul de Crăciun: modul din lemn de 3 × 3 m, cu trapă și blat de servire. Imagini și indicație despre autorizare."
+        },
+        "takeaway-coffee": {
+          "name": "Cafenea la pachet",
+          "tagline": "Espressor și vitrină, la îndemâna unui singur om.",
+          "intro": "Espressor, râșnițe, chiuvetă și vitrină pentru patiserie, la îndemâna unui singur om. Pentru cine pornește o cafenea mică sau vrea un al doilea punct de vânzare.",
+          "fit1": "Espressor și râșnițe",
+          "fit2": "Vitrină pentru patiserie",
+          "fit3": "Chiuvetă și rafturi pentru cafea",
+          "metaTitle": "Cafenea la pachet într-un modul din lemn, 3 × 3 m",
+          "metaDescription": "Concept de cafenea la pachet într-un modul din lemn de 3 × 3 m, cu trapă, blat și vitrină. Imagini, ce încape și indicație despre autorizare."
+        },
+        "street-food": {
+          "name": "Fast-food",
+          "tagline": "O bucătărie mică, pentru un loc unde rămâi mai mult.",
+          "intro": "O bucătărie mică, cu plită, friteuză, hotă și vitrină caldă. O alternativă la rulotă, pentru un loc unde rămâi mai mult timp.",
+          "fit1": "Plită și friteuză electrice, cu hotă deasupra",
+          "fit2": "Vitrină caldă pe blat",
+          "fit3": "Chiuvetă și loc de lucru",
+          "metaTitle": "Fast-food într-un modul din lemn, 3 × 3 m",
+          "metaDescription": "Concept de fast-food într-un modul din lemn de 3 × 3 m, cu hotă, vitrină caldă și blat de servire. Imagini, ce încape și indicație despre autorizare."
+        },
+        "local-products": {
+          "name": "Stand de produse locale",
+          "tagline": "Legume, miere, brânză și pâine, direct de la producător.",
+          "intro": "Lăzi înclinate pentru legume și fructe în față, rafturi pentru miere, dulceață, brânză și pâine înăuntru. Pentru producători, asociații și piețe.",
+          "fit1": "Patru lăzi înclinate în față",
+          "fit2": "Rafturi pentru borcane și pâine",
+          "fit3": "Blat pentru servit și împachetat",
+          "metaTitle": "Stand de produse locale din lemn, 3 × 3 m",
+          "metaDescription": "Concept de stand pentru produse locale: modul din lemn de 3 × 3 m, cu lăzi înclinate, rafturi și trapă. Imagini și indicație despre autorizare."
+        },
+        "ticket-booth": {
+          "name": "Casă de bilete",
+          "tagline": "Bilete și informații, la adăpost.",
+          "intro": "Loc pentru două posturi de vânzare în spatele unui geam, cu ecran și imprimantă de bilete. Pentru festivaluri, muzee, parcuri și terenuri de sport.",
+          "fit1": "Două posturi de vânzare",
+          "fit2": "Geam spre public, sub trapă",
+          "fit3": "Raft pentru pliante și materiale",
+          "metaTitle": "Casă de bilete din lemn, modul de 3 × 3 m",
+          "metaDescription": "Concept de casă de bilete într-un modul din lemn de 3 × 3 m, pentru festivaluri, muzee și parcuri. Imagini, ce încape și indicație despre autorizare."
+        }
+      }
+    },
     "meta": {
       "title": "ModulCA — Mai mult loc în grădina ta",
       "description": "Anexe din lemn pentru grădină: afli ce acte îți trebuie, cum arată și cam cât costă. Gratuit."

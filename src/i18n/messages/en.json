@@ -1600,6 +1600,73 @@
     "loading": "Loading…"
   },
   "showcase": {
+    "business": {
+      "title": "For businesses and events",
+      "text": "The same timber module, with a hatch that opens upwards and a serving counter. These are concepts: we have not built one yet.",
+      "homeLink": "Running a business or an event? See the modules with a serving hatch",
+      "back": "All business concepts",
+      "cardLine": "Concept · usually needs a permit",
+      "inside": "Inside",
+      "modelHeight": "Height in the model",
+      "caption": "Concept, not a completed building. AI images based on our own 3D model: one 3 × 3 m module with a flat roof. People, setting and finishes are for guidance only.",
+      "base": "A hatch that opens upwards, a serving counter and a separate staff door",
+      "services": "Power, water, ventilation and equipment are designed separately, for what you do. They are not included in the module.",
+      "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
+      "contactTitle": "Tell us what you would sell, and where",
+      "contactText": "Write to us with the activity, the town and the period: all year or just a few weeks. A photo of the place helps.",
+      "items": {
+        "christmas-chalet": {
+          "name": "Christmas market chalet",
+          "tagline": "Mulled wine, gingerbread and gifts.",
+          "intro": "Room for mulled wine, gingerbread and gifts. In the evening the hatch closes and the goods stay inside. For market organisers, town halls and small makers.",
+          "fit1": "Two urns for hot drinks",
+          "fit2": "Shelves for gifts and mugs",
+          "fit3": "Room for garlands and lights around the hatch",
+          "metaTitle": "Timber Christmas market chalet, 3 × 3 m",
+          "metaDescription": "A Christmas market chalet concept: one 3 × 3 m timber module with a hatch and a serving counter. Images and a pointer on permits."
+        },
+        "takeaway-coffee": {
+          "name": "Takeaway coffee",
+          "tagline": "Espresso machine and pastry case, within one person's reach.",
+          "intro": "Espresso machine, grinders, sink and pastry case, within reach of one person. For anyone starting a small coffee shop or adding a second sales point.",
+          "fit1": "Espresso machine and grinders",
+          "fit2": "Pastry case",
+          "fit3": "Sink and shelves for coffee",
+          "metaTitle": "Takeaway coffee in a 3 × 3 m timber module",
+          "metaDescription": "A takeaway coffee concept in one 3 × 3 m timber module, with a hatch, a counter and a pastry case. Images, what fits and a pointer on permits."
+        },
+        "street-food": {
+          "name": "Fast food",
+          "tagline": "A small kitchen, for a place where you stay longer.",
+          "intro": "A small kitchen with a griddle, a fryer, a hood and a heated display. An alternative to a food trailer, for a place where you stay longer.",
+          "fit1": "Electric griddle and fryer, with a hood above",
+          "fit2": "Heated display on the counter",
+          "fit3": "Sink and work surface",
+          "metaTitle": "Fast food in a 3 × 3 m timber module",
+          "metaDescription": "A fast-food concept in one 3 × 3 m timber module, with a hood, a heated display and a serving counter. Images, what fits and a pointer on permits."
+        },
+        "local-products": {
+          "name": "Local products stand",
+          "tagline": "Vegetables, honey, cheese and bread, straight from the grower.",
+          "intro": "Sloping crates for fruit and vegetables in front, shelves for honey, jam, cheese and bread inside. For growers, associations and markets.",
+          "fit1": "Four sloping crates in front",
+          "fit2": "Shelves for jars and bread",
+          "fit3": "A counter for serving and packing",
+          "metaTitle": "Timber stand for local products, 3 × 3 m",
+          "metaDescription": "A local products stand concept: one 3 × 3 m timber module with sloping crates, shelves and a hatch. Images and a pointer on permits."
+        },
+        "ticket-booth": {
+          "name": "Ticket booth",
+          "tagline": "Tickets and information, under cover.",
+          "intro": "Room for two sales positions behind glass, with a screen and a ticket printer. For festivals, museums, parks and sports grounds.",
+          "fit1": "Two sales positions",
+          "fit2": "Glass towards the public, under the hatch",
+          "fit3": "A shelf for leaflets and supplies",
+          "metaTitle": "Timber ticket booth, one 3 × 3 m module",
+          "metaDescription": "A ticket booth concept in one 3 × 3 m timber module, for festivals, museums and parks. Images, what fits and a pointer on permits."
+        }
+      }
+    },
     "meta": {
       "title": "ModulCA — More space in your garden",
       "description": "Timber garden annexes: find out which papers you need, what it looks like and roughly what it costs. Free."
