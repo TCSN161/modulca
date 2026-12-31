@@ -864,6 +864,26 @@
     "articleCtaButton": "Începe demo-ul gratuit"
   },
   "galleryPage": {
+    "render": {
+      "notFound": "Imaginea nu a fost găsită",
+      "label": "Randare de casă modulară",
+      "description": "Imagine generată cu AI, orientativă. Vezi detaliile și pornește propriul proiect pe ModulCA.",
+      "archivedLong": "Imaginea a fost arhivată la rotația galeriei.",
+      "design": "Imagine făcută cu {engine}",
+      "room": "Cameră",
+      "style": "Stil",
+      "finish": "Finisaj",
+      "modules": "Module",
+      "area": "Suprafață",
+      "cost": "Cost estimat",
+      "engine": "Motor AI",
+      "published": "Publicată",
+      "ask": "Vrei să pornești un proiect al tău?",
+      "cta": "Începe gratuit",
+      "similar": "Imagini asemănătoare",
+      "concepts": "Concepte",
+      "pricing": "Prețuri"
+    },
     "metaTitle": "Galerie — cele mai noi randări ModulCA",
     "metaDescription": "Vezi cele mai noi randări AI de case modulare făcute pe ModulCA.",
     "hallMetaTitle": "Cele mai votate randări ModulCA",
@@ -2058,6 +2078,47 @@
     "unavailable": "Programul de recomandări nu este disponibil acum.",
     "loading": "Se încarcă…"
   },
+  "system": {
+    "loginDescription": "Intră în contul tău ModulCA: proiectele, imaginile și planșele tale.",
+    "registerDescription": "Începe gratuit anexa din grădina ta. Conturile create până la 31 ianuarie 2027 primesc 3 luni de Premium gratuit.",
+    "titles": {
+      "login": "Autentificare",
+      "register": "Creează cont gratuit",
+      "saveProject": "Salvează anexa",
+      "dashboard": "Proiectele tale",
+      "consultant": "Consultant",
+      "package": "Dosarul anexei",
+      "marketplace": "Alegere"
+    },
+    "notFound": {
+      "metaTitle": "Pagina nu există",
+      "metaDescription": "Pagina căutată nu există pe ModulCA.",
+      "badge": "Pagina nu a fost găsită",
+      "title": "Pagina aceasta nu există",
+      "text": "Poate a fost mutată sau adresa nu e scrisă corect. De aici poți merge mai departe.",
+      "home": "Prima pagină",
+      "start": "Vreau o anexă",
+      "more": "Sau vezi",
+      "links": {
+        "concepts": {
+          "label": "Concepte",
+          "desc": "Idei de anexe, încă neconstruite"
+        },
+        "pricing": {
+          "label": "Prețuri",
+          "desc": "Planuri și dosare"
+        },
+        "faq": {
+          "label": "Întrebări",
+          "desc": "Răspunsuri scurte despre acte și costuri"
+        },
+        "contact": {
+          "label": "Contact",
+          "desc": "Scrie-ne ce cauți"
+        }
+      }
+    }
+  },
   "showcase": {
     "business": {
       "title": "Pentru afaceri și evenimente",
@@ -2950,6 +3011,42 @@
     "house3d": "Casa în 3D"
   },
   "ui": {
+    "your-vote-is-saved-on-your-own-image-it-counts-half": "Votul e salvat. La imaginea ta contează pe jumătate.",
+    "thank-you-for-your-vote": "Mulțumim pentru vot!",
+    "the-vote-could-not-be-saved-please-try-again": "Votul nu a putut fi salvat. Încearcă din nou.",
+    "average-rating": "Nota medie:",
+    "give-this-many-stars": "Dă atâtea stele:",
+    "something-went-wrong": "Ceva nu a mers",
+    "this-page-could-not-be-shown": "Pagina nu a putut fi afișată",
+    "try-again-if-you-were-working-on-a-project-what-you-saved-in-this-browser-is-still-here": "Încearcă din nou. Dacă lucrai la un proiect, ce ai salvat în acest browser a rămas.",
+    "error-code": "Cod eroare:",
+    "back-to-home": "Prima pagină",
+    "if-it-happens-again-write-to-us": "Dacă se repetă, scrie-ne:",
+    "you-could-not-be-signed-in": "Nu te-am putut autentifica",
+    "please-try-again": "Te rugăm să încerci din nou.",
+    "this-link-has-expired-or-was-already-used-please-ask-for-a-new-one": "Linkul a expirat sau a fost deja folosit. Cere unul nou.",
+    "signing-in-took-too-long-please-try-again": "Autentificarea a durat prea mult. Încearcă din nou.",
+    "signing-you-in": "Te autentificăm...",
+    "you-will-be-taken-on-automatically": "Mergi mai departe automat.",
+    "the-password-must-have-at-least-6-characters": "Parola trebuie să aibă cel puțin 6 caractere.",
+    "the-two-passwords-are-not-the-same": "Cele două parole nu sunt la fel.",
+    "the-new-password-must-be-different-from-the-old-one": "Parola nouă trebuie să fie diferită de cea veche.",
+    "the-password-could-not-be-changed-ask-for-a-new-link-and-try-again": "Parola nu a putut fi schimbată. Cere un link nou și încearcă din nou.",
+    "password-changed": "Parola a fost schimbată",
+    "your-new-password-is-active-we-are-taking-you-to-your-projects": "Parola nouă este activă. Te ducem la proiectele tale...",
+    "go-to-your-projects": "Mergi la proiecte",
+    "set-a-new-password": "Alege o parolă nouă",
+    "choose-a-strong-password-for-your-account": "Alege o parolă greu de ghicit.",
+    "we-are-checking-your-link-if-it-takes-too-long": "Verificăm linkul. Dacă durează prea mult,",
+    "ask-for-a-new-one": "cere unul nou",
+    "demo-mode-the-password-is-not-really-changed": "Mod demo: parola nu se schimbă cu adevărat.",
+    "new-password": "Parola nouă",
+    "the-new-password-once-more": "Parola nouă, încă o dată",
+    "at-least-6-characters": "Cel puțin 6 caractere",
+    "type-it-again": "Scrie-o din nou",
+    "changing": "Se schimbă...",
+    "change-the-password": "Schimbă parola",
+    "no-votes-yet": "Încă fără voturi",
     "specifications": "Date tehnice",
     "close": "Închide",
     "partition-wall": "Perete interior",

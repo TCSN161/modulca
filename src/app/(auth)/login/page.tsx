@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import AuthForm from "@/features/auth/components/AuthForm";
 import { SITE_URL } from "@/shared/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Sign In",
-  description:
-    "Sign in to ModulCA to continue designing your modular home. Access your projects, AI renders, and technical drawings.",
-  alternates: { canonical: `${SITE_URL}/login` },
-  robots: { index: false, follow: true },
-  openGraph: {
-    title: "Sign In — ModulCA",
-    description: "Sign in to continue designing your modular home.",
-    url: `${SITE_URL}/login`,
-    images: [
-      {
-        url: "/og?title=Sign+In&subtitle=Continue+designing+your+modular+home",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("system");
+  return {
+    title: t("titles.login"),
+    description: t("loginDescription"),
+    alternates: { canonical: `${SITE_URL}/login` },
+    robots: { index: false, follow: true },
+  };
+}
 
 export default function LoginPage() {
   return <AuthForm mode="login" />;

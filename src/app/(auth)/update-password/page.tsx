@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { requestAccountEmail } from "@/shared/lib/accountEmail";
 import { getSupabase, isDemoMode } from "@/shared/lib/supabase";
+import { useUiText } from "@/i18n/useUiText";
 import { Lock, CheckCircle } from "lucide-react";
 
 /**
@@ -14,6 +15,7 @@ import { Lock, CheckCircle } from "lucide-react";
  */
 
 export default function UpdatePasswordPage() {
+  const tx = useUiText();
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -52,12 +54,12 @@ export default function UpdatePasswordPage() {
     setError(null);
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+      setError(tx("The password must have at least 6 characters."));
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError(tx("The two passwords are not the same."));
       return;
     }
 
@@ -72,7 +74,7 @@ export default function UpdatePasswordPage() {
 
     const sb = getSupabase();
     if (!sb) {
-      setError("Auth service not available.");
+      setError(tx("Auth service not available"));
       setLoading(false);
       return;
     }
@@ -80,7 +82,10 @@ export default function UpdatePasswordPage() {
     const { error: updateError } = await sb.auth.updateUser({ password });
 
     if (updateError) {
-      setError(updateError.message);
+      console.error("[update-password]", updateError.message); // English, from Supabase
+      setError(updateError.code === "same_password"
+        ? tx("The new password must be different from the old one.")
+        : tx("The password could not be changed. Ask for a new link and try again."));
     } else {
       setSuccess(true);
 
@@ -99,16 +104,16 @@ export default function UpdatePasswordPage() {
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-sm text-center">
         <CheckCircle className="mx-auto h-12 w-12 text-emerald-500 mb-4" />
         <h1 className="mb-2 text-2xl font-bold text-brand-teal-800">
-          Password Updated
+          {tx("Password changed")}
         </h1>
         <p className="mb-6 text-sm text-gray-500">
-          Your password has been successfully changed. Redirecting to your dashboard...
+          {tx("Your new password is active. We are taking you to your projects...")}
         </p>
         <Link
           href="/dashboard"
           className="inline-block rounded-lg bg-brand-teal-800 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-teal-700"
         >
-          Go to Dashboard
+          {tx("Go to your projects")}
         </Link>
       </div>
     );
@@ -122,33 +127,33 @@ export default function UpdatePasswordPage() {
         </div>
         <div>
           <h1 className="text-2xl font-bold text-brand-teal-800">
-            Set New Password
+            {tx("Set a new password")}
           </h1>
           <p className="text-sm text-gray-500">
-            Choose a strong password for your account.
+            {tx("Choose a strong password for your account.")}
           </p>
         </div>
       </div>
 
       {!sessionReady && !isDemoMode && (
         <div className="mb-4 rounded-lg bg-brand-amber-50 border border-brand-amber-200 px-3 py-2 text-xs text-brand-amber-700">
-          Verifying your reset link... If this takes too long,{" "}
+          {tx("We are checking your link. If it takes too long,")}{" "}
           <Link href="/reset-password" className="font-medium underline">
-            request a new one
+            {tx("ask for a new one")}
           </Link>.
         </div>
       )}
 
       {isDemoMode && (
         <div className="mb-4 rounded-lg bg-brand-amber-50 border border-brand-amber-200 px-3 py-2 text-xs text-brand-amber-700">
-          Demo mode — password update is simulated.
+          {tx("Demo mode: the password is not really changed.")}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
           <label htmlFor="password" className="mb-1 block text-xs font-medium text-gray-600">
-            New password
+            {tx("New password")}
           </label>
           <input
             id="password"
@@ -157,14 +162,14 @@ export default function UpdatePasswordPage() {
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength={6}
-            placeholder="Min. 6 characters"
+            placeholder={tx("At least 6 characters")}
             className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-teal-500 focus:ring-1 focus:ring-brand-teal-500"
           />
         </div>
 
         <div>
           <label htmlFor="confirm-password" className="mb-1 block text-xs font-medium text-gray-600">
-            Confirm new password
+            {tx("The new password once more")}
           </label>
           <input
             id="confirm-password"
@@ -173,7 +178,7 @@ export default function UpdatePasswordPage() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
             minLength={6}
-            placeholder="Type it again"
+            placeholder={tx("Type it again")}
             className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-teal-500 focus:ring-1 focus:ring-brand-teal-500"
           />
         </div>
@@ -189,13 +194,13 @@ export default function UpdatePasswordPage() {
           disabled={loading || (!sessionReady && !isDemoMode)}
           className="w-full rounded-lg bg-brand-amber-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-amber-600 disabled:opacity-60"
         >
-          {loading ? "Updating..." : "Update Password"}
+          {loading ? tx("Changing...") : tx("Change the password")}
         </button>
       </form>
 
       <p className="mt-5 text-center text-xs text-gray-500">
         <Link href="/login" className="font-medium text-brand-teal-800 hover:underline">
-          Back to Sign In
+          {tx("Back to Sign In")}
         </Link>
       </p>
     </div>

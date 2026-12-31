@@ -8,6 +8,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/features/auth/store";
+import { useUiText } from "@/i18n/useUiText";
+import { withReturnTo } from "@/shared/lib/returnTo";
+import { authHeaders } from "@/shared/lib/authHeaders";
 
 interface Props {
   slug: string;
@@ -25,6 +28,7 @@ export default function RatingWidget({
   showCount = true,
 }: Props) {
   const router = useRouter();
+  const tx = useUiText();
   const { userId, isAuthenticated } = useAuthStore();
   const [avg, setAvg] = useState(initialAvg);
   const [count, setCount] = useState(initialCount);
@@ -42,17 +46,18 @@ export default function RatingWidget({
       } catch {
         /* ignore */
       }
-      router.push(`/register?redirect=${encodeURIComponent(`/g/${slug}`)}`);
+      router.push(withReturnTo("/register", `/g/${slug}`));
       return;
     }
 
     setLoading(true);
     setFlash(null);
     try {
+      // The session is in the browser, so the server only knows who votes from this header.
       const res = await fetch("/api/renders/rate", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug, stars, userId }),
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
+        body: JSON.stringify({ slug, stars }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
@@ -66,11 +71,11 @@ export default function RatingWidget({
       setMyVote(stars);
       setAvg(data.ratingAvg);
       setCount(data.ratingCount);
-      setFlash(data.isOwner ? "Vote saved (owner, counts 0.5×)" : "Thanks for voting!");
+      setFlash(data.isOwner ? tx("Your vote is saved. On your own image it counts half.") : tx("Thank you for your vote!"));
       setTimeout(() => setFlash(null), 2500);
     } catch (err) {
       console.error("[rating]", err);
-      setFlash(err instanceof Error ? err.message : "Vote failed");
+      setFlash(tx("The vote could not be saved. Please try again."));
       setTimeout(() => setFlash(null), 3000);
     } finally {
       setLoading(false);
@@ -80,7 +85,7 @@ export default function RatingWidget({
   const displayValue = hover ?? myVote ?? Math.round(avg);
 
   return (
-    <div className="flex items-center gap-2" aria-label={`Rating: ${avg.toFixed(1)} of 5, ${count} votes`}>
+    <div className="flex items-center gap-2" role="group" aria-label={`${tx("Average rating:")} ${avg.toFixed(1)} / 5 (${count})`}>
       <div className="flex gap-0.5" onMouseLeave={() => setHover(null)}>
         {[1, 2, 3, 4, 5].map((n) => {
           const filled = n <= displayValue;
@@ -92,7 +97,7 @@ export default function RatingWidget({
               onClick={() => handleClick(n)}
               onMouseEnter={() => setHover(n)}
               className={`${starSize} transition-transform hover:scale-110 disabled:cursor-wait`}
-              aria-label={`Rate ${n} stars`}
+              aria-label={`${tx("Give this many stars:")} ${n}`}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -116,7 +121,7 @@ export default function RatingWidget({
             {showCount && <span className="ml-1">({count})</span>}
           </span>
         ) : (
-          <span className="text-brand-gray">No votes yet</span>
+          <span className="text-brand-gray">{tx("No votes yet")}</span>
         )}
       </div>
 

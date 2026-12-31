@@ -6,6 +6,7 @@ import { getSupabase } from "@/shared/lib/supabase";
 import { takeReturnTo } from "@/shared/lib/returnTo";
 import { accountBlockedText, isBlockedCallback } from "@/features/account-deletion/blockedText";
 import { afterSignIn } from "@/features/guest-project/guestProject";
+import { useUiText } from "@/i18n/useUiText";
 import { Loader2 } from "lucide-react";
 
 /**
@@ -34,6 +35,7 @@ function redirectTo(path: string) {
 }
 
 export default function AuthCallbackPage() {
+  const tx = useUiText();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -96,12 +98,12 @@ export default function AuthCallbackPage() {
         setTimeout(() => {
           subscription.unsubscribe();
           setError(
-            "Authentication timed out. Please try signing in again."
+            "Signing in took too long. Please try again."
           );
         }, 10000);
       } catch (err) {
         console.error("[ModulCA] Auth callback error:", err);
-        setError(err instanceof Error ? err.message : "Authentication failed");
+        setError("You could not be signed in");
       }
     };
 
@@ -112,13 +114,13 @@ export default function AuthCallbackPage() {
     return (
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-sm text-center">
         <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">
-          {error}
+          {tx(error)}
         </div>
         <a
           href="/login"
           className="inline-block rounded-lg bg-brand-teal-800 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-teal-700"
         >
-          Back to Sign In
+          {tx("Back to Sign In")}
         </a>
       </div>
     );
@@ -127,9 +129,9 @@ export default function AuthCallbackPage() {
   return (
     <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-sm text-center">
       <Loader2 className="mx-auto h-8 w-8 animate-spin text-brand-teal-600 mb-4" />
-      <p className="text-sm text-gray-500">Completing authentication...</p>
+      <p className="text-sm text-gray-500">{tx("Signing you in...")}</p>
       <p className="mt-2 text-xs text-gray-400">
-        You&apos;ll be redirected automatically.
+        {tx("You will be taken on automatically.")}
       </p>
     </div>
   );

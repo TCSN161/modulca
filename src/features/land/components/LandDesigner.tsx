@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useDataText } from "@/i18n/useDataText";
 import { useModuleText } from "@/i18n/useModuleText";
 import { useSearchParams } from "next/navigation";
@@ -41,6 +41,7 @@ export default function LandDesigner() {
   const projectId = useProjectId();
   const t = useTranslations("land");
   const tPreset = useTranslations("quickPresets");
+  const fmt = useFormatter();
   const d = useDataText();
   const { typeName } = useModuleText();
   const { phase, gridCells, setGridCells, setPhase } = useLandStore();
@@ -192,7 +193,7 @@ export default function LandDesigner() {
                 {t("quizApply", {
                   label: tPreset(`${quizRecommendedPreset.id}.label`),
                   modules: quizRecommendedPreset.modules,
-                  area: quizRecommendedPreset.area,
+                  area: `${fmt.number(quizRecommendedPreset.areaM2)} m²`,
                 })}
               </button>
             </div>
@@ -227,12 +228,12 @@ export default function LandDesigner() {
                           <span className="text-sm font-semibold text-brand-teal-800 group-hover:text-brand-teal-600">
                             {tPreset(`${preset.id}.label`)}
                           </span>
-                          <span className="text-[10px] font-bold text-gray-400">
-                            {preset.modules} {t("modShort")} · {preset.area}
+                          <span className="text-xs font-bold text-gray-500">
+                            {preset.modules} {t("modShort")} · {fmt.number(preset.areaM2)} m²
                             {exceedsLimit && ` · ⬆ ${t("upgrade")}`}
                           </span>
                         </div>
-                        <span className="text-[10px] text-gray-500">{tPreset(`${preset.id}.description`)}</span>
+                        <span className="text-xs text-gray-500">{tPreset(`${preset.id}.description`)}</span>
                       </div>
                     </button>
                   );
@@ -240,7 +241,7 @@ export default function LandDesigner() {
               </div>
               <button
                 onClick={() => setShowPresets(false)}
-                className="mt-2 w-full text-center text-[10px] text-gray-400 hover:text-gray-600 transition-colors"
+                className="mt-2 min-h-[44px] w-full text-center text-xs text-gray-500 underline hover:text-gray-700 transition-colors"
               >
                 {t("skip")}
               </button>
@@ -366,7 +367,7 @@ export default function LandDesigner() {
 
       <MobileStepFooter
         activeStep={1}
-        info={placedModules.length > 0 ? `${placedModules.length} ${t("modShort")} · ${builtAreaM2(placedModules)}m²` : undefined}
+        info={placedModules.length > 0 ? `${placedModules.length} ${t("modShort")} · ${fmt.number(builtAreaM2(placedModules))} m²` : undefined}
       />
     </div>
   );
