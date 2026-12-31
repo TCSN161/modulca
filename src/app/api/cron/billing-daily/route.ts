@@ -8,6 +8,8 @@
  * 4. Purge referral IP hashes older than 30 days.
  * 5. Inactivity: DRY RUN report only (counts + masked samples). Sends nothing, deletes nothing, writes no markers.
  * 6. Account deletions past the 30-day grace: report only; erases with ACCOUNT_PURGE_ENABLED=1 (features/account-deletion).
+ * 7. Retention: AI log and picture cache after 90 days, trashed projects after 30: counts only; deletes with
+ *    RETENTION_PURGE_ENABLED=1 (features/retention).
  * `?dry=1` → no writes at all (report only).
  */
 
@@ -23,6 +25,7 @@ import { isStripeTestKey } from "@/features/referral/rules";
 import { processReferrals, type StripeLike } from "@/features/referral/server";
 import { countStates, runAccountPurge } from "@/features/account-deletion/purge";
 import { isPurgeEnabled } from "@/features/account-deletion/rules";
+import { isRetentionEnabled, runRetention } from "@/features/retention/purge";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -122,6 +125,9 @@ export async function GET(req: NextRequest) {
   });
   report.accountDeletions = purge;
   if (purge.accounts.length) console.log("[billing-daily] account deletions:", purge.mode, countStates(purge));
+
+  // 7. retention
+  report.retention = await runRetention(sb, { now, execute: !dry && isRetentionEnabled() });
 
   return NextResponse.json(report, { headers: { "Cache-Control": "no-store" } });
 }

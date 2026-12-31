@@ -48,3 +48,12 @@ end $$;
 Abonamentul anulat și înscrierea la noutăți nu revin: omul le reia singur.
 
 Nu folosi `purge_soft_deleted_profiles()` din migrarea 008: șterge conturile fără fișierele lor.
+
+## Datele vechi (separat de conturi)
+Cod: `src/features/retention/purge.ts`, în aceeași sarcină zilnică. **Oprit** până când `RETENTION_PURGE_ENABLED` este exact `1`; până atunci doar numără, iar cifrele apar în `/admin`, sub cererile de ștergere.
+
+- Jurnalul AI (descrierile scrise) și imaginile din memoria comună: 90 de zile.
+- Proiectele din coș, cu imaginile lor: 30 de zile.
+- Nu se șterg: proiectele cu o comandă, cele ale căror imagini sunt folosite de o copie și cele ale unui cont în curs de închidere.
+
+Raportul din `/admin/analytics` și numărul de imagini din pâlnie văd după pornire numai ultimele 90 de zile.
