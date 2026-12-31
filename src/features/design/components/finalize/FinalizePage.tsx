@@ -177,8 +177,8 @@ export default function FinalizePage() {
                 return (
                   <span
                     key={type}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white"
-                    style={{ backgroundColor: mt?.color || "#888" }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-brand-charcoal"
+                    style={{ backgroundColor: `color-mix(in srgb, ${mt?.color || "#888888"} 40%, white)` }}
                   >
                     {typeName(type)} × {count}
                   </span>
@@ -232,7 +232,7 @@ export default function FinalizePage() {
 
             {/* Discounts */}
             {stats.sharedWallDiscount > 0 && (
-              <div className="flex justify-between text-sm text-emerald-600 mb-2 px-1">
+              <div className="flex justify-between text-sm text-emerald-700 mb-2 px-1">
                 <span>{tx("Shared wall savings")} (×{stats.sharedWalls})</span>
                 <span className="font-medium">-{eur(stats.sharedWallDiscount)}</span>
               </div>
@@ -253,13 +253,15 @@ export default function FinalizePage() {
             <div className="border-t border-brand-bone-300/60 pt-3">
               <div className="flex items-baseline justify-between">
                 <div>
-                  <div className="text-[10px] font-bold text-brand-olive-500 uppercase tracking-[0.08em]">{tx("Estimated Total")}</div>
+                  <div className="text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">{tx("Estimated Total")}</div>
                   <span className="text-2xl font-bold text-brand-charcoal" suppressHydrationWarning>{eur(Math.round(cost.grandTotal))}</span>
                 </div>
                 </div>
               <p className="mt-2 text-[11px] text-brand-gray">{td("estimateNote")}</p>
             </div>
           </div>
+
+          <div className="mb-6 empty:hidden"><P2PackageEntry /></div>
 
           <FinalizeProducts lines={cost.productLines} total={cost.productCost} projectId={projectId} />
 
@@ -346,7 +348,6 @@ export default function FinalizePage() {
           {/* Next steps */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
             <h2 className="text-lg font-semibold text-brand-teal-800 mb-4">{tx("What's Next?")}</h2>
-            <div className="mb-4 empty:hidden"><P2PackageEntry /></div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <FeatureGate requires="pdfPresentation" fallback={
                 <div className="text-center p-4 rounded-lg bg-gray-50 border border-dashed border-gray-200">

@@ -189,11 +189,11 @@ export const SECTIONS: QuizSection[] = [
     title: t("Partea practică", "Practical Constraints", "Praktisch"),
     subtitle: t("Buget, termen și teren", "Budget, timeline, and site", "Budget, planning en kavel"),
     questions: [
-      { id: "budget-range", text: t("Ce buget ai, aproximativ, pe m²?", "What is your approximate budget per m²?", "Wat is ongeveer je budget per m²?"), options: [
-        o("economy", "Economic: 800–1.200 €/m²", "Economy: €800-1,200/m²", "Voordelig: € 800–1.200/m²"),
-        o("standard", "Standard: 1.200–1.600 €/m²", "Standard: €1,200-1,600/m²", "Standaard: € 1.200–1.600/m²"),
-        o("premium", "Premium: 1.600–2.000 €/m²", "Premium: €1,600-2,000/m²", "Premium: € 1.600–2.000/m²"),
-        o("luxury", "Lux: peste 2.000 €/m²", "Luxury: €2,000+/m²", "Luxe: vanaf € 2.000/m²"),
+      { id: "budget-range", text: t("Ce nivel de finisaje ai în minte?", "What finish level do you have in mind?", "Welk afwerkingsniveau heb je in gedachten?"), options: [
+        o("economy", "Economic: finisaje simple, cost cât mai mic", "Economy — simple finishes, the lowest cost", "Voordelig: eenvoudige afwerking, zo laag mogelijke kosten"),
+        o("standard", "Standard: materiale bune", "Standard — good materials", "Standaard: goede materialen"),
+        o("premium", "Premium: finisaje mai scumpe", "Premium — more expensive finishes", "Premium: duurdere afwerking"),
+        o("luxury", "Lux: materiale făcute la comandă", "Luxury — bespoke materials", "Luxe: materialen op maat"),
       ] },
       { id: "timeline", text: t("Când vrei să te muți?", "When do you want to move in?", "Wanneer wil je erin?"), options: [
         o("asap", "Cât mai repede (3–6 luni)", "As soon as possible (3-6 months)", "Zo snel mogelijk (3–6 maanden)"),

@@ -5,6 +5,7 @@ import { SAMPLE_MODULES } from "../sample";
 import { sheetsFor } from "../projectData";
 import { titleBlockFields } from "../titleBlock";
 import { memoriuP2 } from "../memoriu";
+import { packageLevel, p3SaleEligibility } from "./eligibilityP3";
 import { BLOCK_UI, buildP2Inputs, p2Eligibility, projectNoFor } from "./eligibility";
 
 const DOSSIER = normalizeDossier({
@@ -17,7 +18,7 @@ const DOSSIER = normalizeDossier({
   outsideProtected: "yes",
   otherAnnexesM2: 0,
 });
-const mod = (over: Partial<ModuleConfig> = {}) => ({ ...SAMPLE_MODULES[0], ...over }) as ModuleConfig;
+const mod = (over: Partial<ModuleConfig> = {}) => ({ ...SAMPLE_MODULES[0], moduleType: "gazebo", layoutPreset: "picnic", ...over }) as ModuleConfig;
 
 describe("P2 eligibility", () => {
   it("low one-module annex, rural, outside protected zone, complete dossier → ok", () => {
@@ -27,6 +28,19 @@ describe("P2 eligibility", () => {
   it("blocks: not the low module", () => {
     expect(p2Eligibility([mod({ heightVariant: "medium" })], DOSSIER).reasons).toContain("not-low");
     expect(p2Eligibility([mod({ heightVariant: "standard" })], DOSSIER).ok).toBe(false);
+  });
+
+  it("blocks: a low annex whose use the law does not name goes to notification, on the page and at checkout", () => {
+    const uses: [string, string][] = [["sauna", "cabin"], ["garden-office", "desk-wide"], ["workshop", "workbench"], ["gazebo", "lounge"]];
+    for (const [moduleType, layoutPreset] of uses) {
+      const m = [mod({ moduleType, layoutPreset })];
+      expect(p2Eligibility(m, DOSSIER).reasons, moduleType).toEqual(["use"]);
+      expect(packageLevel(m, DOSSIER), moduleType).toBe("P3");
+      expect(p3SaleEligibility(m, { ...DOSSIER, p3: { intravilan: "yes", metropolitan: "no" } }).ok, moduleType).toBe(true);
+    }
+    const shed = [mod({ moduleType: "workshop", layoutPreset: "garden-shed" })];
+    expect(p2Eligibility(shed, DOSSIER).ok).toBe(true);
+    expect(packageLevel(shed, DOSSIER)).toBe("P2");
   });
 
   it("blocks: more than 20 m² cumulated (other annexes or 3 modules)", () => {

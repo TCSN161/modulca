@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "profile", "eclectic", "mixed", "personal"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["space-planning", "color-theory", "materials-in-architecture"]
 ---
@@ -53,4 +53,4 @@ A typical Eclectic Mixed home uses **5-8 modules** (each 3x3m = 9m2):
 
 ## Budget Indicator
 
-**Variable range: 1200-2000+ EUR/m2.** The eclectic approach allows maximum flexibility. Mixing high-end statement pieces with budget-friendly backgrounds keeps costs controllable. Reclaimed and vintage materials can reduce costs while adding character. The risk is scope creep -- each unique detail adds design and labor time. Total for a 6-module home (54m2 usable): approximately 65,000-108,000 EUR structure and finishes depending on selections.
+**Budget level: variable (any level finish).** The eclectic approach allows maximum flexibility. Mixing high-end statement pieces with budget-friendly backgrounds keeps costs controllable. Reclaimed and vintage materials can reduce costs while adding character. The risk is scope creep -- each unique detail adds design and labor time. The cost estimate in the app shows the price for your own design.

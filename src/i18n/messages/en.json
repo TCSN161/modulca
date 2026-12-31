@@ -597,7 +597,7 @@
         },
         "q3": {
           "question": "Do I need architectural training?",
-          "answer": "No. The 13-step guided flow walks you from site selection to indicative drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
+          "answer": "No. We guide you step by step, from the plot to indicative drawings. The AI consultant explains regulations, dimensions, and trade-offs in plain language. Professional architects get advanced tools in the Architect tier."
         },
         "q4": {
           "question": "What browsers are supported?",
@@ -650,7 +650,7 @@
         },
         "q2": {
           "question": "How does the Romanian building permit process work?",
-          "answer": "Six steps: (1) Certificat de Urbanism (CU) from primărie — 30 days, (2) Technical project (DTAC) signed by an architect, (3) Utility approvals (avize), (4) Autorizație de Construire — valid 12 months, (5) Construction with on-site supervision (diriginte de șantier), (6) Final inspection + cadastral registration (intabulare)."
+          "answer": "It depends on what you build. A small annex in a village may need no formalities or only a notification: see “How much does my annex cost?”. When a permit is needed, the steps are, in short: (1) the urbanism certificate (certificat de urbanism, CU), within 15 working days; (2) the approvals the certificate asks for; (3) the permit project (PAC, formerly DTAC), signed by an architect and the engineers needed; (4) the building permit, within 30 days of a complete file; you have 3 years to start the works; (5) construction; (6) the completion handover and the land book entry. The terms are from Romanian Law 169/2026. The town hall decides."
         },
         "q3": {
           "question": "How does the Dutch building permit process work?",
@@ -825,28 +825,24 @@
       "knowledgeLabel": "Knowledge base",
       "knowledgeValue": "212 articles, 17 categories",
       "aiLabel": "AI engines",
-      "aiValue": "19 render providers, 4 consultants",
+      "aiValue": "Images and advice from several AI providers",
       "tiersLabel": "Tiers",
       "tiersValue": "Explorer (free) → Constructor (€149.90/mo)"
     },
     "thesis": {
-      "title": "The market thesis",
+      "title": "The market",
       "romania": {
-        "title": "Romania modular market",
-        "p1": "~60,000 new single-family permits/year",
-        "p2": "Average turnkey build cost: €1,000–2,000/m²",
-        "p3": "Demand shifting from concrete to timber (EU Green Deal incentives)",
-        "p4": "Modular share: <3% today, projected 8–12% by 2030"
+        "title": "Romania",
+        "p1": "35,667 permits for residential buildings in 2024 (source: INS, the Romanian statistics institute)",
+        "p2": "We start with small timber annexes: garden office, studio, sauna"
       },
       "netherlands": {
-        "title": "Netherlands modular market",
-        "p1": "Government target: 100,000 new homes/year through 2030",
-        "p2": "Shortage of ~390,000 homes (2024 SCP data)",
-        "p3": "Kwaliteitsborger (2024) + BENG rules favor factory-built quality",
-        "p4": "Modular a priority in Woningbouw Impuls funding"
+        "title": "The Netherlands",
+        "p1": "About 384,000 homes short, 4.6% of the total, in 2026 (source: Volkshuisvesting Nederland)",
+        "p2": "Goal: 100,000 new homes a year (source: Rijksoverheid)"
       },
       "moat": {
-        "title": "Technology moat",
+        "title": "What ModulCA offers",
         "p1": "Brings together in one place: 3D configurator, AI renders, indicative cost and a guide to the permit route",
         "p2": "212-article knowledge base, used as a source by the AI consultant",
         "p3": "Several AI providers, so we do not depend on a single one and keep costs under control",
@@ -855,8 +851,8 @@
     },
     "founder": {
       "title": "From the founder",
-      "p1": "Housing in Central Europe has been priced out of reach for an entire generation. The fix is not more concrete — it's better-engineered, faster-built, more sustainable homes, designed with tools that today's buyers actually use.",
-      "p2": "ModulCA is the platform I wished existed when I spent years designing modular homes by hand. We combine the grid-based rigor of professional modular architecture with the accessibility of consumer software and the power of modern AI — so the next 100,000 Romanian and Dutch homes can be designed in an afternoon, permitted in weeks, and built in months instead of years.",
+      "p1": "A small timber building seems simple, until you want to know what it would look like, what it would cost and which papers you need. The answers are in different places and hard to follow if you do not work in construction.",
+      "p2": "I designed modular homes first by hand, then on a computer, and now with the help of AI. ModulCA opens that path to everyone: you place 3 × 3 m modules, see the building in 3D and get an indicative cost, before you talk to an architect or a builder. We start with small annexes.",
       "signature": "— Costin, Founder"
     },
     "mediaKit": {
@@ -1018,6 +1014,9 @@
     "confirm": "To confirm, also answer: {fields}"
   },
   "steps": {
+    "allSteps": "All steps",
+    "previousStep": "Previous step: {name}",
+    "nextStep": "Next step: {name}",
     "loading": "Loading step...",
     "choose": "Choose",
     "land": "Land",
@@ -1050,10 +1049,13 @@
     "reload": "Reload"
   },
   "featureGate": {
+    "freeAccountTitle": "With a free account",
+    "freeAccount": "Create a free account to use this feature.",
+    "createAccount": "Create account",
     "tierFeature": "{tier} Feature",
     "premiumFeature": "Premium Feature",
     "upgrade": "Upgrade to {tier} to unlock this feature.",
-    "startingAt": "Starting at €{price}/month",
+    "startingAt": "Starting at {price}/month",
     "seePlans": "See plans"
   },
   "moduleTypes": {
@@ -1252,7 +1254,7 @@
     "livePreview": "Live Preview",
     "moduleCount": "{count, plural, one {Module} other {Modules}}",
     "totalUsable": "{total}m² total / {usable}m² usable",
-    "gridTip": "Click on the grid to add modules. Each square represents a 3x3m prefabricated unit.",
+    "gridTip": "Click on the grid to add modules. Each square is one 3×3 m module.",
     "nextDesign": "Next: Design →",
     "backToChoose": "← Back to Choose",
     "searchAddress": "Search Address",
@@ -1411,7 +1413,7 @@
     "freeTier": "Free tier: 4 styles • Premium: all 8 styles",
     "autoApply": "Each style auto-applies floor, wall, and color materials to all modules.",
     "boardTitle": "Your Moodboard",
-    "boardText": "Collect inspiration — upload photos, paste URLs, or pick from our library. Drag to reorder.",
+    "boardText": "Collect pictures you like: upload, drag them here, paste them or pick from our library. Put them in folders, such as “Terrace” or “Colours”.",
     "hideLibrary": "Hide Library",
     "browseLibrary": "Browse Library",
     "autoFillTitle": "Add all curated images for this style",
@@ -1420,12 +1422,29 @@
     "uploadPhotos": "Upload Photos",
     "add": "Add",
     "curatedTitle": "Curated Library — click to add",
+    "folders": "Folders",
+    "allPictures": "All",
+    "newFolder": "New folder",
+    "renameFolder": "Rename folder",
+    "removeFolder": "Remove folder (pictures stay)",
+    "folderName": "Folder name",
+    "folderExample": "For example: Terrace",
+    "saveFolder": "Save folder",
+    "cancelFolder": "Cancel",
+    "moveToFolder": "Move to folder",
+    "noFolder": "No folder",
+    "emptyFolder": "The folder is empty. Add the first picture.",
+    "removePicture": "Remove picture",
+    "removed": "Picture removed.",
+    "undoRemove": "Put it back",
+    "working": "Adding…",
+    "linkHelp": "You need the address of the picture, not of the page: press and hold or right-click the picture and choose “Copy image address”.",
+    "problem_badLink": "We found no picture at this address. Copy the image address, not the page address, or save the picture and upload it.",
+    "problem_pinterestPage": "This is the link of a Pinterest page, not of a picture. Open the picture, copy the image address and paste it here.",
+    "problem_badFile": "One file could not be read. Use a JPG, PNG or WebP picture.",
     "added": "Added",
     "startBoard": "Start your moodboard",
-    "startBoardText": "Upload photos, browse library, or paste image URLs",
-    "source_upload": "upload",
-    "source_url": "url",
-    "source_curated": "curated",
+    "startBoardText": "Upload pictures, drag them here or pick from the library",
     "webImage": "Web image",
     "pins": "{count, plural, one {# pin} other {# pins}} on your board"
   },
@@ -1689,6 +1708,23 @@
           "text": "Timber lets through far less heat than steel, and the insulation sits inside the wall."
         }
       },
+      "build": {
+        "title": "Three ways to build it",
+        "text": "The module is a design rule, not always a box that arrives finished. The plan stays the same; you choose the way of building with the producer.",
+        "whole": {
+          "title": "Complete modules",
+          "text": "Made in a workshop and delivered finished, one by one. Fewer days of work in your garden. You need a road, a gate and space for a crane."
+        },
+        "panels": {
+          "title": "Prefabricated panels",
+          "text": "Walls, floor and roof are made in a workshop and assembled at your place. Easier to bring in when the road or the gate is narrow."
+        },
+        "site": {
+          "title": "Built on site",
+          "text": "Built from zero, right in your garden. No very large parts to bring in, but the work at your place takes longer and depends on the weather."
+        },
+        "note": "Each producer says which ways they offer, at what price and how long it takes. If your paperwork requires an annex that can be dismantled, the joints must come apart, whichever way you choose."
+      },
       "compare": {
         "title": "Compared with a converted container",
         "text": "A shipping container is made to carry goods. It can become a place to spend time in, but with extra work. Here are the differences, good and bad.",
@@ -1696,6 +1732,7 @@
         "module": "Timber module",
         "better": "better suited here",
         "when": "When a container is better: for storage, a building site or something you move often. For a place where you live, work or have guests, we think a timber module suits better.",
+        "more": "Read the full comparison",
         "note": "Container: sizes from the ISO 668 standard. Module: design sizes. We do not have a built module yet, and no engineer has checked the structure and insulation."
       },
       "rows": {
@@ -1722,7 +1759,12 @@
         "transport": {
           "title": "Transport",
           "container": "Standard width, easy to move on an ordinary truck.",
-          "module": "At 3 m wide, transport may need a special permit."
+          "module": "A complete module, 3 m wide, may need a special permit. Panels are easier to transport."
+        },
+        "access": {
+          "title": "Difficult access",
+          "container": "It arrives whole, so it needs a road, a gate and space to unload.",
+          "module": "It can be brought in as panels or built on site."
         },
         "ready": {
           "title": "How soon you have it",
@@ -1768,13 +1810,13 @@
       },
       "produce": {
         "title": "It gets built",
-        "who": "By a producer",
-        "text": "After you accept a quote and the paperwork is in order. The producer sets the lead time."
+        "who": "In a workshop or in your garden",
+        "text": "Complete modules, panels or built on site. After you accept a quote and the paperwork is in order; the producer sets the lead time."
       },
       "deliver": {
         "title": "It gets delivered",
         "who": "Producer and transport",
-        "text": "Check access early: road width, gate, space for a crane."
+        "text": "Check the road and the gate early. Complete modules also need space for a crane."
       },
       "move": {
         "title": "You move in",
@@ -1795,7 +1837,7 @@
       },
       "transport": {
         "title": "Transport and assembly",
-        "text": "Distance, site access and the crane. Check early how wide the road and gate are and where the crane can stand."
+        "text": "It depends on how you build: complete modules, panels or on site. Distance, road, gate and space for a crane matter too."
       },
       "utilities": {
         "title": "Utility connections",
@@ -1832,6 +1874,10 @@
       "included": {
         "q": "What is included?",
         "a": "It differs between producers. Ask for a list of included, excluded and separately paid items: foundation, transport, crane, connections, paperwork, VAT."
+      },
+      "ways": {
+        "q": "Do the modules only come ready-made?",
+        "a": "No. The annex can be made from complete modules brought one by one, from prefabricated panels assembled at your place, or built from zero on site. You choose with the producer, by access, price and time. ModulCA designs; the producer builds."
       },
       "built": {
         "q": "Have you built these models?",
@@ -1870,8 +1916,8 @@
       "area": "Footprint",
       "height": "Height",
       "heightValue": "3.30 / 3.00 / ≤ 2.50 m",
-      "start": "Start a project with these modules",
-      "startNote": "The project starts with the same module types in the same order. You pick the furnishing on the platform; it may differ from the picture.",
+      "start": "Try this model, no account needed",
+      "startNote": "The project starts with the same module types in the same order and stays in your browser until you create an account. You pick the furnishing on the platform; it may differ from the picture.",
       "fits": "What fits",
       "route": "Permits (Romania)",
       "related": "Other uses"
@@ -1898,8 +1944,8 @@
         "b3": "Insulation and cable routes sit inside the wall.",
         "b4": "There is room for a small sofa too: the office doubles as a reading spot.",
         "height": "For daily work we recommend the medium module (3.00 m total, about 2.40 m clear) or the tall one (3.30 m, about 2.70 m clear). The low module (about 1.90 m clear) is too low for an office. The low sunk module keeps 2.50 m above ground, as the no-formalities route requires, and has about 2.20 m clear; for an office, though, the use itself is to be confirmed, so do not rely on the height alone.",
-        "route": "Likely a notification (P3). The law does not name an office among the annexes without formalities, and a room you work in every day may not count as an annex. In rural areas, with the medium or tall module, the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
-        "pkg": "With the medium or tall module, the matching package is P3 (notification). P2 applies only if the town hall confirms that the office counts as an annex without formalities.",
+        "route": "Likely a notification. The law does not name an office among the annexes without formalities, and a room you work in every day may not count as an annex. In rural areas, with the medium or tall module, the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
+        "pkg": "With the medium or tall module, the matching file is the one with a notification. The one without formalities applies only if the town hall confirms that the office counts as an annex without formalities.",
         "q1": "Can I work in the garden office in winter?",
         "a1": "The walls and roof are insulated, but we do not promise an energy performance: annexes under 50 m² have no minimum energy requirements. Heating (an electric radiator, for example) is chosen with an installer, based on how much you use the office.",
         "q2": "Do I need power and internet?",
@@ -1932,8 +1978,8 @@
         "b3": "The gazebo next door gives you a place to cool down and rest, sheltered from sun and rain.",
         "b4": "The front door and solid walls keep it private.",
         "height": "We recommend the medium module (3.00 m total, about 2.40 m clear): the cabin needs at least 2.0 m of height, and the hot air has room above the bench. The low module does not suit a sauna. The low sunk module (about 2.20 m clear, 2.50 m above ground) fits technically, but for a sauna the likely route stays a notification, because the law does not name the sauna among the annexes without formalities.",
-        "route": "Likely a notification (P3), to be confirmed. The sauna is not named in the law among the annexes without formalities. In rural areas the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
-        "pkg": "The matching package is P3 (notification), with the medium module. A licensed electrician connects the heater.",
+        "route": "Likely a notification, to be confirmed. The sauna is not named in the law among the annexes without formalities. In rural areas the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
+        "pkg": "The matching file is the one with a notification, with the medium module. A licensed electrician connects the heater.",
         "q1": "Which heater fits?",
         "a1": "The cabin is designed for a wall-mounted electric heater of about 6 kW. The electrician chooses the exact model, the breaker and the cable from the manufacturer's data.",
         "q2": "Can I use a wood-burning stove?",
@@ -1956,8 +2002,8 @@
         "b3": "The second module holds the desk, the sketches or a sofa for breaks.",
         "b4": "Work dries in peace, and the smell of paint stays out of the house.",
         "height": "We recommend the medium module (3.00 m total, about 2.40 m clear) or the tall one (3.30 m, about 2.70 m clear): large canvases and the easel need height. The low module does not suit. The low sunk module (about 2.20 m clear) keeps the height of the no-formalities route, but for a studio you work in every day, the use itself is to be confirmed.",
-        "route": "Likely a notification (P3), to be confirmed. The law does not name an artist studio, and a room you work in for hours may not count as an annex. In rural areas, with the medium or tall module, the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
-        "pkg": "With the medium or tall module, the matching package is P3 (notification).",
+        "route": "Likely a notification, to be confirmed. The law does not name an artist studio, and a room you work in for hours may not count as an annex. In rural areas, with the medium or tall module, the likely route is a notification; in town, usually a building permit. The urbanism certificate decides.",
+        "pkg": "With the medium or tall module, the matching file is the one with a notification.",
         "q1": "Can I have a roof light?",
         "a1": "Not yet: a skylight is planned for later. For now the light comes from the north window and, as an option, from panoramic glazing.",
         "q2": "How large can a canvas be?",
@@ -1990,8 +2036,8 @@
         "b3": "Two modules stay under 20 m² of footprint; note that the limit adds up with the other annexes on the plot.",
         "b4": "The facade and the lighting are chosen from the options below.",
         "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the worktop and stay under the height limit, if the town hall confirms the no-formalities route and the site passes the check. The low module (about 1.90 m clear) is the fallback. The medium module is airier and goes with a notification.",
-        "route": "Likely a notification (P3): the cautious option. The law names the summer kitchen but not the lounge, even if it resembles a covered terrace. So we do not rely on the no-formalities route. Closed with glass it becomes a room. In a town or a protected zone you usually need a building permit. The urbanism certificate decides.",
-        "pkg": "Likely P3 (notification). If the town hall confirms in writing that no formalities are needed, P2 fits, with the low or low sunk module. Water and drainage for the sink are connected separately, by a plumber.",
+        "route": "Likely a notification: the cautious option. The law names the summer kitchen but not the lounge, even if it resembles a covered terrace. So we do not rely on the no-formalities route. Closed with glass it becomes a room. In a town or a protected zone you usually need a building permit. The urbanism certificate decides.",
+        "pkg": "Likely the file with a notification. If the town hall confirms in writing that no formalities are needed, the one without formalities fits, with the low or low sunk module. Water and drainage for the sink are connected separately, by a plumber.",
         "q1": "Does it work next to a pool?",
         "a1": "Yes, as a place to sit and cook. A shower, a changing room or the pool equipment need other modules and probably another permit route.",
         "q2": "Can I close the lounge with glass?",
@@ -2024,8 +2070,8 @@
         "b3": "The door is at the front, and the other three walls stay solid, for shelves and tools.",
         "b4": "The same module also has a storage layout, if your needs change.",
         "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground): you stand straight at the bench and stay under the height limit, if the town hall confirms the no-formalities route and the site passes the check. The low module (about 1.90 m clear) is cramped for standing work. If you spend hours in the workshop, the medium module (about 2.40 m clear) is more comfortable, with a notification.",
-        "route": "Likely a notification (P3): the cautious option. The law names the shed; a workshop would fall under \"and the like\", which is not certain, so we do not rely on the no-formalities route. In a town or a protected zone you usually need a building permit. The urbanism certificate decides.",
-        "pkg": "Likely P3 (notification). If the town hall confirms in writing that no formalities are needed, P2 fits, with the low or low sunk module.",
+        "route": "Likely a notification: the cautious option. The law names the shed; a workshop would fall under \"and the like\", which is not certain, so we do not rely on the no-formalities route. In a town or a protected zone you usually need a building permit. The urbanism certificate decides.",
+        "pkg": "Likely the file with a notification. If the town hall confirms in writing that no formalities are needed, the one without formalities fits, with the low or low sunk module.",
         "q1": "Can I use large power tools?",
         "a1": "Yes, if the electrical installation is sized for them. A licensed electrician sets the sockets, breakers and the cable from the house.",
         "q2": "What about dust and sawdust?",
@@ -2068,8 +2114,8 @@
         "b3": "The law names the summer kitchen among the annexes that can go without formalities in rural areas, if the conditions are met.",
         "b4": "The grill stands outside the roof line, at least 61 cm from combustible materials.",
         "height": "We recommend the low sunk module: it stays at 2.50 m above ground, as the no-formalities route requires, and has about 2.20 m clear, enough to stand straight at the worktop. It needs a site check (groundwater, drainage). The low module (about 1.90 m clear) is the fallback if the site does not allow sinking, but it is cramped for a tall person. If you accept a notification, the medium module (about 2.40 m clear) is the most comfortable.",
-        "route": "Likely no formalities (P2), with conditions. The law names the summer kitchen. The conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable, timber or metal, and in line with local rules. If one is missing, a notification or a permit follows. The urbanism certificate decides.",
-        "pkg": "With the low or low sunk module, the matching package is P2 (no formalities). Water and drainage are connected separately, by a plumber.",
+        "route": "Likely no formalities, with conditions. The law names the summer kitchen. The conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable, timber or metal, and in line with local rules. If one is missing, a notification or a permit follows. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module, the matching file is the one without formalities. Water and drainage are connected separately, by a plumber.",
         "q1": "Can I have running water and a drain?",
         "a1": "Yes, but a plumber makes the connections separately, and the drain must lead to the sewer or to a solution allowed locally. In winter the pipes are drained unless they are protected from frost.",
         "q2": "Can I close the kitchen with glass in winter?",
@@ -2092,8 +2138,8 @@
         "b3": "The law names the shed among the annexes that can go without formalities in rural areas, if the conditions are met.",
         "b4": "The facade can match the house: natural, grey or black timber, or metal sheet.",
         "height": "For storage the low module (about 1.90 m clear) is enough, the simplest option on the no-formalities route. We still recommend the low sunk module (about 2.20 m clear, still 2.50 m above ground), so you walk in without stooping, if the site passes the check.",
-        "route": "Likely no formalities (P2), with conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable and in line with local rules. In town it usually needs a permit. The urbanism certificate decides.",
-        "pkg": "With the low or low sunk module: P2 (no formalities).",
+        "route": "Likely no formalities, with conditions: rural area, next to a single-family home, at most 20 m² together with the other annexes, at most 2.50 m high, no foundation, demountable and in line with local rules. In town it usually needs a permit. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module: the file without formalities.",
         "q1": "What does the shed stand on?",
         "a1": "On pads or slabs laid on the ground, without poured concrete, so it stays demountable and on the no-formalities route. Screw piles are to be confirmed with the town hall. The low sunk module sits in a drained gravel dish, also without concrete.",
         "q2": "Can I keep petrol for the lawnmower there?",
@@ -2116,8 +2162,8 @@
         "b3": "Three layouts in the app: table with benches, seating corner or loungers.",
         "b4": "It can join a summer kitchen or a sauna under the same roof.",
         "height": "We recommend the low sunk module (about 2.20 m clear, 2.50 m above ground), so you walk under the roof without stooping; it needs a site check. The low module (about 1.90 m clear) is the simplest option on the no-formalities route. The medium module gives more air, but usually needs a notification.",
-        "route": "Likely no formalities (P2), to be confirmed. The law names covered terraces, but does not say clearly where a fixed gazebo belongs. In rural areas, with the low or low sunk module and no foundation, the likely route is the one without formalities; otherwise, a notification or a permit. The urbanism certificate decides.",
-        "pkg": "With the low or low sunk module: P2 (no formalities).",
+        "route": "Likely no formalities, to be confirmed. The law names covered terraces, but does not say clearly where a fixed gazebo belongs. In rural areas, with the low or low sunk module and no foundation, the likely route is the one without formalities; otherwise, a notification or a permit. The urbanism certificate decides.",
+        "pkg": "With the low or low sunk module: the file without formalities.",
         "q1": "Can I close the gazebo later?",
         "a1": "A gazebo closed with walls or glass becomes a room and can change the permit route. Decide beforehand, and ask the town hall if you want to close it.",
         "q2": "Does an open gazebo stand up to wind?",
@@ -2173,7 +2219,7 @@
       "recommended": "Recommended",
       "routeNote": "This is the likely route, not a promise. The urbanism certificate decides; you can also ask the town hall in writing which regime the works fall under.",
       "packageTitle": "What the documentation package contains",
-      "p2Title": "P2 · No formalities (low or low sunk module)",
+      "p2Title": "No formalities (low or low sunk module)",
       "p2": {
         "i1": "Simplified technical report and the art. 299 compliance sheet, point by point",
         "i2": "Dimensioned 1:50 drawings: plan, section, elevations and roof, with a title block on every sheet",
@@ -2182,7 +2228,7 @@
         "i5": "A reception report template and the building logbook prepared: reception is compulsory even for works without formalities",
         "i6": "For the low sunk module: the site checklist and the base detail"
       },
-      "p3Title": "P3 · Notification (medium or tall module) · coming soon",
+      "p3Title": "With a notification (medium or tall module) · coming soon",
       "p3": {
         "i1": "The F-NOT_01 notification form pre-filled and the list of documents to file",
         "i2": "A simplified technical project, ready for the signature of an architect and an engineer with signing rights",

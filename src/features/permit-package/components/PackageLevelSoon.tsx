@@ -1,15 +1,16 @@
 /**
- * 5.34 — "coming soon" card for the P3 / P4 package: the level, why it is not
+ * 5.34 — "coming soon" card for a package that is not on sale: the level, why it is not
  * P2, and the documents it will contain (documents.ts). No price, no checkout.
  */
 import type { UiLocale } from "@/features/design/rules/uiText";
 import { documentsFor } from "../documents";
+import type { GeneratedLevel } from "../levels";
 import type { FoundationVariant } from "../types";
 import { BLOCK_UI, type P2BlockReason } from "../sales/eligibility";
 import { LEVEL_INTRO, SOON_UI } from "../sales/levelUi";
 
 interface Props {
-  level: "P3" | "P4";
+  level: GeneratedLevel;
   lang: UiLocale;
   foundation?: FoundationVariant;
   /** P2 hard blocks that explain why the project needs this level. */
@@ -24,7 +25,6 @@ export default function PackageLevelSoon({ level, lang, foundation, reasons, dos
     <section className="rounded-xl border border-gray-200 bg-white p-5 space-y-4" data-testid="package-soon" data-level={level}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded bg-brand-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-800">{SOON_UI.badge[lang]}</span>
-        <span className="text-xs font-semibold text-brand-teal-800">{level}</span>
       </div>
       <p className="text-sm text-gray-700">{LEVEL_INTRO[level][lang]}</p>
       <p className="text-sm text-gray-600">{SOON_UI.text[lang]}{dossierShown && ` ${SOON_UI.dossierHint[lang]}`}</p>
@@ -45,7 +45,7 @@ export default function PackageLevelSoon({ level, lang, foundation, reasons, dos
         </ul>
       </div>
 
-      <p className="text-xs text-gray-500">{SOON_UI.lowerHint[lang]}</p>
+      {level !== "P2" && <p className="text-xs text-gray-500">{SOON_UI.lowerHint[lang]}</p>}
     </section>
   );
 }

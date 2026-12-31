@@ -20,8 +20,14 @@ import { LEADS_UI as T, ROUTE_UI } from "../i18n";
 import { buildProjectSummary } from "../summary";
 import { Field, Honeypot, NewsConsent, NewsResult, PrivacyNote, SendError, TextField } from "./fields";
 import { useMoney } from "@/i18n/useMoney";
+import type { ProjectPrice } from "@/features/annex-calculator/projectPrices";
+import { DOSSIER_ROUTE, dossierPrice } from "@/features/annex-calculator/annexDossierText";
 
-export default function QuoteRequest({ kind = "quote" }: { kind?: "quote" | "consultation" }) {
+export default function QuoteRequest({ kind = "quote", file }: {
+  kind?: "quote" | "consultation";
+  /** The annex file the person asks for: shown in the summary and sent with the request. */
+  file?: ProjectPrice;
+}) {
   const { eur } = useMoney();
   const lang = useLocale() as Locale;
   const projectId = useProjectId();
@@ -45,10 +51,10 @@ export default function QuoteRequest({ kind = "quote" }: { kind?: "quote" | "con
     return subscribeSelectedProducts(() => setSelectedProducts(getSelectedProducts()));
   }, [projectId]);
 
-  const project = useMemo(
-    () => buildProjectSummary({ modules, finishLevel, selectedProducts, routeInputs, typeName, lang }),
-    [modules, finishLevel, selectedProducts, routeInputs, typeName, lang],
-  );
+  const project = useMemo(() => {
+    const p = buildProjectSummary({ modules, finishLevel, selectedProducts, routeInputs, typeName, lang });
+    return p && file ? { ...p, file: { route: file.route, eur: file.eur } } : p;
+  }, [modules, finishLevel, selectedProducts, routeInputs, typeName, lang, file]);
   const quote = kind === "quote";
 
   const submit = async (e: FormEvent) => {
@@ -63,10 +69,10 @@ export default function QuoteRequest({ kind = "quote" }: { kind?: "quote" | "con
 
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-5" data-testid={`${kind}-request`}>
-      <h2 className="text-base font-bold text-brand-teal-800">{(quote ? T.quoteTitle : T.consultTitle)[lang]}</h2>
+      <h2 className="text-base font-bold text-brand-teal-800">{(file ? T.fileTitle : quote ? T.quoteTitle : T.consultTitle)[lang]}</h2>
       {outcome === "ok" ? (
         <div role="status" className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4" data-testid={`${kind}-sent`}>
-          <p className="text-sm font-semibold text-emerald-900">{(quote ? T.quoteSent : T.consultSent)[lang]}</p>
+          <p className="text-sm font-semibold text-emerald-900">{(quote && !file ? T.quoteSent : T.consultSent)[lang]}</p>
           <p className="mt-1 text-sm text-emerald-900">{T.replyTime[lang]}</p>
           <NewsResult outcome={newsOutcome} lang={lang} />
         </div>
@@ -74,7 +80,7 @@ export default function QuoteRequest({ kind = "quote" }: { kind?: "quote" | "con
         <p className="mt-2 text-sm text-gray-600">{T.noProject[lang]}</p>
       ) : (
         <form onSubmit={submit} className="relative mt-1 space-y-4">
-          <p className="text-sm text-gray-600">{(quote ? T.quoteText : T.consultText)[lang]}</p>
+          <p className="text-sm text-gray-600">{(file ? T.fileText : quote ? T.quoteText : T.consultText)[lang]}</p>
           <Honeypot value={f.website} onChange={(website) => set({ website })} />
           <div className="rounded-lg bg-gray-50 p-3 text-sm" data-testid="quote-summary">
             <p className="mb-1.5 text-xs font-semibold text-gray-600">{T.included[lang]}</p>
@@ -85,8 +91,17 @@ export default function QuoteRequest({ kind = "quote" }: { kind?: "quote" | "con
               <dd>{project.modules} {(project.modules === 1 ? T.module : T.modules)[lang]}, {project.areaM2} m²</dd>
               <dt className="text-gray-500">{T.sumPrice[lang]}</dt>
               <dd>{eur(project.estimateEur)}</dd>
-              <dt className="text-gray-500">{T.sumRoute[lang]}</dt>
-              <dd>{project.likelyRoute ? ROUTE_TEXT[project.likelyRoute][lang] : ROUTE_UI[project.route][lang]}</dd>
+              {file ? (
+                <>
+                  <dt className="text-gray-500">{T.sumFile[lang]}</dt>
+                  <dd>{DOSSIER_ROUTE[file.route][lang]}, {dossierPrice(file, lang, eur)}</dd>
+                </>
+              ) : (
+                <>
+                  <dt className="text-gray-500">{T.sumRoute[lang]}</dt>
+                  <dd>{project.likelyRoute ? ROUTE_TEXT[project.likelyRoute][lang] : ROUTE_UI[project.route][lang]}</dd>
+                </>
+              )}
             </dl>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">

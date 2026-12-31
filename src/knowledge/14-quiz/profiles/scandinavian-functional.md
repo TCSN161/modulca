@@ -5,7 +5,7 @@ category: "quiz"
 tags: ["quiz", "profile", "scandinavian", "functional", "hygge"]
 sources: ["ModulCA Design Research"]
 difficulty: "beginner"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["space-planning", "natural-light-biophilic", "design-process"]
 ---
@@ -51,4 +51,4 @@ A typical Scandinavian Functional home uses **4-6 modules** (each 3x3m = 9m2):
 
 ## Budget Indicator
 
-**Mid range: 1200-1600 EUR/m2.** The restrained palette and standard geometries keep costs contained. Quality is in the details and proportions rather than expensive materials. Total for a 4-module home (36m2 usable): approximately 43,000-58,000 EUR structure and finishes.
+**Budget level: mid (Standard finish).** The restrained palette and standard geometries keep costs contained. Quality is in the details and proportions rather than expensive materials. The cost estimate in the app shows the price for your own design.

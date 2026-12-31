@@ -14,12 +14,17 @@ import Moodboard from "./Moodboard";
 import StepNav from "../shared/StepNav";
 import MobileStepFooter from "../shared/MobileStepFooter";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useAnnexPackageHref } from "@/features/annex-calculator/useAnnexPackageHref";
+import { DOSSIER_TEXT } from "@/features/annex-calculator/annexDossierText";
+import { uiLocale } from "../../rules/uiText";
 
 export default function StylePage() {
   const projectId = useProjectId();
   const t = useTranslations("style");
   const d = useDataText();
   const locale = useLocale();
+  const lang = uiLocale(locale);
+  const packageHref = useAnnexPackageHref();
   const styleDirection = useDesignStore((s) => s.styleDirection);
   const styleDescription = useDesignStore((s) => s.styleDescription);
   const stylePhoto = useDesignStore((s) => s.stylePhoto);
@@ -74,7 +79,7 @@ export default function StylePage() {
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={4} />
+        <StepNav activeStep={4} heading />
         <div className="flex items-center gap-3">
           <button
             onClick={handleSave}
@@ -157,6 +162,7 @@ export default function StylePage() {
           value={styleDescription}
           onChange={(e) => setStyleDescription(e.target.value)}
           placeholder={t("describeShort")}
+          aria-label={t("describeShort")}
           className="w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700 placeholder-gray-400 focus:border-brand-amber-500 focus:outline-none resize-none"
           rows={4}
         />
@@ -207,6 +213,7 @@ export default function StylePage() {
             value={styleDescription}
             onChange={(e) => setStyleDescription(e.target.value)}
             placeholder={t("describeLong")}
+            aria-label={t("describeLong")}
             className="w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700 placeholder-gray-400 focus:border-brand-amber-500 focus:outline-none focus:ring-1 focus:ring-brand-amber-500 resize-none"
             rows={5}
           />
@@ -298,6 +305,12 @@ export default function StylePage() {
                   </span>
                 )}
               </p>
+              {packageHref && !canUsePremiumStyles && (
+                <p className="mb-5 rounded-xl border border-brand-bone-300 bg-white px-4 py-3 text-sm text-gray-600" data-testid="style-annex-note">
+                  {DOSSIER_TEXT.stylesNote[lang]}{" "}
+                  <Link href={packageHref} className="font-semibold text-brand-teal-800 underline">{DOSSIER_TEXT.lockCta[lang]}</Link>
+                </p>
+              )}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {STYLE_DIRECTIONS.map((style) => {
                   const isPremiumStyle = style.tier === "premium";
@@ -314,6 +327,8 @@ export default function StylePage() {
                       {/* Hero image */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden">
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={style.heroImage}
                           alt={d(style.label)}
                           className="absolute inset-0 h-full w-full object-cover"
@@ -345,7 +360,9 @@ export default function StylePage() {
                         <p className="mt-1.5 text-[11px] text-gray-500 leading-relaxed line-clamp-2">
                           {d(style.description)}
                         </p>
-                        {isLocked ? (
+                        {isLocked && packageHref ? (
+                          <p className="mt-3 rounded-lg bg-gray-100 px-3 py-2 text-center text-xs font-semibold text-gray-600">{DOSSIER_TEXT.styleLocked[lang]}</p>
+                        ) : isLocked ? (
                           <Link
                             href="/pricing"
                             className="mt-3 block w-full rounded-lg border-2 border-brand-amber-400 px-3 py-2 text-center text-xs font-semibold text-brand-amber-600 hover:bg-brand-amber-50 transition-colors"
@@ -389,7 +406,7 @@ export default function StylePage() {
 
               {/* Color Palette */}
               <section className="mb-8">
-                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-500 uppercase tracking-[0.08em]">
+                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
                   {t("palette")}
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 md:gap-5">
@@ -409,7 +426,7 @@ export default function StylePage() {
 
               {/* Primary Materials — circular swatches */}
               <section className="mb-8">
-                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-500 uppercase tracking-[0.08em]">
+                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
                   {t("materials")}
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 md:gap-5">
@@ -487,6 +504,8 @@ export default function StylePage() {
                       style={{ backgroundColor: selectedStyle.moodColors[i] }}
                     >
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={img.url}
                         alt={d(img.label)}
                         className="absolute inset-0 h-full w-full object-cover"

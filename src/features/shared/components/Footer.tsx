@@ -26,7 +26,7 @@ export default function Footer() {
             <p className="mt-2 text-xs text-brand-gray leading-relaxed">
               {t("tagline")}
             </p>
-            <p className="mt-1 text-[10px] text-brand-gray/80">
+            <p className="mt-1 text-[10px] text-brand-gray">
               {t("companyInfo")}
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function Footer() {
             <p className="text-xs text-brand-gray">
               &copy; {new Date().getFullYear()} ModulCA. {t("allRights")}.
             </p>
-            <p className="text-[10px] text-brand-gray/60 mt-1">
+            <p className="text-[10px] text-brand-gray mt-1">
               {t("madeIn")} &mdash; {t("network")}
             </p>
           </div>

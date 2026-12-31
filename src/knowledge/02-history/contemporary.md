@@ -66,7 +66,7 @@ ModulCA sits at the intersection of contemporary architecture's biggest themes:
 - **Modular construction**: Factory-built efficiency — the construction method of the future
 - **Sustainability**: nZEB performance, circular design, renewable energy
 - **Biophilic design**: Natural materials, green roofs, nature connection
-- **Digital design**: 13-step platform — computational design for everyone
+- **Digital design**: 14-step platform — computational design for everyone
 - **Social purpose**: Affordable modular homes address the housing crisis (NL: 900,000 homes needed)
 
 ## References

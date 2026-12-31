@@ -2,7 +2,9 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "@/shared/components/SiteLink";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import type { Locale } from "@/i18n/config";
+import { OLD_LAW_ARTICLES, categoryLabel, countryLabel, levelLabel } from "@/features/library/articleText";
 import { ARTICLES, CATEGORIES, REGIONS } from "@/knowledge/_index";
 import { CATEGORY_DEFINITIONS } from "@/knowledge/_taxonomy";
 import type { KBDocumentMeta } from "@/knowledge/_types";
@@ -181,6 +183,7 @@ function ArticleDetail({
   onToggleBookmark?: () => void;
 }) {
   const t = useTranslations("library.detail");
+  const lang = useLocale() as Locale;
   const tBookmarks = useTranslations("library.bookmarks");
   const region = article.region
     ? REGIONS.find((r) => r.code === article.region)
@@ -246,7 +249,7 @@ function ArticleDetail({
       {/* Metadata badges */}
       <div className="mb-4 flex flex-wrap gap-2">
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${difficultyColor(article.difficulty)}`}>
-          {article.difficulty}
+          {levelLabel(article.difficulty, lang)}
         </span>
         {region && (
           <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
@@ -377,6 +380,7 @@ function ArticleCard({
   onToggleBookmark?: () => void;
 }) {
   const tBookmarks = useTranslations("library.bookmarks");
+  const lang = useLocale() as Locale;
   const region = article.region ? REGIONS.find((r) => r.code === article.region) : null;
 
   return (
@@ -397,7 +401,7 @@ function ArticleCard({
           </div>
           <div className="mt-1.5 flex items-center gap-2">
             <span className={`rounded-full px-1.5 py-0 text-[10px] font-medium ${difficultyColor(article.difficulty)}`}>
-              {article.difficulty}
+              {levelLabel(article.difficulty, lang)}
             </span>
             <span className="text-[11px] text-gray-400 truncate">
               {article.tags.slice(0, 4).join(" · ")}
@@ -434,6 +438,7 @@ function ArticleCard({
 
 export default function LibraryPage() {
   const t = useTranslations("library");
+  const lang = useLocale() as Locale;
   const effectiveTier = useAuthStore((s) => {
     const { getEffectiveTier } = s;
     return getEffectiveTier();
@@ -562,7 +567,7 @@ export default function LibraryPage() {
               <button
                 onClick={() => { setShowBookmarks(!showBookmarks); setActiveCategoryId(null); setActiveArticle(null); setSearch(""); }}
                 className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
-                  showBookmarks ? "bg-amber-500 text-white" : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                  showBookmarks ? "bg-amber-700 text-white" : "bg-amber-50 text-amber-700 hover:bg-amber-100"
                 }`}
               >
                 <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" /></svg>
@@ -588,6 +593,7 @@ export default function LibraryPage() {
                   setRegionFilter(null);
                 }}
                 placeholder={t("search.placeholder")}
+                aria-label={t("search.placeholder")}
                 className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-9 text-sm text-gray-700 placeholder:text-gray-400 focus:border-brand-teal-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-teal-800"
               />
               {search && (
@@ -659,7 +665,7 @@ export default function LibraryPage() {
             </button>
 
             <h3 className="mb-1 text-lg font-bold text-gray-900">
-              {activeCategory.icon} {activeCategory.label}
+              {activeCategory.icon} {categoryLabel(activeCategory.id, lang)}
             </h3>
             <p className="mb-4 text-sm text-gray-500">
               {t("categoryView.articles", { count: ARTICLES.filter((a) => a.category === activeCategoryId).length })}
@@ -691,7 +697,7 @@ export default function LibraryPage() {
                       }`}
                       title={locked ? t("categoryView.upgradeTitle", { name: r.name }) : undefined}
                     >
-                      {r.flag} {r.name} ({r.articleCount}){locked && " 🔒"}
+                      {r.flag} {countryLabel(r.code, r.name, lang)} ({r.articleCount}){locked && " 🔒"}
                     </button>
                   );
                 })}
@@ -750,7 +756,7 @@ export default function LibraryPage() {
             <div className="mb-6">
               <h3 className="mb-3 text-sm font-bold text-gray-700 uppercase tracking-wider">{t("sections.featured")}</h3>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                {ARTICLES.filter((a) => ["room-dimensions", "modulca-platform", "ro-building-permit", "passive-house"].includes(a.id)).map((article) => (
+                {ARTICLES.filter((a) => ["room-dimensions", "modulca-platform", "modular-principles", "passive-house"].includes(a.id)).map((article) => (
                   <button
                     key={article.id}
                     onClick={() => setActiveArticle(article)}
@@ -787,7 +793,7 @@ export default function LibraryPage() {
                     ))}
                     <Link
                       href="/library/books"
-                      className="inline-block text-xs text-green-600 hover:underline mt-1"
+                      className="inline-block text-xs text-green-800 hover:underline mt-1"
                     >
                       {t("sections.browseFreeBooks")}
                     </Link>
@@ -810,12 +816,12 @@ export default function LibraryPage() {
                         className="flex items-center justify-between gap-2 text-xs text-amber-700 hover:text-amber-900 hover:underline group"
                       >
                         <span className="line-clamp-1 flex-1">→ {book.title}</span>
-                        {book.cost && <span className="shrink-0 text-[10px] text-amber-500 group-hover:text-amber-700">{book.cost}</span>}
+                        {book.cost && <span className="shrink-0 text-[10px] text-amber-800 group-hover:text-amber-900">{book.cost}</span>}
                       </a>
                     ))}
                     <Link
                       href="/library/books"
-                      className="inline-block text-xs text-amber-600 hover:underline mt-1"
+                      className="inline-block text-xs text-amber-800 hover:underline mt-1"
                     >
                       {t("sections.browseAllBooks")}
                     </Link>
@@ -832,7 +838,7 @@ export default function LibraryPage() {
                   <h4 className="text-sm font-bold text-blue-800">{t("sections.stepByStep")}</h4>
                 </div>
                 <div className="space-y-1.5">
-                  {ARTICLES.filter((a) => a.category === "guides").slice(0, 5).map((guide) => (
+                  {ARTICLES.filter((a) => a.category === "guides" && !OLD_LAW_ARTICLES.includes(a.id)).slice(0, 5).map((guide) => (
                     <Link
                       key={guide.id}
                       href={`/library/${guide.id}`}
@@ -863,7 +869,7 @@ export default function LibraryPage() {
                   <span className="text-3xl">{cat.icon}</span>
                   <div className="flex-1">
                     <div className="text-sm font-bold text-gray-800 group-hover:text-brand-teal-800">
-                      {cat.label}
+                      {categoryLabel(cat.id, lang)}
                     </div>
                     <div className="mt-1 text-xs text-gray-500">
                       {cat.articleCount === 1

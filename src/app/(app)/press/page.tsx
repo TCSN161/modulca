@@ -8,6 +8,7 @@ import {
   breadcrumbListSchema,
   jsonLdScript,
   SITE_URL,
+  SHARE_IMAGE,
 } from "@/shared/lib/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,13 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t("ogTitle"),
       description: t("ogDescription"),
       url: `${SITE_URL}/press`,
-      images: [
-        {
-          url: "/og?title=Press+%26+Investors&subtitle=Modular+Construction+Platform",
-          width: 1200,
-          height: 630,
-        },
-      ],
+      images: [SHARE_IMAGE],
     },
   };
 }
@@ -44,9 +39,12 @@ const COMPANY_FACTS = [
   { labelKey: "tiersLabel", valueKey: "tiersValue" },
 ] as const;
 
+// Market figures, read 29 Dec 2026. Only figures with a source on the page:
+// agerpres.ro 31 Jan 2025 (INS, year 2024); volkshuisvestingnederland.nl "berekening woningbouwopgave";
+// rijksoverheid.nl 1 July 2026 ("100.000-doel").
 const MARKET_FACTS = [
-  { id: "romania", points: ["p1", "p2", "p3", "p4"] },
-  { id: "netherlands", points: ["p1", "p2", "p3", "p4"] },
+  { id: "romania", points: ["p1", "p2"] },
+  { id: "netherlands", points: ["p1", "p2"] },
   { id: "moat", points: ["p1", "p2", "p3", "p4"] },
 ] as const;
 
@@ -90,7 +88,7 @@ export default function PressPage() {
               <span className="mx-2">/</span>
               <span>{t("breadcrumbCurrent")}</span>
             </nav>
-            <h1 className="mb-4 text-4xl font-bold tracking-heading text-brand-charcoal md:text-5xl">
+            <h1 className="mb-4 hyphens-auto break-words text-3xl font-bold tracking-heading text-brand-charcoal sm:text-4xl md:text-5xl">
               {t("hero.title")}
             </h1>
             <p className="max-w-3xl text-lg text-brand-gray">

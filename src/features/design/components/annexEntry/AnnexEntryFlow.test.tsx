@@ -51,10 +51,33 @@ describe("5.17 AnnexEntryFlow", () => {
     expect((screen.getByTestId("annex-height-low") as HTMLButtonElement).disabled).toBe(true);
   });
 
+  it("nothing is chosen for the person: each height shows its papers and price, Continue waits", () => {
+    renderFlow();
+    fireEvent.click(screen.getByTestId("annex-type-gazebo"));
+    for (const v of ["low", "sunk", "medium", "standard"]) expect(screen.getByTestId(`annex-height-${v}`).getAttribute("aria-checked")).toBe("false");
+    expect((screen.getByTestId("annex-height-next") as HTMLButtonElement).disabled).toBe(true);
+    const papers = (v: string) => (screen.getByTestId(`annex-height-papers-${v}`).textContent ?? "").replace(/\u00a0/g, " ");
+    expect(papers("sunk")).toBe("Fără formalitățidosar 149 €");
+    expect(papers("standard")).toBe("Cu notificaredosar 690 €, cu semnături estimate");
+    fireEvent.click(screen.getByTestId("annex-height-sunk"));
+    expect((screen.getByTestId("annex-height-next") as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("shed and workshop: two prices at the height, one after the layout", () => {
+    renderFlow();
+    fireEvent.click(screen.getByTestId("annex-type-shed-workshop"));
+    expect(screen.getByTestId("annex-height-papers-low").textContent).toMatch(/Magazie: Fără formalități.*149.*Atelier: Cu notificare.*790/);
+    fireEvent.click(screen.getByTestId("annex-height-low"));
+    fireEvent.click(screen.getByTestId("annex-height-next"));
+    fireEvent.click(screen.getByTestId("annex-preset-garden-shed"));
+    expect(screen.getByTestId("annex-papers").textContent).toMatch(/Fără formalități.*149/);
+  });
+
   it("warns before replacing an existing design", () => {
     useDesignStore.getState().setModulesFromGrid([{ row: 0, col: 0, moduleType: "bedroom" }], 0);
     renderFlow();
     fireEvent.click(screen.getByTestId("annex-type-gazebo"));
+    fireEvent.click(screen.getByTestId("annex-height-medium"));
     fireEvent.click(screen.getByTestId("annex-height-next"));
     expect(screen.getByTestId("annex-replace-warn").textContent).toContain("1 module");
   });

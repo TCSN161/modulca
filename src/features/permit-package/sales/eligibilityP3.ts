@@ -10,6 +10,7 @@
  */
 import type { ModuleConfig } from "@/features/design/store";
 import { buildP3Inputs, levelFor, levelForSite, p3Eligibility, type GeneratedLevel } from "../levels";
+import { usesNeedNotification } from "@/features/annex-calculator/annexDossier";
 import { isDossierComplete, type P2Dossier } from "../dossier/types";
 import { P3_PERSONAL_KEYS } from "../dossier/p3";
 import type { LocalText, PackageInputs } from "../types";
@@ -44,7 +45,7 @@ export function buildP3SaleInputs(
 /** Does the project need P3 (not P2, not P4)? The same switch as the page title (levels.ts). */
 export function fitsP2(modules: ModuleConfig[], dossier: P2Dossier): boolean {
   const { project, site } = buildP2Inputs(modules, dossier, { projectId: "check" });
-  return levelFor(project, site.otherAnnexesM2 ?? 0) === "P2";
+  return levelFor(project, site.otherAnnexesM2 ?? 0) === "P2" && !usesNeedNotification(modules);
 }
 
 export function p3SaleEligibility(modules: ModuleConfig[], dossier: P2Dossier): P3SaleEligibility {
@@ -76,29 +77,29 @@ export const P3_BLOCK_UI: Record<P3SaleBlockReason, LocalText> = {
     nl: "Het project heeft nog geen modules. Sla het project op en kom terug.",
   },
   "fits-p2": {
-    ro: "Proiectul se încadrează la P2 (fără formalități): nu ai nevoie de notificare.",
-    en: "The project fits P2 (no formalities): you do not need a notification.",
-    nl: "Het project past bij P2 (zonder formaliteiten): je hebt geen melding nodig.",
+    ro: "Proiectul se încadrează la „fără formalități”: nu ai nevoie de notificare.",
+    en: "The project fits \"no formalities\": you do not need a notification.",
+    nl: "Het project past bij \"zonder formaliteiten\": je hebt geen melding nodig.",
   },
   area: {
-    ro: "Anexele de pe teren depășesc 50 m² cumulat: este nevoie de autorizație de construire (P4).",
-    en: "The annexes on the plot exceed 50 m² in total: a building permit (P4) is needed.",
-    nl: "De bijgebouwen op het perceel zijn samen groter dan 50 m²: een bouwvergunning (P4) is nodig.",
+    ro: "Anexele de pe teren depășesc 50 m² cumulat: este nevoie de autorizație de construire.",
+    en: "The annexes on the plot exceed 50 m² in total: a building permit is needed.",
+    nl: "De bijgebouwen op het perceel zijn samen groter dan 50 m²: een bouwvergunning is nodig.",
   },
   urban: {
-    ro: "Notificarea se aplică doar în intravilanul rural. În oraș sau în extravilan este nevoie de autorizație (P4).",
-    en: "The notification applies only inside a rural built-up area. In a town or outside the built-up area a permit (P4) is needed.",
-    nl: "De melding geldt alleen binnen de bebouwde kom op het platteland. In een stad of buiten de bebouwde kom is een vergunning (P4) nodig.",
+    ro: "Notificarea se aplică doar în intravilanul rural. În oraș sau în extravilan este nevoie de autorizație.",
+    en: "The notification applies only inside a rural built-up area. In a town or outside the built-up area a permit is needed.",
+    nl: "De melding geldt alleen binnen de bebouwde kom op het platteland. In een stad of buiten de bebouwde kom is een vergunning nodig.",
   },
   protected: {
-    ro: "Terenul este într-o zonă protejată: este nevoie de autorizație de construire (P4).",
-    en: "The plot is in a protected zone: a building permit (P4) is needed.",
-    nl: "Het perceel ligt in een beschermd gebied: een bouwvergunning (P4) is nodig.",
+    ro: "Terenul este într-o zonă protejată: este nevoie de autorizație de construire.",
+    en: "The plot is in a protected zone: a building permit is needed.",
+    nl: "Het perceel ligt in een beschermd gebied: een bouwvergunning is nodig.",
   },
   metropolitan: {
-    ro: "Localitate rurală dintr-o zonă metropolitană: notificarea nu se aplică, este nevoie de autorizație (P4).",
-    en: "Rural locality inside a metropolitan zone: the notification does not apply, a permit (P4) is needed.",
-    nl: "Landelijke plaats in een metropolitane zone: de melding geldt niet, een vergunning (P4) is nodig.",
+    ro: "Localitate rurală dintr-o zonă metropolitană: notificarea nu se aplică, este nevoie de autorizație.",
+    en: "Rural locality inside a metropolitan zone: the notification does not apply, a permit is needed.",
+    nl: "Landelijke plaats in een metropolitane zone: de melding geldt niet, een vergunning is nodig.",
   },
   "dossier-incomplete": {
     ro: "Completează și salvează dosarul clientului.",
@@ -119,5 +120,7 @@ export const P3_BLOCK_UI: Record<P3SaleBlockReason, LocalText> = {
 export function packageLevel(modules: ModuleConfig[], dossier: P2Dossier): GeneratedLevel {
   if (!modules.length) return "P2";
   const { project, site } = buildP2Inputs(modules, dossier, { projectId: "level" });
-  return levelForSite(project, site);
+  const level = levelForSite(project, site);
+  // a low sauna, office or workshop: the height allows no formalities, the use does not
+  return level === "P2" && usesNeedNotification(modules) ? "P3" : level;
 }

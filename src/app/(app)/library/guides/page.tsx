@@ -56,7 +56,7 @@ function estimateReadTime(difficulty?: string): string {
 const FALLBACK_GUIDES: GuideInfo[] = [
   { id: "guide-building-permit-romania", title: "How to Get a Building Permit in Romania (Step-by-Step)", difficulty: "intermediate", tags: ["permit", "romania", "legal"], icon: "📋", readTime: "12 min" },
   { id: "guide-choosing-land", title: "How to Choose Land for a Modular Home", difficulty: "beginner", tags: ["land", "site-selection", "modular"], icon: "🏞️", readTime: "10 min" },
-  { id: "guide-modular-vs-traditional", title: "Modular vs Traditional Construction: Complete Comparison", difficulty: "beginner", tags: ["comparison", "modular", "traditional"], icon: "⚖️", readTime: "10 min" },
+  { id: "guide-modular-vs-traditional", title: "Modular vs Traditional Construction: How to Compare", difficulty: "beginner", tags: ["comparison", "modular", "traditional"], icon: "⚖️", readTime: "4 min" },
   { id: "guide-first-time-builder", title: "First-Time Home Builder Checklist: Everything You Need", difficulty: "beginner", tags: ["checklist", "first-home", "planning"], icon: "✅", readTime: "12 min" },
   { id: "guide-energy-efficient-home", title: "How to Build an Energy-Efficient Home in 2026", difficulty: "intermediate", tags: ["energy", "nZEB", "passive-house"], icon: "⚡", readTime: "15 min" },
 ];

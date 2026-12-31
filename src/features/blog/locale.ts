@@ -8,8 +8,8 @@
  * and the detail page can surface a language-switcher when a translation is
  * available.
  *
- * NOTE: Today we only have two sources (EN + RO). The shape supports a future
- * NL source (just add a BLOG_ARTICLES_NL array and extend the map). No URL
+ * NOTE: EN + RO have their own arrays; articles written in all three languages
+ * have their own file (article-container.ts). No URL
  * changes — routing remains /blog + /blog/[slug]. Locale is read from the
  * next-intl cookie/domain chain on the server.
  */
@@ -17,6 +17,7 @@
 import type { BlogArticle } from "./articles";
 import { BLOG_ARTICLES } from "./articles";
 import { BLOG_ARTICLES_RO } from "./articles-ro";
+import { CONTAINER_ARTICLE } from "./article-container";
 import type { Locale } from "@/i18n/config";
 
 /** Per-article language tag. Derived, not stored on BlogArticle. */
@@ -31,15 +32,16 @@ export interface LocalizedBlogArticle extends BlogArticle {
 
 /** Registry of article sources keyed by language. Extend here to add NL, etc. */
 const SOURCES: Record<ArticleLocale, BlogArticle[]> = {
-  en: BLOG_ARTICLES,
-  ro: BLOG_ARTICLES_RO,
-  nl: [],
+  en: [CONTAINER_ARTICLE.en, ...BLOG_ARTICLES],
+  ro: [CONTAINER_ARTICLE.ro, ...BLOG_ARTICLES_RO],
+  nl: [CONTAINER_ARTICLE.nl],
 };
 
 /**
  * Hidden until rewritten (Costin, 27 Dec 2026): these April articles rest on market
  * figures, taxes and platform features without a checked source. Their old addresses
  * lead to /blog. Take a slug out only when its text has been checked.
+ * 29 Dec 2026: the English April articles with the same problem joined them.
  */
 export const HIDDEN_SLUGS: ReadonlySet<string> = new Set([
   "casa-modulara-romania",
@@ -47,6 +49,16 @@ export const HIDDEN_SLUGS: ReadonlySet<string> = new Set([
   "permis-constructie-romania",
   "cost-casa-modulara-2026",
   "proiect-casa-3d-ai",
+  "modular-home-costs-romania-2026",
+  "solar-panels-romania-2026",
+  "passive-house-worth-it",
+  "choosing-architect-romania",
+  "building-regulations-romania-2026", // written on the repealed law
+  "building-regulations-netherlands-2026",
+  "eu-green-building-standards",
+  "clt-timber-construction",
+  "small-house-big-living",
+  "foundation-types-modular",
 ]);
 
 /** Build a slug → set-of-languages map once, for fast availability lookups. */

@@ -18,7 +18,7 @@ relatedArticles: ["biophilic-principles", "natural-light", "natural-materials", 
 
 The core finding: humans are **biologically wired** to respond positively to nature. Buildings that incorporate natural elements measurably improve health, productivity, and happiness.
 
-> 📖 [Buy on Amazon →](https://www.amazon.com/dp/0470163348?tag=modulca-21) (~€40–50)
+> 📖 [Buy on Amazon →](https://www.amazon.com/dp/0470163348)
 
 ## The 14 Patterns of Biophilic Design
 

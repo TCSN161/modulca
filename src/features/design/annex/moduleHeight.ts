@@ -132,6 +132,12 @@ const NAME: Record<HeightVariant, LocalText> = {
   standard: { ro: "Înalt / standard", en: "Tall / standard", nl: "Hoog / standaard" },
 };
 
+/** "Jos · 1,90 m înăuntru": the height question of the annex entry, before the legal words. */
+export function heightTitle(v: HeightVariant, lang: keyof LocalText): string {
+  const inside = { ro: "înăuntru", en: "inside", nl: "binnen" }[lang];
+  return `${NAME[v][lang]} · ${m2(MODULE_HEIGHTS[v].clearM, lang)} m ${inside}`;
+}
+
 function optionText(v: HeightVariant): LocalText {
   const h = MODULE_HEIGHTS[v];
   const route = {

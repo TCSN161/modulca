@@ -3,7 +3,7 @@ id: "neufert-architects-data"
 title: "Neufert — Architects' Data: The Definitive Space Planning Reference"
 category: "books"
 tags: ["neufert", "space-planning", "dimensions", "ergonomics", "reference", "essential"]
-sources: ["Neufert Architects Data 43rd Ed."]
+sources: ["Neufert Architects' Data, 5th English Ed. (2019)"]
 difficulty: "beginner"
 lastUpdated: "2026-04-15"
 proOnly: false
@@ -14,7 +14,7 @@ relatedArticles: ["room-dimensions", "stairs-ramps", "doors-windows", "kitchens"
 
 ## Overview
 
-First published in 1936 by **Ernst Neufert**, *Architects' Data* (German: *Bauentwurfslehre*) is the single most important reference book in architecture. Now in its **43rd edition** (2019), updated by his son Peter Neufert, it remains the global standard for space planning, dimensions, and building design.
+First published in 1936 by **Ernst Neufert**, *Architects' Data* (German: *Bauentwurfslehre*) is the single most important reference book in architecture. The book linked here is the **5th English edition** (2019); a 6th followed in 2023. It remains the global standard for space planning, dimensions, and building design.
 
 Every architecture student owns a copy. Every practicing architect references it. For ModulCA's modular construction approach, Neufert is the foundation of all room sizing.
 
@@ -43,11 +43,11 @@ ModulCA's 3×3m (9m²) module system is directly informed by Neufert standards:
 
 ## How to Access
 
-- **Buy the book** (~€80–120): The definitive reference. Essential for any serious project.
+- **Buy the book**: The definitive reference. Essential for any serious project.
 - **ModulCA Knowledge Base**: Our Neufert Standards section distills the most relevant residential dimensions with ModulCA-specific module mapping.
 - **University libraries**: Most architecture school libraries have copies.
 
-> 📖 [Buy on Amazon →](https://www.amazon.com/dp/111928435X?tag=modulca-21)
+> 📖 [Buy on Amazon →](https://www.amazon.com/dp/111928435X)
 
 ## Quick Reference: Essential Dimensions
 

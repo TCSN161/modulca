@@ -5,12 +5,14 @@ category: "biophilic-design"
 tags: ["biophilic", "water", "fountain", "rain-chain", "pond", "sensory"]
 sources: ["Kellert & Calabrese (2015)", "Terrapin Bright Green"]
 difficulty: "intermediate"
-lastUpdated: "2026-04-11"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["biophilic-principles", "garden-design"]
 ---
 
 # Water Features in Design
+
+> **About the prices:** they are rough guides, without a checked source. Use them to compare options, not to plan a budget. Ask for current offers.
 
 ## Overview
 Water is one of the most powerful biophilic elements. The sight and sound of water reduces stress, masks unwanted noise, increases humidity, and creates a dynamic sensory experience. Even small water features — a rain chain, a tabletop fountain, a birdbath — activate biophilic responses.

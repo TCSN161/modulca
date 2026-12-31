@@ -71,6 +71,11 @@ export const CALC_TEXT = {
     "You get: the annex in 3D, images, drawings, the steps to follow and the list of documents.",
     "Je krijgt: het bijgebouw in 3D, afbeeldingen, tekeningen, de te volgen stappen en de documentenlijst.",
   ),
+  projectNotOnSale: t(
+    "Pachetul nu e încă în vânzare; acesta e prețul pe care îl pregătim.",
+    "The package is not on sale yet; this is the price we are preparing.",
+    "Het pakket is nog niet te koop; dit is de prijs die we voorbereiden.",
+  ),
   projectFees: t(
     "Taxele la primărie, avizele și extrasul de carte funciară le plătești separat.",
     "You pay the town-hall fees, the approvals and the land registry extract separately.",

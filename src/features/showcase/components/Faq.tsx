@@ -1,7 +1,7 @@
 import Link from "@/shared/components/SiteLink";
 import { useTranslations } from "next-intl";
 
-export const HOME_FAQ_KEYS = ["permit", "foundation", "time", "price", "included", "built"] as const;
+export const HOME_FAQ_KEYS = ["permit", "foundation", "time", "price", "included", "ways", "built"] as const;
 
 export default function Faq({ keys = HOME_FAQ_KEYS }: { keys?: readonly (typeof HOME_FAQ_KEYS)[number][] }) {
   const t = useTranslations("showcase.faq");

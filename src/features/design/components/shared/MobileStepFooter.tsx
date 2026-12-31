@@ -5,11 +5,13 @@ import { useTranslations } from "next-intl";
 import { STEP_SLUGS } from "./StepNav";
 import FeedbackButton from "@/features/leads/components/FeedbackButton";
 import { useProjectId } from "@/shared/hooks/useProjectId";
+import { useMoney } from "@/i18n/useMoney";
+import { useDesignStats } from "../../store";
 
 interface MobileStepFooterProps {
   /** Zero-based index of the active step */
   activeStep: number;
-  /** Optional module/area info to show in center */
+  /** Shown in the middle instead of the cost estimate */
   info?: string;
 }
 
@@ -19,18 +21,22 @@ interface MobileStepFooterProps {
  * Sits above the MobileBottomNav (mb-16).
  * Hidden on desktop (md:hidden).
  */
-export default function MobileStepFooter({ activeStep, info }: MobileStepFooterProps) {
+export default function MobileStepFooter({ activeStep, info: given }: MobileStepFooterProps) {
   const projectId = useProjectId();
   const t = useTranslations("steps");
+  const { eur } = useMoney();
+  // The estimate stays in sight while the design changes. Products and the last steps show their own total.
+  const total = useDesignStats().totalEstimate;
+  const info = given ?? (activeStep >= 2 && activeStep <= 9 && total > 0 ? eur(total) : null);
   const prevStep = activeStep > 0 ? STEP_SLUGS[activeStep - 1] : null;
   const nextStep = activeStep < STEP_SLUGS.length - 1 ? STEP_SLUGS[activeStep + 1] : null;
 
   return (
-    <div className="md:hidden flex items-center justify-between border-t border-gray-200 bg-white px-2 py-2.5 mb-16 shrink-0">
+    <div className="md:hidden flex items-center justify-between border-t border-gray-200 bg-white px-2 py-1.5 mb-16 shrink-0">
       {prevStep ? (
         <Link
           href={`/project/${projectId}/${prevStep.slug}`}
-          className="flex items-center gap-1 rounded-lg border border-gray-200 px-2.5 py-2 text-xs font-semibold text-gray-500 active:bg-gray-50"
+          className="flex items-center gap-1 rounded-lg border border-gray-200 px-2.5 min-h-[44px] text-[13px] font-semibold text-gray-600 active:bg-gray-50"
         >
           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -58,7 +64,7 @@ export default function MobileStepFooter({ activeStep, info }: MobileStepFooterP
       {nextStep ? (
         <Link
           href={`/project/${projectId}/${nextStep.slug}`}
-          className="flex items-center gap-1 rounded-lg bg-brand-amber-500 px-3 py-2 text-xs font-bold text-white active:scale-95 transition-transform whitespace-nowrap shadow-sm"
+          className="flex items-center gap-1 rounded-lg bg-brand-amber-500 px-3 min-h-[44px] text-[13px] font-bold text-white active:scale-95 transition-transform whitespace-nowrap shadow-sm"
         >
           {t(nextStep.slug)}
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

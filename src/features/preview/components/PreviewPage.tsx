@@ -52,11 +52,11 @@ export default function PreviewPage() {
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={3} />
+        <StepNav activeStep={3} heading />
         <div className="flex items-center gap-3">
           <Link
             href={`/project/${projectId}/style`}
-            className="rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600"
+            className="hidden rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-amber-600 md:block"
           >
             {tx("Choose Style")} →
           </Link>

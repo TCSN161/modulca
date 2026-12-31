@@ -116,7 +116,7 @@ export default function RatingWidget({
             {showCount && <span className="ml-1">({count})</span>}
           </span>
         ) : (
-          <span className="text-brand-gray/60">No votes yet</span>
+          <span className="text-brand-gray">No votes yet</span>
         )}
       </div>
 

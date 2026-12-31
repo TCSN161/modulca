@@ -7,9 +7,9 @@ type T = Record<Locale, string>;
 export const LEADS_UI = {
   metaTitle: { ro: "Contact", en: "Contact", nl: "Contact" },
   metaDescription: {
-    ro: "Scrie echipei ModulCA despre anexa ta, preț sau autorizare. Răspundem în 24 de ore lucrătoare.",
-    en: "Write to the ModulCA team about your garden building, price or permit. We reply within 24 working hours.",
-    nl: "Schrijf het ModulCA-team over je bijgebouw, prijs of vergunning. We antwoorden binnen 24 werkuren.",
+    ro: "Scrie echipei ModulCA despre anexa ta, preț sau autorizare. Răspundem în 24 de ore, în zilele lucrătoare.",
+    en: "Write to the ModulCA team about your garden building, price or permit. We reply within 24 hours on working days.",
+    nl: "Schrijf het ModulCA-team over je bijgebouw, prijs of vergunning. We antwoorden op werkdagen binnen 24 uur.",
   },
   title: { ro: "Scrie-ne", en: "Write to us", nl: "Schrijf ons" },
   intro: {
@@ -18,9 +18,9 @@ export const LEADS_UI = {
     nl: "Vertel ons wat je wilt bouwen, waar, en wat nog niet duidelijk is.",
   },
   replyTime: {
-    ro: "Răspundem în 24 de ore lucrătoare (luni–vineri).",
-    en: "We reply within 24 working hours (Monday–Friday).",
-    nl: "We antwoorden binnen 24 werkuren (maandag–vrijdag).",
+    ro: "Răspundem în 24 de ore, în zilele lucrătoare (luni–vineri).",
+    en: "We reply within 24 hours on working days (Monday–Friday).",
+    nl: "We antwoorden op werkdagen binnen 24 uur (maandag–vrijdag).",
   },
   directEmail: { ro: "Sau direct pe e-mail:", en: "Or directly by email:", nl: "Of rechtstreeks per e-mail:" },
 
@@ -68,6 +68,13 @@ export const LEADS_UI = {
   },
   quoteSend: { ro: "Trimite cererea", en: "Send request", nl: "Aanvraag versturen" },
   quoteSent: { ro: "Am primit cererea de ofertă.", en: "We received your quote request.", nl: "We hebben je offerteaanvraag ontvangen." },
+  fileTitle: { ro: "Cere dosarul anexei", en: "Ask for the annex file", nl: "Vraag het dossier van je bijgebouw aan" },
+  fileText: {
+    ro: "Cererea nu te obligă la nimic și nu plătești acum.",
+    en: "The request does not bind you to anything and you do not pay now.",
+    nl: "De aanvraag verplicht je tot niets en je betaalt nu niet.",
+  },
+  sumFile: { ro: "Dosarul cerut", en: "File asked for", nl: "Aangevraagd dossier" },
   consultTitle: { ro: "Vreau să discutăm", en: "Ask for a call", nl: "Een gesprek aanvragen" },
   consultText: {
     ro: "Spune-ne când te putem contacta și ce vrei să lămurim.",

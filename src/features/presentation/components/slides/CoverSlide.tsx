@@ -50,7 +50,7 @@ export default function CoverSlide(props: SlideContext) {
         <div className="relative z-10">
           <div
             className="mb-8 text-[10px] font-bold uppercase tracking-[0.3em]"
-            style={{ color: tmpl.accent }}
+            style={{ color: tmpl.text, opacity: 0.75 }}
           >
             {t("cover.kicker")}
           </div>
@@ -58,16 +58,16 @@ export default function CoverSlide(props: SlideContext) {
             {projectName}
           </h1>
           {clientName && (
-            <p className="text-lg mb-2" style={{ color: tmpl.text, opacity: 0.6 }}>
+            <p className="text-lg mb-2" style={{ color: tmpl.text, opacity: 0.75 }}>
               {t("cover.preparedFor", { name: clientName })}
             </p>
           )}
-          <p className="text-sm mb-8" style={{ color: tmpl.text, opacity: 0.4 }}>
+          <p className="text-sm mb-8" style={{ color: tmpl.text, opacity: 0.7 }}>
             {t.date()}
           </p>
           <div
             className="flex items-center gap-6 text-xs"
-            style={{ color: tmpl.text, opacity: 0.5 }}
+            style={{ color: tmpl.text, opacity: 0.7 }}
           >
             <span>{t("common.modules", { count: moduleCount })}</span>
             <span>
@@ -87,7 +87,7 @@ export default function CoverSlide(props: SlideContext) {
           <div className="relative z-10 mt-6 flex items-center gap-2">
             <span
               className="text-[9px] uppercase tracking-wider mr-2"
-              style={{ color: tmpl.text, opacity: 0.4 }}
+              style={{ color: tmpl.text, opacity: 0.7 }}
             >
               {t("cover.coverImage")}
             </span>

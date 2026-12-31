@@ -153,7 +153,7 @@ describe("list card", () => {
     const el = card("gazebo");
     expect(el.querySelectorAll("img")).toHaveLength(1);
     expect(screen.getByText(ai)).toBeTruthy();
-    expect(screen.getByTestId("dots").children).toHaveLength(5);
+    expect(screen.getByTestId("dots").children).toHaveLength(6);
     fireEvent.click(screen.getByLabelText(ro.showcase.life.next));
     expect(screen.getByText(concept)).toBeTruthy();
     expect(screen.queryByText(ai)).toBeNull();

@@ -43,7 +43,7 @@ Site preparation for modular homes is simpler and faster than for traditional co
 
 ## Phase 2: Access Route Planning
 
-Module delivery requires careful route planning from factory to site.
+Complete modules need careful route planning from factory to site. If the road or the gate is too narrow, ask the producer about prefabricated panels or building on site. The figures below are for complete modules.
 
 ### Delivery Vehicle Requirements
 - Standard module transport: flatbed truck (13.6m trailer length)

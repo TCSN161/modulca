@@ -5,7 +5,7 @@ category: "modular-construction"
 tags: ["modular", "prefab", "off-site", "principles", "3x3", "module"]
 sources: ["ModulCA Technical Specification"]
 difficulty: "beginner"
-lastUpdated: "2026-04-10"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["prefab-vs-modular", "timber-frame", "transport-logistics"]
 ---
@@ -13,7 +13,7 @@ relatedArticles: ["prefab-vs-modular", "timber-frame", "transport-logistics"]
 # Principles of Modular Construction
 
 ## Overview
-Modular construction is a method where buildings are produced in discrete three-dimensional units (modules) in a factory, then transported and assembled on site. It fundamentally differs from traditional on-site construction.
+Modular construction is a method where buildings are produced in discrete three-dimensional units (modules) in a factory, then transported and assembled on site. The same 3×3 m design can also be made from prefabricated panels assembled on the plot, or built from zero on site: the module is a design rule, not only a finished box.
 
 ## Core Principles
 
@@ -23,28 +23,28 @@ Modular construction is a method where buildings are produced in discrete three-
 - Standard wall height: 2.70m clear interior
 - Modules combine: line, L-shape, T-shape, U-shape, courtyard
 
-### 2. Factory Production
+### 2. Workshop Production (complete modules and panels)
 | Advantage | Impact |
 |-----------|--------|
 | Weather-independent | No delays from rain/cold |
 | Quality control | Consistent, inspected conditions |
-| Waste reduction | < 5% material waste (vs. 15-20% traditional) |
-| Speed | 60-70% faster than traditional |
+| Waste reduction | Offcuts are easier to plan and reuse |
+| Speed | Part of the work can happen while the foundation is made |
 | Safety | Controlled environment, fewer accidents |
 | Precision | CNC cutting, ±1mm tolerance |
 
 ### 3. Design for Transport
-- Max road width: 3.50m (no special permit)
+- Usual max road width: 2.55m; a complete 3 m module may need a special transport permit
+- Panels, or building on site, avoid the wide load
 - Max road height: 4.20m (including trailer)
 - Max road length: 13.60m
 - Module weight: 2.5–4.0 tonnes (3×3m)
-- ISO corner castings for crane lifting
+- Lifting points confirmed by the engineer
 
 ### 4. Design for Assembly
 - All connections standardized (bolts, gaskets, jumpers)
 - MEP quick-connects (electrical, plumbing)
-- On-site assembly: 1-2 days for typical home
-- Crane + 4-person crew
+- The producer gives the assembly time, the crew and the crane
 
 ### 5. Design for Disassembly
 - Bolted connections (not welded/glued)
@@ -65,7 +65,7 @@ Modular construction is a method where buildings are produced in discrete three-
 | 10-12 modules | 70-84m² | 3-bedroom family home |
 
 ## ModulCA Application
-The ModulCA module system is designed around all five principles: standardized 3×3m grid, factory production with CLT/SIP, transport-optimized dimensions, quick-connect assembly, and reversible screw pile foundations. No ModulCA module has been built yet.
+The ModulCA module system is designed around all five principles: standardized 3×3m grid, timber frame, bolted joints that can be taken apart, and foundations chosen by the engineer. It can be delivered as complete modules or panels, or built on site; the producer says which ways they offer. No ModulCA module has been built yet.
 
 ## References
 - ModulCA Technical Specification

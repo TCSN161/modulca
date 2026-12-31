@@ -5,7 +5,7 @@ category: "modulca"
 tags: ["modulca", "module", "3x3", "grid", "system", "configurations"]
 sources: ["ModulCA Technical Specification"]
 difficulty: "beginner"
-lastUpdated: "2026-12-17"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["modulca-13-steps", "modulca-platform", "modular-principles"]
 ---
@@ -117,15 +117,11 @@ When two modules of the same function are placed adjacent, the shared wall is re
 - Structural frame maintains integrity
 - MEP services route through remaining walls
 
-## Two-Storey Construction
-- Ground floor modules support upper floor modules
-- Stair module provides access
-- Upper floor can be smaller than ground (setback)
-- Maximum 2-3 stories for light frame without special analysis (P100 seismic)
+## One Storey for Now
+In the app, designs have a ground floor only. A building with an upper floor needs its own structural project.
 
 ## Future Expansion
 The modular system allows expansion:
-- Add modules to existing home later
-- Bolt-on connections to existing module edges
-- Foundation points pre-planned for future modules
-- No demolition or structural modification needed
+- You can plan the place for a later module from the start
+- The joints are designed to be bolted
+- A later module needs its own foundation and checks: ask the engineer and the town hall first

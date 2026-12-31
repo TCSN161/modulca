@@ -24,7 +24,8 @@ describe("5.34 quota / limit texts RO EN NL", () => {
     expect(requestLocale(req({ cookie: "a=1; modulca-locale=nl", "accept-language": "ro" }))).toBe("nl");
     expect(requestLocale(req({ host: "modulca.ro" }))).toBe("ro");
     expect(requestLocale(req({ "accept-language": "ro-RO,ro;q=0.9,en;q=0.8" }))).toBe("ro");
-    expect(requestLocale(req({}))).toBe("en");
+    expect(requestLocale(req({ "accept-language": "de-DE" }))).toBe("en");
+    expect(requestLocale(req({}))).toBe("ro"); // no language named: see UNSTATED_LOCALE
   });
 
   it("the 429 response carries the reason in the request language", async () => {

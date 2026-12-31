@@ -597,7 +597,7 @@
         },
         "q3": {
           "question": "Heb ik een architectuuropleiding nodig?",
-          "answer": "Nee. De begeleide 13-stappen flow leidt je van locatieselectie tot indicatieve tekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
+          "answer": "Nee. We begeleiden je stap voor stap, van perceel tot indicatieve tekeningen. De AI-consultant legt regelgeving, afmetingen en afwegingen uit in begrijpelijke taal. Professionele architecten krijgen geavanceerde tools in het Architect-abonnement."
         },
         "q4": {
           "question": "Welke browsers worden ondersteund?",
@@ -650,7 +650,7 @@
         },
         "q2": {
           "question": "Hoe verloopt het Roemeense vergunningsproces?",
-          "answer": "Zes stappen: (1) Certificat de Urbanism (CU) van primărie — 30 dagen, (2) Technisch project (DTAC) getekend door een architect, (3) Goedkeuringen nutsvoorzieningen (avize), (4) Autorizație de Construire — 12 maanden geldig, (5) Bouw met toezicht op de bouwplaats (diriginte de șantier), (6) Eindcontrole + kadastrale registratie (intabulare)."
+          "answer": "Het hangt af van wat je bouwt. Een klein bijgebouw in een dorp kan vergunningsvrij zijn of alleen een melding vragen: zie “Wat kost mijn bijgebouw?”. Als een vergunning nodig is, zijn de stappen in het kort: (1) het stedenbouwkundig attest (certificat de urbanism, CU), binnen 15 werkdagen; (2) de adviezen die het attest vraagt; (3) het vergunningsproject (PAC, voorheen DTAC), ondertekend door een architect en de nodige ingenieurs; (4) de bouwvergunning, binnen 30 dagen na een volledig dossier; je hebt 3 jaar om te beginnen; (5) de bouw; (6) de oplevering en de inschrijving in het kadaster. De termijnen komen uit de Roemeense wet 169/2026. De gemeente beslist."
         },
         "q3": {
           "question": "Hoe verloopt het Nederlandse vergunningsproces?",
@@ -825,28 +825,24 @@
       "knowledgeLabel": "Kennisbank",
       "knowledgeValue": "212 artikelen, 17 categorieën",
       "aiLabel": "AI-engines",
-      "aiValue": "19 render-aanbieders, 4 consultants",
+      "aiValue": "Beelden en advies van meerdere AI-aanbieders",
       "tiersLabel": "Abonnementen",
       "tiersValue": "Explorer (gratis) → Constructor (€ 149,90/mnd)"
     },
     "thesis": {
-      "title": "De marktthese",
+      "title": "De markt",
       "romania": {
-        "title": "Roemeense modulaire markt",
-        "p1": "~60.000 nieuwe eengezinsvergunningen/jaar",
-        "p2": "Gemiddelde turn-keykosten: € 1.000–2.000/m²",
-        "p3": "Vraag verschuift van beton naar hout (EU Green Deal-stimulansen)",
-        "p4": "Modulair aandeel: <3% vandaag, verwacht 8–12% in 2030"
+        "title": "Roemenië",
+        "p1": "35.667 vergunningen voor woongebouwen in 2024 (bron: INS, het Roemeense statistiekbureau)",
+        "p2": "We beginnen met kleine houten bijgebouwen: tuinkantoor, atelier, sauna"
       },
       "netherlands": {
-        "title": "Nederlandse modulaire markt",
-        "p1": "Overheidsdoel: 100.000 nieuwe woningen/jaar tot 2030",
-        "p2": "Tekort van ~390.000 woningen (SCP-data 2024)",
-        "p3": "Kwaliteitsborger (2024) + BENG-regels bevoordelen fabriekskwaliteit",
-        "p4": "Modulair is een prioriteit in de financiering Woningbouw Impuls"
+        "title": "Nederland",
+        "p1": "Tekort van circa 384.000 woningen, 4,6% van het totaal, in 2026 (bron: Volkshuisvesting Nederland)",
+        "p2": "Doel: 100.000 nieuwe woningen per jaar (bron: Rijksoverheid)"
       },
       "moat": {
-        "title": "Technologische voorsprong",
+        "title": "Wat ModulCA biedt",
         "p1": "Brengt samen op één plek: 3D-configurator, AI-renders, indicatieve kosten en een gids voor het vergunningstraject",
         "p2": "Kennisbank met 212 artikelen, door de AI-consultant als bron gebruikt",
         "p3": "Meerdere AI-aanbieders, zodat we niet van één afhankelijk zijn en de kosten beheersbaar blijven",
@@ -855,8 +851,8 @@
     },
     "founder": {
       "title": "Van de oprichter",
-      "p1": "Woningen in Centraal-Europa zijn onbereikbaar geworden voor een hele generatie. De oplossing is niet meer beton — het zijn beter gebouwde, sneller opgetrokken, duurzamere woningen, ontworpen met tools die kopers van vandaag daadwerkelijk gebruiken.",
-      "p2": "ModulCA is het platform dat ik had gewild toen ik jarenlang met de hand modulaire woningen ontwierp. We combineren de rastergebaseerde precisie van professionele modulaire architectuur met de toegankelijkheid van consumentensoftware en de kracht van moderne AI — zodat de volgende 100.000 Roemeense en Nederlandse woningen in een middag ontworpen, in weken vergund en in maanden gebouwd kunnen worden in plaats van jaren.",
+      "p1": "Een klein houten gebouw lijkt eenvoudig, tot je wilt weten hoe het eruitziet, wat het kost en welke papieren je nodig hebt. De antwoorden staan op verschillende plekken en zijn lastig te volgen als je niet in de bouw werkt.",
+      "p2": "Ik ontwierp modulaire woningen eerst met de hand, daarna op de computer en nu met hulp van AI. ModulCA maakt die weg toegankelijk voor iedereen: je plaatst modules van 3 × 3 m, ziet het gebouw in 3D en krijgt een indicatieve prijs, voordat je met een architect of aannemer praat. We beginnen met kleine bijgebouwen.",
       "signature": "— Costin, oprichter"
     },
     "mediaKit": {
@@ -1018,6 +1014,9 @@
     "confirm": "Beantwoord ter bevestiging ook: {fields}"
   },
   "steps": {
+    "allSteps": "Alle stappen",
+    "previousStep": "Vorige stap: {name}",
+    "nextStep": "Volgende stap: {name}",
     "loading": "Stap laden...",
     "choose": "Keuze",
     "land": "Grond",
@@ -1050,10 +1049,13 @@
     "reload": "Opnieuw laden"
   },
   "featureGate": {
+    "freeAccountTitle": "Met een gratis account",
+    "freeAccount": "Maak een gratis account om deze functie te gebruiken.",
+    "createAccount": "Account aanmaken",
     "tierFeature": "{tier}-functie",
     "premiumFeature": "Premium-functie",
     "upgrade": "Upgrade naar {tier} om deze functie te ontgrendelen.",
-    "startingAt": "Vanaf €{price}/maand",
+    "startingAt": "Vanaf {price}/maand",
     "seePlans": "Bekijk abonnementen"
   },
   "moduleTypes": {
@@ -1252,7 +1254,7 @@
     "livePreview": "Live voorbeeld",
     "moduleCount": "{count, plural, one {module} other {modules}}",
     "totalUsable": "{total} m² totaal / {usable} m² bruikbaar",
-    "gridTip": "Klik op het raster om modules toe te voegen. Elk vierkant is een geprefabriceerde unit van 3×3 m.",
+    "gridTip": "Klik op het raster om modules toe te voegen. Elk vierkant is een module van 3×3 m.",
     "nextDesign": "Volgende: ontwerp →",
     "backToChoose": "← Terug naar keuze",
     "searchAddress": "Adres zoeken",
@@ -1411,7 +1413,7 @@
     "freeTier": "Gratis: 4 stijlen • Premium: alle 8 stijlen",
     "autoApply": "Elke stijl past vloer-, wand- en kleurmaterialen automatisch toe op alle modules.",
     "boardTitle": "Jouw moodboard",
-    "boardText": "Verzamel inspiratie — upload foto's, plak URL's of kies uit onze bibliotheek. Sleep om te herordenen.",
+    "boardText": "Verzamel foto's die je mooi vindt: upload ze, sleep ze hierheen, plak ze of kies uit onze bibliotheek. Zet ze in mappen, zoals “Terras” of “Kleuren”.",
     "hideLibrary": "Bibliotheek verbergen",
     "browseLibrary": "Bibliotheek openen",
     "autoFillTitle": "Voeg alle geselecteerde beelden voor deze stijl toe",
@@ -1420,12 +1422,29 @@
     "uploadPhotos": "Foto's uploaden",
     "add": "Toevoegen",
     "curatedTitle": "Geselecteerde bibliotheek — klik om toe te voegen",
+    "folders": "Mappen",
+    "allPictures": "Alles",
+    "newFolder": "Nieuwe map",
+    "renameFolder": "Map hernoemen",
+    "removeFolder": "Map opheffen (foto's blijven)",
+    "folderName": "Naam van de map",
+    "folderExample": "Bijvoorbeeld: Terras",
+    "saveFolder": "Map opslaan",
+    "cancelFolder": "Annuleren",
+    "moveToFolder": "Verplaats naar map",
+    "noFolder": "Geen map",
+    "emptyFolder": "De map is leeg. Voeg de eerste foto toe.",
+    "removePicture": "Foto verwijderen",
+    "removed": "Foto verwijderd.",
+    "undoRemove": "Zet terug",
+    "working": "Bezig met toevoegen…",
+    "linkHelp": "Je hebt het adres van de foto nodig, niet van de pagina: houd de foto ingedrukt of klik met rechts en kies “Afbeeldingsadres kopiëren”.",
+    "problem_badLink": "Op dit adres vonden we geen foto. Kopieer het afbeeldingsadres, niet het adres van de pagina, of bewaar de foto en upload hem.",
+    "problem_pinterestPage": "Dit is de link van een Pinterest-pagina, niet van een foto. Open de foto, kopieer het afbeeldingsadres en plak het hier.",
+    "problem_badFile": "Een bestand kon niet worden gelezen. Gebruik een JPG-, PNG- of WebP-foto.",
     "added": "Toegevoegd",
     "startBoard": "Begin je moodboard",
-    "startBoardText": "Upload foto's, blader door de bibliotheek of plak afbeeldings-URL's",
-    "source_upload": "upload",
-    "source_url": "url",
-    "source_curated": "selectie",
+    "startBoardText": "Upload foto's, sleep ze hierheen of kies uit de bibliotheek",
     "webImage": "Webafbeelding",
     "pins": "{count, plural, one {# pin} other {# pins}} op je bord"
   },
@@ -2148,6 +2167,23 @@
           "text": "Hout laat veel minder warmte door dan staal, en de isolatie zit in de wand."
         }
       },
+      "build": {
+        "title": "Drie manieren om te bouwen",
+        "text": "De module is een ontwerpregel, niet altijd een doos die kant-en-klaar aankomt. De plattegrond blijft gelijk; de bouwwijze kies je met de producent.",
+        "whole": {
+          "title": "Complete modules",
+          "text": "Gemaakt in een werkplaats en kant-en-klaar gebracht, één voor één. Minder werkdagen in je tuin. Je hebt een weg, een poort en plek voor een kraan nodig."
+        },
+        "panels": {
+          "title": "Geprefabriceerde panelen",
+          "text": "Wanden, vloer en dak worden in een werkplaats gemaakt en bij jou gemonteerd. Makkelijker te brengen als de weg of de poort smal is."
+        },
+        "site": {
+          "title": "Ter plaatse gebouwd",
+          "text": "Vanaf nul gebouwd, in je tuin. Geen heel grote delen om aan te voeren, maar het werk bij jou duurt langer en hangt af van het weer."
+        },
+        "note": "Elke producent zegt welke manieren hij aanbiedt, voor welke prijs en hoe lang het duurt. Vragen je papieren om een demontabel bijgebouw, dan moeten de verbindingen los kunnen, welke manier je ook kiest."
+      },
       "compare": {
         "title": "Vergeleken met een omgebouwde container",
         "text": "Een zeecontainer is gemaakt voor vracht. Je kunt er een verblijfsruimte van maken, maar met extra werk. Dit zijn de verschillen, goed en slecht.",
@@ -2155,6 +2191,7 @@
         "module": "Houten module",
         "better": "hier geschikter",
         "when": "Wanneer een container beter is: voor opslag, een bouwplaats of iets wat je vaak verplaatst. Voor een plek om te wonen, te werken of gasten te ontvangen vinden wij een houten module geschikter.",
+        "more": "Lees de hele vergelijking",
         "note": "Container: maten volgens de norm ISO 668. Module: ontwerpmaten. We hebben nog geen gebouwde module, en de constructie en isolatie zijn nog niet door een ingenieur gecontroleerd."
       },
       "rows": {
@@ -2181,7 +2218,12 @@
         "transport": {
           "title": "Vervoer",
           "container": "Standaardbreedte, makkelijk te verplaatsen met een gewone vrachtwagen.",
-          "module": "Met 3 m breedte kan voor het vervoer een speciale vergunning nodig zijn."
+          "module": "Voor een complete module van 3 m breed kan een speciale vergunning nodig zijn. Panelen zijn makkelijker te vervoeren."
+        },
+        "access": {
+          "title": "Moeilijke toegang",
+          "container": "Hij komt in één stuk, dus er is een weg, een poort en plek om te lossen nodig.",
+          "module": "Kan in panelen worden gebracht of ter plaatse worden gebouwd."
         },
         "ready": {
           "title": "Hoe snel je hem hebt",
@@ -2227,13 +2269,13 @@
       },
       "produce": {
         "title": "Produceren",
-        "who": "Bij een producent",
-        "text": "Na een geaccepteerde offerte en de benodigde papieren. De producent bepaalt de levertijd."
+        "who": "In een werkplaats of in je tuin",
+        "text": "Complete modules, panelen of ter plaatse gebouwd. Na een geaccepteerde offerte en de benodigde papieren; de producent bepaalt de levertijd."
       },
       "deliver": {
         "title": "Leveren",
         "who": "Producent en transport",
-        "text": "Controleer op tijd de toegang: wegbreedte, poort, ruimte voor een kraan."
+        "text": "Controleer op tijd de weg en de poort. Complete modules vragen ook ruimte voor een kraan."
       },
       "move": {
         "title": "Intrekken",
@@ -2254,7 +2296,7 @@
       },
       "transport": {
         "title": "Transport en montage",
-        "text": "Afstand, toegang tot het terrein en de kraan. Controleer op tijd de breedte van de weg en de poort en de plek voor de kraan."
+        "text": "Hangt af van de bouwwijze: complete modules, panelen of ter plaatse. Ook afstand, weg, poort en plek voor een kraan tellen mee."
       },
       "utilities": {
         "title": "Aansluitingen",
@@ -2291,6 +2333,10 @@
       "included": {
         "q": "Wat is inbegrepen?",
         "a": "Dat verschilt per producent. Vraag een lijst met inbegrepen, niet inbegrepen en apart betaald: fundering, transport, kraan, aansluitingen, papieren, btw."
+      },
+      "ways": {
+        "q": "Komen de modules alleen kant-en-klaar?",
+        "a": "Nee. Het bijgebouw kan uit complete modules bestaan, één voor één gebracht, uit geprefabriceerde panelen die bij jou worden gemonteerd, of vanaf nul ter plaatse worden gebouwd. Je kiest met de producent, op toegang, prijs en tijd. ModulCA ontwerpt; de producent bouwt."
       },
       "built": {
         "q": "Hebben jullie deze modellen al gebouwd?",
@@ -2329,8 +2375,8 @@
       "area": "Oppervlakte",
       "height": "Hoogte",
       "heightValue": "3,30 / 3,00 / ≤ 2,50 m",
-      "start": "Start een project met deze modules",
-      "startNote": "Het project start met dezelfde moduletypes in dezelfde volgorde. De inrichting kies je op het platform en kan afwijken van het beeld.",
+      "start": "Probeer dit model, zonder account",
+      "startNote": "Het project start met dezelfde moduletypes in dezelfde volgorde en blijft in je browser tot je een account maakt. De inrichting kies je op het platform en kan afwijken van het beeld.",
       "fits": "Wat past erin",
       "route": "Vergunning (Roemenië)",
       "related": "Ander gebruik"
@@ -2357,8 +2403,8 @@
         "b3": "Isolatie en kabelgoten zitten in de wand.",
         "b4": "Er past ook een kleine bank: het kantoor is ook een leesplek.",
         "height": "Voor dagelijks werk raden we de middelhoge module aan (3,00 m totaal, circa 2,40 m vrij) of de hoge (3,30 m, circa 2,70 m vrij). De lage module (circa 1,90 m vrij) is te laag voor een kantoor. De lage verzonken module blijft 2,50 m boven het maaiveld, zoals de vergunningsvrije route vraagt, en heeft circa 2,20 m vrij; bij een kantoor moet het gebruik zelf echter nog bevestigd worden, dus reken niet alleen op de hoogte.",
-        "route": "Waarschijnlijk een melding (P3). De wet noemt een kantoor niet bij de vergunningsvrije bijgebouwen, en een ruimte waar je elke dag werkt telt mogelijk niet als bijgebouw. Op het platteland, met de middelhoge of hoge module, is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Met de middelhoge of hoge module is P3 (melding) het passende pakket. P2 geldt alleen als de gemeente bevestigt dat het kantoor onder de vergunningsvrije bijgebouwen valt.",
+        "route": "Waarschijnlijk een melding. De wet noemt een kantoor niet bij de vergunningsvrije bijgebouwen, en een ruimte waar je elke dag werkt telt mogelijk niet als bijgebouw. Op het platteland, met de middelhoge of hoge module, is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de middelhoge of hoge module is het dossier met een melding het passende. Het dossier zonder formaliteiten geldt alleen als de gemeente bevestigt dat het kantoor onder de vergunningsvrije bijgebouwen valt.",
         "q1": "Kan ik 's winters in het tuinkantoor werken?",
         "a1": "Wanden en dak zijn geïsoleerd, maar we beloven geen energieprestatie: bijgebouwen onder 50 m² hebben geen minimale energie-eisen. De verwarming (bijvoorbeeld een elektrische radiator) kies je met een installateur, afhankelijk van hoeveel je het kantoor gebruikt.",
         "q2": "Heb ik stroom en internet nodig?",
@@ -2391,8 +2437,8 @@
         "b3": "Het prieel ernaast geeft je een plek om af te koelen en te rusten, beschut tegen zon en regen.",
         "b4": "De deur aan de voorkant en de dichte wanden houden het privé.",
         "height": "We raden de middelhoge module aan (3,00 m totaal, circa 2,40 m vrij): de cabine heeft minstens 2,0 m hoogte nodig, en de warme lucht heeft ruimte boven de bank. De lage module is niet geschikt voor een sauna. De lage verzonken module (circa 2,20 m vrij, 2,50 m boven het maaiveld) past technisch, maar voor een sauna blijft de waarschijnlijke route een melding, omdat de wet de sauna niet noemt bij de vergunningsvrije bijgebouwen.",
-        "route": "Waarschijnlijk een melding (P3), nog te bevestigen. De sauna wordt in de wet niet genoemd bij de vergunningsvrije bijgebouwen. Op het platteland is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Het passende pakket is P3 (melding), met de middelhoge module. Een erkende elektricien sluit de kachel aan.",
+        "route": "Waarschijnlijk een melding, nog te bevestigen. De sauna wordt in de wet niet genoemd bij de vergunningsvrije bijgebouwen. Op het platteland is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Het passende dossier is dat met een melding, met de middelhoge module. Een erkende elektricien sluit de kachel aan.",
         "q1": "Welke kachel past?",
         "a1": "De cabine is ontworpen voor een elektrische wandkachel van circa 6 kW. De elektricien kiest het exacte model, de zekering en de kabel op basis van de gegevens van de fabrikant.",
         "q2": "Kan ik een houtkachel gebruiken?",
@@ -2415,8 +2461,8 @@
         "b3": "De tweede module biedt plaats aan het bureau, de schetsen of een bank voor pauzes.",
         "b4": "Werk droogt in alle rust, en de verflucht blijft buiten het huis.",
         "height": "We raden de middelhoge module aan (3,00 m totaal, circa 2,40 m vrij) of de hoge (3,30 m, circa 2,70 m vrij): grote doeken en de ezel hebben hoogte nodig. De lage module is niet geschikt. De lage verzonken module (circa 2,20 m vrij) behoudt de hoogte van de vergunningsvrije route, maar bij een atelier waar je elke dag werkt, moet het gebruik zelf nog bevestigd worden.",
-        "route": "Waarschijnlijk een melding (P3), nog te bevestigen. De wet noemt een kunstenaarsatelier niet, en een ruimte waar je urenlang werkt telt mogelijk niet als bijgebouw. Op het platteland, met de middelhoge of hoge module, is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Met de middelhoge of hoge module is P3 (melding) het passende pakket.",
+        "route": "Waarschijnlijk een melding, nog te bevestigen. De wet noemt een kunstenaarsatelier niet, en een ruimte waar je urenlang werkt telt mogelijk niet als bijgebouw. Op het platteland, met de middelhoge of hoge module, is de waarschijnlijke route een melding; in de stad meestal een bouwvergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de middelhoge of hoge module is het dossier met een melding het passende.",
         "q1": "Kan ik een daklicht krijgen?",
         "a1": "Nog niet: een dakraam staat voor later gepland. Nu komt het licht van het raam op het noorden en, als optie, van panoramische beglazing.",
         "q2": "Hoe groot kan een doek zijn?",
@@ -2449,8 +2495,8 @@
         "b3": "Twee modules blijven onder 20 m² grondoppervlak; let op: die grens telt samen met de andere bijgebouwen op het perceel.",
         "b4": "Gevel en verlichting kies je uit de opties hieronder.",
         "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan het werkblad en blijft onder de hoogtegrens, als de gemeente de vergunningsvrije route bevestigt en het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is de reserve. De middelhoge module is ruimer en gaat met een melding.",
-        "route": "Waarschijnlijk een melding (P3): de voorzichtige keuze. De wet noemt de zomerkeuken, maar niet de lounge, ook al lijkt die op een overdekt terras. Daarom rekenen we niet op de vergunningsvrije route. Met glas gesloten wordt het een kamer. In een stad of een beschermde zone is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Waarschijnlijk P3 (melding). Bevestigt de gemeente schriftelijk dat het vergunningsvrij kan, dan past P2, met de lage of lage verzonken module. Water en afvoer voor de spoelbak worden apart aangesloten, door een loodgieter.",
+        "route": "Waarschijnlijk een melding: de voorzichtige keuze. De wet noemt de zomerkeuken, maar niet de lounge, ook al lijkt die op een overdekt terras. Daarom rekenen we niet op de vergunningsvrije route. Met glas gesloten wordt het een kamer. In een stad of een beschermde zone is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Waarschijnlijk het dossier met een melding. Bevestigt de gemeente schriftelijk dat het vergunningsvrij kan, dan past het dossier zonder formaliteiten, met de lage of lage verzonken module. Water en afvoer voor de spoelbak worden apart aangesloten, door een loodgieter.",
         "q1": "Past het bij een zwembad?",
         "a1": "Ja, als plek om te zitten en te koken. Een douche, een kleedruimte of de zwembadtechniek vragen andere modules en waarschijnlijk een andere vergunningsroute.",
         "q2": "Kan ik de lounge met glas sluiten?",
@@ -2483,8 +2529,8 @@
         "b3": "De deur zit aan de voorkant, de andere drie wanden blijven dicht, voor planken en gereedschap.",
         "b4": "Dezelfde module heeft ook een indeling als schuur, als je behoeften veranderen.",
         "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld): je staat rechtop aan de bank en blijft onder de hoogtegrens, als de gemeente de vergunningsvrije route bevestigt en het terrein de controle doorstaat. De lage module (circa 1,90 m vrij) is krap om staand te werken. Werk je er urenlang, dan is de middelhoge module (circa 2,40 m vrij) comfortabeler, met een melding.",
-        "route": "Waarschijnlijk een melding (P3): de voorzichtige keuze. De wet noemt de schuur; een werkplaats zou onder „en dergelijke” vallen, wat niet zeker is. Daarom rekenen we niet op de vergunningsvrije route. In een stad of een beschermde zone is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Waarschijnlijk P3 (melding). Bevestigt de gemeente schriftelijk dat het vergunningsvrij kan, dan past P2, met de lage of lage verzonken module.",
+        "route": "Waarschijnlijk een melding: de voorzichtige keuze. De wet noemt de schuur; een werkplaats zou onder „en dergelijke” vallen, wat niet zeker is. Daarom rekenen we niet op de vergunningsvrije route. In een stad of een beschermde zone is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Waarschijnlijk het dossier met een melding. Bevestigt de gemeente schriftelijk dat het vergunningsvrij kan, dan past het dossier zonder formaliteiten, met de lage of lage verzonken module.",
         "q1": "Kan ik groot elektrisch gereedschap gebruiken?",
         "a1": "Ja, als de elektrische installatie erop berekend is. Een erkende elektricien bepaalt de stopcontacten, de zekeringen en de kabel vanaf het huis.",
         "q2": "Wat doe ik met stof en zaagsel?",
@@ -2527,8 +2573,8 @@
         "b3": "De wet noemt de zomerkeuken bij de bijgebouwen die op het platteland vergunningsvrij kunnen zijn, als aan de voorwaarden is voldaan.",
         "b4": "De barbecue staat buiten de dakrand, minstens 61 cm van brandbare materialen.",
         "height": "We raden de lage verzonken module aan: die blijft 2,50 m boven het maaiveld, zoals de vergunningsvrije route vraagt, en heeft circa 2,20 m vrij, genoeg om rechtop aan het werkblad te staan. Er is een terreincontrole nodig (grondwater, afvoer). De lage module (circa 1,90 m vrij) is de reserve als het terrein verzinken niet toelaat, maar krap voor een lang persoon. Accepteer je een melding, dan is de middelhoge module (circa 2,40 m vrij) het comfortabelst.",
-        "route": "Waarschijnlijk vergunningsvrij (P2), onder voorwaarden. De wet noemt de zomerkeuken. De voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar, van hout of metaal en volgens de lokale regels. Ontbreekt er één, dan volgt een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Met de lage of lage verzonken module is P2 (vergunningsvrij) het passende pakket. Water en afvoer worden apart aangesloten, door een loodgieter.",
+        "route": "Waarschijnlijk vergunningsvrij, onder voorwaarden. De wet noemt de zomerkeuken. De voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar, van hout of metaal en volgens de lokale regels. Ontbreekt er één, dan volgt een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module is het dossier zonder formaliteiten het passende. Water en afvoer worden apart aangesloten, door een loodgieter.",
         "q1": "Kan ik stromend water en een afvoer hebben?",
         "a1": "Ja, maar een loodgieter maakt de aansluitingen apart, en de afvoer moet naar het riool of naar een lokaal toegestane oplossing. 's Winters worden de leidingen afgetapt als ze niet tegen vorst beschermd zijn.",
         "q2": "Kan ik de keuken 's winters met glas sluiten?",
@@ -2551,8 +2597,8 @@
         "b3": "De wet noemt de schuur bij de bijgebouwen die op het platteland vergunningsvrij kunnen zijn, als aan de voorwaarden is voldaan.",
         "b4": "De gevel kan bij het huis passen: naturel, grijs of zwart hout, of metaal.",
         "height": "Voor opslag volstaat de lage module (circa 1,90 m vrij), de eenvoudigste optie op de vergunningsvrije route. Toch raden we de lage verzonken module aan (circa 2,20 m vrij, nog steeds 2,50 m boven het maaiveld), zodat je binnenloopt zonder te bukken, als het terrein de controle doorstaat.",
-        "route": "Waarschijnlijk vergunningsvrij (P2), onder voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar en volgens de lokale regels. In de stad is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij).",
+        "route": "Waarschijnlijk vergunningsvrij, onder voorwaarden: platteland, naast een eengezinswoning, hoogstens 20 m² samen met de andere bijgebouwen, hoogstens 2,50 m hoog, zonder fundering, demonteerbaar en volgens de lokale regels. In de stad is meestal een vergunning nodig. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module: het dossier zonder formaliteiten.",
         "q1": "Waarop staat de schuur?",
         "a1": "Op neergelegde poeren of tegels, zonder gestort beton, zodat hij demonteerbaar en vergunningsvrij blijft. Schroefpalen moeten met de gemeente bevestigd worden. De lage verzonken module staat in een gedraineerde grindbak, ook zonder beton.",
         "q2": "Kan ik er benzine voor de grasmaaier bewaren?",
@@ -2575,8 +2621,8 @@
         "b3": "Drie indelingen in de app: tafel met banken, zithoek of ligstoelen.",
         "b4": "Hij kan onder hetzelfde dak aansluiten op een zomerkeuken of een sauna.",
         "height": "We raden de lage verzonken module aan (circa 2,20 m vrij, 2,50 m boven het maaiveld), zodat je zonder bukken onder het dak loopt; er is een terreincontrole nodig. De lage module (circa 1,90 m vrij) is de eenvoudigste optie op de vergunningsvrije route. De middelhoge module geeft meer lucht, maar vraagt meestal een melding.",
-        "route": "Waarschijnlijk vergunningsvrij (P2), nog te bevestigen. De wet noemt overdekte terrassen, maar zegt niet duidelijk waar een vast prieel onder valt. Op het platteland, met de lage of lage verzonken module en zonder fundering, is de waarschijnlijke route vergunningsvrij; anders een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
-        "pkg": "Met de lage of lage verzonken module: P2 (vergunningsvrij).",
+        "route": "Waarschijnlijk vergunningsvrij, nog te bevestigen. De wet noemt overdekte terrassen, maar zegt niet duidelijk waar een vast prieel onder valt. Op het platteland, met de lage of lage verzonken module en zonder fundering, is de waarschijnlijke route vergunningsvrij; anders een melding of een vergunning. Het stedenbouwkundig certificaat beslist.",
+        "pkg": "Met de lage of lage verzonken module: het dossier zonder formaliteiten.",
         "q1": "Kan ik het prieel later dichtmaken?",
         "a1": "Een prieel dat met wanden of glas wordt gesloten, wordt een kamer en kan de vergunningsroute veranderen. Beslis het vooraf, en vraag het de gemeente als je het wilt sluiten.",
         "q2": "Is een open prieel bestand tegen wind?",
@@ -2632,7 +2678,7 @@
       "recommended": "Aanbevolen",
       "routeNote": "Dit is de waarschijnlijke route, geen belofte. Het stedenbouwkundig certificaat beslist; je kunt de gemeente ook schriftelijk vragen onder welk regime het werk valt.",
       "packageTitle": "Wat het documentatiepakket bevat",
-      "p2Title": "P2 · Vergunningsvrij (lage of lage verzonken module)",
+      "p2Title": "Vergunningsvrij (lage of lage verzonken module)",
       "p2": {
         "i1": "Vereenvoudigde technische toelichting en het conformiteitsblad voor art. 299, punt voor punt",
         "i2": "Gemaatvoerde tekeningen 1:50: plattegrond, doorsnede, gevels en dak, met een titelblok op elk blad",
@@ -2641,7 +2687,7 @@
         "i5": "Een model van het opleveringsproces-verbaal en het technisch dossier voorbereid: oplevering is ook bij vergunningsvrije werken verplicht",
         "i6": "Bij de lage verzonken module: de terreinchecklist en het detail van de basis"
       },
-      "p3Title": "P3 · Melding (middelhoge of hoge module) · binnenkort",
+      "p3Title": "Met een melding (middelhoge of hoge module) · binnenkort",
       "p3": {
         "i1": "Het meldingsformulier F-NOT_01 vooraf ingevuld en de lijst met in te dienen stukken",
         "i2": "Een vereenvoudigd technisch project, klaar voor de handtekening van een architect en een ingenieur met tekenbevoegdheid",
@@ -2849,6 +2895,8 @@
     "house3d": "Huis in 3D"
   },
   "ui": {
+    "specifications": "Technische gegevens",
+    "close": "Sluiten",
     "partition-wall": "Binnenwand",
     "inner-door": "Binnendeur",
     "living-room": "Woonkamer",

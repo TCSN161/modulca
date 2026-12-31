@@ -42,7 +42,7 @@ describe("the account prompt", () => {
     expect(screen.queryByTestId("guest-prompt")).toBeNull();
     fireEvent.click(screen.getByTestId("guest-save"));
     const box = screen.getByTestId("guest-prompt");
-    expect(box.textContent).toContain("Fă-ți un cont gratuit ca să păstrezi anexa și să o deschizi de pe orice telefon.");
+    expect(box.textContent).toContain("Fă-ți un cont gratuit ca să păstrezi proiectul și să îl deschizi de pe orice telefon.");
     expect(box.textContent).toContain("rămâne doar în acest browser");
     expect(screen.getByTestId("guest-create").getAttribute("href")).toBe("/register?returnTo=%2Fproject%2Fguest%2Fdesign");
     expect(screen.getByTestId("guest-signin").getAttribute("href")).toBe("/login?returnTo=%2Fproject%2Fguest%2Fdesign");
@@ -124,7 +124,7 @@ describe("/save-project", () => {
     claim.mockResolvedValueOnce({ status: "limit", max: 2 }).mockResolvedValueOnce({ status: "failed" });
     await open();
     expect(screen.getByTestId("save-limit").textContent).toContain("2 proiecte active");
-    expect(screen.getByText("Înapoi la anexă").getAttribute("href")).toBe("/project/guest/design");
+    expect(screen.getByText("Înapoi la proiect").getAttribute("href")).toBe("/project/guest/design");
     await act(async () => void fireEvent.click(screen.getByTestId("save-retry")));
     expect(screen.getByTestId("save-failed").textContent).toContain("Nu s-a pierdut");
   });

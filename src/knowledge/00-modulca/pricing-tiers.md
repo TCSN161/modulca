@@ -5,7 +5,7 @@ category: "modulca"
 tags: ["modulca", "pricing", "tiers", "explorer", "premium", "architect", "constructor"]
 sources: ["ModulCA Internal Documentation"]
 difficulty: "beginner"
-lastUpdated: "2026-04-16"
+lastUpdated: "2026-12-29"
 proOnly: false
 relatedArticles: ["modulca-platform", "modulca-13-steps", "cost-estimation"]
 ---
@@ -17,12 +17,12 @@ relatedArticles: ["modulca-platform", "modulca-13-steps", "cost-estimation"]
 ### Explorer (Free)
 - **Price**: €0
 - **Includes**:
-  - Full 13-step design flow
+  - The design steps, from choosing a model to the summary
   - Neufert AI Consultant (basic queries)
   - 2D layout designer
   - 3D visualization
   - Basic knowledge base access
-  - Save 1 project (with account)
+  - Save 2 projects, with up to 6 modules each
 - **Best for**: Exploring modular design, first-time users
 
 ### Premium (€19.99/month)
@@ -33,7 +33,7 @@ relatedArticles: ["modulca-platform", "modulca-13-steps", "cost-estimation"]
   - Auto-tour & building permit tracker
   - Full knowledge base with pro articles
   - Catalog of example products, with indicative prices
-  - 10 saved projects
+  - 10 saved projects, with up to 12 modules each
 - **Best for**: Homeowners actively designing their home
 
 ### Architect (€49.99/month)
@@ -41,7 +41,7 @@ relatedArticles: ["modulca-platform", "modulca-13-steps", "cost-estimation"]
 - **Everything in Premium, plus**:
   - 200 AI images per month
   - Regulations from every country in the library
-  - Unlimited projects
+  - Unlimited projects, with up to 50 modules each
   - Priority support
 - **Not available**: export to CAD programs (DWG, DXF), team work, a dashboard for your clients
 - **Best for**: Architects and professionals using ModulCA for clients
@@ -54,23 +54,15 @@ relatedArticles: ["modulca-platform", "modulca-13-steps", "cost-estimation"]
 - **Not available**: your own brand on the app, analytics, API access
 - **Best for**: Construction companies and enterprise users
 
-## Construction Costs (Romania 2024-2025)
+## What the App's Cost Estimate Means
 
-| Component | Basic | Premium |
-|-----------|-------|---------|
-| Module (per m²) | €800-1,200 | €1,200-1,800 |
-| Foundation (per m²) | €50-100 | €50-100 |
-| Transport (per module) | €500-2,000 | €500-2,000 |
-| Assembly (per m²) | €100-200 | €100-200 |
-| **Total turnkey** | **€1,000-1,500/m²** | **€1,500-2,000/m²** |
+| Finish level | Price per 3 × 3 m module | Outside wall |
+|---|---|---|
+| Basic | €6,010 | 19.5 cm, for seasonal use |
+| Standard | €9,300 | 25 cm, all year |
+| Premium | €12,600 | 30 cm, better insulated |
 
-## Example Project Costs
-
-| Home | Modules | Area | Basic Cost | Premium Cost |
-|------|---------|------|-----------|-------------|
-| 1-Bedroom (5 modules) | 5 | 35m² usable | ~€50,000-65,000 | ~€70,000-90,000 |
-| 2-Bedroom (8 modules) | 8 | 56m² usable | ~€75,000-100,000 | ~€105,000-140,000 |
-| 3-Bedroom (11 modules) | 11 | 77m² usable | ~€100,000-135,000 | ~€140,000-185,000 |
-| Family home (14 modules) | 14 | 98m² usable | ~€130,000-170,000 | ~€180,000-235,000 |
-
-*Costs are indicative for Romania. Netherlands and other EU markets will have different pricing.*
+- The estimate covers making the modules. Doors, windows and wall changes are added or taken off, and a shared wall lowers the price by about €1,500.
+- An 8% design fee is added.
+- **Not included:** assembly, transport, work on the land, connections to the utilities, papers, furniture and VAT.
+- The figures are indicative. ModulCA has no factory and no built project yet, so a builder's written offer sets the real price.

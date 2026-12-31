@@ -26,7 +26,7 @@ export const TEMPLATES: Record<PresentationTemplateId, PresentationTemplate> = {
   minimal: {
     id: "minimal",
     label: "Minimal White",
-    description: "Clean, modern — inspired by Zaha Hadid Architects",
+    description: "Clean and modern, with plenty of white space",
     accent: "#C8956C",
     bg: "#FFFFFF",
     text: "#1a1a1a",
@@ -34,7 +34,7 @@ export const TEMPLATES: Record<PresentationTemplateId, PresentationTemplate> = {
   bold: {
     id: "bold",
     label: "Dark Contrast",
-    description: "Bold, dramatic — inspired by BIG (Bjarke Ingels)",
+    description: "Bold, with a dark background",
     accent: "#F59E0B",
     bg: "#111111",
     text: "#FFFFFF",
@@ -42,7 +42,7 @@ export const TEMPLATES: Record<PresentationTemplateId, PresentationTemplate> = {
   classic: {
     id: "classic",
     label: "Classic Architectural",
-    description: "Traditional, elegant — inspired by Foster + Partners",
+    description: "Traditional and elegant",
     accent: "#1D6B6B",
     bg: "#F8F6F2",
     text: "#2A2A2A",

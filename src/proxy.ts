@@ -82,10 +82,15 @@ export function proxy(request: NextRequest) {
     if (pathname === "/project/new" && request.nextUrl.searchParams.get("start") === "annex") {
       return NextResponse.redirect(new URL("/project/guest/choose?start=annex", request.url));
     }
+    // The same for a model from a public page: ?use=<slug>
+    const use = request.nextUrl.searchParams.get("use");
+    if (pathname === "/project/new" && use && /^[a-z0-9-]{1,60}$/.test(use)) {
+      return NextResponse.redirect(new URL(`/project/guest/choose?use=${use}`, request.url));
+    }
     // "Start" leads here: someone without a session starting a project is usually new → sign-up
     // (it links to sign-in). Everything else is an existing project or account → sign-in.
     const authUrl = new URL(pathname === "/project/new" ? "/register" : "/login", request.url);
-    // The query is kept: ?start=annex and ?use=… say what the visitor had chosen
+    // The query is kept: it says what the visitor had chosen
     authUrl.searchParams.set("returnTo", pathname + request.nextUrl.search);
     return NextResponse.redirect(authUrl);
   }

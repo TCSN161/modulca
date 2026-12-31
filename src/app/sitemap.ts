@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getAllSlugs } from "@/features/blog/articles";
+import { getAllLocalizedSlugs } from "@/features/blog/locale";
+import { OLD_LAW_ARTICLES } from "@/features/library/articleText";
 import { ARTICLES } from "@/knowledge/_index";
 import { USE_CASES } from "@/features/showcase/uses";
 
@@ -31,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   /* Blog articles */
-  const blogPages: MetadataRoute.Sitemap = getAllSlugs().map((slug) => ({
+  const blogPages: MetadataRoute.Sitemap = getAllLocalizedSlugs().map((slug) => ({
     url: `${SITE_URL}/blog/${slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
@@ -40,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   /* Knowledge library articles (SEO pages) */
   const libraryPages: MetadataRoute.Sitemap = ARTICLES
-    .filter((a) => a.filePath)
+    .filter((a) => a.filePath && !OLD_LAW_ARTICLES.includes(a.id))
     .map((a) => ({
       url: `${SITE_URL}/library/${a.id}`,
       lastModified: a.lastUpdated ? new Date(a.lastUpdated) : now,

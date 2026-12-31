@@ -23,6 +23,9 @@ vi.mock("@/features/design/components/shared/DesignHeader", () => ({ default: ()
 vi.mock("@/shared/hooks/useProjectId", () => ({ useProjectId: () => "p1" }));
 vi.mock("../dossier/DossierForm", () => ({ default: () => <div data-testid="dossier" /> }));
 vi.mock("../dossier/storage", () => ({ loadDossier: async () => ({ dossier: DOSSIER }) }));
+vi.mock("@/features/leads/components/QuoteRequest", () => ({ default: () => <div data-testid="quote-form" /> }));
+vi.mock("./AnnexFileCard", () => ({ default: () => <div data-testid="annex-file" /> }));
+vi.mock("@/features/annex-calculator/useAnnexDossier", () => ({ useAnnexDossier: () => ({ eur: 790, route: "notification", group: "B", from: false }) }));
 vi.mock("../sales/client", () => ({
   fetchQuote: () => quote(),
   confirmPayment: vi.fn(),
@@ -53,7 +56,7 @@ describe("P2PackagePage — P3", () => {
     await waitFor(() => expect(screen.getByTestId("p3-sign-note")).toBeTruthy());
     expect(screen.getByTestId("package-title").getAttribute("data-level")).toBe("P3");
     expect(screen.getByTestId("p3-sign-note").textContent).toMatch(/se semnează de arhitect înainte de depunere/);
-    expect(screen.getByTestId("p3-credit").textContent).toMatch(/Credit pachet P2 plătit/);
+    expect(screen.getByTestId("p3-credit").textContent).toMatch(/Scădem dosarul fără formalități, deja plătit/);
     expect(text("p2-price")).toBe("134 €");
     expect(text("p3-breakdown")).toContain("Partea ModulCA (se plătește aici)273 €");
     expect(text("price-note")).toBe("Preț de lansare pentru primii 20 de clienți: 273 €. După ei: 390 €. Locuri rămase la prețul de lansare: 20.");
@@ -99,11 +102,22 @@ describe("P2PackagePage — P3", () => {
     render(<P2PackagePage />);
     const btn = await screen.findByTestId("p2-pay");
     await waitFor(() => expect((btn as HTMLButtonElement).disabled).toBe(false));
-    expect(btn.textContent).toBe("Treci la P3 gratuit");
+    expect(btn.textContent).toBe("Treci gratuit la dosarul cu notificare");
     fireEvent.click(btn);
     await waitFor(() => expect(screen.getByTestId("p2-paid")).toBeTruthy());
     expect(checkout).toHaveBeenCalledTimes(1);
-    expect(screen.getByText("Descarcă pachetul P3 (PDF)")).toBeTruthy();
+    expect(screen.getByText("Descarcă dosarul (PDF)")).toBeTruthy();
+  });
+
+  it("sales off: price card with the request and the contents, no dossier form, no checkout", async () => {
+    quote.mockResolvedValue({ enabled: false });
+    render(<P2PackagePage />);
+    await waitFor(() => expect(screen.getByTestId("annex-file")).toBeTruthy());
+    expect(screen.getByTestId("package-title").textContent).toBe("Dosarul anexei: cu notificare");
+    expect(screen.getByTestId("package-soon-docs").children.length).toBeGreaterThan(5);
+    expect(screen.queryByTestId("quote-form")).toBeNull();
+    expect(screen.queryByTestId("dossier")).toBeNull();
+    expect(screen.queryByTestId("p2-buy")).toBeNull();
   });
 
   it("flag off (server sells P2 only): a P3 project still shows \"În curând\", no checkout", async () => {

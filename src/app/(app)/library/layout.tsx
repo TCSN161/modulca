@@ -1,36 +1,23 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
 
-const metadata: Metadata = {
-  description:
-    "Browse 82+ architecture articles: Neufert standards, EU regulations, modular construction, biophilic design, sustainability, and country-specific building codes for Romania, Netherlands, Germany, France, and Belgium.",
-  openGraph: {
-    title: "Knowledge Library — ModulCA",
-    description:
-      "Architecture knowledge library with Neufert standards, building regulations, and modular construction guides.",
-    images: [
-      {
-        url: "/og?title=Knowledge+Library&subtitle=82%2B+articles+on+modular+construction",
-        width: 1200,
-        height: 630,
-        alt: "ModulCA Knowledge Library",
-      },
-    ],
+const META: Record<"title" | "description", Record<Locale, string>> = {
+  title: {
+    en: "Knowledge Library",
+    ro: "Bibliotecă de cunoștințe",
+    nl: "Kennisbibliotheek",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Knowledge Library — ModulCA",
-    description:
-      "82+ articles on modular construction, architecture standards, and building regulations.",
-    images: [
-      "/og?title=Knowledge+Library&subtitle=82%2B+articles+on+modular+construction",
-    ],
+  description: {
+    en: "Articles about garden annexes and modular building: papers, sizes, materials, costs and building rules in Romania and the Netherlands.",
+    ro: "Articole despre anexe de grădină și construcții modulare: acte, dimensiuni, materiale, costuri și reguli în România și Olanda.",
+    nl: "Artikelen over tuingebouwen en modulair bouwen: papieren, maten, materialen, kosten en bouwregels in Roemenië en Nederland.",
   },
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("library.header");
-  return { ...metadata, title: `${t("title")} — ModulCA` };
+  const lang = (await getLocale()) as Locale;
+  return { title: META.title[lang], description: META.description[lang] };
 }
 
 export default function LibraryLayout({ children }: { children: React.ReactNode }) {

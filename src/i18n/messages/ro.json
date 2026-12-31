@@ -35,7 +35,7 @@
     "howItWorks": "Cum funcționează",
     "forBuilders": "Pentru constructori",
     "toggleMenu": "Deschide meniul",
-    "startDesigning": "Începe designul — gratuit",
+    "startDesigning": "Începe proiectul, gratuit",
     "bottom": {
       "home": "Acasă",
       "dashboard": "Panou",
@@ -304,7 +304,7 @@
       "redirecting": "Se redirecționează...",
       "getConstructor": "Alege Constructor",
       "contactCustom": "Scrie-ne",
-      "upgradeTo": "Upgrade la {tier}",
+      "upgradeTo": "Treci la {tier}",
       "getTier": "Alege {tier}",
       "upgrade": "Upgrade",
       "getStarted": "Începe",
@@ -399,7 +399,7 @@
       "title": "Întrebări?",
       "q1": {
         "question": "Pot schimba planul oricând?",
-        "answer": "Da. Poți face upgrade sau downgrade oricând. Modificările intră în vigoare imediat."
+        "answer": "Da. Poți trece oricând la alt plan. Modificările intră în vigoare imediat."
       },
       "q2": {
         "question": "Ce este Bonusul Beta?",
@@ -479,7 +479,7 @@
       "noAccount": "Nu ai cont?",
       "createAccount": "Creează unul",
       "signUpFree": "Creează cont gratuit",
-      "skipDemo": "Sari peste — încearcă demo-ul fără cont",
+      "skipDemo": "Încearcă demo-ul, fără cont",
       "demoNotice": "Mod demo — conturile sunt stocate local în browserul tău."
     },
     "signUp": {
@@ -571,17 +571,17 @@
   },
   "faq": {
     "metaTitle": "Întrebări frecvente",
-    "metaDescription": "Tot ce trebuie să știi despre designul caselor modulare cu ModulCA — sistem modular 3×3m, prețuri, autorizații de construcție pentru România și Olanda, cronologie și multe altele.",
+    "metaDescription": "Tot ce trebuie să știi despre anexele și casele modulare proiectate cu ModulCA — sistem modular 3×3m, prețuri, autorizații de construcție pentru România și Olanda, cronologie și multe altele.",
     "ogTitle": "ModulCA — Întrebări frecvente",
     "ogDescription": "Răspunsuri despre sistemul modular 3×3m, prețuri, autorizații în România și Olanda, cronologie și construcție.",
     "breadcrumbHome": "Acasă",
     "breadcrumbCurrent": "Întrebări frecvente",
     "title": "Întrebări frecvente",
-    "subtitle": "Tot ce vrei să știi despre designul caselor modulare, platforma ModulCA, autorizațiile de construcție din România și Olanda și procesul de construcție în sine.",
+    "subtitle": "Răspunsuri despre anexe și case mici din module, platforma ModulCA, actele din România și Olanda și construcția în sine.",
     "cta": {
       "title": "Mai ai întrebări?",
-      "description": "Consultantul nostru AI te poate ajuta să designezi, să înțelegi reglementările și să estimezi costurile — gratuit.",
-      "startFree": "Începe designul gratuit",
+      "description": "Consultantul nostru AI te ajută gratuit să alegi, să înțelegi regulile și să estimezi costurile.",
+      "startFree": "Începe gratuit",
       "comparePlans": "Compară planurile"
     },
     "groups": {
@@ -589,7 +589,7 @@
         "title": "Platforma și cum funcționează",
         "q1": {
           "question": "Ce este ModulCA?",
-          "answer": "ModulCA este o platformă de design pentru construcții modulare din lemn. Plasezi module de 3×3 m pe teren, configurezi camere și finisaje și primești vizualizări 3D, randări AI, desene orientative și o estimare de cost."
+          "answer": "ModulCA este o platformă de proiectare pentru construcții modulare din lemn. Plasezi module de 3×3 m pe teren, configurezi camere și finisaje și primești vizualizări 3D, randări AI, desene orientative și o estimare de cost."
         },
         "q2": {
           "question": "Cui se adresează ModulCA?",
@@ -597,11 +597,11 @@
         },
         "q3": {
           "question": "Am nevoie de pregătire în arhitectură?",
-          "answer": "Nu. Fluxul ghidat în 13 pași te conduce de la selectarea terenului până la planșe orientative. Consultantul AI îți explică reglementările, dimensiunile și compromisurile într-un limbaj accesibil. Arhitecții profesioniști primesc instrumente avansate în planul Arhitect."
+          "answer": "Nu. Te ghidăm pas cu pas, de la teren până la planșe orientative. Consultantul AI îți explică regulile și dimensiunile pe înțelesul tău. Planul Arhitect are unelte în plus, pentru profesioniști."
         },
         "q4": {
           "question": "Ce browsere sunt acceptate?",
-          "answer": "Browserele moderne evergreen — Chrome, Edge, Safari, Firefox, Brave. Turul 3D necesită WebGL 2 (standard din 2017). Modul VR necesită un headset compatibil WebXR (Meta Quest, Vision Pro)."
+          "answer": "Chrome, Edge, Safari, Firefox și Brave, într-o versiune recentă. Turul 3D merge pe aproape orice calculator sau telefon din ultimii ani. Modul VR cere o cască compatibilă, de exemplu Meta Quest."
         }
       },
       "modules": {
@@ -645,12 +645,12 @@
       "permits": {
         "title": "Autorizații de construcție și reglementări",
         "q1": {
-          "question": "Pot construi efectiv o casă designată în ModulCA?",
+          "question": "Pot construi ce am proiectat în ModulCA?",
           "answer": "Posibil, dacă terenul și regulile locale permit. Platforma produce materiale orientative; proiectul pentru autorizare trebuie întocmit și semnat de un arhitect autorizat în țara în care construiești, pe care îl alegi tu."
         },
         "q2": {
           "question": "Cum funcționează procesul de autorizare în România?",
-          "answer": "Șase pași: (1) Certificat de Urbanism (CU) de la primărie — 30 de zile, (2) Proiectul tehnic (DTAC) semnat de un arhitect, (3) Avize de utilități, (4) Autorizație de Construire — valabilă 12 luni, (5) Execuție cu supraveghere (diriginte de șantier), (6) Recepție finală + intabulare cadastrală."
+          "answer": "Depinde de ce construiești. O anexă mică, la sat, poate merge fără formalități sau doar cu notificare: vezi „Cât costă anexa mea?”. Când e nevoie de autorizație, pașii sunt, pe scurt: (1) certificatul de urbanism (CU), în cel mult 15 zile lucrătoare; (2) avizele cerute în certificat; (3) proiectul pentru autorizare (PAC, fostul DTAC), semnat de arhitect și de inginerii necesari; (4) autorizația de construire, în cel mult 30 de zile de la dosarul complet; ai 3 ani să începi lucrările; (5) construcția; (6) recepția și înscrierea în cartea funciară. Termenele sunt din Legea 169/2026. Primăria decide."
         },
         "q3": {
           "question": "Cum funcționează procesul de autorizare în Olanda?",
@@ -683,7 +683,7 @@
           "answer": "Mai multe motoare, de la furnizori diferiți. Pentru imagini, motorul se alege automat, după plan, tipul imaginii și ce este disponibil. Consultantul AI se folosește de biblioteca noastră de articole. AI-ul poate greși: verifică lucrurile importante cu un specialist."
         },
         "q2": {
-          "question": "Datele mele de design sunt private?",
+          "question": "Proiectele mele sunt private?",
           "answer": "Proiectele salvate stau în contul tău, într-o bază de date din Uniunea Europeană. Când ceri o imagine sau un răspuns de la AI, textul și imaginile trimise ajung la furnizorul care le prelucrează, așa că nu scrie acolo date personale. Imaginile pe care alegi să le publici în galerie pot fi văzute de oricine. Îți poți descărca datele din cont și poți cere ștergerea contului."
         },
         "q3": {
@@ -722,9 +722,9 @@
       "loading": "Se încarcă articolul...",
       "lockedTitle": "Conținut Premium",
       "lockedDescription": "Conținutul complet al articolului este disponibil pentru abonații Premium și Arhitect.",
-      "upgradeButton": "Upgrade la Premium",
+      "upgradeButton": "Treci la Premium",
       "truncated": "Articol trunchiat în planul gratuit.",
-      "truncatedUpgrade": "Upgrade la Premium",
+      "truncatedUpgrade": "Treci la Premium",
       "truncatedSuffix": " pentru conținutul integral.",
       "askConsultant": "Întreabă consultantul AI despre „{title}”",
       "relatedArticles": "Articole similare",
@@ -758,7 +758,7 @@
     "footer": {
       "version": "Biblioteca de cunoștințe ModulCA v2.0 — {articles} articole despre standardele Neufert, reglementări UE și {regions} coduri naționale",
       "upgradePrefix": "",
-      "upgradeLink": "Upgrade la Premium",
+      "upgradeLink": "Treci la Premium",
       "upgradeSuffix": " pentru acces complet la articole și consultanță AI aprofundată"
     }
   },
@@ -771,7 +771,7 @@
     },
     "stats": {
       "featuredProjects": "Proiecte recomandate",
-      "modulesDesigned": "Module designate",
+      "modulesDesigned": "Module proiectate",
       "totalArea": "Suprafață totală",
       "avgAssembly": "Asamblare medie",
       "days": "{days} zile"
@@ -798,9 +798,9 @@
       "clearFilters": "Șterge filtrele"
     },
     "cta": {
-      "title": "Gata să-ți designezi casa modulară?",
-      "description": "Începe cu designerul nostru gratuit — plasează module pe teren, alege finisaje și obține o estimare orientativă de cost.",
-      "startFree": "Începe designul — gratuit",
+      "title": "Vrei să încerci cu anexa ta?",
+      "description": "Așezi modulele pe teren, alegi finisajele și vezi un cost orientativ. Gratuit.",
+      "startFree": "Începe gratuit",
       "askAi": "Întreabă arhitectul AI"
     }
   },
@@ -812,7 +812,7 @@
     "breadcrumbCurrent": "Presă",
     "hero": {
       "title": "Presă și relații cu investitorii",
-      "subtitle": "ModulCA este o platformă digitală pentru designul și vizualizarea caselor modulare din lemn — construită pentru piețele din România și Olanda, pregătită pentru tranziția energetică a UE."
+      "subtitle": "ModulCA este o platformă digitală pentru proiectarea și vizualizarea caselor modulare din lemn — construită pentru piețele din România și Olanda, pregătită pentru tranziția energetică a UE."
     },
     "glance": {
       "title": "Pe scurt",
@@ -825,28 +825,24 @@
       "knowledgeLabel": "Bază de cunoștințe",
       "knowledgeValue": "212 articole, 17 categorii",
       "aiLabel": "Motoare AI",
-      "aiValue": "19 furnizori de randare, 4 consultanți",
+      "aiValue": "Imagini și sfaturi de la mai mulți furnizori AI",
       "tiersLabel": "Planuri",
       "tiersValue": "Explorer (gratuit) → Constructor (149,90 €/lună)"
     },
     "thesis": {
-      "title": "Teza de piață",
+      "title": "Piața",
       "romania": {
-        "title": "Piața modulară din România",
-        "p1": "~60.000 autorizații noi pentru locuințe individuale/an",
-        "p2": "Cost mediu la cheie: 1.000–2.000 €/m²",
-        "p3": "Cererea migrează de la beton la lemn (stimulente EU Green Deal)",
-        "p4": "Cota modularului: <3% astăzi, estimată la 8–12% până în 2030"
+        "title": "România",
+        "p1": "35.667 de autorizații pentru clădiri rezidențiale în 2024 (sursa: INS)",
+        "p2": "Începem cu anexe mici din lemn: birou de grădină, atelier, saună"
       },
       "netherlands": {
-        "title": "Piața modulară din Olanda",
-        "p1": "Țintă guvernamentală: 100.000 locuințe noi/an până în 2030",
-        "p2": "Deficit de ~390.000 locuințe (date SCP 2024)",
-        "p3": "Kwaliteitsborger (2024) + regulile BENG favorizează calitatea din fabrică",
-        "p4": "Modularul este o prioritate în finanțarea Woningbouw Impuls"
+        "title": "Olanda",
+        "p1": "Lipsesc circa 384.000 de locuințe, 4,6% din total, în 2026 (sursa: Volkshuisvesting Nederland)",
+        "p2": "Obiectiv: 100.000 de locuințe noi pe an (sursa: Rijksoverheid)"
       },
       "moat": {
-        "title": "Avantaj tehnologic",
+        "title": "Ce oferă ModulCA",
         "p1": "Reunește într-un singur loc: configurator 3D, randări AI, cost orientativ și ghid pentru traseul de autorizare",
         "p2": "Bază de cunoștințe cu 212 articole, folosită ca sursă de consultantul AI",
         "p3": "Mai mulți furnizori AI, ca să nu depindem de unul singur și să ținem costurile sub control",
@@ -855,8 +851,8 @@
     },
     "founder": {
       "title": "Din partea fondatorului",
-      "p1": "Locuințele din Europa Centrală au devenit inaccesibile pentru o întreagă generație. Soluția nu înseamnă mai mult beton — ci case mai bine inginerite, construite mai rapid și mai sustenabile, designate cu instrumente pe care cumpărătorii de azi chiar le folosesc.",
-      "p2": "ModulCA este platforma pe care mi-am dorit să existe în anii în care am designat case modulare manual. Combinăm rigoarea bazată pe grilă a arhitecturii modulare profesionale cu accesibilitatea software-ului de consum și puterea AI-ului modern — astfel încât următoarele 100.000 de locuințe românești și olandeze să poată fi designate într-o după-amiază, autorizate în săptămâni și construite în luni, nu în ani.",
+      "p1": "O construcție mică din lemn pare simplă, până vrei să afli cum ar arăta, cât ar costa și ce acte îți trebuie. Răspunsurile sunt în locuri diferite și greu de înțeles pentru cine nu lucrează în construcții.",
+      "p2": "Am desenat case modulare întâi de mână, apoi pe calculator, iar acum cu ajutorul AI-ului. ModulCA pune drumul acesta la îndemâna oricui: așezi module de 3 × 3 m, vezi construcția în 3D și afli un cost orientativ, înainte să vorbești cu un arhitect sau cu un constructor. Începem cu anexe mici.",
       "signature": "— Costin, Fondator"
     },
     "mediaKit": {
@@ -931,8 +927,8 @@
   },
   "permitRoute": {
     "title": "Traseu probabil de autorizare",
-    "edit": "Răspundeți la întrebări",
-    "hide": "Ascundeți întrebările",
+    "edit": "Răspunde la întrebări",
+    "hide": "Ascunde întrebările",
     "route": {
       "ac": "Autorizație de construire (AC)",
       "notification": "Notificare (procedură simplificată)",
@@ -940,7 +936,7 @@
       "unknown": "Încă nu sunt destule răspunsuri"
     },
     "fields": {
-      "kind": "Ce construiți?",
+      "kind": "Ce construiești?",
       "levels": "Regim de înălțime",
       "basement": "Subsol?",
       "grossAreaM2": "Suprafață desfășurată (mp)",
@@ -969,7 +965,7 @@
       "no": "Nu",
       "unset": "—"
     },
-    "areaFromDesign": "Din proiectul dumneavoastră: {area} mp",
+    "areaFromDesign": "Din proiectul tău: {area} mp",
     "heightFromDesign": "Din proiect: modul {variant}, ~{height} m înălțime totală",
     "variant": {
       "standard": "înalt / standard",
@@ -977,7 +973,7 @@
       "low": "jos (≤ 2,5 m)",
       "sunk": "jos îngropat (≤ 2,5 m, cuvă de pietriș)"
     },
-    "missing": "Mai răspundeți la: {fields}",
+    "missing": "Mai răspunde la: {fields}",
     "articles": "CATUC: {list}",
     "reason": {
       "notRural": "Notificarea este doar pentru intravilanul din mediul rural.",
@@ -997,7 +993,7 @@
       "sanitaryTechnicalOver25": "Grupul sanitar sau camera tehnică depășește 25 mp."
     },
     "note": {
-      "cuDecides": "Doar traseu probabil: decide certificatul de urbanism (CU) pentru terenul dumneavoastră (art. 257).",
+      "cuDecides": "Doar traseu probabil: decide certificatul de urbanism (CU) pentru terenul tău (art. 257).",
       "metropolitanHouse": "Zonă metropolitană: textul legii exclude doar anexele, nu și casa. Aplicarea de către primării nu este încă clară; CU-ul arată regimul.",
       "notificationProject": "Proiectul trebuie să fie un proiect-tip sau un proiect individual al unui arhitect cu drept de semnătură, avizat de arhitectul-șef de județ.",
       "notificationStudies": "Studiul geotehnic și cel topografic rămân obligatorii (art. 298 alin. (3)).",
@@ -1010,14 +1006,17 @@
       "sanitaryTechnicalNewModule": "Nu este încă clar dacă un modul nou adăugat contează drept „extindere a încăperilor” unei clădiri existente.",
       "lowModuleHeight": "Cu modulul jos (≤ 2,5 m, acoperiș plat) anexa ar putea intra la „fără formalități”; modulul standard are ~3,0 m.",
       "terracePergolaMaybeNone": "Dacă terasa sau pergola este demontabilă, fără acoperiș fix, și terenul nu e în zonă protejată, s-ar putea să nu fie nevoie de nicio formalitate (art. 299 alin. (2) lit. b) pct. 4). O terasă acoperită este numită separat (art. 299 alin. (2) lit. c)).",
-      "cumulativeArea": "Limitele de 20 și 50 mp sunt „cumulat”: adunați și anexele care există deja pe teren, până confirmă primăria ce se adună.",
-      "kitchenBathExtension": "Art. 294 alin. (2) lit. b) pct. (iv) permite notificare pentru „extinderea bucătăriei” sau „a băii”; nu e clar dacă se aplică și caselor. Întrebați primăria sau un arhitect."
+      "cumulativeArea": "Limitele de 20 și 50 mp sunt „cumulat”: adună și anexele care există deja pe teren, până confirmă primăria ce se adună.",
+      "kitchenBathExtension": "Art. 294 alin. (2) lit. b) pct. (iv) permite notificare pentru „extinderea bucătăriei” sau „a băii”; nu e clar dacă se aplică și caselor. Întreabă primăria sau un arhitect."
     },
     "likely": "Probabil: {route}",
     "likelyWhen": "Valabil pentru un modul demontabil, separat de casă, într-un sat, în afara zonelor protejate și metropolitane.",
-    "confirm": "Ca să confirmați, mai răspundeți la: {fields}"
+    "confirm": "Ca să confirmi, mai răspunde la: {fields}"
   },
   "steps": {
+    "allSteps": "Toți pașii",
+    "previousStep": "Pasul anterior: {name}",
+    "nextStep": "Pasul următor: {name}",
     "loading": "Se încarcă pasul...",
     "choose": "Alegere",
     "land": "Teren",
@@ -1050,10 +1049,13 @@
     "reload": "Reîncarcă"
   },
   "featureGate": {
+    "freeAccountTitle": "Cu un cont gratuit",
+    "freeAccount": "Fă-ți un cont gratuit ca să folosești această funcție.",
+    "createAccount": "Creează cont",
     "tierFeature": "Funcție {tier}",
     "premiumFeature": "Funcție Premium",
     "upgrade": "Treci la {tier} ca să deblochezi această funcție.",
-    "startingAt": "De la €{price}/lună",
+    "startingAt": "De la {price}/lună",
     "seePlans": "Vezi planurile"
   },
   "moduleTypes": {
@@ -1252,7 +1254,7 @@
     "livePreview": "În timp real",
     "moduleCount": "{count, plural, one {modul} few {module} other {de module}}",
     "totalUsable": "{total} m² în total / {usable} m² utili",
-    "gridTip": "Apasă pe grilă ca să adaugi module. Fiecare pătrat este un modul prefabricat de 3×3 m.",
+    "gridTip": "Apasă pe grilă ca să adaugi module. Fiecare pătrat este un modul de 3×3 m.",
     "nextDesign": "Înainte: plan →",
     "backToChoose": "← Înapoi la alegere",
     "searchAddress": "Caută adresa",
@@ -1385,7 +1387,7 @@
     "upload": "Încarcă o fotografie de inspirație",
     "removePhoto": "Șterge fotografia",
     "keywords": "Cuvinte cheie",
-    "designSummary": "Rezumatul designului",
+    "designSummary": "Rezumatul stilului",
     "floor": "Pardoseală",
     "wall": "Perete",
     "selectForSummary": "Alege un stil ca să vezi rezumatul.",
@@ -1405,13 +1407,13 @@
     "currentTier": "Categoria stilului",
     "tier_free": "gratuit",
     "tier_premium": "premium",
-    "selectDirection": "Alege o direcție de stil ca să vezi rezumatul designului.",
+    "selectDirection": "Alege o direcție de stil ca să vezi rezumatul stilului.",
     "allUnlocked": "Toate cele 8 stiluri sunt deblocate",
     "betaBonus": "(bonus beta)",
     "freeTier": "Plan gratuit: 4 stiluri • Premium: toate cele 8",
     "autoApply": "Fiecare stil aplică automat materialele de pardoseală, pereți și culorile la toate modulele.",
     "boardTitle": "Panoul tău de inspirație",
-    "boardText": "Adună inspirație — încarcă fotografii, lipește linkuri sau alege din biblioteca noastră. Trage ca să reordonezi.",
+    "boardText": "Adună poze care îți plac: încarcă, trage-le aici, lipește-le sau alege din biblioteca noastră. Pune-le în foldere, de exemplu „Terasă” sau „Culori”.",
     "hideLibrary": "Ascunde biblioteca",
     "browseLibrary": "Deschide biblioteca",
     "autoFillTitle": "Adaugă toate imaginile selectate pentru acest stil",
@@ -1420,12 +1422,29 @@
     "uploadPhotos": "Încarcă fotografii",
     "add": "Adaugă",
     "curatedTitle": "Bibliotecă selectată — apasă ca să adaugi",
+    "folders": "Foldere",
+    "allPictures": "Toate",
+    "newFolder": "Folder nou",
+    "renameFolder": "Redenumește folderul",
+    "removeFolder": "Desființează folderul (pozele rămân)",
+    "folderName": "Numele folderului",
+    "folderExample": "De exemplu: Terasă",
+    "saveFolder": "Salvează folderul",
+    "cancelFolder": "Renunță",
+    "moveToFolder": "Mută în folder",
+    "noFolder": "Fără folder",
+    "emptyFolder": "Folderul e gol. Adaugă prima poză.",
+    "removePicture": "Scoate poza",
+    "removed": "Poza a fost scoasă.",
+    "undoRemove": "Pune-o înapoi",
+    "working": "Se adaugă…",
+    "linkHelp": "Ai nevoie de adresa pozei, nu a paginii: apasă lung sau clic dreapta pe poză și alege „Copiază adresa imaginii”.",
+    "problem_badLink": "La adresa aceasta nu am găsit o poză. Copiază adresa imaginii, nu a paginii, sau salvează poza și încarc-o.",
+    "problem_pinterestPage": "Acesta e linkul unei pagini Pinterest, nu al unei poze. Deschide poza, copiază adresa imaginii și lipește-o aici.",
+    "problem_badFile": "Un fișier nu a putut fi citit. Folosește o poză JPG, PNG sau WebP.",
     "added": "Adăugat",
     "startBoard": "Începe panoul de inspirație",
-    "startBoardText": "Încarcă fotografii, răsfoiește biblioteca sau lipește linkuri de imagini",
-    "source_upload": "încărcat",
-    "source_url": "link",
-    "source_curated": "bibliotecă",
+    "startBoardText": "Încarcă poze, trage-le aici sau alege din bibliotecă",
     "webImage": "Imagine web",
     "pins": "{count, plural, one {# imagine} few {# imagini} other {# de imagini}} pe panou"
   },
@@ -2148,6 +2167,23 @@
           "text": "Lemnul lasă să treacă mult mai puțină căldură decât oțelul, iar izolația stă în grosimea peretelui."
         }
       },
+      "build": {
+        "title": "Trei feluri de a o construi",
+        "text": "Modulul e o regulă de proiectare, nu neapărat o cutie care vine gata făcută. Planul rămâne același, iar felul de construire îl alegi cu producătorul.",
+        "whole": {
+          "title": "Module complete",
+          "text": "Se fac în atelier și vin gata, unul câte unul. Ai mai puține zile de lucru în curte. Ai nevoie de drum, poartă și loc pentru macara."
+        },
+        "panels": {
+          "title": "Panouri prefabricate",
+          "text": "Pereții, podeaua și acoperișul se fac în atelier și se montează la tine. Sunt mai ușor de adus când drumul sau poarta sunt înguste."
+        },
+        "site": {
+          "title": "Construit la fața locului",
+          "text": "Se ridică de la zero, direct în curte. Nu ai de adus piese foarte mari, dar lucrul la tine durează mai mult și depinde de vreme."
+        },
+        "note": "Fiecare producător spune ce variante face, la ce preț și în ce termen. Dacă actele tale cer o anexă demontabilă, îmbinările trebuie să se poată desface, oricare ar fi varianta."
+      },
       "compare": {
         "title": "Față de un container transformat",
         "text": "Containerul maritim e făcut să ducă marfă. Se poate transforma în spațiu de stat, dar cu lucrări în plus. Iată diferențele, cu bune și rele.",
@@ -2155,6 +2191,7 @@
         "module": "Modul din lemn",
         "better": "mai potrivit aici",
         "when": "Când e mai bun un container: pentru depozitare, organizare de șantier sau ceva ce muți des. Pentru un loc în care stai, lucrezi sau primești oaspeți, credem că modulul din lemn e mai potrivit.",
+        "more": "Citește comparația întreagă",
         "note": "Container: mărimi după standardul ISO 668. Modul: mărimi de proiectare. Nu avem încă un modul construit, iar structura și izolația nu au fost verificate de un inginer."
       },
       "rows": {
@@ -2181,7 +2218,12 @@
         "transport": {
           "title": "Transport",
           "container": "Are lățime standard și se mută ușor cu un camion obișnuit.",
-          "module": "La 3 m lățime, transportul poate cere autorizație specială."
+          "module": "Un modul complet, de 3 m lățime, poate cere autorizație specială. Panourile sunt mai ușor de transportat."
+        },
+        "access": {
+          "title": "Acces greu în curte",
+          "container": "Vine întreg, deci are nevoie de drum, poartă și loc de descărcat.",
+          "module": "Se poate aduce în panouri sau construi la fața locului."
         },
         "ready": {
           "title": "Cât de repede îl ai",
@@ -2219,7 +2261,7 @@
     },
     "steps": {
       "title": "Alegi, se produce, se livrează, te muți",
-      "subtitle": "ModulCA este platforma de design. Producția și montajul le face un producător pe care îl alegi; nu avem încă producători parteneri anunțați.",
+      "subtitle": "ModulCA este platforma de proiectare. Producția și montajul le face un producător pe care îl alegi; nu avem încă producători parteneri anunțați.",
       "choose": {
         "title": "Alegi",
         "who": "În platformă",
@@ -2227,13 +2269,13 @@
       },
       "produce": {
         "title": "Se produce",
-        "who": "La producător",
-        "text": "După oferta acceptată și actele necesare. Termenul îl dă producătorul."
+        "who": "La producător sau în curte",
+        "text": "Module complete, panouri sau construcție la fața locului. După oferta acceptată și actele necesare; termenul îl dă producătorul."
       },
       "deliver": {
         "title": "Se livrează",
         "who": "Producător și transport",
-        "text": "Verifică din timp accesul: lățimea drumului, poarta, loc pentru macara."
+        "text": "Verifică din timp drumul și poarta. Pentru module complete ai nevoie și de loc pentru macara."
       },
       "move": {
         "title": "Te muți",
@@ -2254,7 +2296,7 @@
       },
       "transport": {
         "title": "Transport și montaj",
-        "text": "Distanța, accesul pe teren și macaraua. Verifică din timp lățimea drumului, poarta și locul pentru macara."
+        "text": "Diferă după cum construiești: module complete, panouri sau la fața locului. Contează și distanța, drumul, poarta și locul pentru macara."
       },
       "utilities": {
         "title": "Racorduri",
@@ -2291,6 +2333,10 @@
       "included": {
         "q": "Ce include?",
         "a": "Diferă de la un producător la altul. Cere o listă cu inclus, neinclus și plătit separat: fundație, transport, macara, racorduri, acte, TVA."
+      },
+      "ways": {
+        "q": "Modulele vin doar gata făcute?",
+        "a": "Nu. Anexa se poate face din module complete, aduse unul câte unul, din panouri prefabricate montate la tine sau construită de la zero, la fața locului. Alegi împreună cu producătorul, după acces, preț și termen. ModulCA proiectează; construcția o face producătorul."
       },
       "built": {
         "q": "Ați construit deja aceste modele?",
@@ -2329,8 +2375,8 @@
       "area": "Suprafață la sol",
       "height": "Înălțime",
       "heightValue": "3,30 / 3,00 / ≤ 2,50 m",
-      "start": "Pornește un proiect cu aceste module",
-      "startNote": "Proiectul pornește cu aceleași tipuri de module, în aceeași ordine. Mobilarea o alegi în platformă și poate diferi de imagine.",
+      "start": "Încearcă modelul, fără cont",
+      "startNote": "Proiectul pornește cu aceleași tipuri de module, în aceeași ordine, și rămâne în browserul tău până îți faci cont. Mobilarea o alegi în platformă și poate diferi de imagine.",
       "fits": "Ce încape",
       "route": "Autorizare (România)",
       "related": "Alte utilizări"
@@ -2357,8 +2403,8 @@
         "b3": "Izolația și traseele de cabluri stau în grosimea peretelui.",
         "b4": "Încape și o canapea mică: biroul devine și loc de citit.",
         "height": "Pentru lucru zilnic recomandăm modulul mediu (3,00 m total, circa 2,40 m liber) sau pe cel înalt (3,30 m, circa 2,70 m liber). Modulul jos (circa 1,90 m liber) e prea jos pentru un birou. Modulul jos îngropat păstrează 2,50 m peste teren, cât cere traseul fără formalități, și are circa 2,20 m liber; la birou însă chiar folosirea e de confirmat, așa că nu te baza doar pe înălțime.",
-        "route": "Probabil notificare (P3). Legea nu numește biroul printre anexele fără formalități, iar un spațiu în care lucrezi zilnic poate să nu fie socotit anexă. În mediul rural, cu modulul mediu sau înalt, traseul probabil e notificarea; la oraș, de regulă autorizația de construire. Certificatul de urbanism decide.",
-        "pkg": "Cu modulul mediu sau înalt, pachetul potrivit este P3 (notificare). P2 se aplică doar dacă primăria confirmă că biroul intră la anexele fără formalități.",
+        "route": "Probabil notificare. Legea nu numește biroul printre anexele fără formalități, iar un spațiu în care lucrezi zilnic poate să nu fie socotit anexă. În mediul rural, cu modulul mediu sau înalt, traseul probabil e notificarea; la oraș, de regulă autorizația de construire. Certificatul de urbanism decide.",
+        "pkg": "Cu modulul mediu sau înalt, dosarul potrivit este cel cu notificare. Cel fără formalități se aplică doar dacă primăria confirmă că biroul intră la anexele fără formalități.",
         "q1": "Pot lucra iarna în biroul din grădină?",
         "a1": "Pereții și acoperișul au izolație, dar nu promitem o performanță energetică: anexele sub 50 m² nu au cerințe minime de energie. Încălzirea (de exemplu un radiator electric) se alege cu un instalator, după cât folosești biroul.",
         "q2": "Am nevoie de curent și internet?",
@@ -2391,8 +2437,8 @@
         "b3": "Foișorul de alături îți dă loc de răcorire și odihnă, la adăpost de soare și ploaie.",
         "b4": "Ușa în față și pereții plini păstrează intimitatea.",
         "height": "Recomandăm modulul mediu (3,00 m total, circa 2,40 m liber): cabina are nevoie de cel puțin 2,0 m înălțime, iar aerul cald are loc deasupra băncii. Modulul jos nu e potrivit pentru saună. Modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren) încape tehnic, dar la saună traseul probabil rămâne notificarea, pentru că legea nu numește sauna printre anexele fără formalități.",
-        "route": "Probabil notificare (P3), de confirmat. Sauna nu e numită în lege printre anexele fără formalități. În mediul rural, traseul probabil e notificarea; la oraș, de regulă autorizația de construire. Certificatul de urbanism decide.",
-        "pkg": "Pachetul potrivit este P3 (notificare), cu modulul mediu. Racordul încălzitorului îl face un electrician autorizat.",
+        "route": "Probabil notificare, de confirmat. Sauna nu e numită în lege printre anexele fără formalități. În mediul rural, traseul probabil e notificarea; la oraș, de regulă autorizația de construire. Certificatul de urbanism decide.",
+        "pkg": "Dosarul potrivit este cel cu notificare, cu modulul mediu. Racordul încălzitorului îl face un electrician autorizat.",
         "q1": "Ce încălzitor încape?",
         "a1": "Cabina e gândită pentru un încălzitor electric de perete de circa 6 kW. Modelul exact, siguranța și cablul le alege electricianul, după datele producătorului.",
         "q2": "Pot pune o sobă pe lemne?",
@@ -2415,8 +2461,8 @@
         "b3": "Al doilea modul ține biroul, schițele sau o canapea pentru pauze.",
         "b4": "Lucrările se usucă în liniște, iar mirosul de vopsea rămâne afară din casă.",
         "height": "Recomandăm modulul mediu (3,00 m total, circa 2,40 m liber) sau pe cel înalt (3,30 m, circa 2,70 m liber): pânzele mari și șevaletul au nevoie de înălțime. Modulul jos nu e potrivit. Modulul jos îngropat (circa 2,20 m liber) păstrează înălțimea traseului fără formalități, dar la un atelier în care lucrezi zilnic chiar folosirea e de confirmat.",
-        "route": "Probabil notificare (P3), de confirmat. Atelierul de artist nu e numit în lege, iar un spațiu în care lucrezi ore întregi poate să nu fie socotit anexă. În mediul rural, cu modulul mediu sau înalt, traseul probabil e notificarea; la oraș, de regulă autorizația de construire. Certificatul de urbanism decide.",
-        "pkg": "Cu modulul mediu sau înalt, pachetul potrivit este P3 (notificare).",
+        "route": "Probabil notificare, de confirmat. Atelierul de artist nu e numit în lege, iar un spațiu în care lucrezi ore întregi poate să nu fie socotit anexă. În mediul rural, cu modulul mediu sau înalt, traseul probabil e notificarea; la oraș, de regulă autorizația de construire. Certificatul de urbanism decide.",
+        "pkg": "Cu modulul mediu sau înalt, dosarul potrivit este cel cu notificare.",
         "q1": "Pot avea luminator în acoperiș?",
         "a1": "Nu încă: luminatorul e planificat pentru mai târziu. Acum lumina vine din fereastra spre nord și, ca opțiune, dintr-o vitrare panoramică.",
         "q2": "Cât de mare poate fi o pânză?",
@@ -2449,8 +2495,8 @@
         "b3": "Două module rămân sub 20 m² la sol; atenție, limita se adună cu celelalte anexe de pe teren.",
         "b4": "Fațada și iluminatul se aleg din opțiunile de mai jos.",
         "height": "Recomandăm modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren): stai drept la blat și rămâi sub limita de înălțime, dacă primăria confirmă traseul fără formalități și terenul trece verificarea. Modulul jos (circa 1,90 m liber) e varianta de rezervă. Modulul mediu e mai aerisit și merge cu notificare.",
-        "route": "Probabil cu notificare (P3): e varianta prudentă. Bucătăria de vară e numită în lege, dar lounge-ul nu, chiar dacă seamănă cu o terasă acoperită. De aceea nu ne bazăm pe traseul fără formalități. Închis cu sticlă devine cameră. În oraș sau într-o zonă protejată e de regulă nevoie de autorizație. Certificatul de urbanism decide.",
-        "pkg": "Probabil P3 (notificare). Dacă primăria confirmă în scris că merge fără formalități, se potrivește P2, cu modulul jos sau jos îngropat. Apa și scurgerea pentru chiuvetă se racordează separat, de un instalator.",
+        "route": "Probabil cu notificare: e varianta prudentă. Bucătăria de vară e numită în lege, dar lounge-ul nu, chiar dacă seamănă cu o terasă acoperită. De aceea nu ne bazăm pe traseul fără formalități. Închis cu sticlă devine cameră. În oraș sau într-o zonă protejată e de regulă nevoie de autorizație. Certificatul de urbanism decide.",
+        "pkg": "Probabil dosarul cu notificare. Dacă primăria confirmă în scris că merge fără formalități, se potrivește cel fără formalități, cu modulul jos sau jos îngropat. Apa și scurgerea pentru chiuvetă se racordează separat, de un instalator.",
         "q1": "Merge lângă piscină?",
         "a1": "Da, ca loc de stat și de gătit. Pentru duș, vestiar sau tehnica piscinei e nevoie de alte module și, probabil, de alt traseu de autorizare.",
         "q2": "Pot închide lounge-ul cu sticlă?",
@@ -2483,8 +2529,8 @@
         "b3": "Ușa e în față, iar ceilalți trei pereți rămân plini, pentru rafturi și scule.",
         "b4": "Același modul are și o amenajare de magazie, dacă nevoile se schimbă.",
         "height": "Recomandăm modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren): stai drept la banc și rămâi sub limita de înălțime, dacă primăria confirmă traseul fără formalități și terenul trece verificarea. Modulul jos (circa 1,90 m liber) e strâmt pentru lucru în picioare. Dacă stai ore întregi în atelier, modulul mediu (circa 2,40 m liber) e mai comod, cu notificare.",
-        "route": "Probabil cu notificare (P3): e varianta prudentă. Legea numește magazia; atelierul ar intra la „și altele asemenea”, ceea ce nu e sigur, deci nu ne bazăm pe traseul fără formalități. În oraș sau într-o zonă protejată e de regulă nevoie de autorizație. Certificatul de urbanism decide.",
-        "pkg": "Probabil P3 (notificare). Dacă primăria confirmă în scris că merge fără formalități, se potrivește P2, cu modulul jos sau jos îngropat.",
+        "route": "Probabil cu notificare: e varianta prudentă. Legea numește magazia; atelierul ar intra la „și altele asemenea”, ceea ce nu e sigur, deci nu ne bazăm pe traseul fără formalități. În oraș sau într-o zonă protejată e de regulă nevoie de autorizație. Certificatul de urbanism decide.",
+        "pkg": "Probabil dosarul cu notificare. Dacă primăria confirmă în scris că merge fără formalități, se potrivește cel fără formalități, cu modulul jos sau jos îngropat.",
         "q1": "Pot folosi scule electrice mari?",
         "a1": "Da, dacă instalația electrică e dimensionată pentru ele. Prizele, siguranțele și cablul de la casă le stabilește un electrician autorizat.",
         "q2": "Ce fac cu praful și rumegușul?",
@@ -2527,8 +2573,8 @@
         "b3": "Bucătăria de vară e numită în lege printre anexele care pot fi fără formalități în mediul rural, dacă se respectă condițiile.",
         "b4": "Grătarul stă în afara acoperișului, la cel puțin 61 cm de materiale combustibile.",
         "height": "Recomandăm modulul jos îngropat: rămâne la 2,50 m peste teren, cum cere traseul fără formalități, și are circa 2,20 m liber, cât să stai drept la blat. Cere o verificare a terenului (apa din sol, scurgerea). Modulul jos (circa 1,90 m liber) e rezerva, dacă terenul nu permite îngroparea, dar e strâmt pentru cineva înalt. Dacă accepți notificarea, modulul mediu (circa 2,40 m liber) e cel mai comod.",
-        "route": "Probabil fără formalități (P2), în condiții. Bucătăria de vară e numită în lege. Condițiile: mediu rural, lângă o locuință unifamilială, cel mult 20 m² împreună cu celelalte anexe, cel mult 2,50 m înălțime, fără fundație, demontabilă, din lemn sau metal și cu respectarea regulilor locale. Dacă una lipsește, urmează notificarea sau autorizația. Certificatul de urbanism decide.",
-        "pkg": "Cu modulul jos sau jos îngropat, pachetul potrivit este P2 (fără formalități). Apa și scurgerea se racordează separat, de un instalator.",
+        "route": "Probabil fără formalități, în condiții. Bucătăria de vară e numită în lege. Condițiile: mediu rural, lângă o locuință unifamilială, cel mult 20 m² împreună cu celelalte anexe, cel mult 2,50 m înălțime, fără fundație, demontabilă, din lemn sau metal și cu respectarea regulilor locale. Dacă una lipsește, urmează notificarea sau autorizația. Certificatul de urbanism decide.",
+        "pkg": "Cu modulul jos sau jos îngropat, dosarul potrivit este cel fără formalități. Apa și scurgerea se racordează separat, de un instalator.",
         "q1": "Pot avea apă curentă și scurgere?",
         "a1": "Da, dar racordurile le face separat un instalator, iar scurgerea trebuie dusă la canalizare sau la o soluție permisă local. Iarna, conductele se golesc dacă nu sunt protejate de îngheț.",
         "q2": "Pot închide bucătăria cu sticlă iarna?",
@@ -2551,8 +2597,8 @@
         "b3": "Magazia e numită în lege printre anexele care pot fi fără formalități în mediul rural, dacă se respectă condițiile.",
         "b4": "Fațada poate semăna cu a casei: lemn natur, gri sau negru, ori tablă.",
         "height": "Pentru depozitare ajunge și modulul jos (circa 1,90 m liber), cea mai simplă variantă pe traseul fără formalități. Recomandăm totuși modulul jos îngropat (circa 2,20 m liber, tot 2,50 m peste teren), ca să intri fără să te apleci, dacă terenul trece verificarea.",
-        "route": "Probabil fără formalități (P2), în condiții: mediu rural, lângă o locuință unifamilială, cel mult 20 m² împreună cu celelalte anexe, cel mult 2,50 m înălțime, fără fundație, demontabilă și cu respectarea regulilor locale. La oraș cere de regulă autorizație. Certificatul de urbanism decide.",
-        "pkg": "Cu modulul jos sau jos îngropat: P2 (fără formalități).",
+        "route": "Probabil fără formalități, în condiții: mediu rural, lângă o locuință unifamilială, cel mult 20 m² împreună cu celelalte anexe, cel mult 2,50 m înălțime, fără fundație, demontabilă și cu respectarea regulilor locale. La oraș cere de regulă autorizație. Certificatul de urbanism decide.",
+        "pkg": "Cu modulul jos sau jos îngropat: dosarul fără formalități.",
         "q1": "Pe ce se așază magazia?",
         "a1": "Pe tălpi sau plăci așezate, fără beton turnat, ca să rămână demontabilă și pe traseul fără formalități. Piloții înșurubați sunt de confirmat la primărie. Modulul jos îngropat stă într-o cuvă de pietriș drenată, tot fără beton.",
         "q2": "Pot ține acolo benzină pentru mașina de tuns?",
@@ -2575,8 +2621,8 @@
         "b3": "Trei amenajări în aplicație: masă cu bănci, colț de stat sau șezlonguri.",
         "b4": "Se poate alătura unei bucătării de vară sau unei saune, sub același acoperiș.",
         "height": "Recomandăm modulul jos îngropat (circa 2,20 m liber, 2,50 m peste teren), ca să treci pe sub acoperiș fără să te apleci; cere verificarea terenului. Modulul jos (circa 1,90 m liber) e cea mai simplă variantă pe traseul fără formalități. Modulul mediu dă mai mult aer, dar cere de regulă notificare.",
-        "route": "Probabil fără formalități (P2), de confirmat. Legea numește terasele acoperite, dar nu spune clar unde intră un foișor fix. În mediul rural, cu modul jos sau jos îngropat și fără fundație, traseul probabil e cel fără formalități; altfel, notificarea sau autorizația. Certificatul de urbanism decide.",
-        "pkg": "Cu modulul jos sau jos îngropat: P2 (fără formalități).",
+        "route": "Probabil fără formalități, de confirmat. Legea numește terasele acoperite, dar nu spune clar unde intră un foișor fix. În mediul rural, cu modul jos sau jos îngropat și fără fundație, traseul probabil e cel fără formalități; altfel, notificarea sau autorizația. Certificatul de urbanism decide.",
+        "pkg": "Cu modulul jos sau jos îngropat: dosarul fără formalități.",
         "q1": "Pot închide foișorul mai târziu?",
         "a1": "Un foișor închis cu pereți sau cu sticlă devine cameră și poate schimba traseul de autorizare. Hotărăște înainte și întreabă primăria dacă vrei să-l închizi.",
         "q2": "Rezistă la vânt un foișor deschis?",
@@ -2632,7 +2678,7 @@
       "recommended": "Recomandat",
       "routeNote": "E traseul probabil, nu o promisiune. Decide certificatul de urbanism; poți întreba și primăria, în scris, în ce regim intră lucrarea.",
       "packageTitle": "Ce conține pachetul de documentație",
-      "p2Title": "P2 · Fără formalități (modul jos sau jos îngropat)",
+      "p2Title": "Fără formalități (modul jos sau jos îngropat)",
       "p2": {
         "i1": "Memoriu tehnic simplificat și fișa de conformitate cu art. 299, punct cu punct",
         "i2": "Planuri cotate 1:50: plan, secțiune, fațade și acoperiș, cu indicator pe fiecare planșă",
@@ -2641,7 +2687,7 @@
         "i5": "Model de proces-verbal de recepție și cartea tehnică pregătită: recepția e obligatorie și la lucrările fără formalități",
         "i6": "La modulul jos îngropat: lista de verificare a terenului și detaliul de bază"
       },
-      "p3Title": "P3 · Notificare (modul mediu sau înalt) · în curând",
+      "p3Title": "Cu notificare (modul mediu sau înalt) · în curând",
       "p3": {
         "i1": "Formularul de notificare F-NOT_01 precompletat și lista actelor de depus",
         "i2": "Proiect tehnic simplificat, pregătit pentru semnătura unui arhitect și a unui inginer cu drept de semnătură",
@@ -2843,12 +2889,14 @@
     "saveForRender": "Salvează pentru randare",
     "saved": "Salvat",
     "structureNote": "Desen schematic, nu proiect de rezistență.",
-    "structureTeaser": "Cadrul de lemn al designului tău: stâlpi, cadre de perete, grinzi de pardoseală și acoperiș.",
+    "structureTeaser": "Cadrul de lemn al proiectului tău: stâlpi, cadre de perete, grinzi de pardoseală și acoperiș.",
     "loadError": "Vederea 3D nu s-a putut încărca.",
     "editRoom": "Editează camera",
     "house3d": "Casa în 3D"
   },
   "ui": {
+    "specifications": "Date tehnice",
+    "close": "Închide",
     "partition-wall": "Perete interior",
     "inner-door": "Ușă interioară",
     "living-room": "Living",

@@ -300,7 +300,7 @@ export default function WalkthroughPage() {
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={9} />
+        <StepNav activeStep={9} heading />
         <button onClick={handleSave} className={`rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors ${saved ? "bg-green-600" : "bg-brand-teal-800 hover:bg-brand-teal-700"}`}>
           {saved ? tx("Saved!") : tx("Save")}
         </button>
@@ -341,7 +341,7 @@ export default function WalkthroughPage() {
           );
         })}
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto hidden items-center gap-2 md:flex">
           <Link
             href={`/project/${projectId}/technical`}
             className="text-sm text-gray-500 hover:text-brand-teal-800"
@@ -791,7 +791,7 @@ export default function WalkthroughPage() {
           onClick={() => setAutoTour(true)}
           disabled={autoTour}
           className={`rounded-full px-4 py-3 text-sm font-bold shadow-lg ${
-            autoTour ? "bg-green-500 text-white" : "bg-white text-brand-teal-800 border border-gray-200"
+            autoTour ? "bg-green-700 text-white" : "bg-white text-brand-teal-800 border border-gray-200"
           }`}
         >
           {autoTour ? tx("Touring...") : tx("Auto Tour")}
@@ -802,6 +802,7 @@ export default function WalkthroughPage() {
       <div className="fixed top-20 right-3 md:hidden z-40">
         <button
           onClick={() => setMobilePanel(mobilePanel === "controls" ? "none" : "controls")}
+          aria-label={tx("Rooms")}
           className="h-10 w-10 rounded-full bg-brand-teal-800 text-white shadow-lg flex items-center justify-center text-sm"
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -815,7 +816,7 @@ export default function WalkthroughPage() {
         <div className="fixed inset-0 z-50 md:hidden">
           <div className="absolute inset-0 bg-black/20" onClick={() => setMobilePanel("none")} />
           <div className="absolute inset-y-0 right-0 w-72 max-w-[85vw] bg-white shadow-xl overflow-y-auto p-4">
-            <button onClick={() => setMobilePanel("none")} className="mb-3 rounded-lg p-1 text-gray-400 hover:bg-gray-100">
+            <button onClick={() => setMobilePanel("none")} aria-label={tx("Close")} className="mb-3 rounded-lg p-1 text-gray-400 hover:bg-gray-100">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>

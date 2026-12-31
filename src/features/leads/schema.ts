@@ -31,6 +31,8 @@ export const projectSummarySchema = z.object({
   route: z.enum(["ac", "notification", "none", "unknown"]),
   /** Best route this use can reach (annexTypes.likelyRoute), when the answers are not complete. */
   likelyRoute: z.enum(["F1", "F2", "N1", "AC"]).optional(),
+  /** The annex file asked for, with the public price the person saw. */
+  file: z.object({ route: z.enum(["ac", "notification", "none"]), eur: z.number().min(0).max(100_000) }).optional(),
 });
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;
 
