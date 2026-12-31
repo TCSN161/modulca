@@ -8,6 +8,13 @@
  *
  * Accepted truthy values: 1, true, yes, on (case-insensitive).
  */
+
+/**
+ * Stopped for good (Costin, 31 Dec 2026), whatever the settings say: Black Forest Labs may train on
+ * our pictures by default, the other three are not used by the site. Fewer companies receive data.
+ */
+export const RETIRED_ENGINES: ReadonlySet<string> = new Set(["blackforest", "novita", "wavespeed", "runway"]);
+
 const TRUTHY = new Set(["1", "true", "yes", "on"]);
 
 export function engineEnvName(engineId: string): string {
@@ -18,6 +25,7 @@ export function isEngineDisabled(
   engineId: string,
   env: Record<string, string | undefined> = process.env
 ): boolean {
+  if (RETIRED_ENGINES.has(engineId.toLowerCase())) return true;
   const list = (env.AI_ENGINES_DISABLED || "")
     .split(",")
     .map((s) => s.trim().toLowerCase())

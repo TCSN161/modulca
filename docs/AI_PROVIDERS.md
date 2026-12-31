@@ -1,5 +1,7 @@
 # ModulCA AI Provider Accounts
 
+> **31 Dec 2026:** Black Forest Labs, Novita, WaveSpeed and Runway are stopped for good in code (`RETIRED_ENGINES` in `src/app/api/ai-render/engines/killSwitch.ts`), whatever keys are set. Rows about them below are history.
+
 > Living document. Update whenever adding/testing a new provider.
 > Last updated: 2026-12-02 (3.14: Leonardo Depth = fallback 2 of the 3D render chain, prepaid tokens only)
 

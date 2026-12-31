@@ -31,19 +31,9 @@ Sentry.init({
   // Performance: sample 10% of transactions in production
   tracesSampleRate: process.env.NODE_ENV === "production" ? 0.1 : 1.0,
 
-  // Session replay: capture 1% normally, 100% on error
-  replaysSessionSampleRate: 0.01,
-  replaysOnErrorSampleRate: 1.0,
-
-  integrations: [
-    // Mask all text + inputs in session replays — prevents PII leakage through recordings
-    Sentry.replayIntegration({
-      maskAllText: true,
-      maskAllInputs: true,
-      blockAllMedia: true,
-    }),
-    Sentry.browserTracingIntegration(),
-  ],
+  // No screen recording (Costin, 31 Dec 2026): it ran without the visitor's choice. Error reports stay.
+  // Do not add replayIntegration back before the lawyer's answer.
+  integrations: [Sentry.browserTracingIntegration()],
 
   // Filter out noisy errors
   ignoreErrors: [

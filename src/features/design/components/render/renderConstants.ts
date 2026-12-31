@@ -13,7 +13,7 @@ export type AiEngine =
   // Low-cost / mid engines
   | "fal" | "fireworks" | "segmind" | "deepinfra" | "replicate" | "leonardo"
   // Premium engines
-  | "blackforest" | "stability" | "openai"
+  | "stability" | "openai"
   // Ultra-cheap
   | "prodia"
   // Image → Image with structure (3.06 / 3.07)
@@ -60,7 +60,6 @@ export const AI_ENGINES: Record<AiEngine, EngineMetadata> = {
   replicate:   { label: "Replicate",         speed: "Medium", capabilities: ["text2img", "img2img"] },
   leonardo:    { label: "Leonardo.ai",       speed: "Medium", capabilities: ["text2img"] },
   // ── Premium ──
-  blackforest: { label: "Black Forest Labs", speed: "Medium", capabilities: ["text2img"] },
   stability:   { label: "Stability AI",      speed: "Medium", capabilities: ["text2img", "img2img"] },
   openai:      { label: "OpenAI GPT Image",  speed: "Medium", capabilities: ["text2img"] },
   // ── Ultra-cheap ──
