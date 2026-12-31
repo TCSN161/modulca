@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { getFallbackChain, FALLBACK_FREE, IMG2IMG_FREE, withFloor } from "./chains";
+import { isEngineDisabled, RETIRED_ENGINES } from "./killSwitch";
 import { hordeSize, HORDE_MAX_PIXELS } from "./aihorde";
 import {
   canUseEngine, recordFailure, recordSuccess, HEALTH_COOLDOWN_MS, __resetCreditManagerState,
@@ -96,5 +97,18 @@ describe("BUG-ST34 — img2img chain order", () => {
     const c = getFallbackChain("architect", true, { allowPaidText2img: true });
     expect(c).toContain("leonardo");
     expect(c.indexOf("leonardo")).toBeGreaterThan(c.indexOf("pollinations"));
+  });
+});
+
+describe("engines stopped for good (31 Dec 2026)", () => {
+  it("cannot be switched on and are in no chain", () => {
+    expect([...RETIRED_ENGINES].sort()).toEqual(["blackforest", "novita", "runway", "wavespeed"]);
+    for (const id of RETIRED_ENGINES) {
+      expect(isEngineDisabled(id, {}), id).toBe(true);
+      expect(isEngineDisabled(id, { AI_ENGINES_DISABLED: "" }), id).toBe(true);
+      for (const tier of [...LADDER, "unknown"]) for (const img of [false, true]) {
+        expect(getFallbackChain(tier, img, { allowPaidText2img: true }), `${tier} ${id}`).not.toContain(id);
+      }
+    }
   });
 });

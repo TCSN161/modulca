@@ -87,7 +87,7 @@ export default function EngineComparisonPage() {
   ];
   const paidEngineIds = [
     "fal", "fireworks", "segmind", "deepinfra", "replicate", "leonardo",
-    "blackforest", "stability", "openai", "novita", "wavespeed", "runway", "prodia", "gemini",
+    "stability", "openai", "prodia", "gemini",
   ];
   const allEngineIds = [...freeEngineIds, ...paidEngineIds];
 
@@ -128,7 +128,7 @@ export default function EngineComparisonPage() {
   const selectFreeOnly = () => setSelectedEngines(freeEngineIds);
   const selectPaidOnly = () => setSelectedEngines(paidEngineIds);
   const selectImg2Img = () =>
-    setSelectedEngines(["together", "fal", "replicate", "stability", "wavespeed"]);
+    setSelectedEngines(["together", "fal", "replicate", "stability"]);
 
   const sortedResults = results?.engines
     ? [...results.engines].sort((a, b) => {

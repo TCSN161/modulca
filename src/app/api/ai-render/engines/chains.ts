@@ -9,6 +9,8 @@
  * Credit manager auto-skips depleted engines; the cost ceiling in
  * tryEngines() auto-skips anything over the per-image budget.
  *
+ * Black Forest Labs, Novita, WaveSpeed and Runway are stopped for good: see RETIRED_ENGINES in killSwitch.ts.
+ *
  * Real production latency (same prompt, 2026-04-17):
  *   openai: 2s | cloudflare: 3s | pollinations: 5s | huggingface: 9s
  *   leonardo: 17s | runway: 39s | blackforest: 43s | together: 49s
@@ -37,7 +39,6 @@ export const FALLBACK_PREMIUM = [
   "cloudflare", "cloudflare-klein", "together", "huggingface",
   // Cheap paid — only when free depleted
   "fireworks",      // $0.0014 (EU/GDPR)
-  "blackforest",    // $0.003  (FLUX authors, EU)
   "fal",            // $0.003
   "replicate",      // $0.003
   // Premium quality — only if cheaper options failed
@@ -49,8 +50,8 @@ export const FALLBACK_PREMIUM = [
 
 /** architect — revenue (€79/mo) supports premium-first; free backup at the end. */
 export const FALLBACK_ARCHITECT = [
-  "openai", "blackforest", "stability", "leonardo", "runway",
-  "fal", "fireworks", "replicate", "deepinfra", "wavespeed", "segmind",
+  "openai", "stability", "leonardo",
+  "fal", "fireworks", "replicate", "deepinfra", "segmind",
   "cloudflare", "cloudflare-klein", "together", "huggingface", "pollinations", "ai-horde",
 ] as const;
 
@@ -61,21 +62,21 @@ export const FALLBACK_ARCHITECT = [
  */
 export const FALLBACK_CONSTRUCTOR = [
   "cloudflare", "cloudflare-klein", "together", "huggingface",
-  "fireworks", "blackforest", "fal", "replicate", "segmind", "deepinfra", "wavespeed",
-  "openai", "stability", "leonardo", "runway",
+  "fireworks", "fal", "replicate", "segmind", "deepinfra",
+  "openai", "stability", "leonardo",
   "pollinations", "ai-horde",
 ] as const;
 
 /** Unknown tier (misconfig, admin tools) — like free, with cheap paid backup. */
 export const FALLBACK_ORDER = [
   "cloudflare", "cloudflare-klein", "pollinations", "huggingface", "together",
-  "fireworks", "blackforest", "fal", "ai-horde",
+  "fireworks", "fal", "ai-horde",
 ] as const;
 
 /**
  * img2img (paid tiers) — BUG-ST34 (2026-11-26), 3.07 (2026-11-27): order is
  *   1. structure-preserving engines: klein (free), then the structure-control
- *      engines replicate-depth/-canny + stability-structure, then fal/wavespeed
+ *      engines replicate-depth/-canny + stability-structure, then fal
  *      — the paid ones only when funded (route + creditManager skip the rest),
  *   2. ai-horde img2img (free, ControlNet depth, keeps geometry),
  *   3. leonardo-depth (3.14): prepaid Leonardo tokens, Depth ControlNet,
@@ -92,7 +93,7 @@ export const IMG2IMG_FALLBACK = [
   "replicate-depth",     // ≈$0.025, FLUX depth: exact camera + geometry
   "replicate-canny",     // ≈$0.025, FLUX canny: outlines + openings
   "stability-structure", // ≈$0.05, Control Structure (constructor band today)
-  "fal", "wavespeed",    // reference-image edit, paid (funded only)
+  "fal",                 // reference-image edit, paid (funded only)
   "ai-horde",         // fallback 1: free img2img, ControlNet depth (keeps the camera)
   "leonardo-depth",   // fallback 2: prepaid tokens only, Depth ControlNet (3.14)
   "cloudflare",       // free text2img — loses the 3D view, last resort
@@ -101,7 +102,7 @@ export const IMG2IMG_FALLBACK = [
 
 /** Paid text2img engines: ignore baseImage. Only behind an explicit opt-in. */
 export const IMG2IMG_PAID_TEXT2IMG = [
-  "blackforest", "openai", "fireworks", "runway", "leonardo",
+  "openai", "fireworks", "leonardo",
   "together", "huggingface",
 ] as const;
 
