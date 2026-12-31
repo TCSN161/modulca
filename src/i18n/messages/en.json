@@ -109,7 +109,7 @@
       "always": {
         "title": "3. Without cookies, on every visit",
         "vercel": "Vercel Analytics and Speed Insights: number of visits and page speed. They set no cookies.",
-        "sentry": "Sentry: reports when an error occurs. On about 1% of visits and on errors it also records how the page moves, with the texts hidden. It leaves a note in the browser, which is deleted when you close the tab."
+        "sentry": "Sentry: reports when an error occurs. It leaves nothing in the browser."
       },
       "storage": {
         "title": "4. Browser storage",

@@ -109,7 +109,7 @@
       "always": {
         "title": "3. Zonder cookies, bij elk bezoek",
         "vercel": "Vercel Analytics en Speed Insights: aantal bezoeken en snelheid van de pagina's. Ze plaatsen geen cookies.",
-        "sentry": "Sentry: meldingen als er een fout optreedt. Bij ongeveer 1% van de bezoeken en bij fouten wordt ook vastgelegd hoe de pagina beweegt, met verborgen teksten. Het laat een notitie in de browser achter, die verdwijnt als je het tabblad sluit."
+        "sentry": "Sentry: meldingen als er een fout optreedt. Het laat niets in de browser achter."
       },
       "storage": {
         "title": "4. Opslag in de browser",

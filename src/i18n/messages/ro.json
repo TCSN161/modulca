@@ -109,7 +109,7 @@
       "always": {
         "title": "3. Fără cookie-uri, la fiecare vizită",
         "vercel": "Vercel Analytics și Speed Insights: numărul de vizite și viteza paginilor. Nu pun cookie-uri.",
-        "sentry": "Sentry: rapoarte când apare o eroare. La circa 1% din vizite și la erori, înregistrează și cum se mișcă pagina, cu textele ascunse. Pune o notă în browser, care se șterge când închizi fila."
+        "sentry": "Sentry: rapoarte când apare o eroare. Nu pune nimic în browser."
       },
       "storage": {
         "title": "4. Memoria browserului",
