@@ -2130,12 +2130,15 @@
       "modelHeight": "Hoogte in het model",
       "caption": "Concept, geen gerealiseerd gebouw. AI-beelden op basis van ons eigen 3D-model: één module van 3 × 3 m met een plat dak. Mensen, omgeving en afwerking zijn ter indicatie.",
       "base": "Een luik dat omhoog opent, een verkoopbalie en een aparte personeelsdeur",
-      "services": "Stroom, water, ventilatie en apparatuur worden apart ontworpen, passend bij je activiteit. Ze zijn niet bij de module inbegrepen.",
+      "equipment": "Stroom, water, ventilatie en apparatuur worden apart ontworpen, passend bij je activiteit. Ze zijn niet bij de module inbegrepen.",
       "reuse": {
         "title": "Je gebruikt hem opnieuw",
         "hatch": "Na de markt, het festival of het seizoen kan de module naar een andere plek. Of hij gaat uit elkaar in panelen en blijft in de opslag tot de volgende editie.",
         "tourism": "Na het seizoen, of als je plannen veranderen, kan de module naar een andere plek. Of hij gaat uit elkaar in panelen en blijft in de opslag tot het volgende seizoen.",
         "firms": "Als de bouw, de verkoop of de actie klaar is, kan de module naar je volgende project. Of hij gaat uit elkaar in panelen en blijft in de opslag tot je hem weer nodig hebt.",
+        "summer": "Na het seizoen kan de module naar een andere plek. Of hij gaat uit elkaar in panelen en blijft in de opslag tot de volgende zomer.",
+        "events": "Na het evenement kan de module naar het volgende. Of hij gaat uit elkaar in panelen en blijft in de opslag tot de volgende editie.",
+        "services": "Als je verhuist, kan de module mee naar een andere plek. Krijg je meer klanten, dan kun je er een module naast zetten.",
         "limits": "Alleen als hij vanaf het begin demontabel is ontworpen. Op elke nieuwe plek worden de papieren opnieuw bekeken. We hebben nog geen gebouwde module, dus we hebben het demonteren zelf nog niet geprobeerd."
       },
       "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
@@ -2166,6 +2169,43 @@
         "ask": "Vraag bij de gemeente na welke papieren je nodig hebt voordat je begint. Water en riolering, slapen in het gebouw of een auto stallen kunnen dat veranderen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
         "contactTitle": "Vertel ons wat je in je tuin zou willen",
         "contactText": "Schrijf ons je idee, de plaats en hoeveel ruimte je hebt. Een foto van de plek helpt."
+      },
+      "jump": {
+        "label": "Kies op gebruik",
+        "home": "Thuis",
+        "business": "Kiosken en markten",
+        "summer": "Zomer en eten",
+        "events": "Evenementen",
+        "tourism": "Toerisme",
+        "firms": "Bedrijven",
+        "services": "Diensten"
+      },
+      "summer": {
+        "title": "Voor ijs, bars en het strand",
+        "text": "Een ijssalon, een bakkerij, een zomerbar en een strandbar, van één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons wat je wilt verkopen, en waar",
+        "contactText": "Schrijf ons welke activiteit, welke plaats en welke periode: het hele jaar of maar een paar weken. Een foto van de plek helpt."
+      },
+      "events": {
+        "title": "Voor festivals, bruiloften en beurzen",
+        "text": "Een bar, een podium, kleedkamers, toiletten, een stand en een trouwpaviljoen, van één of twee modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "In Roemenië zijn voor publieksevenementen soms extra papieren nodig, ook bij een tijdelijk gebouw. Voor commercieel gebruik is meestal een bouwvergunning nodig. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons welk evenement je voorbereidt",
+        "contactText": "Schrijf ons je idee, de plaats, de datum en hoeveel mensen je verwacht. Een foto van de plek helpt."
+      },
+      "services": {
+        "title": "Voor salons, studio’s en werkplaatsen",
+        "text": "Een kapper, massage en yoga, foto en podcast, fietsreparatie en een trimsalon, in één of twee modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "In Roemenië is voor een ruimte waar je klanten ontvangt meestal een bouwvergunning nodig. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons wat je doet, en waar",
+        "contactText": "Schrijf ons je activiteit, de plaats en hoeveel klanten je tegelijk ontvangt. Een foto van de plek helpt."
       },
       "tourism": {
         "title": "Voor pensions, campings en toerisme",
@@ -2383,6 +2423,170 @@
           "note": "Het model heeft geen badkamer. Erin slapen kan veranderen welke papieren je nodig hebt: vraag het na bij de gemeente.",
           "metaTitle": "Tuinkamer voor je tiener",
           "metaDescription": "Bed en kast in de ene module, bureau en plek voor vrienden in de andere, op een paar stappen van het huis. Bekijk het concept, 5,75 × 3 m."
+        },
+        "ice-cream": {
+          "name": "IJssalon met limonade",
+          "tagline": "Een ijskiosk met vitrine, limonade en tafels buiten.",
+          "intro": "Het ijs staat in het zicht, in een glazen vitrine op de toonbank. Daarnaast staan twee limonadetaps, en achterin zijn er planken voor hoorntjes, bekers en fruit. De verkoper komt binnen door een zijdeur en staat met het gezicht naar de klanten.",
+          "fit1": "Een vitrine met twaalf smaken",
+          "fit2": "Twee limonadetaps",
+          "fit3": "Een werkblad en twee planken",
+          "note": "De gootsteen, afvoer en ventilatie zitten niet in het model. De hygiëneregels worden vóór het ontwerp nagekeken.",
+          "metaTitle": "Houten ijskiosk, één module van 9 m²",
+          "metaDescription": "Concept voor een ijskiosk in één houten module, 3 × 3 m: een vitrine met twaalf smaken, limonade per glas en tafels met parasols in het park."
+        },
+        "bakery": {
+          "name": "Bakkerij met broodringen en gebak",
+          "tagline": "Een kleine winkel waar klanten zien hoe het deeg wordt gemaakt.",
+          "intro": "In de ene module wordt gekneed en gebakken, achter een groot raam. In de andere is de winkel, met broodringen aan de muur en warm gebak op de toonbank. Een brede doorgang verbindt de twee ruimtes.",
+          "fit1": "Een oven met drie etages en een bakplatenrek",
+          "fit2": "Een werktafel bij het raam",
+          "fit3": "Een toonbank met glas en broodplanken",
+          "note": "De gootsteen, afvoer en ventilatie zitten niet in het model. De hygiëneregels worden vóór het ontwerp nagekeken.",
+          "metaTitle": "Modulaire bakkerij van hout, 17,25 m²",
+          "metaDescription": "Concept voor een bakkerij van twee houten modules, 5,75 × 3 m: een bakruimte met raam aan de straat, een oven met drie etages en een winkel met toonbank."
+        },
+        "summer-bar": {
+          "name": "Zomerbar met terras",
+          "tagline": "Een tuinbar met een overdekte hoek en tafels in de schaduw.",
+          "intro": "De ene module is de barruimte, met een eigen deur en raam. De tweede is open, met krukken aan het barraam en een bank in de schaduw. Ervoor ligt een houten terras met tafels, parasols en lampjes.",
+          "fit1": "Een bar met planken, koelkast en tap",
+          "fit2": "Drie krukken en een bank onder het dak",
+          "fit3": "Een terras met drie tafels",
+          "note": "De gootsteen, afvoer en ventilatie zitten niet in het model. De hygiëneregels worden vóór het ontwerp nagekeken.",
+          "metaTitle": "Zomerbar met terras, twee houten modules",
+          "metaDescription": "Concept voor een zomerbar van twee houten modules, 5,75 × 3 m: een barraam, een overdekte hoek met krukken en bank, en een terras met tafels en parasols."
+        },
+        "beach-bar": {
+          "name": "Kleedhokjes en strandbar",
+          "tagline": "Twee kleedhokjes en een bar in de schaduw, direct op het strand.",
+          "intro": "De ene module heeft twee aparte hokjes, elk met een lamellendeur en een bankje. De andere is een bar die open is naar het strand, met krukken in de schaduw. Aan het uiteinde is een buitendouche.",
+          "fit1": "Twee kleedhokjes met een bankje",
+          "fit2": "Een bar met drie krukken en planken",
+          "fit3": "Een buitendouche en een handdoekrek",
+          "note": "Voor bouwen op het strand gelden eigen regels. De kleedhokjes zijn niet geschikt voor een rolstoel.",
+          "metaTitle": "Kleedhokjes en strandbar, twee modules",
+          "metaDescription": "Concept voor het strand van twee houten modules, 5,75 × 3 m: twee kleedhokjes, een bar in de schaduw met drie krukken en een buitendouche."
+        },
+        "festival-bar": {
+          "name": "Festivalbar",
+          "tagline": "Een hoekbar, open aan twee kanten, voor snelle bediening.",
+          "intro": "Het barblad loopt om de hoek, zodat mensen aan twee kanten kunnen bestellen. Binnen zijn er twee taps, een koelkast en plek voor fusten. Het personeel komt binnen door een deur aan de andere kant.",
+          "fit1": "Een L-vormige bar met twee taps",
+          "fit2": "Een koelkast en planken voor flessen",
+          "fit3": "Plek voor zes fusten",
+          "note": "De gootsteen, afvoer en ventilatie zitten niet in het model. De hygiëneregels worden vóór het ontwerp nagekeken.",
+          "metaTitle": "Modulaire festivalbar, open aan twee kanten",
+          "metaDescription": "Concept voor een festivalbar in één houten module, 3 × 3 m: een L-vormige bar, open aan twee kanten, met twee taps, een koelkast en plek voor zes fusten."
+        },
+        "small-stage": {
+          "name": "Klein podium met dj-tafel",
+          "tagline": "De band aan de ene kant, de dj aan de andere, onder één dak.",
+          "intro": "Twee open modules naast elkaar vormen een klein podium voor een plein, een tuin of een binnenplaats. Links passen het drumstel en de zanger, rechts de dj-tafel. De achterwand verbergt de kabels en de lampen hangen onder de voorste balk.",
+          "fit1": "Een drumstel met microfoon",
+          "fit2": "Een dj-tafel van 1,80 m",
+          "fit3": "Acht lampen onder de balk",
+          "note": "Dit is een open frame. Een ingenieur moet de windbelasting en verankering berekenen.",
+          "metaTitle": "Klein modulair podium met dj-tafel",
+          "metaDescription": "Een overdekt podium van twee modules, met plek voor een kleine band en een dj. 5,75 × 3 m, 2,48 m hoog. Bekijk het concept voor je evenement."
+        },
+        "dressing-rooms": {
+          "name": "Kleedkamers voor artiesten",
+          "tagline": "Twee kamers, twee deuren, even rust voor het optreden.",
+          "intro": "Elke module is een aparte kamer met een eigen deur en een dichte wand ertussen. Binnen staan een tafel met een verlichte spiegel en een rek voor kostuums. Het raam zit hoog en heeft een gordijn: wel licht, geen inkijk.",
+          "fit1": "Twee tafels met een verlichte spiegel",
+          "fit2": "Twee kledingrekken voor kostuums",
+          "fit3": "Een kruk bij elke spiegel",
+          "metaTitle": "Kleedkamers voor artiesten, twee modules",
+          "metaDescription": "Twee aparte kleedkamers met verlichte spiegels en ruimte voor kostuums, in twee houten modules. Bekijk het concept voor je festival of podium."
+        },
+        "event-toilets": {
+          "name": "Toiletgebouw voor evenementen",
+          "tagline": "Drie toiletten met een eigen deur en aparte wastafels, zodat de rij doorloopt.",
+          "intro": "In de eerste module zitten drie toiletten, elk met een eigen deur naar buiten. De tweede is open en overdekt, met drie wastafels en verlichte spiegels. Wie zijn handen wast, staat de wachtenden niet in de weg.",
+          "fit1": "Drie toiletten",
+          "fit2": "Drie wastafels met spiegels",
+          "fit3": "Zeep, papieren handdoeken en een afvalbak",
+          "note": "Geen van de toiletten is geschikt voor een rolstoel. Heb je er een nodig, dan is er meer ruimte nodig.",
+          "metaTitle": "Modulair toiletgebouw voor evenementen",
+          "metaDescription": "Drie toiletten en drie wastafels onder één dak, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je eigen evenement."
+        },
+        "fair-stand": {
+          "name": "Beurs- en expositiestand",
+          "tagline": "Open aan twee kanten, zodat mensen vanzelf binnenlopen.",
+          "intro": "Eén module, open aan de voorkant en aan één zijde, met twee dichte wanden voor je producten. De balie staat bij de ingang, het lange rek achterin. Er blijft plek voor een hoge tafel waar je met een klant praat.",
+          "fit1": "Een balie van 1,25 m",
+          "fit2": "Een rek van 2,40 m voor monsters",
+          "fit3": "Een hoge tafel met kruk",
+          "note": "Dit is een open frame. Een ingenieur moet de windbelasting en verankering berekenen.",
+          "metaTitle": "Houten beursstand, 3 × 3 m",
+          "metaDescription": "Een stand die aan twee kanten open is, met balie, rek voor monsters en gesprekstafel, in één module van 3 × 3 m. Bekijk het concept voor je beurs."
+        },
+        "wedding-pavilion": {
+          "name": "Trouwpaviljoen",
+          "tagline": "Een plek om ja te zeggen, met een dak als het regent.",
+          "intro": "Eén open module met lichte gordijnen en bloemen wordt de plek voor de ceremonie. Het bruidspaar staat onder het dak, de gasten zitten buiten aan beide kanten van het pad. Na de ceremonie past hier de taart of de fotohoek.",
+          "fit1": "Het bruidspaar en een tafeltje voor de ceremonie",
+          "fit2": "Een houten ring met bloemen",
+          "fit3": "Gordijnen aan de zijkanten",
+          "note": "Dit is een open frame. Een ingenieur moet de windbelasting en verankering berekenen.",
+          "metaTitle": "Houten trouwpaviljoen, 3 × 3 m",
+          "metaDescription": "Een open paviljoen voor de ceremonie, met gordijnen en plek voor bloemen, in één module van 3 × 3 m. Bekijk het concept voor je eigen tuin."
+        },
+        "barber-shop": {
+          "name": "Kapper en salon",
+          "tagline": "Twee werkstoelen, een wasunit en een fijne plek om te wachten.",
+          "intro": "In de ene module wordt gewerkt: twee stoelen, twee verlichte spiegels en een lang werkblad voor het gereedschap. In de andere staan de wasunit, het handdoekenrek en de wachtbank. De glazen deur ertussen houdt een deel van het geluid weg bij wie wacht.",
+          "fit1": "Twee kappersstoelen met spiegels",
+          "fit2": "Een wasunit met stoel",
+          "fit3": "Een bank om te wachten",
+          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
+          "metaTitle": "Kapper en salon in twee modules",
+          "metaDescription": "Een kleine salon met twee werkplekken, een wasunit en een wachthoek, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je eigen zaak."
+        },
+        "massage-yoga": {
+          "name": "Massage- en yogastudio",
+          "tagline": "Eén kamer voor massage, één voor beweging, met groen voor het raam.",
+          "intro": "De massagekamer heeft gordijnen, warm licht en vrije ruimte aan beide kanten van de tafel. De yogakamer is licht, met glas aan twee kanten en plek voor twee matten. Gebruik ze om de beurt of tegelijk.",
+          "fit1": "Een massagetafel",
+          "fit2": "Twee uitgerolde yogamatten",
+          "fit3": "Planken voor handdoeken en accessoires",
+          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
+          "metaTitle": "Massage- en yogastudio in twee modules",
+          "metaDescription": "Een massagekamer en een yogakamer met een glazen deur ertussen, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je eigen studio."
+        },
+        "photo-podcast-studio": {
+          "name": "Foto- en podcaststudio",
+          "tagline": "Fotograferen aan de ene kant, opnemen aan de andere.",
+          "intro": "De eerste module heeft een papieren achtergrond, twee lampen en ruimte voor de camera. De tweede heeft een ronde tafel, twee microfoons en zachte panelen aan de wand. De deur ertussen gaat dicht als je opneemt.",
+          "fit1": "Een achtergrond van 1,75 m breed en twee lampen",
+          "fit2": "Een tafel met twee microfoons",
+          "fit3": "Zachte wandpanelen",
+          "note": "De zachte panelen verminderen de galm in de kamer, maar houden geen geluid van buiten tegen. Het model heeft geen toilet en er is een opstap bij de ingang.",
+          "metaTitle": "Foto- en podcaststudio in twee modules",
+          "metaDescription": "Een fotohoek met achtergrond en lampen en een podcastkamer voor twee, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je project."
+        },
+        "bike-repair": {
+          "name": "Fietsenwerkplaats",
+          "tagline": "Neem de fiets aan bij de balie en repareer hem ernaast, in de buitenlucht.",
+          "intro": "De linkermodule is een kleine gesloten winkel met een balie en planken voor onderdelen. De rechter is een overdekte werkplaats, open aan de voorkant, met een werkbank en een reparatiestandaard. Fietsen rijden over een brede oprit naar binnen, zonder tillen.",
+          "fit1": "Een reparatiestandaard",
+          "fit2": "Een werkbank van 2,20 m met gereedschapsbord",
+          "fit3": "Een balie en planken voor onderdelen",
+          "note": "De winkel heeft een opstap, de werkplaats een oprit. Het model heeft geen toilet.",
+          "metaTitle": "Fietsenwerkplaats in twee modules",
+          "metaDescription": "Een kleine winkel met balie en een overdekte werkplaats met oprit, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je werkplaats."
+        },
+        "pet-grooming": {
+          "name": "Trimsalon voor honden en katten",
+          "tagline": "Het bad, de trimtafel en de planken, op een paar stappen van elkaar.",
+          "intro": "Eén module is genoeg voor een kleine salon met één dier tegelijk. Het bad staat hoog, zodat je niet gebukt werkt, en heeft een opstap voor de hond. De trimtafel staat bij het raam, met loopruimte eromheen.",
+          "fit1": "Een verhoogd bad met opstap",
+          "fit2": "Een trimtafel met arm",
+          "fit3": "Planken voor handdoeken en shampoo",
+          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
+          "metaTitle": "Trimsalon voor honden en katten, 3 × 3 m",
+          "metaDescription": "Een kleine trimsalon met een verhoogd bad en een trimtafel, in één houten module van 3 × 3 m. Bekijk het concept voor je eigen zaak."
         }
       }
     },

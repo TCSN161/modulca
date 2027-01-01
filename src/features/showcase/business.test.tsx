@@ -8,7 +8,7 @@ import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
 import { checkPermitRoute } from "@/features/design/permits/route";
 import { BUSINESS_USES, businessImagePath, businessSize, isModelPicture, type BusinessUse } from "./business";
-import BusinessSection from "./components/BusinessCard";
+import BusinessSection, { ConceptJumps } from "./components/BusinessCard";
 import BusinessUsePage from "./components/BusinessUsePage";
 import { findUse } from "./uses";
 
@@ -19,7 +19,7 @@ const files = BUSINESS_USES.flatMap((b) => b.pictures.map((p) => businessImagePa
 function permitText({ group, askPermit }: BusinessUse, b: typeof ro.showcase.business): string {
   if (!group) return b.permit;
   if (askPermit) return group === "home" ? b.home.ask : b.tourism.ask;
-  return group === "firms" ? b.firms.permit : b.tourism.permit;
+  return b[group as Exclude<typeof group, "home">].permit;
 }
 
 afterEach(cleanup);
@@ -79,6 +79,13 @@ describe("business concepts", () => {
   it("two modules share one wall, as on every other page", () => {
     expect(businessSize({})).toMatchObject({ widthM: 3, areaM2: 9, insideM2: 6.25 });
     expect(businessSize({ modules: 2 })).toMatchObject({ widthM: 5.75, areaM2: 17.25, insideM2: null });
+    expect(businessSize({ open: true }).insideM2).toBeNull();
+  });
+
+  it("every group of the Concepts page has a link at the top, in the same order", () => {
+    const { container } = render(<NextIntlClientProvider locale="ro" messages={ro}><ConceptJumps /><BusinessSection /></NextIntlClientProvider>);
+    const links = [...container.querySelectorAll("nav a")].map((a) => a.getAttribute("href"));
+    expect(links).toEqual([...container.querySelectorAll("section")].map((s) => `#${s.id}`));
   });
 
   it("the section has one labelled card per concept", () => {

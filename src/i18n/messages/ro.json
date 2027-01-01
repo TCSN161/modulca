@@ -2130,12 +2130,15 @@
       "modelHeight": "Înălțime în model",
       "caption": "Concept, nu o construcție realizată. Imagini făcute cu AI, după modelul nostru 3D: un modul de 3 × 3 m, cu acoperiș plat. Oamenii, decorul și finisajele sunt orientative.",
       "base": "Trapă care se deschide în sus, blat de servire și ușă separată pentru personal",
-      "services": "Curentul, apa, ventilația și dotările se proiectează separat, după activitatea ta. Nu sunt incluse în modul.",
+      "equipment": "Curentul, apa, ventilația și dotările se proiectează separat, după activitatea ta. Nu sunt incluse în modul.",
       "reuse": {
         "title": "Îl folosești din nou",
         "hatch": "După târg, festival sau sezon, modulul se poate duce în alt loc. Ori se desface în panouri și stă în depozit până la ediția următoare.",
         "tourism": "După sezon sau când îți schimbi planurile, modulul se poate duce în alt loc. Ori se desface în panouri și stă în depozit până în sezonul următor.",
         "firms": "Când se termină șantierul, vânzarea sau campania, modulul se poate duce la următorul proiect. Ori se desface în panouri și stă în depozit până ai iar nevoie de el.",
+        "summer": "După sezon, modulul se poate duce în alt loc. Ori se desface în panouri și stă în depozit până în vara următoare.",
+        "events": "După eveniment, modulul se poate duce la următorul. Ori se desface în panouri și stă în depozit până la ediția următoare.",
+        "services": "Dacă te muți, modulul se poate duce în alt loc. Dacă ai mai mulți clienți, poți adăuga unul lângă el.",
         "limits": "Numai dacă e proiectat demontabil de la început. În fiecare loc nou se verifică din nou actele. Nu avem încă un modul construit, deci nu am încercat noi demontarea."
       },
       "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
@@ -2166,6 +2169,43 @@
         "ask": "Întreabă la primărie ce acte îți trebuie, înainte să începi. Apa și canalizarea, dormitul în clădire sau adăpostul pentru mașină pot schimba actele. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
         "contactTitle": "Spune-ne ce ai vrea în grădina ta",
         "contactText": "Scrie-ne ce vrei să faci, localitatea și cât loc ai. O poză cu locul ne ajută."
+      },
+      "jump": {
+        "label": "Alege după folosire",
+        "home": "Acasă",
+        "business": "Ghișeu și târguri",
+        "summer": "Vară și mâncare",
+        "events": "Evenimente",
+        "tourism": "Turism",
+        "firms": "Firme",
+        "services": "Servicii"
+      },
+      "summer": {
+        "title": "Pentru gelaterii, baruri și plajă",
+        "text": "Gelaterie, covrigărie, bar de vară și bar de plajă, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce ai vrea să vinzi și unde",
+        "contactText": "Scrie-ne activitatea, localitatea și perioada: tot anul sau numai câteva săptămâni. O poză cu locul ne ajută."
+      },
+      "events": {
+        "title": "Pentru festivaluri, nunți și târguri",
+        "text": "Bar, scenă, cabine pentru artiști, toalete, stand și pavilion pentru nuntă, din unul sau două module. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "Evenimentele cu public pot cere acte în plus, și pentru o clădire temporară. Folosirea comercială cere de regulă autorizație de construire. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce eveniment pregătești",
+        "contactText": "Scrie-ne ce vrei să faci, localitatea, data și câți oameni aștepți. O poză cu locul ne ajută."
+      },
+      "services": {
+        "title": "Pentru saloane, studiouri și ateliere",
+        "text": "Frizerie, masaj și yoga, foto și podcast, service de biciclete și salon pentru animale, din unul sau două module. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "Un spațiu în care primești clienți cere de regulă autorizație de construire. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce activitate ai și unde",
+        "contactText": "Scrie-ne ce faci, localitatea și câți clienți primești deodată. O poză cu locul ne ajută."
       },
       "tourism": {
         "title": "Pentru pensiuni, campinguri și turism",
@@ -2383,6 +2423,170 @@
           "note": "Modelul nu are baie. Dormitul poate schimba actele: întreabă la primărie.",
           "metaTitle": "Cameră de grădină pentru adolescent",
           "metaDescription": "Pat și dulap într-un modul, birou și loc pentru prieteni în celălalt, la câțiva pași de casă. Vezi conceptul, pe 5,75 × 3 m."
+        },
+        "ice-cream": {
+          "name": "Gelaterie și limonadă",
+          "tagline": "Un chioșc de înghețată cu vitrină, limonadă și mese afară.",
+          "intro": "Înghețata stă la vedere, într-o vitrină de sticlă lângă tejghea. Alături sunt două vase cu limonadă, iar în spate rafturi pentru cornete, pahare și fructe. Cine vinde intră printr-o ușă laterală și stă cu fața la clienți.",
+          "fit1": "Vitrină cu douăsprezece sortimente",
+          "fit2": "Două vase de limonadă cu robinet",
+          "fit3": "Blat de lucru și două rafturi",
+          "note": "Chiuveta, scurgerea și ventilația nu sunt în model. Regulile sanitare se verifică înainte de proiect.",
+          "metaTitle": "Gelaterie modulară din lemn, 9 m²",
+          "metaDescription": "Concept de gelaterie într-un modul de lemn, 3 × 3 m: vitrină cu douăsprezece sortimente, limonadă la pahar și mese cu umbrele în parc."
+        },
+        "bakery": {
+          "name": "Covrigărie și patiserie",
+          "tagline": "Un magazin mic unde clienții văd cum se face aluatul.",
+          "intro": "Într-un modul se frământă și se coace, în spatele unui geam mare. În celălalt este magazinul, cu covrigi pe perete și produse calde pe tejghea. O trecere largă leagă cele două încăperi.",
+          "fit1": "Cuptor pe trei niveluri și cărucior cu tăvi",
+          "fit2": "Masă de lucru la geam",
+          "fit3": "Tejghea cu vitrină și rafturi pentru pâine",
+          "note": "Chiuveta, scurgerea și ventilația nu sunt în model. Regulile sanitare se verifică înainte de proiect.",
+          "metaTitle": "Covrigărie și patiserie modulară, 17,25 m²",
+          "metaDescription": "Concept de covrigărie din două module de lemn, 5,75 × 3 m: laborator cu geam spre stradă, cuptor pe trei niveluri și magazin cu tejghea și rafturi."
+        },
+        "summer-bar": {
+          "name": "Bar de vară cu terasă",
+          "tagline": "Un bar cu loc acoperit și mese la umbră, în grădină.",
+          "intro": "Un modul este barul, cu ușă și geam propriu. Al doilea este deschis, cu scaune înalte la fereastra barului și o canapea la umbră. În față este o terasă de lemn cu mese, umbrele și lumini.",
+          "fit1": "Bar cu rafturi, frigider și dozator",
+          "fit2": "Trei scaune înalte și o canapea sub acoperiș",
+          "fit3": "Terasă cu trei mese",
+          "note": "Chiuveta, scurgerea și ventilația nu sunt în model. Regulile sanitare se verifică înainte de proiect.",
+          "metaTitle": "Bar de vară cu terasă, din două module",
+          "metaDescription": "Concept de bar de vară din două module de lemn, 5,75 × 3 m: bar cu fereastră, loc acoperit cu scaune înalte și canapea, terasă cu mese și umbrele."
+        },
+        "beach-bar": {
+          "name": "Vestiare și bar de plajă",
+          "tagline": "Două cabine de schimb și un bar umbrit, direct pe plajă.",
+          "intro": "Un modul are două cabine separate, fiecare cu ușă cu lamele și bancă. Celălalt este un bar deschis spre plajă, cu scaune înalte la umbră. La capăt este un duș în aer liber.",
+          "fit1": "Două cabine de schimb cu bancă",
+          "fit2": "Bar cu trei scaune și rafturi",
+          "fit3": "Duș exterior și suport pentru prosoape",
+          "note": "Construcțiile pe plajă au reguli proprii. Cabinele de schimb nu sunt pentru scaun rulant.",
+          "metaTitle": "Vestiare și bar de plajă, din două module",
+          "metaDescription": "Concept pentru plajă din două module de lemn, 5,75 × 3 m: două cabine de schimb, bar umbrit cu trei scaune și duș în aer liber."
+        },
+        "festival-bar": {
+          "name": "Bar de festival",
+          "tagline": "Un bar de colț, deschis pe două laturi, pentru servire rapidă.",
+          "intro": "Blatul trece pe după colț, așa că oamenii pot comanda din două părți. În interior sunt două dozatoare, un frigider și loc pentru butoaie. Cine servește intră prin ușa din cealaltă latură.",
+          "fit1": "Blat în L cu două dozatoare",
+          "fit2": "Frigider și rafturi pentru sticle",
+          "fit3": "Loc pentru șase butoaie",
+          "note": "Chiuveta, scurgerea și ventilația nu sunt în model. Regulile sanitare se verifică înainte de proiect.",
+          "metaTitle": "Bar de festival modular, deschis pe colț",
+          "metaDescription": "Concept de bar de festival într-un modul de lemn, 3 × 3 m: blat în L deschis pe două laturi, două dozatoare, frigider și loc pentru șase butoaie."
+        },
+        "small-stage": {
+          "name": "Scenă mică și pupitru DJ",
+          "tagline": "Formația într-o parte, DJ-ul în cealaltă, sub același acoperiș.",
+          "intro": "Două module deschise, unul lângă altul, fac o scenă mică pentru o piață, o grădină sau o curte. În stânga încap tobele și solistul, în dreapta pupitrul pentru DJ. Peretele din spate ascunde cablurile, iar luminile stau sub grinda din față.",
+          "fit1": "Un set de tobe cu microfon",
+          "fit2": "Un pupitru DJ de 1,80 m",
+          "fit3": "Opt lumini sub grindă",
+          "note": "Este un cadru deschis. Rezistența la vânt și ancorarea trebuie calculate de un inginer.",
+          "metaTitle": "Scenă mică din module, cu pupitru DJ",
+          "metaDescription": "O scenă acoperită din două module, cu loc pentru o formație mică și pentru DJ. 5,75 × 3 m, înălțime 2,48 m. Vezi conceptul pentru evenimentul tău."
+        },
+        "dressing-rooms": {
+          "name": "Cabine pentru artiști",
+          "tagline": "Două cabine, două uși, liniște înainte de scenă.",
+          "intro": "Fiecare modul este o cabină separată, cu ușa ei și cu un perete plin între ele. Înăuntru sunt o masă cu oglindă luminată și un stender pentru costume. Geamul stă sus și are perdea, ca să fie lumină fără priviri dinafară.",
+          "fit1": "Două mese cu oglindă luminată",
+          "fit2": "Două stendere pentru costume",
+          "fit3": "Câte un scaun la fiecare oglindă",
+          "metaTitle": "Cabine pentru artiști din două module",
+          "metaDescription": "Două cabine separate pentru artiști, cu oglinzi luminate și loc pentru costume, în două module de lemn. Vezi conceptul pentru festivalul sau scena ta."
+        },
+        "event-toilets": {
+          "name": "Grup sanitar pentru evenimente",
+          "tagline": "Trei cabine cu ușă proprie și lavoare separate, ca rândul să meargă repede.",
+          "intro": "În primul modul sunt trei cabine de toaletă, fiecare cu ușa ei spre exterior. Al doilea este deschis și acoperit, cu trei lavoare și oglinzi luminate. Cine se spală pe mâini nu stă în calea celor care așteaptă.",
+          "fit1": "Trei cabine de toaletă",
+          "fit2": "Trei lavoare cu oglinzi",
+          "fit3": "Săpun, prosoape de hârtie și coș",
+          "note": "Nicio cabină nu este pentru scaun rulant. Dacă ai nevoie de una, mai trebuie loc.",
+          "metaTitle": "Grup sanitar modular pentru evenimente",
+          "metaDescription": "Trei cabine de toaletă și trei lavoare sub același acoperiș, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru evenimentul tău."
+        },
+        "fair-stand": {
+          "name": "Stand de târg și expoziție",
+          "tagline": "Deschis din două părți, ca oamenii să intre fără să ceară voie.",
+          "intro": "Un modul deschis în față și pe o latură, cu doi pereți plini pentru produse. Tejgheaua stă la intrare, iar raftul lung, în spate. Rămâne loc pentru o masă înaltă, unde stai de vorbă cu un client.",
+          "fit1": "O tejghea de 1,25 m",
+          "fit2": "Un raft de 2,40 m pentru mostre",
+          "fit3": "O masă înaltă cu scaun",
+          "note": "Este un cadru deschis. Rezistența la vânt și ancorarea trebuie calculate de un inginer.",
+          "metaTitle": "Stand de târg din lemn, 3 × 3 m",
+          "metaDescription": "Stand deschis din două părți, cu tejghea, raft pentru mostre și masă de discuții, într-un modul de 3 × 3 m. Vezi conceptul pentru târgul tău."
+        },
+        "wedding-pavilion": {
+          "name": "Pavilion pentru nuntă",
+          "tagline": "Un loc pentru „da”, cu acoperiș dacă plouă.",
+          "intro": "Un singur modul deschis, cu draperii ușoare și flori, devine locul ceremoniei. Mirii stau sub acoperiș, iar invitații, pe scaune în aer liber, de o parte și de alta a aleii. După ceremonie, același pavilion poate ține tortul sau colțul de poze.",
+          "fit1": "Mirii și o măsuță pentru ceremonie",
+          "fit2": "Un cerc de lemn cu flori",
+          "fit3": "Draperii pe laturi",
+          "note": "Este un cadru deschis. Rezistența la vânt și ancorarea trebuie calculate de un inginer.",
+          "metaTitle": "Pavilion de nuntă din lemn, 3 × 3 m",
+          "metaDescription": "Pavilion deschis pentru ceremonie, cu draperii și loc pentru flori, într-un modul de 3 × 3 m. Vezi conceptul și imaginează-l în grădina ta."
+        },
+        "barber-shop": {
+          "name": "Frizerie și salon",
+          "tagline": "Două scaune de lucru, un spălător și un loc unde clientul așteaptă comod.",
+          "intro": "Într-un modul se lucrează: două scaune, două oglinzi luminate și un blat lung pentru instrumente. În celălalt sunt spălătorul, raftul cu prosoape și canapeaua de așteptare. Ușa de sticlă dintre ele ține zgomotul mai departe de cine așteaptă.",
+          "fit1": "Două scaune de frizerie cu oglinzi",
+          "fit2": "Un spălător cu scaun",
+          "fit3": "O canapea pentru așteptare",
+          "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă.",
+          "metaTitle": "Frizerie și salon din două module",
+          "metaDescription": "Un salon mic cu două locuri de lucru, spălător și zonă de așteptare, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru afacerea ta."
+        },
+        "massage-yoga": {
+          "name": "Studio de masaj și yoga",
+          "tagline": "O cameră pentru masaj, una pentru mișcare, cu verdeață la geam.",
+          "intro": "Camera de masaj are perdele, lumină caldă și loc liber de o parte și de alta a mesei. Camera de yoga este luminoasă, cu sticlă pe două laturi și loc pentru două saltele. Le poți folosi pe rând sau în același timp.",
+          "fit1": "O masă de masaj",
+          "fit2": "Două saltele de yoga întinse",
+          "fit3": "Rafturi pentru prosoape și accesorii",
+          "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă.",
+          "metaTitle": "Studio de masaj și yoga din două module",
+          "metaDescription": "O cameră de masaj și una de yoga, cu ușă de sticlă între ele, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru studioul tău."
+        },
+        "photo-podcast-studio": {
+          "name": "Studio foto și podcast",
+          "tagline": "Fotografiezi într-o parte, înregistrezi în cealaltă.",
+          "intro": "Primul modul are un fundal de hârtie, două lumini și loc pentru aparat. Al doilea are o masă rotundă, două microfoane și panouri moi pe perete. Ușa dintre ele se închide când înregistrezi.",
+          "fit1": "Un fundal lat de 1,75 m și două lumini",
+          "fit2": "O masă cu două microfoane",
+          "fit3": "Panouri moi pe perete",
+          "note": "Panourile moi micșorează ecoul din cameră, dar nu opresc zgomotul de afară. Modelul nu are toaletă, iar intrarea are treaptă.",
+          "metaTitle": "Studio foto și podcast din două module",
+          "metaDescription": "Un colț foto cu fundal și lumini și o cameră de podcast pentru doi, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru proiectul tău."
+        },
+        "bike-repair": {
+          "name": "Service de biciclete",
+          "tagline": "Primești bicicleta la tejghea și o repari alături, la aer.",
+          "intro": "Modulul din stânga este un mic magazin închis, cu tejghea și rafturi pentru piese. Cel din dreapta este un atelier acoperit și deschis în față, cu banc de lucru și stand de reparații. Bicicletele urcă pe o rampă lată, fără să le ridici.",
+          "fit1": "Un stand de reparații",
+          "fit2": "Un banc de lucru de 2,20 m cu panou de scule",
+          "fit3": "O tejghea și rafturi pentru piese",
+          "note": "Magazinul are treaptă, atelierul are rampă. Modelul nu are toaletă.",
+          "metaTitle": "Service de biciclete din două module",
+          "metaDescription": "Magazin mic cu tejghea și atelier acoperit cu rampă, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru service-ul tău de biciclete."
+        },
+        "pet-grooming": {
+          "name": "Salon pentru câini și pisici",
+          "tagline": "Cada, masa de tuns și raftul, la câțiva pași una de alta.",
+          "intro": "Un singur modul ajunge pentru un salon mic, cu un animal pe rând. Cada e ridicată, ca să nu lucrezi aplecat, și are o treaptă pentru câine. Masa de tuns stă lângă geam, cu loc de trecere în jur.",
+          "fit1": "O cadă ridicată, cu treaptă",
+          "fit2": "O masă de tuns cu braț",
+          "fit3": "Rafturi pentru prosoape și șampoane",
+          "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă.",
+          "metaTitle": "Salon pentru câini și pisici, 3 × 3 m",
+          "metaDescription": "Salon mic de îngrijire, cu cadă ridicată și masă de tuns, într-un singur modul de lemn de 3 × 3 m. Vezi conceptul pentru afacerea ta."
         }
       }
     },

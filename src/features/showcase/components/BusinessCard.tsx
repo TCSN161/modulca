@@ -35,22 +35,43 @@ export function BusinessCard({ use }: { use: BusinessUse }) {
           {t("size.short", { width: fmt.number(widthM), depth: fmt.number(depthM), area: fmt.number(areaM2) })}
         </p>
         <p className="mt-auto border-t border-brand-bone-300 pt-2 text-xs font-semibold leading-snug text-brand-charcoal sm:text-sm">
-          {t(use.askPermit ? `business.${use.group}.askLine` : "business.cardLine")}
+          {t(use.askPermit ? `business.${use.group === "home" ? "home" : "tourism"}.askLine` : "business.cardLine")}
         </p>
       </div>
     </article>
   );
 }
 
-/** "Concepte" page: the business concepts, apart from the garden annexes: more for the home, serving hatches, tourism, companies. */
+const JUMPS = ["home", "business", "summer", "events", "tourism", "firms", "services"] as const;
+
+/** "Concepte" page: links to the groups below, because the page is long. */
+export function ConceptJumps() {
+  const t = useTranslations("showcase.business.jump");
+  return (
+    <nav aria-label={t("label")} className="mt-8">
+      <ul className="flex flex-wrap justify-center gap-2">
+        {JUMPS.map((id) => (
+          <li key={id}>
+            <a href={`#${id}`} className="inline-flex min-h-[44px] items-center rounded-full border border-brand-bone-300 bg-white px-4 text-sm font-semibold text-brand-olive-700 hover:border-brand-olive-700">{t(id)}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** "Concepte" page: the business concepts, apart from the garden annexes: more for the home, serving hatches, then the other groups. */
 export default function BusinessSection() {
   const t = useTranslations("showcase.business");
   const group = (id: NonNullable<BusinessUse["group"]>) => ({ id, title: t(`${id}.title`), text: t(`${id}.text`), uses: BUSINESS_USES.filter((b) => b.group === id) });
   const groups = [
     group("home"),
     { id: "business", title: t("title"), text: t("text"), uses: BUSINESS_USES.filter((b) => !b.group) },
+    group("summer"),
+    group("events"),
     group("tourism"),
     group("firms"),
+    group("services"),
   ];
   return groups.map((g) => (
     <section key={g.id} id={g.id} className="scroll-mt-20">
