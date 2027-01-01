@@ -13,10 +13,11 @@ import FloorPlanDrawing from "./drawings/FloorPlanDrawing";
 import { coverOf } from "../../terraceRoof";
 import { moduleWithHouseDoors, withHouseDoors } from "../../houseDoors";
 import { applyOverride, moduleDoors } from "../../rules/adapt";
+import { isHatch } from "../../hatch";
 import SectionAADrawing from "./drawings/SectionDrawing";
 import FrontElevationDrawing from "./drawings/ElevationDrawing";
 import WallDetailDrawing from "./drawings/WallDetailDrawing";
-import { SHEET_TITLE, type Lang } from "./drawings/wallTexts";
+import { sameName, SHEET_TITLE, type Lang } from "./drawings/wallTexts";
 import MEPPlanDrawing from "./drawings/MepDrawing";
 import FoundationDetailDrawing from "./drawings/FoundationDrawing";
 
@@ -64,6 +65,7 @@ export default function TechnicalDrawing({
   const today = new Date().toISOString().split("T")[0];
   const drawingLabel = SHEET_TITLE[drawingType]?.[lang] || DRAWING_LABELS[drawingType] || "FLOOR PLAN";
   const scaleLabel = scaleText(drawingType, lang);
+  const sheetNo = `${SHEET_TEXT.drawing[lang]}: MCA-${drawingType === "combined-plan" ? "00" : `${module.label}-01`}`;
 
   return (
     <svg
@@ -132,11 +134,12 @@ export default function TechnicalDrawing({
           height={module.heightVariant}
           neighbours={neighbours}
           timber={isTimberLined(module)}
+          hatch={isHatch(module.moduleType, "window")}
           lang={lang}
         />
       )}
       {drawingType === "front-elevation" && (
-        <FrontElevationDrawing wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} height={module.heightVariant} neighbours={neighbours} lang={lang} />
+        <FrontElevationDrawing wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} height={module.heightVariant} neighbours={neighbours} hatch={isHatch(module.moduleType, module.wallConfigs?.south ?? "solid")} lang={lang} />
       )}
       {drawingType === "wall-detail" && (
         <WallDetailDrawing tier={wallTier} lang={lang} timber={isTimberLined(module)} />
@@ -201,7 +204,7 @@ export default function TechnicalDrawing({
         <text x="578" y="834" fontSize="8" fill="#000">
           {drawingType === "combined-plan"
             ? `${SHEET_TEXT.allModules[lang]} (${allModules?.length || 0})`
-            : [...new Set([module.label, moduleType?.label || module.moduleType].map((s) => (tx ? tx(s) : s)))].join(" — ")}
+            : [...new Set([...(sameName(module.label, typeLabel) ? [] : [tx ? tx(module.label) : module.label]), roomName])].join(" — ")}
         </text>
 
         {/* Drawing type & scale */}
@@ -216,8 +219,8 @@ export default function TechnicalDrawing({
         <text x="578" y="874" fontSize="7" fill="#555">
           {SHEET_TEXT.date[lang]}: {today}
         </text>
-        <text x="688" y="874" fontSize="7" fill="#555">
-          {SHEET_TEXT.drawing[lang]}: MCA-{drawingType === "combined-plan" ? "00" : `${module.label}-01`}
+        <text x="688" y="874" fontSize={Math.min(7, 93 / (sheetNo.length * 0.6))} fill="#555">
+          {sheetNo}
         </text>
       </g>
     </svg>

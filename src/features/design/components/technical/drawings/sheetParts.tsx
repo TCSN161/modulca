@@ -68,6 +68,8 @@ export const SHEET_WORDS = {
   note: T("Orientativ. De confirmat de inginer și de arhitect.", "Orientative. To be confirmed by the engineer and the architect.", "Indicatief. Te bevestigen door de constructeur en de architect."),
   noWall: T("FĂRĂ PERETE", "NO WALL", "GEEN WAND"),
   sharedSide: T("PERETE SPRE MODULUL VECIN (fără fațadă)", "WALL TO THE NEXT MODULE (not a façade)", "WAND NAAR DE BUURMODULE (geen gevel)"),
+  hatch: T("Trapă de servire, clapa se ridică", "Serving hatch, the flap lifts up", "Serveerluik, de klep gaat omhoog"),
+  flapOut: T("trapă; clapa ridicată iese {mm}", "hatch; the raised flap stands out {mm}", "luik; de open klep steekt {mm} uit"),
   cladding: T("Lambriu exterior din lemn", "Timber cladding", "Houten gevelbekleding"),
   epdm: T("Acoperiș plat, membrană EPDM", "Flat roof, EPDM membrane", "Plat dak, EPDM-membraan"),
   floorEdge: T("Casetă de pardoseală din lemn", "Timber floor cassette", "Houten vloercassette"),

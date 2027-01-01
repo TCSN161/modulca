@@ -13,11 +13,13 @@ import { moduleOrigin } from "../../../sharedWalls";
 import { DIM_HALO } from "./dimensionText";
 import { PlanFurniture } from "./PlanTexts";
 import { AXIS_RED, AxisChain, PlanAxes } from "./PlanAxes";
+import { HATCH, isHatch } from "../../../hatch";
 import TimberPlan, { doorSwings, structuralAxes, type Axis } from "./TimberPlan";
 import type { TierId } from "../../../specs/tierBuildUps";
 import { isTimberLined } from "../../../specs/lining";
 import WallLegend from "./WallLegend";
-import type { Lang } from "./wallTexts";
+import { SHEET_WORDS } from "./sheetParts";
+import { sameName, type Lang } from "./wallTexts";
 
 /**
  * Distances from the outer wall face, px, in bands that do not touch: opening
@@ -88,14 +90,14 @@ export default function FloorPlanDrawing({
       <TimberPlan modules={house} only={mod} x={fpX} y={fpY} pxPerM={1000 * S} />
       <PlanFurniture
         items={preset?.furniture ?? []}
-        room={[tx(moduleTypeLabel ?? "").toUpperCase(), `${((INT / 1000) * (INT / 1000)).toFixed(2)} m²`, moduleLabel ? `[${moduleLabel}]` : ""].filter(Boolean)}
+        room={[tx(moduleTypeLabel ?? "").toUpperCase(), `${((INT / 1000) * (INT / 1000)).toFixed(2)} m²`, moduleLabel && !sameName(moduleLabel, moduleTypeLabel ?? "") ? `[${moduleLabel}]` : ""].filter(Boolean)}
         x={fpX} y={fpY} pxPerM={1000 * S} size={8}
         keepClear={[...swings, { x: fpX, y: fpY + w / 2 - 3, w, h: 6 }]}
         tx={tx}
       />
       <PlanAxes axes={axes} x={fpX} y={fpY} w={w} h={w} pxPerM={px} top={TOP.circle} left={LEFT.circle} color={AXIS_RED} />
-      <OpeningWidth module={mod} side="north" x={fpX} y={fpY - 11} S={S} />
-      <OpeningWidth module={mod} side="south" x={fpX} y={fpY + w + 18} S={S} />
+      <OpeningWidth module={mod} side="north" x={fpX} y={fpY - 11} S={S} lang={lang} />
+      <OpeningWidth module={mod} side="south" x={fpX} y={fpY + w + 18} S={S} lang={lang} />
 
       {/* ═══ DIMENSION ANNOTATIONS — architectural style with oblique ticks ═══ */}
 
@@ -123,7 +125,7 @@ export default function FloorPlanDrawing({
       {/* North arrow — proper architectural symbol */}
       <NorthArrow cx={fpX + w + 45} cy={fpY + 20} />
 
-      <WallLegend x={40} y={fpY + w + 46} lang={lang} levelTier={levelTier} floor={tx(floorMat?.label || "Oak")} wall={tx(wallMat?.label || "Alabaster")} wallColor={wallColor} timber={isTimberLined(mod)} />
+      <WallLegend x={40} y={fpY + w + 34} gapTo={isHatch(mod.moduleType, mod.wallConfigs?.south ?? "solid") ? fpX + w * 0.7 + 8 : undefined} lang={lang} levelTier={levelTier} floor={tx(floorMat?.label || "Oak")} wall={tx(wallMat?.label || "Alabaster")} wallColor={wallColor} timber={isTimberLined(mod)} />
 
       {/* Section cut line A-A — standard chain-dot pattern */}
       <line
@@ -217,10 +219,11 @@ function DimensionLine({
 }
 
 /** Width of a door or window in the north / south wall, mm, outside the wall. */
-function OpeningWidth({ module: m, side, x, y, S }: { module: ModuleConfig; side: Extract<WallSide, "north" | "south">; x: number; y: number; S: number }) {
+function OpeningWidth({ module: m, side, x, y, S, lang }: { module: ModuleConfig; side: Extract<WallSide, "north" | "south">; x: number; y: number; S: number; lang: Lang }) {
   const type = m.wallConfigs?.[side];
   const mm = type === "door" ? 900 : type === "window" ? 1200 : type === "window-high" ? 600 : 0;
   if (!mm) return null;
   const centre = type === "door" ? doorCentreM(side, resolveDoor(m, side).position) : 1.5;
-  return <text x={x + centre * 1000 * S} y={y} fontSize="6" textAnchor="middle" fill="#555" {...DIM_HALO}>{mm}</text>;
+  const note = isHatch(m.moduleType, type ?? "solid") ? `, ${SHEET_WORDS.flapOut[lang].replace("{mm}", String(HATCH.flapOut * 1000))}` : "";
+  return <text x={x + centre * 1000 * S} y={y} fontSize="6" textAnchor="middle" fill="#555" {...DIM_HALO}>{mm}{note}</text>;
 }

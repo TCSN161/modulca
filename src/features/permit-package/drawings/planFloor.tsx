@@ -7,6 +7,7 @@
  * comes from the app layout preset (getModuleLayout), not from the app plan
  * drawing, so the app itself is unchanged. DOM SVG in A3 paper mm.
  */
+import { HATCH, isHatch } from "@/features/design/hatch";
 import { Fragment } from "react";
 import { getModuleLayout } from "@/features/design/layoutRotation";
 import { roomParts } from "@/features/design/halfBathLayouts";
@@ -37,7 +38,7 @@ const CASING = 0.06; // exterior casing (ancadrament) width, m
 export const ABOVE_DASH = "1.2 0.7";
 
 /** 5.29: hinge end and swing from the module's door data (door.ts), same as the app. */
-export interface PlanOpening { side: WallSide; kind: "door" | "window"; high?: true; a: number; w: number; hingeAtStart: boolean; inward: boolean }
+export interface PlanOpening { side: WallSide; kind: "door" | "window"; high?: true; /** Serving hatch (hatch.ts). */ hatch?: true; a: number; w: number; hingeAtStart: boolean; inward: boolean }
 
 /** Openings of one module in its own frame: `a` from the west / north end of the wall, m. */
 export function moduleOpenings(m: ModuleConfig): PlanOpening[] {
@@ -50,7 +51,7 @@ export function moduleOpenings(m: ModuleConfig): PlanOpening[] {
     const door = wt === "door" ? resolveDoor(m, side) : null;
     const c = MODULE_EXT_M / 2 + (door ? doorOffset(m, side) : 0);
     out.push({
-      side, kind: size.kind, ...(size.high ? { high: size.high } : {}), a: Math.round((c - w / 2) * 100) / 100, w,
+      side, kind: size.kind, ...(size.high ? { high: size.high } : {}), ...(isHatch(m.moduleType, wt ?? "solid") ? { hatch: true as const } : {}), a: Math.round((c - w / 2) * 100) / 100, w,
       hingeAtStart: door ? hingeAtLowEnd(side, door.hinge) : true,
       inward: door?.swing !== "out",
     });
@@ -100,6 +101,15 @@ export function OpeningSymbol({ o, at, steps, interior }: { o: PlanOpening; at: 
   );
   const clear = <polygon points={quad(at, a, a + w, -0.005, t + 0.005)} fill="#fff" stroke="none" />;
   const jambs = <g>{line(at(a, 0), at(a, t), LW.cut)}{line(at(a + w, 0), at(a + w, t), LW.cut)}</g>;
+  // Serving hatch: an open gap with the shelf through it; the raised flap is above the cut and is written beside it.
+  if (o.hatch) {
+    return (
+      <g data-opening="hatch">
+        {clear}{jambs}{casing}
+        <polygon points={quad(at, a, a + w, interior ? 0 : -HATCH.shelfOut, t)} fill="#F1E3CB" stroke="#000" strokeWidth={LW.mid} />
+      </g>
+    );
+  }
   if (o.kind === "window") {
     return (
       <g>

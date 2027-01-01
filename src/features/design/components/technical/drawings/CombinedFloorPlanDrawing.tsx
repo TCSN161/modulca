@@ -213,11 +213,12 @@ export default function CombinedFloorPlanDrawing({ modules: rawModules, lang = "
             {usedTypes.map((typeId, i) => {
               const mt = MODULE_TYPES.find((t) => t.id === typeId);
               const count = modules.filter((m) => m.moduleType === typeId).length;
+              const name = `${tx(mt?.label || typeId)} (${count})`;
               return (
                 <g key={typeId}>
                   <rect x={lx} y={ly + 8 + i * 14} width={8} height={8} rx="1" fill={mt?.color || "#888"} stroke="#000" strokeWidth="0.2" />
-                  <text x={lx + 12} y={ly + 14 + i * 14} fontSize="5.5" fill="#555">
-                    {tx(mt?.label || typeId)} ({count})
+                  <text x={lx + 12} y={ly + 14 + i * 14} fontSize={Math.min(5.5, 57 / (name.length * 0.6))} fill="#555">
+                    {name}
                   </text>
                 </g>
               );
