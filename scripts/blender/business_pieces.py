@@ -282,11 +282,41 @@ def ticket_terminal():  # 50 x 30 x 35: screen and ticket printer, stands on the
     box(.14, .22, -.04, -.035, .13, .2, "white")
 
 
+
+def corner_base():  # 60 x 60 x 90, carcass and worktop, like the counters next to it
+    box(-.3, .3, -.24, .3, 0, .1, "black")
+    box(-.3, .3, -.28, .3, .1, .86, "oak")
+    box(-.3, .3, -.3, .3, .86, .895, "white", .003)
+
+
+def corner_waste():  # waste opening in the worktop, bin lifted out from above
+    corner_base()
+    cyl(0, 0, .893, .9, .125, "steel", 32)
+    cyl(0, 0, .895, .901, .1, "black", 32)
+
+
+def corner_lid():  # lift-up lid with a flush grip
+    corner_base()
+    box(-.22, .22, -.22, .22, .893, .896, "line")
+    box(-.216, .216, -.216, .216, .894, .9, "white")
+    box(-.06, .06, -.19, -.165, .899, .902, "black")
+
+
+def booth_cabinet():  # 65 x 60 x 75, three drawers, as high as the desk next to it
+    box(-.325, .325, -.24, .3, 0, .06, "black")
+    box(-.325, .325, -.28, .3, .06, .72, "oak")
+    box(-.325, .325, -.3, .3, .72, .75, "walnut", .003)
+    for i in range(3):
+        box(-.315, .315, -.297, -.28, .07 + i * .215, .275 + i * .215, "oak", .003)
+        box(-.08, .08, -.3, -.296, .235 + i * .215, .25 + i * .215, "black")
+
+
 PIECES = {"pastry-case-90": pastry_case, "espresso-machine-54": espresso_machine, "scale-model-100": scale_model,
           "sample-board-120": lambda: board(1.2, samples), "plans-board-140": lambda: board(1.4, plans),
           "griddle-80": griddle, "fryer-40": fryer, "hood-120": hood, "warm-display-80": warm_display,
           "produce-shelf-120": lambda: shelf_unit(produce), "gift-shelf-120": lambda: shelf_unit(gifts), "drink-urns-80": urns,
-          "ticket-terminal-50": ticket_terminal}
+          "ticket-terminal-50": ticket_terminal,
+          "corner-waste-60": corner_waste, "corner-lid-60": corner_lid, "booth-cabinet-65": booth_cabinet}
 if os.environ.get("ONLY"):  # ONLY=fryer-40,hood-120: just these files
     PIECES = {k: v for k, v in PIECES.items() if k in os.environ["ONLY"].split(",")}
 done = []

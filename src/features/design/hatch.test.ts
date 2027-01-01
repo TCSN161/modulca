@@ -15,8 +15,8 @@ describe("business pieces in 3D", () => {
   });
 
   it("the business pieces have a real model that fits their place, in a small file", () => {
-    const pieces = [...KIOSK_PRESETS, ...SALES_OFFICE_PRESETS].flatMap((p) => p.furniture).filter((f) => /Pastry|Espresso|Scale|Board|Griddle|Fryer|Hood|Warm|Produce|Gift|Urns|Terminal/.test(f.label));
-    expect(pieces).toHaveLength(15);
+    const pieces = [...KIOSK_PRESETS, ...SALES_OFFICE_PRESETS].flatMap((p) => p.furniture).filter((f) => /Pastry|Espresso|Scale|Board|Griddle|Fryer|Hood|Warm|Produce|Gift|Urns|Terminal|Waste Corner|Storage Corner|Boiler Corner|Booth Cabinet/.test(f.label));
+    expect(pieces).toHaveLength(25);
     for (const f of pieces) {
       const turned = f.facing === "east" || f.facing === "west";
       const glb = realGlbPath(f.label, turned ? f.depth : f.width, turned ? f.width : f.depth);

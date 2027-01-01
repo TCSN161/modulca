@@ -208,8 +208,14 @@ const fryer: Draw = (p, w, d) => { p.rect(0, 0, w, d, "metal", 1); for (const x 
 const urns: Draw = (p, w, d) => { for (const x of [w / 4, (w * 3) / 4]) p.circle(x, d / 2, Math.min(d / 2, w / 4) * 0.85, "metal").circle(x, d / 2, 2.5, null, 2); };
 const terminal: Draw = (p, w, d) => { p.rect(0, d * 0.3, w * 0.62, 4, "metal", 1, 2).rect(w * 0.7, d * 0.2, w * 0.28, d * 0.6, "metal", 1, 2); };
 
+/** Corners closed off by two runs, reached from above: waste opening, or a lift-up lid (with the water heater in it). */
+const wasteCorner: Draw = (p, w, d) => { counter(p, w, d); p.circle(w / 2, d / 2, 12, null, 2).circle(w / 2, d / 2, 9.5, null, 3); };
+const lidCorner: Draw = (p, w, d) => { counter(p, w, d); p.rect(8, 8, w - 16, d - 16, null, 1, 2).line(w / 2 - 6, d - 12, w / 2 + 6, d - 12, 2); };
+const boilerCorner: Draw = (p, w, d) => { lidCorner(p, w, d); p.circle(w / 2, d / 2, 14, null, 3); };
+
 /** First match wins. */
 const SYMBOLS: [RegExp, Draw][] = [
+  [/waste corner/i, wasteCorner], [/storage corner/i, lidCorner], [/boiler corner/i, boilerCorner],
   [/griddle/i, griddle], [/fryer/i, fryer], [/drink urns/i, urns], [/ticket terminal/i, terminal],
   [/under-counter fridge|fridge/i, fridge], [/sauna heater/i, heater], [/sauna bench|changing bench|picnic|slat/i, slats],
   [/office chair|desk chair/i, officeChair], [/lounger/i, lounger], [/armchair|lounge chair|outdoor chair/i, armchair], [/\bchair\b/i, chair], [/stool/i, stool],

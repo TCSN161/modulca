@@ -5,7 +5,7 @@
 import type { FurnitureVariant } from "./furnitureVariants";
 
 export type BusinessType = "pastry-case" | "espresso-machine" | "scale-model" | "sample-board" | "plans-board"
-  | "griddle" | "fryer" | "extractor-hood" | "warm-display" | "produce-shelf" | "gift-shelf" | "drink-urns" | "ticket-terminal";
+  | "griddle" | "fryer" | "extractor-hood" | "warm-display" | "produce-shelf" | "gift-shelf" | "drink-urns" | "ticket-terminal" | "waste-corner" | "storage-corner" | "booth-cabinet";
 
 const v = (id: string, type: BusinessType, ro: string, en: string, nl: string, w: number, d: number, h: number): FurnitureVariant =>
   ({ id, type, label: { ro, en, nl }, w, d, h, glb: `/models/real/${id}.glb` });
@@ -24,6 +24,9 @@ export const BUSINESS_VARIANTS: Record<BusinessType, FurnitureVariant[]> = {
   "gift-shelf": [v("gift-shelf-120", "gift-shelf", "Raft cu daruri 120", "Gift shelf 120", "Cadeaurek 120", 1.2, 0.3, 1.8)],
   "drink-urns": [v("drink-urns-80", "drink-urns", "Două recipiente pentru băuturi calde", "Two hot drink urns", "Twee ketels voor warme dranken", 0.8, 0.4, 0.5)],
   "ticket-terminal": [v("ticket-terminal-50", "ticket-terminal", "Ecran și imprimantă de bilete", "Screen and ticket printer", "Scherm en ticketprinter", 0.5, 0.3, 0.35)],
+  "waste-corner": [v("corner-waste-60", "waste-corner", "Colț cu coș sub blat", "Corner with waste bin under the top", "Hoek met afvalbak onder het blad", 0.6, 0.6, 0.9)],
+  "storage-corner": [v("corner-lid-60", "storage-corner", "Colț cu capac rabatabil", "Corner with lift-up lid", "Hoek met opklapbaar deksel", 0.6, 0.6, 0.9)],
+  "booth-cabinet": [v("booth-cabinet-65", "booth-cabinet", "Corp cu sertare 65", "Drawer cabinet 65", "Ladekast 65", 0.65, 0.6, 0.75)],
 };
 
 export const BUSINESS_LABELS: Record<string, BusinessType> = {
@@ -40,4 +43,8 @@ export const BUSINESS_LABELS: Record<string, BusinessType> = {
   "gift shelf": "gift-shelf",
   "drink urns": "drink-urns",
   "ticket terminal": "ticket-terminal",
+  "waste corner": "waste-corner",
+  "storage corner": "storage-corner",
+  "boiler corner": "storage-corner",
+  "booth cabinet": "booth-cabinet",
 };
