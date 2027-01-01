@@ -259,6 +259,33 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     ],
   },
   {
+    id: "street-food",
+    label: "Street Food",
+    description: "One module with a serving hatch, a griddle, a fryer and an extractor hood",
+    category: "business",
+    cells: [
+      [0, 0, "kiosk", "street-food"],
+    ],
+  },
+  {
+    id: "local-products",
+    label: "Local Products Stand",
+    description: "One module with a serving hatch, two shelves and a fridge",
+    category: "business",
+    cells: [
+      [0, 0, "kiosk", "local-products"],
+    ],
+  },
+  {
+    id: "christmas-chalet",
+    label: "Christmas Market Chalet",
+    description: "One module with a serving hatch, hot drink urns and a gift shelf",
+    category: "business",
+    cells: [
+      [0, 0, "kiosk", "christmas-chalet"],
+    ],
+  },
+  {
     id: "sales-office",
     label: "Sales Office for Developers",
     description: "Scale model and samples in one room, a table for clients in the other",

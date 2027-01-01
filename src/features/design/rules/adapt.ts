@@ -60,6 +60,9 @@ const TAG_RULES: [RegExp, ItemTag[]][] = [
   [/sauna heater/i, ["sauna-heater"]],
   [/sauna bench/i, ["sauna-bench"]],
   [/partition/i, ["partition"]],
+  [/warm display|drink urns/i, ["at-hatch"]],
+  // professional hob: a work aisle in front, but no kitchen worktop beside it (KIT-06)
+  [/griddle/i, ["worktop", "fixture"]],
   [/workbench/i, ["workbench"]],
   [/shelving/i, ["shelving"]],
   // 5.13 (GAR-02)

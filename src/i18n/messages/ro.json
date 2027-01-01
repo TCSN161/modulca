@@ -1155,6 +1155,18 @@
       "label": "Cafenea la pachet",
       "description": "Un modul cu trapă, espressor și vitrină pentru patiserie"
     },
+    "street-food": {
+      "label": "Fast-food",
+      "description": "Un modul cu trapă, plită, friteuză și hotă"
+    },
+    "local-products": {
+      "label": "Stand de produse locale",
+      "description": "Un modul cu trapă, două rafturi și un frigider"
+    },
+    "christmas-chalet": {
+      "label": "Căsuță de târg de Crăciun",
+      "description": "Un modul cu trapă, recipiente pentru băuturi calde și raft pentru daruri"
+    },
     "sales-office": {
       "label": "Birou de vânzări pentru dezvoltatori",
       "description": "Macheta și mostrele într-o încăpere, masa pentru clienți în cealaltă"
@@ -2141,6 +2153,7 @@
       "modelHeight": "Înălțime în model",
       "start": "Deschide modelul în 3D, fără cont",
       "startNote": "Pornești de la planul acestui concept, cu mobilierul lui, și schimbi ce vrei. Terasa nu e inclusă. Modulele pornesc de la 3,30 m înălțime, mai înalte decât în imagini; înălțimea o poți schimba. Prețul dotărilor este la cerere.",
+      "cratesNote": "Lăzile cu legume din fața standului nu sunt în modelul 3D.",
       "caption": "Concept, nu o construcție realizată. Imagini făcute cu AI, după modelul nostru 3D: un modul de 3 × 3 m, cu acoperiș plat. Oamenii, decorul și finisajele sunt orientative.",
       "base": "Trapă care se deschide în sus, blat de servire și ușă separată pentru personal",
       "equipment": "Curentul, apa, ventilația și dotările se proiectează separat, după activitatea ta. Nu sunt incluse în modul.",
@@ -3721,6 +3734,13 @@
     "scale-model": "Machetă",
     "sample-board": "Panou cu mostre",
     "plans-board": "Panou cu planuri",
+    "griddle": "Plită",
+    "fryer": "Friteuză",
+    "extractor-hood": "Hotă",
+    "warm-display": "Vitrină caldă",
+    "produce-shelf": "Raft cu produse",
+    "gift-shelf": "Raft cu daruri",
+    "drink-urns": "Băuturi calde",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Votul e salvat. La imaginea ta contează pe jumătate.",
     "thank-you-for-your-vote": "Mulțumim pentru vot!",
     "the-vote-could-not-be-saved-please-try-again": "Votul nu a putut fi salvat. Încearcă din nou.",

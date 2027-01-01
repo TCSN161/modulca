@@ -83,6 +83,13 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "scale model": "district scale model 100 × 100 on a stand, 90 high",
   "sample board": "wall board with finish samples 120 × 100",
   "plans board": "wall board with floor plans 140 × 100",
+  griddle: "electric hob and griddle 80 × 60 × 90",
+  fryer: "electric fryer with two baskets 40 × 60 × 90",
+  "extractor hood": "wall extractor hood 120 × 70 × 35",
+  "warm display": "warm display 80 × 40 × 40, stands on a 90 cm worktop",
+  "produce shelf": "shelf with jars, bread and crates 120 × 30 × 180",
+  "gift shelf": "shelf with gifts and mugs 120 × 30 × 180",
+  "drink urns": "two hot drink urns 80 × 40 × 50, stand on a 90 cm worktop",
   // 5.19 E1 annexes (artist studio)
   easel: "studio easel 70 × 60 footprint, canvas top 190 (needs the medium or tall module)",
 };

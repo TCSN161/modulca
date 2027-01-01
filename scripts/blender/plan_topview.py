@@ -194,6 +194,8 @@ def glb(path, m, it, scale=1.0):
 def furniture(m, it):
     l, p = it["label"].lower(), Local(m, it)
     w, d, h = p.w, p.d, p.h
+    if "hood" in it["label"].lower():  # above the cut: it would hide the hob under it
+        return
     kitchen = m["type"] in ("kitchen", "summer-kitchen") and any(k in l for k in ("counter", "sink", "stove", "fridge"))
     if kitchen:
         if it["glb"]:

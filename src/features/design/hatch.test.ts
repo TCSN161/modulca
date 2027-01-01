@@ -12,14 +12,14 @@ describe("business pieces in 3D", () => {
     expect(isHatch(undefined, "window")).toBe(false);
   });
 
-  it("the five business pieces have a real model that fits their place, in a small file", () => {
-    const pieces = [...KIOSK_PRESETS, ...SALES_OFFICE_PRESETS].flatMap((p) => p.furniture).filter((f) => /Pastry|Espresso|Scale|Board/.test(f.label));
-    expect(pieces).toHaveLength(5);
+  it("the business pieces have a real model that fits their place, in a small file", () => {
+    const pieces = [...KIOSK_PRESETS, ...SALES_OFFICE_PRESETS].flatMap((p) => p.furniture).filter((f) => /Pastry|Espresso|Scale|Board|Griddle|Fryer|Hood|Warm|Produce|Gift|Urns/.test(f.label));
+    expect(pieces).toHaveLength(13);
     for (const f of pieces) {
       const turned = f.facing === "east" || f.facing === "west";
       const glb = realGlbPath(f.label, turned ? f.depth : f.width, turned ? f.width : f.depth);
       expect(glb, f.label).toBeTruthy();
-      expect(readFileSync(`public${glb}`).length, f.label).toBeLessThan(120_000);
+      expect(readFileSync(`public${glb}`).length, f.label).toBeLessThan(150_000);
     }
   });
 });

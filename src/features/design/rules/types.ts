@@ -36,6 +36,8 @@ export type ItemTag =
   | "sauna-heater" | "sauna-bench" | "workbench" | "shelving"
   /** free-standing room divider (sauna cabin wall): not wall-backed (GEN-13) */
   | "partition"
+  /** stands on the worktop at a serving hatch: neither hung on the wall (GEN-13) nor in the way of a window (GEN-07) */
+  | "at-hatch"
   // 5.13 (R1b §4.2 GAR-02)
   | "car";
 

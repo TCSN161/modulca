@@ -146,8 +146,9 @@ function GlbFurniture({ path, w, h, d }: { path: string; w: number; h: number; d
     makeGlbLit(cloned); // unlit GLB → lit + shadows (3.10)
     // Clear previous children
     while (ref.current.children.length) ref.current.remove(ref.current.children[0]);
-    ref.current.add(cloned);
 
+    // Measured before it joins the scene: Box3 works in world coordinates, and once the piece stands
+    // in the room (a model that loads late) its own place would be subtracted a second time.
     // Compute bounding box to scale model to fit the designated dimensions
     // Use per-axis (non-uniform) scaling so furniture fills its bounding box
     const box = new THREE.Box3().setFromObject(cloned);
@@ -159,6 +160,7 @@ function GlbFurniture({ path, w, h, d }: { path: string; w: number; h: number; d
     const center = box2.getCenter(new THREE.Vector3());
     const minY = box2.min.y;
     cloned.position.set(-center.x, -minY, -center.z);
+    ref.current.add(cloned);
   }, [scene, w, h, d]);
 
   // Position the group so the bottom of the model is at the parent's -h/2
