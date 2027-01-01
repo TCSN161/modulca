@@ -2134,6 +2134,32 @@
       "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
       "contactTitle": "Vertel ons wat je wilt verkopen, en waar",
       "contactText": "Schrijf ons welke activiteit, welke plaats en welke periode: het hele jaar of maar een paar weken. Een foto van de plek helpt.",
+      "model": {
+        "badge": "3D-rendering van ons eigen model",
+        "short": "3D-rendering",
+        "alt": "3D-rendering: {name}, {scene}",
+        "caption": "Concept, geen gerealiseerd gebouw. Renderings van ons eigen 3D-model: modules van 3 × 3 m met een plat dak. Omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module."
+      },
+      "firms": {
+        "title": "Voor bedrijven en projectontwikkelaars",
+        "text": "Een verkoopkantoor, een portiersloge, een bouwplaatskantoor, een vergaderruimte en een kleine winkel, van één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons waarvoor je het nodig hebt, en waar",
+        "contactText": "Schrijf ons je activiteit, de plaats, hoeveel mensen het gebruiken en voor hoelang. Een foto van de plek helpt."
+      },
+      "home": {
+        "title": "Meer ideeën voor thuis",
+        "text": "Een kas, een fietsenberging, een tuinbadkamer, een carport en een tienerkamer. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras, meubels en auto horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "services": "Stroom, water, riolering en apparatuur worden apart ontworpen. Ze zijn niet bij de module inbegrepen.",
+        "askLine": "Concept · vraag de gemeente welke papieren nodig zijn",
+        "ask": "Vraag bij de gemeente na welke papieren je nodig hebt voordat je begint. Water en riolering, slapen in het gebouw of een auto stallen kunnen dat veranderen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons wat je in je tuin zou willen",
+        "contactText": "Schrijf ons je idee, de plaats en hoeveel ruimte je hebt. Een foto van de plek helpt."
+      },
       "tourism": {
         "title": "Voor pensions, campings en toerisme",
         "text": "Huisjes, een receptie, een sauna en een poolhouse, van één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
@@ -2245,6 +2271,111 @@
           "fit3": "Open zithoek in de schaduw, met bank en tafel",
           "metaTitle": "Houten poolhouse, twee modules",
           "metaDescription": "Concept voor een poolhouse: twee houten modules met een afgesloten kleedruimte en een open zithoek in de schaduw. Beelden en de papieren."
+        },
+        "sales-office": {
+          "name": "Verkoopkantoor voor projectontwikkelaars",
+          "tagline": "Een plek naast de bouwplaats waar kopers de maquette en de plattegronden bekijken.",
+          "intro": "In de ene module staat de maquette van de wijk, naast een wand met materiaalstalen. In de andere staat een gesprekstafel, met de plattegronden aan de muur. Een brede doorgang verbindt de twee ruimtes.",
+          "fit1": "De maquette op een sokkel",
+          "fit2": "Een tafel voor één adviseur en twee klanten",
+          "fit3": "Een stalenwand met een bank",
+          "metaTitle": "Modulair verkoopkantoor voor ontwikkelaars",
+          "metaDescription": "Concept voor een verkoopkantoor van twee houten modules, 17,25 m²: maquette, materiaalstalen en gesprekstafel, direct naast de bouwplaats."
+        },
+        "security-cabin": {
+          "name": "Portiersloge",
+          "tagline": "Een bewakingspost met ramen aan drie kanten en een bureau met zicht op de slagboom.",
+          "intro": "Het bureau staat onder het raam aan de wegkant, met twee schermen en de portofoon. Vanaf de stoel zie je de slagboom en de ingang. Achterin zijn een koffieblad en een sleutelbord.",
+          "fit1": "Een bureau met twee schermen",
+          "fit2": "Een blad met kastjes en een sleutelbord",
+          "fit3": "Een kleine radiator",
+          "note": "Het model heeft geen toilet. Laat ons weten of je er een nodig hebt, of dat er een in de buurt is.",
+          "metaTitle": "Modulaire houten portiersloge, 9 m²",
+          "metaDescription": "Concept voor een portiersloge van één houten module, 3 × 3 m: ramen aan drie kanten, bureau met zicht op de slagboom, koffieblad en sleutelbord."
+        },
+        "site-office": {
+          "name": "Bouwplaatskantoor",
+          "tagline": "Twee werkplekken en een tekeningentafel, op een paar stappen van het werk.",
+          "intro": "Bij de ingang staat een hoge tafel voor tekeningen, met helmen, hesjes en laarzen aan de achterwand. Achter de binnendeur staan twee bureaus bij het raam, met uitzicht op het terrein. Naast de deur hangt een planbord.",
+          "fit1": "Twee bureaus met schermen",
+          "fit2": "Een hoge tafel voor tekeningen",
+          "fit3": "Planken en haken voor beschermende kleding",
+          "note": "Het model heeft geen toilet. Laat ons weten of je er een nodig hebt, of dat er een in de buurt is.",
+          "metaTitle": "Modulair houten bouwplaatskantoor, 17,25 m²",
+          "metaDescription": "Concept voor een bouwplaatskantoor van twee houten modules, 17,25 m²: twee werkplekken, een tekeningentafel en plek voor helmen, hesjes en laarzen."
+        },
+        "meeting-room": {
+          "name": "Vergaderruimte en coworking",
+          "tagline": "Een kleine vergaderruimte en twee werkplekken, met glas ertussen.",
+          "intro": "In de ene module staat een tafel voor vier personen, met een scherm aan de muur. In de andere zijn twee werkplekken bij het raam en een koffieblad. Een glazen wand met schuifdeur scheidt de twee ruimtes.",
+          "fit1": "Een vergadertafel voor vier personen",
+          "fit2": "Een lang bureau met twee plekken",
+          "fit3": "Een koffieblad met kastjes",
+          "metaTitle": "Modulaire vergaderruimte en coworking",
+          "metaDescription": "Concept van twee houten modules, 17,25 m²: vergaderruimte voor vier personen, twee werkplekken en een koffieblad, op het terrein van je bedrijf."
+        },
+        "pop-up-shop": {
+          "name": "Pop-upwinkel of showroom",
+          "tagline": "Een kleine winkel met etalages aan twee kanten en een brede glazen deur.",
+          "intro": "De achterwand is een wand met planken, en de producten zijn vanaf de straat te zien door het voorraam en het zijraam. De toonbank staat zo dat de verkoper de ingang ziet. Op de beelden is het een keramiekwinkel.",
+          "fit1": "Een wand met planken",
+          "fit2": "Een toonbank met plek voor de verkoper",
+          "fit3": "Sokkels en een etalagebank",
+          "metaTitle": "Houten pop-upwinkel, één module van 9 m²",
+          "metaDescription": "Concept voor een pop-upwinkel of showroom in één houten module, 3 × 3 m: etalages aan twee kanten, een wand met planken, een toonbank en een brede glazen deur."
+        },
+        "greenhouse": {
+          "name": "Kas en wintertuin",
+          "tagline": "De planten aan de ene kant, jij aan de andere, met een glazen deur ertussen.",
+          "intro": "De eerste module is een kas, met glas aan de voorkant, aan de zijkant en in het dak, en werktafels voor je potten. De tweede is een rustige hoek met twee fauteuils, waar je ook bij regen tussen de planten zit. De schuifdeur ertussen houdt het vocht bij de planten.",
+          "fit1": "Twee lange tafels voor potten en zaailingen",
+          "fit2": "Twee fauteuils met een bijzettafel",
+          "fit3": "Hoge planten, tot aan het plafond",
+          "metaTitle": "Houten kas en wintertuin voor je tuin",
+          "metaDescription": "Een kas met glazen dak en een zitplek tussen de planten, in twee modules van 3 × 3 m. Bekijk het concept en pas het aan je eigen tuin aan."
+        },
+        "bike-shed": {
+          "name": "Fietsenberging",
+          "tagline": "Elke fiets rijd je er zo uit, zonder de andere te verplaatsen.",
+          "intro": "Twee grote deuren openen bijna de hele voorkant, en een brede oprit neemt het hoogteverschil weg. De fietsen staan naast elkaar, met het voorwiel in een standaard. Erboven is een lange plank voor helmen en gereedschap.",
+          "fit1": "Drie fietsen voor volwassenen en één kinderfiets",
+          "fit2": "Helmen en gereedschap op de plank",
+          "fit3": "De pomp en de sloten aan de muur",
+          "metaTitle": "Houten fietsenberging van 3 × 3 m",
+          "metaDescription": "Een houten berging voor vier fietsen, met twee grote deuren en een brede oprit. Eén module van 3 × 3 m. Bekijk het concept en pas het aan je gezin aan."
+        },
+        "garden-bathroom": {
+          "name": "Tuinbadkamer",
+          "tagline": "Een complete badkamer naast het zwembad, het tuinhuis of de moestuin.",
+          "intro": "In één module passen een wastafel, een toilet en een inloopdouche, met genoeg ruimte om je te bewegen. Matglas laat het licht binnen en houdt de blikken buiten. Buiten, aan de zijmuur, zit een tweede douche voor zomerse dagen.",
+          "fit1": "Een wastafel met kast en spiegel",
+          "fit2": "Een hangend toilet",
+          "fit3": "Een douche van ongeveer 90 × 90 cm",
+          "note": "Er is water, riolering en stroom nodig op de gekozen plek.",
+          "metaTitle": "Houten tuinbadkamer van 3 × 3 m",
+          "metaDescription": "Toilet, wastafel en douche in één module van 3 × 3 m, plus een buitendouche voor de zomer. Bekijk het concept en wat je moet voorbereiden."
+        },
+        "carport": {
+          "name": "Carport",
+          "tagline": "Een dak voor één auto, open aan de zijkanten zodat de portieren open kunnen.",
+          "intro": "Twee modules achter elkaar overdekken een gewone auto van ongeveer 4,40 m. De lange zijden zijn open, want een auto met open portieren past niet goed tussen twee muren op 3 m van elkaar. Een wand van latten sluit de kant voor de motorkap af.",
+          "fit1": "Één auto van ongeveer 4,40 × 1,80 m",
+          "fit2": "Ongeveer 1 m vrije ruimte erachter",
+          "fit3": "Een laadpunt aan de wand, als je dat nodig hebt",
+          "note": "Voor een auto langer dan ongeveer 5 m, of voor een gesloten garage, is een andere, grotere oplossing nodig.",
+          "metaTitle": "Houten carport voor één auto, 5,75 × 3 m",
+          "metaDescription": "Een houten carport met plat dak, 5,75 × 3 m, open aan de zijkanten zodat de portieren open kunnen. Bekijk het concept en de maten."
+        },
+        "teen-room": {
+          "name": "Tienerkamer in de tuin",
+          "tagline": "Een eigen plek, op een paar stappen van het huis.",
+          "intro": "In de ene module staan het bed en de kast, in de andere het bureau, de planken en een zachte stoel voor vrienden. De schuifdeur ertussen scheidt slapen van huiswerk en muziek. Buiten verbindt een klein terras de kamer met de tuin.",
+          "fit1": "Een bed van 90 × 200 cm en een kast",
+          "fit2": "Een bureau van 1,50 m met stoel",
+          "fit3": "Een zitzak en een gitaar aan de muur",
+          "note": "Het model heeft geen badkamer. Erin slapen kan veranderen welke papieren je nodig hebt: vraag het na bij de gemeente.",
+          "metaTitle": "Tuinkamer voor je tiener",
+          "metaDescription": "Bed en kast in de ene module, bureau en plek voor vrienden in de andere, op een paar stappen van het huis. Bekijk het concept, 5,75 × 3 m."
         }
       }
     },
@@ -2918,7 +3049,10 @@
         "family": "met het gezin",
         "barbecue": "bij de barbecue",
         "flowers": "tussen de bloemen",
-        "dark": "ook in donker hout"
+        "dark": "ook in donker hout",
+        "model-light": "in licht hout",
+        "model-dark": "in donker hout",
+        "model-angle": "vanuit een andere hoek"
       },
       "items": {
         "gazebo": {

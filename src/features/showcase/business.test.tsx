@@ -1,4 +1,4 @@
-/** 31 Dec 2026: business concepts (serving hatch, tourism). AI label on every picture, texts in RO / EN / NL, no price, no promise on permits. */
+/** 31 Dec 2026: business concepts (serving hatch, tourism, companies, home). "AI" or "3D rendering" label on every picture, texts in RO / EN / NL, no price, no promise on permits. */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -7,13 +7,20 @@ import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
 import { checkPermitRoute } from "@/features/design/permits/route";
-import { BUSINESS_USES, businessImagePath, businessSize } from "./business";
+import { BUSINESS_USES, businessImagePath, businessSize, isModelPicture, type BusinessUse } from "./business";
 import BusinessSection from "./components/BusinessCard";
 import BusinessUsePage from "./components/BusinessUsePage";
 import { findUse } from "./uses";
 
 const LANGS = [["ro", ro], ["en", en], ["nl", nl]] as const;
 const files = BUSINESS_USES.flatMap((b) => b.pictures.map((p) => businessImagePath(b.slug, p)));
+
+/** The permit text a page must show: its own group's, and "ask the town hall" where that fits better. */
+function permitText({ group, askPermit }: BusinessUse, b: typeof ro.showcase.business): string {
+  if (!group) return b.permit;
+  if (askPermit) return group === "home" ? b.home.ask : b.tourism.ask;
+  return group === "firms" ? b.firms.permit : b.tourism.permit;
+}
 
 afterEach(cleanup);
 
@@ -46,15 +53,20 @@ describe("business concepts", () => {
     expect(JSON.stringify(m.showcase.business)).not.toMatch(/€|\bEUR\b|\blei\b|\bRON\b/);
   });
 
-  it.each(LANGS)("%s: every page shows the AI label, the permit note and contact, but no guest project", (locale, messages) => {
+  it.each(LANGS)("%s: every page shows the right picture label, the permit note and contact, but no guest project", (locale, messages) => {
     for (const use of BUSINESS_USES) {
       const { container } = render(<NextIntlClientProvider locale={locale} messages={messages}><BusinessUsePage use={use} /></NextIntlClientProvider>);
       const s = messages.showcase;
       expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(s.business.items[use.slug as keyof typeof s.business.items].name);
-      expect(screen.getByText(s.life.badge)).toBeTruthy();
+      const label = (i: number) => (isModelPicture(use.pictures[i]) ? s.business.model.badge : s.life.badge);
+      expect(screen.getByText(label(0))).toBeTruthy();
       fireEvent.click(screen.getAllByLabelText(s.life.next)[0]);
-      expect(screen.getByText(s.life.badge)).toBeTruthy();
-      expect(container.textContent).toContain(use.askPermit ? s.business.tourism.ask : use.group ? s.business.tourism.permit : s.business.permit);
+      expect(screen.getByText(label(1))).toBeTruthy();
+      if (use.pictures.every(isModelPicture)) {
+        expect(container.textContent).toContain(s.business.model.caption);
+        expect(container.textContent).not.toContain(s.life.badge);
+      }
+      expect(container.textContent).toContain(permitText(use, s.business));
       expect(container.textContent?.includes(s.business.base)).toBe(!use.group);
       expect(container.querySelector("a[href^='/contact?about=']")).toBeTruthy();
       expect(container.querySelector("a[href^='/project/new?use=']")).toBeNull();
@@ -71,6 +83,8 @@ describe("business concepts", () => {
   it("the section has one labelled card per concept", () => {
     render(<NextIntlClientProvider locale="ro" messages={ro}><BusinessSection /></NextIntlClientProvider>);
     expect(screen.getAllByRole("article")).toHaveLength(BUSINESS_USES.length);
-    expect(screen.getAllByText(ro.render.aiImage)).toHaveLength(BUSINESS_USES.length);
+    const models = BUSINESS_USES.filter((b) => isModelPicture(b.pictures[0])).length;
+    expect(screen.getAllByText(ro.render.aiImage)).toHaveLength(BUSINESS_USES.length - models);
+    expect(screen.getAllByText(ro.showcase.business.model.short)).toHaveLength(models);
   });
 });

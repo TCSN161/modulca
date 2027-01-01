@@ -1,7 +1,7 @@
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import Footer from "@/features/shared/components/Footer";
-import { BUSINESS_USES, businessSize, type BusinessUse } from "../business";
+import { BUSINESS_USES, businessSize, isModelPicture, type BusinessUse } from "../business";
 import { BusinessCard, useBusinessPhotos } from "./BusinessCard";
 import { ContactButtons } from "./Contact";
 import LifeSlider from "./LifeSlider";
@@ -15,8 +15,8 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
   const item = (key: string) => t(`business.items.${use.slug}.${key}`);
   const name = item("name");
   const subject = t("contact.subjectUse", { name });
-  /** Texts that differ between the serving hatch and tourism. */
-  const own = (key: "caption" | "base" | "permit" | "contactTitle" | "contactText") => t(use.group ? `business.${use.group}.${key}` : `business.${key}`);
+  /** Texts that differ between the serving hatch and the other groups. */
+  const own = (key: "caption" | "base" | "permit" | "ask" | "contactTitle" | "contactText") => t(use.group ? `business.${use.group}.${key}` : `business.${key}`);
   const { modules, widthM, depthM, areaM2, insideM2, heightM } = businessSize(use);
   const facts = [
     { label: t("detail.exterior"), value: `${fmt.number(widthM)} × ${fmt.number(depthM)} m` },
@@ -32,7 +32,7 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
         <section className="px-4 pb-10 pt-6 sm:pt-10">
           <div className="mx-auto max-w-6xl">
             <Link href={`/portfolio#${use.group ?? "business"}`} className="inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-olive-700 hover:underline">
-              ← {t("business.back")}
+              ← {t(use.group === "home" ? "detail.back" : "business.back")}
             </Link>
             <h1 className="mb-3 mt-2 text-3xl font-extrabold tracking-heading text-brand-charcoal sm:text-5xl">{name}</h1>
             <p className="mb-6 max-w-2xl text-base leading-relaxed text-brand-gray sm:text-lg">{item("intro")}</p>
@@ -45,7 +45,7 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
                 thumbs
                 priority
               />
-              <figcaption className="px-5 py-3 text-xs leading-relaxed text-brand-gray">{own("caption")}</figcaption>
+              <figcaption className="px-5 py-3 text-xs leading-relaxed text-brand-gray">{use.pictures.every(isModelPicture) ? t("business.model.caption") : own("caption")}</figcaption>
             </figure>
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {facts.map((f) => (
@@ -67,12 +67,13 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
                   <li key={text} className="flex gap-2"><span className="text-brand-olive-700">✓</span>{text}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t("business.services")}</p>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t(use.group === "home" ? "business.home.services" : "business.services")}</p>
+              {t.has(`business.items.${use.slug}.note`) && <p className="mt-3 text-sm leading-relaxed text-brand-charcoal">{item("note")}</p>}
             </div>
             <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
               <h2 className="mb-3 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.route")}</h2>
               <span className="inline-block rounded-full bg-orange-100 px-2.5 py-1 text-[11px] font-semibold leading-tight text-orange-900">{t(use.askPermit ? "route.unclear.chip" : "route.permit.chip")}</span>
-              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{use.askPermit ? t("business.tourism.ask") : own("permit")}</p>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{own(use.askPermit ? "ask" : "permit")}</p>
               <p className="mt-3 text-xs leading-relaxed text-brand-gray">{t("route.disclaimer")}</p>
             </div>
           </div>

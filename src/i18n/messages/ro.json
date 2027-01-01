@@ -2134,6 +2134,32 @@
       "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
       "contactTitle": "Spune-ne ce ai vrea să vinzi și unde",
       "contactText": "Scrie-ne activitatea, localitatea și perioada: tot anul sau numai câteva săptămâni. O poză cu locul ne ajută.",
+      "model": {
+        "badge": "Randare 3D a modelului nostru",
+        "short": "Randare 3D",
+        "alt": "Randare 3D: {name}, {scene}",
+        "caption": "Concept, nu o construcție realizată. Randări ale modelului nostru 3D: module de 3 × 3 m, cu acoperiș plat. Decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul."
+      },
+      "firms": {
+        "title": "Pentru firme și dezvoltatori",
+        "text": "Birou de vânzări, cabină de pază, birou de șantier, sală de ședințe și magazin mic, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne la ce îți trebuie și unde",
+        "contactText": "Scrie-ne activitatea, localitatea, câți oameni îl folosesc și pentru cât timp. O poză cu locul ne ajută."
+      },
+      "home": {
+        "title": "Alte idei pentru acasă",
+        "text": "Seră, magazie de biciclete, baie de grădină, carport și cameră pentru adolescent. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa, mobila și mașina nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "services": "Curentul, apa, canalizarea și dotările se proiectează separat. Nu sunt incluse în modul.",
+        "askLine": "Concept · întreabă la primărie ce acte cere",
+        "ask": "Întreabă la primărie ce acte îți trebuie, înainte să începi. Apa și canalizarea, dormitul în clădire sau adăpostul pentru mașină pot schimba actele. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce ai vrea în grădina ta",
+        "contactText": "Scrie-ne ce vrei să faci, localitatea și cât loc ai. O poză cu locul ne ajută."
+      },
       "tourism": {
         "title": "Pentru pensiuni, campinguri și turism",
         "text": "Cabane, recepție, saună și casă de piscină, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
@@ -2245,6 +2271,111 @@
           "fit3": "Loc deschis la umbră, cu canapea și masă",
           "metaTitle": "Casa piscinei din lemn, două module",
           "metaDescription": "Concept de casă a piscinei: două module din lemn, cu o cameră închisă pentru schimbat și un loc deschis la umbră. Imagini, ce încape și actele."
+        },
+        "sales-office": {
+          "name": "Birou de vânzări pentru dezvoltatori",
+          "tagline": "Un loc lângă șantier unde clienții văd macheta și planurile.",
+          "intro": "Într-un modul stă macheta cartierului, lângă un perete cu mostre de finisaje. În celălalt, o masă de discuții și planurile apartamentelor pe perete. Cele două încăperi sunt legate printr-o trecere largă.",
+          "fit1": "Macheta pe soclu",
+          "fit2": "Masă pentru un consilier și doi clienți",
+          "fit3": "Perete cu mostre și bancă",
+          "metaTitle": "Birou de vânzări modular pentru dezvoltatori",
+          "metaDescription": "Concept de birou de vânzări din două module de lemn, 17,25 m²: machetă, mostre de finisaje și masă de discuții, chiar lângă șantier."
+        },
+        "security-cabin": {
+          "name": "Cabină de pază",
+          "tagline": "Un post de pază cu ferestre pe trei laturi și birou spre barieră.",
+          "intro": "Biroul stă sub fereastra dinspre drum, cu două ecrane și stația radio. De pe scaun se văd bariera și intrarea. În spate sunt un blat pentru cafea și panoul cu chei.",
+          "fit1": "Birou cu două ecrane",
+          "fit2": "Blat cu dulap și panou pentru chei",
+          "fit3": "Un mic radiator",
+          "note": "Modelul nu are toaletă. Spune-ne dacă ai nevoie de una sau dacă există una în apropiere.",
+          "metaTitle": "Cabină de pază modulară din lemn, 9 m²",
+          "metaDescription": "Concept de cabină de pază dintr-un singur modul de lemn, 3 × 3 m: ferestre pe trei laturi, birou spre barieră, blat de cafea și panou pentru chei."
+        },
+        "site-office": {
+          "name": "Birou de șantier",
+          "tagline": "Două locuri de lucru și o masă de planuri, la câțiva pași de lucrare.",
+          "intro": "La intrare este o masă înaltă pentru planuri, cu căști, veste și cizme pe peretele din spate. După ușa interioară sunt două birouri la fereastră, cu vedere spre curte. Un panou de planificare stă lângă ușă.",
+          "fit1": "Două birouri cu ecrane",
+          "fit2": "Masă înaltă pentru planuri",
+          "fit3": "Rafturi și cuiere pentru echipamentul de protecție",
+          "note": "Modelul nu are toaletă. Spune-ne dacă ai nevoie de una sau dacă există una în apropiere.",
+          "metaTitle": "Birou de șantier modular din lemn, 17,25 m²",
+          "metaDescription": "Concept de birou de șantier din două module de lemn, 17,25 m²: două locuri de lucru, masă pentru planuri și loc pentru căști, veste și cizme."
+        },
+        "meeting-room": {
+          "name": "Sală de ședințe și coworking",
+          "tagline": "O sală mică de ședințe și două locuri de lucru, despărțite de sticlă.",
+          "intro": "Într-un modul este o masă pentru patru persoane, cu ecran pe perete. În celălalt sunt două locuri de lucru la fereastră și un blat pentru cafea. Între ele este un perete de sticlă cu ușă glisantă.",
+          "fit1": "Masă de ședințe pentru patru persoane",
+          "fit2": "Birou lung cu două locuri",
+          "fit3": "Blat de cafea cu dulapuri",
+          "metaTitle": "Sală de ședințe și coworking din module",
+          "metaDescription": "Concept din două module de lemn, 17,25 m²: sală de ședințe pentru patru persoane, două locuri de lucru și blat de cafea, în curtea firmei."
+        },
+        "pop-up-shop": {
+          "name": "Magazin pop-up sau showroom",
+          "tagline": "Un magazin mic, cu vitrină pe două laturi și ușă largă de sticlă.",
+          "intro": "Rafturile stau pe peretele din spate, iar produsele se văd din stradă prin geamul din față și prin cel lateral. Tejgheaua este așezată astfel încât vânzătorul să vadă intrarea. În imagini este un magazin de ceramică.",
+          "fit1": "Perete cu rafturi",
+          "fit2": "Tejghea cu loc pentru vânzător",
+          "fit3": "Socluri și bancă de vitrină",
+          "metaTitle": "Magazin pop-up din lemn, un modul de 9 m²",
+          "metaDescription": "Concept de magazin pop-up sau showroom dintr-un modul de lemn, 3 × 3 m: vitrină pe două laturi, perete cu rafturi, tejghea și ușă largă de sticlă."
+        },
+        "greenhouse": {
+          "name": "Seră și grădină de iarnă",
+          "tagline": "Plantele într-o parte, tu în cealaltă, cu o ușă de sticlă între voi.",
+          "intro": "Primul modul este seră: sticlă în față, în lateral și în acoperiș, cu mese de lucru pentru ghivece. Al doilea este un colț liniștit cu două fotolii, unde stai printre plante și când plouă. Ușa glisantă dintre ele ține umezeala la plante.",
+          "fit1": "Două mese lungi pentru ghivece și răsaduri",
+          "fit2": "Două fotolii cu o măsuță",
+          "fit3": "Plante înalte, până la tavan",
+          "metaTitle": "Seră și grădină de iarnă din module de lemn",
+          "metaDescription": "O seră cu acoperiș de sticlă și un loc de stat printre plante, în două module de 3 × 3 m. Vezi conceptul și pornește de la el pentru grădina ta."
+        },
+        "bike-shed": {
+          "name": "Magazie de biciclete",
+          "tagline": "Fiecare bicicletă iese direct, fără să le muți pe celelalte.",
+          "intro": "Două uși mari deschid aproape toată fața magaziei, iar o rampă lată te scutește de prag. Bicicletele stau una lângă alta, cu roata din față în suport. Deasupra lor rămâne un raft lung pentru căști și scule.",
+          "fit1": "Trei biciclete de adulți și una de copil",
+          "fit2": "Căștile și sculele, pe raft",
+          "fit3": "Pompa și încuietorile, pe perete",
+          "metaTitle": "Magazie de biciclete din lemn, 3 × 3 m",
+          "metaDescription": "Magazie din lemn pentru patru biciclete, cu două uși mari și rampă lată. Un singur modul de 3 × 3 m. Vezi conceptul și adaptează-l la familia ta."
+        },
+        "garden-bathroom": {
+          "name": "Baie de grădină",
+          "tagline": "O baie întreagă lângă piscină, foișor sau grădina de legume.",
+          "intro": "Într-un singur modul încap lavoarul, toaleta și un duș cu intrare liberă, fără să te lovești de nimic. Geamurile mate lasă lumina să intre, dar nu și privirile. Afară, pe peretele lateral, este un al doilea duș, pentru zilele de vară.",
+          "fit1": "Lavoar cu dulap și oglindă",
+          "fit2": "Toaletă suspendată",
+          "fit3": "Duș de circa 90 × 90 cm",
+          "note": "Are nevoie de apă, canalizare și curent până la locul ales.",
+          "metaTitle": "Baie de grădină din lemn, 3 × 3 m",
+          "metaDescription": "Toaletă, lavoar și duș într-un singur modul de 3 × 3 m, plus un duș afară pentru vară. Vezi conceptul băii de grădină și ce trebuie pregătit."
+        },
+        "carport": {
+          "name": "Carport",
+          "tagline": "Acoperiș pentru o mașină, deschis pe laterale, ca să poți deschide ușile.",
+          "intro": "Două module puse cap la cap acoperă o mașină obișnuită, de circa 4,40 m lungime. Laturile lungi sunt deschise, pentru că o mașină cu ușile deschise nu încape bine între doi pereți la 3 m. Un perete din șipci închide capătul dinspre botul mașinii.",
+          "fit1": "O mașină de circa 4,40 × 1,80 m",
+          "fit2": "Loc liber de circa 1 m în spatele ei",
+          "fit3": "O priză de perete pentru încărcare, dacă ai nevoie",
+          "note": "Pentru o mașină mai lungă de circa 5 m sau pentru un garaj închis este nevoie de altă soluție, mai mare.",
+          "metaTitle": "Carport din lemn pentru o mașină, 5,75 × 3 m",
+          "metaDescription": "Carport din lemn cu acoperiș plat, 5,75 × 3 m, deschis pe laterale ca să deschizi ușile mașinii. Vezi conceptul și măsurile."
+        },
+        "teen-room": {
+          "name": "Cameră pentru adolescent",
+          "tagline": "Locul lui sau al ei, la câțiva pași de casă.",
+          "intro": "Într-un modul sunt patul și dulapul, în celălalt biroul, rafturile și un fotoliu moale pentru prieteni. Ușa glisantă dintre ele desparte somnul de teme și de muzică. Afară, o terasă mică leagă camera de grădină.",
+          "fit1": "Un pat de 90 × 200 cm și un dulap",
+          "fit2": "Un birou de 1,50 m cu scaun",
+          "fit3": "Un fotoliu puf și o chitară pe perete",
+          "note": "Modelul nu are baie. Dormitul poate schimba actele: întreabă la primărie.",
+          "metaTitle": "Cameră de grădină pentru adolescent",
+          "metaDescription": "Pat și dulap într-un modul, birou și loc pentru prieteni în celălalt, la câțiva pași de casă. Vezi conceptul, pe 5,75 × 3 m."
         }
       }
     },
@@ -2918,7 +3049,10 @@
         "family": "cu familia",
         "barbecue": "la grătar",
         "flowers": "printre flori",
-        "dark": "și în lemn închis"
+        "dark": "și în lemn închis",
+        "model-light": "cu lemn deschis",
+        "model-dark": "cu lemn închis",
+        "model-angle": "din alt unghi"
       },
       "items": {
         "gazebo": {
