@@ -21,7 +21,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
     ],
     sections: [
       {
-        body: "Un container maritim există deja, pare solid și pare o soluție rapidă. Uneori chiar este cea bună. Ghidul te ajută să alegi, cu bune și cu rele de ambele părți.\n\nPe scurt: containerul e bun pentru depozitare, pentru un șantier sau pentru ceva ce muți des. Pentru un loc în care stai, lucrezi sau primești oaspeți, credem că modulul din lemn e mai potrivit.\n\nNoi proiectăm module din lemn, deci nu suntem neutri. Nu avem încă un modul construit, iar structura și izolația nu au fost verificate de un inginer. Mărimile modulului de mai jos sunt de proiectare."
+        body: "Un container maritim există deja, pare solid și pare o soluție rapidă. Uneori chiar este cea bună. Ghidul te ajută să alegi, cu bune și cu rele de ambele părți.\n\nPe scurt: containerul e bun pentru depozitare sau pentru ceva ce muți întreg, foarte des. Pentru un loc în care stai, lucrezi sau primești oaspeți, credem că modulul din lemn e mai potrivit. Și el se poate muta sau depozita, dacă e proiectat demontabil de la început.\n\nNoi proiectăm module din lemn, deci nu suntem neutri. Nu avem încă un modul construit, iar structura și izolația nu au fost verificate de un inginer. Mărimile modulului de mai jos sunt de proiectare."
       },
       {
         heading: "Față în față",
@@ -61,7 +61,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       },
       {
         heading: "Cum alegi",
-        body: "• Alege containerul dacă depozitezi, ai nevoie de el pentru un timp limitat sau îl muți des.\n\n• Alege modulul din lemn dacă îl încălzești, dormi sau lucrezi în el, vrei geamuri mari sau te gândești să îl extinzi.\n\n• Nu ești sigur? Compară prețul întreg al amândurora, terminate și racordate, nu prețul cutiei goale.\n\nInformații generale, nu proiect și nici consultanță juridică. Un arhitect și un inginer confirmă soluția pentru terenul tău."
+        body: "• Alege containerul dacă depozitezi sau îl muți întreg, foarte des.\n\n• Alege modulul din lemn dacă îl încălzești, dormi sau lucrezi în el, vrei geamuri mari sau te gândești să îl extinzi.\n\n• Nu ești sigur? Compară prețul întreg al amândurora, terminate și racordate, nu prețul cutiei goale.\n\nInformații generale, nu proiect și nici consultanță juridică. Un arhitect și un inginer confirmă soluția pentru terenul tău."
       },
       {
         heading: "Surse",
@@ -84,7 +84,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
     ],
     sections: [
       {
-        body: "A shipping container already exists, looks strong and seems like a quick answer. Sometimes it is the right one. This guide helps you choose, with the good and the bad of both.\n\nIn short: a container is good for storage, a building site or something you move often. For a place where you sit, work or have guests, we think a timber module suits better.\n\nWe design timber modules, so we are not neutral. We do not have a built module yet, and no engineer has checked the structure or the insulation. The module sizes below are design sizes."
+        body: "A shipping container already exists, looks strong and seems like a quick answer. Sometimes it is the right one. This guide helps you choose, with the good and the bad of both.\n\nIn short: a container is good for storage, or for something you move whole, very often. For a place where you sit, work or have guests, we think a timber module suits better. It can be moved or stored too, if it is designed to come apart from the start.\n\nWe design timber modules, so we are not neutral. We do not have a built module yet, and no engineer has checked the structure or the insulation. The module sizes below are design sizes."
       },
       {
         heading: "Side by side",
@@ -124,7 +124,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       },
       {
         heading: "How to choose",
-        body: "• Choose a container if you store things, need it for a limited time or move it often.\n\n• Choose a timber module if you will heat it, sleep or work in it, want large windows or plan to extend it.\n\n• Not sure? Compare the full price of both, finished and connected, not the price of the empty box.\n\nGeneral information, not a design or legal advice. An architect and an engineer confirm the solution for your plot."
+        body: "• Choose a container if you store things, or move it whole, very often.\n\n• Choose a timber module if you will heat it, sleep or work in it, want large windows or plan to extend it.\n\n• Not sure? Compare the full price of both, finished and connected, not the price of the empty box.\n\nGeneral information, not a design or legal advice. An architect and an engineer confirm the solution for your plot."
       },
       {
         heading: "Sources",
@@ -147,7 +147,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
     ],
     sections: [
       {
-        body: "Een zeecontainer bestaat al, oogt sterk en lijkt een snelle oplossing. Soms is het de goede. Deze gids helpt je kiezen, met de goede en slechte kanten van allebei.\n\nKort gezegd: een container is goed voor opslag, een bouwplaats of iets wat je vaak verplaatst. Voor een plek om te zitten, te werken of gasten te ontvangen vinden wij een houten module geschikter.\n\nWij ontwerpen houten modules, dus we zijn niet neutraal. We hebben nog geen gebouwde module, en de constructie en isolatie zijn nog niet door een ingenieur gecontroleerd. De maten van de module hieronder zijn ontwerpmaten."
+        body: "Een zeecontainer bestaat al, oogt sterk en lijkt een snelle oplossing. Soms is het de goede. Deze gids helpt je kiezen, met de goede en slechte kanten van allebei.\n\nKort gezegd: een container is goed voor opslag, of voor iets wat je heel vaak in één stuk verplaatst. Voor een plek om te zitten, te werken of gasten te ontvangen vinden wij een houten module geschikter. Ook die kun je verplaatsen of opslaan, als hij vanaf het begin demontabel is ontworpen.\n\nWij ontwerpen houten modules, dus we zijn niet neutraal. We hebben nog geen gebouwde module, en de constructie en isolatie zijn nog niet door een ingenieur gecontroleerd. De maten van de module hieronder zijn ontwerpmaten."
       },
       {
         heading: "Naast elkaar",
@@ -187,7 +187,7 @@ export const CONTAINER_ARTICLE: Record<"ro" | "en" | "nl", BlogArticle> = {
       },
       {
         heading: "Hoe je kiest",
-        body: "• Kies een container als je spullen opslaat, hem tijdelijk nodig hebt of vaak verplaatst.\n\n• Kies een houten module als je hem verwarmt, erin slaapt of werkt, grote ramen wilt of later wilt uitbreiden.\n\n• Twijfel je? Vergelijk de volledige prijs van allebei, afgewerkt en aangesloten, niet de prijs van de lege doos.\n\nAlgemene informatie, geen ontwerp of juridisch advies. Een architect en een ingenieur bevestigen de oplossing voor jouw perceel."
+        body: "• Kies een container als je spullen opslaat, of hem heel vaak in één stuk verplaatst.\n\n• Kies een houten module als je hem verwarmt, erin slaapt of werkt, grote ramen wilt of later wilt uitbreiden.\n\n• Twijfel je? Vergelijk de volledige prijs van allebei, afgewerkt en aangesloten, niet de prijs van de lege doos.\n\nAlgemene informatie, geen ontwerp of juridisch advies. Een architect en een ingenieur bevestigen de oplossing voor jouw perceel."
       },
       {
         heading: "Bronnen",

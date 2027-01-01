@@ -29,6 +29,16 @@ describe.each([["ro", ro], ["en", en], ["nl", nl]] as const)("why timber modules
     expect(messages.showcase.faq.ways.a).toMatch(/la fața locului|on site|ter plaatse/);
   });
 
+  it("modules can be added, taken away, moved or stored, with the conditions next to it", () => {
+    render(<NextIntlClientProvider locale={locale} messages={messages}><WhyModules /></NextIntlClientProvider>);
+    const { life } = messages.showcase.why;
+    const steps = within(screen.getByTestId("module-life")).getAllByRole("listitem").map((li) => li.textContent);
+    expect(steps).toEqual([life.start, life.add, life.change, life.move].map((s) => s.title + s.text));
+    expect(screen.getByText(life.limits)).toBeTruthy();
+    expect(life.limits).toMatch(/Nu avem încă un modul construit|do not have a built module yet|nog geen gebouwde module/);
+    expect(messages.showcase.business.reuse.limits).toMatch(/Nu avem încă un modul construit|do not have a built module yet|nog geen gebouwde module/);
+  });
+
   it("says that no module is built or checked yet", () => {
     expect(messages.showcase.why.compare.note).toMatch(/nu au fost verificate|no engineer has checked|nog niet door een ingenieur/);
   });

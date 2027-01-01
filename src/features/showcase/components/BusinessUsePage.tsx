@@ -66,6 +66,9 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
                 ))}
               </ul>
               <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t("business.services")}</p>
+              <h2 className="mb-2 mt-6 text-xl font-bold tracking-heading text-brand-charcoal">{t("business.reuse.title")}</h2>
+              <p className="text-sm leading-relaxed text-brand-gray">{t("business.reuse.hatch")}</p>
+              <p className="mt-2 text-xs leading-relaxed text-brand-gray">{t("business.reuse.limits")}</p>
             </div>
             <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
               <h2 className="mb-3 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.route")}</h2>
