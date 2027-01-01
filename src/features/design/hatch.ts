@@ -1,6 +1,6 @@
 /**
  * The serving hatch of a "kiosk" module: saved as a window (annexTypes.ts), drawn open in 3D:
- * no glass, a flap held up outside and a serving shelf under it. On the sheets it is still a window.
+ * and on the sheets: no glass, a flap held up outside and a serving shelf under it.
  */
 export const isHatch = (moduleType: string | undefined, wallType: string) => moduleType === "kiosk" && wallType === "window";
 

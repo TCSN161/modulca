@@ -4,13 +4,15 @@ import { wallLayers } from "../../../specs/lining";
 import { DEFAULT_TIER, type TierId } from "../../../specs/tierBuildUps";
 import { decimal, shortName, WALL_TEXT, type Lang } from "./wallTexts";
 
-export default function WallLegend({ x, y, lang, levelTier = DEFAULT_TIER, floor, wall, wallColor, timber }: {
+export default function WallLegend({ x, y, lang, levelTier = DEFAULT_TIER, floor, wall, wallColor, timber, gapTo }: {
   x: number; y: number; lang: Lang; levelTier?: TierId; floor: string; wall: string; wallColor: string; timber?: boolean;
+  /** Start of the right column when something stands out of the south wall (the shelf of a hatch). */
+  gapTo?: number;
 }) {
   const t = (k: keyof typeof WALL_TEXT) => WALL_TEXT[k][lang];
   const layers = [...wallLayers(DEFAULT_TIER, timber)].reverse();
   const row = 9.5;
-  const x2 = x + 375;
+  const x2 = gapTo ?? x + 375;
   const right = [t("structure"), t("post"), t("side"), t("upright"), t("note")];
   return (
     <g data-testid="wall-legend">
