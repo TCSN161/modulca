@@ -164,7 +164,7 @@ export default function ConsultantChat() {
   return (
     <div className="flex h-screen flex-col bg-brand-bone-100">
       {/* Header */}
-      <header className="flex h-14 items-center justify-between border-b border-brand-bone-300/60 bg-white px-6 shrink-0">
+      <header className="flex h-14 items-center justify-between border-b border-brand-bone-300/60 bg-white px-3 sm:px-6 shrink-0">
         <Link href="/" className="flex items-center gap-2">
           <span className="text-xl font-bold text-brand-charcoal">
             Modul<span className="text-brand-olive-700">CA</span>
@@ -173,9 +173,12 @@ export default function ConsultantChat() {
         <StepNav activeStep={8} heading />
         <Link
           href={`/project/${projectId}/technical`}
-          className="shrink-0 rounded-[12px] bg-brand-olive-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-olive-800 transition-colors"
+          aria-label={tx("Back to Technical")}
+          className="inline-flex min-h-[44px] shrink-0 items-center rounded-[12px] bg-brand-olive-700 px-4 text-sm font-semibold text-white hover:bg-brand-olive-800 transition-colors"
         >
-          {tx("Back to Technical")}
+          {/* on a phone the step name next to it needs the room */}
+          <span aria-hidden className="sm:hidden">←</span>
+          <span className="hidden sm:inline">{tx("Back to Technical")}</span>
         </Link>
       </header>
 

@@ -123,10 +123,14 @@ function AccountSaveButton() {
       ) : (
         <button
           onClick={() => setShowNameInput(true)}
-          className="text-xs text-gray-500 hover:text-gray-700 transition-colors truncate max-w-[120px]"
+          className="inline-flex min-h-[44px] min-w-[32px] items-center justify-center text-xs text-gray-500 hover:text-gray-700 transition-colors"
           title={t("rename")}
         >
-          {projectName === DEFAULT_NAME ? t("untitled") : projectName}
+          {/* on a phone the step name needs the room: a pencil instead of the project name */}
+          <svg className="h-4 w-4 sm:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 4.5l3 3L8 19l-4 1 1-4L16.5 4.5z" />
+          </svg>
+          <span className="sr-only sm:not-sr-only sm:max-w-[120px] sm:truncate">{projectName === DEFAULT_NAME ? t("untitled") : projectName}</span>
         </button>
       )}
 
