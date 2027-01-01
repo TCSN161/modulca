@@ -42,8 +42,8 @@ export default function SiteSlide(props: SiteSlideProps) {
               ? <PlanSvg drawing={drawing} label={t("site.planAria")} className="mx-auto h-auto max-h-[420px] w-full" />
               : <p className="p-12 text-center text-sm text-gray-500">{t("site.noModules")}</p>}
           </div>
-          {garden && <p className="mt-2 text-[10px]" style={{ color: tmpl.text, opacity: 0.6 }}>{G.note[t.locale]} {G.guess[t.locale]}</p>}
-          {plot && <p className="mt-2 text-[10px]" style={{ color: tmpl.text, opacity: 0.5 }}>{t("site.sketchNote")}</p>}
+          {garden && <p className="mt-2 text-[11px]" style={{ color: tmpl.text, opacity: 0.6 }}>{G.note[t.locale]} {G.guess[t.locale]}</p>}
+          {plot && <p className="mt-2 text-[11px]" style={{ color: tmpl.text, opacity: 0.5 }}>{t("site.sketchNote")}</p>}
         </div>
         <div className="space-y-4 md:col-span-2">
           {plot && <DetailRow label={t("site.location")} value={`${mapCenter.lat.toFixed(4)}, ${mapCenter.lng.toFixed(4)}`} text={tmpl.text} />}

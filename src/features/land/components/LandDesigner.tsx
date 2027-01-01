@@ -112,7 +112,7 @@ export default function LandDesigner() {
     <div className="flex h-screen flex-col bg-gray-50">
       {/* Header */}
       <header className="flex h-12 md:h-14 items-center justify-between border-b border-gray-200 bg-white px-3 md:px-4 shrink-0">
-        <Link href="/" className="flex items-center gap-2 shrink-0">
+        <Link href="/" className="-my-2 flex items-center gap-2 py-2 shrink-0">
           <span className="text-sm md:text-lg font-bold text-brand-teal-800">
             Modul<span className="text-brand-amber-500">CA</span>
           </span>
@@ -353,7 +353,7 @@ export default function LandDesigner() {
           {/* Back to Choose page */}
           <Link
             href={`/project/${projectId}/choose`}
-            className="mt-3 w-full block text-center text-[11px] text-gray-400 hover:text-gray-600 transition-colors"
+            className="mt-1 w-full block py-2 text-center text-[11px] text-gray-500 hover:text-gray-700 transition-colors"
           >
             {t("backToChoose")}
           </Link>

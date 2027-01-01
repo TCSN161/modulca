@@ -2131,6 +2131,13 @@
       "caption": "Concept, nu o construcție realizată. Imagini făcute cu AI, după modelul nostru 3D: un modul de 3 × 3 m, cu acoperiș plat. Oamenii, decorul și finisajele sunt orientative.",
       "base": "Trapă care se deschide în sus, blat de servire și ușă separată pentru personal",
       "services": "Curentul, apa, ventilația și dotările se proiectează separat, după activitatea ta. Nu sunt incluse în modul.",
+      "reuse": {
+        "title": "Îl folosești din nou",
+        "hatch": "După târg, festival sau sezon, modulul se poate duce în alt loc. Ori se desface în panouri și stă în depozit până la ediția următoare.",
+        "tourism": "După sezon sau când îți schimbi planurile, modulul se poate duce în alt loc. Ori se desface în panouri și stă în depozit până în sezonul următor.",
+        "firms": "Când se termină șantierul, vânzarea sau campania, modulul se poate duce la următorul proiect. Ori se desface în panouri și stă în depozit până ai iar nevoie de el.",
+        "limits": "Numai dacă e proiectat demontabil de la început. În fiecare loc nou se verifică din nou actele. Nu avem încă un modul construit, deci nu am încercat noi demontarea."
+      },
       "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
       "contactTitle": "Spune-ne ce ai vrea să vinzi și unde",
       "contactText": "Scrie-ne activitatea, localitatea și perioada: tot anul sau numai câteva săptămâni. O poză cu locul ne ajută.",
@@ -2360,10 +2367,10 @@
           "tagline": "Acoperiș pentru o mașină, deschis pe laterale, ca să poți deschide ușile.",
           "intro": "Două module puse cap la cap acoperă o mașină obișnuită, de circa 4,40 m lungime. Laturile lungi sunt deschise, pentru că o mașină cu ușile deschise nu încape bine între doi pereți la 3 m. Un perete din șipci închide capătul dinspre botul mașinii.",
           "fit1": "O mașină de circa 4,40 × 1,80 m",
-          "fit2": "Loc liber de circa 1 m în spatele ei",
+          "fit2": "Loc liber de circa 75 cm în spatele ei",
           "fit3": "O priză de perete pentru încărcare, dacă ai nevoie",
-          "note": "Pentru o mașină mai lungă de circa 5 m sau pentru un garaj închis este nevoie de altă soluție, mai mare.",
-          "metaTitle": "Carport din lemn pentru o mașină, 5,75 × 3 m",
+          "note": "Pentru o mașină mai lungă de circa 4,70 m sau pentru un garaj închis este nevoie de altă soluție, mai mare.",
+          "metaTitle": "Carport din lemn pentru o mașină",
           "metaDescription": "Carport din lemn cu acoperiș plat, 5,75 × 3 m, deschis pe laterale ca să deschizi ușile mașinii. Vezi conceptul și măsurile."
         },
         "teen-room": {
@@ -2475,6 +2482,27 @@
           "text": "Lemnul lasă să treacă mult mai puțină căldură decât oțelul, iar izolația stă în grosimea peretelui."
         }
       },
+      "life": {
+        "title": "Se schimbă odată cu nevoile tale",
+        "text": "Un modul nu trebuie să rămână la fel, nici în același loc. Dacă îl gândești demontabil de la început, îl poți folosi din nou.",
+        "start": {
+          "title": "Începi cu cât îți trebuie",
+          "text": "Un singur modul, pentru nevoia de acum."
+        },
+        "add": {
+          "title": "Adaugi",
+          "text": "Mai pui un modul când vine un copil, un angajat sau mai mulți clienți."
+        },
+        "change": {
+          "title": "Scoți sau schimbi",
+          "text": "Renunți la un modul sau îi dai altă folosire: biroul devine cameră de oaspeți."
+        },
+        "move": {
+          "title": "Muți sau depozitezi",
+          "text": "Îl duci în alt loc sau îl desfaci în panouri, care ocupă mai puțin loc la depozit."
+        },
+        "limits": "Condiția: îmbinări care se desfac, fără beton turnat, și totul scris în oferta producătorului. Ce e construit de la zero la fața locului se desface mai greu. În locul nou se verifică din nou actele și terenul. Nu avem încă un modul construit, deci nu am încercat noi demontarea."
+      },
       "build": {
         "title": "Trei feluri de a o construi",
         "text": "Modulul e o regulă de proiectare, nu neapărat o cutie care vine gata făcută. Planul rămâne același, iar felul de construire îl alegi cu producătorul.",
@@ -2498,7 +2526,7 @@
         "container": "Container",
         "module": "Modul din lemn",
         "better": "mai potrivit aici",
-        "when": "Când e mai bun un container: pentru depozitare, organizare de șantier sau ceva ce muți des. Pentru un loc în care stai, lucrezi sau primești oaspeți, credem că modulul din lemn e mai potrivit.",
+        "when": "Când e mai bun un container: pentru depozitare sau pentru ceva ce muți întreg, foarte des. Pentru un loc în care stai, lucrezi sau primești oaspeți, credem că modulul din lemn e mai potrivit. Și el se poate muta, dacă e proiectat demontabil.",
         "more": "Citește comparația întreagă",
         "note": "Container: mărimi după standardul ISO 668. Modul: mărimi de proiectare. Nu avem încă un modul construit, iar structura și izolația nu au fost verificate de un inginer."
       },

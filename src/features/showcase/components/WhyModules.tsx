@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import Link from "@/shared/components/SiteLink";
+import ModuleLife from "./ModuleLife";
 
 const POINTS = ["combine", "grow", "system", "timber"] as const;
 /** Costin, 29 Dec 2026: complete modules are one way of three, panels and building on site are the others. */
@@ -35,6 +36,8 @@ export default function WhyModules() {
             </li>
           ))}
         </ul>
+
+        <ModuleLife />
 
         <h3 className="mb-2 mt-12 text-xl font-bold tracking-heading text-brand-charcoal sm:text-2xl">{t("build.title")}</h3>
         <p className="mb-6 max-w-2xl text-sm leading-relaxed text-brand-gray sm:text-base">{t("build.text")}</p>

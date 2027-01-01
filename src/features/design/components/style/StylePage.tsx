@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useDataText } from "@/i18n/useDataText";
+import { useUiText } from "@/i18n/useUiText";
 import { useDesignStore } from "../../store";
 import { useAuthStore } from "@/features/auth/store";
 import { getEffectiveTier, hasFeature } from "@/features/auth/types";
@@ -21,6 +22,7 @@ import { uiLocale } from "../../rules/uiText";
 export default function StylePage() {
   const projectId = useProjectId();
   const t = useTranslations("style");
+  const tx = useUiText();
   const d = useDataText();
   const locale = useLocale();
   const lang = uiLocale(locale);
@@ -156,7 +158,7 @@ export default function StylePage() {
           mobileSidebar === "left" ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <button onClick={() => setMobileSidebar(null)} className="absolute top-3 right-3 text-gray-400 text-xs font-bold">✕</button>
+        <button onClick={() => setMobileSidebar(null)} aria-label={tx("Close")} className="absolute top-1 right-1 h-10 w-10 text-gray-500 text-sm font-bold">✕</button>
         <h3 className="mb-3 text-sm font-bold text-brand-teal-800 uppercase tracking-wider">{t("yourVision")}</h3>
         <textarea
           value={styleDescription}
@@ -185,7 +187,7 @@ export default function StylePage() {
           mobileSidebar === "right" ? "translate-x-0" : "translate-x-full"
         )}
       >
-        <button onClick={() => setMobileSidebar(null)} className="absolute top-3 left-3 text-gray-400 text-xs font-bold">✕</button>
+        <button onClick={() => setMobileSidebar(null)} aria-label={tx("Close")} className="absolute top-1 left-1 h-10 w-10 text-gray-500 text-sm font-bold">✕</button>
         <h3 className="mb-4 text-sm font-bold text-brand-teal-800 uppercase tracking-wider">{t("designSummary")}</h3>
         {selectedStyle ? (
           <div className="space-y-4">

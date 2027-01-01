@@ -101,9 +101,9 @@ export const nl: PresentationMessages = {
   description: {
     title: "Projectbeschrijving",
     paragraph:
-      "Deze modulaire woning in {style} stijl bestaat uit {count, plural, one {# module} other {# modules}} met {area} m² bebouwde oppervlakte ({usable} m² bruikbaar) en omvat {rooms}. Ontworpen met afwerkingsniveau {finish}, benut het project de ruimte efficiënt dankzij modulaire bouwtechnieken.",
+      "Dit modulaire project in {style} stijl bestaat uit {count, plural, one {# module} other {# modules}} met {area} m² bebouwde oppervlakte ({usable} m² bruikbaar) en omvat {rooms}. Ontworpen met afwerkingsniveau {finish}, benut het project de ruimte efficiënt dankzij modulaire bouwtechnieken.",
     paragraphNoStyle:
-      "Deze modulaire woning bestaat uit {count, plural, one {# module} other {# modules}} met {area} m² bebouwde oppervlakte ({usable} m² bruikbaar) en omvat {rooms}. Ontworpen met afwerkingsniveau {finish}, benut het project de ruimte efficiënt dankzij modulaire bouwtechnieken.",
+      "Dit modulaire project bestaat uit {count, plural, one {# module} other {# modules}} met {area} m² bebouwde oppervlakte ({usable} m² bruikbaar) en omvat {rooms}. Ontworpen met afwerkingsniveau {finish}, benut het project de ruimte efficiënt dankzij modulaire bouwtechnieken.",
     configuration: "Configuratie",
     totalArea: "Totale oppervlakte",
     usableInterior: "{usable} m² bruikbare binnenruimte",
@@ -230,7 +230,7 @@ export const nl: PresentationMessages = {
       s1: { title: "Vraag offertes aan bouwers", desc: "Stuur de presentatie naar onze partnerbouwers (selectie loopt) voor gedetailleerde offertes." },
       s2: { title: "Laat een architect meekijken", desc: "Een architect controleert het ontwerp en past het aan uw kavel aan vóór de vergunning." },
       s3: { title: "Regel de financiering", desc: "Gebruik deze presentatie voor je hypotheekaanvraag en gesprekken met investeerders." },
-      s4: { title: "Start de bouw", desc: "Na de vergunning en het contract met een bouwer worden de modules in een werkplaats gemaakt en op uw kavel gemonteerd. De planning staat in de offerte van de bouwer." },
+      s4: { title: "Start de bouw", desc: "Na de vergunning en het contract met een bouwer komt het gebouw als complete modules, als panelen, of wordt het volledig op uw kavel gebouwd. De planning staat in de offerte van de bouwer." },
     },
     generatedWith: "Gemaakt met ModulCA | modulca.eu",
   },

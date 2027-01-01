@@ -18,7 +18,7 @@ export function AuthNav({ hideDemo = false }: { hideDemo?: boolean } = {}) {
       <div className="flex items-center gap-3">
         <Link
           href="/login"
-          className="text-xs font-medium text-brand-gray sm:text-sm transition-colors hover:text-brand-charcoal"
+          className="-my-2 inline-block py-2 text-xs font-medium text-brand-gray sm:text-sm transition-colors hover:text-brand-charcoal"
         >
           {t("login")}
         </Link>
@@ -41,7 +41,7 @@ export function AuthNav({ hideDemo = false }: { hideDemo?: boolean } = {}) {
     <div className="flex items-center gap-3">
       <Link
         href="/dashboard"
-        className="text-sm font-medium text-brand-gray transition-colors hover:text-brand-charcoal"
+        className="-my-2 inline-block py-2 text-sm font-medium text-brand-gray transition-colors hover:text-brand-charcoal"
       >
         {t("dashboard")}
       </Link>

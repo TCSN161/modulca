@@ -42,7 +42,7 @@ export default function ProductsSlide(props: ProductsSlideProps) {
                   <span className="text-sm font-medium" style={{ color: tmpl.text }}>
                     {t.data(l.name)}
                   </span>
-                  <span className="block text-[10px]" style={{ color: tmpl.text, opacity: 0.4 }}>
+                  <span className="block text-[11px]" style={{ color: tmpl.text, opacity: 0.6 }}>
                     {t.sale(l).quantity} × {t.sale(l).price}
                   </span>
                 </div>

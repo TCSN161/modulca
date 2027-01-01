@@ -9,6 +9,7 @@ import { isInnerWall } from "../../halfBathLayouts";
 import { resolveDoor, type Door } from "../../door";
 import { moduleWithHouseDoors } from "../../houseDoors";
 import { DoorPlanSvg } from "../shared/DoorPlanSvg";
+import { useTranslations } from "next-intl";
 import { useUiText } from "@/i18n/useUiText";
 import { useModuleText } from "@/i18n/useModuleText";
 
@@ -208,6 +209,7 @@ interface Props {
 
 export default function ModuleFloorPlan({ module }: Props) {
   const tx = useUiText();
+  const td = useTranslations("design");
   const { roomLabel } = useModuleText();
   const mt = MODULE_TYPES.find((m) => m.id === module.moduleType);
   const color = mt?.color || "#888";
@@ -263,7 +265,7 @@ export default function ModuleFloorPlan({ module }: Props) {
     const current = wc[side];
     const interior = isInterior[side];
     const cycle = interior ? SHARED_WALL_CYCLE : WALL_TYPE_CYCLE;
-    const sideLabel = side.charAt(0).toUpperCase();
+    const sideLabel = td(`side_${side}`).charAt(0);
 
     const positionClasses: Record<string, string> = {
       top: "absolute -top-12 left-1/2 -translate-x-1/2",
@@ -275,7 +277,7 @@ export default function ModuleFloorPlan({ module }: Props) {
 
     return (
       <div className={`${positionClasses[position]} flex items-center gap-0.5`}>
-        <span className="text-[9px] font-bold text-gray-400 mr-0.5 w-3 text-center">{sideLabel}</span>
+        <span className="text-[11px] font-bold text-gray-500 mr-0.5 w-3 text-center">{sideLabel}</span>
         {cycle.map((type) => {
           const isActive = current === type;
           return (
@@ -283,7 +285,7 @@ export default function ModuleFloorPlan({ module }: Props) {
               key={type}
               onClick={() => interior && type === "shared" ? handleWallClick(side) : setWallType(side, type)}
               title={`${tx(wallTypeLabel(type))}${isActive ? ` ${tx("(active)")}` : ""}`}
-              className={`flex items-center rounded px-1 py-0.5 transition-all border ${
+              className={`flex items-center rounded px-1 py-1.5 md:py-1 transition-all border ${
                 isActive
                   ? type === "shared"
                     ? "border-amber-400 bg-amber-50 shadow-sm"

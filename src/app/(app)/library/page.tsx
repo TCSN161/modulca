@@ -785,7 +785,7 @@ export default function LibraryPage() {
                         href={book.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-xs text-green-700 hover:text-green-900 hover:underline"
+                        className="flex items-center gap-2 py-1 text-xs text-green-700 hover:text-green-900 hover:underline"
                       >
                         <span className="shrink-0">→</span>
                         <span className="line-clamp-1">{book.title}</span>
@@ -793,7 +793,7 @@ export default function LibraryPage() {
                     ))}
                     <Link
                       href="/library/books"
-                      className="inline-block text-xs text-green-800 hover:underline mt-1"
+                      className="inline-block py-1 text-xs text-green-800 hover:underline mt-1"
                     >
                       {t("sections.browseFreeBooks")}
                     </Link>
@@ -813,7 +813,7 @@ export default function LibraryPage() {
                         href={book.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 text-xs text-amber-700 hover:text-amber-900 hover:underline group"
+                        className="flex items-center justify-between gap-2 py-1 text-xs text-amber-700 hover:text-amber-900 hover:underline group"
                       >
                         <span className="line-clamp-1 flex-1">→ {book.title}</span>
                         {book.cost && <span className="shrink-0 text-[11px] text-amber-800 group-hover:text-amber-900">{book.cost}</span>}
@@ -821,7 +821,7 @@ export default function LibraryPage() {
                     ))}
                     <Link
                       href="/library/books"
-                      className="inline-block text-xs text-amber-800 hover:underline mt-1"
+                      className="inline-block py-1 text-xs text-amber-800 hover:underline mt-1"
                     >
                       {t("sections.browseAllBooks")}
                     </Link>
@@ -842,7 +842,7 @@ export default function LibraryPage() {
                     <Link
                       key={guide.id}
                       href={`/library/${guide.id}`}
-                      className="flex items-center gap-2 text-xs text-blue-700 hover:text-blue-900 hover:underline"
+                      className="flex items-center gap-2 py-1 text-xs text-blue-700 hover:text-blue-900 hover:underline"
                     >
                       <span className="shrink-0">→</span>
                       <span className="line-clamp-1">{guide.title}</span>
@@ -850,7 +850,7 @@ export default function LibraryPage() {
                   ))}
                   <Link
                     href="/library/guides"
-                    className="inline-block text-xs text-blue-600 hover:underline mt-1"
+                    className="inline-block py-1 text-xs text-blue-600 hover:underline mt-1"
                   >
                     {t("sections.browseAllGuides")}
                   </Link>

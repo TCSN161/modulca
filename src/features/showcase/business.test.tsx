@@ -70,6 +70,7 @@ describe("business concepts", () => {
       expect(container.textContent?.includes(s.business.base)).toBe(!use.group);
       expect(container.querySelector("a[href^='/contact?about=']")).toBeTruthy();
       expect(container.querySelector("a[href^='/project/new?use=']")).toBeNull();
+      expect(container.textContent?.includes(s.business.reuse.limits)).toBe(use.group !== "home");
       expect(container.textContent).not.toMatch(/showcase\.|business\./);
       cleanup();
     }

@@ -196,7 +196,7 @@ export default function RendersSlide(props: RendersSlideProps) {
 
       {/* Helper hint */}
       {total > 1 && (
-        <p className="text-[10px] text-center mt-2" style={{ color: tmpl.text, opacity: 0.3 }}>
+        <p className="text-[11px] text-center mt-2" style={{ color: tmpl.text, opacity: 0.6 }}>
           {t("renders.keysHint")}
         </p>
       )}

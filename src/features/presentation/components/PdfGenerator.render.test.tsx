@@ -88,17 +88,34 @@ beforeAll(() => registerPdfFonts(resolve(process.cwd(), "public/fonts/pdf")));
 describe("PDF document (ST23–ST26)", () => {
   it("renders; page count = slides + floor plan table + extra module page + render pages (curated)", async () => {
     const buf = await renderToBuffer(<PresentationDocument {...docProps("en")} />);
-    // 11 slides, + 1 (floor plan: drawing + room table, 8.05), + 1 (Module Details 2/2, ST24), renders: identical images dedupe to 1 → 1 page
-    expect(pageCount(buf)).toBe(13);
+    // 10 slides (no style chosen → no vision page), + 1 (floor plan: drawing + room table, 8.05), + 1 (Module Details 2/2, ST24), renders: identical images dedupe to 1 → 1 page
+    expect(pageCount(buf)).toBe(12);
     expect(buf.length).toBeLessThan(500_000);
   }, 30_000);
+});
+
+describe("pages with nothing on them", () => {
+  it("no style, renders or products: those three pages are left out", async () => {
+    const p = docProps("ro");
+    const empty = { ...p, savedRenders: [], cost: computeProjectCost({ modules, finishLevel: "standard", selectedProducts: [] }) };
+    expect(pageCount(await renderToBuffer(<PresentationDocument {...empty} />))).toBe(10);
+    const style = getStyleDirection("scandinavian") as unknown as PdfDocumentProps["style"];
+    expect(pageCount(await renderToBuffer(<PresentationDocument {...empty} style={style} />))).toBe(11);
+  }, 30_000);
+
+  it("the last page names all three ways to build", () => {
+    const s = (l: string) => textOf(nextPages(ctx(l)));
+    expect(s("ro")).toContain("ca panouri sau se face de la zero pe teren");
+    expect(s("en")).toContain("as panels, or is built from scratch");
+    expect(s("nl")).toContain("als panelen");
+  });
 });
 
 describe("3.08 — RO PDF, costs, captions, fallback", () => {
   it("ST32: Romanian PDF with the Inter font embedded (no Helvetica)", async () => {
     const buf = await renderToBuffer(<PresentationDocument {...docProps("ro")} />);
     if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, "presentation-ro.pdf"), buf);
-    expect(pageCount(buf)).toBe(13);
+    expect(pageCount(buf)).toBe(12);
     const raw = buf.toString("latin1");
     expect(raw).toMatch(/\/BaseFont\s*\/[A-Z]{6}\+Inter/);
     expect(raw).not.toMatch(/\/BaseFont\s*\/Helvetica/);
@@ -184,7 +201,7 @@ describe("8.05: Costin's Express run (Cluj, 3 bedrooms, 110 m²) as a presentati
   it.each(["ro", "en", "nl"])("renders in %s", async (locale) => {
     const buf = await renderToBuffer(<PresentationDocument {...docProps(locale)} {...await over(locale)} />);
     if (process.env.PDF_OUT) writeFileSync(join(process.env.PDF_OUT, `express-${locale}.pdf`), buf);
-    expect(pageCount(buf)).toBe(14); // 14 modules: materials take 2 pages
+    expect(pageCount(buf)).toBe(13); // 14 modules: materials take 2 pages; no renders → no renders page
   }, 30_000);
 
   it("no English names or ids on the Romanian pages", async () => {

@@ -29,7 +29,7 @@ export default function FinalizeProducts({
         </h2>
         <Link
           href={`/project/${projectId}/products`}
-          className="text-xs text-brand-teal-700 hover:underline"
+          className="-my-2 inline-block py-2 text-xs text-brand-teal-700 hover:underline"
         >
           {tx("Edit")}
         </Link>
