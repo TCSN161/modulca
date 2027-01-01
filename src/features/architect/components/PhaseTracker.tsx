@@ -57,16 +57,16 @@ export default function PhaseTracker() {
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span className="text-sm font-bold text-gray-800">{tx(def.label)}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${cfg.bg} ${cfg.color}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${cfg.bg} ${cfg.color}`}>
                     {tx(cfg.label)}
                   </span>
-                  <span className="text-[9px] text-gray-400">{def.ribaStage} / {tx(def.aiaPhase)}</span>
+                  <span className="text-[11px] text-gray-400">{def.ribaStage} / {tx(def.aiaPhase)}</span>
                 </div>
                 <div className="mt-0.5 text-[11px] text-gray-500 truncate">{tx(def.description)}</div>
               </div>
 
               {/* Quick stats */}
-              <div className="hidden sm:flex items-center gap-3 text-[10px] text-gray-400">
+              <div className="hidden sm:flex items-center gap-3 text-[11px] text-gray-400">
                 <span>{tx("Gates: {n}", { n: `${gatesCompleted}/${phase.gates.length}` })}</span>
                 <span>{tx("Rev: {n}", { n: `${phase.revisionsUsed}/${phase.revisionsMax}` })}</span>
                 <span>{tx("{n}% fee", { n: def.feePercentage })}</span>
@@ -85,7 +85,7 @@ export default function PhaseTracker() {
               <div className="border-t border-gray-100 p-4 space-y-4">
                 {/* Status selector */}
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold text-gray-500 uppercase">{tx("Status:")}</span>
+                  <span className="text-[11px] font-bold text-gray-500 uppercase">{tx("Status:")}</span>
                   <div className="flex flex-wrap gap-1">
                     {STATUS_OPTIONS.map((s) => {
                       const sc = PHASE_STATUS_CONFIG[s];
@@ -93,7 +93,7 @@ export default function PhaseTracker() {
                         <button
                           key={s}
                           onClick={() => setPhaseStatus(def.id, s)}
-                          className={`rounded-full px-2 py-0.5 text-[9px] font-medium transition-colors ${
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
                             phase.status === s
                               ? `${sc.bg} ${sc.color} ring-1 ring-current`
                               : "bg-gray-100 text-gray-400 hover:bg-gray-200"
@@ -110,7 +110,7 @@ export default function PhaseTracker() {
                 <div className="grid gap-4 lg:grid-cols-2">
                   {/* Left: Gate checklist */}
                   <div>
-                    <h4 className="mb-2 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                    <h4 className="mb-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                       {tx("Completion Gates")}
                     </h4>
                     <div className="space-y-1.5">
@@ -129,7 +129,7 @@ export default function PhaseTracker() {
                             <div className={`text-xs font-medium ${gate.completed ? "text-green-700 line-through" : "text-gray-700"}`}>
                               {tx(gate.label)}
                             </div>
-                            <div className="text-[10px] text-gray-400">{tx(gate.description)}</div>
+                            <div className="text-[11px] text-gray-400">{tx(gate.description)}</div>
                           </div>
                         </label>
                       ))}
@@ -139,7 +139,7 @@ export default function PhaseTracker() {
                   {/* Right: Deliverables & Info */}
                   <div className="space-y-3">
                     <div>
-                      <h4 className="mb-1 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                      <h4 className="mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                         {tx("Deliverables")}
                       </h4>
                       <ul className="space-y-0.5">
@@ -153,7 +153,7 @@ export default function PhaseTracker() {
                     </div>
 
                     <div>
-                      <h4 className="mb-1 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                      <h4 className="mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                         {tx("Client Decisions Required")}
                       </h4>
                       <ul className="space-y-0.5">
@@ -169,7 +169,7 @@ export default function PhaseTracker() {
                     {/* Modular-specific notes */}
                     {def.modularNotes.length > 0 && (
                       <div className="rounded-lg bg-blue-50 p-2.5">
-                        <h4 className="mb-1 text-[10px] font-bold text-blue-700 uppercase tracking-wider">
+                        <h4 className="mb-1 text-[11px] font-bold text-blue-700 uppercase tracking-wider">
                           {tx("Modular/DfMA Notes")}
                         </h4>
                         <ul className="space-y-0.5">
@@ -186,7 +186,7 @@ export default function PhaseTracker() {
                 </div>
 
                 {/* Fee & revision info */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-100 pt-3 text-[10px]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-100 pt-3 text-[11px]">
                   <div>
                     <span className="font-bold text-gray-500">{tx("Budget:")}</span>{" "}
                     <span className="text-brand-teal-700">&euro;{phase.feeBudget.toLocaleString()}</span>
@@ -211,7 +211,7 @@ export default function PhaseTracker() {
                     {phase.revisionsUsed < phase.revisionsMax && (
                       <button
                         onClick={() => addPhaseRevision(def.id)}
-                        className="ml-1 rounded bg-gray-100 px-1.5 py-0.5 text-[9px] text-gray-500 hover:bg-gray-200"
+                        className="ml-1 rounded bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-500 hover:bg-gray-200"
                       >
                         {tx("+1 Rev")}
                       </button>

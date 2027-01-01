@@ -109,7 +109,7 @@ export default function PermitRouteCard({
   const selectCls =
     "w-full rounded-md border border-gray-200 bg-white px-2 py-1 text-[11px] focus:border-brand-amber-500 focus:outline-none";
   const label = (k: keyof RouteInputs) => (
-    <span className="mb-0.5 block text-[10px] font-semibold text-gray-500">{t(`fields.${k}`)}</span>
+    <span className="mb-0.5 block text-[11px] font-semibold text-gray-500">{t(`fields.${k}`)}</span>
   );
   const boolSelect = (k: BoolKey) => (
     <label className="block">
@@ -145,14 +145,14 @@ export default function PermitRouteCard({
     <div className={`mt-3 rounded-lg border p-3 ${ROUTE_STYLE[(likely ?? result).route]}`} data-testid="permit-route-card">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="text-[10px] font-bold uppercase opacity-70">{t("title")}</div>
+          <div className="text-[11px] font-bold uppercase opacity-70">{t("title")}</div>
           <div className="text-sm font-bold" data-testid="permit-route">{likely ? t("likely", { route: t(`route.${likely.route}`) }) : t(`route.${result.route}`)}</div>
           {likely && <p className="mt-1 text-[11px]" data-testid="permit-route-assumed">{t("likelyWhen")}</p>}
         </div>
         <button
           type="button"
           onClick={() => setEditing(!editing)}
-          className="shrink-0 rounded-md border border-black/10 bg-white/70 px-2 py-1 text-[10px] font-semibold hover:bg-white"
+          className="shrink-0 rounded-md border border-black/10 bg-white/70 px-2 py-1 text-[11px] font-semibold hover:bg-white"
         >
           {editing ? t("hide") : t("edit")}
         </button>
@@ -168,8 +168,8 @@ export default function PermitRouteCard({
           {t(likely ? "confirm" : "missing", { fields: result.missing.map((k) => t(`fields.${k}`)).join(" · ") })}
         </p>
       )}
-      <p className="mt-1.5 text-[10px] opacity-80">{t("articles", { list: result.articles.join(" · ") })}</p>
-      <ul className="mt-1 space-y-0.5 text-[10px] opacity-80">
+      <p className="mt-1.5 text-[11px] opacity-80">{t("articles", { list: result.articles.join(" · ") })}</p>
+      <ul className="mt-1 space-y-0.5 text-[11px] opacity-80">
         {result.notes.map((n) => <li key={n}>• {t(`note.${n}`)}</li>)}
       </ul>
 
@@ -237,14 +237,14 @@ export default function PermitRouteCard({
           <div className="block">
             {numberInput("grossAreaM2", 1)}
             {totalArea > 0 && (
-              <span className="mt-0.5 block text-[9px] text-gray-500">{t("areaFromDesign", { area: totalArea })}</span>
+              <span className="mt-0.5 block text-[11px] text-gray-500">{t("areaFromDesign", { area: totalArea })}</span>
             )}
           </div>
           {effective.kind === "annex" && (
             <div className="block">
               {numberInput("annexHeightM", 0.1)}
               {designVariant && inputs.annexHeightM === undefined && (
-                <span className="mt-0.5 block text-[9px] text-gray-500" data-testid="height-from-design">
+                <span className="mt-0.5 block text-[11px] text-gray-500" data-testid="height-from-design">
                   {t("heightFromDesign", { variant: t(`variant.${designVariant}`), height: heightSpec(designVariant).totalM })}
                 </span>
               )}

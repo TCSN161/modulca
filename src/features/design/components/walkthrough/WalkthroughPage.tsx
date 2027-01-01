@@ -378,7 +378,7 @@ export default function WalkthroughPage() {
               <li>{tx("Walk freely through rooms — no wall collision")}</li>
               <li>{tx("Press")} <strong>Esc</strong> {tx("to release cursor")}</li>
             </ol>
-            <p className="text-[10px] text-brand-amber-600 font-medium">
+            <p className="text-[11px] text-brand-amber-600 font-medium">
               💡 {tx("Click on any room name below to teleport there instantly")}
             </p>
           </div>
@@ -408,7 +408,7 @@ export default function WalkthroughPage() {
 
           {/* 3D Engine Quality Selector */}
           <div className="mb-5">
-            <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("Render Quality")}</label>
+            <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("Render Quality")}</label>
             <select
               value={walkthroughQuality}
               onChange={(e) => {
@@ -428,9 +428,9 @@ export default function WalkthroughPage() {
                 </option>
               ))}
             </select>
-            <p className="mt-1 text-[10px] text-gray-400">{tx(WALKTHROUGH_ENGINES[walkthroughQuality].description)}</p>
+            <p className="mt-1 text-[11px] text-gray-400">{tx(WALKTHROUGH_ENGINES[walkthroughQuality].description)}</p>
             {walkthroughQuality === "cinematic" && !canUseCinematic && (
-              <p className="mt-1 text-[10px] text-brand-amber-600">
+              <p className="mt-1 text-[11px] text-brand-amber-600">
                 {tx("Upgrade to Premium to unlock photorealistic rendering.")}
               </p>
             )}
@@ -455,16 +455,16 @@ export default function WalkthroughPage() {
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9v5a2 2 0 0 1-2 2h-3v-4a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v4H5a2 2 0 0 1-2-2v-5z" />
               </svg>
-              {tx("Enter VR")} {!canUseVR && <span className="text-[9px] uppercase">{tx("[Architect]")}</span>}
+              {tx("Enter VR")} {!canUseVR && <span className="text-[11px] uppercase">{tx("[Architect]")}</span>}
             </button>
-            <p className="mt-1 text-[10px] text-gray-400">
+            <p className="mt-1 text-[11px] text-gray-400">
               {tx("Experience your home in virtual reality (Meta Quest, Vision Pro, etc.)")}
             </p>
           </div>
 
           {/* Room list */}
           <div className="mb-5">
-            <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
               {tx("Rooms")}
             </div>
             <div className="space-y-1">
@@ -497,7 +497,7 @@ export default function WalkthroughPage() {
                       {roomLabel(mod.moduleType, mod.label)}
                     </span>
                     {isCurrent && (
-                      <span className="ml-auto text-[9px] font-bold text-brand-amber-500 uppercase">
+                      <span className="ml-auto text-[11px] font-bold text-brand-amber-500 uppercase">
                         {tx("Here")}
                       </span>
                     )}
@@ -509,7 +509,7 @@ export default function WalkthroughPage() {
 
           {/* Minimap */}
           <div className="mb-4">
-            <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
               {tx("Map")}
             </div>
             <div className="flex justify-center">
@@ -523,36 +523,36 @@ export default function WalkthroughPage() {
 
           {/* Controls reference */}
           <div className="rounded-lg bg-gray-50 p-3">
-            <div className="text-[10px] font-bold text-gray-400 uppercase mb-2">
+            <div className="text-[11px] font-bold text-gray-400 uppercase mb-2">
               {tx("Controls")}
             </div>
-            <div className="space-y-1 text-[10px] text-gray-500">
+            <div className="space-y-1 text-[11px] text-gray-500">
               <div>
-                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[9px]">
+                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[11px]">
                   W
                 </span>{" "}
                 {tx("Forward")}
               </div>
               <div>
-                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[9px]">
+                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[11px]">
                   S
                 </span>{" "}
                 {tx("Backward")}
               </div>
               <div>
-                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[9px]">
+                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[11px]">
                   A
                 </span>{" "}
                 {tx("Strafe left")}
               </div>
               <div>
-                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[9px]">
+                <span className="inline-block w-8 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[11px]">
                   D
                 </span>{" "}
                 {tx("Strafe right")}
               </div>
               <div>
-                <span className="inline-block w-10 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[9px]">
+                <span className="inline-block w-10 rounded bg-gray-200 px-1 py-0.5 text-center font-mono text-[11px]">
                   Esc
                 </span>{" "}
                 {tx("Release cursor")}
@@ -577,7 +577,7 @@ export default function WalkthroughPage() {
           </SceneErrorBoundary>
 
           {/* Mobile touch hint — visible only on small screens */}
-          <div className="md:hidden absolute top-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm text-white text-[10px] pointer-events-none">
+          <div className="md:hidden absolute top-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm text-white text-[11px] pointer-events-none">
             {tx("Drag to look around · Use buttons below to walk")}
           </div>
 
@@ -629,7 +629,7 @@ export default function WalkthroughPage() {
 
               {/* Materials */}
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
+                <div className="text-[11px] font-bold text-gray-400 uppercase">
                   {tx("Materials")}
                 </div>
                 <div className="flex items-center gap-2">
@@ -658,7 +658,7 @@ export default function WalkthroughPage() {
 
               {/* Furniture count */}
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
+                <div className="text-[11px] font-bold text-gray-400 uppercase">
                   {tx("Furniture")}
                 </div>
                 <div className="flex justify-between text-xs text-gray-600">
@@ -688,7 +688,7 @@ export default function WalkthroughPage() {
               {/* Style mood images */}
               {moodImages.length > 0 && (
                 <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                  <div className="text-[10px] font-bold text-gray-400 uppercase">
+                  <div className="text-[11px] font-bold text-gray-400 uppercase">
                     {tx("Style")}: {styleDir ? tx(styleDir.label) : null}
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -836,7 +836,7 @@ export default function WalkthroughPage() {
                   >
                     <div className="h-3 w-3 rounded-full flex-shrink-0" style={{ backgroundColor: mt?.color || "#888" }} />
                     <span>{roomLabel(mod.moduleType, mod.label)}</span>
-                    {isCurrent && <span className="ml-auto text-[9px] font-bold text-brand-amber-500">{tx("HERE")}</span>}
+                    {isCurrent && <span className="ml-auto text-[11px] font-bold text-brand-amber-500">{tx("HERE")}</span>}
                   </button>
                 );
               })}

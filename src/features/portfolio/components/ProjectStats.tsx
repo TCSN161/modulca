@@ -33,7 +33,7 @@ export default function ProjectStats({ project, compact = false }: Props) {
         >
           <div
             className={`${
-              compact ? "text-[9px]" : "text-[10px]"
+              compact ? "text-[11px]" : "text-[11px]"
             } font-bold text-brand-gray uppercase tracking-[0.05em]`}
           >
             {s.label}

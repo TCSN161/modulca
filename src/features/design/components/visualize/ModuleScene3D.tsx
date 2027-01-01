@@ -299,6 +299,7 @@ export default function ModuleScene3D({ module, highlightIds }: ModuleScene3DPro
       </CanvasErrorBoundary>
       {/* Controls hint overlay */}
       <div
+        className="hidden md:block"
         style={{
           position: "absolute",
           bottom: 12,

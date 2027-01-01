@@ -22,7 +22,7 @@ interface Props {
 export default function RenderEngineBadge({ engine, fallbackFrom = [], baseNotKept, className }: Props) {
   const t = useTranslations("render");
   return (
-    <div className={className ?? "text-center text-[10px] text-gray-500"} data-testid="render-engine-badge">
+    <div className={className ?? "text-center text-[11px] text-gray-500"} data-testid="render-engine-badge">
       <p>
         <span className="font-semibold text-brand-teal-700">{t("engineUsed", { engine: engineLabel(engine) })}</span>
         {fallbackFrom.length > 0 && (

@@ -105,7 +105,7 @@ export default function StylePage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={cn(
-                "rounded-md px-3 md:px-4 py-1 md:py-1.5 text-[10px] md:text-xs font-semibold transition-all",
+                "rounded-md px-3 md:px-4 py-1 md:py-1.5 text-[11px] md:text-xs font-semibold transition-all",
                 activeTab === tab
                   ? "bg-white text-brand-teal-800 shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
@@ -120,7 +120,7 @@ export default function StylePage() {
           <button
             onClick={() => setMobileSidebar(mobileSidebar === "left" ? null : "left")}
             className={cn(
-              "px-2 py-1 rounded-full text-[10px] font-bold transition-colors",
+              "px-2 py-1 rounded-full text-[11px] font-bold transition-colors",
               mobileSidebar === "left" ? "bg-brand-olive-700 text-white" : "bg-gray-100 text-gray-500"
             )}
           >
@@ -129,7 +129,7 @@ export default function StylePage() {
           <button
             onClick={() => setMobileSidebar(mobileSidebar === "right" ? null : "right")}
             className={cn(
-              "px-2 py-1 rounded-full text-[10px] font-bold transition-colors",
+              "px-2 py-1 rounded-full text-[11px] font-bold transition-colors",
               mobileSidebar === "right" ? "bg-brand-olive-700 text-white" : "bg-gray-100 text-gray-500"
             )}
           >
@@ -171,7 +171,7 @@ export default function StylePage() {
             <h4 className="mb-2 text-xs font-bold text-gray-500 uppercase">{t("keywords")}</h4>
             <div className="flex flex-wrap gap-1.5">
               {selectedStyle.keywords.map((kw) => (
-                <span key={kw} className="rounded-full bg-brand-teal-800/10 px-2.5 py-0.5 text-[10px] font-medium text-brand-teal-800">{d(kw)}</span>
+                <span key={kw} className="rounded-full bg-brand-teal-800/10 px-2.5 py-0.5 text-[11px] font-medium text-brand-teal-800">{d(kw)}</span>
               ))}
             </div>
           </div>
@@ -338,7 +338,7 @@ export default function StylePage() {
                           }}
                         />
                         {isPremiumStyle && (
-                          <div className="absolute top-2 right-2 rounded-full bg-brand-amber-500 px-2 py-0.5 text-[9px] font-bold text-white shadow-sm">
+                          <div className="absolute top-2 right-2 rounded-full bg-brand-amber-500 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
                             Premium
                           </div>
                         )}
@@ -406,7 +406,7 @@ export default function StylePage() {
 
               {/* Color Palette */}
               <section className="mb-8">
-                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
+                <h3 className="mb-4 text-[11px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
                   {t("palette")}
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 md:gap-5">
@@ -416,7 +416,7 @@ export default function StylePage() {
                         className="h-14 w-14 rounded-full border-2 border-brand-bone-300 shadow-card hover:scale-105 transition-transform"
                         style={{ backgroundColor: swatch.color }}
                       />
-                      <span className="text-[10px] font-medium text-brand-gray">
+                      <span className="text-[11px] font-medium text-brand-gray">
                         {d(swatch.label)}
                       </span>
                     </div>
@@ -426,7 +426,7 @@ export default function StylePage() {
 
               {/* Primary Materials — circular swatches */}
               <section className="mb-8">
-                <h3 className="mb-4 text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
+                <h3 className="mb-4 text-[11px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
                   {t("materials")}
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 md:gap-5">
@@ -451,7 +451,7 @@ export default function StylePage() {
                             </div>
                           )}
                         </div>
-                        <span className="text-[10px] font-bold text-brand-gray uppercase tracking-wider">
+                        <span className="text-[11px] font-bold text-brand-gray uppercase tracking-wider">
                           {abbrev}
                         </span>
                       </div>
@@ -479,10 +479,10 @@ export default function StylePage() {
                         <div className="text-xs font-bold text-brand-teal-800">
                           {d(product.label)}
                         </div>
-                        <p className="mt-0.5 text-[10px] text-gray-500 leading-relaxed">
+                        <p className="mt-0.5 text-[11px] text-gray-500 leading-relaxed">
                           {d(product.description)}
                         </p>
-                        <span className="mt-2 inline-block rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-500">
+                        <span className="mt-2 inline-block rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-500">
                           {d(product.category)}
                         </span>
                       </div>
@@ -564,7 +564,7 @@ export default function StylePage() {
               <div className="rounded-lg border border-gray-200 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-gray-500">{t("currentTier")}</span>
-                  <span className="rounded-full bg-brand-teal-800/10 px-2.5 py-0.5 text-[10px] font-bold text-brand-teal-800 uppercase">
+                  <span className="rounded-full bg-brand-teal-800/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-teal-800 uppercase">
                     {t(`tier_${selectedStyle.tier}`)}
                   </span>
                 </div>

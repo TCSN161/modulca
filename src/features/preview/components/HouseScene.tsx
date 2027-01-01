@@ -90,7 +90,7 @@ export default function HouseScene({ modules, layout, selected, onPick, onMenu }
               {/* all rooms look the same from outside: their names, with the colour of the plan */}
               {house.length > 1 && (
                 <Html center position={[0, size[1] / 2 + 0.35, 0]} zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-                  <span className="flex items-center gap-1 whitespace-nowrap rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-brand-charcoal shadow-sm">
+                  <span className="flex items-center gap-1 whitespace-nowrap rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-brand-charcoal shadow-sm">
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: MODULE_TYPES.find((t) => t.id === h.module.moduleType)?.color ?? "#888" }} />
                     {roomLabel(h.module.moduleType, h.module.label)}
                   </span>

@@ -175,7 +175,7 @@ export function LockedProjectView({ projectId }: { projectId: string }) {
                 [t("view.updated"), formatPlanDate(summary.updatedAt, locale) || "—"],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-[12px] bg-brand-bone-200 p-4">
-                  <dt className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">{k}</dt>
+                  <dt className="text-[11px] font-bold text-brand-gray uppercase tracking-[0.05em]">{k}</dt>
                   <dd className="mt-1 text-lg font-bold text-brand-charcoal">{v}</dd>
                 </div>
               ))}

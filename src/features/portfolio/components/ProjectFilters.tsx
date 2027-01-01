@@ -118,7 +118,7 @@ function Select({
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex flex-col text-[10px]">
+    <label className="flex flex-col text-[11px]">
       <span className="font-bold text-brand-gray uppercase tracking-[0.08em] mb-1">{label}</span>
       <select
         value={value}

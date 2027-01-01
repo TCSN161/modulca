@@ -207,7 +207,7 @@ function ModuleInfoPanel({
           <button
             key={section}
             onClick={() => toggleSection(section)}
-            className={`flex-1 rounded-md px-2 py-1 text-[10px] font-medium capitalize transition-colors ${
+            className={`flex-1 rounded-md px-2 py-1 text-[11px] font-medium capitalize transition-colors ${
               activeSection === section
                 ? "bg-brand-teal-800 text-white"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -450,7 +450,7 @@ export default function Scene3D() {
               <>
                 <div className="px-3 py-1.5 border-b border-gray-100">
                   <span className="text-xs font-bold text-brand-teal-800">{mod ? roomLabel(mod.moduleType, mod.label) : tx("Module")}</span>
-                  <span className="text-[10px] text-gray-400 ml-1">{mod ? typeName(mod.moduleType) : null}</span>
+                  <span className="text-[11px] text-gray-400 ml-1">{mod ? typeName(mod.moduleType) : null}</span>
                 </div>
                 <button
                   onClick={() => {

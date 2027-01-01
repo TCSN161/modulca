@@ -53,7 +53,7 @@ export default function FeeTracker() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{tx("Fee Model")}</label>
+              <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{tx("Fee Model")}</label>
               <select
                 value={feeSnapshot.feeModel}
                 onChange={(e) => updateFeeSnapshot({ feeModel: e.target.value as any })}
@@ -66,7 +66,7 @@ export default function FeeTracker() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{tx("Total Fee")} (&euro;)</label>
+              <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{tx("Total Fee")} (&euro;)</label>
               <input
                 type="number"
                 value={totalFee || ""}
@@ -80,7 +80,7 @@ export default function FeeTracker() {
           {feeSnapshot.feeModel === "percentage" && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{tx("Construction Cost")}</label>
+                <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{tx("Construction Cost")}</label>
                 <input
                   type="number"
                   value={feeSnapshot.constructionCost || ""}
@@ -93,7 +93,7 @@ export default function FeeTracker() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{tx("Fee % (5-15%)")}</label>
+                <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{tx("Fee % (5-15%)")}</label>
                 <input
                   type="number"
                   value={feeSnapshot.feePercentage || ""}
@@ -110,7 +110,7 @@ export default function FeeTracker() {
 
           {(feeSnapshot.feeModel === "hourly" || feeSnapshot.feeModel === "hybrid") && (
             <div>
-              <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{tx("Hourly Rate")} (&euro;)</label>
+              <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{tx("Hourly Rate")} (&euro;)</label>
               <input
                 type="number"
                 value={feeSnapshot.hourlyRate || ""}
@@ -124,7 +124,7 @@ export default function FeeTracker() {
           {/* Fee allocation by phase */}
           {totalFee > 0 && (
             <div className="mt-3">
-              <h4 className="mb-2 text-[10px] font-bold text-gray-500 uppercase">{tx("Phase Budget Allocation")}</h4>
+              <h4 className="mb-2 text-[11px] font-bold text-gray-500 uppercase">{tx("Phase Budget Allocation")}</h4>
               <div className="space-y-1">
                 {PHASE_DEFINITIONS.map((def) => {
                   const phase = project.phases[def.id];
@@ -132,7 +132,7 @@ export default function FeeTracker() {
                   const spent = phase.feeSpent;
                   const pct = budget > 0 ? Math.min(100, Math.round((spent / budget) * 100)) : 0;
                   return (
-                    <div key={def.id} className="flex items-center gap-2 text-[10px]">
+                    <div key={def.id} className="flex items-center gap-2 text-[11px]">
                       <span className="w-32 text-gray-600 truncate">{tx(def.label)}</span>
                       <div className="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
                         <div
@@ -147,7 +147,7 @@ export default function FeeTracker() {
                     </div>
                   );
                 })}
-                <div className="flex items-center gap-2 border-t border-gray-100 pt-1 text-[10px] font-bold">
+                <div className="flex items-center gap-2 border-t border-gray-100 pt-1 text-[11px] font-bold">
                   <span className="w-32 text-gray-700">{tx("Total")}</span>
                   <div className="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
                     <div
@@ -209,7 +209,7 @@ export default function FeeTracker() {
                 {tx("Log")}
               </button>
             </div>
-            <label className="flex items-center gap-1.5 text-[10px] text-gray-500">
+            <label className="flex items-center gap-1.5 text-[11px] text-gray-500">
               <input
                 type="checkbox"
                 checked={newEntry.billable}
@@ -229,14 +229,14 @@ export default function FeeTracker() {
                 const phase = PHASE_DEFINITIONS.find((d) => d.id === entry.phaseId);
                 return (
                   <div key={entry.id} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-gray-50 group">
-                    <span className="text-[10px] text-gray-400 w-16">{entry.date}</span>
-                    <span className="text-[10px] font-medium text-brand-teal-700 w-8">{entry.hours}h</span>
-                    <span className="flex-1 text-[10px] text-gray-600 truncate">{entry.description}</span>
-                    <span className="text-[9px] text-gray-400">{phase && tx(phase.label)}</span>
-                    {!entry.billable && <span className="text-[8px] text-gray-500">{tx("NB")}</span>}
+                    <span className="text-[11px] text-gray-400 w-16">{entry.date}</span>
+                    <span className="text-[11px] font-medium text-brand-teal-700 w-8">{entry.hours}h</span>
+                    <span className="flex-1 text-[11px] text-gray-600 truncate">{entry.description}</span>
+                    <span className="text-[11px] text-gray-400">{phase && tx(phase.label)}</span>
+                    {!entry.billable && <span className="text-[11px] text-gray-500">{tx("NB")}</span>}
                     <button
                       onClick={() => removeTimeEntry(entry.id)}
-                      className="text-[10px] text-red-400 opacity-0 group-hover:opacity-100"
+                      className="text-[11px] text-red-400 opacity-0 group-hover:opacity-100"
                     >
                       &times;
                     </button>

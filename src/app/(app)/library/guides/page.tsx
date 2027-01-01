@@ -73,7 +73,7 @@ function DifficultyBadge({ level }: { level: string }) {
     advanced: "bg-red-50 text-red-700",
   };
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium capitalize ${colors[level] || colors.beginner}`}>
+    <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${colors[level] || colors.beginner}`}>
       {tx(level)}
     </span>
   );
@@ -110,7 +110,7 @@ export default function GuidesPage() {
             <span className="hidden sm:inline-block text-xs text-gray-400">|</span>
             <Link href="/library" className="hidden sm:inline-block text-sm text-gray-500 hover:text-brand-teal-800">{tx("Library")}</Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">›</span>
-            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">{tx("Practical Guides")}</h1>
+            <h1 className="sr-only sm:not-sr-only sm:inline-block text-sm font-semibold text-gray-700">{tx("Practical Guides")}</h1>
           </div>
           <AuthNav />
         </div>
@@ -181,12 +181,12 @@ export default function GuidesPage() {
               <div className="mt-auto pt-3 flex items-center justify-between">
                 <div className="flex flex-wrap gap-1">
                   {guide.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500">
+                    <span key={tag} className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <span className="text-[10px] text-gray-400">{guide.readTime}</span>
+                <span className="text-[11px] text-gray-400">{guide.readTime}</span>
               </div>
             </Link>
           ))}

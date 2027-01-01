@@ -3,7 +3,6 @@
 import { useCallback } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import ToolsSidebar from "./ToolsSidebar";
 import Inspector from "./Inspector";
 import StepNav from "@/features/design/components/shared/StepNav";
 import MobileStepFooter from "@/features/design/components/shared/MobileStepFooter";
@@ -65,11 +64,6 @@ export default function PreviewPage() {
 
       {/* Main Content */}
       <div className="flex flex-1 overflow-hidden">
-        {/* Left — tools sidebar (desktop only) */}
-        <div className="hidden md:block">
-          <ToolsSidebar />
-        </div>
-
         {/* Center — 3D scene */}
         <main className="flex-1 relative">
           <Scene3D />
@@ -77,22 +71,6 @@ export default function PreviewPage() {
           {/* 5.38: garden sketch around the modules */}
           <div className="absolute left-2 right-2 top-2 flex md:left-4 md:right-auto md:top-4">
             {hasModules && <GardenPicker />}
-          </div>
-
-          {/* Keyboard shortcuts hint (desktop only) */}
-          <div className="hidden md:flex absolute bottom-4 left-4 items-center gap-3 rounded-lg bg-white/90 px-4 py-2 shadow-sm backdrop-blur-sm">
-            {[
-              { key: "G", label: "Move" },
-              { key: "S", label: "Scale" },
-              { key: "R", label: "Rotate" },
-            ].map((s) => (
-              <span key={s.key} className="flex items-center gap-1.5 text-xs text-gray-500">
-                <kbd className="rounded border border-gray-300 bg-gray-50 px-1.5 py-0.5 text-[10px] font-mono font-bold text-gray-600">
-                  {s.key}
-                </kbd>
-                {tx(s.label)}
-              </span>
-            ))}
           </div>
 
           {/* Zoom controls */}

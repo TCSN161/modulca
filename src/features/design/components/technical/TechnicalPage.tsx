@@ -261,7 +261,7 @@ export default function TechnicalPage() {
 
           {/* Drawing info */}
           <div className="mb-5 rounded-lg bg-gray-50 p-3 space-y-2">
-            <div className="text-[10px] font-bold text-gray-400 uppercase">
+            <div className="text-[11px] font-bold text-gray-400 uppercase">
               {tx("Drawing Info")}
             </div>
             <div className="flex justify-between text-xs text-gray-600">
@@ -282,7 +282,7 @@ export default function TechnicalPage() {
 
           {/* Drawing Standards */}
           <div className="mb-5 rounded-lg bg-gray-50 p-3 space-y-2">
-            <div className="text-[10px] font-bold text-gray-400 uppercase">
+            <div className="text-[11px] font-bold text-gray-400 uppercase">
               {tx("Drawing Standards")}
             </div>
             <div className="text-xs text-gray-600">ISO 128</div>
@@ -351,7 +351,7 @@ export default function TechnicalPage() {
                   <div className="text-xs font-bold text-brand-teal-800 group-hover:text-brand-teal-900">
                     {tx("Construction Manual")}
                   </div>
-                  <div className="text-[10px] text-brand-teal-600 mt-0.5">
+                  <div className="text-[11px] text-brand-teal-600 mt-0.5">
                     {tx("Standards, dimensions, regulations")}
                   </div>
                 </div>
@@ -370,7 +370,7 @@ export default function TechnicalPage() {
                   <div className="text-xs font-bold text-brand-amber-700 group-hover:text-brand-amber-800">
                     {tx("Permit Tracker")}
                   </div>
-                  <div className="text-[10px] text-brand-amber-600 mt-0.5">
+                  <div className="text-[11px] text-brand-amber-600 mt-0.5">
                     {tx("Building authorization process")}
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export default function TechnicalPage() {
                 <div className="text-xs font-bold text-brand-olive-700 group-hover:text-brand-olive-800">
                   {tx("AI Architect Consultant")}
                 </div>
-                <div className="text-[10px] text-brand-olive-600 mt-0.5">
+                <div className="text-[11px] text-brand-olive-600 mt-0.5">
                   {tx("Neufert-based planning advice")}
                 </div>
               </div>
@@ -482,7 +482,7 @@ export default function TechnicalPage() {
 
               {/* MEP summary */}
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
+                <div className="text-[11px] font-bold text-gray-400 uppercase">
                   {tx("MEP Summary")}
                 </div>
                 <div className="text-xs text-gray-600">

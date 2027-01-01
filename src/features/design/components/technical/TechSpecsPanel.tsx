@@ -44,7 +44,7 @@ type Lang = keyof LocalText;
 function Box({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-      <div className="text-[10px] font-bold text-gray-400 uppercase">{title}</div>
+      <div className="text-[11px] font-bold text-gray-400 uppercase">{title}</div>
       {children}
     </div>
   );
@@ -62,7 +62,7 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 function LayerTable({ title, layers, u, lang }: { title: string; layers: Layer[]; u: number; lang: Lang }) {
   return (
     <div>
-      <div className="flex justify-between text-[10px] font-semibold text-gray-500">
+      <div className="flex justify-between text-[11px] font-semibold text-gray-500">
         <span>{title}</span>
         <span>U ≈ {u.toString().replace(".", lang === "en" ? "." : ",")} ({UI.estimate[lang]})</span>
       </div>
@@ -136,7 +136,7 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
             strong={v === variant}
           />
         ))}
-        <div className="text-[10px] text-gray-500" data-testid="height-stack">{HEIGHT_STACK_TEXT[lang]}</div>
+        <div className="text-[11px] text-gray-500" data-testid="height-stack">{HEIGHT_STACK_TEXT[lang]}</div>
       </Box>
 
       <Box title={UI.structure[lang]}>
@@ -162,7 +162,7 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
                   role="radio"
                   aria-checked={t.id === tierId}
                   onClick={() => setTier(t.id)}
-                  className={`flex-1 px-1 py-0.5 text-[10px] rounded font-medium transition-colors ${
+                  className={`flex-1 px-1 py-0.5 text-[11px] rounded font-medium transition-colors ${
                     t.id === tierId ? "bg-brand-amber-500 text-white" : "bg-gray-200 text-gray-500 hover:bg-gray-300"
                   }`}
                 >
@@ -170,10 +170,10 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
                 </button>
               ))}
             </div>
-            <div className="text-[10px] text-gray-500">{tier.use[lang]}</div>
+            <div className="text-[11px] text-gray-500">{tier.use[lang]}</div>
             <TierPitchRow tier={tierId} lang={lang} />
             {tier.status === "after-mvp" && (
-              <div className="text-[10px] font-semibold text-brand-amber-700" data-testid="tier-after-mvp">{UI.afterMvp[lang]}</div>
+              <div className="text-[11px] font-semibold text-brand-amber-700" data-testid="tier-after-mvp">{UI.afterMvp[lang]}</div>
             )}
             <LayerTable title={UI.wall[lang]} layers={wallLayers(tierId, isTimberLined(module))} u={tier.u.wall} lang={lang} />
             <LayerTable title={UI.floor[lang]} layers={tier.floor} u={tier.u.floor} lang={lang} />
@@ -186,7 +186,7 @@ export default function TechSpecsPanel({ module, floorLabel, wallLabel, tier: ti
         </>
       )}
 
-      <p className="text-[10px] italic text-brand-amber-700">{DRAFT_NOTE[lang]}</p>
+      <p className="text-[11px] italic text-brand-amber-700">{DRAFT_NOTE[lang]}</p>
     </div>
   );
 }

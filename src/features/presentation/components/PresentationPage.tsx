@@ -171,7 +171,7 @@ export default function PresentationPage() {
     return (
       <div className="flex h-screen items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-500">{t("ui.noModules")}</p>
+          <h1 className="text-base font-normal text-gray-500">{t("ui.noModules")}</h1>
           <Link href={`/project/${projectId}/land`} className="mt-4 inline-block rounded-lg bg-brand-amber-500 px-4 py-2 text-sm font-semibold text-white">
             {t("ui.placeModules")}
           </Link>
@@ -260,7 +260,7 @@ export default function PresentationPage() {
 
           {/* Presentation language (BUG-ST32) */}
           <div className="mb-4">
-            <label htmlFor="presentation-locale" className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{t("ui.language")}</label>
+            <label htmlFor="presentation-locale" className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{t("ui.language")}</label>
             <select
               id="presentation-locale"
               value={locale}
@@ -275,7 +275,7 @@ export default function PresentationPage() {
 
           {/* Project Name */}
           <div className="mb-4">
-            <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{t("ui.projectName")}</label>
+            <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{t("ui.projectName")}</label>
             <input
               type="text"
               value={projectName}
@@ -286,7 +286,7 @@ export default function PresentationPage() {
 
           {/* Client Name */}
           <div className="mb-4">
-            <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{t("ui.clientName")}</label>
+            <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{t("ui.clientName")}</label>
             <input
               type="text"
               value={clientName}
@@ -298,7 +298,7 @@ export default function PresentationPage() {
 
           {/* Template Selector */}
           <div className="mb-5">
-            <label className="mb-2 block text-[10px] font-bold text-gray-400 uppercase">{t("ui.template")}</label>
+            <label className="mb-2 block text-[11px] font-bold text-gray-400 uppercase">{t("ui.template")}</label>
             <div className="space-y-2">
               {(Object.keys(TEMPLATES) as PresentationTemplate[]).map((key) => (
                 <button
@@ -317,7 +317,7 @@ export default function PresentationPage() {
                     />
                     <span className="text-xs font-semibold text-gray-800">{t(`template.${key}.label`)}</span>
                   </div>
-                  <p className="mt-1 text-[10px] text-gray-400">{t(`template.${key}.desc`)}</p>
+                  <p className="mt-1 text-[11px] text-gray-400">{t(`template.${key}.desc`)}</p>
                 </button>
               ))}
             </div>
@@ -325,7 +325,7 @@ export default function PresentationPage() {
 
           {/* Slide Toggle */}
           <div className="mb-5">
-            <label className="mb-2 block text-[10px] font-bold text-gray-400 uppercase">
+            <label className="mb-2 block text-[11px] font-bold text-gray-400 uppercase">
               {t("ui.slidesCount", { enabled: enabledSlides.length, total: slides.length })}
             </label>
             <div className="space-y-1">
@@ -336,7 +336,7 @@ export default function PresentationPage() {
                 >
                   <div>
                     <span className="text-xs font-medium text-gray-700">{t(`slide.${slide.id}.label`)}</span>
-                    <p className="text-[9px] text-gray-400">{t(`slide.${slide.id}.desc`)}</p>
+                    <p className="text-[11px] text-gray-400">{t(`slide.${slide.id}.desc`)}</p>
                   </div>
                   <button
                     type="button"
@@ -453,7 +453,7 @@ export default function PresentationPage() {
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold rounded bg-gray-100 px-1.5 py-0.5 text-gray-500">{i + 1}</span>
+                  <span className="text-[11px] font-bold rounded bg-gray-100 px-1.5 py-0.5 text-gray-500">{i + 1}</span>
                   <span className={`text-xs ${activeSlide === slide.id ? "font-semibold text-brand-teal-800" : "text-gray-600"}`}>
                     {t(`slide.${slide.id}.label`)}
                   </span>
@@ -463,7 +463,7 @@ export default function PresentationPage() {
           </div>
 
           <div className="mt-6 rounded-lg bg-gray-50 p-3">
-            <p className="text-[10px] font-bold text-gray-400 uppercase mb-2">{t("ui.quickStats")}</p>
+            <p className="text-[11px] font-bold text-gray-400 uppercase mb-2">{t("ui.quickStats")}</p>
             <div className="space-y-1 text-xs text-gray-600">
               <div className="flex justify-between"><span>{t("ui.statModules")}</span><span className="font-medium">{modules.length}</span></div>
               <div className="flex justify-between"><span>{t("ui.statArea")}</span><span className="font-medium">{t.num(cost.totalArea)} m²</span></div>

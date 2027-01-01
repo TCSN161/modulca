@@ -36,8 +36,8 @@ export default function GardenExtras({ layout }: { layout: SiteLayout | null }) 
               </button>
             ))}
           </div>
-          {missing.length > 0 && <p className="text-[10px] leading-snug text-brand-amber-700">{T.noRoom[lang]} {missing.map((e) => EXTRA_TEXT[e][lang].toLowerCase()).join(", ")}.</p>}
-          {(on.includes("deck") || on.includes("pergola")) && <p className="text-[10px] leading-snug text-gray-500">{T.roof[lang]}</p>}
+          {missing.length > 0 && <p className="text-[11px] leading-snug text-brand-amber-700">{T.noRoom[lang]} {missing.map((e) => EXTRA_TEXT[e][lang].toLowerCase()).join(", ")}.</p>}
+          {(on.includes("deck") || on.includes("pergola")) && <p className="text-[11px] leading-snug text-gray-500">{T.roof[lang]}</p>}
         </>
       )}
     </div>

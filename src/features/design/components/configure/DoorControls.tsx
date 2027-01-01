@@ -48,7 +48,7 @@ function Choice<V extends string>({ label, value, options, text, onPick, testId 
 }) {
   return (
     <div className="flex items-center gap-1" data-testid={testId}>
-      <span className="min-w-[62px] text-[9px] text-gray-400">{label}:</span>
+      <span className="min-w-[62px] text-[11px] text-gray-400">{label}:</span>
       <div className="flex flex-1 gap-0.5">
         {options.map((o) => (
           <button
@@ -56,7 +56,7 @@ function Choice<V extends string>({ label, value, options, text, onPick, testId 
             type="button"
             aria-pressed={o === value}
             onClick={() => onPick(o)}
-            className={`flex-1 rounded px-1 py-0.5 text-[9px] font-medium transition-colors ${
+            className={`flex-1 rounded px-1 py-0.5 text-[11px] font-medium transition-colors ${
               o === value ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"
             }`}
           >
@@ -103,21 +103,21 @@ export default function DoorControls({ mod, side }: { mod: ModuleConfig; side: W
         text={(v) => swingText[v][lang]} onPick={(swing) => pick({ swing })} testId="door-swing" />
       <Choice<DoorHinge> label={DOOR_UI.hinge[lang]} value={door.hinge} options={DOOR_HINGES}
         text={(v) => DOOR_UI[v][lang]} onPick={(hinge) => pick({ hinge })} testId="door-hinge" />
-      <p className="text-[9px] text-gray-400">({(next ? DOOR_UI.fromNextRoom : DOOR_UI.fromOutside)[lang]})</p>
+      <p className="text-[11px] text-gray-400">({(next ? DOOR_UI.fromNextRoom : DOOR_UI.fromOutside)[lang]})</p>
       {chosen ? (
         <button type="button" onClick={() => setDoor(mod.row, mod.col, side, null)} data-testid="door-auto"
-          className="text-[9px] font-medium text-brand-teal-700 underline hover:text-brand-teal-800">
+          className="text-[11px] font-medium text-brand-teal-700 underline hover:text-brand-teal-800">
           {DOOR_UI.backToAuto[lang]}
         </button>
       ) : (
-        <p className="text-[9px] text-gray-400" data-testid="door-is-auto">{DOOR_UI.auto[lang]}</p>
+        <p className="text-[11px] text-gray-400" data-testid="door-is-auto">{DOOR_UI.auto[lang]}</p>
       )}
       {findings.length === 0 ? (
-        <p className="text-[9px] text-green-700" data-testid="door-ok">{DOOR_UI.ok[lang]}</p>
+        <p className="text-[11px] text-green-700" data-testid="door-ok">{DOOR_UI.ok[lang]}</p>
       ) : (
         <ul className="space-y-0.5" data-testid="door-findings">
           {findings.map((f) => (
-            <li key={f.key} className="text-[9px] leading-snug text-red-700">
+            <li key={f.key} className="text-[11px] leading-snug text-red-700">
               {f.text}{f.items && <span className="text-gray-500"> · {f.items}</span>}
             </li>
           ))}

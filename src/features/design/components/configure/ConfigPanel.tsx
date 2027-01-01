@@ -84,7 +84,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
     <div className="flex h-full flex-col overflow-y-auto">
       {/* Header */}
       <div className="border-b border-gray-200 p-5">
-        <div className="text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+        <div className="text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
           {tx("Module Configuration")}
         </div>
         <h2 className="mt-1 text-xl font-bold text-brand-teal-800">
@@ -154,7 +154,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                           {text.name}
                         </span>
                         {preset.tier === "premium" && (
-                          <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-brand-amber-700 uppercase">
+                          <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-brand-amber-700 uppercase">
                             {tx("Premium")}
                           </span>
                         )}
@@ -214,7 +214,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                       className="h-12 w-12 rounded-lg"
                       style={{ backgroundColor: f.color }}
                     />
-                    <span className="text-[10px] font-bold text-gray-600 uppercase">
+                    <span className="text-[11px] font-bold text-gray-600 uppercase">
                       {tx(f.label)}
                     </span>
                   </button>
@@ -246,7 +246,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                       className="h-12 w-12 rounded-lg border border-gray-200"
                       style={{ backgroundColor: w.color }}
                     />
-                    <span className="text-[10px] font-bold text-gray-600 uppercase">
+                    <span className="text-[11px] font-bold text-gray-600 uppercase">
                       {tx(w.label)}
                     </span>
                   </button>
@@ -264,14 +264,14 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
             <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider">
               {tx("Fixtures & Installations")}
             </h4>
-            <p className="text-[10px] text-gray-400">
+            <p className="text-[11px] text-gray-400">
               {tx("Toggle fixtures for this module. These affect cost and technical drawings.")}
             </p>
             {(["electrical", "plumbing", "smart"] as const).map((cat) => {
               const items = FIXTURE_OPTIONS.filter((f) => f.category === cat);
               return (
                 <div key={cat}>
-                  <h5 className="mb-2 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+                  <h5 className="mb-2 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
                     {cat === "electrical" ? tx("Electrical") : cat === "plumbing" ? tx("Plumbing") : tx("Smart Home")}
                   </h5>
                   <div className="space-y-1.5">
@@ -283,7 +283,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                         <div key={fixture.id} className="flex items-center justify-between rounded-lg border border-gray-100 bg-white p-3">
                           <div>
                             <div className="text-sm font-semibold text-brand-teal-800">{tx(fixture.label)}</div>
-                            <div className="text-[10px] text-gray-500">{tx(fixture.description)}</div>
+                            <div className="text-[11px] text-gray-500">{tx(fixture.description)}</div>
                           </div>
                           <button
                             onClick={() => {
@@ -349,7 +349,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
       <div className="border-t border-gray-200 bg-white p-4 md:pr-24">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-semibold text-gray-400 uppercase">
+            <div className="text-[11px] font-semibold text-gray-400 uppercase">
               {tx("Current Configuration")}
             </div>
             <div className="text-sm font-medium text-brand-teal-800">
@@ -358,7 +358,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] font-semibold text-gray-400 uppercase">
+            <div className="text-[11px] font-semibold text-gray-400 uppercase">
               {tx("Module Estimate")}
             </div>
             <div className="text-xl font-bold text-brand-amber-600">

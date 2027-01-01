@@ -34,7 +34,7 @@ function PinVisual({ pin }: { pin: StylePin }) {
           </span>
         </div>
       )}
-      <span className="relative rounded bg-white/80 px-2 py-0.5 text-[9px] font-bold text-gray-600 uppercase backdrop-blur-sm">
+      <span className="relative rounded bg-white/80 px-2 py-0.5 text-[11px] font-bold text-gray-600 uppercase backdrop-blur-sm">
         {tx(pin.cat)}
       </span>
     </div>
@@ -76,13 +76,13 @@ export default function RenderGallery({
               <div className="p-3">
                 <div className="text-xs font-semibold text-brand-teal-800">{tx(pin.label)}</div>
                 <div className="mt-1 flex items-center justify-between">
-                  <span className="text-[10px] text-gray-400">{tx(styleLabel)}</span>
+                  <span className="text-[11px] text-gray-400">{tx(styleLabel)}</span>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       onTogglePin(pin.label);
                     }}
-                    className={`rounded-full px-2 py-0.5 text-[9px] font-bold transition-colors ${
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${
                       savedPins.has(pin.label)
                         ? "bg-brand-amber-500 text-white"
                         : "bg-brand-amber-50 text-brand-amber-600 hover:bg-brand-amber-100"

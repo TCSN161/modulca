@@ -186,7 +186,7 @@ export default function Toolbar() {
               onChange={(e) => handleRotation(Number(e.target.value))}
               className="mt-1 w-full accent-brand-amber-500"
             />
-            <div className="flex justify-between text-[10px] text-gray-400 mt-0.5">
+            <div className="flex justify-between text-[11px] text-gray-400 mt-0.5">
               <span>-90°</span>
               <button
                 onClick={() => handleRotation(0)}

@@ -100,13 +100,13 @@ export default function RuleWarningsPanel({ module, house, labels, onHover }: Pr
       <div className="mb-2 flex items-center gap-2">
         <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">{RULE_UI.title[lang]}</h3>
         <span
-          className="rounded bg-gray-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-gray-500"
+          className="rounded bg-gray-100 px-1.5 py-0.5 text-[11px] font-bold uppercase text-gray-500"
           title={RULE_UI.draftHint[lang]}
         >
           {RULE_UI.draft[lang]}
         </span>
         {result.modules > 1 && (
-          <span className="rounded bg-brand-teal-50 px-1.5 py-0.5 text-[9px] font-bold text-brand-teal-700" data-testid="room-modules">
+          <span className="rounded bg-brand-teal-50 px-1.5 py-0.5 text-[11px] font-bold text-brand-teal-700" data-testid="room-modules">
             {RULE_UI.roomOf[lang].replace("{n}", String(result.modules))}
           </span>
         )}
@@ -138,7 +138,7 @@ export default function RuleWarningsPanel({ module, house, labels, onHover }: Pr
                       <span className={`font-semibold ${st.text}`}>{SEVERITY_TEXT[v.severity][lang]}:</span>{" "}
                       {rule?.text[lang] ?? v.ruleId}
                     </div>
-                    <div className="text-[10px] text-gray-400">
+                    <div className="text-[11px] text-gray-400">
                       {v.ruleId}
                       {v.items.length > 0 && <> · {v.items.map((id) => allLabels[id] ?? id).join(", ")}</>}
                       {v.measured !== undefined && v.required !== undefined && rule?.check.type !== "windowHeight" && (
@@ -148,7 +148,7 @@ export default function RuleWarningsPanel({ module, house, labels, onHover }: Pr
                     {fixable(v) && (
                       <button
                         onClick={() => makeSolid(fixable(v)!)}
-                        className="mt-0.5 text-[10px] font-semibold text-brand-teal-700 underline hover:text-brand-teal-900"
+                        className="mt-0.5 text-[11px] font-semibold text-brand-teal-700 underline hover:text-brand-teal-900"
                         data-testid="make-wall-solid"
                       >
                         {RULE_UI.makeSolid[lang].replace("{side}", DIR_TEXT[fixable(v)!][lang])}
@@ -161,7 +161,7 @@ export default function RuleWarningsPanel({ module, house, labels, onHover }: Pr
           })}
         </ul>
       )}
-      <p className="mt-2 text-[9px] leading-snug text-gray-400">{RULE_UI.draftHint[lang]}</p>
+      <p className="mt-2 text-[11px] leading-snug text-gray-400">{RULE_UI.draftHint[lang]}</p>
     </section>
   );
 }

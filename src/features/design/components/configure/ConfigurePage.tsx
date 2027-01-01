@@ -87,10 +87,10 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 p-3">
       {/* Module Inspection */}
       <div>
-        <h3 className="mb-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="mb-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
           {tx("Module Info")}
         </h3>
         <div
@@ -129,7 +129,7 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
 
       {/* Wall Configuration */}
       <div>
-        <h3 className="mb-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="mb-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
           {tx("Wall Config")}
         </h3>
         <div className="space-y-2">
@@ -141,13 +141,13 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
             return (
               <div key={side} className="rounded-md border border-gray-100 bg-white p-2">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] font-bold text-gray-500 uppercase">
+                  <span className="text-[11px] font-bold text-gray-500 uppercase">
                     {td(`side_${side}`)}
                     {interior && (
                       <span className="ml-1 text-amber-500 font-normal normal-case">{tx("(interior)")}</span>
                     )}
                   </span>
-                  <span className={`text-[10px] font-semibold ${price > 0 ? "text-red-500" : price < 0 ? "text-green-600" : "text-gray-400"}`}>
+                  <span className={`text-[11px] font-semibold ${price > 0 ? "text-red-500" : price < 0 ? "text-green-600" : "text-gray-400"}`}>
                     {wallPriceLabel(mod.moduleType, current, eur, tx("included"))}
                   </span>
                 </div>
@@ -167,7 +167,7 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
                 {/* Wall thickness selector — only for physical walls */}
                 {current !== "none" && (
                   <div className="mt-1 flex items-center gap-1">
-                    <span className="text-[9px] text-gray-400 min-w-[50px]">{tx("Thickness")}:</span>
+                    <span className="text-[11px] text-gray-400 min-w-[50px]">{tx("Thickness")}:</span>
                     <div className="flex gap-0.5 flex-1">
                       {THICKNESS_OPTIONS.map((t) => {
                         const active = thickness[side] === t;
@@ -176,7 +176,7 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
                           <button
                             key={t}
                             onClick={() => updateWallThickness(mod.row, mod.col, side, t)}
-                            className={`flex-1 rounded px-1 py-0.5 text-[9px] font-medium transition-colors ${
+                            className={`flex-1 rounded px-1 py-0.5 text-[11px] font-medium transition-colors ${
                               active
                                 ? "bg-brand-teal-600 text-white"
                                 : "bg-gray-100 text-gray-500 hover:bg-gray-200"
@@ -195,14 +195,14 @@ function WallSidebar({ mod }: { mod: ModuleConfig }) {
           })}
         </div>
         {/* Wall pricing impact total */}
-        <div className="mt-2 flex items-center justify-between rounded-md bg-gray-50 px-2 py-1.5 text-[10px]">
+        <div className="mt-2 flex items-center justify-between rounded-md bg-gray-50 px-2 py-1.5 text-[11px]">
           <span className="font-semibold text-gray-500 uppercase">{tx("Wall Impact")}</span>
           <span className={`font-bold ${wallCost > 0 ? "text-red-500" : wallCost < 0 ? "text-green-600" : "text-gray-400"}`}>
             {wallCost > 0 ? "+" : ""}{eur(wallCost)}
           </span>
         </div>
         {thicknessCost > 0 && (
-          <div className="mt-1 flex items-center justify-between rounded-md bg-amber-50 px-2 py-1.5 text-[10px]">
+          <div className="mt-1 flex items-center justify-between rounded-md bg-amber-50 px-2 py-1.5 text-[11px]">
             <span className="font-semibold text-amber-700 uppercase">{tx("Insulation Upgrade")}</span>
             <span className="font-bold text-amber-600">+{eur(thicknessCost)}</span>
           </div>

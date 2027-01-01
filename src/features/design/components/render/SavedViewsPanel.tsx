@@ -95,7 +95,7 @@ export default function SavedViewsPanel({ projectId, resolution }: { projectId: 
 
   return (
     <section className="mx-auto w-full rounded-2xl border border-gray-200 bg-white p-3" style={{ maxWidth: 800 }} data-testid="saved-views">
-      <h3 className="mb-2 text-[10px] font-bold uppercase text-gray-500">
+      <h3 className="mb-2 text-[11px] font-bold uppercase text-gray-500">
         {t("saved3d.title")} ({views.length})
       </h3>
       <ul className="flex gap-2 overflow-x-auto pb-1">
@@ -111,22 +111,22 @@ export default function SavedViewsPanel({ projectId, resolution }: { projectId: 
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={v.thumb} alt={title(v)} className="h-full w-full object-contain" />
               ) : (
-                <span className="text-[10px] text-gray-400">{title(v)}</span>
+                <span className="text-[11px] text-gray-400">{title(v)}</span>
               )}
             </button>
-            <p className="mt-0.5 truncate text-[10px] text-gray-600">{title(v)}{locked(v) ? " 🔒" : ""}</p>
+            <p className="mt-0.5 truncate text-[11px] text-gray-600">{title(v)}{locked(v) ? " 🔒" : ""}</p>
             {confirmId === v.id ? (
               <button
                 onClick={() => {
                   if (openId === v.id) select(null);
                   remove(v.id);
                 }}
-                className="text-[10px] font-semibold text-red-600 underline"
+                className="text-[11px] font-semibold text-red-600 underline"
               >
                 {t("saved3d.confirmDelete")}
               </button>
             ) : (
-              <button onClick={() => setConfirmId(v.id)} disabled={running} className="text-[10px] text-gray-400 underline hover:text-red-600">
+              <button onClick={() => setConfirmId(v.id)} disabled={running} className="text-[11px] text-gray-400 underline hover:text-red-600">
                 {t("saved3d.delete")}
               </button>
             )}
@@ -153,7 +153,7 @@ export default function SavedViewsPanel({ projectId, resolution }: { projectId: 
               onReady={onReady}
             />
           </div>
-          <p className="mt-1 text-center text-[10px] text-gray-400">{t("saved3d.previewNote")}</p>
+          <p className="mt-1 text-center text-[11px] text-gray-400">{t("saved3d.previewNote")}</p>
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
             <span className="text-xs text-gray-500">{t("saved3d.variants")}</span>
@@ -176,7 +176,7 @@ export default function SavedViewsPanel({ projectId, resolution }: { projectId: 
               {progress ? t("saved3d.rendering", { done: progress.done + 1, total: progress.total }) : t("saved3d.render", { count })}
             </button>
           </div>
-          <p className="mt-1 text-center text-[10px] text-gray-400">{t("saved3d.usesRenders", { count })}</p>
+          <p className="mt-1 text-center text-[11px] text-gray-400">{t("saved3d.usesRenders", { count })}</p>
 
           {(error === "quota" || !canRender) && <p role="alert" className="mt-2 text-center text-xs text-red-600">{t("saved3d.quota")}</p>}
           {error && error !== "quota" && <p role="alert" className="mt-2 text-center text-xs text-red-600">{error.message}</p>}
@@ -200,8 +200,8 @@ export default function SavedViewsPanel({ projectId, resolution }: { projectId: 
                     <img src={v.url} alt={`${title(open)} ${i + 1}`} className="w-full rounded-lg" />
                     <AiImageLabel />
                   </a>
-                  <RenderEngineBadge className="mt-0.5 text-center text-[10px] text-gray-500" engine={v.meta.engine} fallbackFrom={v.meta.fallbackFrom} baseNotKept={v.meta.baseNotKept} />
-                  <p className="text-center text-[10px] text-gray-400">{t(`saved3d.stored.${v.stored}`)}</p>
+                  <RenderEngineBadge className="mt-0.5 text-center text-[11px] text-gray-500" engine={v.meta.engine} fallbackFrom={v.meta.fallbackFrom} baseNotKept={v.meta.baseNotKept} />
+                  <p className="text-center text-[11px] text-gray-400">{t(`saved3d.stored.${v.stored}`)}</p>
                 </li>
               ))}
             </ul>

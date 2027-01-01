@@ -290,7 +290,7 @@ export default function QuizPage() {
           <div className="flex items-center gap-4">
             <Link href="/" className="text-lg font-bold text-brand-charcoal">ModulCA</Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">|</span>
-            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">{T.title[lang]}</h1>
+            <h1 className="sr-only sm:not-sr-only sm:inline-block text-sm font-semibold text-gray-700">{T.title[lang]}</h1>
           </div>
           <AuthNav />
         </div>
@@ -369,7 +369,7 @@ export default function QuizPage() {
             </div>
 
             {/* Keyboard hint */}
-            <p className="mt-4 text-center text-[10px] text-gray-500">
+            <p className="mt-4 text-center text-[11px] text-gray-500">
               {fill(T.keyHint[lang], question.options.length)}
             </p>
           </>

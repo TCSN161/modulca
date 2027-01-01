@@ -347,7 +347,7 @@ export default async function ArticlePage({
                   className="rounded-lg border border-gray-100 bg-white p-3 hover:border-brand-teal-200 hover:shadow-sm transition-all"
                 >
                   <div className="text-xs font-semibold text-gray-800">{rel.title}</div>
-                  <div className="mt-1 text-[10px] text-gray-400">{rel.tags.slice(0, 3).join(" · ")}</div>
+                  <div className="mt-1 text-[11px] text-gray-400">{rel.tags.slice(0, 3).join(" · ")}</div>
                 </Link>
               ))}
             </div>

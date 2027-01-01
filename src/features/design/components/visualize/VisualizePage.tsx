@@ -176,7 +176,7 @@ export default function VisualizePage() {
               <h3 className="mb-1 text-xs font-bold text-gray-500 uppercase tracking-wider">
                 {tx("Furniture")}
               </h3>
-              <p className="text-[10px] text-gray-400 mb-3">
+              <p className="text-[11px] text-gray-400 mb-3">
                 {tx("Click a piece in 3D or below to select. Drag in 3D to reposition.")}
               </p>
 
@@ -244,7 +244,7 @@ export default function VisualizePage() {
                           className="h-8 w-8 rounded"
                           style={{ backgroundColor: c.color }}
                         />
-                        <span className="text-[8px] font-bold text-gray-500 uppercase">
+                        <span className="text-[11px] font-bold text-gray-500 uppercase">
                           {tx(c.label)}
                         </span>
                       </button>
@@ -262,7 +262,7 @@ export default function VisualizePage() {
                       { color: selectedItem.color }
                     )
                   }
-                  className="mt-3 text-[10px] text-gray-400 hover:text-brand-teal-800 underline"
+                  className="mt-3 text-[11px] text-gray-400 hover:text-brand-teal-800 underline"
                 >
                   {tx("Reset to default color")}
                 </button>
@@ -280,7 +280,7 @@ export default function VisualizePage() {
               >
                 ↺ {tx("Reset All Furniture Positions")}
               </button>
-              <p className="mt-1.5 text-[9px] text-gray-400">
+              <p className="mt-1.5 text-[11px] text-gray-400">
                 {tx("Resets furniture to default positions if they appear misplaced.")}
               </p>
             </div>
@@ -290,7 +290,7 @@ export default function VisualizePage() {
               <h3 className="mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider">
                 {tx("Controls")}
               </h3>
-              <div className="space-y-1 text-[10px] text-gray-400">
+              <div className="space-y-1 text-[11px] text-gray-400">
                 <div><kbd className="px-1 rounded bg-gray-200 text-gray-600">W</kbd><kbd className="px-1 rounded bg-gray-200 text-gray-600 ml-0.5">A</kbd><kbd className="px-1 rounded bg-gray-200 text-gray-600 ml-0.5">S</kbd><kbd className="px-1 rounded bg-gray-200 text-gray-600 ml-0.5">D</kbd>: {tx("Pan camera")}</div>
                 <div><kbd className="px-1 rounded bg-gray-200 text-gray-600">Q</kbd> / <kbd className="px-1 rounded bg-gray-200 text-gray-600">E</kbd>: {tx("Lower / Raise camera")}</div>
                 <div>{tx("Click: Select furniture")}</div>
@@ -308,7 +308,7 @@ export default function VisualizePage() {
         <main className="flex-1 overflow-hidden relative">
           {/* Mobile touch hint — visible only on small screens */}
           {viewMode === "single" && (
-            <div className="md:hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm text-white text-[10px] pointer-events-none">
+            <div className="md:hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm text-white text-[11px] pointer-events-none">
               {tx("Pinch to zoom · Drag to rotate")}
             </div>
           )}
@@ -382,7 +382,7 @@ export default function VisualizePage() {
               {mobileSidebar === "left" ? (
                 <div className="p-4">
                   <h3 className="mb-1 text-xs font-bold text-gray-500 uppercase tracking-wider">{tx("Furniture")}</h3>
-                  <p className="text-[10px] text-gray-400 mb-3">{tx("Click a piece in 3D or below to select.")}</p>
+                  <p className="text-[11px] text-gray-400 mb-3">{tx("Click a piece in 3D or below to select.")}</p>
                   <div className="space-y-1">
                     {furnitureList.map((item) => {
                       const isSelected = selectedFurniture === item.id;
@@ -423,7 +423,7 @@ export default function VisualizePage() {
                               title={tx(c.label)}
                             >
                               <div className="h-8 w-8 rounded" style={{ backgroundColor: c.color }} />
-                              <span className="text-[8px] font-bold text-gray-500 uppercase">{tx(c.label)}</span>
+                              <span className="text-[11px] font-bold text-gray-500 uppercase">{tx(c.label)}</span>
                             </button>
                           );
                         })}
@@ -446,7 +446,7 @@ export default function VisualizePage() {
                   >
                     ↺ {tx("Reset All Furniture Positions")}
                   </button>
-                  <p className="mt-1.5 text-[9px] text-gray-400">
+                  <p className="mt-1.5 text-[11px] text-gray-400">
                     {tx("Resets furniture to default positions if they appear misplaced.")}
                   </p>
                 </div>

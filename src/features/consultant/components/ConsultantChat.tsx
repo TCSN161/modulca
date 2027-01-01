@@ -170,7 +170,7 @@ export default function ConsultantChat() {
             Modul<span className="text-brand-olive-700">CA</span>
           </span>
         </Link>
-        <StepNav activeStep={8} />
+        <StepNav activeStep={8} heading />
         <Link
           href={`/project/${projectId}/technical`}
           className="shrink-0 rounded-[12px] bg-brand-olive-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-olive-800 transition-colors"
@@ -192,7 +192,7 @@ export default function ConsultantChat() {
               </div>
               <div>
                 <h2 className="text-sm font-bold text-brand-charcoal">{tx("AI Architect")}</h2>
-                <p className="text-[10px] text-brand-gray">{tx("Neufert Standards")}</p>
+                <p className="text-[11px] text-brand-gray">{tx("Neufert Standards")}</p>
               </div>
             </div>
             <p className="text-xs text-brand-gray leading-relaxed">
@@ -212,7 +212,7 @@ export default function ConsultantChat() {
                   <span className="text-sm flex-shrink-0 mt-0.5">{kb.icon}</span>
                   <div>
                     <div className="text-xs font-semibold text-brand-charcoal">{tx(kb.label)}</div>
-                    <div className="text-[10px] text-brand-gray">{tx(kb.desc)}</div>
+                    <div className="text-[11px] text-brand-gray">{tx(kb.desc)}</div>
                   </div>
                 </div>
               ))}
@@ -238,7 +238,7 @@ export default function ConsultantChat() {
 
           {/* Disclaimer */}
           <div className="mt-4 rounded-[12px] border border-brand-olive-200 bg-brand-olive-50 p-3">
-            <p className="text-[10px] text-brand-olive-700 leading-relaxed">
+            <p className="text-[11px] text-brand-olive-700 leading-relaxed">
               <strong>{tx("Note:")}</strong>{" "}
               {tx("This AI provides general architectural guidance based on Neufert standards. Always verify with a licensed architect for your specific project.")}
             </p>
@@ -296,14 +296,14 @@ export default function ConsultantChat() {
                             <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
                           </svg>
                         </div>
-                        <span className="text-[10px] font-bold text-brand-olive-600 uppercase tracking-[0.05em]">
+                        <span className="text-[11px] font-bold text-brand-olive-600 uppercase tracking-[0.05em]">
                           Neufert AI
                         </span>
                       </div>
                     )}
                     <div className="whitespace-pre-wrap">{msg.content}</div>
                     {msg.provider && (
-                      <div className="mt-2 pt-2 border-t border-brand-bone-200/60 flex items-center gap-2 text-[10px] text-brand-gray">
+                      <div className="mt-2 pt-2 border-t border-brand-bone-200/60 flex items-center gap-2 text-[11px] text-brand-gray">
                         <span className="inline-flex items-center gap-1 rounded-full bg-brand-bone-100 px-2 py-0.5">
                           {msg.provider === "groq" && "Groq"}
                           {msg.provider === "openai" && "OpenAI"}
@@ -329,7 +329,7 @@ export default function ConsultantChat() {
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
                         </svg>
                       </div>
-                      <span className="text-[10px] font-bold text-brand-olive-600 uppercase tracking-[0.05em]">
+                      <span className="text-[11px] font-bold text-brand-olive-600 uppercase tracking-[0.05em]">
                         Neufert AI
                       </span>
                     </div>
@@ -401,7 +401,7 @@ export default function ConsultantChat() {
                 )}
               </button>
             </div>
-            <p className="max-w-3xl mx-auto mt-2 text-[10px] text-brand-gray text-center">
+            <p className="max-w-3xl mx-auto mt-2 text-[11px] text-brand-gray text-center">
               {tx("Based on Neufert's Architects' Data. Press Enter to send, Shift+Enter for new line.")}
             </p>
           </div>

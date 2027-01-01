@@ -127,7 +127,7 @@ export default function RatingWidget({
 
       {flash && (
         <span
-          className="text-[10px] text-brand-olive-700 animate-pulse"
+          className="text-[11px] text-brand-olive-700 animate-pulse"
           role="status"
         >
           {flash}

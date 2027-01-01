@@ -31,7 +31,7 @@ export default function ClientBrief() {
             <button
               key={opt.value}
               onClick={() => setClientStatus(opt.value)}
-              className={`rounded-full px-2 py-0.5 text-[9px] font-bold transition-colors ${
+              className={`rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${
                 client.status === opt.value ? opt.color + " ring-1 ring-current" : "bg-gray-50 text-gray-400 hover:bg-gray-100"
               }`}
             >
@@ -54,7 +54,7 @@ export default function ClientBrief() {
           <Field label={tx("How They Found Us")} value={client.source || ""} onChange={(v) => updateClient({ source: v })} placeholder={tx("Referral, website, social...")} />
 
           <div>
-            <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{tx("Budget")}</label>
+            <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{tx("Budget")}</label>
             <div className="flex items-center gap-1">
               <span className="text-xs text-gray-400">&euro;</span>
               <input
@@ -68,7 +68,7 @@ export default function ClientBrief() {
           </div>
 
           <div>
-            <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{tx("Notes")}</label>
+            <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{tx("Notes")}</label>
             <textarea
               value={client.notes}
               onChange={(e) => updateClient({ notes: e.target.value })}
@@ -108,7 +108,7 @@ export default function ClientBrief() {
             />
           </div>
 
-          <div className="rounded-lg bg-amber-50 p-3 text-[10px] text-amber-800">
+          <div className="rounded-lg bg-amber-50 p-3 text-[11px] text-amber-800">
             <strong>{tx("Scope Creep Prevention:")}</strong>{" "}
             {tx("Define exact revision limits per phase. Any additional work requires a formal Change Order with written client approval before proceeding. Track revisions in the Phases tab.")}
           </div>
@@ -133,7 +133,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1 block text-[10px] font-bold text-gray-500 uppercase">{label}</label>
+      <label className="mb-1 block text-[11px] font-bold text-gray-500 uppercase">{label}</label>
       <input
         type={type}
         value={value}
@@ -158,10 +158,10 @@ function ProposalTierCard({
   return (
     <div className="rounded-lg border border-gray-100 p-3 hover:border-brand-teal-200 transition-colors">
       <p className="mb-1 text-xs font-bold text-brand-teal-800">{tx(tier)}</p>
-      <p className="text-[10px] text-gray-500 mb-1.5">{tx(description)}</p>
+      <p className="text-[11px] text-gray-500 mb-1.5">{tx(description)}</p>
       <ul className="space-y-0.5">
         {services.map((s, i) => (
-          <li key={i} className="text-[10px] text-gray-600 flex items-start gap-1">
+          <li key={i} className="text-[11px] text-gray-600 flex items-start gap-1">
             <span className="text-brand-teal-400">&#10003;</span> {tx(s)}
           </li>
         ))}

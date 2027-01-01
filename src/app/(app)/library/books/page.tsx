@@ -47,7 +47,7 @@ function BookCard({ book }: { book: KBSource }) {
           </div>
         )}
         {book.free && (
-          <div className="absolute top-1 left-1 rounded-full bg-green-700 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
+          <div className="absolute top-1 left-1 rounded-full bg-green-700 px-1.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
             {tx("FREE")}
           </div>
         )}
@@ -61,14 +61,14 @@ function BookCard({ book }: { book: KBSource }) {
           </h3>
           <p className="mt-0.5 text-xs text-gray-500 truncate">{book.author}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500">
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500">
               {tx(String(book.year))}
             </span>
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500 capitalize">
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500 capitalize">
               {tx(book.type)}
             </span>
             {book.cost && (
-              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
                 {cost}
               </span>
             )}
@@ -181,7 +181,7 @@ export default function BooksPage() {
             <span className="hidden sm:inline-block text-xs text-gray-400">|</span>
             <Link href="/library" className="hidden sm:inline-block text-sm text-gray-500 hover:text-brand-teal-800">{tx("Library")}</Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">›</span>
-            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">{tx("Books & References")}</h1>
+            <h1 className="sr-only sm:not-sr-only sm:inline-block text-sm font-semibold text-gray-700">{tx("Books & References")}</h1>
           </div>
           <AuthNav />
         </div>
