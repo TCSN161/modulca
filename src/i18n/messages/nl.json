@@ -2131,6 +2131,11 @@
       "caption": "Concept, geen gerealiseerd gebouw. AI-beelden op basis van ons eigen 3D-model: één module van 3 × 3 m met een plat dak. Mensen, omgeving en afwerking zijn ter indicatie.",
       "base": "Een luik dat omhoog opent, een verkoopbalie en een aparte personeelsdeur",
       "services": "Stroom, water, ventilatie en apparatuur worden apart ontworpen, passend bij je activiteit. Ze zijn niet bij de module inbegrepen.",
+      "reuse": {
+        "title": "Je gebruikt hem opnieuw",
+        "hatch": "Na de markt, het festival of het seizoen kan de module naar een andere plek. Of hij gaat uit elkaar in panelen en blijft in de opslag tot de volgende editie.",
+        "limits": "Alleen als hij vanaf het begin demontabel is ontworpen. Op elke nieuwe plek worden de papieren opnieuw bekeken. We hebben nog geen gebouwde module, dus we hebben het demonteren zelf nog niet geprobeerd."
+      },
       "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
       "contactTitle": "Vertel ons wat je wilt verkopen, en waar",
       "contactText": "Schrijf ons welke activiteit, welke plaats en welke periode: het hele jaar of maar een paar weken. Een foto van de plek helpt.",
@@ -2283,6 +2288,27 @@
           "text": "Hout laat veel minder warmte door dan staal, en de isolatie zit in de wand."
         }
       },
+      "life": {
+        "title": "Hij verandert mee met wat je nodig hebt",
+        "text": "Een module hoeft niet hetzelfde te blijven, en ook niet op dezelfde plek. Ontwerp je hem vanaf het begin demontabel, dan kun je hem opnieuw gebruiken.",
+        "start": {
+          "title": "Begin met wat je nodig hebt",
+          "text": "Eén module, voor wat je nu nodig hebt."
+        },
+        "add": {
+          "title": "Toevoegen",
+          "text": "Zet er een module bij als er een kind, een medewerker of meer klanten komen."
+        },
+        "change": {
+          "title": "Weghalen of veranderen",
+          "text": "Haal een module weg of geef hem een ander gebruik: het kantoor wordt een logeerkamer."
+        },
+        "move": {
+          "title": "Verplaatsen of opslaan",
+          "text": "Breng hem naar een andere plek, of haal hem uit elkaar in panelen. Die nemen in de opslag minder plaats in."
+        },
+        "limits": "De voorwaarde: verbindingen die los kunnen, geen gestort beton, en alles vastgelegd in de offerte van de producent. Wat ter plaatse vanaf nul is gebouwd, gaat moeilijker uit elkaar. Op de nieuwe plek worden de papieren en de grond opnieuw bekeken. We hebben nog geen gebouwde module, dus we hebben het demonteren zelf nog niet geprobeerd."
+      },
       "build": {
         "title": "Drie manieren om te bouwen",
         "text": "De module is een ontwerpregel, niet altijd een doos die kant-en-klaar aankomt. De plattegrond blijft gelijk; de bouwwijze kies je met de producent.",
@@ -2306,7 +2332,7 @@
         "container": "Container",
         "module": "Houten module",
         "better": "hier geschikter",
-        "when": "Wanneer een container beter is: voor opslag, een bouwplaats of iets wat je vaak verplaatst. Voor een plek om te wonen, te werken of gasten te ontvangen vinden wij een houten module geschikter.",
+        "when": "Wanneer een container beter is: voor opslag, of voor iets wat je heel vaak in één stuk verplaatst. Voor een plek om te wonen, te werken of gasten te ontvangen vinden wij een houten module geschikter. Ook die kun je verplaatsen, als hij demontabel is ontworpen.",
         "more": "Lees de hele vergelijking",
         "note": "Container: maten volgens de norm ISO 668. Module: ontwerpmaten. We hebben nog geen gebouwde module, en de constructie en isolatie zijn nog niet door een ingenieur gecontroleerd."
       },

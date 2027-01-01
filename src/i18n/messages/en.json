@@ -1672,6 +1672,11 @@
       "caption": "Concept, not a completed building. AI images based on our own 3D model: one 3 × 3 m module with a flat roof. People, setting and finishes are for guidance only.",
       "base": "A hatch that opens upwards, a serving counter and a separate staff door",
       "services": "Power, water, ventilation and equipment are designed separately, for what you do. They are not included in the module.",
+      "reuse": {
+        "title": "Use it again",
+        "hatch": "After the market, the festival or the season, the module can go to another place. Or it comes apart into panels and stays in storage until the next edition.",
+        "limits": "Only if it is designed to come apart from the start. In each new place the paperwork is checked again. We do not have a built module yet, so we have not tried taking one apart ourselves."
+      },
       "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
       "contactTitle": "Tell us what you would sell, and where",
       "contactText": "Write to us with the activity, the town and the period: all year or just a few weeks. A photo of the place helps.",
@@ -1824,6 +1829,27 @@
           "text": "Timber lets through far less heat than steel, and the insulation sits inside the wall."
         }
       },
+      "life": {
+        "title": "It changes as your needs change",
+        "text": "A module does not have to stay the same, or stay in one place. If you plan it to come apart from the start, you can use it again.",
+        "start": {
+          "title": "Start with what you need",
+          "text": "One single module, for the need you have now."
+        },
+        "add": {
+          "title": "Add",
+          "text": "Put in another module when a child, an employee or more customers arrive."
+        },
+        "change": {
+          "title": "Remove or change",
+          "text": "Take a module away or give it a new use: the office becomes a guest room."
+        },
+        "move": {
+          "title": "Move or store",
+          "text": "Take it to another place, or take it apart into panels, which need less room in storage."
+        },
+        "limits": "The condition: joints that come apart, no poured concrete, and all of it written in the producer's quote. What is built from zero on site is harder to take apart. In the new place the paperwork and the ground are checked again. We do not have a built module yet, so we have not tried taking one apart ourselves."
+      },
       "build": {
         "title": "Three ways to build it",
         "text": "The module is a design rule, not always a box that arrives finished. The plan stays the same; you choose the way of building with the producer.",
@@ -1847,7 +1873,7 @@
         "container": "Container",
         "module": "Timber module",
         "better": "better suited here",
-        "when": "When a container is better: for storage, a building site or something you move often. For a place where you live, work or have guests, we think a timber module suits better.",
+        "when": "When a container is better: for storage, or for something you move whole, very often. For a place where you live, work or have guests, we think a timber module suits better. It can be moved too, if it is designed to come apart.",
         "more": "Read the full comparison",
         "note": "Container: sizes from the ISO 668 standard. Module: design sizes. We do not have a built module yet, and no engineer has checked the structure and insulation."
       },
