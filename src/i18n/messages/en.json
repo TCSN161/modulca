@@ -2446,6 +2446,7 @@
     },
     "plan": {
       "alt": "Schematic plan: {name}",
+      "captionTop": "The plan seen from above, with the furniture of the model. Not a construction drawing.",
       "caption": "Schematic top view, entrance at the bottom. Not a construction drawing."
     },
     "size": {
