@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import Footer from "@/features/shared/components/Footer";
 import { galleriesOfUse } from "../galleries";
 import { useModelPhotos } from "../usePhotos";
 import { likelyPackage } from "../packageLine";
-import { USE_CASES, sizeOf, type UseCase } from "../uses";
+import { USE_CASES, sizeOf, planImagePath, type UseCase } from "../uses";
 import SiteHeader from "./SiteHeader";
 import PlanSvg from "./PlanSvg";
 import LifeSlider from "./LifeSlider";
@@ -121,8 +122,8 @@ export default function UsePage({ use }: { use: UseCase }) {
               </ul>
               {use.render && (
                 <figure>
-                  <PlanSvg use={use} label={t("plan.alt", { name })} className="w-full" />
-                  <figcaption className="mt-2 text-xs text-brand-gray">{t("plan.caption")}</figcaption>
+                  <Image src={planImagePath(use.slug)} alt={t("plan.alt", { name })} width={800} height={600} unoptimized className="aspect-[4/3] w-full rounded-[12px] object-cover" />
+                  <figcaption className="mt-2 text-xs text-brand-gray">{t("plan.captionTop")}</figcaption>
                 </figure>
               )}
             </div>
