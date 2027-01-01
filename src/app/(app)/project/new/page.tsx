@@ -143,7 +143,7 @@ function NewProjectForm() {
       <div className="w-full max-w-lg">
         <Link
           href="/dashboard"
-          className="mb-6 inline-flex items-center gap-1 text-sm text-gray-400 hover:text-brand-teal-800"
+          className="mb-4 inline-flex min-h-[44px] items-center gap-1 text-sm text-gray-500 hover:text-brand-teal-800"
         >
           ← {tx("Back to Dashboard")}
         </Link>

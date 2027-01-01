@@ -103,7 +103,7 @@ export default function AnnexCalculator({ lang }: { lang: Lang }) {
               value={modules}
               onChange={(e) => setModules(Number(e.target.value))}
               aria-label={T.q3[lang]}
-              className="w-full accent-brand-olive-700"
+              className="h-11 w-full cursor-pointer accent-brand-olive-700"
             />
             <span className="w-24 shrink-0 text-right text-sm font-semibold text-brand-charcoal">{modulesLabel}</span>
           </div>

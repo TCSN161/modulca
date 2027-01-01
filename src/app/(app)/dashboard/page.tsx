@@ -172,13 +172,13 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2">
               <div className="hidden sm:block text-right">
                 <div className="text-xs font-medium text-brand-charcoal">{userName || userEmail}</div>
-                <div className="text-[10px] text-brand-gray" style={{ color: tierConfig.color }}>
+                <div className="text-[11px] text-brand-gray" style={{ color: tierConfig.color }}>
                   {tierConfig.label}
                 </div>
               </div>
               <button
                 onClick={handleSignOut}
-                className="text-xs text-brand-gray hover:text-red-500 transition-colors"
+                className="inline-flex min-h-[44px] items-center text-xs text-brand-gray hover:text-red-500 transition-colors"
               >
                 {tx("Sign out")}
               </button>
@@ -240,13 +240,13 @@ export default function DashboardPage() {
                 <svg className="w-5 h-5 text-brand-olive-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                 </svg>
-                <span className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("Projects")}</span>
+                <span className="text-[11px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("Projects")}</span>
               </div>
               <span className="text-2xl font-bold text-brand-charcoal">
                 {loaded ? shownCount : "--"}
               </span>
               {authReady && shownMax !== -1 && (
-                <span className="text-[10px] text-brand-gray">/{shownMax}</span>
+                <span className="text-[11px] text-brand-gray">/{shownMax}</span>
               )}
             </div>
             <div className="rounded-[12px] bg-brand-bone-200 p-4">
@@ -255,13 +255,13 @@ export default function DashboardPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
                 </svg>
-                <span className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("AI Renders")}</span>
+                <span className="text-[11px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("AI Renders")}</span>
               </div>
               <span className="text-2xl font-bold text-brand-charcoal">
                 {authReady ? monthlyRenderCount : "--"}
               </span>
               {authReady && maxRenders !== -1 && (
-                <span className="text-[10px] text-brand-gray">/{maxRenders}</span>
+                <span className="text-[11px] text-brand-gray">/{maxRenders}</span>
               )}
             </div>
             <div className="rounded-[12px] bg-brand-bone-200 p-4">
@@ -269,7 +269,7 @@ export default function DashboardPage() {
                 <svg className="w-5 h-5 text-brand-olive-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
                 </svg>
-                <span className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("AI Today")}</span>
+                <span className="text-[11px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("AI Today")}</span>
               </div>
               <span className="text-2xl font-bold text-brand-charcoal">
                 {authReady ? aiCallsToday : "--"}
@@ -280,7 +280,7 @@ export default function DashboardPage() {
                 <svg className="w-5 h-5 text-brand-olive-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
                 </svg>
-                <span className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("Plan")}</span>
+                <span className="text-[11px] font-bold text-brand-gray uppercase tracking-[0.05em]">{tx("Plan")}</span>
               </div>
               <span className="text-sm font-bold" style={{ color: tierConfig.color }}>
                 {authReady ? tierConfig.label : <span className="inline-block h-4 w-20 rounded bg-brand-bone-200 animate-pulse align-middle" aria-hidden="true" />}
@@ -288,7 +288,7 @@ export default function DashboardPage() {
               {authReady && userTier !== "architect" && userTier !== "constructor" && (
                 <Link
                   href="/pricing"
-                  className="mt-2 inline-block text-[10px] font-bold text-brand-amber-600 hover:text-brand-amber-700 transition-colors"
+                  className="mt-1 inline-flex min-h-[32px] items-center text-xs font-bold text-brand-amber-600 hover:text-brand-amber-700 transition-colors"
                 >
                   {tx("Upgrade")} →
                 </Link>
@@ -312,7 +312,7 @@ export default function DashboardPage() {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-bold text-brand-charcoal">{tx("Start from a template")}</h2>
-              <Link href="/project/new" className="text-xs font-semibold text-brand-olive-600 hover:text-brand-olive-800 transition-colors">
+              <Link href="/project/new" className="inline-flex min-h-[44px] items-center text-xs font-semibold text-brand-olive-700 hover:text-brand-olive-800 transition-colors">
                 {tx("View All")}
               </Link>
             </div>
@@ -486,7 +486,7 @@ export default function DashboardPage() {
 
                 {/* Delete is available via long-press/right-click — keeping it subtle */}
                 {projects.length > 0 && (
-                  <p className="text-[10px] text-brand-gray/40 text-center pt-2">
+                  <p className="text-[11px] text-brand-gray text-center pt-2">
                     {shownCount}{shownMax !== -1 ? `/${shownMax}` : ""} {tx(shownCount === 1 ? "project saved" : "projects saved")}
                   </p>
                 )}
