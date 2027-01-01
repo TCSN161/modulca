@@ -2123,7 +2123,7 @@
     "business": {
       "title": "Pentru afaceri și evenimente",
       "text": "Același modul din lemn, cu o trapă care se deschide în sus și un blat de servire. Sunt concepte: nu am construit încă niciunul.",
-      "homeLink": "Ai o afacere sau organizezi evenimente? Vezi căsuțele cu ghișeu",
+      "homeLink": "Ai o afacere, o pensiune sau organizezi evenimente? Vezi conceptele",
       "back": "Toate conceptele pentru afaceri",
       "cardLine": "Concept · de regulă cu autorizație",
       "inside": "La interior",
@@ -2134,6 +2134,17 @@
       "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
       "contactTitle": "Spune-ne ce ai vrea să vinzi și unde",
       "contactText": "Scrie-ne activitatea, localitatea și perioada: tot anul sau numai câteva săptămâni. O poză cu locul ne ajută.",
+      "tourism": {
+        "title": "Pentru pensiuni, campinguri și turism",
+        "text": "Cabane, recepție, saună și casă de piscină, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imagini făcute cu AI, după modelul nostru 3D: module de 3 × 3 m, cu acoperiș plat. Oamenii, decorul și finisajele sunt orientative. Terasa, piscina, ciubărul și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "Cazarea și folosirea comercială cer de regulă autorizație de construire. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "askLine": "Concept · întreabă la primărie ce acte cere",
+        "ask": "Întreabă la primărie ce acte îți trebuie, și pentru piscină. La o pensiune sau un hotel, folosirea comercială cere de regulă autorizație de construire. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce ai vrea să oferi oaspeților și unde",
+        "contactText": "Scrie-ne ce vrei să faci, localitatea și câte locuri ai în minte. O poză cu locul ne ajută."
+      },
       "items": {
         "christmas-chalet": {
           "name": "Căsuță de târg de Crăciun",
@@ -2184,6 +2195,56 @@
           "fit3": "Raft pentru pliante și materiale",
           "metaTitle": "Casă de bilete din lemn, modul de 3 × 3 m",
           "metaDescription": "Concept de casă de bilete într-un modul din lemn de 3 × 3 m, pentru festivaluri, muzee și parcuri. Imagini, ce încape și indicație despre autorizare."
+        },
+        "glamping-cabin": {
+          "name": "Cabană de glamping",
+          "tagline": "Un pat dublu și un perete de sticlă spre pădure.",
+          "intro": "Un pat dublu, un perete de sticlă spre pădure și o terasă din lemn cu două fotolii. Baia este separată sau într-un al doilea modul. Pentru campinguri și proprietari de teren care vor câteva locuri de cazare aparte.",
+          "fit1": "Pat dublu, cu noptiere",
+          "fit2": "Perete de sticlă spre priveliște",
+          "fit3": "Terasă cu două fotolii, în fața modulului",
+          "metaTitle": "Cabană de glamping din lemn, 3 × 3 m",
+          "metaDescription": "Concept de cabană de glamping: un modul din lemn de 3 × 3 m, cu pat dublu, perete de sticlă și terasă. Imagini și indicație despre autorizare."
+        },
+        "guesthouse-cabin": {
+          "name": "Cabană de oaspeți",
+          "tagline": "Încă o cameră în grădina pensiunii, cu baia ei.",
+          "intro": "Dormitor cu ușă mare de sticlă într-un modul, hol și baie în celălalt. Oaspeții au intrarea lor și o masă afară, la câțiva pași de pensiune. Pentru pensiuni care vor încă o cameră în grădină.",
+          "fit1": "Dormitor cu pat dublu",
+          "fit2": "Hol și baie în al doilea modul",
+          "fit3": "Intrare separată și masă afară",
+          "metaTitle": "Cabană de oaspeți din lemn pentru pensiuni",
+          "metaDescription": "Concept de cabană de oaspeți pentru pensiuni: două module din lemn, cu dormitor, hol și baie. Imagini, ce încape și indicație despre autorizare."
+        },
+        "campsite-reception": {
+          "name": "Recepție de camping",
+          "tagline": "Birou de primire și un loc acoperit de așteptare.",
+          "intro": "Un birou de primire în spatele unui geam mare și, alături, un loc acoperit cu bancă, hartă și pliante. Oaspeții pot aștepta la adăpost. Pentru campinguri, pensiuni și parcuri de aventură.",
+          "fit1": "Birou de primire, în spatele geamului",
+          "fit2": "Loc acoperit, cu bancă",
+          "fit3": "Panou pentru hartă și pliante",
+          "metaTitle": "Recepție de camping din lemn, două module",
+          "metaDescription": "Concept de recepție pentru campinguri și pensiuni: două module din lemn, cu birou de primire și loc acoperit de așteptare. Imagini și autorizare."
+        },
+        "sauna-spa": {
+          "name": "Saună și spa",
+          "tagline": "Saună într-un modul, loc de odihnă în celălalt.",
+          "intro": "Saună cu bănci pe două niveluri într-un modul, loc acoperit de odihnă cu două șezlonguri în celălalt. Afară, un ciubăr cu apă rece. Pentru pensiuni și hoteluri mici care vor oaspeți și iarna.",
+          "fit1": "Saună cu bănci pe două niveluri",
+          "fit2": "Loc acoperit pentru două șezlonguri",
+          "fit3": "Lângă module, loc pentru un ciubăr cu apă rece",
+          "metaTitle": "Saună și spa din lemn pentru pensiuni",
+          "metaDescription": "Concept de saună și spa pentru pensiuni și hoteluri mici: două module din lemn, cu saună și loc de odihnă. Imagini și indicație despre autorizare."
+        },
+        "pool-house": {
+          "name": "Casa piscinei",
+          "tagline": "Loc de schimbat, de depozitat și de stat la umbră.",
+          "intro": "O cameră închisă pentru schimbat și pentru lucrurile piscinei, lângă un loc deschis cu canapea și masă. Pentru grădini cu piscină și pentru pensiuni.",
+          "fit1": "Cameră închisă, pentru schimbat",
+          "fit2": "Loc pentru lucrurile piscinei",
+          "fit3": "Loc deschis la umbră, cu canapea și masă",
+          "metaTitle": "Casa piscinei din lemn, două module",
+          "metaDescription": "Concept de casă a piscinei: două module din lemn, cu o cameră închisă pentru schimbat și un loc deschis la umbră. Imagini, ce încape și actele."
         }
       }
     },

@@ -2123,7 +2123,7 @@
     "business": {
       "title": "Voor bedrijven en evenementen",
       "text": "Dezelfde houten module, met een luik dat omhoog opent en een verkoopbalie. Dit zijn concepten: we hebben er nog geen gebouwd.",
-      "homeLink": "Heb je een bedrijf of organiseer je evenementen? Bekijk de modules met verkoopluik",
+      "homeLink": "Heb je een bedrijf, een pension of organiseer je evenementen? Bekijk de concepten",
       "back": "Alle concepten voor bedrijven",
       "cardLine": "Concept · meestal vergunningsplichtig",
       "inside": "Binnen",
@@ -2134,6 +2134,17 @@
       "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
       "contactTitle": "Vertel ons wat je wilt verkopen, en waar",
       "contactText": "Schrijf ons welke activiteit, welke plaats en welke periode: het hele jaar of maar een paar weken. Een foto van de plek helpt.",
+      "tourism": {
+        "title": "Voor pensions, campings en toerisme",
+        "text": "Huisjes, een receptie, een sauna en een poolhouse, van één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. AI-beelden op basis van ons eigen 3D-model: modules van 3 × 3 m met een plat dak. Mensen, omgeving en afwerking zijn ter indicatie. Terras, zwembad, kuip en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "In Roemenië is voor overnachting en commercieel gebruik meestal een bouwvergunning nodig. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "askLine": "Concept · vraag de gemeente welke papieren nodig zijn",
+        "ask": "Vraag bij de gemeente na welke papieren nodig zijn, ook voor het zwembad. In Roemenië is voor commercieel gebruik bij een pension of hotel meestal een bouwvergunning nodig. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons wat je je gasten wilt bieden, en waar",
+        "contactText": "Schrijf ons je idee, de plaats en aan hoeveel plekken je denkt. Een foto van de plek helpt."
+      },
       "items": {
         "christmas-chalet": {
           "name": "Kerstmarktkraam",
@@ -2184,6 +2195,56 @@
           "fit3": "Een plank voor folders en materiaal",
           "metaTitle": "Houten kassahokje, één module van 3 × 3 m",
           "metaDescription": "Concept voor een kassahokje in één houten module van 3 × 3 m, voor festivals, musea en parken. Beelden, wat erin past en de vergunning."
+        },
+        "glamping-cabin": {
+          "name": "Glampinghuisje",
+          "tagline": "Een tweepersoonsbed en een glazen wand naar het bos.",
+          "intro": "Een tweepersoonsbed, een glazen wand naar het bos en een houten terras met twee fauteuils. De badkamer staat apart of zit in een tweede module. Voor campings en grondeigenaren die een paar bijzondere slaapplekken willen.",
+          "fit1": "Tweepersoonsbed met nachtkastjes",
+          "fit2": "Glazen wand naar het uitzicht",
+          "fit3": "Terras met twee fauteuils, voor de module",
+          "metaTitle": "Houten glampinghuisje van 3 × 3 m",
+          "metaDescription": "Concept voor een glampinghuisje: één houten module van 3 × 3 m met tweepersoonsbed, glazen wand en terras. Beelden en vergunning."
+        },
+        "guesthouse-cabin": {
+          "name": "Gastenverblijf",
+          "tagline": "Een extra kamer in de tuin van het pension, met eigen badkamer.",
+          "intro": "Een slaapkamer met een grote glazen deur in de ene module, een hal en badkamer in de andere. Gasten hebben een eigen ingang en een tafel buiten, op een paar stappen van het pension. Voor pensions die een extra kamer in de tuin willen.",
+          "fit1": "Slaapkamer met tweepersoonsbed",
+          "fit2": "Hal en badkamer in de tweede module",
+          "fit3": "Eigen ingang en een tafel buiten",
+          "metaTitle": "Houten gastenverblijf voor pensions",
+          "metaDescription": "Concept voor een gastenverblijf bij een pension: twee houten modules met slaapkamer, hal en badkamer. Beelden, wat erin past en de vergunning."
+        },
+        "campsite-reception": {
+          "name": "Campingreceptie",
+          "tagline": "Een ontvangstbalie en een overdekte wachtplek.",
+          "intro": "Een ontvangstbalie achter een grote glazen pui en daarnaast een overdekte plek met een bank, een kaart en folders. Gasten wachten er droog. Voor campings, pensions en avonturenparken.",
+          "fit1": "Ontvangstbalie achter glas",
+          "fit2": "Overdekte plek met een bank",
+          "fit3": "Bord voor een kaart en folders",
+          "metaTitle": "Houten campingreceptie, twee modules",
+          "metaDescription": "Concept voor een receptie bij campings en pensions: twee houten modules met ontvangstbalie en overdekte wachtplek. Beelden en vergunning."
+        },
+        "sauna-spa": {
+          "name": "Sauna en spa",
+          "tagline": "Een sauna in de ene module, een rustplek in de andere.",
+          "intro": "Een sauna met banken op twee niveaus in de ene module, een overdekte rustplek met twee ligbedden in de andere. Buiten staat een kuip met koud water. Voor pensions en kleine hotels die ook in de winter gasten willen.",
+          "fit1": "Sauna met banken op twee niveaus",
+          "fit2": "Overdekte plek voor twee ligbedden",
+          "fit3": "Naast de modules plaats voor een kuip met koud water",
+          "metaTitle": "Houten sauna en spa voor pensions",
+          "metaDescription": "Concept voor een sauna en spa bij pensions en kleine hotels: twee houten modules met sauna en rustplek. Beelden en een indicatie over de vergunning."
+        },
+        "pool-house": {
+          "name": "Poolhouse",
+          "tagline": "Om je om te kleden, op te bergen en in de schaduw te zitten.",
+          "intro": "Een afgesloten ruimte om je om te kleden en voor de zwembadspullen, naast een open zithoek met een bank en een tafel. Voor tuinen met een zwembad en voor pensions.",
+          "fit1": "Afgesloten ruimte om je om te kleden",
+          "fit2": "Plaats voor de zwembadspullen",
+          "fit3": "Open zithoek in de schaduw, met bank en tafel",
+          "metaTitle": "Houten poolhouse, twee modules",
+          "metaDescription": "Concept voor een poolhouse: twee houten modules met een afgesloten kleedruimte en een open zithoek in de schaduw. Beelden en de papieren."
         }
       }
     },

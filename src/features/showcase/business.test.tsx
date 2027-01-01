@@ -1,4 +1,4 @@
-/** 31 Dec 2026: business concepts (serving hatch). AI label on every picture, texts in RO / EN / NL, no price, no promise on permits. */
+/** 31 Dec 2026: business concepts (serving hatch, tourism). AI label on every picture, texts in RO / EN / NL, no price, no promise on permits. */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -7,7 +7,7 @@ import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
 import { checkPermitRoute } from "@/features/design/permits/route";
-import { BUSINESS_USES, businessImagePath } from "./business";
+import { BUSINESS_USES, businessImagePath, businessSize } from "./business";
 import BusinessSection from "./components/BusinessCard";
 import BusinessUsePage from "./components/BusinessUsePage";
 import { findUse } from "./uses";
@@ -54,12 +54,18 @@ describe("business concepts", () => {
       expect(screen.getByText(s.life.badge)).toBeTruthy();
       fireEvent.click(screen.getAllByLabelText(s.life.next)[0]);
       expect(screen.getByText(s.life.badge)).toBeTruthy();
-      expect(container.textContent).toContain(s.business.permit);
+      expect(container.textContent).toContain(use.askPermit ? s.business.tourism.ask : use.group ? s.business.tourism.permit : s.business.permit);
+      expect(container.textContent?.includes(s.business.base)).toBe(!use.group);
       expect(container.querySelector("a[href^='/contact?about=']")).toBeTruthy();
       expect(container.querySelector("a[href^='/project/new?use=']")).toBeNull();
       expect(container.textContent).not.toMatch(/showcase\.|business\./);
       cleanup();
     }
+  });
+
+  it("two modules share one wall, as on every other page", () => {
+    expect(businessSize({})).toMatchObject({ widthM: 3, areaM2: 9, insideM2: 6.25 });
+    expect(businessSize({ modules: 2 })).toMatchObject({ widthM: 5.75, areaM2: 17.25, insideM2: null });
   });
 
   it("the section has one labelled card per concept", () => {
