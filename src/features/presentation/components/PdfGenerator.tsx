@@ -35,6 +35,13 @@ const BUILDERS: Record<string, (c: PdfCtx) => React.ReactNode[]> = {
   next: nextPages,
 };
 
+/** Steps the client has not done yet: a page that only says "nothing chosen" is left out of the PDF. */
+const NOTHING_TO_SHOW: Record<string, (p: PdfDocumentProps) => boolean> = {
+  vision: (p) => !p.style,
+  renders: (p) => p.savedRenders.length === 0,
+  products: (p) => p.cost.productLines.length === 0,
+};
+
 /** Call registerPdfFonts() first (the download button does; tests pass a folder). */
 export function PresentationDocument(props: PdfDocumentProps) {
   const theme = TMPL[props.template] ?? TMPL.minimal;
@@ -48,7 +55,7 @@ export function PresentationDocument(props: PdfDocumentProps) {
     label: (id) => t(`slide.${id}.label`),
   };
   const pages = props.slides
-    .filter((sl) => sl.enabled && BUILDERS[sl.id])
+    .filter((sl) => sl.enabled && BUILDERS[sl.id] && !NOTHING_TO_SHOW[sl.id]?.(props))
     .flatMap((sl) => BUILDERS[sl.id](ctx));
   return <Document title={props.projectName} language={t.locale}>{pages}</Document>;
 }

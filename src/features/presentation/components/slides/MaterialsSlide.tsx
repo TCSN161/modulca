@@ -71,7 +71,7 @@ export default function MaterialsSlide(props: MaterialsSlideProps) {
 
       <div className="mt-6">
         <p
-          className="text-[10px] font-bold uppercase tracking-wider mb-2"
+          className="text-[11px] font-bold uppercase tracking-wider mb-2"
           style={{ color: tmpl.text, opacity: 0.4 }}
         >
           {t("materials.finishLevel")}
@@ -111,7 +111,7 @@ function MaterialColumn({
   return (
     <div>
       <p
-        className="text-[10px] font-bold uppercase tracking-wider mb-3"
+        className="text-[11px] font-bold uppercase tracking-wider mb-3"
         style={{ color: tmpl.text, opacity: 0.4 }}
       >
         {title}
@@ -136,7 +136,7 @@ function MaterialColumn({
               <span className="text-xs font-medium" style={{ color: tmpl.text }}>
                 {it.label}
               </span>
-              <span className="block text-[10px]" style={{ color: tmpl.text, opacity: 0.4 }}>
+              <span className="block text-[11px]" style={{ color: tmpl.text, opacity: 0.6 }}>
                 {usedIn(it.count)}
               </span>
             </div>

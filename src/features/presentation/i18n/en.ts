@@ -102,9 +102,9 @@ export const en = {
   description: {
     title: "Project Description",
     paragraph:
-      "This {style} modular residence comprises {count, plural, one {# module} other {# modules}} totaling {area} m² of built area ({usable} m² usable), featuring {rooms}. Designed with a {finish} finish level, the project prioritizes efficient space utilization through modular construction techniques.",
+      "This {style} modular project comprises {count, plural, one {# module} other {# modules}} totaling {area} m² of built area ({usable} m² usable), featuring {rooms}. Designed with a {finish} finish level, the project prioritizes efficient space utilization through modular construction techniques.",
     paragraphNoStyle:
-      "This modular residence comprises {count, plural, one {# module} other {# modules}} totaling {area} m² of built area ({usable} m² usable), featuring {rooms}. Designed with a {finish} finish level, the project prioritizes efficient space utilization through modular construction techniques.",
+      "This modular project comprises {count, plural, one {# module} other {# modules}} totaling {area} m² of built area ({usable} m² usable), featuring {rooms}. Designed with a {finish} finish level, the project prioritizes efficient space utilization through modular construction techniques.",
     configuration: "Configuration",
     totalArea: "Total area",
     usableInterior: "{usable} m² usable interior space",
@@ -231,7 +231,7 @@ export const en = {
       s1: { title: "Request builder quotes", desc: "Send the presentation to our partner builders (selection in progress) for detailed quotes." },
       s2: { title: "Have an architect check it", desc: "An architect checks the design and adapts it to your plot before the permit." },
       s3: { title: "Secure Financing", desc: "Use this presentation for bank mortgage applications and investor meetings." },
-      s4: { title: "Begin Construction", desc: "Once the permit and the builder's contract are signed, the modules are made in a workshop and assembled on your plot. The builder's quote gives the timing." },
+      s4: { title: "Begin Construction", desc: "Once the permit and the builder's contract are signed, the building comes as finished modules, as panels, or is built from scratch on your plot. The builder's quote gives the timing." },
     },
     generatedWith: "Generated with ModulCA | modulca.eu",
   },

@@ -101,9 +101,9 @@ export const ro: PresentationMessages = {
   description: {
     title: "Descrierea proiectului",
     paragraph:
-      "Această locuință modulară în stil {style} are {count, plural, one {# modul} few {# module} other {# de module}}, cu {area} m² construiți ({usable} m² utili), și cuprinde {rooms}. Proiectată cu un nivel de finisaj {finish}, folosește eficient spațiul prin tehnici de construcție modulară.",
+      "Acest proiect modular în stil {style} are {count, plural, one {# modul} few {# module} other {# de module}}, cu {area} m² construiți ({usable} m² utili), și cuprinde {rooms}. Proiectat cu un nivel de finisaj {finish}, folosește eficient spațiul prin tehnici de construcție modulară.",
     paragraphNoStyle:
-      "Această locuință modulară are {count, plural, one {# modul} few {# module} other {# de module}}, cu {area} m² construiți ({usable} m² utili), și cuprinde {rooms}. Proiectată cu un nivel de finisaj {finish}, folosește eficient spațiul prin tehnici de construcție modulară.",
+      "Acest proiect modular are {count, plural, one {# modul} few {# module} other {# de module}}, cu {area} m² construiți ({usable} m² utili), și cuprinde {rooms}. Proiectat cu un nivel de finisaj {finish}, folosește eficient spațiul prin tehnici de construcție modulară.",
     configuration: "Configurație",
     totalArea: "Suprafață totală",
     usableInterior: "{usable} m² spațiu interior util",
@@ -230,7 +230,7 @@ export const ro: PresentationMessages = {
       s1: { title: "Cere oferte de la constructori", desc: "Trimite prezentarea constructorilor parteneri (în curs de selectare) pentru oferte detaliate." },
       s2: { title: "Verificarea unui arhitect", desc: "Un arhitect verifică proiectul și îl adaptează la terenul tău înainte de autorizare." },
       s3: { title: "Asigură finanțarea", desc: "Folosește prezentarea pentru dosarul de credit ipotecar și pentru investitori." },
-      s4: { title: "Începe construcția", desc: "După autorizare și semnarea contractului cu un constructor, modulele se fabrică în atelier și se montează pe teren. Termenul vine din oferta constructorului." },
+      s4: { title: "Începe construcția", desc: "După autorizare și semnarea contractului cu un constructor, construcția vine ca module gata făcute, ca panouri sau se face de la zero pe teren. Termenul vine din oferta constructorului." },
     },
     generatedWith: "Generat cu ModulCA | modulca.eu",
   },

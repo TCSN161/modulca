@@ -99,7 +99,7 @@ function StatTile({
       style={{ backgroundColor: tmpl.accent + "15" }}
     >
       <p
-        className="text-[10px] font-bold uppercase tracking-wider mb-1"
+        className="text-[11px] font-bold uppercase tracking-wider mb-1"
         style={{ color: tmpl.accent }}
       >
         {label}

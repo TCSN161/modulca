@@ -38,7 +38,7 @@ export default function FloorplanSlide({ template: tmpl, slideNumber, modules, t
           <div className="mt-4 rounded-lg border border-gray-200 bg-white p-2">
             <PlanSvg drawing={drawing} label={t("floorplan.planAria")} className="mx-auto h-auto max-h-[560px] w-full" />
           </div>
-          <p className="mt-2 text-center text-[10px]" style={{ color: tmpl.text, opacity: 0.5 }}>{t("floorplan.key")}</p>
+          <p className="mt-2 text-center text-[11px]" style={{ color: tmpl.text, opacity: 0.5 }}>{t("floorplan.key")}</p>
           <div className="mt-4 flex flex-wrap justify-center gap-4">
             {types.map((type) => {
               const count = modules.filter((m) => m.moduleType === type).length;

@@ -53,7 +53,7 @@ export default function ArchitectWorkspace() {
             }`}
           >
             <span role="img" aria-label={tx(tab.label)}>{tab.icon}</span>
-            <span className="hidden sm:inline" aria-hidden="true">{tx(tab.label)}</span>
+            <span className={activeTab === tab.id ? "" : "hidden sm:inline"} aria-hidden="true">{tx(tab.label)}</span>
           </button>
         ))}
       </nav>

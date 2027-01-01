@@ -37,13 +37,22 @@ function sanitizeForContentFilter(prompt: string): string {
     .replace(/\bbed\b/gi, "sleeping platform");
 }
 
+/**
+ * Pollinations refuses a seed above 2147483647 with HTTP 400, and our default seed is Date.now().
+ * The same seed always gives the same number, so a picture can be repeated.
+ */
+export function pollinationsSeed(seed: string): number {
+  const n = Math.floor(Math.abs(Number(seed)));
+  return Number.isFinite(n) ? n % 2147483647 : 0;
+}
+
 export const pollinationsEngine: AiRenderEngine = async (
   req: AiRenderRequest
 ): Promise<AiRenderResult | null> => {
   const startMs = Date.now();
   const safePrompt = sanitizeForContentFilter(req.prompt);
   const encoded = encodeURIComponent(safePrompt);
-  const url = `https://image.pollinations.ai/prompt/${encoded}?width=${req.width}&height=${req.height}&nologo=true&nofeed=true&seed=${req.seed}&safe=true`;
+  const url = `https://image.pollinations.ai/prompt/${encoded}?width=${req.width}&height=${req.height}&nologo=true&nofeed=true&seed=${pollinationsSeed(req.seed)}&safe=true`;
 
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
     if (attempt > 0) {
@@ -78,7 +87,7 @@ export const pollinationsEngine: AiRenderEngine = async (
       }
 
       if (!response.ok) {
-        console.error("[pollinations] HTTP error:", response.status);
+        console.error("[pollinations] HTTP error:", response.status, (await response.text().catch(() => "")).slice(0, 200));
         return null;
       }
 
