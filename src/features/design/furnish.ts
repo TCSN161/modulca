@@ -141,7 +141,7 @@ function windowPlaces(m: ModuleConfig, outside: (side: (typeof SIDES)[number]) =
 
 /** Every way to furnish one module, best quick score first. `pair`: the room has another module of this type. */
 function moduleOptions(m: ModuleConfig, pair: boolean, outside: (side: (typeof SIDES)[number]) => boolean): Option[] {
-  const presets = getPresetsForType(m.moduleType).filter((p) => (pair || !p.companion)
+  const presets = getPresetsForType(m.moduleType).filter((p) => !p.onAsk && (pair || !p.companion)
     // a house with several offices: each of them is for work (no yoga room between two desks)
     && (!isOffice(m) || p.furniture.some((f) => /desk|worktop|\btable\b/i.test(f.label))));
   const out: Option[] = [];

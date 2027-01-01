@@ -42,20 +42,29 @@ export function BusinessCard({ use }: { use: BusinessUse }) {
   );
 }
 
-const JUMPS = ["home", "business", "summer", "shops", "events", "tourism", "firms", "services"] as const;
+/** By what the building is for, not by who the client is: a person may want a café, a company a garden office. */
+const JUMPS = [
+  { area: "areaHome", ids: ["annexes", "home"] },
+  { area: "areaBusiness", ids: ["business", "summer", "shops", "events", "tourism", "firms", "services"] },
+] as const;
 
 /** "Concepte" page: links to the groups below, because the page is long. */
 export function ConceptJumps() {
   const t = useTranslations("showcase.business.jump");
   return (
     <nav aria-label={t("label")} className="mt-8 lg:-mx-16">
-      <ul className="flex flex-wrap justify-center gap-2">
-        {JUMPS.map((id) => (
-          <li key={id}>
-            <a href={`#${id}`} className="inline-flex min-h-[44px] items-center rounded-full border border-brand-bone-300 bg-white px-4 text-sm font-semibold text-brand-olive-700 hover:border-brand-olive-700">{t(id)}</a>
-          </li>
-        ))}
-      </ul>
+      {JUMPS.map(({ area, ids }) => (
+        <div key={area} className="mt-5">
+          <p id={area} className="mb-2 text-sm font-bold text-brand-charcoal">{t(area)}</p>
+          <ul aria-labelledby={area} className="flex flex-wrap justify-center gap-2">
+            {ids.map((id) => (
+              <li key={id}>
+                <a href={`#${id}`} className="inline-flex min-h-[44px] items-center rounded-full border border-brand-bone-300 bg-white px-4 text-sm font-semibold text-brand-olive-700 hover:border-brand-olive-700">{t(id)}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }

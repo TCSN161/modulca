@@ -1061,7 +1061,8 @@
     "workshop": "Werkplaats",
     "garden-office": "Tuinkantoor",
     "artist-studio": "Kunstenaarsatelier",
-    "garden-lounge": "Tuinlounge"
+    "garden-lounge": "Tuinlounge",
+    "kiosk": "Verkoopkiosk"
   },
   "moduleShort": {
     "bedroom": "SLP",
@@ -1078,7 +1079,8 @@
     "workshop": "WERK",
     "garden-office": "TUIN",
     "artist-studio": "KUN",
-    "garden-lounge": "LNG"
+    "garden-lounge": "LNG",
+    "kiosk": "KSK"
   },
   "buildingPresets": {
     "house-compact": {
@@ -1148,6 +1150,14 @@
     "office-team": {
       "label": "Open teamkantoor, L-vorm",
       "description": "Eén open ruimte van drie modules, elk anders ingericht"
+    },
+    "takeaway-coffee": {
+      "label": "Koffie om mee te nemen",
+      "description": "Eén module met een verkoopluik, espressomachine en gebakvitrine"
+    },
+    "sales-office": {
+      "label": "Verkoopkantoor voor ontwikkelaars",
+      "description": "Maquette en stalen in de ene ruimte, een tafel voor klanten in de andere"
     }
   },
   "quickPresets": {
@@ -1265,6 +1275,7 @@
     "cat_studio": "studio",
     "cat_cabin": "hut",
     "cat_office": "kantoor",
+    "cat_business": "zakelijk",
     "presetModules": "{count, plural, one {# module} other {# modules}}",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} geplaatst",
     "clearAll": "Alles wissen",
@@ -2128,6 +2139,9 @@
       "cardLine": "Concept · meestal vergunningsplichtig",
       "inside": "Binnen",
       "modelHeight": "Hoogte in het model",
+      "start": "Open het model in 3D, zonder account",
+      "startHatch": "Het luik verschijnt voorlopig als raam.",
+      "startNote": "Je begint met de plattegrond van dit concept, met de meubels, en past aan wat je wilt. Het terras is niet inbegrepen. De modules zijn eerst 3,30 m hoog, hoger dan op de beelden; de hoogte kun je wijzigen. De prijs van de inrichting is op aanvraag.",
       "caption": "Concept, geen gerealiseerd gebouw. AI-beelden op basis van ons eigen 3D-model: één module van 3 × 3 m met een plat dak. Mensen, omgeving en afwerking zijn ter indicatie.",
       "base": "Een luik dat omhoog opent, een verkoopbalie en een aparte personeelsdeur",
       "equipment": "Stroom, water, ventilatie en apparatuur worden apart ontworpen, passend bij je activiteit. Ze zijn niet bij de module inbegrepen.",
@@ -2173,7 +2187,10 @@
       },
       "jump": {
         "label": "Kies op gebruik",
-        "home": "Thuis",
+        "areaHome": "Thuis",
+        "areaBusiness": "Zaken en evenementen",
+        "annexes": "Tuinbijgebouwen",
+        "home": "Meer ideeën voor thuis",
         "business": "Kiosken en markten",
         "summer": "Zomer en eten",
         "shops": "Winkels",
@@ -3504,6 +3521,17 @@
     "house3d": "Huis in 3D"
   },
   "ui": {
+    "home-and-garden": "Thuis en tuin",
+    "business-and-events": "Zaken en evenementen",
+    "what-is-it-for": "Waar is het voor?",
+    "business-use-usually-needs-a-building-permit-the-price-of-the-fittings-is-on-request": "Voor zakelijk gebruik is meestal een bouwvergunning nodig. De prijs van de inrichting is op aanvraag.",
+    "my-business": "Mijn zaak",
+    "the-equipment-of-your-business-extra-ventilation-and-a-stronger-power-supply-are-not-included-their-price-is-on-request": "De apparatuur van je zaak, extra ventilatie en een zwaardere stroomaansluiting zijn niet inbegrepen. De prijs daarvan is op aanvraag.",
+    "pastry-case": "Gebakvitrine",
+    "espresso-machine": "Espressomachine",
+    "scale-model": "Maquette",
+    "sample-board": "Stalenwand",
+    "plans-board": "Bord met plattegronden",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Je stem is bewaard. Bij je eigen beeld telt die half.",
     "thank-you-for-your-vote": "Bedankt voor je stem!",
     "the-vote-could-not-be-saved-please-try-again": "De stem kon niet worden bewaard. Probeer het opnieuw.",

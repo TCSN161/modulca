@@ -170,12 +170,12 @@ export default function ModulePalette() {
           </p>
 
           {/* Category filter */}
-          <div className="flex gap-1">
-            {(["house", "studio", "cabin", "office"] as const).map((cat) => (
+          <div className="flex flex-wrap gap-1">
+            {(["house", "studio", "cabin", "office", "business"] as const).map((cat) => (
               <button
                 key={cat}
                 onClick={() => setPresetCategory(cat)}
-                className={`flex-1 rounded-lg py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                className={`flex-1 rounded-lg px-1.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                   presetCategory === cat
                     ? "bg-brand-amber-500 text-white"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"

@@ -51,6 +51,8 @@ export const MODULE_TYPES: ModuleType[] = [
   // 5.19 E1
   { id: "artist-studio",  label: "Artist Studio",  color: "#B5768F", icon: "🎨" },
   { id: "garden-lounge",  label: "Garden Lounge",  color: "#7FA98C", icon: "🪑" },
+  // business (1 Jan 2027): a module with a serving hatch, staff inside, customers outside
+  { id: "kiosk",          label: "Serving Kiosk",  color: "#C98A3B", icon: "☕" },
 ];
 
 /** Row, column, module type and, only where the house needs it, the layout of that module. */
@@ -61,7 +63,7 @@ export interface BuildingPreset {
   id: string;
   label: string;
   description: string;
-  category: "house" | "studio" | "cabin" | "office";
+  category: "house" | "studio" | "cabin" | "office" | "business";
   /** Grid cells to fill. */
   cells: PresetCell[];
 }
@@ -246,7 +248,31 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
                         [1, 1, "office"],
     ],
   },
+  // ─── Business and events ───────────────────────────────
+  {
+    id: "takeaway-coffee",
+    label: "Takeaway Coffee",
+    description: "One module with a serving hatch, an espresso machine and a pastry case",
+    category: "business",
+    cells: [
+      [0, 0, "kiosk", "takeaway-coffee"],
+    ],
+  },
+  {
+    id: "sales-office",
+    label: "Sales Office for Developers",
+    description: "Scale model and samples in one room, a table for clients in the other",
+    category: "business",
+    cells: [
+      [0, 0, "office", "scale-model"], [0, 1, "office", "client-table"],
+    ],
+  },
 ];
+
+/** Templates by what the building is for: a glamping pod is a place to stay, but it is let to guests. */
+export type PresetArea = "home" | "business";
+export const presetAreas = (p: Pick<BuildingPreset, "id" | "category">): PresetArea[] =>
+  p.id === "cabin-glamping" ? ["home", "business"] : p.category === "office" || p.category === "business" ? ["business"] : ["home"];
 
 export const FINISH_LEVELS: FinishLevel[] = [
   { id: "basic",    label: "Basic",    pricePerModule: 6010, terraceCovered: 3600, terraceOpen: 1800 },

@@ -35,7 +35,7 @@ export default function ConceptsPage() {
           <ConceptJumps />
         </section>
         <section className="mx-auto max-w-6xl px-4 pb-8">
-          <div className={USE_GRID}>
+          <div id="annexes" className={`scroll-mt-20 ${USE_GRID}`}>
             {USE_CASES.map((u) => (
               <UseCard key={u.slug} use={u} />
             ))}

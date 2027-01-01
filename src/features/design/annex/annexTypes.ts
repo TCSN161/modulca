@@ -211,6 +211,8 @@ export const ANNEX_DEFAULT_WALLS: Record<string, "open" | Partial<Record<"north"
   "garden-office": { south: "door", east: "window", west: "window" },
   "artist-studio": { south: "door", north: "window" },
   "garden-lounge": { south: "none" },
+  // not an annex (never in ANNEX_TYPES): the hatch is drawn as the south window, the staff door is behind
+  kiosk: { south: "window", north: "door" },
 };
 
 /**

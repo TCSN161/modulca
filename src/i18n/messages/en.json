@@ -1061,7 +1061,8 @@
     "workshop": "Workshop",
     "garden-office": "Garden Office",
     "artist-studio": "Artist Studio",
-    "garden-lounge": "Garden Lounge"
+    "garden-lounge": "Garden Lounge",
+    "kiosk": "Serving Kiosk"
   },
   "moduleShort": {
     "bedroom": "BED",
@@ -1078,7 +1079,8 @@
     "workshop": "WOR",
     "garden-office": "GAR",
     "artist-studio": "ART",
-    "garden-lounge": "LNG"
+    "garden-lounge": "LNG",
+    "kiosk": "KSK"
   },
   "buildingPresets": {
     "house-compact": {
@@ -1148,6 +1150,14 @@
     "office-team": {
       "label": "Open Team Office, L-Shape",
       "description": "One open space of three modules, each furnished differently"
+    },
+    "takeaway-coffee": {
+      "label": "Takeaway Coffee",
+      "description": "One module with a serving hatch, an espresso machine and a pastry case"
+    },
+    "sales-office": {
+      "label": "Sales Office for Developers",
+      "description": "Scale model and samples in one room, a table for clients in the other"
     }
   },
   "quickPresets": {
@@ -1265,6 +1275,7 @@
     "cat_studio": "studio",
     "cat_cabin": "cabin",
     "cat_office": "office",
+    "cat_business": "business",
     "presetModules": "{count, plural, one {# module} other {# modules}}",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} placed",
     "clearAll": "Clear all",
@@ -1669,6 +1680,9 @@
       "cardLine": "Concept · usually needs a permit",
       "inside": "Inside",
       "modelHeight": "Height in the model",
+      "start": "Open the model in 3D, no account",
+      "startHatch": "For now the hatch shows as a window.",
+      "startNote": "You start from the plan of this concept, with its furniture, and change what you want. The deck is not included. The modules start at 3.30 m high, taller than in the pictures; you can change the height. The fittings are priced on request.",
       "caption": "Concept, not a completed building. AI images based on our own 3D model: one 3 × 3 m module with a flat roof. People, setting and finishes are for guidance only.",
       "base": "A hatch that opens upwards, a serving counter and a separate staff door",
       "equipment": "Power, water, ventilation and equipment are designed separately, for what you do. They are not included in the module.",
@@ -1714,7 +1728,10 @@
       },
       "jump": {
         "label": "Choose by use",
-        "home": "Home",
+        "areaHome": "Home",
+        "areaBusiness": "Business and events",
+        "annexes": "Garden annexes",
+        "home": "More ideas for home",
         "business": "Kiosks and markets",
         "summer": "Summer and food",
         "shops": "Shops",

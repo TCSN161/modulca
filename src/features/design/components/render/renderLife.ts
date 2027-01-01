@@ -52,6 +52,9 @@ const QUIET = scene("one person reads by the window, one cat sleeps nearby",
 const TALK = scene("two adults sit and talk over tea",
   "Doi adulți stau de vorbă la un ceai", "Two adults talk over tea", "Twee volwassenen praten bij de thee");
 
+const SERVING = scene("one person in an apron prepares a coffee at the counter, seen from the side",
+  "Un om cu șorț pregătește o cafea", "A person in an apron prepares a coffee", "Iemand met een schort zet koffie");
+
 const ROOM: Record<string, LifeScene[]> = {
   living: [SOFA, TALK, QUIET],
   "garden-lounge": [TALK, SOFA],
@@ -64,6 +67,7 @@ const ROOM: Record<string, LifeScene[]> = {
   "garden-office": [AT_WORK, TALK],
   "artist-studio": [PAINTING],
   workshop: [PAINTING],
+  kiosk: [SERVING],
   bathroom: [],
   sauna: [],
   storage: [],

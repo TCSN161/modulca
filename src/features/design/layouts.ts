@@ -19,6 +19,7 @@ import { MODULE_RENDER_PRESETS } from "./moduleRenderLayouts";
 import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
 import { OFFICE_PRESETS } from "./officeLayouts";
+import { KIOSK_PRESETS, SALES_OFFICE_PRESETS } from "./businessLayouts";
 import { PRESET_ABOUT, PRESET_NAMES } from "./presetNames";
 import { RETIRED_PRESETS, ROOM_PRESETS } from "./roomPresets";
 import type { DoorSpec } from "./door";
@@ -76,6 +77,8 @@ export interface LayoutPreset {
   companion?: boolean;
   /** Offered in the picker, never chosen by the app itself (existing houses keep their furniture). */
   byChoice?: boolean;
+  /** Only for a template that asks for it, or chosen by hand: never furnishes or shapes another building. */
+  onAsk?: boolean;
   /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
   note?: PresetText;
 }
@@ -124,6 +127,7 @@ export function modelFrame(item: FurnitureItem): { rotationY: number; modelW: nu
 const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
   // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office (+ 5.19 artist studio, garden lounge)
   ...ANNEX_ROOM_LAYOUTS,
+  { moduleType: "kiosk", presets: KIOSK_PRESETS },
   {
     moduleType: "bedroom",
     presets: [
@@ -528,7 +532,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(r.moduleType === "living" ? ROOM_PRESETS.living : []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
     ...(r.moduleType === "bathroom" ? [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS] : []),
-    ...(r.moduleType === "office" ? OFFICE_PRESETS : []),
+    ...(r.moduleType === "office" ? [...OFFICE_PRESETS, ...SALES_OFFICE_PRESETS] : []),
   ],
 }));
 
@@ -542,7 +546,7 @@ export function getPresetsForType(moduleType: string): LayoutPreset[] {
 
 /** The presets the app may pick by itself: the offered ones without those that only a person chooses. */
 export function getAutoPresets(moduleType: string): LayoutPreset[] {
-  return getPresetsForType(moduleType).filter((p) => !p.byChoice);
+  return getPresetsForType(moduleType).filter((p) => !p.byChoice && !p.onAsk);
 }
 
 /**
@@ -551,7 +555,7 @@ export function getAutoPresets(moduleType: string): LayoutPreset[] {
  */
 export function getWallPresets(moduleType: string): LayoutPreset[] {
   const added = moduleType === "office" ? OFFICE_PRESETS : ROOM_PRESETS[moduleType] ?? [];
-  return allPresets(moduleType).filter((p) => !added.includes(p) && !p.byChoice);
+  return allPresets(moduleType).filter((p) => !added.includes(p) && !p.byChoice && !p.onAsk);
 }
 
 /** Get a specific preset, retired ones too (saved projects). */

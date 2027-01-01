@@ -6,10 +6,9 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { placedModuleCount } from "@/features/design/annex/annexStart";
 import { uiLocale } from "@/features/design/rules/uiText";
-import { findUse } from "@/features/showcase/uses";
 import { GUEST_SCOPE } from "@/shared/lib/projectScope";
 import { GUEST_TEXT as T } from "../guestProjectText";
-import { startUseProject } from "../startUse";
+import { findStartModel, startUseProject } from "../startUse";
 
 const DESIGN = `/project/${GUEST_SCOPE}/design`;
 
@@ -20,7 +19,7 @@ const DESIGN = `/project/${GUEST_SCOPE}/design`;
 export default function GuestUseStart({ slug }: { slug: string }) {
   const router = useRouter();
   const lang = uiLocale(useLocale());
-  const use = findUse(slug);
+  const use = findStartModel(slug);
   const [existing] = useState(() => placedModuleCount());
   const started = useRef(false);
 

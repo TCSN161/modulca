@@ -227,6 +227,9 @@ def furniture(m, it):
         p.box(0, 0, 0, w, .025, .1, WALNUT)
         for i, c in enumerate((FABRIC, FABRIC2, LINEN)):
             p.box(.06 + i * w * .3, .02, -.75, .06 + i * w * .3 + w * .2, .14, .06, c, .04)
+    elif "corner cabinet" in l:  # the worktop goes on round the corner
+        p.box(0, 0, .1, w, d - .02, .87, WHITE, .003)
+        p.box(0, 0, .87, w, d + .02, .9, STONE)
     elif "shoe cabinet" in l or "cabinet" in l or "sideboard" in l:
         p.box(0, 0, .06, w, d, h, WOOD, .006)
     elif "rug" in l:
@@ -250,6 +253,31 @@ def furniture(m, it):
         for u, c, t in ((arm + .2, FABRIC2, .3), (w - arm - .22, LINEN, -.35), (w - arm - .5, LINEN, .1)):
             o = p.box(u - .2, .3, .5, u + .2, .42, .84, c, .055)
             o.rotation_euler = (-.55, 0, t)
+    elif "pastry case" in l:
+        p.box(0, 0, 0, w, d, .5, WOOD, .006)
+        p.box(.02, .02, .5, w - .02, d - .02, .52, WHITE)
+        for i in range(4):
+            for j in range(2):
+                p.cyl(w * (.17 + .22 * i), d * (.3 + .4 * j), .52, .56, .055, mat("pastry", "#C98F4E", .7))
+        for u0, v0, u1, v1 in ((0, 0, w, .012), (0, d - .012, w, d), (0, 0, .012, d), (w - .012, 0, w, d)):
+            p.box(u0, v0, .5, u1, v1, h, STEEL)
+    elif "espresso machine" in l:
+        p.box(0, .04, .04, w, d - .1, h, STEEL, .02)
+        p.box(.03, d - .2, 0, w - .03, d, .05, BLACK, .006)
+        for i in range(6):
+            p.cyl(w * (.15 + .14 * i), d * .3, h, h + .07, .032, WHITE)
+        for u in (.3, .7):
+            p.box(w * u - .015, d - .12, h * .45, w * u + .015, d + .04, h * .5, BLACK, .006)
+    elif "scale model" in l:
+        p.box(0, 0, 0, w, d, h - .03, WOOD, .006)
+        p.box(.02, .02, h - .03, w - .02, d - .02, h, mat("lawn", "#8FA36B", .9))
+        p.box(w * .46, .02, h, w * .54, d - .02, h + .004, WHITE)
+        for i, (u, v) in enumerate(((.1, .1), (.1, .4), (.1, .7), (.62, .1), (.62, .4), (.62, .7))):
+            p.box(w * u, d * v, h, w * (u + .27), d * (v + .18), h + .09 + .03 * (i % 3), WHITE if i % 2 else WALNUT, .003)
+    elif "board" in l:
+        p.box(0, 0, 0, w, d, h, WHITE, .003)
+        for i in range(4):
+            p.box(w * (.06 + .24 * i), d, h * .2, w * (.22 + .24 * i), d + .012, h * .85, (WOOD, WALNUT, FABRIC2, STONE)[i])
     elif "round table" in l:
         p.cyl(w / 2, d / 2, .71, .74, w / 2, WOOD)
         p.cyl(w / 2, d / 2, 0, .71, .04, BLACK)
@@ -355,8 +383,12 @@ if GARDEN:
     path = {"north": (fx - .75, -R, fx + .75, fy - 1.25), "south": (fx - .75, fy + 1.25, fx + .75, R), "west": (-R, fy - .75, fx - 1.25, fy + .75), "east": (fx + 1.25, fy - .75, R, fy + .75)}[side]
     deck = {"north": (fx - 1.2, fy - 1.25, fx + 1.2, fy - .03), "south": (fx - 1.2, fy + .03, fx + 1.2, fy + 1.25), "west": (fx - 1.25, fy - 1.2, fx - .03, fy + 1.2), "east": (fx + .03, fy - 1.2, fx + 1.25, fy + 1.2)}[side]
     box(path[0], path[1], -.12, path[2], path[3], -.09, PAVER)
+    # a serving hatch: paving where the customers stand
+    hatch = [(q["x"], q["z"] + 3.03, q["x"] + 3, q["z"] + 4.6) for q in mods if q["type"] == "kiosk"]
+    for q in hatch:
+        box(q[0], q[1], -.12, q[2], q[3], -.09, PAVER)
     box(deck[0], deck[1], -.12, deck[2], deck[3], -.03, DECK, .004)
-    hit = lambda x, y, r: any(b[0] - r < x < b[2] + r and b[1] - r < y < b[3] + r for b in (path, deck)) or any(q["x"] - r < x < q["x"] + 3 + r and q["z"] - r < y < q["z"] + 3 + r for q in mods)
+    hit = lambda x, y, r: any(b[0] - r < x < b[2] + r and b[1] - r < y < b[3] + r for b in (path, deck, *hatch)) or any(q["x"] - r < x < q["x"] + 3 + r and q["z"] - r < y < q["z"] + 3 + r for q in mods)
     # loose groups of shrubs along the walls, not a row
     for _ in range(150):
         e = random.choice("nsew")

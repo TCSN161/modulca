@@ -26,13 +26,13 @@
  */
 import { ANNEX_DEFAULT_WALLS } from "./annex/annexTypes";
 import { FRONT_HALL_PRESETS, HALF_BATH_PRESETS, hasOwnHall, isFrontHall } from "./halfBathLayouts";
-import { getWallPresets } from "./layouts";
+import { getPreset, getWallPresets } from "./layouts";
 import { ROOM_RULES } from "./rules/rules";
 import { bestLayout, bestRotation, layoutPenalty } from "./rules/suggestRotation";
 import { LAYOUT_ROTATIONS } from "./layoutRotation";
 import type { WallConfigs, WallSide, WallType } from "./store";
 
-/** `layoutPreset` only matters for a bathroom with its own hall. */
+/** `layoutPreset` only matters for a bathroom with its own hall and for a layout that only a template asks for. */
 export interface HouseCell { row: number; col: number; moduleType: string; layoutPreset?: string }
 
 export const SIDES: WallSide[] = ["north", "south", "east", "west"];
@@ -314,7 +314,11 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
   // 7. Windows
   for (const k of keys) {
     if (isOutdoor(typeOf(k)) || isAnnexType(typeOf(k))) continue;
-    applyWindows(typeOf(k), out.get(k)!, exterior.get(k)!, hallAt(k));
+    const cfg = out.get(k)!;
+    applyWindows(typeOf(k), cfg, exterior.get(k)!, hallAt(k));
+    // furniture that only a template asks for keeps the walls its boards hang on
+    const asked = getPreset(typeOf(k), byKey.get(k)!.layoutPreset ?? "");
+    if (asked?.onAsk) for (const s of asked.needsSolidWall ?? []) if (cfg[s] === "window") cfg[s] = "solid";
   }
   return out;
 }

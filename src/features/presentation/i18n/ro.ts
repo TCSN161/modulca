@@ -59,6 +59,7 @@ export const ro: PresentationMessages = {
     "garden-office": "Birou în grădină",
     "artist-studio": "Atelier de artist",
     "garden-lounge": "Cameră de grădină",
+    kiosk: "Ghișeu de servire",
   },
   roomCount: {
     bedroom: "{count, plural, one {# dormitor} few {# dormitoare} other {# de dormitoare}}",
@@ -76,6 +77,7 @@ export const ro: PresentationMessages = {
     "garden-office": "{count, plural, one {# birou în grădină} few {# birouri în grădină} other {# de birouri în grădină}}",
     "artist-studio": "{count, plural, one {# atelier de artist} few {# ateliere de artist} other {# de ateliere de artist}}",
     "garden-lounge": "{count, plural, one {# cameră de grădină} few {# camere de grădină} other {# de camere de grădină}}",
+    kiosk: "{count, plural, one {# ghișeu de servire} few {# ghișee de servire} other {# de ghișee de servire}}",
   },
   finish: { basic: "Basic", standard: "Standard", premium: "Premium" },
   common: {
