@@ -1676,7 +1676,7 @@
       "title": "For businesses and events",
       "text": "The same timber module, with a hatch that opens upwards and a serving counter. These are concepts: we have not built one yet.",
       "homeLink": "Running a business, a guesthouse or an event? See the concepts",
-      "back": "All business concepts",
+      "back": "All concepts",
       "cardLine": "Concept · usually needs a permit",
       "inside": "Inside",
       "modelHeight": "Height in the model",
@@ -1695,6 +1695,8 @@
         "shops": "If the spot does not work, the module can go to another one. If it works well, you can add another module next to it.",
         "events": "After the event, the module can go to the next one. Or it comes apart into panels and stays in storage until the next edition.",
         "services": "If you move, the module can go to another place. If you have more customers, you can add another one next to it.",
+        "community": "If needs change, the module can go to another place. If more people come, you can add another module next to it.",
+        "farm": "If you move the farm or change your plans, the module can go to another place. If you need more, you can add another module next to it.",
         "limits": "Only if it is designed to come apart from the start. In each new place the paperwork is checked again. We do not have a built module yet, so we have not tried taking one apart ourselves."
       },
       "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
@@ -1717,7 +1719,7 @@
       },
       "home": {
         "title": "More ideas for your home",
-        "text": "A greenhouse, a bicycle shed, a garden bathroom, a carport and a teenager's room. These are concepts: we have not built one yet.",
+        "text": "A greenhouse, a bicycle shed, a garden bathroom, a carport, a teenager's room, a wine cellar, a film room, a home for parents and a chicken coop. These are concepts: we have not built one yet.",
         "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck, furniture and car are not part of the module.",
         "base": "Light or dark timber cladding",
         "services": "Power, water, drainage and equipment are designed separately. They are not included in the module.",
@@ -1730,6 +1732,7 @@
         "label": "Choose by use",
         "areaHome": "Home",
         "areaBusiness": "Business and events",
+        "areaCommunity": "Community and farm",
         "annexes": "Garden annexes",
         "home": "More ideas for home",
         "business": "Kiosks and markets",
@@ -1738,7 +1741,9 @@
         "events": "Events",
         "tourism": "Tourism",
         "firms": "Companies",
-        "services": "Services"
+        "services": "Services",
+        "community": "Community",
+        "farm": "Farm"
       },
       "summer": {
         "title": "For ice cream, bars and the beach",
@@ -1758,6 +1763,26 @@
         "contactTitle": "Tell us what you would sell, and where",
         "contactText": "Write to us with the activity, the town and the period: all year or just a few weeks. A photo of the place helps."
       },
+      "community": {
+        "title": "For town halls, schools and clubs",
+        "text": "Changing rooms, a service point, a bus stop, an outdoor classroom, first aid and an emergency shelter, in one to three modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "A building for the public normally needs a building permit. On public land you also need the consent of whoever manages it. The local authority and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what your community needs",
+        "contactText": "Write to us about what you want to do, the town and how many people will use it. A photo of the place helps."
+      },
+      "farm": {
+        "title": "For farms and animals",
+        "text": "A small stable, a honey room and a cold room, in two modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "Ask your local authority which papers you need before you start. Animals, food and selling have rules of their own, on top of those for the building. The local authority and an architect confirm the exact rules for your place.",
+        "askLine": "Concept · ask the town hall which papers you need",
+        "ask": "Ask your local authority which papers you need before you start. Animals, food and selling have rules of their own, on top of those for the building. The local authority and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what you need on the farm",
+        "contactText": "Write to us about what you want to do, the town and which animals or products you have. A photo of the place helps."
+      },
       "events": {
         "title": "For festivals, weddings and fairs",
         "text": "A bar, a stage, dressing rooms, toilets, a stand and a wedding pavilion, made of one or two modules. These are concepts: we have not built one yet.",
@@ -1769,7 +1794,7 @@
       },
       "services": {
         "title": "For salons, studios and workshops",
-        "text": "A barber shop, massage and yoga, photo and podcast, bicycle repair and pet grooming, in one or two modules. These are concepts: we have not built one yet.",
+        "text": "A barber shop, massage and yoga, photo and podcast, bicycle repair, pet grooming and a car wash, in one or two modules. These are concepts: we have not built one yet.",
         "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
         "base": "Light or dark timber cladding",
         "permit": "In Romania, a place where you receive customers normally needs a building permit. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
@@ -1778,7 +1803,7 @@
       },
       "tourism": {
         "title": "For guesthouses, campsites and tourism",
-        "text": "Cabins, a reception, a sauna and a pool house, made of one or two timber modules. These are concepts: we have not built one yet.",
+        "text": "Cabins, a reception, a sauna, a pool house and a rental point, made of one or two timber modules. These are concepts: we have not built one yet.",
         "caption": "Concept, not a completed building. AI images based on our own 3D model: 3 × 3 m modules with a flat roof. People, setting and finishes are for guidance only. The deck, pool, tub and furniture are not part of the module.",
         "base": "Light or dark timber cladding",
         "permit": "In Romania, overnight stays and commercial use normally need a building permit. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
@@ -2211,6 +2236,171 @@
           "note": "There is a step at the entrance. A place open to everyone also needs a ramp to be designed.",
           "metaTitle": "Modular tourist information point, 9 m²",
           "metaDescription": "Concept for a tourist information point in one timber module, 3 × 3 m: a desk, a leaflet wall, a bench and a large map on the outside wall."
+        },
+        "wine-cellar": {
+          "name": "Wine cellar and tasting room",
+          "tagline": "Bottles on one side, friends around the table on the other.",
+          "intro": "One module holds the wine: a rack along the whole wall and two barrels used as tables. The other is the tasting room, with a high table, four stools and a long cupboard for glasses. The glass door keeps them apart, yet you still see the bottles from the table.",
+          "fit1": "A rack with room for 280 bottles",
+          "fit2": "A high table with four stools",
+          "fit3": "A long cupboard with two shelves",
+          "note": "The model has no cooling, humidity control, sink or toilet. If you receive customers, the papers can be different.",
+          "metaTitle": "Wine cellar and tasting room in two modules",
+          "metaDescription": "A wine room with a full-wall rack and a tasting room, in two timber modules. 5.75 × 3 m. See the concept for your own garden."
+        },
+        "cinema-games-room": {
+          "name": "Film and games room",
+          "tagline": "Films in one room, games in the other, without disturbing the house.",
+          "intro": "The film room has a two-metre screen, a sofa, curtains and warm lights. The games room fits a football table, a dart board and shelves for board games. The glass door between them closes when the film starts.",
+          "fit1": "A 2 m wide screen with a sofa",
+          "fit2": "A football table",
+          "fit3": "Two shelves for games",
+          "note": "The model has no special sound insulation, and the ventilation is not drawn.",
+          "metaTitle": "Film and games room in the garden",
+          "metaDescription": "A film room with a 2 m screen and a games room, in two timber modules in the garden. 5.75 × 3 m. See the concept for your own family."
+        },
+        "parents-home": {
+          "name": "Small home for parents",
+          "tagline": "Close to the family, with their own door and their own quiet.",
+          "intro": "Three modules in a row: the bedroom, the living room with a small kitchen, and the bathroom. The doors slide and are wide, and the bathroom has a 1.5 × 1.5 m turning space and a shower without a step. A gentle ramp leads to the terrace in front.",
+          "fit1": "A bedroom with a 1.50 m bed and a wardrobe",
+          "fit2": "A living room with a small kitchen",
+          "fit3": "A bathroom with a step-free shower",
+          "note": "The room height, heating and ventilation are settled in the design. We have not checked the model against a wheelchair standard.",
+          "metaTitle": "Small home for parents in three modules",
+          "metaDescription": "A bedroom, a living room with a small kitchen and a step-free bathroom, in three timber modules. 8.50 × 3 m. See the concept for your parents."
+        },
+        "animal-shelter": {
+          "name": "Coop and animal shelter",
+          "tagline": "Hens on one side, goats or sheep on the other.",
+          "intro": "On the left is a closed coop with a wire front, nest boxes, perches and a small door for the hens. On the right is an open shelter with straw, a hay rack and a water trough. The tall door lets you walk into the coop upright, so cleaning is easy.",
+          "fit1": "Six nest boxes and three perches",
+          "fit2": "A hay rack and a water trough",
+          "fit3": "Room for straw bales",
+          "note": "Local rules apply to the number of animals and the distance to houses. Ask your local authority.",
+          "metaTitle": "Chicken coop and animal shelter in two modules",
+          "metaDescription": "A coop with nest boxes and an open shelter with a hay rack, under one roof, in two timber modules. 5.75 × 3 m. See the concept for your own yard."
+        },
+        "rental-point": {
+          "name": "Rental point",
+          "tagline": "Bicycles, skis and kayaks, each in its own season.",
+          "intro": "The closed module has the desk, the helmets, the boots and the skis. The open one holds the bicycles and two kayaks hung on the wall. A wide ramp helps to roll the bicycles out, and from summer to winter you change the equipment, not the place.",
+          "fit1": "A desk with shelves for helmets and boots",
+          "fit2": "Two bicycles and two kayaks under the roof",
+          "fit3": "A rack for five pairs of skis",
+          "note": "The model has no toilet, and the ramp is short: fine for bicycles, too steep for a wheelchair.",
+          "metaTitle": "Rental point for bicycles, skis and kayaks",
+          "metaDescription": "A small place to rent out bicycles, skis and kayaks, in two timber modules, one of them open. 5.75 × 3 m. See the concept for your own business."
+        },
+        "car-wash": {
+          "name": "Car wash and electric charging",
+          "tagline": "A roof for one car, with water at one end and a charger at the other.",
+          "intro": "The roof stands on posts, with one wall at the end, so you drive in and work around the car easily. The pressure washer and the hose hang on the wall, and two drains run along the floor. The charging post stands apart, outside the washing place.",
+          "fit1": "One car up to 4.40 m long, as drawn",
+          "fit2": "A wall-mounted washer with a hose",
+          "fit3": "A separate charging post",
+          "note": "Dirty water needs a separator, which is not in the model. The designer and an electrician decide where the charging post stands. It is an open frame: an engineer must calculate wind and anchoring.",
+          "metaTitle": "Car wash with charging, in two modules",
+          "metaDescription": "An open roof for washing and charging one car, made of two timber modules. 5.75 × 3 m, 2.48 m high. See the concept for your own place."
+        },
+        "sports-club": {
+          "name": "Sports club changing rooms",
+          "tagline": "Two changing rooms and a covered place for the balls, for a small club.",
+          "intro": "Each team has its own changing room, with an L-shaped bench, hooks and a high shelf. Between them is an open module with a ball rack, a tactics board and a bench. The changing room windows are high up, and the doors open onto the deck.",
+          "fit1": "Two changing rooms with a bench and hooks",
+          "fit2": "A ball rack",
+          "fit3": "A tactics board and a bench under the roof",
+          "note": "The model has no showers, toilets or ventilation, and the changing room doors open straight onto the deck. Tell us what you need.",
+          "metaTitle": "Modular sports club changing rooms, 25.5 m²",
+          "metaDescription": "Concept for sports club changing rooms made of three timber modules, 8.5 × 3 m: two rooms with benches and hooks, and a covered place for balls."
+        },
+        "town-hall-point": {
+          "name": "Town hall service point",
+          "tagline": "A small place where people hand in forms and get answers.",
+          "intro": "On the left there are two desks, one high and one low with knee space. The staff face the people. On the right is the waiting area, with chairs, forms and a notice board. A ramp with handrails is drawn at the entrance.",
+          "fit1": "Two desks for staff",
+          "fit2": "Three waiting chairs",
+          "fit3": "A form rack and a notice board",
+          "note": "The model has no toilet. The ramp is drawn, but it must be checked against the rules in the design.",
+          "metaTitle": "Modular town hall service point, 17.25 m²",
+          "metaDescription": "Concept for a town hall service point made of two timber modules, 5.75 × 3 m: two desks, a waiting area, a form rack and a ramp at the entrance."
+        },
+        "bus-stop": {
+          "name": "Bus stop",
+          "tagline": "An open shelter with a long bench and a glass side.",
+          "intro": "The bench has a back rest and two armrests. The left wall is almost all glass, so people can see what is coming, and there is a rail to lean on next to it. The right side is open and leads to a ramp.",
+          "fit1": "A long bench with a back rest",
+          "fit2": "A rail to lean on",
+          "fit3": "A timetable panel next to the shelter",
+          "note": "It is an open frame: an engineer must calculate wind and anchoring. The ramp is checked in the design.",
+          "metaTitle": "Modular timber bus stop, one 9 m² module",
+          "metaDescription": "Concept for a bus stop in one timber module, 3 × 3 m: an open shelter with a long bench, a glass side, a leaning rail, a timetable panel and a ramp."
+        },
+        "outdoor-classroom": {
+          "name": "Library and outdoor classroom",
+          "tagline": "A room of books and an open classroom under one roof.",
+          "intro": "The library has shelves on two walls and a soft bench for reading. Next to it, the open module has a large blackboard on the back wall. The teacher faces the pupils, who sit on benches on the deck and on the grass.",
+          "fit1": "Bookshelves on two walls",
+          "fit2": "A reading bench",
+          "fit3": "A large blackboard and benches for pupils",
+          "note": "The open part needs a wind calculation and anchoring. There is a step at the entrance; a ramp is needed so that every pupil can get in.",
+          "metaTitle": "Library and outdoor classroom, 17.25 m²",
+          "metaDescription": "Concept for a library and outdoor classroom made of two timber modules, 5.75 × 3 m: shelves on two walls, a reading bench, a blackboard and benches."
+        },
+        "first-aid": {
+          "name": "First aid point",
+          "tagline": "A small treatment room and a covered place to wait, close to people.",
+          "intro": "For a beach, a campsite, a ski slope or an event. On the left is a room with an examination couch, a counter with a washbasin and cupboards. On the right is a covered place with a bench, reached by a wide ramp. The door between them slides.",
+          "fit1": "An examination couch",
+          "fit2": "A counter with a washbasin and cupboards",
+          "fit3": "A covered waiting place with a ramp",
+          "note": "This is only the building: medical approvals are separate. The model has no toilet, and the slope of the ramp must be checked in the design.",
+          "metaTitle": "First aid point in two modules",
+          "metaDescription": "A small room with a couch and a washbasin and a covered waiting place with a wide ramp, in two timber modules. 5.75 × 3 m. See the concept."
+        },
+        "emergency-shelter": {
+          "name": "Emergency shelter",
+          "tagline": "Four beds and a place for supplies, made ready in advance.",
+          "intro": "A simple place to sleep and to keep things, for a community, a mountain hut or a family. One module has four bunk beds with a passage between them. The other has shelves for water, food and blankets, plus a table with a bench and two stools.",
+          "fit1": "Four beds, as two bunk beds",
+          "fit2": "Shelves along the whole wall",
+          "fit3": "A table with a bench and two stools",
+          "note": "It is not a civil protection shelter and has not been checked for disasters. The model has no toilet, heating or ramp.",
+          "metaTitle": "Emergency shelter with beds and storage",
+          "metaDescription": "Four beds in one module, shelves for supplies and a table in the other. Two timber modules, 5.75 × 3 m. See the concept for your own community."
+        },
+        "small-stable": {
+          "name": "Small stable with hay store",
+          "tagline": "A stall for a small animal and a covered place for hay and tack.",
+          "intro": "On the left is a stall with straw, a corner hay rack and a two-part door: the top half stands open, the bottom half stays closed. On the right, under the same roof, there is room for bales, saddles and tools. Two ramps make it easier to walk in and to roll the barrow out.",
+          "fit1": "A stall with a hay rack and a two-part door",
+          "fit2": "Room for five hay bales",
+          "fit3": "Two saddle racks and hooks for bridles",
+          "note": "The stall is about 2.5 × 2.6 m: too small for a large horse. A vet confirms the right size for your animal.",
+          "metaTitle": "Small stable in two modules, with hay store",
+          "metaDescription": "A stall for a pony, a donkey or a few goats and a covered place for hay and saddles, in two timber modules. 5.75 × 3 m. See the concept."
+        },
+        "honey-room": {
+          "name": "Bee house with a honey room",
+          "tagline": "A room for extracting honey and a covered place for working on frames.",
+          "intro": "The closed room has an extractor, a worktop with a sink, a settling tank and shelves of jars. The open module has a workbench, hive boxes and a hook for the bee suit. The hives stand outside, away from the entrance.",
+          "fit1": "An extractor and a settling tank",
+          "fit2": "A worktop with a sink and jar shelves",
+          "fit3": "A workbench and space for hive boxes",
+          "note": "Honey has its own hygiene rules, and hives must stand at a set distance from neighbours. Water and drains are not in the model.",
+          "metaTitle": "Honey room for beekeepers, 17.25 m²",
+          "metaDescription": "Concept for beekeepers made of two timber modules, 5.75 × 3 m: a honey room with an extractor and worktop, and a covered place for frames and boxes."
+        },
+        "cold-room": {
+          "name": "Cold room and store",
+          "tagline": "Cold goods on one side, boxes and sacks on the other.",
+          "intro": "For a farm, a shop or a kitchen. On the left is the cold room, with white walls that wipe clean, metal shelves and a thick door. On the right is a covered store with shelves, room for a pallet and a ramp for the hand truck.",
+          "fit1": "Two metal racks in the cold room",
+          "fit2": "A tall rack for boxes",
+          "fit3": "A pallet of sacks and a hand truck",
+          "note": "The insulation and the cooling unit are calculated in the design. Food has its own hygiene rules.",
+          "metaTitle": "Cold room and store in two modules",
+          "metaDescription": "A cold room with metal racks and a covered store, with ramps, in two modules. 5.75 × 3 m. See the concept for your own farm or shop."
         }
       }
     },

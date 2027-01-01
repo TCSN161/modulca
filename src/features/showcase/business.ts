@@ -12,14 +12,14 @@ import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
  * metadata); the first one is the picture on the card. `file` is also the caption:
  * showcase.life.scenes.<file>. Texts: showcase.business.items.<slug>.
  *
- * 1 Jan 2027: more groups, without the hatch: tourism, companies, home, summer, small shops, events, services.
+ * 1 Jan 2027: more groups, without the hatch: tourism, companies, home, summer, small shops, events, services, community, farm.
  * A file called "model-…" is a plain rendering of the 3D model, without AI: it gets the "3D rendering" label.
  */
 export interface BusinessUse {
   slug: string;
   pictures: string[];
   /** Without a group: a module with a serving hatch. */
-  group?: "tourism" | "firms" | "home" | "summer" | "shops" | "events" | "services";
+  group?: "tourism" | "firms" | "home" | "summer" | "shops" | "events" | "services" | "community" | "farm";
   /** 3 × 3 m modules in a row; 1 when missing. */
   modules?: number;
   /** An open frame, without an inside to measure. */
@@ -71,6 +71,21 @@ export const BUSINESS_USES: BusinessUse[] = [
   { slug: "parcel-point", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "farm-shop", group: "shops", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "tourist-info", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "wine-cellar", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "cinema-games-room", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "parents-home", group: "home", modules: 3, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "animal-shelter", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "rental-point", group: "tourism", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "car-wash", group: "services", modules: 2, open: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "sports-club", group: "community", modules: 3, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "town-hall-point", group: "community", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "bus-stop", group: "community", open: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "outdoor-classroom", group: "community", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "first-aid", group: "community", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "emergency-shelter", group: "community", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "small-stable", group: "farm", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "honey-room", group: "farm", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "cold-room", group: "farm", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
 ];
 
 export const isModelPicture = (file: string) => file.startsWith("model-");
@@ -83,6 +98,9 @@ export function businessSize({ modules = 1, open }: Pick<BusinessUse, "modules" 
   const cells = Array.from({ length: modules }, (_, col) => ({ row: 0, col }));
   return { modules, widthM: rowLength(modules), depthM: 3, areaM2: builtAreaM2(cells), insideM2: modules === 1 && !open ? 6.25 : null, heightM: 2.48 };
 }
+
+/** Whose "ask the town hall" text a concept with `askPermit` shows. */
+export const askTextGroup = (group: BusinessUse["group"]) => (group === "home" || group === "farm" ? group : "tourism");
 
 export const findBusinessUse = (slug: string | null | undefined) => BUSINESS_USES.find((b) => b.slug === slug);
 

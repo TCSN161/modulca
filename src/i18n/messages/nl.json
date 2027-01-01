@@ -2135,7 +2135,7 @@
       "title": "Voor bedrijven en evenementen",
       "text": "Dezelfde houten module, met een luik dat omhoog opent en een verkoopbalie. Dit zijn concepten: we hebben er nog geen gebouwd.",
       "homeLink": "Heb je een bedrijf, een pension of organiseer je evenementen? Bekijk de concepten",
-      "back": "Alle concepten voor bedrijven",
+      "back": "Alle concepten",
       "cardLine": "Concept · meestal vergunningsplichtig",
       "inside": "Binnen",
       "modelHeight": "Hoogte in het model",
@@ -2154,6 +2154,8 @@
         "shops": "Werkt de plek niet, dan kan de module naar een andere. Loopt het goed, dan kun je er een module naast zetten.",
         "events": "Na het evenement kan de module naar het volgende. Of hij gaat uit elkaar in panelen en blijft in de opslag tot de volgende editie.",
         "services": "Als je verhuist, kan de module mee naar een andere plek. Krijg je meer klanten, dan kun je er een module naast zetten.",
+        "community": "Veranderen de behoeften, dan kan de module naar een andere plek. Komen er meer mensen, dan kun je er een module naast zetten.",
+        "farm": "Verhuis je of veranderen je plannen, dan kan de module naar een andere plek. Heb je meer nodig, dan kun je er een module naast zetten.",
         "limits": "Alleen als hij vanaf het begin demontabel is ontworpen. Op elke nieuwe plek worden de papieren opnieuw bekeken. We hebben nog geen gebouwde module, dus we hebben het demonteren zelf nog niet geprobeerd."
       },
       "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
@@ -2176,7 +2178,7 @@
       },
       "home": {
         "title": "Meer ideeën voor thuis",
-        "text": "Een kas, een fietsenberging, een tuinbadkamer, een carport en een tienerkamer. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "text": "Een kas, een fietsenberging, een tuinbadkamer, een carport, een tienerkamer, een wijnkelder, een filmkamer, een woning voor ouders en een kippenhok. Dit zijn concepten: we hebben er nog geen gebouwd.",
         "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras, meubels en auto horen niet bij de module.",
         "base": "Gevel van licht of donker hout",
         "services": "Stroom, water, riolering en apparatuur worden apart ontworpen. Ze zijn niet bij de module inbegrepen.",
@@ -2189,6 +2191,7 @@
         "label": "Kies op gebruik",
         "areaHome": "Thuis",
         "areaBusiness": "Zaken en evenementen",
+        "areaCommunity": "Gemeenschap en boerderij",
         "annexes": "Tuinbijgebouwen",
         "home": "Meer ideeën voor thuis",
         "business": "Kiosken en markten",
@@ -2197,7 +2200,9 @@
         "events": "Evenementen",
         "tourism": "Toerisme",
         "firms": "Bedrijven",
-        "services": "Diensten"
+        "services": "Diensten",
+        "community": "Gemeenschap",
+        "farm": "Boerderij"
       },
       "summer": {
         "title": "Voor ijs, bars en het strand",
@@ -2217,6 +2222,26 @@
         "contactTitle": "Vertel ons wat je wilt verkopen, en waar",
         "contactText": "Schrijf ons welke activiteit, welke plaats en welke periode: het hele jaar of maar een paar weken. Een foto van de plek helpt."
       },
+      "community": {
+        "title": "Voor gemeenten, scholen en clubs",
+        "text": "Kleedkamers, een informatiepunt, een bushalte, een buitenlokaal, een EHBO-post en een noodverblijf, in één tot drie modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "Voor een gebouw voor publiek is meestal een bouwvergunning nodig. Op openbare grond heb je ook toestemming van de beheerder nodig. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons wat jouw gemeenschap nodig heeft",
+        "contactText": "Schrijf ons wat je wilt doen, in welke plaats en hoeveel mensen het gebruiken. Een foto van de plek helpt."
+      },
+      "farm": {
+        "title": "Voor boerderij en dieren",
+        "text": "Een kleine stal, een honingkamer en een koelcel, in twee modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "Vraag bij de gemeente welke papieren je nodig hebt voordat je begint. Voor dieren, voedsel en verkoop gelden eigen regels, naast die voor het gebouw. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "askLine": "Concept · vraag de gemeente welke papieren nodig zijn",
+        "ask": "Vraag bij de gemeente welke papieren je nodig hebt voordat je begint. Voor dieren, voedsel en verkoop gelden eigen regels, naast die voor het gebouw. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons wat je op de boerderij nodig hebt",
+        "contactText": "Schrijf ons wat je wilt doen, in welke plaats en welke dieren of producten je hebt. Een foto van de plek helpt."
+      },
       "events": {
         "title": "Voor festivals, bruiloften en beurzen",
         "text": "Een bar, een podium, kleedkamers, toiletten, een stand en een trouwpaviljoen, van één of twee modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
@@ -2228,7 +2253,7 @@
       },
       "services": {
         "title": "Voor salons, studio’s en werkplaatsen",
-        "text": "Een kapper, massage en yoga, foto en podcast, fietsreparatie en een trimsalon, in één of twee modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "text": "Een kapper, massage en yoga, foto en podcast, fietsreparatie, een trimsalon en een autowasplaats, in één of twee modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
         "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
         "base": "Gevel van licht of donker hout",
         "permit": "In Roemenië is voor een ruimte waar je klanten ontvangt meestal een bouwvergunning nodig. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
@@ -2237,7 +2262,7 @@
       },
       "tourism": {
         "title": "Voor pensions, campings en toerisme",
-        "text": "Huisjes, een receptie, een sauna en een poolhouse, van één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "text": "Huisjes, een receptie, een sauna, een poolhouse en een verhuurpunt, van één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
         "caption": "Concept, geen gerealiseerd gebouw. AI-beelden op basis van ons eigen 3D-model: modules van 3 × 3 m met een plat dak. Mensen, omgeving en afwerking zijn ter indicatie. Terras, zwembad, kuip en meubels horen niet bij de module.",
         "base": "Gevel van licht of donker hout",
         "permit": "In Roemenië is voor overnachting en commercieel gebruik meestal een bouwvergunning nodig. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
@@ -2670,6 +2695,171 @@
           "note": "Er is een opstap bij de ingang. Voor een plek die voor iedereen open is, moet ook een oprit worden ontworpen.",
           "metaTitle": "Modulair toeristisch informatiepunt, 9 m²",
           "metaDescription": "Concept voor een toeristisch informatiepunt in één houten module, 3 × 3 m: een balie, een folderwand, een bank en een grote kaart op de buitenwand."
+        },
+        "wine-cellar": {
+          "name": "Wijnkelder en proeflokaal",
+          "tagline": "De flessen aan de ene kant, vrienden aan tafel aan de andere.",
+          "intro": "In de ene module ligt de wijn: een rek over de hele wand en twee vaten als tafel. De andere is het proeflokaal, met een hoge tafel, vier krukken en een lange kast voor de glazen. De glazen deur houdt ze gescheiden, maar je ziet de flessen vanaf de tafel.",
+          "fit1": "Een rek met plek voor 280 flessen",
+          "fit2": "Een hoge tafel met vier krukken",
+          "fit3": "Een lange kast met twee planken",
+          "note": "Het model heeft geen koeling, vochtregeling, spoelbak of toilet. Ontvang je klanten, dan kunnen de papieren anders zijn.",
+          "metaTitle": "Wijnkelder en proeflokaal in twee modules",
+          "metaDescription": "Een wijnruimte met een rek over de hele wand en een proeflokaal, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je eigen tuin."
+        },
+        "cinema-games-room": {
+          "name": "Film- en spelkamer",
+          "tagline": "Film in de ene kamer, spel in de andere, zonder het huis te storen.",
+          "intro": "De filmkamer heeft een scherm van twee meter, een bank, gordijnen en warm licht. In de spelkamer passen een voetbaltafel, een dartbord en planken voor spellen. De glazen deur ertussen gaat dicht als de film begint.",
+          "fit1": "Een scherm van 2 m breed met bank",
+          "fit2": "Een voetbaltafel",
+          "fit3": "Twee planken voor spellen",
+          "note": "Het model heeft geen speciale geluidsisolatie en de ventilatie is niet getekend.",
+          "metaTitle": "Film- en spelkamer in de tuin",
+          "metaDescription": "Een filmkamer met een scherm van 2 m en een spelkamer, in twee houten modules in de tuin. 5,75 × 3 m. Bekijk het concept voor je gezin."
+        },
+        "parents-home": {
+          "name": "Kleine woning voor ouders",
+          "tagline": "Dicht bij de familie, met hun eigen deur en hun eigen rust.",
+          "intro": "Drie modules op een rij: de slaapkamer, de woonkamer met een kleine keuken en de badkamer. De deuren schuiven en zijn breed. De badkamer heeft een draairuimte van 1,5 × 1,5 m en een douche zonder drempel. Een flauwe helling leidt naar het terras aan de voorkant.",
+          "fit1": "Een slaapkamer met een bed van 1,50 m en een kast",
+          "fit2": "Een woonkamer met een kleine keuken",
+          "fit3": "Een badkamer met drempelvrije douche",
+          "note": "De hoogte van de kamers, de verwarming en de ventilatie worden in het ontwerp bepaald. We hebben het model niet getoetst aan een norm voor rolstoelen.",
+          "metaTitle": "Kleine woning voor ouders in drie modules",
+          "metaDescription": "Slaapkamer, woonkamer met kleine keuken en badkamer zonder drempel, in drie houten modules. 8,50 × 3 m. Bekijk het concept voor je ouders."
+        },
+        "animal-shelter": {
+          "name": "Kippenhok en dierenverblijf",
+          "tagline": "De kippen aan de ene kant, geiten of schapen aan de andere.",
+          "intro": "Links is een gesloten hok met gaas aan de voorkant, legnesten, zitstokken en een klein deurtje voor de kippen. Rechts is een open schuilplek met stro, een hooiruif en een drinkbak. Door de hoge deur loop je rechtop het hok in, zodat schoonmaken makkelijk gaat.",
+          "fit1": "Zes legnesten en drie zitstokken",
+          "fit2": "Een hooiruif en een drinkbak",
+          "fit3": "Plek voor strobalen",
+          "note": "Voor het aantal dieren en de afstand tot huizen gelden lokale regels. Vraag het na bij de gemeente.",
+          "metaTitle": "Kippenhok en dierenverblijf in twee modules",
+          "metaDescription": "Een hok met legnesten en een open schuilplek met hooiruif, onder één dak, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je erf."
+        },
+        "rental-point": {
+          "name": "Verhuurpunt",
+          "tagline": "Fietsen, ski’s en kajaks, elk in hun eigen seizoen.",
+          "intro": "In de gesloten module staan de balie, de helmen, de schoenen en de ski’s. In de open module staan de fietsen en hangen twee kajaks aan de wand. Een brede helling helpt om de fietsen naar buiten te rijden. Tussen zomer en winter wissel je de spullen, niet de plek.",
+          "fit1": "Een balie met planken voor helmen en schoenen",
+          "fit2": "Twee fietsen en twee kajaks onder het dak",
+          "fit3": "Een rek voor vijf paar ski’s",
+          "note": "Het model heeft geen toilet en de helling is kort: goed voor fietsen, te steil voor een rolstoel.",
+          "metaTitle": "Verhuurpunt voor fietsen, ski’s en kajaks",
+          "metaDescription": "Een kleine plek om fietsen, ski’s en kajaks te verhuren, in twee houten modules, één open. 5,75 × 3 m. Bekijk het concept voor je eigen zaak."
+        },
+        "car-wash": {
+          "name": "Autowasplaats met laadpaal",
+          "tagline": "Een dak voor één auto, met water aan het ene eind en een laadpaal aan het andere.",
+          "intro": "Het dak staat op palen, met één wand aan het eind, dus je rijdt er zo in en werkt makkelijk rond de auto. De hogedrukreiniger en de slang hangen aan de wand, en in de vloer liggen twee afvoergoten. De laadpaal staat apart, buiten de wasplek.",
+          "fit1": "Één auto tot 4,40 m lang, zoals getekend",
+          "fit2": "Een hogedrukreiniger aan de wand met slang",
+          "fit3": "Een aparte laadpaal",
+          "note": "Voor het vuile water is een afscheider nodig, die niet in het model zit. De ontwerper en een elektricien bepalen waar de laadpaal staat. Het is een open frame: een ingenieur moet wind en verankering berekenen.",
+          "metaTitle": "Autowasplaats met laadpaal in twee modules",
+          "metaDescription": "Een open dak om één auto te wassen en te laden, van twee houten modules. 5,75 × 3 m, 2,48 m hoog. Bekijk het concept voor jouw plek."
+        },
+        "sports-club": {
+          "name": "Kleedkamers voor een sportclub",
+          "tagline": "Twee kleedkamers en een overdekte plek voor de ballen, voor een kleine club.",
+          "intro": "Elk team heeft een eigen kleedkamer, met een L-vormige bank, haken en een hoge plank. Daartussen zit een open module met een ballenrek, een tactiekbord en een bank. De ramen van de kleedkamers zitten hoog, en de deuren komen uit op het terras.",
+          "fit1": "Twee kleedkamers met bank en haken",
+          "fit2": "Een ballenrek",
+          "fit3": "Een tactiekbord en een bank onder het dak",
+          "note": "Het model heeft geen douches, toiletten of ventilatie, en de deuren van de kleedkamers komen direct uit op het terras. Laat ons weten wat je nodig hebt.",
+          "metaTitle": "Modulaire kleedkamers voor sportclubs, 25,5 m²",
+          "metaDescription": "Concept voor kleedkamers van drie houten modules, 8,5 × 3 m: twee kamers met bank en haken, en een overdekte plek voor de ballen van de club."
+        },
+        "town-hall-point": {
+          "name": "Gemeentelijk informatiepunt",
+          "tagline": "Een kleine plek waar mensen formulieren inleveren en antwoord krijgen.",
+          "intro": "Links staan twee balies, een hoge en een lage met ruimte voor de knieën. De medewerkers kijken naar de bezoekers. Rechts is de wachtruimte, met stoelen, formulieren en een mededelingenbord. Bij de ingang is een hellingbaan met leuning getekend.",
+          "fit1": "Twee balies voor medewerkers",
+          "fit2": "Drie wachtstoelen",
+          "fit3": "Een formulierenrek en een mededelingenbord",
+          "note": "Het model heeft geen toilet. De hellingbaan is getekend, maar moet in het ontwerp aan de regels worden getoetst.",
+          "metaTitle": "Modulair gemeentelijk informatiepunt, 17,25 m²",
+          "metaDescription": "Concept voor een gemeentelijk informatiepunt van twee houten modules, 5,75 × 3 m: twee balies, wachtruimte, formulieren en een hellingbaan."
+        },
+        "bus-stop": {
+          "name": "Bushalte",
+          "tagline": "Een open wachthuisje met een lange bank en een glazen zijkant.",
+          "intro": "De bank heeft een rugleuning en twee armleuningen. De linkerwand is bijna helemaal van glas, zodat je ziet wat eraan komt, en ernaast zit een leunstang. De rechterkant is open en leidt naar een hellingbaan.",
+          "fit1": "Een lange bank met rugleuning",
+          "fit2": "Een leunstang",
+          "fit3": "Een paneel voor de dienstregeling naast het wachthuisje",
+          "note": "Het is een open frame: een ingenieur moet wind en verankering berekenen. De hellingbaan wordt in het ontwerp getoetst.",
+          "metaTitle": "Modulaire houten bushalte, 9 m²",
+          "metaDescription": "Concept voor een bushalte in één houten module, 3 × 3 m: open wachthuisje met lange bank, glazen zijkant, leunstang, paneel en hellingbaan."
+        },
+        "outdoor-classroom": {
+          "name": "Bibliotheek en buitenlokaal",
+          "tagline": "Een kamer met boeken en een open leslokaal onder één dak.",
+          "intro": "De bibliotheek heeft planken op twee wanden en een zachte bank om te lezen. Ernaast heeft de open module een groot schoolbord op de achterwand. De leraar kijkt naar de leerlingen, die op banken op het terras en in het gras zitten.",
+          "fit1": "Boekenplanken op twee wanden",
+          "fit2": "Een leesbank",
+          "fit3": "Een groot schoolbord en banken voor leerlingen",
+          "note": "Voor het open deel zijn een windberekening en verankering nodig. Er is een opstap bij de ingang; om alle leerlingen binnen te laten is een oprit nodig.",
+          "metaTitle": "Bibliotheek en buitenlokaal, 17,25 m²",
+          "metaDescription": "Concept voor een bibliotheek en buitenlokaal van twee houten modules, 5,75 × 3 m: planken op twee wanden, een leesbank, een schoolbord en banken."
+        },
+        "first-aid": {
+          "name": "EHBO-post",
+          "tagline": "Een kleine behandelkamer en een overdekte wachtplek, dicht bij de mensen.",
+          "intro": "Voor een strandbad, een camping, een skipiste of een evenement. Links is een kamer met een onderzoeksbank, een werkblad met wastafel en kasten. Rechts is een overdekte plek met een bank, bereikbaar via een brede helling. De deur ertussen schuift.",
+          "fit1": "Een onderzoeksbank",
+          "fit2": "Een werkblad met wastafel en kasten",
+          "fit3": "Een overdekte wachtplek met helling",
+          "note": "Dit is alleen het gebouw: medische vergunningen vraag je apart aan. Het model heeft geen toilet en de helling moet in het ontwerp worden getoetst.",
+          "metaTitle": "EHBO-post in twee modules",
+          "metaDescription": "Een kleine kamer met onderzoeksbank en wastafel en een overdekte wachtplek met brede helling, in twee houten modules. 5,75 × 3 m. Bekijk het concept."
+        },
+        "emergency-shelter": {
+          "name": "Noodverblijf",
+          "tagline": "Vier bedden en een plek voor voorraden, op tijd klaargezet.",
+          "intro": "Een eenvoudige plek om te slapen en spullen te bewaren, voor een buurt, een berghut of een gezin. In de ene module staan twee stapelbedden met een doorgang ertussen. In de andere staan planken voor water, eten en dekens, en een tafel met een bank en twee krukken.",
+          "fit1": "Vier bedden, als twee stapelbedden",
+          "fit2": "Planken over de hele wand",
+          "fit3": "Een tafel met een bank en twee krukken",
+          "note": "Het is geen schuilplaats voor civiele bescherming en het is niet getoetst op rampen. Het model heeft geen toilet, verwarming of hellingbaan.",
+          "metaTitle": "Noodverblijf met bedden en opslag",
+          "metaDescription": "Vier bedden in de ene module, planken voor voorraden en een tafel in de andere. Twee houten modules, 5,75 × 3 m. Bekijk het concept voor je buurt."
+        },
+        "small-stable": {
+          "name": "Kleine stal met hooiopslag",
+          "tagline": "Een box voor een klein dier en een overdekte plek voor hooi en zadels.",
+          "intro": "Links is een box met stro, een hooiruif in de hoek en een deur in twee delen: de bovenste helft staat open, de onderste blijft dicht. Rechts, onder hetzelfde dak, is plek voor balen, zadels en gereedschap. Twee hellingen maken het makkelijker om binnen te lopen en de kruiwagen naar buiten te rijden.",
+          "fit1": "Een box met hooiruif en een deur in twee delen",
+          "fit2": "Plek voor vijf hooibalen",
+          "fit3": "Twee zadelsteunen en haken voor hoofdstellen",
+          "note": "De box is ongeveer 2,5 × 2,6 m: te klein voor een groot paard. Een dierenarts bevestigt de juiste maat voor jouw dier.",
+          "metaTitle": "Kleine stal in twee modules, met hooiopslag",
+          "metaDescription": "Een box voor een pony, een ezel of een paar geiten en een overdekte plek voor hooi en zadels, in twee houten modules. 5,75 × 3 m. Bekijk het concept."
+        },
+        "honey-room": {
+          "name": "Imkerij met honingkamer",
+          "tagline": "Een kamer om honing te slingeren en een overdekte plek voor het werk aan de ramen.",
+          "intro": "De gesloten kamer heeft een honingslinger, een werkblad met spoelbak, een rijpingsvat en planken met potten. De open module heeft een werkbank, kasten voor de bijen en een haak voor het imkerpak. De bijenkasten staan buiten, op afstand van de ingang.",
+          "fit1": "Een honingslinger en een rijpingsvat",
+          "fit2": "Een werkblad met spoelbak en planken",
+          "fit3": "Een werkbank en plek voor bijenkasten",
+          "note": "Voor honing gelden eigen hygiëneregels, en voor bijenkasten regels over de afstand tot buren. Water en afvoer zitten niet in het model.",
+          "metaTitle": "Honingkamer voor imkers, 17,25 m²",
+          "metaDescription": "Concept voor imkers van twee houten modules, 5,75 × 3 m: een honingkamer met slinger en werkblad, en een overdekte plek voor ramen en kasten."
+        },
+        "cold-room": {
+          "name": "Koelcel en opslag",
+          "tagline": "Koude waren aan de ene kant, dozen en zakken aan de andere.",
+          "intro": "Voor een boerderij, een winkel of een keuken. Links is de koelcel, met witte wanden die je makkelijk afneemt, metalen rekken en een dikke deur. Rechts is een overdekte opslag met een rek, plek voor een pallet en een helling voor de steekwagen.",
+          "fit1": "Twee metalen rekken in de koelcel",
+          "fit2": "Een hoog rek voor dozen",
+          "fit3": "Een pallet met zakken en een steekwagen",
+          "note": "De isolatie en het koelapparaat worden in het ontwerp berekend. Voor voedsel gelden eigen hygiëneregels.",
+          "metaTitle": "Koelcel en opslag in twee modules",
+          "metaDescription": "Een koelcel met metalen rekken en een overdekte opslag, met hellingen, in twee modules. 5,75 × 3 m. Bekijk het concept voor je boerderij of winkel."
         }
       }
     },
