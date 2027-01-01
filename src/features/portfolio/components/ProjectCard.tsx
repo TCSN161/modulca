@@ -45,7 +45,7 @@ export default function ProjectCard({ project, index }: Props) {
           {project.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-brand-charcoal uppercase tracking-wider shadow-sm"
+              className="rounded-full bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[11px] font-bold text-brand-charcoal uppercase tracking-wider shadow-sm"
             >
               {tag}
             </span>
@@ -55,7 +55,7 @@ export default function ProjectCard({ project, index }: Props) {
 
       {/* Content */}
       <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
-        <p className="text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em] mb-1">
+        <p className="text-[11px] font-bold text-brand-olive-700 uppercase tracking-[0.08em] mb-1">
           {project.location}
         </p>
         <h2 className="text-xl font-bold text-brand-charcoal tracking-heading mb-1">

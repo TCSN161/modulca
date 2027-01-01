@@ -32,7 +32,7 @@ export function LockedProjectCard({ id, name, thumbnail, modules, updatedAt, del
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
           <h3 className="text-sm font-semibold text-brand-charcoal/80 truncate">{name}</h3>
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand-charcoal/80 px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-[0.04em] shrink-0">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand-charcoal/80 px-2 py-0.5 text-[11px] font-bold text-white uppercase tracking-[0.04em] shrink-0">
             <LockIcon className="w-3 h-3" />
             {t("locked.badge")}
           </span>

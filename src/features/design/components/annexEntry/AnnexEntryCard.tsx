@@ -18,7 +18,7 @@ export default function AnnexEntryCard({ onSelect }: { onSelect: () => void }) {
       <div className="flex-1">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <h2 className="text-base font-bold text-brand-charcoal">{T.cardTitle[lang]}</h2>
-          <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand-amber-700">{T.badge[lang]}</span>
+          <span className="rounded bg-brand-amber-100 px-1.5 py-0.5 text-[11px] font-bold uppercase text-brand-amber-700">{T.badge[lang]}</span>
         </div>
         <p className="text-xs leading-relaxed text-brand-gray">{T.cardText[lang]}</p>
       </div>

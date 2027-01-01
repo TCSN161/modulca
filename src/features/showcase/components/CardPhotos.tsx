@@ -55,7 +55,7 @@ export default function CardPhotos({ slides, href, labels, priority }: {
           />
         ))}
       </Link>
-      <span className="pointer-events-none absolute left-2 top-2 z-10 max-w-[calc(100%-1rem)] rounded-full bg-black/60 px-2 py-0.5 text-[9px] font-medium text-white sm:px-2.5 sm:py-1 sm:text-[11px]">
+      <span className="pointer-events-none absolute left-2 top-2 z-10 max-w-[calc(100%-1rem)] rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white sm:px-2.5 sm:py-1 sm:text-[11px]">
         {slides[at].shortBadge ?? slides[at].badge}
       </span>
       {slides.length > 1 && (

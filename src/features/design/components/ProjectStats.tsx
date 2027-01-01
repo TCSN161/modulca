@@ -47,7 +47,7 @@ export default function ProjectStats() {
         </h3>
         <div className="space-y-2">
           <div className="rounded-lg border border-gray-100 bg-white p-3">
-            <div className="text-[10px] font-semibold text-gray-400 uppercase">
+            <div className="text-[11px] font-semibold text-gray-400 uppercase">
               {t("structureType")}
             </div>
             <div className="text-sm font-bold text-brand-teal-800">
@@ -56,7 +56,7 @@ export default function ProjectStats() {
           </div>
           <div className="rounded-lg border border-gray-100 bg-white p-3 flex items-center justify-between">
             <div>
-              <div className="text-[10px] font-semibold text-gray-400 uppercase">
+              <div className="text-[11px] font-semibold text-gray-400 uppercase">
                 {t("thermal")}
               </div>
               <div className="text-sm font-bold text-brand-teal-800">
@@ -64,7 +64,7 @@ export default function ProjectStats() {
               </div>
             </div>
             {/* 5.23: U is only an estimate (R10 §8), never a pass / guaranteed value. */}
-            <span className="rounded-full bg-brand-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-brand-amber-700">
+            <span className="rounded-full bg-brand-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-amber-700">
               {t("uEstimate")}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function ProjectStats() {
         </h3>
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-lg border border-gray-100 bg-white p-3 text-center">
-            <div className="text-[10px] font-semibold text-gray-400 uppercase">
+            <div className="text-[11px] font-semibold text-gray-400 uppercase">
               {t("totalArea")}
             </div>
             <div className="text-xl font-bold text-brand-teal-800" suppressHydrationWarning>
@@ -86,7 +86,7 @@ export default function ProjectStats() {
             </div>
           </div>
           <div className="rounded-lg border border-gray-100 bg-white p-3 text-center">
-            <div className="text-[10px] font-semibold text-gray-400 uppercase">
+            <div className="text-[11px] font-semibold text-gray-400 uppercase">
               {t("netModules")}
             </div>
             <div className="text-xl font-bold text-brand-teal-800" suppressHydrationWarning>
@@ -96,7 +96,7 @@ export default function ProjectStats() {
         </div>
         <div className="mt-2 grid grid-cols-2 gap-3">
           <div className="rounded-lg border border-gray-100 bg-white p-3 text-center">
-            <div className="text-[10px] font-semibold text-gray-400 uppercase">
+            <div className="text-[11px] font-semibold text-gray-400 uppercase">
               {t("usableArea")}
             </div>
             <div className="text-lg font-bold text-brand-teal-700" suppressHydrationWarning>
@@ -104,7 +104,7 @@ export default function ProjectStats() {
             </div>
           </div>
           <div className="rounded-lg border border-gray-100 bg-white p-3 text-center">
-            <div className="text-[10px] font-semibold text-gray-400 uppercase">
+            <div className="text-[11px] font-semibold text-gray-400 uppercase">
               {t("sharedWalls")}
             </div>
             <div className="text-lg font-bold text-brand-teal-700" suppressHydrationWarning>
@@ -184,13 +184,13 @@ export default function ProjectStats() {
 
         {/* Total Estimate */}
         <div className="mt-2 text-right">
-          <div className="text-[10px] font-semibold text-gray-400 uppercase">
+          <div className="text-[11px] font-semibold text-gray-400 uppercase">
             {t("totalEstimate")}
           </div>
           <div className="text-3xl font-bold text-brand-teal-800" suppressHydrationWarning>
             {eur(stats.totalEstimate)}
           </div>
-          <p className="mt-1 text-[10px] text-gray-400">
+          <p className="mt-1 text-[11px] text-gray-400">
             {t("estimateNote")}
           </p>
         </div>
@@ -206,7 +206,7 @@ export default function ProjectStats() {
           <div className="text-xs text-gray-500">
             {t("typeLine", { type: typeName(selectedMod.moduleType) })}
           </div>
-          <div className="mt-2 grid grid-cols-2 gap-1.5 text-[10px]">
+          <div className="mt-2 grid grid-cols-2 gap-1.5 text-[11px]">
             {(["north", "south", "east", "west"] as const).map((side) => (
               <div key={side} className="flex items-center gap-1.5 rounded bg-gray-100 px-2 py-1">
                 <span className="font-semibold text-gray-500 uppercase">{t(`sideShort_${side}`)}</span>
@@ -216,7 +216,7 @@ export default function ProjectStats() {
               </div>
             ))}
           </div>
-          <p className="mt-1.5 text-[10px] text-gray-400">
+          <p className="mt-1.5 text-[11px] text-gray-400">
             {t("wallHint")}
           </p>
         </div>

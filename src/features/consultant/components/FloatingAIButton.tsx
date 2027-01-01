@@ -47,7 +47,7 @@ export default function FloatingAIButton({ docked = false }: { docked?: boolean 
             </div>
             <div>
               <h3 className="text-sm font-bold text-brand-charcoal">{tx("Neufert AI Consultant")}</h3>
-              <p className="text-[10px] text-brand-gray">{tx("Architectural standards and advice")}</p>
+              <p className="text-[11px] text-brand-gray">{tx("Architectural standards and advice")}</p>
             </div>
           </div>
           <p className="text-xs text-brand-gray mb-4 leading-relaxed">
@@ -63,7 +63,7 @@ export default function FloatingAIButton({ docked = false }: { docked?: boolean 
             </svg>
             {tx("Open the AI consultant")}
           </Link>
-          <p className="text-[10px] text-brand-gray/50 text-center mt-2">
+          <p className="text-[11px] text-brand-gray/50 text-center mt-2">
             {tx("AI answers are indicative; check them with a specialist.")}
           </p>
         </div>

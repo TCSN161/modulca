@@ -40,7 +40,7 @@ export default async function GalleryCard({
     >
       {/* Badge: hall-of-fame crown */}
       {hallOfFame && (
-        <div className="absolute top-3 left-3 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-amber-100/95 backdrop-blur-sm text-amber-900 text-[10px] font-bold uppercase tracking-wider shadow-sm">
+        <div className="absolute top-3 left-3 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-amber-100/95 backdrop-blur-sm text-amber-900 text-[11px] font-bold uppercase tracking-wider shadow-sm">
           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2l2.39 7.36H22l-6.19 4.5L18.2 21 12 16.5 5.8 21l2.39-7.14L2 9.36h7.61z" />
           </svg>
@@ -73,7 +73,7 @@ export default async function GalleryCard({
       {/* Info */}
       <div className="p-3">
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
+          <span className="text-[11px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">
             {render.engineId}
           </span>
           {render.ratingCount > 0 && (
@@ -107,7 +107,7 @@ export default async function GalleryCard({
           <p className="text-xs font-semibold text-brand-charcoal">
             €{Math.round(render.estimatedCostEur).toLocaleString()}
             {render.areaSqm && (
-              <span className="text-[10px] text-brand-gray ml-1">· {render.areaSqm}m²</span>
+              <span className="text-[11px] text-brand-gray ml-1">· {render.areaSqm}m²</span>
             )}
           </p>
         ) : null}

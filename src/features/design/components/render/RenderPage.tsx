@@ -473,7 +473,7 @@ export default function RenderPage() {
 
           {/* Render mode */}
           <div className="mb-5">
-            <label className="mb-2 block text-[10px] font-bold text-gray-400 uppercase">{tx("Mode")}</label>
+            <label className="mb-2 block text-[11px] font-bold text-gray-400 uppercase">{tx("Mode")}</label>
             <div className="flex rounded-lg border border-gray-200 overflow-hidden">
               <button onClick={() => setRenderMode("template")}
                 className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${renderMode === "template" ? "bg-brand-amber-500 text-white" : "bg-white text-gray-600 hover:bg-gray-50"}`}>
@@ -488,7 +488,7 @@ export default function RenderPage() {
 
           {/* Lighting */}
           <div className="mb-5">
-            <label className="mb-2 block text-[10px] font-bold text-gray-400 uppercase">{tx("Lighting")}</label>
+            <label className="mb-2 block text-[11px] font-bold text-gray-400 uppercase">{tx("Lighting")}</label>
             <div className="flex gap-1">
               {(["daylight", "evening", "night"] as LightingMode[]).map((l) => (
                 <button key={l} onClick={() => setLighting(l)}
@@ -506,7 +506,7 @@ export default function RenderPage() {
 
           {/* Atmosphere */}
           <div className="mb-5">
-            <label className="mb-2 block text-[10px] font-bold text-gray-400 uppercase">{tx("Atmosphere")}</label>
+            <label className="mb-2 block text-[11px] font-bold text-gray-400 uppercase">{tx("Atmosphere")}</label>
             <div className="space-y-2">
               {[
                 { key: "naturalLight" as const, label: "Natural Light" },
@@ -549,7 +549,7 @@ export default function RenderPage() {
             <>
               {/* Prompt Template */}
               <div className="mb-3">
-                <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("Prompt Template")}</label>
+                <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("Prompt Template")}</label>
                 <select
                   value={promptTemplate}
                   onChange={(e) => setPromptTemplate(e.target.value as PromptTemplate)}
@@ -559,20 +559,20 @@ export default function RenderPage() {
                     <option key={key} value={key}>{tx(PROMPT_TEMPLATES[key].label)}</option>
                   ))}
                 </select>
-                <p className="mt-1 text-[10px] text-gray-400">{tx(PROMPT_TEMPLATES[promptTemplate].description)}</p>
+                <p className="mt-1 text-[11px] text-gray-400">{tx(PROMPT_TEMPLATES[promptTemplate].description)}</p>
               </div>
 
               {/* Resolution */}
               <div className="mb-3">
-                <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("Resolution")}</label>
+                <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("Resolution")}</label>
                 <div className="flex gap-1">
                   {(Object.keys(RENDER_RESOLUTIONS) as RenderResolution[]).map((r) => {
                     const locked = isResLocked(r);
                     return (
                       <button key={r} onClick={() => !locked && setRenderResolution(r)} disabled={locked}
-                        className={`flex-1 rounded-md px-1 py-1.5 text-[10px] font-medium transition-colors ${locked ? "bg-gray-50 text-gray-300 cursor-not-allowed" : renderResolution === r ? "bg-brand-teal-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
+                        className={`flex-1 rounded-md px-1 py-1.5 text-[11px] font-medium transition-colors ${locked ? "bg-gray-50 text-gray-300 cursor-not-allowed" : renderResolution === r ? "bg-brand-teal-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
                         <div>{tx(RENDER_RESOLUTIONS[r].label)}{locked ? " 🔒" : ""}</div>
-                        <div className="text-[8px] opacity-70">{RENDER_RESOLUTIONS[r].width}x{RENDER_RESOLUTIONS[r].height}</div>
+                        <div className="text-[11px] opacity-70">{RENDER_RESOLUTIONS[r].width}x{RENDER_RESOLUTIONS[r].height}</div>
                       </button>
                     );
                   })}
@@ -581,7 +581,7 @@ export default function RenderPage() {
 
               {/* AI Engine selector: the automatic choice is right for almost everybody */}
               <details className="mb-3" data-testid="render-engine-details">
-                <summary className="mb-1 cursor-pointer text-[10px] font-bold text-gray-400 uppercase">{tx("AI engine (advanced)")}</summary>
+                <summary className="mb-1 cursor-pointer text-[11px] font-bold text-gray-400 uppercase">{tx("AI engine (advanced)")}</summary>
                 <select
                   value={aiEngine}
                   onChange={(e) => setAiEngine(e.target.value as AiEngine)}
@@ -593,7 +593,7 @@ export default function RenderPage() {
                     </option>
                   ))}
                 </select>
-                {aiEngine !== "auto" && <p className="mt-1 text-[10px] text-gray-400">{tx(engineHint(aiEngine))} {tx(ENGINE_HINTS.fallback)}</p>}
+                {aiEngine !== "auto" && <p className="mt-1 text-[11px] text-gray-400">{tx(engineHint(aiEngine))} {tx(ENGINE_HINTS.fallback)}</p>}
               </details>
 
               {/* Render input — text2img / 3D img2img / uploaded img2img (BUG-ST03) */}
@@ -614,7 +614,7 @@ export default function RenderPage() {
 
               {/* AI prompt textarea */}
               <div className="mb-3">
-                <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("AI Prompt")}</label>
+                <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("AI Prompt")}</label>
                 <textarea
                   value={aiPrompt}
                   onChange={(e) => { setAiPrompt(e.target.value); if (promptTemplate !== "custom") setPromptTemplate("custom"); }}
@@ -635,7 +635,7 @@ export default function RenderPage() {
                   : `${tx("Generate with")} ${aiEngine === "auto" ? "AI" : AI_ENGINES[aiEngine].label}`}
               </button>
               {maxRendersPerMonth !== -1 && (
-                <div className="flex items-center justify-between text-[10px] text-gray-400 mt-1">
+                <div className="flex items-center justify-between text-[11px] text-gray-400 mt-1">
                   <span>{monthlyRenderCount}/{maxRendersPerMonth === -1 ? "∞" : maxRendersPerMonth} {tx("renders this month")}</span>
                   {atRenderLimit && (
                     <a href="/pricing" className="text-brand-amber-500 font-semibold hover:underline">{tx("Upgrade")}</a>
@@ -691,7 +691,7 @@ export default function RenderPage() {
                   {/* Publish to public gallery — opt-in, contributes to the public /gallery */}
                   {aiImageUrl && (
                     <div className="pt-2 border-t border-gray-100">
-                      <p className="text-[10px] font-bold text-gray-400 uppercase mb-2">
+                      <p className="text-[11px] font-bold text-gray-400 uppercase mb-2">
                         {tx("Share with community")}
                       </p>
                       <PublishWrapper
@@ -706,7 +706,7 @@ export default function RenderPage() {
 
                   {/* Upscale & Remove BG buttons — premium features */}
                   <div className="pt-2 border-t border-gray-100 space-y-2">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase">{tx("Enhance")}</p>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase">{tx("Enhance")}</p>
                     <button
                       onClick={async () => {
                         try {
@@ -833,7 +833,7 @@ export default function RenderPage() {
                     </div>
                   )}
                   {/* Camera badge */}
-                  <div className="absolute top-3 right-3 rounded-full bg-black/70 px-3 py-1 text-[10px] font-medium text-white uppercase backdrop-blur-sm">
+                  <div className="absolute top-3 right-3 rounded-full bg-black/70 px-3 py-1 text-[11px] font-medium text-white uppercase backdrop-blur-sm">
                     {tx(PRESET_LABELS[camera].en)} · {tx(lighting)}
                   </div>
                 </div>
@@ -857,7 +857,7 @@ export default function RenderPage() {
 
               {renderMode === "ai" && savedRenders.length > 0 && (
                 <div className="mx-auto w-full" style={{ maxWidth: 800 }} data-testid="saved-renders-strip">
-                  <div className="mb-1 text-[10px] font-bold uppercase text-gray-400">
+                  <div className="mb-1 text-[11px] font-bold uppercase text-gray-400">
                     {tx("Saved renders")} ({savedRenders.length})
                   </div>
                   <div className="flex gap-2 overflow-x-auto pb-1">
@@ -893,7 +893,7 @@ export default function RenderPage() {
           {currentMod && (
             <div className="space-y-5">
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Current Module")}</div>
+                <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Current Module")}</div>
                 <div className="flex items-center gap-2">
                   <div className="h-4 w-4 rounded" style={{ backgroundColor: moduleType?.color || "#888" }} />
                   <span className="text-sm font-semibold text-brand-teal-800">{roomLabel(currentMod.moduleType, currentMod.label)}</span>
@@ -904,7 +904,7 @@ export default function RenderPage() {
               </div>
 
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Materials")}</div>
+                <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Materials")}</div>
                 <div className="flex items-center gap-2">
                   <div className="h-5 w-5 rounded border border-gray-200" style={{ backgroundColor: floorMat?.color || "#D4A76A" }} />
                   <span className="text-xs text-gray-700">{tx("Floor")}: {tx(floorMat?.label || currentMod.floorFinish)}</span>
@@ -917,7 +917,7 @@ export default function RenderPage() {
 
               {preset && (
                 <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                  <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Furniture")} ({preset.furniture.length})</div>
+                  <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Furniture")} ({preset.furniture.length})</div>
                   {preset.furniture.map((item) => (
                     <div key={item.id} className="flex items-center gap-2 text-xs text-gray-600">
                       <div className="h-3 w-3 rounded-sm border border-gray-200" style={{ backgroundColor: item.color }} />
@@ -928,7 +928,7 @@ export default function RenderPage() {
               )}
 
               <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Cost Summary")}</div>
+                <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Cost Summary")}</div>
                 <div className="flex justify-between text-xs text-gray-600" suppressHydrationWarning>
                   <span>{tx("Module cost")} ({tx(finishLevel)})</span>
                   <span className="font-medium">{eur(stats.moduleCost)}</span>
@@ -1003,7 +1003,7 @@ export default function RenderPage() {
                 <div className="p-4">
                   <h3 className="mb-4 text-xs font-bold text-gray-500 uppercase tracking-wider">{tx("Render Settings")}</h3>
                   <div className="mb-5">
-                    <label className="mb-2 block text-[10px] font-bold text-gray-400 uppercase">{tx("Mode")}</label>
+                    <label className="mb-2 block text-[11px] font-bold text-gray-400 uppercase">{tx("Mode")}</label>
                     <div className="flex rounded-lg border border-gray-200 overflow-hidden">
                       <button onClick={() => setRenderMode("template")}
                         className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${renderMode === "template" ? "bg-brand-amber-500 text-white" : "bg-white text-gray-600 hover:bg-gray-50"}`}>
@@ -1016,7 +1016,7 @@ export default function RenderPage() {
                     </div>
                   </div>
                   <div className="mb-5">
-                    <label className="mb-2 block text-[10px] font-bold text-gray-400 uppercase">{tx("Lighting")}</label>
+                    <label className="mb-2 block text-[11px] font-bold text-gray-400 uppercase">{tx("Lighting")}</label>
                     <div className="flex gap-1">
                       {(["daylight", "evening", "night"] as LightingMode[]).map((l) => (
                         <button key={l} onClick={() => setLighting(l)}
@@ -1040,7 +1040,7 @@ export default function RenderPage() {
                   ) : (
                     <>
                       <div className="mb-3">
-                        <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("Prompt Template")}</label>
+                        <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("Prompt Template")}</label>
                         <select value={promptTemplate} onChange={(e) => setPromptTemplate(e.target.value as PromptTemplate)}
                           className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700 focus:border-brand-amber-500 focus:outline-none">
                           {(Object.keys(PROMPT_TEMPLATES) as PromptTemplate[]).map((key) => (
@@ -1049,13 +1049,13 @@ export default function RenderPage() {
                         </select>
                       </div>
                       <div className="mb-3">
-                        <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("Resolution")}</label>
+                        <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("Resolution")}</label>
                         <div className="flex gap-1">
                           {(Object.keys(RENDER_RESOLUTIONS) as RenderResolution[]).map((r) => {
                             const locked = isResLocked(r);
                             return (
                               <button key={r} onClick={() => !locked && setRenderResolution(r)} disabled={locked}
-                                className={`flex-1 rounded-md px-1 py-1.5 text-[10px] font-medium transition-colors ${locked ? "bg-gray-50 text-gray-300 cursor-not-allowed" : renderResolution === r ? "bg-brand-teal-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
+                                className={`flex-1 rounded-md px-1 py-1.5 text-[11px] font-medium transition-colors ${locked ? "bg-gray-50 text-gray-300 cursor-not-allowed" : renderResolution === r ? "bg-brand-teal-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
                                 {tx(RENDER_RESOLUTIONS[r].label)}{locked ? " 🔒" : ""}
                               </button>
                             );
@@ -1066,7 +1066,7 @@ export default function RenderPage() {
                       <RenderInputModeSelector compact value={inputMode} onChange={setInputMode} uploadImage={uploadImage} onUploadImage={setUploadImage} />
                       {/* AI Engine selector (mobile) */}
                       <div className="mb-3">
-                        <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("AI Engine")}</label>
+                        <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("AI Engine")}</label>
                         <select value={aiEngine} onChange={(e) => setAiEngine(e.target.value as AiEngine)}
                           className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700 focus:border-brand-amber-500 focus:outline-none">
                           {engineKeys.map((key) => (
@@ -1085,7 +1085,7 @@ export default function RenderPage() {
                         </label>
                       </div>
                       <div className="mb-3">
-                        <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("AI Prompt")}</label>
+                        <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("AI Prompt")}</label>
                         <textarea
                           value={aiPrompt}
                           onChange={(e) => { setAiPrompt(e.target.value); if (promptTemplate !== "custom") setPromptTemplate("custom"); }}
@@ -1110,7 +1110,7 @@ export default function RenderPage() {
                   {currentMod && (
                     <div className="space-y-5">
                       <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                        <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Current Module")}</div>
+                        <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Current Module")}</div>
                         <div className="flex items-center gap-2">
                           <div className="h-4 w-4 rounded" style={{ backgroundColor: moduleType?.color || "#888" }} />
                           <span className="text-sm font-semibold text-brand-teal-800">{roomLabel(currentMod.moduleType, currentMod.label)}</span>
@@ -1118,7 +1118,7 @@ export default function RenderPage() {
                         <div className="text-xs text-gray-500">{tx("Style")}: {tx(style?.label || "Not selected")}</div>
                       </div>
                       <div className="rounded-lg bg-gray-50 p-3 space-y-2">
-                        <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Cost Summary")}</div>
+                        <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Cost Summary")}</div>
                         <div className="mt-1 flex justify-between text-sm font-bold text-brand-teal-800" suppressHydrationWarning>
                           <span>{tx("Total")}</span>
                           <span>{eur(stats.totalEstimate)}</span>
@@ -1187,7 +1187,7 @@ function PublishWrapper(props: {
 
   if (loading || !dataUrl) {
     return (
-      <p className="text-[10px] text-gray-400 italic">
+      <p className="text-[11px] text-gray-400 italic">
         {loading ? tx("Preparing image...") : tx("Image unavailable")}
       </p>
     );

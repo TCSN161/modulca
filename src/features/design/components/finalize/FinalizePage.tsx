@@ -253,7 +253,7 @@ export default function FinalizePage() {
             <div className="border-t border-brand-bone-300/60 pt-3">
               <div className="flex items-baseline justify-between">
                 <div>
-                  <div className="text-[10px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">{tx("Estimated Total")}</div>
+                  <div className="text-[11px] font-bold text-brand-olive-700 uppercase tracking-[0.08em]">{tx("Estimated Total")}</div>
                   <span className="text-2xl font-bold text-brand-charcoal" suppressHydrationWarning>{eur(Math.round(cost.grandTotal))}</span>
                 </div>
                 </div>
@@ -353,29 +353,29 @@ export default function FinalizePage() {
                 <div className="text-center p-4 rounded-lg bg-gray-50 border border-dashed border-gray-200">
                   <div className="text-2xl mb-2">🔒</div>
                   <div className="text-xs font-semibold text-gray-500 mb-1">{tx("PDF Presentation")}</div>
-                  <div className="text-[10px] text-gray-400">{tx("Upgrade to Premium")}</div>
+                  <div className="text-[11px] text-gray-400">{tx("Upgrade to Premium")}</div>
                 </div>
               }>
                 <Link href={`/project/${projectId}/presentation`} className="text-center p-4 rounded-lg bg-brand-amber-50 border border-brand-amber-200 hover:bg-brand-amber-100 transition-colors">
                   <div className="text-2xl mb-2">🎨</div>
                   <div className="text-xs font-semibold text-brand-amber-700 mb-1">{tx("Create Presentation")}</div>
-                  <div className="text-[10px] text-gray-400">{tx("Generate a professional PDF deck")}</div>
+                  <div className="text-[11px] text-gray-400">{tx("Generate a professional PDF deck")}</div>
                 </Link>
               </FeatureGate>
               <button onClick={() => setContactMode("quote")} className="text-center p-4 rounded-lg bg-brand-teal-50 border border-brand-teal-200 hover:bg-brand-teal-100 transition-colors">
                 <div className="text-2xl mb-2">📋</div>
                 <div className="text-xs font-semibold text-brand-teal-700 mb-1">{tx("Request a Quote")}</div>
-                <div className="text-[10px] text-gray-400">{tx("Get a detailed cost breakdown")}</div>
+                <div className="text-[11px] text-gray-400">{tx("Get a detailed cost breakdown")}</div>
               </button>
               <button onClick={() => setContactMode("consultation")} className="text-center p-4 rounded-lg bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-colors">
                 <div className="text-2xl mb-2">📞</div>
                 <div className="text-xs font-semibold text-blue-700 mb-1">{tx("Ask for a Call")}</div>
-                <div className="text-[10px] text-gray-400">{tx("Talk to the ModulCA team")}</div>
+                <div className="text-[11px] text-gray-400">{tx("Talk to the ModulCA team")}</div>
               </button>
               <Link href={`/project/${projectId}/design`} className="text-center p-4 rounded-lg bg-gray-50 border border-gray-200 hover:bg-gray-100 transition-colors">
                 <div className="text-2xl mb-2">🔄</div>
                 <div className="text-xs font-semibold text-gray-700 mb-1">{tx("Revise Design")}</div>
-                <div className="text-[10px] text-gray-400">{tx("Go back and make changes")}</div>
+                <div className="text-[11px] text-gray-400">{tx("Go back and make changes")}</div>
               </Link>
             </div>
 

@@ -53,7 +53,7 @@ export function AuthNav({ hideDemo = false }: { hideDemo?: boolean } = {}) {
         {userAvatar ? (
           <img src={userAvatar} alt="" className="w-7 h-7 rounded-full" />
         ) : (
-          <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-olive-700 text-[10px] font-bold text-white">
+          <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-olive-700 text-[11px] font-bold text-white">
             {initials}
           </span>
         )}

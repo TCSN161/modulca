@@ -72,10 +72,10 @@ export default function ProjectNotes() {
 
       {/* Filter */}
       <div className="flex items-center gap-1 flex-wrap">
-        <span className="text-[10px] font-bold text-gray-500 uppercase mr-1">{tx("Filter:")}</span>
+        <span className="text-[11px] font-bold text-gray-500 uppercase mr-1">{tx("Filter:")}</span>
         <button
           onClick={() => setPhaseFilter("all")}
-          className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${phaseFilter === "all" ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
+          className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${phaseFilter === "all" ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
         >
           {tx("All")} ({project.notes.length})
         </button>
@@ -86,7 +86,7 @@ export default function ProjectNotes() {
             <button
               key={d.id}
               onClick={() => setPhaseFilter(phaseFilter === d.id ? "all" : d.id)}
-              className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${phaseFilter === d.id ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
+              className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${phaseFilter === d.id ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
             >
               {d.number}. {tx(d.label)} ({count})
             </button>
@@ -116,16 +116,16 @@ export default function ProjectNotes() {
                 <div className="flex items-start gap-2">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] text-gray-400">
+                      <span className="text-[11px] text-gray-400">
                         {new Date(note.date).toLocaleDateString(locale)} {new Date(note.date).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
                       </span>
                       {phase && (
-                        <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[9px] text-gray-500">
+                        <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-500">
                           {phase.number}. {tx(phase.label)}
                         </span>
                       )}
                       {note.pinned && (
-                        <span className="text-[9px] text-amber-600 font-bold">{tx("Pinned")}</span>
+                        <span className="text-[11px] text-amber-600 font-bold">{tx("Pinned")}</span>
                       )}
                     </div>
                     <p className="text-xs text-gray-700 whitespace-pre-wrap">{note.content}</p>
@@ -133,14 +133,14 @@ export default function ProjectNotes() {
                   <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button
                       onClick={() => toggleNotePin(note.id)}
-                      className={`rounded p-1 text-[10px] ${note.pinned ? "text-amber-500 hover:text-amber-600" : "text-gray-400 hover:text-amber-500"}`}
+                      className={`rounded p-1 text-[11px] ${note.pinned ? "text-amber-500 hover:text-amber-600" : "text-gray-400 hover:text-amber-500"}`}
                       title={note.pinned ? tx("Unpin") : tx("Pin")}
                     >
                       {note.pinned ? "📌" : "📍"}
                     </button>
                     <button
                       onClick={() => removeNote(note.id)}
-                      className="rounded p-1 text-[10px] text-gray-400 hover:text-red-500"
+                      className="rounded p-1 text-[11px] text-gray-400 hover:text-red-500"
                       title={tx("Delete")}
                     >
                       &times;

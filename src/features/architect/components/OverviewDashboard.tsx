@@ -129,10 +129,10 @@ export default function OverviewDashboard() {
                   className={`flex-1 rounded-lg px-2 py-2 text-center transition-colors ${cfg.bg} hover:opacity-80`}
                   title={`${tx(def.label)} — ${tx(cfg.label)}`}
                 >
-                  <div className={`text-[9px] font-bold uppercase ${cfg.color}`}>
+                  <div className={`text-[11px] font-bold uppercase ${cfg.color}`}>
                     {def.number}
                   </div>
-                  <div className="text-[8px] text-gray-600 truncate hidden sm:block">
+                  <div className="text-[11px] text-gray-600 truncate hidden sm:block">
                     {tx(def.label)}
                   </div>
                 </button>
@@ -149,18 +149,18 @@ export default function OverviewDashboard() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {/* Hours Logged */}
         <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Hours Logged")}</div>
+          <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Hours Logged")}</div>
           <div className="mt-1 text-xl font-bold text-brand-teal-800">{totalHours}h</div>
-          <div className="text-[10px] text-gray-400">{tx("Entries: {n}", { n: project.timeEntries.length })}</div>
+          <div className="text-[11px] text-gray-400">{tx("Entries: {n}", { n: project.timeEntries.length })}</div>
         </div>
 
         {/* Milestones */}
         <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Milestones")}</div>
+          <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Milestones")}</div>
           <div className="mt-1 text-xl font-bold text-brand-teal-800">
             {project.milestones.filter((m) => m.completed).length}/{project.milestones.length}
           </div>
-          <div className="text-[10px] text-gray-400">
+          <div className="text-[11px] text-gray-400">
             {project.milestones.find((m) => !m.completed)
               ? tx("Next: {name}", { name: tx(project.milestones.find((m) => !m.completed)!.label) })
               : tx("All complete")}
@@ -169,9 +169,9 @@ export default function OverviewDashboard() {
 
         {/* Notes */}
         <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase">{tx("Project Notes")}</div>
+          <div className="text-[11px] font-bold text-gray-400 uppercase">{tx("Project Notes")}</div>
           <div className="mt-1 text-xl font-bold text-brand-teal-800">{project.notes.length}</div>
-          <div className="text-[10px] text-gray-400">
+          <div className="text-[11px] text-gray-400">
             {tx("Pinned: {n}", { n: project.notes.filter((n) => n.pinned).length })}
           </div>
         </div>
@@ -232,9 +232,9 @@ function KpiCard({
       onClick={onClick}
       className={`rounded-xl border p-3 text-left transition-all hover:shadow-md ${colorMap[color] ?? colorMap.gray}`}
     >
-      <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">{label}</div>
+      <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">{label}</div>
       <div className={`mt-1 text-lg font-bold ${textMap[color] ?? textMap.gray}`}>{value}</div>
-      <div className="text-[10px] text-gray-500">{sub}</div>
+      <div className="text-[11px] text-gray-500">{sub}</div>
     </button>
   );
 }

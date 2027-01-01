@@ -34,7 +34,7 @@ export default function CameraControls({ camera, onCameraChange, focalMm, onFoca
   const eye = eyeRange(camera, clearM);
   return (
     <div className="space-y-2" data-testid="camera-controls">
-      <label className="block text-[10px] font-bold text-gray-400 uppercase">{tx("Camera")}</label>
+      <label className="block text-[11px] font-bold text-gray-400 uppercase">{tx("Camera")}</label>
       <div className="grid grid-cols-2 gap-1">
         {PRESETS.map((p) => (
           <button
@@ -52,7 +52,7 @@ export default function CameraControls({ camera, onCameraChange, focalMm, onFoca
       {isGardenCamera(camera) && <GardenChoice />}
       {eye && (
         <div>
-          <div className="flex items-center justify-between text-[10px] text-gray-500">
+          <div className="flex items-center justify-between text-[11px] text-gray-500">
             <label htmlFor="render-eye">{tx("Camera height")}</label>
             <span className="font-mono">{num(eyeM)} m</span>
           </div>
@@ -67,14 +67,14 @@ export default function CameraControls({ camera, onCameraChange, focalMm, onFoca
             className="w-full accent-brand-teal-700"
           />
           {Math.abs(eyeM - EYE_HEIGHT) > 0.04 && (
-            <button type="button" onClick={() => onEyeChange(EYE_HEIGHT)} className="text-[10px] font-medium text-brand-teal-700 underline">
+            <button type="button" onClick={() => onEyeChange(EYE_HEIGHT)} className="text-[11px] font-medium text-brand-teal-700 underline">
               {tx("Back to eye level")} ({num(EYE_HEIGHT)} m)
             </button>
           )}
         </div>
       )}
       <div>
-        <div className="flex items-center justify-between text-[10px] text-gray-500">
+        <div className="flex items-center justify-between text-[11px] text-gray-500">
           <label htmlFor="render-fov">{tx("Field of view")}</label>
           <span className="font-mono">{Math.round(focalMm)} mm · {Math.round(focalToVerticalFov(focalMm))}°</span>
         </div>
@@ -90,13 +90,13 @@ export default function CameraControls({ camera, onCameraChange, focalMm, onFoca
           className="w-full accent-brand-teal-700"
           aria-label={tx("Field of view (lens mm)")}
         />
-        <div className="flex justify-between text-[9px] text-gray-400">
+        <div className="flex justify-between text-[11px] text-gray-400">
           <span>{tx("Normal lens")} 50 mm</span>
           <span>{tx("Wide")} 16 mm</span>
         </div>
       </div>
       {camera === "interior" && (
-        <p className="text-[10px] text-gray-500">
+        <p className="text-[11px] text-gray-500">
           {roomLabel ? `${tx("Room")}: ${roomLabel}. ` : ""}
           {tx("Drag to look around, W A S D to walk.")}
         </p>

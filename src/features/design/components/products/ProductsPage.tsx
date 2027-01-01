@@ -183,7 +183,7 @@ function ProductDetailModal({
               {product.styles.map((s) => (
                 <span
                   key={s}
-                  className="text-[10px] font-medium text-gray-500 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-full"
+                  className="text-[11px] font-medium text-gray-500 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-full"
                 >
                   {lang === "en" ? s : d(getStyleDirection(s)?.label ?? s)}
                 </span>
@@ -455,7 +455,7 @@ export default function ProductsPage() {
                     <Icon size={16} />
                     {t(`cat_${cat.id}`)}
                     <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                      className={`text-[11px] px-1.5 py-0.5 rounded-full ${
                         isActive ? "bg-white/20" : "bg-gray-100 text-gray-500"
                       }`}
                     >
@@ -490,17 +490,17 @@ export default function ProductsPage() {
                     {/* Badges */}
                     <div className="absolute top-2 left-2 flex gap-1.5">
                       {product.model3d && (
-                        <span className="px-1.5 py-0.5 bg-[#1B3A4B]/80 text-white text-[10px] font-medium rounded flex items-center gap-0.5">
+                        <span className="px-1.5 py-0.5 bg-[#1B3A4B]/80 text-white text-[11px] font-medium rounded flex items-center gap-0.5">
                           <Box size={10} /> 3D
                         </span>
                       )}
                       {product.brand && (
-                        <span className="px-1.5 py-0.5 bg-white/80 backdrop-blur-sm text-gray-700 text-[10px] font-medium rounded flex items-center gap-0.5">
+                        <span className="px-1.5 py-0.5 bg-white/80 backdrop-blur-sm text-gray-700 text-[11px] font-medium rounded flex items-center gap-0.5">
                           <Tag size={10} /> {product.brand}
                         </span>
                       )}
                     </div>
-                    <span className="absolute bottom-2 right-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800">
+                    <span className="absolute bottom-2 right-2 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold uppercase text-amber-800">
                       {EXAMPLE_TEXT.badge[lang]}
                     </span>
                     {qty > 0 && (
@@ -530,7 +530,7 @@ export default function ProductsPage() {
                             title={d(v.label)}
                           />
                         ))}
-                        <span className="text-[10px] text-gray-400 ml-1">
+                        <span className="text-[11px] text-gray-400 ml-1">
                           {t("optionCount", { count: product.variants.length })}
                         </span>
                       </div>
@@ -545,7 +545,7 @@ export default function ProductsPage() {
                           <span className="text-brand-olive-700 font-bold text-base">
                             {eur(product.price)}
                           </span>
-                          <span className="text-[10px] text-gray-400">{d(product.unit)}</span>
+                          <span className="text-[11px] text-gray-400">{d(product.unit)}</span>
                         </div>
                       </div>
                     </FeatureGate>
@@ -647,9 +647,9 @@ export default function ProductsPage() {
                         {d(product.name)}
                       </p>
                       {product.brand && (
-                        <p className="text-[9px] text-gray-400">{product.brand}</p>
+                        <p className="text-[11px] text-gray-400">{product.brand}</p>
                       )}
-                      <p className="text-[10px] text-brand-olive-700 font-semibold">
+                      <p className="text-[11px] text-brand-olive-700 font-semibold">
                         {eur(product.price)} &times;{" "}
                         {line?.unit === "m2" ? `${num(line.quantity)} m²` : s.quantity} ={" "}
                         {eur(line?.total ?? product.price * s.quantity)}

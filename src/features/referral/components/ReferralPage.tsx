@@ -59,7 +59,7 @@ export function ReferralPage() {
 
             {/* Link + share */}
             <div className="mt-6 rounded-[12px] bg-white border border-brand-bone-300/60 p-5">
-              <label htmlFor="referral-link" className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">
+              <label htmlFor="referral-link" className="text-[11px] font-bold text-brand-gray uppercase tracking-[0.05em]">
                 {t("yourLink")}
               </label>
               <div className="mt-2 flex gap-2">
@@ -94,7 +94,7 @@ export function ReferralPage() {
             <div className="grid grid-cols-3 gap-3">
               {(["pending", "activated", "paid"] as const).map((k) => (
                 <div key={k} className="rounded-[12px] bg-brand-bone-200 p-4">
-                  <div className="text-[10px] font-bold text-brand-gray uppercase tracking-[0.05em]">{t(`stats.${k}`)}</div>
+                  <div className="text-[11px] font-bold text-brand-gray uppercase tracking-[0.05em]">{t(`stats.${k}`)}</div>
                   <div className="mt-1 text-2xl font-bold text-brand-charcoal" data-testid={`referral-stat-${k}`}>{data.stats?.[k] ?? 0}</div>
                 </div>
               ))}

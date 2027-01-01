@@ -394,13 +394,13 @@ function ArticleCard({
             {region && <span className="mr-1">{region.flag}</span>}
             {article.title}
             {article.proOnly && (
-              <span className="ml-2 inline-block rounded-full bg-purple-100 px-1.5 py-0 text-[9px] font-bold text-purple-700 align-middle">
+              <span className="ml-2 inline-block rounded-full bg-purple-100 px-1.5 py-0 text-[11px] font-bold text-purple-700 align-middle">
                 PRO
               </span>
             )}
           </div>
           <div className="mt-1.5 flex items-center gap-2">
-            <span className={`rounded-full px-1.5 py-0 text-[10px] font-medium ${difficultyColor(article.difficulty)}`}>
+            <span className={`rounded-full px-1.5 py-0 text-[11px] font-medium ${difficultyColor(article.difficulty)}`}>
               {levelLabel(article.difficulty, lang)}
             </span>
             <span className="text-[11px] text-gray-400 truncate">
@@ -531,7 +531,7 @@ export default function LibraryPage() {
               ModulCA
             </Link>
             <span className="hidden sm:inline-block text-xs text-gray-400">|</span>
-            <h1 className="hidden sm:inline-block text-sm font-semibold text-gray-700">
+            <h1 className="sr-only sm:not-sr-only sm:inline-block text-sm font-semibold text-gray-700">
               {t("header.title")}
             </h1>
           </div>
@@ -763,7 +763,7 @@ export default function LibraryPage() {
                     className="rounded-lg border border-gray-100 bg-white p-3 text-left hover:border-brand-teal-200 hover:shadow-sm transition-all"
                   >
                     <div className="text-xs font-semibold text-gray-800 line-clamp-1">{article.title}</div>
-                    <div className="mt-1 text-[10px] text-gray-400 line-clamp-1">{article.tags.slice(0, 3).join(" · ")}</div>
+                    <div className="mt-1 text-[11px] text-gray-400 line-clamp-1">{article.tags.slice(0, 3).join(" · ")}</div>
                   </button>
                 ))}
               </div>
@@ -816,7 +816,7 @@ export default function LibraryPage() {
                         className="flex items-center justify-between gap-2 text-xs text-amber-700 hover:text-amber-900 hover:underline group"
                       >
                         <span className="line-clamp-1 flex-1">→ {book.title}</span>
-                        {book.cost && <span className="shrink-0 text-[10px] text-amber-800 group-hover:text-amber-900">{book.cost}</span>}
+                        {book.cost && <span className="shrink-0 text-[11px] text-amber-800 group-hover:text-amber-900">{book.cost}</span>}
                       </a>
                     ))}
                     <Link

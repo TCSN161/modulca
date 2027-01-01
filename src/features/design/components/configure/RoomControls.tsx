@@ -35,7 +35,7 @@ export function WallBetweenMenu({ menu, onClose }: { menu: WallMenuState; onClos
         className="fixed z-50 w-56 rounded-lg border border-gray-200 bg-white p-2 shadow-xl"
         style={{ left: menu.x + 8, top: menu.y + 8 }}
       >
-        <div className="mb-1 px-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">{ROOM_UI.wallBetween[lang]}</div>
+        <div className="mb-1 px-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">{ROOM_UI.wallBetween[lang]}</div>
         {CHOICES.map(({ type, text }) => (
           <button
             key={type}

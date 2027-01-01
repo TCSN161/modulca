@@ -42,7 +42,7 @@ export default function ModuleHeightPicker({ mod }: { mod: ModuleConfig }) {
             <span>{HEIGHT_TEXT[v][lang]}</span>
             {current === v && <span className="text-brand-amber-500">✓</span>}
             {next === v && (
-              <span className="ml-2 shrink-0 rounded bg-brand-teal-800 px-1.5 py-0.5 text-[10px] font-semibold text-white" data-testid="height-recommended">
+              <span className="ml-2 shrink-0 rounded bg-brand-teal-800 px-1.5 py-0.5 text-[11px] font-semibold text-white" data-testid="height-recommended">
                 {HEIGHT_TEXT.recommended[lang]}
               </span>
             )}

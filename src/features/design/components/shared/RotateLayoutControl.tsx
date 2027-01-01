@@ -35,7 +35,7 @@ export default function RotateLayoutControl({ module }: { module: ModuleConfig }
       >
         <span aria-hidden className="text-base leading-none">↻</span>
         <span>{ROTATE_UI.button[lang]} · {roomLabel(module.moduleType, module.label)}</span>
-        <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] text-gray-500" data-testid="rotate-angle">
+        <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-500" data-testid="rotate-angle">
           {rotation}°
         </span>
       </button>

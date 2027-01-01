@@ -141,14 +141,14 @@ export default function ChangeOrders() {
               <div key={co.id} className="rounded-xl border border-gray-200 bg-white p-3">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="text-xs font-bold text-gray-800">CO-{String(co.number).padStart(3, "0")}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${statusCfg.color}`}>{tx(statusCfg.label)}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${impactCfg.color}`}>{tx(impactCfg.label)}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${statusCfg.color}`}>{tx(statusCfg.label)}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${impactCfg.color}`}>{tx(impactCfg.label)}</span>
                   <span className="flex-1" />
-                  <span className="text-[10px] text-gray-400">{phase && tx(phase.label)}</span>
+                  <span className="text-[11px] text-gray-400">{phase && tx(phase.label)}</span>
                 </div>
                 <div className="text-xs font-medium text-gray-700">{co.title}</div>
                 {co.description && <div className="mt-0.5 text-[11px] text-gray-500">{co.description}</div>}
-                <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px]">
+                <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px]">
                   <span className="text-gray-400">{tx("By: {name}", { name: co.requestedBy })}</span>
                   <span className="text-gray-400">{co.requestDate}</span>
                   {co.costDelta !== 0 && (
@@ -164,16 +164,16 @@ export default function ChangeOrders() {
                   {/* Status advancement buttons */}
                   <span className="flex-1" />
                   {co.status === "proposed" && (
-                    <button onClick={() => setChangeOrderStatus(co.id, "assessed")} className="rounded bg-purple-100 px-2 py-0.5 text-[9px] font-bold text-purple-700 hover:bg-purple-200">{tx("Assess")}</button>
+                    <button onClick={() => setChangeOrderStatus(co.id, "assessed")} className="rounded bg-purple-100 px-2 py-0.5 text-[11px] font-bold text-purple-700 hover:bg-purple-200">{tx("Assess")}</button>
                   )}
                   {co.status === "assessed" && (
                     <>
-                      <button onClick={() => setChangeOrderStatus(co.id, "approved")} className="rounded bg-green-100 px-2 py-0.5 text-[9px] font-bold text-green-700 hover:bg-green-200">{tx("Approve")}</button>
-                      <button onClick={() => setChangeOrderStatus(co.id, "rejected")} className="rounded bg-red-100 px-2 py-0.5 text-[9px] font-bold text-red-700 hover:bg-red-200">{tx("Reject")}</button>
+                      <button onClick={() => setChangeOrderStatus(co.id, "approved")} className="rounded bg-green-100 px-2 py-0.5 text-[11px] font-bold text-green-700 hover:bg-green-200">{tx("Approve")}</button>
+                      <button onClick={() => setChangeOrderStatus(co.id, "rejected")} className="rounded bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-700 hover:bg-red-200">{tx("Reject")}</button>
                     </>
                   )}
                   {co.status === "approved" && (
-                    <button onClick={() => setChangeOrderStatus(co.id, "implemented")} className="rounded bg-brand-teal-100 px-2 py-0.5 text-[9px] font-bold text-brand-teal-700 hover:bg-brand-teal-200">{tx("Mark Done")}</button>
+                    <button onClick={() => setChangeOrderStatus(co.id, "implemented")} className="rounded bg-brand-teal-100 px-2 py-0.5 text-[11px] font-bold text-brand-teal-700 hover:bg-brand-teal-200">{tx("Mark Done")}</button>
                   )}
                 </div>
               </div>
@@ -194,7 +194,7 @@ function SummaryCard({ label, value, color = "gray" }: { label: string; value: s
   };
   return (
     <div className={`rounded-lg border p-3 ${colors[color] ?? colors.gray}`}>
-      <div className="text-[10px] font-bold text-gray-500 uppercase">{label}</div>
+      <div className="text-[11px] font-bold text-gray-500 uppercase">{label}</div>
       <div className="mt-0.5 text-lg font-bold text-gray-800">{value}</div>
     </div>
   );

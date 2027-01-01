@@ -109,7 +109,7 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-bold text-brand-charcoal">{a.label[lang]}</span>
                       {!ok && (
-                        <span className="rounded bg-brand-bone-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-brand-gray">
+                        <span className="rounded bg-brand-bone-200 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-brand-gray">
                           {SOON_TEXT[lang]}
                         </span>
                       )}
@@ -221,7 +221,7 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                       <span className="block text-sm font-bold text-brand-teal-800">
                         {txt.name}
                         {p.tier === "premium" && (
-                          <span className="ml-2 rounded bg-brand-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-brand-amber-700">Premium</span>
+                          <span className="ml-2 rounded bg-brand-amber-100 px-1.5 py-0.5 text-[11px] font-bold uppercase text-brand-amber-700">Premium</span>
                         )}
                       </span>
                       <span className="mt-1 block text-xs leading-snug text-brand-gray">{txt.about}</span>

@@ -60,7 +60,7 @@ export default function P3DossierForm({ value, onChange, lang }: { value?: P3Dos
     <section className="mt-5 rounded-lg border border-amber-300 bg-amber-50/40 p-4" data-testid="p3-dossier">
       <div className="flex items-center gap-2">
         <h3 className="text-sm font-bold text-brand-teal-800">{T.title[lang]}</h3>
-        <span className="rounded bg-amber-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-amber-900">{T.personalBadge[lang]}</span>
+        <span className="rounded bg-amber-200 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-amber-900">{T.personalBadge[lang]}</span>
       </div>
       <p className="mt-1 text-xs text-gray-600">{T.intro[lang]}</p>
       <p className="mt-1 text-[11px] text-gray-500" data-testid="p3-retention">{T.retention[lang]}</p>

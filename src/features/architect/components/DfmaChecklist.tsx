@@ -58,7 +58,7 @@ export default function DfmaChecklist() {
           <div className="text-sm font-bold text-brand-teal-700">
             {tx("Items: {n}", { n: `${dfmaProgress.checked}/${dfmaProgress.total}` })}
           </div>
-          <div className={`text-[10px] font-bold ${dfmaProgress.criticalDone < dfmaProgress.critical ? "text-red-500" : "text-green-600"}`}>
+          <div className={`text-[11px] font-bold ${dfmaProgress.criticalDone < dfmaProgress.critical ? "text-red-500" : "text-green-600"}`}>
             {tx("Critical: {n}", { n: `${dfmaProgress.criticalDone}/${dfmaProgress.critical}` })}
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function DfmaChecklist() {
       <div className="flex items-center gap-2 flex-wrap">
         <button
           onClick={() => setFilterCategory("all")}
-          className={`rounded-full px-2 py-0.5 text-[9px] font-bold transition-colors ${filterCategory === "all" ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
+          className={`rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${filterCategory === "all" ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
         >
           {tx("All")}
         </button>
@@ -88,13 +88,13 @@ export default function DfmaChecklist() {
             <button
               key={cat}
               onClick={() => setFilterCategory(filterCategory === cat ? "all" : cat)}
-              className={`rounded-full px-2 py-0.5 text-[9px] font-bold transition-colors ${filterCategory === cat ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
+              className={`rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${filterCategory === cat ? "bg-brand-teal-600 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}
             >
               {cfg.icon} {tx(cfg.label)} ({done}/{count})
             </button>
           );
         })}
-        <label className="ml-auto flex items-center gap-1 text-[10px] text-gray-500">
+        <label className="ml-auto flex items-center gap-1 text-[11px] text-gray-500">
           <input
             type="checkbox"
             checked={showOnlyUnchecked}
@@ -114,7 +114,7 @@ export default function DfmaChecklist() {
               <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-2">
                 <span className="text-sm">{cfg.icon}</span>
                 <span className="text-xs font-bold text-gray-700">{tx(cfg.label)}</span>
-                <span className="text-[10px] text-gray-400">
+                <span className="text-[11px] text-gray-400">
                   {items.filter((i) => i.checked).length}/{items.length}
                 </span>
               </div>
@@ -134,18 +134,18 @@ export default function DfmaChecklist() {
                             {tx(item.label)}
                           </span>
                           {item.critical && (
-                            <span className="rounded bg-red-100 px-1 py-0.5 text-[8px] font-bold text-red-600 uppercase">
+                            <span className="rounded bg-red-100 px-1 py-0.5 text-[11px] font-bold text-red-600 uppercase">
                               {tx("Critical")}
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-gray-500 mt-0.5">{tx(item.description)}</div>
+                        <div className="text-[11px] text-gray-500 mt-0.5">{tx(item.description)}</div>
                         <div className="flex flex-wrap items-center gap-1 mt-0.5">
-                          <span className="text-[9px] text-gray-400">{tx("Phases:")}</span>
+                          <span className="text-[11px] text-gray-400">{tx("Phases:")}</span>
                           {item.phaseRelevant.map((pid) => {
                             const def = PHASE_DEFINITIONS.find((d) => d.id === pid);
                             return (
-                              <span key={pid} className="rounded bg-gray-100 px-1 py-0.5 text-[8px] text-gray-500">
+                              <span key={pid} className="rounded bg-gray-100 px-1 py-0.5 text-[11px] text-gray-500">
                                 {def && `${def.number}. ${tx(def.label)}`}
                               </span>
                             );
@@ -157,7 +157,7 @@ export default function DfmaChecklist() {
                             value={item.notes || ""}
                             onChange={(e) => setDfmaItemNotes(item.id, e.target.value)}
                             placeholder={tx("Notes...")}
-                            className="mt-1 w-full rounded border border-gray-100 px-2 py-0.5 text-[10px] text-gray-600 placeholder:text-gray-300 focus:outline-none focus:border-brand-teal-300"
+                            className="mt-1 w-full rounded border border-gray-100 px-2 py-0.5 text-[11px] text-gray-600 placeholder:text-gray-300 focus:outline-none focus:border-brand-teal-300"
                           />
                         )}
                       </div>

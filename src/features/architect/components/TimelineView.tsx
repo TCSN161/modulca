@@ -34,7 +34,7 @@ export default function TimelineView() {
           <div className="text-sm font-bold text-brand-teal-700">
             {tx("Milestones: {n}", { n: `${completedCount}/${totalCount}` })}
           </div>
-          <div className="text-[10px] text-gray-400">
+          <div className="text-[11px] text-gray-400">
             {tx("Remaining: {n}", { n: totalCount - completedCount })}
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function TimelineView() {
                   </div>
                   <div>
                     <span className="text-xs font-bold text-gray-700">{tx(def.label)}</span>
-                    <span className="ml-2 text-[10px] text-gray-400">{def.ribaStage}</span>
+                    <span className="ml-2 text-[11px] text-gray-400">{def.ribaStage}</span>
                   </div>
                 </div>
 
@@ -99,7 +99,7 @@ export default function TimelineView() {
                           {tx(ms.label)}
                         </div>
                         {ms.description && (
-                          <div className="text-[10px] text-gray-500">{tx(ms.description)}</div>
+                          <div className="text-[11px] text-gray-500">{tx(ms.description)}</div>
                         )}
                       </div>
 
@@ -109,10 +109,10 @@ export default function TimelineView() {
                           type="date"
                           value={ms.date}
                           onChange={(e) => updateMilestone(ms.id, { date: e.target.value })}
-                          className="rounded border border-gray-200 px-1.5 py-0.5 text-[10px] text-gray-600 focus:outline-none focus:border-brand-teal-400"
+                          className="rounded border border-gray-200 px-1.5 py-0.5 text-[11px] text-gray-600 focus:outline-none focus:border-brand-teal-400"
                         />
                         {ms.completed && ms.actualDate && ms.date && ms.actualDate !== ms.date && (
-                          <span className={`text-[9px] font-bold ${
+                          <span className={`text-[11px] font-bold ${
                             new Date(ms.actualDate) > new Date(ms.date) ? "text-red-500" : "text-green-600"
                           }`}>
                             {new Date(ms.actualDate) > new Date(ms.date) ? tx("Late") : tx("Early")}

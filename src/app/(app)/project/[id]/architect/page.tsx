@@ -69,7 +69,7 @@ export default function ArchitectPage() {
                 {tx(projectName)}
               </span>
             )}
-            <span className="hidden sm:inline rounded-full bg-brand-teal-100 px-2 py-0.5 text-[9px] font-bold text-brand-teal-700 uppercase tracking-wider">
+            <span className="hidden sm:inline rounded-full bg-brand-teal-100 px-2 py-0.5 text-[11px] font-bold text-brand-teal-700 uppercase tracking-wider">
               Pro
             </span>
           </div>

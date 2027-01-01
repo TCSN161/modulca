@@ -78,7 +78,7 @@ export default async function BlogPage() {
                   <span className="text-xs text-gray-300">&middot;</span>
                   <span className="text-xs text-gray-400">{t("minRead", { min: article.readMinutes })}</span>
                   <span
-                    className="ml-auto inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-gray-500"
+                    className="ml-auto inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[11px] font-semibold uppercase text-gray-500"
                     title={badge.title}
                     aria-label={t("language", { name: badge.title })}
                   >
@@ -92,7 +92,7 @@ export default async function BlogPage() {
                   {article.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-brand-teal-50 px-2.5 py-0.5 text-[10px] font-medium text-brand-teal-700"
+                      className="rounded-full bg-brand-teal-50 px-2.5 py-0.5 text-[11px] font-medium text-brand-teal-700"
                     >
                       {tag}
                     </span>

@@ -55,16 +55,16 @@ function ArticleView({ article, onBack }: { article: KBDocumentMeta; onBack: () 
 
       {/* Metadata badges */}
       <div className="mb-3 flex flex-wrap gap-1.5">
-        <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${difficultyColor(article.difficulty)}`}>
+        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${difficultyColor(article.difficulty)}`}>
           {article.difficulty}
         </span>
         {region && (
-          <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700">
+          <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
             {region.flag} {region.name}
           </span>
         )}
         {article.proOnly && (
-          <span className="rounded-full bg-purple-100 px-2 py-0.5 text-[10px] font-medium text-purple-700">
+          <span className="rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-medium text-purple-700">
             Pro
           </span>
         )}
@@ -73,7 +73,7 @@ function ArticleView({ article, onBack }: { article: KBDocumentMeta; onBack: () 
       {/* Tags */}
       <div className="mb-3 flex flex-wrap gap-1">
         {article.tags.map((tag) => (
-          <span key={tag} className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] text-gray-500">
+          <span key={tag} className="rounded bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-500">
             {tag}
           </span>
         ))}
@@ -82,7 +82,7 @@ function ArticleView({ article, onBack }: { article: KBDocumentMeta; onBack: () 
       {/* Sources */}
       {article.sources.length > 0 && (
         <div className="mb-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase mb-1">{tx("Sources")}</div>
+          <div className="text-[11px] font-bold text-gray-400 uppercase mb-1">{tx("Sources")}</div>
           {article.sources.map((src, i) => (
             <div key={i} className="text-[11px] text-gray-600">{src}</div>
           ))}
@@ -92,12 +92,12 @@ function ArticleView({ article, onBack }: { article: KBDocumentMeta; onBack: () 
       {/* Related articles */}
       {article.relatedArticles && article.relatedArticles.length > 0 && (
         <div className="mb-3">
-          <div className="text-[10px] font-bold text-gray-400 uppercase mb-1">{tx("Related")}</div>
+          <div className="text-[11px] font-bold text-gray-400 uppercase mb-1">{tx("Related")}</div>
           <div className="flex flex-wrap gap-1">
             {article.relatedArticles.map((relId) => {
               const rel = ARTICLES.find((a) => a.id === relId);
               return rel ? (
-                <span key={relId} className="rounded bg-brand-teal-50 px-1.5 py-0.5 text-[10px] text-brand-teal-800">
+                <span key={relId} className="rounded bg-brand-teal-50 px-1.5 py-0.5 text-[11px] text-brand-teal-800">
                   {rel.title}
                 </span>
               ) : null;
@@ -142,7 +142,7 @@ function CategoryView({
         <div className="mb-3 flex gap-1.5 flex-wrap">
           <button
             onClick={() => onRegionFilter(null)}
-            className={`rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors ${
+            className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
               !regionFilter ? "bg-brand-teal-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -152,7 +152,7 @@ function CategoryView({
             <button
               key={r.code}
               onClick={() => onRegionFilter(r.code)}
-              className={`rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors ${
+              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 regionFilter === r.code ? "bg-brand-teal-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
@@ -161,7 +161,7 @@ function CategoryView({
           ))}
           <button
             onClick={() => onRegionFilter("EU")}
-            className={`rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors ${
+            className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
               regionFilter === "EU" ? "bg-brand-teal-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -186,10 +186,10 @@ function CategoryView({
                     {article.title}
                   </div>
                   <div className="flex items-center gap-1.5 mt-1">
-                    <span className={`rounded-full px-1.5 py-0 text-[9px] font-medium ${difficultyColor(article.difficulty)}`}>
+                    <span className={`rounded-full px-1.5 py-0 text-[11px] font-medium ${difficultyColor(article.difficulty)}`}>
                       {article.difficulty}
                     </span>
-                    <span className="text-[10px] text-gray-400">
+                    <span className="text-[11px] text-gray-400">
                       {article.tags.slice(0, 3).join(" · ")}
                     </span>
                   </div>
@@ -412,7 +412,7 @@ export default function KnowledgeBasePanel({
 
         {/* Footer */}
         <div className="border-t border-gray-100 px-5 py-3">
-          <div className="text-[10px] text-gray-400 text-center">
+          <div className="text-[11px] text-gray-400 text-center">
             ModulCA · {ARTICLES.length} {tx("articles")}
           </div>
         </div>

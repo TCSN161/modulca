@@ -157,7 +157,7 @@ export default function PermitTracker({
 
           {/* City Selector */}
           <div className="mt-3">
-            <label className="text-[10px] font-bold text-gray-400 uppercase block mb-1">{ui("city")}</label>
+            <label className="text-[11px] font-bold text-gray-400 uppercase block mb-1">{ui("city")}</label>
             <select
               value={selectedCity}
               onChange={(e) => handleCityChange(e.target.value)}
@@ -175,12 +175,12 @@ export default function PermitTracker({
           {/* City Contact Card (PT-1: unverified contacts show only a check-with-the-city-hall note) */}
           {cityContact && <PermitCityContact contact={cityContact} />}
           {projectId === null && (
-            <p className="mt-2 text-[10px] text-gray-500">{t("draftNote")}</p>
+            <p className="mt-2 text-[11px] text-gray-500">{t("draftNote")}</p>
           )}
 
           {/* Progress bar */}
           <div className="mt-3">
-            <div className="flex items-center justify-between text-[10px] text-gray-500 mb-1">
+            <div className="flex items-center justify-between text-[11px] text-gray-500 mb-1">
               <span data-testid="permit-progress">{fill(ui("progress"), { done: completedCount, total: list.length })}</span>
               <span className="font-bold text-brand-teal-800">{progress}%</span>
             </div>
@@ -200,7 +200,7 @@ export default function PermitTracker({
             <PermitRouteCard inputs={routeInputs} onChange={handleRouteChange} />
           </div>
           {/* PT-2: which list follows + the draft disclaimer, always */}
-          <div className="rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-[10px] text-amber-900 space-y-1">
+          <div className="rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-900 space-y-1">
             <p data-testid="permit-steps-source" data-route={routeKey ?? undefined}>
               {routeKey ? <><span className="font-bold">{likely ? ui("stepsForLikely") : ui("stepsFor")}</span></> : ui("genericSteps")}
             </p>
@@ -246,24 +246,24 @@ export default function PermitTracker({
                   {/* Step info */}
                   <div className="flex-1 min-w-0 cursor-pointer" onClick={() => setExpandedStep(isExpanded ? null : step.id)}>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] text-gray-400 font-bold">{i + 1}</span>
+                      <span className="text-[11px] text-gray-400 font-bold">{i + 1}</span>
                       <span className={`text-xs font-semibold ${state.completed ? "text-emerald-700 line-through" : "text-gray-800"}`}>
                         {step.title}
                       </span>
                       {step.required && !state.completed && (
-                        <span className="text-[9px] bg-red-100 text-red-600 px-1.5 py-0.5 rounded-full font-bold">{ui("required")}</span>
+                        <span className="text-[11px] bg-red-100 text-red-600 px-1.5 py-0.5 rounded-full font-bold">{ui("required")}</span>
                       )}
                       {!step.required && !state.completed && (
-                        <span className="text-[9px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full">{ui("ifAsked")}</span>
+                        <span className="text-[11px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full">{ui("ifAsked")}</span>
                       )}
                     </div>
-                    {step.subtitle && <span className="text-[10px] text-gray-400">{step.subtitle}</span>}
+                    {step.subtitle && <span className="text-[11px] text-gray-400">{step.subtitle}</span>}
                   </div>
 
                   {/* Document indicator */}
                   {state.docName && (
                     <div className="flex-shrink-0">
-                      <span className="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full font-medium">DOC</span>
+                      <span className="text-[11px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full font-medium">DOC</span>
                     </div>
                   )}
 
@@ -281,7 +281,7 @@ export default function PermitTracker({
                     <p className="text-[11px] text-gray-500 leading-relaxed">{step.text}</p>
 
                     {(step.documents.length > 0 || step.who || step.deadline || step.fee || step.articles.length > 0) && (
-                      <dl className="space-y-1.5 text-[10px] text-gray-600">
+                      <dl className="space-y-1.5 text-[11px] text-gray-600">
                         {step.documents.length > 0 && (
                           <div>
                             <dt className="font-bold text-gray-400 uppercase">{ui("documents")}</dt>
@@ -303,14 +303,14 @@ export default function PermitTracker({
 
                     {/* Completion date */}
                     {state.completed && state.completedDate && (
-                      <div className="text-[10px] text-emerald-600">
+                      <div className="text-[11px] text-emerald-600">
                         {fill(ui("completedOn"), { date: state.completedDate })}
                       </div>
                     )}
 
                     {/* Document upload placeholder */}
                     <div>
-                      <label className="text-[10px] font-bold text-gray-400 uppercase block mb-1">{ui("docRef")}</label>
+                      <label className="text-[11px] font-bold text-gray-400 uppercase block mb-1">{ui("docRef")}</label>
                       <input
                         type="text"
                         value={state.docName || ""}
@@ -322,7 +322,7 @@ export default function PermitTracker({
 
                     {/* Notes */}
                     <div>
-                      <label className="text-[10px] font-bold text-gray-400 uppercase block mb-1">{ui("notes")}</label>
+                      <label className="text-[11px] font-bold text-gray-400 uppercase block mb-1">{ui("notes")}</label>
                       <textarea
                         value={state.notes}
                         onChange={(e) => updateStep(step.id, { notes: e.target.value })}
@@ -340,7 +340,7 @@ export default function PermitTracker({
 
         {/* Footer */}
         <div className="border-t border-gray-100 px-5 py-3 text-center">
-          <p className="text-[10px] text-gray-400">{ui("footer")}</p>
+          <p className="text-[11px] text-gray-400">{ui("footer")}</p>
         </div>
       </div>
     </div>

@@ -175,7 +175,7 @@ export default function ModulePalette() {
               <button
                 key={cat}
                 onClick={() => setPresetCategory(cat)}
-                className={`flex-1 rounded-lg py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors ${
+                className={`flex-1 rounded-lg py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                   presetCategory === cat
                     ? "bg-brand-amber-500 text-white"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -198,9 +198,9 @@ export default function ModulePalette() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-sm font-semibold text-brand-teal-800">{tPreset(`${preset.id}.label`)}</div>
-                    <div className="text-[10px] text-gray-500 mt-0.5">{tPreset(`${preset.id}.description`)}</div>
+                    <div className="text-[11px] text-gray-500 mt-0.5">{tPreset(`${preset.id}.description`)}</div>
                   </div>
-                  <div className="text-[10px] text-gray-400 whitespace-nowrap">
+                  <div className="text-[11px] text-gray-400 whitespace-nowrap">
                     {t("presetModules", { count: preset.cells.length })}
                   </div>
                 </div>
@@ -233,7 +233,7 @@ export default function ModulePalette() {
             </div>
             <button
               onClick={clearAllModules}
-              className="text-[10px] text-red-500 hover:underline"
+              className="text-[11px] text-red-500 hover:underline"
             >
               {t("clearAll")}
             </button>

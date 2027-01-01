@@ -124,7 +124,7 @@ export default async function BlogArticlePage({ params }: Props) {
             <span className="text-xs text-gray-300">&middot;</span>
             <span className="text-xs text-gray-400">{article.author}</span>
             <span
-              className="ml-auto inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-gray-500"
+              className="ml-auto inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[11px] font-semibold uppercase text-gray-500"
               title={badge.title}
               aria-label={t("language", { name: badge.title })}
             >

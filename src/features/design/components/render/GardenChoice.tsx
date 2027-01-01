@@ -25,7 +25,7 @@ export default function GardenChoice() {
         ))}
       </div>
       {chosen && <div className="mt-1.5"><GardenExtras layout={layout} /></div>}
-      <p className="mt-1 text-[10px] leading-snug text-gray-500">{GARDEN_TEXT.short[lang]}</p>
+      <p className="mt-1 text-[11px] leading-snug text-gray-500">{GARDEN_TEXT.short[lang]}</p>
     </div>
   );
 }

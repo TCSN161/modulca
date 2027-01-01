@@ -100,7 +100,7 @@ export default function MobileBottomNav() {
                 item.icon(active)
               )}
               <span className={cn(
-                "text-[10px] font-semibold",
+                "text-[11px] font-semibold",
                 item.isMain ? "text-brand-olive-700 mt-0.5" : "",
                 !item.isMain && active ? "text-brand-olive-700" : "",
                 !item.isMain && !active ? "text-brand-gray" : "",

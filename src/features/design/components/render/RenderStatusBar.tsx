@@ -55,7 +55,7 @@ export default function RenderStatusBar({
             <button type="button" onClick={onRetry} disabled={retryWait > 0} className="rounded-lg bg-brand-amber-500 px-3 py-1.5 font-semibold text-white hover:bg-brand-amber-600 disabled:cursor-wait disabled:opacity-50">
               {retryWait > 0 ? `${tx("Try Again")} (${retryWait}s)` : tx("Try Again")}
             </button>
-            <span className="text-[10px] text-gray-500">{tx("Tip: try \"Draft\" resolution for faster results")}</span>
+            <span className="text-[11px] text-gray-500">{tx("Tip: try \"Draft\" resolution for faster results")}</span>
           </>
         )}
       </div>

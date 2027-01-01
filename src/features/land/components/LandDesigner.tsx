@@ -175,7 +175,7 @@ export default function LandDesigner() {
             <div className="mb-3 rounded-lg border border-brand-teal-200 bg-brand-teal-50 p-3">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-sm">🎯</span>
-                <span className="text-[10px] font-bold text-brand-teal-700 uppercase tracking-wider">{t("quizTitle")}</span>
+                <span className="text-[11px] font-bold text-brand-teal-700 uppercase tracking-wider">{t("quizTitle")}</span>
               </div>
               <p className="text-[11px] text-brand-teal-600 mb-2">
                 {t.rich("quizText", {
@@ -290,7 +290,7 @@ export default function LandDesigner() {
                 <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   {t("selectedArea")}
                 </h4>
-                <span className="rounded-full bg-brand-amber-100 px-2 py-0.5 text-[10px] font-bold text-brand-amber-700 uppercase">
+                <span className="rounded-full bg-brand-amber-100 px-2 py-0.5 text-[11px] font-bold text-brand-amber-700 uppercase">
                   {t("livePreview")}
                 </span>
               </div>

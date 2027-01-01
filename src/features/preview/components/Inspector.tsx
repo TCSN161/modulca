@@ -82,7 +82,7 @@ export default function Inspector() {
               <div className="text-sm font-bold text-brand-teal-800">
                 {roomLabel(selectedMod.moduleType, selectedMod.label)}
               </div>
-              <div className="text-[10px] text-gray-400">
+              <div className="text-[11px] text-gray-400">
                 {typeName(selectedMod.moduleType)}
               </div>
             </div>
@@ -123,33 +123,33 @@ export default function Inspector() {
             {/* GEOMETRY TAB */}
             {activeTab === "geometry" && (
               <>
-                <h4 className="mb-2 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+                <h4 className="mb-2 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
                   {tx("Spatial Parameters")}
                 </h4>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] text-gray-400">{tx("Width (X)")}</label>
+                    <label className="text-[11px] text-gray-400">{tx("Width (X)")}</label>
                     <div className="mt-0.5 flex items-center rounded border border-gray-200 bg-white px-2 py-1.5">
                       <span className="text-sm font-medium text-brand-teal-800">3.00</span>
                       <span className="ml-auto text-xs text-gray-400">m</span>
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] text-gray-400">{tx("Depth (Z)")}</label>
+                    <label className="text-[11px] text-gray-400">{tx("Depth (Z)")}</label>
                     <div className="mt-0.5 flex items-center rounded border border-gray-200 bg-white px-2 py-1.5">
                       <span className="text-sm font-medium text-brand-teal-800">3.00</span>
                       <span className="ml-auto text-xs text-gray-400">m</span>
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] text-gray-400">{tx("Height (Y)")}</label>
+                    <label className="text-[11px] text-gray-400">{tx("Height (Y)")}</label>
                     <div className="mt-0.5 flex items-center rounded border border-gray-200 bg-white px-2 py-1.5">
                       <span className="text-sm font-medium text-brand-teal-800">{heightSpec(selectedMod.heightVariant).totalM.toFixed(2)}</span>
                       <span className="ml-auto text-xs text-gray-400">m</span>
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] text-gray-400">{tx("Area")}</label>
+                    <label className="text-[11px] text-gray-400">{tx("Area")}</label>
                     <div className="mt-0.5 flex items-center rounded border border-gray-200 bg-white px-2 py-1.5">
                       <span className="text-sm font-medium text-brand-teal-800">9.00</span>
                       <span className="ml-auto text-xs text-gray-400">m²</span>
@@ -159,7 +159,7 @@ export default function Inspector() {
 
                 {wallCounts && (
                   <div className="mt-3">
-                    <h4 className="mb-1 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+                    <h4 className="mb-1 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
                       {tx("Walls")}
                     </h4>
                     <div className="space-y-1 text-xs text-gray-600">
@@ -177,7 +177,7 @@ export default function Inspector() {
             {/* MATERIAL TAB */}
             {activeTab === "material" && (
               <>
-                <h4 className="mb-2 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+                <h4 className="mb-2 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
                   {tx("Floor")}
                 </h4>
                 {floorMat && (
@@ -185,12 +185,12 @@ export default function Inspector() {
                     <div className="h-8 w-8 rounded" style={{ backgroundColor: floorMat.color }} />
                     <div>
                       <div className="text-sm font-medium text-brand-teal-800">{tx(floorMat.label)}</div>
-                      <div className="text-[10px] text-gray-400">{floorMat.id}</div>
+                      <div className="text-[11px] text-gray-400">{floorMat.id}</div>
                     </div>
                   </div>
                 )}
 
-                <h4 className="mb-2 mt-3 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+                <h4 className="mb-2 mt-3 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
                   {tx("Walls")}
                 </h4>
                 {wallMat && (
@@ -198,14 +198,14 @@ export default function Inspector() {
                     <div className="h-8 w-8 rounded" style={{ backgroundColor: wallMat.color }} />
                     <div>
                       <div className="text-sm font-medium text-brand-teal-800">{tx(wallMat.label)}</div>
-                      <div className="text-[10px] text-gray-400">{wallMat.id}</div>
+                      <div className="text-[11px] text-gray-400">{wallMat.id}</div>
                     </div>
                   </div>
                 )}
 
                 {wc && (
                   <div className="mt-3 space-y-1">
-                    <h4 className="text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+                    <h4 className="text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
                       {tx("Wall Types per Side")}
                     </h4>
                     {(["north", "south", "east", "west"] as const).map((side) => (
@@ -222,7 +222,7 @@ export default function Inspector() {
             {/* METADATA TAB */}
             {activeTab === "metadata" && (
               <>
-                <h4 className="mb-2 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+                <h4 className="mb-2 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
                   {tx("Module Info")}
                 </h4>
                 <div className="space-y-2 text-xs">
@@ -257,7 +257,7 @@ export default function Inspector() {
 
           {/* Module Type */}
           <div className="border-b border-gray-200 p-5">
-            <h4 className="mb-2 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+            <h4 className="mb-2 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
               {tx("Module Type")}
             </h4>
             {mt && (
@@ -272,7 +272,7 @@ export default function Inspector() {
                   <div className="text-sm font-bold text-brand-teal-800">
                     {typeName(mt.id)}
                   </div>
-                  <div className="text-[10px] text-gray-400">
+                  <div className="text-[11px] text-gray-400">
                     Mod-Type-{mt.id.charAt(0).toUpperCase()}1
                   </div>
                 </div>
@@ -282,7 +282,7 @@ export default function Inspector() {
 
           {/* Constraints */}
           <div className="border-b border-gray-200 p-5">
-            <h4 className="mb-2 text-[10px] font-bold text-brand-amber-600 uppercase tracking-wider">
+            <h4 className="mb-2 text-[11px] font-bold text-brand-amber-600 uppercase tracking-wider">
               {tx("Constraints")}
             </h4>
             <div className="space-y-2">

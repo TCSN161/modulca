@@ -45,7 +45,7 @@ export default function RenderInputModeSelector({ value, onChange, uploadImage, 
 
   return (
     <div className="mb-3">
-      <label className="mb-1 block text-[10px] font-bold text-gray-400 uppercase">{tx("Render Mode")}</label>
+      <label className="mb-1 block text-[11px] font-bold text-gray-400 uppercase">{tx("Render Mode")}</label>
       <div className="grid grid-cols-3 gap-1">
         {MODES.map((m) => (
           <button
@@ -57,7 +57,7 @@ export default function RenderInputModeSelector({ value, onChange, uploadImage, 
             }}
             className={`rounded-lg px-2 ${compact ? "py-2" : "py-2.5"} text-center transition-colors ${value === m.id ? "bg-brand-teal-700 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
           >
-            <div className="text-[10px] font-bold">{tx(compact ? m.short : m.label)}</div>
+            <div className="text-[11px] font-bold">{tx(compact ? m.short : m.label)}</div>
           </button>
         ))}
       </div>
@@ -72,7 +72,7 @@ export default function RenderInputModeSelector({ value, onChange, uploadImage, 
         }}
       />
       {value === "scene" && (
-        <p className="mt-1.5 text-[10px] text-brand-teal-600 bg-brand-teal-50 border border-brand-teal-200 rounded-md px-2 py-1.5">
+        <p className="mt-1.5 text-[11px] text-brand-teal-600 bg-brand-teal-50 border border-brand-teal-200 rounded-md px-2 py-1.5">
           {tx("The image starts from the exact 3D view on screen. Turn the camera or pick a preset first.")}
         </p>
       )}
@@ -82,12 +82,12 @@ export default function RenderInputModeSelector({ value, onChange, uploadImage, 
             // eslint-disable-next-line @next/next/no-img-element
             <img src={uploadImage} alt={tx("Base image")} className="h-10 w-14 rounded object-cover" />
           ) : (
-            <span className="text-[10px] text-brand-teal-600">{tx("No image chosen yet.")}</span>
+            <span className="text-[11px] text-brand-teal-600">{tx("No image chosen yet.")}</span>
           )}
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="ml-auto rounded border border-brand-teal-700 px-2 py-1 text-[10px] font-semibold text-brand-teal-700 hover:bg-white"
+            className="ml-auto rounded border border-brand-teal-700 px-2 py-1 text-[11px] font-semibold text-brand-teal-700 hover:bg-white"
           >
             {uploadImage ? tx("Change image") : tx("Choose image")}
           </button>

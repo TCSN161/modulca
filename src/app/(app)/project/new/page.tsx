@@ -217,7 +217,7 @@ function NewProjectForm() {
                   <PresetPlanImage id={bp.id} />
                   <div className="px-2 py-1.5">
                     <div className="text-xs font-semibold text-gray-700">{tPreset(`${bp.id}.label`)}</div>
-                    <div className="text-[10px] text-gray-500">{bp.cells.length} {tx("modules")}</div>
+                    <div className="text-[11px] text-gray-500">{bp.cells.length} {tx("modules")}</div>
                   </div>
                 </button>
               ))}
