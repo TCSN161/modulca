@@ -2137,6 +2137,7 @@
         "tourism": "După sezon sau când îți schimbi planurile, modulul se poate duce în alt loc. Ori se desface în panouri și stă în depozit până în sezonul următor.",
         "firms": "Când se termină șantierul, vânzarea sau campania, modulul se poate duce la următorul proiect. Ori se desface în panouri și stă în depozit până ai iar nevoie de el.",
         "summer": "După sezon, modulul se poate duce în alt loc. Ori se desface în panouri și stă în depozit până în vara următoare.",
+        "shops": "Dacă locul nu merge, modulul se poate duce în altul. Dacă merge bine, poți adăuga unul lângă el.",
         "events": "După eveniment, modulul se poate duce la următorul. Ori se desface în panouri și stă în depozit până la ediția următoare.",
         "services": "Dacă te muți, modulul se poate duce în alt loc. Dacă ai mai mulți clienți, poți adăuga unul lângă el.",
         "limits": "Numai dacă e proiectat demontabil de la început. În fiecare loc nou se verifică din nou actele. Nu avem încă un modul construit, deci nu am încercat noi demontarea."
@@ -2175,6 +2176,7 @@
         "home": "Acasă",
         "business": "Ghișeu și târguri",
         "summer": "Vară și mâncare",
+        "shops": "Magazine",
         "events": "Evenimente",
         "tourism": "Turism",
         "firms": "Firme",
@@ -2183,6 +2185,15 @@
       "summer": {
         "title": "Pentru gelaterii, baruri și plajă",
         "text": "Gelaterie, covrigărie, bar de vară și bar de plajă, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce ai vrea să vinzi și unde",
+        "contactText": "Scrie-ne activitatea, localitatea și perioada: tot anul sau numai câteva săptămâni. O poză cu locul ne ajută."
+      },
+      "shops": {
+        "title": "Pentru magazine mici",
+        "text": "Florărie, suveniruri și presă, colete, magazin de fermă și informare turistică, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
         "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
         "base": "Fațadă din lemn deschis sau închis la culoare",
         "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
@@ -2587,6 +2598,61 @@
           "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă.",
           "metaTitle": "Salon pentru câini și pisici, 3 × 3 m",
           "metaDescription": "Salon mic de îngrijire, cu cadă ridicată și masă de tuns, într-un singur modul de lemn de 3 × 3 m. Vezi conceptul pentru afacerea ta."
+        },
+        "flower-shop": {
+          "name": "Florărie",
+          "tagline": "O florărie mică, cu flori la vedere și masă de lucru pentru buchete.",
+          "intro": "Florile stau în găleți pe trepte, afară și înăuntru, așa că se văd din stradă. Masa de buchete este așezată cu fața la intrare. În spate sunt rafturi pentru ghivece și vaze.",
+          "fit1": "Masă de lucru pentru buchete",
+          "fit2": "Trepte cu găleți de flori",
+          "fit3": "Trei rafturi pentru ghivece și vaze",
+          "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă.",
+          "metaTitle": "Florărie modulară din lemn, 9 m²",
+          "metaDescription": "Concept de florărie într-un modul de lemn, 3 × 3 m: flori pe trepte la intrare, masă de buchete, rafturi pentru ghivece și ușă largă de sticlă."
+        },
+        "souvenir-press": {
+          "name": "Suveniruri și presă",
+          "tagline": "Un magazin mic pentru vederi, reviste și obiecte de amintire.",
+          "intro": "Revistele stau pe un perete întreg, iar vederile pe două suporturi rotative, lângă intrare. Pe tejghea și pe rafturi sunt căsuțe, căni și globuri de sticlă. Vânzătorul stă cu fața la ușă.",
+          "fit1": "Perete cu cinci rânduri de reviste",
+          "fit2": "Tejghea și trei rafturi",
+          "fit3": "Două suporturi rotative pentru vederi",
+          "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă.",
+          "metaTitle": "Magazin de suveniruri și presă, 9 m²",
+          "metaDescription": "Concept de magazin de suveniruri și presă într-un modul de lemn, 3 × 3 m: perete de reviste, suporturi pentru vederi, tejghea și ușă largă de sticlă."
+        },
+        "parcel-point": {
+          "name": "Punct de ridicare colete",
+          "tagline": "Dulapuri pentru colete și un ghișeu, sub aceeași copertină.",
+          "intro": "Dulapurile au ecran propriu și se deschid din exterior. Lângă ele, un angajat poate primi sau preda colete la ghișeu. În spate sunt rafturi pe tot peretele, iar angajații au ușă separată.",
+          "fit1": "Perete de dulapuri cu ecran",
+          "fit2": "Ghișeu cu blat",
+          "fit3": "Rafturi pe cinci niveluri pentru colete",
+          "note": "Intrarea are treaptă. Pentru un loc deschis tuturor mai trebuie proiectată o rampă.",
+          "metaTitle": "Punct modular de ridicare colete, 9 m²",
+          "metaDescription": "Concept de punct de colete într-un modul de lemn, 3 × 3 m: dulapuri cu ecran, ghișeu cu blat, rafturi pe cinci niveluri și copertină la intrare."
+        },
+        "farm-shop": {
+          "name": "Magazin la poarta fermei",
+          "tagline": "Un magazin cu autoservire pentru ce se face la fermă.",
+          "intro": "Modulul deschis are lăzi înclinate cu legume și fructe, sub acoperiș. În modulul închis sunt un frigider cu ușă de sticlă pentru lapte, brânză și ouă, rafturi cu borcane și o masă cu cântar. Clientul își alege singur produsele.",
+          "fit1": "Opt lăzi înclinate pentru legume și fructe",
+          "fit2": "Frigider cu ușă de sticlă",
+          "fit3": "Rafturi cu borcane și masă cu cântar",
+          "note": "Laptele, brânza și ouăle au reguli sanitare proprii. Modelul nu are toaletă, iar intrarea are treaptă.",
+          "metaTitle": "Magazin modular la poarta fermei, 17,25 m²",
+          "metaDescription": "Concept de magazin de fermă din două module de lemn, 5,75 × 3 m: lăzi cu legume sub acoperiș, frigider pentru lapte și ouă, rafturi și cântar."
+        },
+        "tourist-info": {
+          "name": "Punct de informare turistică",
+          "tagline": "Un loc mic unde turiștii iau o hartă și află ce pot vedea.",
+          "intro": "Consilierul stă la un birou cu fața la intrare. Pe peretele din spate sunt pliante și imagini din zonă, iar lângă fereastră este o bancă. Harta mare este afară, pe peretele lateral.",
+          "fit1": "Birou pentru un consilier",
+          "fit2": "Perete cu cinci rânduri de pliante",
+          "fit3": "Bancă și hartă mare la exterior",
+          "note": "Intrarea are treaptă. Pentru un loc deschis tuturor mai trebuie proiectată o rampă.",
+          "metaTitle": "Punct de informare turistică modular, 9 m²",
+          "metaDescription": "Concept de punct de informare turistică într-un modul de lemn, 3 × 3 m: birou, perete cu pliante, bancă și o hartă mare pe peretele de afară."
         }
       }
     },

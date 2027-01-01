@@ -42,13 +42,13 @@ export function BusinessCard({ use }: { use: BusinessUse }) {
   );
 }
 
-const JUMPS = ["home", "business", "summer", "events", "tourism", "firms", "services"] as const;
+const JUMPS = ["home", "business", "summer", "shops", "events", "tourism", "firms", "services"] as const;
 
 /** "Concepte" page: links to the groups below, because the page is long. */
 export function ConceptJumps() {
   const t = useTranslations("showcase.business.jump");
   return (
-    <nav aria-label={t("label")} className="mt-8">
+    <nav aria-label={t("label")} className="mt-8 lg:-mx-16">
       <ul className="flex flex-wrap justify-center gap-2">
         {JUMPS.map((id) => (
           <li key={id}>
@@ -68,6 +68,7 @@ export default function BusinessSection() {
     group("home"),
     { id: "business", title: t("title"), text: t("text"), uses: BUSINESS_USES.filter((b) => !b.group) },
     group("summer"),
+    group("shops"),
     group("events"),
     group("tourism"),
     group("firms"),

@@ -12,14 +12,14 @@ import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
  * metadata); the first one is the picture on the card. `file` is also the caption:
  * showcase.life.scenes.<file>. Texts: showcase.business.items.<slug>.
  *
- * 1 Jan 2027: more groups, without the hatch: tourism, companies, home, summer, events, services.
+ * 1 Jan 2027: more groups, without the hatch: tourism, companies, home, summer, small shops, events, services.
  * A file called "model-…" is a plain rendering of the 3D model, without AI: it gets the "3D rendering" label.
  */
 export interface BusinessUse {
   slug: string;
   pictures: string[];
   /** Without a group: a module with a serving hatch. */
-  group?: "tourism" | "firms" | "home" | "summer" | "events" | "services";
+  group?: "tourism" | "firms" | "home" | "summer" | "shops" | "events" | "services";
   /** 3 × 3 m modules in a row; 1 when missing. */
   modules?: number;
   /** An open frame, without an inside to measure. */
@@ -64,6 +64,11 @@ export const BUSINESS_USES: BusinessUse[] = [
   { slug: "photo-podcast-studio", group: "services", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "bike-repair", group: "services", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "pet-grooming", group: "services", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "flower-shop", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "souvenir-press", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "parcel-point", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "farm-shop", group: "shops", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "tourist-info", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
 ];
 
 export const isModelPicture = (file: string) => file.startsWith("model-");

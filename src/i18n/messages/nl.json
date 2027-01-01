@@ -2137,6 +2137,7 @@
         "tourism": "Na het seizoen, of als je plannen veranderen, kan de module naar een andere plek. Of hij gaat uit elkaar in panelen en blijft in de opslag tot het volgende seizoen.",
         "firms": "Als de bouw, de verkoop of de actie klaar is, kan de module naar je volgende project. Of hij gaat uit elkaar in panelen en blijft in de opslag tot je hem weer nodig hebt.",
         "summer": "Na het seizoen kan de module naar een andere plek. Of hij gaat uit elkaar in panelen en blijft in de opslag tot de volgende zomer.",
+        "shops": "Werkt de plek niet, dan kan de module naar een andere. Loopt het goed, dan kun je er een module naast zetten.",
         "events": "Na het evenement kan de module naar het volgende. Of hij gaat uit elkaar in panelen en blijft in de opslag tot de volgende editie.",
         "services": "Als je verhuist, kan de module mee naar een andere plek. Krijg je meer klanten, dan kun je er een module naast zetten.",
         "limits": "Alleen als hij vanaf het begin demontabel is ontworpen. Op elke nieuwe plek worden de papieren opnieuw bekeken. We hebben nog geen gebouwde module, dus we hebben het demonteren zelf nog niet geprobeerd."
@@ -2175,6 +2176,7 @@
         "home": "Thuis",
         "business": "Kiosken en markten",
         "summer": "Zomer en eten",
+        "shops": "Winkels",
         "events": "Evenementen",
         "tourism": "Toerisme",
         "firms": "Bedrijven",
@@ -2183,6 +2185,15 @@
       "summer": {
         "title": "Voor ijs, bars en het strand",
         "text": "Een ijssalon, een bakkerij, een zomerbar en een strandbar, van één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
+        "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
+        "base": "Gevel van licht of donker hout",
+        "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
+        "contactTitle": "Vertel ons wat je wilt verkopen, en waar",
+        "contactText": "Schrijf ons welke activiteit, welke plaats en welke periode: het hele jaar of maar een paar weken. Een foto van de plek helpt."
+      },
+      "shops": {
+        "title": "Voor kleine winkels",
+        "text": "Een bloemenwinkel, souvenirs en tijdschriften, pakketten, een boerderijwinkel en toeristische informatie, in één of twee houten modules. Dit zijn concepten: we hebben er nog geen gebouwd.",
         "caption": "Concept, geen gerealiseerd gebouw. Beelden met het AI-label zijn AI-beelden op basis van ons eigen 3D-model. Mensen, omgeving en afwerking zijn ter indicatie. Terras en meubels horen niet bij de module.",
         "base": "Gevel van licht of donker hout",
         "permit": "In Roemenië is voor commercieel gebruik meestal een bouwvergunning nodig, ook als het tijdelijk is. Je activiteit kan ook andere goedkeuringen vragen. De gemeente en een architect bevestigen de precieze regels voor jouw plek.",
@@ -2587,6 +2598,61 @@
           "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
           "metaTitle": "Trimsalon voor honden en katten, 3 × 3 m",
           "metaDescription": "Een kleine trimsalon met een verhoogd bad en een trimtafel, in één houten module van 3 × 3 m. Bekijk het concept voor je eigen zaak."
+        },
+        "flower-shop": {
+          "name": "Bloemenwinkel",
+          "tagline": "Een kleine bloemenwinkel met bloemen in het zicht en een tafel voor boeketten.",
+          "intro": "De bloemen staan in emmers op treden, buiten en binnen, zodat je ze vanaf de straat ziet. De boekettentafel staat met de voorkant naar de ingang. Achterin zijn planken voor potten en vazen.",
+          "fit1": "Een werktafel voor boeketten",
+          "fit2": "Treden met bloemenemmers",
+          "fit3": "Drie planken voor potten en vazen",
+          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
+          "metaTitle": "Houten bloemenwinkel, één module van 9 m²",
+          "metaDescription": "Concept voor een bloemenwinkel in één houten module, 3 × 3 m: bloemen op treden bij de ingang, een boekettentafel, planken voor potten en een glazen deur."
+        },
+        "souvenir-press": {
+          "name": "Souvenirs en tijdschriften",
+          "tagline": "Een kleine winkel voor ansichtkaarten, tijdschriften en aandenkens.",
+          "intro": "Tijdschriften vullen een hele wand, en de ansichtkaarten staan in twee draaimolens bij de ingang. Op de toonbank en de planken staan huisjes, mokken en glazen bollen. De verkoper kijkt naar de deur.",
+          "fit1": "Een wand met vijf rijen tijdschriften",
+          "fit2": "Een toonbank en drie planken",
+          "fit3": "Twee draaimolens voor ansichtkaarten",
+          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
+          "metaTitle": "Souvenir- en tijdschriftenwinkel, 9 m²",
+          "metaDescription": "Concept voor een souvenir- en tijdschriftenwinkel in één houten module, 3 × 3 m: tijdschriftenwand, kaartenmolens, toonbank en een brede glazen deur."
+        },
+        "parcel-point": {
+          "name": "Afhaalpunt voor pakketten",
+          "tagline": "Pakketkluisjes en een bemand loket onder één luifel.",
+          "intro": "De kluisjes hebben een eigen scherm en gaan van buitenaf open. Ernaast kan een medewerker aan het loket pakketten aannemen of meegeven. De achterwand is gevuld met stellingen, en het personeel heeft een aparte deur.",
+          "fit1": "Een wand met kluisjes en een scherm",
+          "fit2": "Een loket met blad",
+          "fit3": "Stellingen met vijf niveaus voor pakketten",
+          "note": "Er is een opstap bij de ingang. Voor een plek die voor iedereen open is, moet ook een oprit worden ontworpen.",
+          "metaTitle": "Modulair afhaalpunt voor pakketten, 9 m²",
+          "metaDescription": "Concept voor een pakketpunt in één houten module, 3 × 3 m: kluisjes met scherm, een loket met blad, stellingen met vijf niveaus en een luifel."
+        },
+        "farm-shop": {
+          "name": "Boerderijwinkel aan de weg",
+          "tagline": "Een zelfbedieningswinkel voor wat de boerderij maakt.",
+          "intro": "De open module heeft schuine kisten met groente en fruit onder een dak. In de gesloten module staan een koelkast met glazen deur voor melk, kaas en eieren, planken met potten en een tafel met weegschaal. Klanten pakken zelf wat ze willen.",
+          "fit1": "Acht schuine kisten voor groente en fruit",
+          "fit2": "Een koelkast met glazen deur",
+          "fit3": "Planken met potten en een tafel met weegschaal",
+          "note": "Voor melk, kaas en eieren gelden eigen hygiëneregels. Het model heeft geen toilet en er is een opstap bij de ingang.",
+          "metaTitle": "Modulaire boerderijwinkel, 17,25 m²",
+          "metaDescription": "Concept voor een boerderijwinkel van twee houten modules, 5,75 × 3 m: groentekisten onder een dak, koelkast voor melk en eieren, planken en weegschaal."
+        },
+        "tourist-info": {
+          "name": "Toeristisch informatiepunt",
+          "tagline": "Een kleine plek waar bezoekers een kaart halen en horen wat er te zien is.",
+          "intro": "De adviseur staat achter een balie met zicht op de ingang. Aan de achterwand hangen folders en beelden van de streek, en bij het raam staat een bank. De grote kaart hangt buiten, op de zijwand.",
+          "fit1": "Een balie voor één adviseur",
+          "fit2": "Een wand met vijf rijen folders",
+          "fit3": "Een bank en een grote kaart buiten",
+          "note": "Er is een opstap bij de ingang. Voor een plek die voor iedereen open is, moet ook een oprit worden ontworpen.",
+          "metaTitle": "Modulair toeristisch informatiepunt, 9 m²",
+          "metaDescription": "Concept voor een toeristisch informatiepunt in één houten module, 3 × 3 m: een balie, een folderwand, een bank en een grote kaart op de buitenwand."
         }
       }
     },
