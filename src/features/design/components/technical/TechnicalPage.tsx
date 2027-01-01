@@ -441,7 +441,8 @@ export default function TechnicalPage() {
           <div className="absolute bottom-4 left-2 flex items-center gap-0.5 rounded-lg bg-white/90 px-1 py-2 md:left-1/2 md:-translate-x-1/2 md:gap-2 md:px-3 shadow-md border border-gray-200 backdrop-blur-sm print-hide">
             <button
               onClick={() => setZoom((z) => Math.max(25, z - 25))}
-              className="rounded px-2 py-1 text-sm font-medium text-gray-600 hover:bg-gray-100"
+              aria-label={tx("Zoom out")}
+              className="min-h-9 min-w-9 rounded px-2 py-1 text-sm font-medium text-gray-600 hover:bg-gray-100"
             >
               -
             </button>
@@ -450,7 +451,8 @@ export default function TechnicalPage() {
             </span>
             <button
               onClick={() => setZoom((z) => Math.min(200, z + 25))}
-              className="rounded px-2 py-1 text-sm font-medium text-gray-600 hover:bg-gray-100"
+              aria-label={tx("Zoom in")}
+              className="min-h-9 min-w-9 rounded px-2 py-1 text-sm font-medium text-gray-600 hover:bg-gray-100"
             >
               +
             </button>

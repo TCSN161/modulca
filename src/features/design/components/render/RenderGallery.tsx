@@ -82,7 +82,7 @@ export default function RenderGallery({
                       e.stopPropagation();
                       onTogglePin(pin.label);
                     }}
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${
+                    className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${
                       savedPins.has(pin.label)
                         ? "bg-brand-amber-500 text-white"
                         : "bg-brand-amber-50 text-brand-amber-600 hover:bg-brand-amber-100"

@@ -77,14 +77,14 @@ export default function PreviewPage() {
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-xl bg-white/90 px-2 py-1.5 shadow-sm backdrop-blur-sm">
             <button
               onClick={() => dispatchZoom(-2)}
-              className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100"
+              className="min-w-9 rounded-lg p-1.5 text-gray-500 hover:bg-gray-100"
               title={tx("Zoom in")}
             >
               +
             </button>
             <button
               onClick={() => dispatchZoom(2)}
-              className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100"
+              className="min-w-9 rounded-lg p-1.5 text-gray-500 hover:bg-gray-100"
               title={tx("Zoom out")}
             >
               -

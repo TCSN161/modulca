@@ -152,7 +152,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
         {isLogin && (
           <div className="text-right">
-            <Link href="/reset-password" className="text-xs text-gray-400 hover:text-brand-teal-600 transition-colors">
+            <Link href="/reset-password" className="-my-2 inline-block py-2 text-xs text-gray-500 hover:text-brand-teal-600 transition-colors">
               {tSignIn("forgotPassword")}
             </Link>
           </div>
@@ -201,7 +201,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
       <div className="mt-4 text-center">
         <Link
           href="/project/demo/land"
-          className="text-xs text-gray-400 hover:text-brand-teal-600 transition-colors"
+          className="-my-2 inline-block py-2 text-xs text-gray-500 hover:text-brand-teal-600 transition-colors"
         >
           {tSignIn("skipDemo")}
         </Link>
