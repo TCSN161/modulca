@@ -52,11 +52,11 @@ export default function ArchitectPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href={`/project/${projectId}/presentation`}
-              className="text-xs text-gray-400 hover:text-brand-teal-700 transition-colors"
+              className="-my-2 inline-block min-w-6 shrink-0 py-2 text-xs text-gray-500 hover:text-brand-teal-700 transition-colors"
             >
               &larr; <span className="sr-only sm:not-sr-only">{tx("Back to Project")}</span>
             </Link>

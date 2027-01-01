@@ -1265,7 +1265,7 @@
     "cat_studio": "studio",
     "cat_cabin": "cabin",
     "cat_office": "office",
-    "presetModules": "{count} modules",
+    "presetModules": "{count, plural, one {# module} other {# modules}}",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} placed",
     "clearAll": "Clear all",
     "totalArea": "Total area: {total}m² exterior / {usable}m² usable",

@@ -45,7 +45,7 @@ export default function CostSlide(props: CostSlideProps) {
         {k.wallUpgradeCost !== 0 && (
           <div>
             <CostRow label={t("cost.wallUpgrades", props.openings)} value={signed(k.wallUpgradeCost)} text={tmpl.text} />
-            <p className="mt-1 text-[10px]" style={{ color: tmpl.text, opacity: 0.5 }}>{t("cost.wallUpgradesNote")}</p>
+            <p className="mt-1 text-[11px]" style={{ color: tmpl.text, opacity: 0.5 }}>{t("cost.wallUpgradesNote")}</p>
           </div>
         )}
         {k.thicknessUpgradeCost !== 0 && (
@@ -68,7 +68,7 @@ export default function CostSlide(props: CostSlideProps) {
             </span>
           </div>
         </div>
-        <p className="text-[10px] text-center mt-4" style={{ color: tmpl.text, opacity: 0.3 }}>
+        <p className="text-[11px] text-center mt-4" style={{ color: tmpl.text, opacity: 0.6 }}>
           {t("cost.disclaimer", { finish: finishName })}
         </p>
       </div>

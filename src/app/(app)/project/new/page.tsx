@@ -32,6 +32,7 @@ import { useUiText } from "@/i18n/useUiText";
 function NewProjectForm() {
   const tx = useUiText();
   const tPreset = useTranslations("buildingPresets");
+  const tLand = useTranslations("land");
   const router = useRouter();
   const searchParams = useSearchParams();
   const { userId, canCreateProject, isAuthenticated, sessionChecked } = useAuthStore();
@@ -192,7 +193,7 @@ function NewProjectForm() {
             🌲 {ANNEX_ENTRY_TEXT.newProjectOption[lang]}
           </button>
 
-          <div className={`mb-6 ${annex ? "pointer-events-none opacity-40" : ""}`}>
+          <div className={annex ? "hidden" : "mb-6"}>
             <span id="template-label" className="mb-2 block text-xs font-medium text-gray-600">
               {tx("Start from template (optional)")}
             </span>
@@ -201,14 +202,14 @@ function NewProjectForm() {
                 <button
                   key={bp.id}
                   type="button"
-                  aria-label={`${tPreset(`${bp.id}.label`)}, ${bp.cells.length} ${tx("Modules").toLowerCase()}`}
+                  aria-label={`${tPreset(`${bp.id}.label`)}, ${tLand("presetModules", { count: bp.cells.length })}`}
                   aria-pressed={preset === bp.id}
                   data-testid={`template-${bp.id}`}
                   onClick={() => {
                     setPreset(preset === bp.id ? null : bp.id);
                     if (error) setError(null);
                   }}
-                  className={`overflow-hidden rounded-lg border-2 text-left transition-colors ${
+                  className={`flex flex-col overflow-hidden rounded-lg border-2 text-left transition-colors ${
                     preset === bp.id
                       ? "border-brand-amber-500 bg-brand-amber-50"
                       : "border-gray-100 hover:border-gray-200"
@@ -217,7 +218,7 @@ function NewProjectForm() {
                   <PresetPlanImage id={bp.id} />
                   <div className="px-2 py-1.5">
                     <div className="text-xs font-semibold text-gray-700">{tPreset(`${bp.id}.label`)}</div>
-                    <div className="text-[11px] text-gray-500">{bp.cells.length} {tx("modules")}</div>
+                    <div className="text-[11px] text-gray-500">{tLand("presetModules", { count: bp.cells.length })}</div>
                   </div>
                 </button>
               ))}

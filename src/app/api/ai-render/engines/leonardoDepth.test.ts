@@ -137,6 +137,33 @@ describe("leonardoDepthEngine — request shape", () => {
     expect(getLeonardoBudgetState().spentSinceRead).toBe(0);
   });
 
+  it("asks again while the uploaded picture is not on the CDN yet (404), then gives up", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    vi.stubEnv("LEONARDO_API_KEY", "leo-test");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const readyAt of [3, 99]) {
+      let posts = 0;
+      vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+        if (url === `${API}/init-image`) return new Response(JSON.stringify({ uploadInitImage: { id: "i", url: "https://s3.test/up", fields: "{}" } }));
+        if (url === "https://s3.test/up") return new Response(null, { status: 204 });
+        if (url === `${API}/generations` && init?.method === "POST") {
+          return ++posts < readyAt
+            ? new Response('{"error":"some init image urls were not available in the CDN bucket"}', { status: 404 })
+            : new Response(JSON.stringify({ sdGenerationJob: { generationId: "g", apiCreditCost: 12 } }));
+        }
+        if (url === `${API}/generations/g` && init?.method !== "DELETE") return new Response(JSON.stringify({ generations_by_pk: { status: "COMPLETE", generated_images: [{ url: "https://cdn.test/o.jpg" }] } }));
+        if (url === "https://cdn.test/o.jpg") return new Response(new Uint8Array(20000), { headers: { "content-type": "image/jpeg" } });
+        return new Response("{}");
+      }));
+      const p = leonardoDepthEngine({ prompt: "x", width: 1024, height: 576, seed: "1", baseImage: "data:image/jpeg;base64,AAAA" });
+      await vi.advanceTimersByTimeAsync(20_000);
+      const r = await p;
+      expect(posts).toBe(readyAt === 3 ? 3 : 4);
+      expect(r?.engine).toBe(readyAt === 3 ? "leonardo-depth" : undefined);
+    }
+    expect(getLeonardoBudgetState().spentSinceRead).toBe(12); // only the accepted job
+  });
+
   it("no baseImage → null, no call", async () => {
     vi.stubEnv("LEONARDO_API_KEY", "leo-test");
     const f = vi.fn();

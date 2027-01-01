@@ -30,6 +30,8 @@ export const LEONARDO_VISION_XL = "5c232a9e-9061-4777-980a-ddc8e65647c6";
 export const LEONARDO_DEPTH_PREPROCESSOR = 20;
 const POLL_MS = 3_000;
 const MAX_WAIT_MS = 90_000;
+/** The uploaded control image can take a few seconds to reach Leonardo's CDN; until then /generations says 404. */
+const UPLOAD_RETRY_MS = [1_500, 3_000, 5_000];
 
 /** Fit to long side 1024, multiples of 8, each side within 512–1536. */
 export function leonardoSize(w: number, h: number): { width: number; height: number } {
@@ -93,7 +95,7 @@ export const leonardoDepthEngine: AiRenderEngine = async (req: AiRenderRequest):
 
     // 2. Generation: Vision XL + Depth ControlNet, no alchemy (12 tokens)
     const { width, height } = leonardoSize(req.width, req.height);
-    const gr = await fetch(`${LEONARDO_API}/generations`, {
+    const generate = () => fetch(`${LEONARDO_API}/generations`, {
       method: "POST", headers: H,
       body: JSON.stringify({
         prompt: req.prompt.slice(0, 1400),
@@ -104,6 +106,13 @@ export const leonardoDepthEngine: AiRenderEngine = async (req: AiRenderRequest):
         controlnets: [{ initImageId: initId, initImageType: "UPLOADED", preprocessorId: LEONARDO_DEPTH_PREPROCESSOR, weight: 0.8, strengthType: "High" }],
       }),
     });
+    let gr = await generate();
+    for (const wait of UPLOAD_RETRY_MS) {
+      // A refused job costs no tokens, so asking again is free.
+      if (gr.status !== 404) break;
+      await new Promise((r) => setTimeout(r, wait));
+      gr = await generate();
+    }
     if (!gr.ok) {
       if (isUnfundedStatus(gr.status)) parkLeonardo();
       console.error(`[leonardo-depth] generations ${gr.status}`, (await gr.text().catch(() => "")).slice(0, 200));

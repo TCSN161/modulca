@@ -53,7 +53,7 @@ export default function VisionSlide(props: VisionSlideProps) {
           {palette && palette.length > 0 && (
             <div>
               <p
-                className="text-[10px] font-bold uppercase tracking-wider mb-2"
+                className="text-[11px] font-bold uppercase tracking-wider mb-2"
                 style={{ color: tmpl.text, opacity: 0.4 }}
               >
                 {t("vision.palette")}
@@ -66,7 +66,7 @@ export default function VisionSlide(props: VisionSlideProps) {
                       style={{ backgroundColor: swatch.color }}
                     />
                     <span
-                      className="text-[8px] mt-1 block"
+                      className="text-[11px] mt-1 block"
                       style={{ color: tmpl.text, opacity: 0.4 }}
                     >
                       {t.data(swatch.label)}
@@ -81,7 +81,7 @@ export default function VisionSlide(props: VisionSlideProps) {
         {/* Moodboard */}
         <div className="space-y-2">
           <p
-            className="text-[10px] font-bold uppercase tracking-wider mb-2"
+            className="text-[11px] font-bold uppercase tracking-wider mb-2"
             style={{ color: tmpl.text, opacity: 0.4 }}
           >
             {t("vision.moodBoard")}

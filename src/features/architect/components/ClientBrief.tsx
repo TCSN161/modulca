@@ -31,7 +31,7 @@ export default function ClientBrief() {
             <button
               key={opt.value}
               onClick={() => setClientStatus(opt.value)}
-              className={`rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${
+              className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
                 client.status === opt.value ? opt.color + " ring-1 ring-current" : "bg-gray-50 text-gray-400 hover:bg-gray-100"
               }`}
             >

@@ -49,7 +49,7 @@ export default function CoverSlide(props: SlideContext) {
 
         <div className="relative z-10">
           <div
-            className="mb-8 text-[10px] font-bold uppercase tracking-[0.3em]"
+            className="mb-8 text-[11px] font-bold uppercase tracking-[0.3em]"
             style={{ color: tmpl.text, opacity: 0.75 }}
           >
             {t("cover.kicker")}
@@ -86,7 +86,7 @@ export default function CoverSlide(props: SlideContext) {
         {savedRenders.length > 1 && (
           <div className="relative z-10 mt-6 flex items-center gap-2">
             <span
-              className="text-[9px] uppercase tracking-wider mr-2"
+              className="text-[11px] uppercase tracking-wider mr-2"
               style={{ color: tmpl.text, opacity: 0.7 }}
             >
               {t("cover.coverImage")}
