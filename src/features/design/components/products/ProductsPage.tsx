@@ -365,13 +365,13 @@ export default function ProductsPage() {
       <div className="flex items-center justify-between h-12 px-3 md:px-6 bg-white border-b border-gray-200 shrink-0">
         <Link
           href={`/project/${projectId}/walkthrough`}
-          className="text-sm text-[#1B3A4B] hover:text-brand-olive-700 transition-colors flex items-center gap-1"
+          className="py-2 text-sm text-[#1B3A4B] hover:text-brand-olive-700 transition-colors flex items-center gap-1"
         >
           <span>&larr;</span> {t("back")}
         </Link>
         <Link
           href={`/project/${projectId}/finalize`}
-          className="text-sm font-medium text-brand-olive-700 hover:text-brand-olive-800 transition-colors flex items-center gap-1"
+          className="py-2 text-sm font-medium text-brand-olive-700 hover:text-brand-olive-800 transition-colors flex items-center gap-1"
         >
           {t("finalize")} <span>&rarr;</span>
         </Link>

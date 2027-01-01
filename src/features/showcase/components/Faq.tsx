@@ -12,7 +12,7 @@ export default function Faq({ keys = HOME_FAQ_KEYS }: { keys?: readonly (typeof 
         <div className="space-y-3">
           {keys.map((k) => (
             <details key={k} className="group rounded-[12px] border border-brand-bone-300 bg-white px-5 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-brand-charcoal sm:text-base">
+              <summary className="-mx-5 -my-4 flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-brand-charcoal sm:text-base">
                 {t(`${k}.q`)}
                 <span aria-hidden="true" className="text-xl leading-none text-brand-olive-700 group-open:rotate-45">+</span>
               </summary>
@@ -20,7 +20,7 @@ export default function Faq({ keys = HOME_FAQ_KEYS }: { keys?: readonly (typeof 
             </details>
           ))}
         </div>
-        <Link href="/faq" className="mt-6 inline-block text-sm font-semibold text-brand-olive-700 hover:underline">
+        <Link href="/faq" className="mt-5 inline-block py-1 text-sm font-semibold text-brand-olive-700 hover:underline">
           {t("all")}
         </Link>
       </div>

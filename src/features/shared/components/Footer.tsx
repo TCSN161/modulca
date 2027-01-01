@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
           {/* Brand */}
           <div>
-            <Link href="/" className="text-sm font-bold tracking-heading text-brand-charcoal">
+            <Link href="/" className="-my-2 inline-block py-2 text-sm font-bold tracking-heading text-brand-charcoal">
               Modul<span className="text-brand-amber-500">CA</span>
             </Link>
             <p className="mt-2 text-xs text-brand-gray leading-relaxed">
