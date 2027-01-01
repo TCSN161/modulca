@@ -33,7 +33,8 @@ export function toLitMaterial(m: THREE.Material): THREE.Material {
 export function makeGlbLit(root: THREE.Object3D): void {
   root.traverse((child) => {
     if (!(child instanceof THREE.Mesh)) return;
-    child.castShadow = true;
+    // glass lets the light through
+    child.castShadow = !(Array.isArray(child.material) ? child.material : [child.material]).every((m) => m.transparent && m.opacity < 0.5);
     child.receiveShadow = true;
     child.material = Array.isArray(child.material)
       ? child.material.map(toLitMaterial)

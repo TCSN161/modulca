@@ -1681,7 +1681,7 @@
       "inside": "Inside",
       "modelHeight": "Height in the model",
       "start": "Open the model in 3D, no account",
-      "startHatch": "For now the hatch shows as a window.",
+      "startHatch": "In 3D the hatch is open; on the drawings it still shows as a window.",
       "startNote": "You start from the plan of this concept, with its furniture, and change what you want. The deck is not included. The modules start at 3.30 m high, taller than in the pictures; you can change the height. The fittings are priced on request.",
       "caption": "Concept, not a completed building. AI images based on our own 3D model: one 3 × 3 m module with a flat roof. People, setting and finishes are for guidance only.",
       "base": "A hatch that opens upwards, a serving counter and a separate staff door",
