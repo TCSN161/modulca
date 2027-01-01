@@ -90,6 +90,7 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "produce shelf": "shelf with jars, bread and crates 120 × 30 × 180",
   "gift shelf": "shelf with gifts and mugs 120 × 30 × 180",
   "drink urns": "two hot drink urns 80 × 40 × 50, stand on a 90 cm worktop",
+  "ticket terminal": "screen and ticket printer 50 × 30 × 35, stands on a desk",
   // 5.19 E1 annexes (artist studio)
   easel: "studio easel 70 × 60 footprint, canvas top 190 (needs the medium or tall module)",
 };

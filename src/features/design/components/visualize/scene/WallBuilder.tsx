@@ -14,7 +14,7 @@ import { highWindowBoxes } from "../../shared/highWindow3d";
 import { doorWall3D } from "../../shared/door3d";
 import { DoorLeaf } from "../../shared/DoorLeaf";
 import { defaultDoor, resolveDoor, type Door, type DoorModule } from "../../../door";
-import { isHatch } from "../../../hatch";
+import { isGlazedHatch, isHatch } from "../../../hatch";
 import type { Facing } from "../../../layouts";
 
 /** 5.12: per-module wall, door and window-head heights (m). */
@@ -180,7 +180,7 @@ export function Walls({ color, wallConfigs, wallThickness, heights = STANDARD_HE
     ),
   );
 
-  // the open hatch of a kiosk has no glass
-  const shown = module ? walls.filter((w) => !(String(w.key).endsWith("-glass") && isHatch(module.moduleType, wc[String(w.key).split("-")[0] as keyof WallConfigs]))) : walls;
+  // the open hatch of a kiosk has no glass, unless it is a ticket booth
+  const shown = module && !isGlazedHatch(module) ? walls.filter((w) => !(String(w.key).endsWith("-glass") && isHatch(module.moduleType, wc[String(w.key).split("-")[0] as keyof WallConfigs]))) : walls;
   return <group>{shown}</group>;
 }

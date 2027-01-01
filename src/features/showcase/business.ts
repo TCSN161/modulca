@@ -37,7 +37,7 @@ export const BUSINESS_USES: BusinessUse[] = [
   { slug: "takeaway-coffee", template: "takeaway-coffee", pictures: ["day", "autumn", "winter", "dark"] },
   { slug: "street-food", template: "street-food", pictures: ["day", "winter", "dark"] },
   { slug: "local-products", template: "local-products", outside: true, pictures: ["day", "autumn", "dark"] },
-  { slug: "ticket-booth", pictures: ["day", "evening"] },
+  { slug: "ticket-booth", template: "ticket-booth", pictures: ["day", "evening"] },
   { slug: "glamping-cabin", template: "cabin-glamping", group: "tourism", pictures: ["day", "evening", "winter", "dark"] },
   { slug: "guesthouse-cabin", group: "tourism", modules: 2, pictures: ["day", "autumn", "dark"] },
   { slug: "campsite-reception", group: "tourism", modules: 2, pictures: ["day", "evening", "winter"] },

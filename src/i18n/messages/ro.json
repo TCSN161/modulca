@@ -1167,6 +1167,10 @@
       "label": "Căsuță de târg de Crăciun",
       "description": "Un modul cu trapă, recipiente pentru băuturi calde și raft pentru daruri"
     },
+    "ticket-booth": {
+      "label": "Casă de bilete",
+      "description": "Un modul cu geam sub trapă și două posturi de vânzare"
+    },
     "sales-office": {
       "label": "Birou de vânzări pentru dezvoltatori",
       "description": "Macheta și mostrele într-o încăpere, masa pentru clienți în cealaltă"
@@ -3741,6 +3745,7 @@
     "produce-shelf": "Raft cu produse",
     "gift-shelf": "Raft cu daruri",
     "drink-urns": "Băuturi calde",
+    "ticket-terminal": "Ecran și imprimantă de bilete",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Votul e salvat. La imaginea ta contează pe jumătate.",
     "thank-you-for-your-vote": "Mulțumim pentru vot!",
     "the-vote-could-not-be-saved-please-try-again": "Votul nu a putut fi salvat. Încearcă din nou.",

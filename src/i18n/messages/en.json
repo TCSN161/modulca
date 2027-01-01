@@ -1167,6 +1167,10 @@
       "label": "Christmas Market Chalet",
       "description": "One module with a serving hatch, hot drink urns and a gift shelf"
     },
+    "ticket-booth": {
+      "label": "Ticket Booth",
+      "description": "One module with a window under the hatch and two sales positions"
+    },
     "sales-office": {
       "label": "Sales Office for Developers",
       "description": "Scale model and samples in one room, a table for clients in the other"

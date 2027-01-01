@@ -46,7 +46,7 @@ export const FURNITURE_RO: Record<string, string> = {
   "Pastry Case": "Vitrină patiserie", "Espresso Machine": "Espressor", "Scale Model": "Machetă",
   "Sample Board": "Panou mostre", "Plans Board": "Panou planuri",
   "Griddle": "Plită", "Fryer": "Friteuză", "Extractor Hood": "Hotă", "Warm Display": "Vitrină caldă",
-  "Produce Shelf": "Raft produse", "Gift Shelf": "Raft daruri", "Drink Urns": "Băuturi calde",
+  "Produce Shelf": "Raft produse", "Gift Shelf": "Raft daruri", "Drink Urns": "Băuturi calde", "Ticket Terminal": "Ecran și imprimantă",
   // 5.19 E1 annex presets (annexLayoutsE1.ts)
   "Deck Box": "Ladă de depozitare", "Easel": "Șevalet", "Garden Table": "Masă de grădină",
 };

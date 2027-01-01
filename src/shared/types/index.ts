@@ -286,6 +286,15 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     ],
   },
   {
+    id: "ticket-booth",
+    label: "Ticket Booth",
+    description: "One module with a window under the hatch and two sales positions",
+    category: "business",
+    cells: [
+      [0, 0, "kiosk", "ticket-booth"],
+    ],
+  },
+  {
     id: "sales-office",
     label: "Sales Office for Developers",
     description: "Scale model and samples in one room, a table for clients in the other",

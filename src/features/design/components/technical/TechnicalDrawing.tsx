@@ -13,7 +13,7 @@ import FloorPlanDrawing from "./drawings/FloorPlanDrawing";
 import { coverOf } from "../../terraceRoof";
 import { moduleWithHouseDoors, withHouseDoors } from "../../houseDoors";
 import { applyOverride, moduleDoors } from "../../rules/adapt";
-import { isHatch } from "../../hatch";
+import { isGlazedHatch, isHatch } from "../../hatch";
 import SectionAADrawing from "./drawings/SectionDrawing";
 import FrontElevationDrawing from "./drawings/ElevationDrawing";
 import WallDetailDrawing from "./drawings/WallDetailDrawing";
@@ -135,11 +135,12 @@ export default function TechnicalDrawing({
           neighbours={neighbours}
           timber={isTimberLined(module)}
           hatch={isHatch(module.moduleType, "window")}
+          glazed={isGlazedHatch(module)}
           lang={lang}
         />
       )}
       {drawingType === "front-elevation" && (
-        <FrontElevationDrawing wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} height={module.heightVariant} neighbours={neighbours} hatch={isHatch(module.moduleType, module.wallConfigs?.south ?? "solid")} lang={lang} />
+        <FrontElevationDrawing wallConfigs={module.wallConfigs} door={doors.south} cover={coverOf(module)} height={module.heightVariant} neighbours={neighbours} hatch={isHatch(module.moduleType, module.wallConfigs?.south ?? "solid")} glazed={isGlazedHatch(module)} lang={lang} />
       )}
       {drawingType === "wall-detail" && (
         <WallDetailDrawing tier={wallTier} lang={lang} timber={isTimberLined(module)} />

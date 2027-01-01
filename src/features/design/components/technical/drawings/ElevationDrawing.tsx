@@ -28,6 +28,8 @@ interface Props {
   neighbours?: Neighbours;
   /** The south window is a serving hatch (hatch.ts). */
   hatch?: boolean;
+  /** There is a window under the flap. */
+  glazed?: boolean;
   lang?: Lang;
 }
 
@@ -41,7 +43,7 @@ function Callout({ x, y, tx, ty, label }: { x: number; y: number; tx: number; ty
   );
 }
 
-export default function FrontElevationDrawing({ wallConfigs, door = defaultDoor("south"), cover = "walls", height, neighbours = {}, hatch = false, lang = "en" }: Props) {
+export default function FrontElevationDrawing({ wallConfigs, door = defaultDoor("south"), cover = "walls", height, neighbours = {}, hatch = false, glazed = false, lang = "en" }: Props) {
   const t = (k: keyof typeof SHEET_WORDS) => SHEET_WORDS[k][lang];
   const h = heightSpec(height);
   const x = (800 - EXT * K) / 2, w = EXT * K;
@@ -75,7 +77,7 @@ export default function FrontElevationDrawing({ wallConfigs, door = defaultDoor(
 
       {cover === "walls" && (south === "window" || high) && (
         <g>
-          <rect x={wx} y={wy} width={winW * K} height={winH * K} fill={hatch ? "#fff" : "#E3EEF5"} stroke="#000" strokeWidth="1.2" />
+          <rect x={wx} y={wy} width={winW * K} height={winH * K} fill={hatch && !glazed ? "#fff" : "#E3EEF5"} stroke="#000" strokeWidth="1.2" />
           {hatch && (
             <g data-testid="hatch">
               {/* the flap, raised: seen on its edge; the opening lines meet at its hinges, on top */}
@@ -85,7 +87,7 @@ export default function FrontElevationDrawing({ wallConfigs, door = defaultDoor(
               <text x={wx + (winW * K) / 2} y={wy + winH * K + 14} fontSize="7" textAnchor="middle" fill="#333" stroke="#F6EBD8" strokeWidth="3" paintOrder="stroke">{t("hatch")}</text>
             </g>
           )}
-          {!high && !hatch && <line x1={wx + (winW * K) / 2} y1={wy} x2={wx + (winW * K) / 2} y2={wy + winH * K} stroke="#000" strokeWidth="0.8" />}
+          {!high && (!hatch || glazed) && <line x1={wx + (winW * K) / 2} y1={wy} x2={wx + (winW * K) / 2} y2={wy + winH * K} stroke="#000" strokeWidth="0.8" />}
           <line x1={wx - 4} y1={wy + winH * K} x2={wx + winW * K + 4} y2={wy + winH * K} stroke="#000" strokeWidth="1.4" />
           <DimH x1={wx} x2={wx + winW * K} y={wy - 8} label={fmtMm(winW)} />
           <DimV y1={wy} y2={wy + winH * K} x={wx + winW * K + 12} label={fmtMm(winH)} />

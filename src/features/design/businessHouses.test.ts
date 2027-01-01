@@ -19,7 +19,7 @@ const withTemplate = BUSINESS_USES.filter((b) => b.template);
 
 describe("business concepts that open as a project", () => {
   it("the trial has three", () => {
-    expect(withTemplate.map((b) => b.slug)).toEqual(["christmas-chalet", "takeaway-coffee", "street-food", "local-products", "glamping-cabin", "sales-office"]);
+    expect(withTemplate.map((b) => b.slug)).toEqual(["christmas-chalet", "takeaway-coffee", "street-food", "local-products", "ticket-booth", "glamping-cabin", "sales-office"]);
   });
 
   for (const use of withTemplate) it(`${use.slug}: the size of the page, its own furniture, no blocking rule`, () => {
@@ -43,7 +43,7 @@ describe("business concepts that open as a project", () => {
   });
 
   it("commercial use needs a building permit and gets no annex file", () => {
-    for (const slug of ["takeaway-coffee", "street-food", "local-products", "christmas-chalet", "sales-office"]) {
+    for (const slug of ["takeaway-coffee", "street-food", "local-products", "christmas-chalet", "ticket-booth", "sales-office"]) {
       const modules = buildModules(findStartModel(slug)!.cells, MAT);
       expect(isBusinessProject(modules)).toBe(true);
       expect(isAnnexProject(modules)).toBe(false);

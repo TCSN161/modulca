@@ -313,7 +313,7 @@ def decor(m):
             for a in range(4):
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=.036, location=(x + w / 2 + .045 * math.cos(a * 1.57), -(y + d / 2 + .045 * math.sin(a * 1.57)), h + .075))
                 bpy.context.object.data.materials.append(mat("orange", "#C9772F", .5))
-        if "desk" in l:
+        if "desk" in l and not any("ticket terminal" in i["label"].lower() for i in m["items"]):
             cx = x + w / 2
             box(cx - .16, y + d * .42, h, cx + .16, y + d * .42 + .22, h + .014, STEEL, .004)
             o = box(cx - .16, y + d * .42 - .012, h, cx + .16, y + d * .42, h + .21, BLACK, .003)

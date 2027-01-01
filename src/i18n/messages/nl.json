@@ -1167,6 +1167,10 @@
       "label": "Kerstmarkthuisje",
       "description": "Eén module met een verkoopluik, ketels voor warme dranken en een cadeaurek"
     },
+    "ticket-booth": {
+      "label": "Kassahokje",
+      "description": "Eén module met een raam onder het luik en twee verkoopplekken"
+    },
     "sales-office": {
       "label": "Verkoopkantoor voor ontwikkelaars",
       "description": "Maquette en stalen in de ene ruimte, een tafel voor klanten in de andere"
@@ -3741,6 +3745,7 @@
     "produce-shelf": "Rek met streekproducten",
     "gift-shelf": "Cadeaurek",
     "drink-urns": "Warme dranken",
+    "ticket-terminal": "Scherm en ticketprinter",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Je stem is bewaard. Bij je eigen beeld telt die half.",
     "thank-you-for-your-vote": "Bedankt voor je stem!",
     "the-vote-could-not-be-saved-please-try-again": "De stem kon niet worden bewaard. Probeer het opnieuw.",

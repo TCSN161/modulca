@@ -84,6 +84,22 @@ export const KIOSK_PRESETS: LayoutPreset[] = [
       { id: "sink", label: "Sink Cabinet", x: 2.15, z: 1.3, width: 0.6, depth: 0.8, height: 0.9, color: WOOD, facing: "west" },
       { id: "fridge", label: "Under-counter Fridge", x: 2.17, z: 0.7, width: 0.58, depth: 0.55, height: 0.85, color: "#F5F5F5", facing: "west" },
     ], { needsSolidWall: ["west"], doorSide: "north" }),
+  preset("ticket-booth",
+    { ro: "Casă de bilete", en: "Ticket Booth", nl: "Kassa" },
+    {
+      ro: "Birou cu două posturi la geam, ecrane și imprimante de bilete, rafturi pentru pliante",
+      en: "Desk with two positions at the window, screens and ticket printers, shelves for leaflets",
+      nl: "Bureau met twee plekken aan het raam, schermen en ticketprinters, rekken voor folders",
+    },
+    [
+      { id: "desk", label: "Desk", x: 0.9, z: 2.15, width: 1.2, depth: 0.6, height: 0.75, color: WOOD, facing: "north" },
+      { id: "terminal-1", label: "Ticket Terminal", x: 0.97, z: 2.4, width: 0.5, depth: 0.3, height: 0.35, color: STEEL, facing: "north", mountY: 0.75 },
+      { id: "terminal-2", label: "Ticket Terminal", x: 1.53, z: 2.4, width: 0.5, depth: 0.3, height: 0.35, color: STEEL, facing: "north", mountY: 0.75 },
+      { id: "chair-1", label: "Office Chair", x: 0.84, z: 1.48, width: 0.65, depth: 0.65, height: 1.0, color: "#333333", facing: "south" },
+      { id: "chair-2", label: "Office Chair", x: 1.51, z: 1.48, width: 0.65, depth: 0.65, height: 1.0, color: "#333333", facing: "south" },
+      { id: "leaflets", label: "Bookshelf", x: 0.25, z: 0.8, width: 0.35, depth: 1.0, height: 1.8, color: WOOD, facing: "east" },
+      { id: "supplies", label: "Wood Shelving", x: 2.25, z: 0.8, width: 0.5, depth: 0.89, height: 1.79, color: WOOD, facing: "west" },
+    ], { needsSolidWall: ["east", "west"], doorSide: "north" }),
 ];
 
 export const SALES_OFFICE_PRESETS: LayoutPreset[] = [
