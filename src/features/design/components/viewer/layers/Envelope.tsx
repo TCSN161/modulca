@@ -3,6 +3,7 @@
 /** 5.20: what is seen from outside: raised base, deck, vertical timber cladding, window frames, flat roof. */
 import { useMemo } from "react";
 import { FLAT_ROOF_M, FLOOR_CASSETTE_M } from "../../../annex/moduleHeight";
+import { HATCH, isHatch } from "../../../hatch";
 import { openPortals } from "../frameModel";
 import { InstancedBoxes } from "../InstancedBoxes";
 import { M, hasWall, sideBox, slabRect, subtractRect, type Box, type ModuleInfo, type Rect, type SideInfo } from "../houseModel";
@@ -99,7 +100,11 @@ export function Envelope({ house, facade, roof = true }: { house: ModuleInfo[]; 
         bar({ u0: o.u0 - 0.04, u1: o.u1 + 0.04, y0: o.y1 - 0.02, y1: o.y1 + 0.05 });
         if (o.kind === "window") {
           bar({ u0: o.u0 - 0.04, u1: o.u1 + 0.04, y0: o.y0 - 0.05, y1: o.y0 + 0.02 });
-          if (o.u1 - o.u0 > 1) bar({ u0: (o.u0 + o.u1) / 2 - 0.02, u1: (o.u0 + o.u1) / 2 + 0.02, y0: o.y0, y1: o.y1 });
+          if (isHatch(h.module.moduleType, s.type)) {
+            // open hatch: the flap held up, the serving shelf under it
+            boards.push(shift(sideBox(s.side, { u0: o.u0, u1: o.u1, y0: o.y1 - HATCH.thick, y1: o.y1 }, -HATCH.flapOut, 0), h.x, floor, h.z));
+            boards.push(shift(sideBox(s.side, { u0: o.u0, u1: o.u1, y0: o.y0 - HATCH.thick, y1: o.y0 }, -HATCH.shelfOut, 0.25), h.x, floor, h.z));
+          } else if (o.u1 - o.u0 > 1) bar({ u0: (o.u0 + o.u1) / 2 - 0.02, u1: (o.u0 + o.u1) / 2 + 0.02, y0: o.y0, y1: o.y1 });
         }
       }
       // 1.08: corner battens: without them a white slit showed between the boards of two façades

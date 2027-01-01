@@ -197,6 +197,7 @@ function SceneContent({ module, furniture, overrides, floorColor, wallColor, hig
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
+        shadow-normalBias={0.03}
       />
       <directionalLight position={[-4, 6, -2]} intensity={0.3} />
 

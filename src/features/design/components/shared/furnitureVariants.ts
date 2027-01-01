@@ -16,6 +16,7 @@
 
 import { P2_DEFAULTS, P2_LABELS, P2_VARIANTS, type P2Type } from "./furnitureVariantsP2";
 import { E1_DEFAULTS, E1_LABELS, E1_VARIANTS, type E1Type } from "./furnitureVariantsE1";
+import { BUSINESS_LABELS, BUSINESS_VARIANTS, type BusinessType } from "./furnitureVariantsBusiness";
 
 export type Locale = "ro" | "en" | "nl";
 
@@ -58,7 +59,9 @@ export type FurnitureType =
   // 3.17 B0 P2: gazebo / terrace + private gym (furnitureVariantsP2.ts)
   | P2Type
   // 3.18 E1 small-space + P3 left-overs (furnitureVariantsE1.ts)
-  | E1Type;
+  | E1Type
+  // business templates (furnitureVariantsBusiness.ts)
+  | BusinessType;
 
 /**
  * 3.15: placement hints from B0 (docs/research/2026-12-02-B0-real-furniture-sources.md §1).
@@ -355,6 +358,7 @@ export const FURNITURE_VARIANTS: Record<FurnitureType, FurnitureVariant[]> = {
   ],
   ...P2_VARIANTS,
   ...E1_VARIANTS,
+  ...BUSINESS_VARIANTS,
 };
 
 /** layout label (lower case, exact) → furniture type. Other labels keep the old kit path. */
@@ -412,6 +416,7 @@ export const LABEL_TO_TYPE: Record<string, FurnitureType> = {
   "roll-in shower": "shower-rollin",
   ...P2_LABELS,
   ...E1_LABELS,
+  ...BUSINESS_LABELS,
 };
 
 /** variant used when a label comes without a slot size */
