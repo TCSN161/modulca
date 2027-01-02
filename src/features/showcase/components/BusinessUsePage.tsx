@@ -15,6 +15,9 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
   const item = (key: string) => t(`business.items.${use.slug}.${key}`);
   const name = item("name");
   const subject = t("contact.subjectUse", { name });
+  const photos = useBusinessPhotos(use);
+  /** Where the pictures of the second variant start; 0 = one variant. */
+  const variants = Math.max(0, use.pictures.findIndex((p) => p.endsWith("-glazed")));
   /** Texts that differ between the serving hatch and tourism. */
   const own = (key: "caption" | "base" | "permit" | "contactTitle" | "contactText") => t(use.group ? `business.${use.group}.${key}` : `business.${key}`);
   const { modules, widthM, depthM, areaM2, insideM2, heightM } = businessSize(use);
@@ -38,8 +41,8 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
             <p className="mb-6 max-w-2xl text-base leading-relaxed text-brand-gray sm:text-lg">{item("intro")}</p>
             <figure className="overflow-hidden rounded-[16px] border border-brand-bone-300 bg-white">
               <LifeSlider
-                sets={[useBusinessPhotos(use)]}
-                setLabels={[]}
+                sets={variants ? [photos.slice(0, variants), photos.slice(variants)] : [photos]}
+                setLabels={variants ? [item("setOpen"), item("setGlazed")] : []}
                 labels={{ gallery: name, prev: t("life.prev"), next: t("life.next") }}
                 sizes="(max-width: 1152px) 100vw, 1152px"
                 thumbs
