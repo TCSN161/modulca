@@ -14,6 +14,7 @@ import { SHARED_WALL_BANDS } from "@/features/permit-package/drawings/layers";
 import { HIGH_WINDOW_M } from "../../shared/highWindow3d";
 import { MODULE_PX_PER_MM } from "../sheetScale";
 import { EXT } from "../drawingConstants";
+import { HATCH } from "../../../hatch";
 import PortalView from "./PortalView";
 import { DimH, DimV, fmtMm, Ground, level, LevelMark, SHEET_WORDS } from "./sheetParts";
 import { decimal, shortName, type Lang } from "./wallTexts";
@@ -31,6 +32,8 @@ interface Props {
   cover?: ModuleCover;
   height?: HeightVariant;
   neighbours?: Neighbours;
+  /** Its windows are serving hatches (hatch.ts). */
+  hatch?: boolean;
   /** The room is lined with timber. */
   timber?: boolean;
   floorColor?: string;
@@ -79,8 +82,8 @@ function Slab({ x, y, w, rows, wool }: { x: number; y: number; w: number; rows: 
 }
 
 /** One wall cut across. `outside` = the side of the open air. */
-function CutWall({ x, top, bottom, type, bands, outside, headM, sillM, floorY, lang }: {
-  x: number; top: number; bottom: number; type: WallType; bands: Strip[]; outside: "left" | "right"; headM: number; sillM: number; floorY: number; lang: Lang;
+function CutWall({ x, top, bottom, type, bands, outside, headM, sillM, floorY, hatch, lang }: {
+  x: number; top: number; bottom: number; type: WallType; bands: Strip[]; outside: "left" | "right"; headM: number; sillM: number; floorY: number; hatch: boolean; lang: Lang;
 }) {
   const w = MODULE_WALL_M * 1000 * K, cx = x + w / 2;
   if (type === "none" || type === "shared") {
@@ -114,7 +117,11 @@ function CutWall({ x, top, bottom, type, bands, outside, headM, sillM, floorY, l
           <rect x={x} y={a} width={w} height={b - a} fill="none" strokeWidth="1.2" />
         </g>
       ))}
-      {(type === "window" || type === "window-high") && (
+      {hatch && [[head, HATCH.flapOut, 0], [sill - HATCH.thick * 1000 * K, HATCH.shelfOut, MODULE_WALL_M]].map(([y, out, inside]) => (
+        <rect key={y} data-testid="hatch" x={outside === "left" ? x - out * 1000 * K : x + w - inside * 1000 * K} y={y} width={(out + inside) * 1000 * K} height={HATCH.thick * 1000 * K} fill="#D9B98A" stroke="#000" strokeWidth="0.8" />
+      ))}
+      {hatch && <DimV y1={head} y2={sill} x={outside === "left" ? x + w + 14 : x - 14} side={outside === "left" ? "right" : "left"} label={fmtMm((headM - sillM) * 1000)} />}
+      {!hatch && (type === "window" || type === "window-high") && (
         <g>
           <rect x={x} y={head} width={w} height={sill - head} fill="#D4E6F1" fillOpacity="0.3" stroke="#000" strokeWidth="0.5" />
           <line x1={cx - 2} y1={head} x2={cx - 2} y2={sill} stroke="#1F6FB2" strokeWidth="0.8" />
@@ -146,7 +153,7 @@ function LayerColumn({ x, y, title, layers, lang, first }: { x: number; y: numbe
   );
 }
 
-export default function SectionAADrawing({ wallConfigs, cover = "walls", height, neighbours = {}, timber = false, floorColor = "#D4A76A", floorLabel, lang = "en" }: Props) {
+export default function SectionAADrawing({ wallConfigs, cover = "walls", height, neighbours = {}, hatch = false, timber = false, floorColor = "#D4A76A", floorLabel, lang = "en" }: Props) {
   const t = (k: keyof typeof SHEET_WORDS) => SHEET_WORDS[k][lang];
   const h = heightSpec(height), spec = tierBuildUp("T3");
   const x = (800 - EXT * K) / 2, w = EXT * K, wall = MODULE_WALL_M * 1000 * K;
@@ -180,7 +187,7 @@ export default function SectionAADrawing({ wallConfigs, cover = "walls", height,
         const type = wallTypes[side];
         return (
           <CutWall
-            key={side} type={type} bands={bandsOf(side)} outside={side === "west" ? "left" : "right"} lang={lang}
+            key={side} type={type} hatch={hatch && type === "window" && !neighbours[side]} bands={bandsOf(side)} outside={side === "west" ? "left" : "right"} lang={lang}
             x={side === "west" ? x : x + w - wall} top={ceilY} bottom={slabY} floorY={floorY}
             headM={type === "door" ? h.doorM : h.windowTopM}
             sillM={type === "window-high" ? h.windowTopM - HIGH_WINDOW_M.height : SILL_M}

@@ -20,6 +20,7 @@ import { doorWall3D } from "./door3d";
 import { DoorLeaf } from "./DoorLeaf";
 import { skirtingBoxes } from "./skirting";
 import { defaultDoor, resolveDoor, type Door, type DoorModule } from "../../door";
+import { isHatch } from "../../hatch";
 import type { WallSide } from "../../store";
 
 /* ------------------------------------------------------------------ */
@@ -312,7 +313,9 @@ export function ModuleWalls({
     }
   }
 
-  return <group>{walls}</group>;
+  // the open hatch of a kiosk has no glass
+  const shown = module ? walls.filter((w) => !(String(w.key).endsWith("-glass") && isHatch(module.moduleType, wc[String(w.key).split("-")[0] as keyof WallConfigs]))) : walls;
+  return <group>{shown}</group>;
 }
 
 /* ------------------------------------------------------------------ */

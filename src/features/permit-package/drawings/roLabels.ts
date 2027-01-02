@@ -42,6 +42,9 @@ export const FURNITURE_RO: Record<string, string> = {
   "Washer": "Mașină de spălat", "Water Heater": "Boiler", "Whiteboard": "Tablă", "Window Seat": "Bancă la fereastră",
   "Wood Shelving": "Rafturi lemn", "Work Stool": "Taburet de lucru", "Workbench": "Banc de lucru",
   "Yoga Mat": "Saltea yoga",
+  // business templates (businessLayouts.ts)
+  "Pastry Case": "Vitrină patiserie", "Espresso Machine": "Espressor", "Scale Model": "Machetă",
+  "Sample Board": "Panou mostre", "Plans Board": "Panou planuri",
   // 5.19 E1 annex presets (annexLayoutsE1.ts)
   "Deck Box": "Ladă de depozitare", "Easel": "Șevalet", "Garden Table": "Masă de grădină",
 };

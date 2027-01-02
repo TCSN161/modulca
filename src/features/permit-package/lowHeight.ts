@@ -21,6 +21,7 @@ export const LIVED_IN_RO: Record<string, string> = {
   bathroom: "baie",
   sauna: "saună",
   workshop: "atelier",
+  kiosk: "ghișeu de servire",
 };
 
 /** Romanian names of the lived-in uses placed on a low module (unique, in module order). */

@@ -77,6 +77,12 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "window seat": "window seat with storage, 60 deep, 45 high, up to 250 long, under the sill (R8 PT-12)",
   "wall shelf": "wall shelf 25 deep × 30 high, 120 / 160 long, hung at 140 (R8 PT-18)",
   armchair: "reading armchair 75 × 75 × 80 (R8 §4.1 #5)",
+  // business templates (businessLayouts.ts): real models (furnitureVariantsBusiness.ts); these entries only catch another size
+  "pastry case": "glass pastry case 90 × 60 × 90, open to the staff side",
+  "espresso machine": "2-group espresso machine 54 × 50 × 45, stands on a 90 cm worktop",
+  "scale model": "district scale model 100 × 100 on a stand, 90 high",
+  "sample board": "wall board with finish samples 120 × 100",
+  "plans board": "wall board with floor plans 140 × 100",
   // 5.19 E1 annexes (artist studio)
   easel: "studio easel 70 × 60 footprint, canvas top 190 (needs the medium or tall module)",
 };

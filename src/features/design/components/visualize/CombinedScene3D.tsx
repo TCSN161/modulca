@@ -122,7 +122,7 @@ function SceneContent({ modules, viewport }: { modules: ModuleConfig[]; viewport
       <ambientLight intensity={0.5} />
       <directionalLight
         position={[centerX + cameraDistance * 0.5, cameraDistance * 0.8, centerZ + cameraDistance * 0.5]}
-        intensity={1.2} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}
+        intensity={1.2} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.03}
       />
       <directionalLight position={[centerX - cameraDistance * 0.3, cameraDistance * 0.5, centerZ - cameraDistance * 0.3]} intensity={0.3} />
 

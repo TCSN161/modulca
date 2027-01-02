@@ -5,11 +5,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuthStore } from "@/features/auth/store";
 import { saveProject } from "@/features/auth/projectService";
-import { BUILDING_PRESETS } from "@/shared/types";
+import { BUILDING_PRESETS, presetAreas, type PresetArea } from "@/shared/types";
 import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import { applyCells, applyTemplate } from "@/features/design/projectTemplate";
-import { findUse } from "@/features/showcase/uses";
-import { cellsWithLayout } from "@/features/guest-project/startUse";
+import { findStartModel } from "@/features/guest-project/startUse";
 import { GUEST_START_PATH, guestUsePath } from "@/features/guest-project/guestProject";
 import { startDraftProject, hasDraftProject, switchProjectScope, copyStoresToProject } from "@/features/design/switchProject";
 import { DRAFT_SCOPE } from "@/shared/lib/projectScope";
@@ -29,6 +28,18 @@ import { useUiText } from "@/i18n/useUiText";
  *   ?name=MyHouse&preset=house-compact
  * for pre-filling from dashboard template clicks.
  */
+const AREAS: PresetArea[] = ["home", "business"];
+const AREA_LABEL = { home: "Home and garden", business: "Business and events" } as const;
+
+const inArea = (presetId: string, area: PresetArea) => BUILDING_PRESETS.some((p) => p.id === presetId && presetAreas(p).includes(area));
+
+/** ?area=business, or the area of the chosen template. */
+function startArea(asked: string | null, presetId: string | null): PresetArea {
+  if (asked === "business") return asked;
+  const chosen = BUILDING_PRESETS.find((p) => p.id === presetId);
+  return chosen && !presetAreas(chosen).includes("home") ? "business" : "home";
+}
+
 function NewProjectForm() {
   const tx = useUiText();
   const tPreset = useTranslations("buildingPresets");
@@ -41,7 +52,7 @@ function NewProjectForm() {
   const initialName = searchParams.get("name") || "";
   const initialPreset = searchParams.get("preset");
   // /uses/[slug] → same modules, with the layout and the height shown on that page
-  const use = findUse(searchParams.get("use"));
+  const use = findStartModel(searchParams.get("use"));
 
   const [name, setName] = useState(initialName);
   const [preset, setPreset] = useState<string | null>(
@@ -50,6 +61,8 @@ function NewProjectForm() {
   // 5.17: "Vreau o anexă" — create an empty project, then the annex entry (?start=annex)
   const [annex, setAnnex] = useState(searchParams.get("start") === "annex");
   const lang = uiLocale(useLocale());
+  // what the building is for, not who the client is: plan, papers and fittings depend on the use
+  const [area, setArea] = useState<PresetArea>(() => startArea(searchParams.get("area"), initialPreset));
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [limitBlocked, setLimitBlocked] = useState(false);
@@ -101,7 +114,7 @@ function NewProjectForm() {
         ...(annex
           ? {}
           : use && !preset
-          ? applyCells(cellsWithLayout(use), use.height)
+          ? applyCells(use.cells, use.height)
           : applyTemplate(preset)),
       };
       const result = await saveProject(userId ?? "demo", { name: name.trim(), data });
@@ -172,14 +185,44 @@ function NewProjectForm() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && name.trim() && !creating) handleCreate();
               }}
-              placeholder={annex ? ANNEX_ENTRY_TEXT.newProjectPlaceholder[lang] : tx("My Modular Home")}
+              placeholder={annex ? ANNEX_ENTRY_TEXT.newProjectPlaceholder[lang] : tx(area === "business" ? "My business" : "My Modular Home")}
               autoFocus={!initialName}
               className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-brand-teal-500 focus:ring-1 focus:ring-brand-teal-500"
             />
           </div>
 
+          <div className="mb-5">
+            <span id="area-label" className="mb-1 block text-xs font-medium text-gray-600">{tx("What is it for?")}</span>
+            <div role="group" aria-labelledby="area-label" className="grid grid-cols-2 gap-2">
+              {AREAS.map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  aria-pressed={area === a}
+                  data-testid={`new-project-area-${a}`}
+                  onClick={() => {
+                    setArea(a);
+                    if (a === "business") setAnnex(false);
+                    if (preset && !inArea(preset, a)) setPreset(null);
+                  }}
+                  className={`min-h-[44px] rounded-lg border-2 px-3 py-2 text-sm font-semibold transition-colors ${
+                    area === a ? "border-brand-amber-500 bg-brand-amber-50 text-brand-teal-800" : "border-gray-100 text-gray-700 hover:border-gray-200"
+                  }`}
+                >
+                  {tx(AREA_LABEL[a])}
+                </button>
+              ))}
+            </div>
+            {area === "business" && (
+              <p className="mt-2 text-xs leading-relaxed text-gray-600" data-testid="new-project-business-note">
+                {tx("Business use usually needs a building permit. The price of the fittings is on request.")}
+              </p>
+            )}
+          </div>
+
           <button
             type="button"
+            hidden={area === "business"}
             aria-pressed={annex}
             data-testid="new-project-annex"
             onClick={() => {
@@ -198,7 +241,8 @@ function NewProjectForm() {
               {tx("Start from template (optional)")}
             </span>
             <div role="group" aria-labelledby="template-label" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {BUILDING_PRESETS.map((bp) => (
+              {BUILDING_PRESETS.filter((bp) => presetAreas(bp).includes(area))
+                .sort((a, b) => Number(b.category === "business") - Number(a.category === "business")).map((bp) => (
                 <button
                   key={bp.id}
                   type="button"

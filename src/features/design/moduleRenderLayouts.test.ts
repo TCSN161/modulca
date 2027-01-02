@@ -11,8 +11,8 @@ const added = Object.entries(MODULE_RENDER_PRESETS).flatMap(([type, list]) => li
 
 describe("module-render presets", () => {
   it.each(added)("$type/$id: added after the existing presets, with a unique id", ({ type, id }) => {
-    // the office rooms (officeLayouts.ts) and the bathrooms with hall (halfBathLayouts.ts) come after these
-    const ids = getPresetsForType(type).filter((p) => !OFFICE_PRESETS.includes(p) && !hasOwnHall({ moduleType: type, layoutPreset: p.id })).map((p) => p.id);
+    // the office rooms (officeLayouts.ts) and the bathrooms with hall (halfBathLayouts.ts) come after these, so do the business ones (businessLayouts.ts)
+    const ids = getPresetsForType(type).filter((p) => !p.onAsk && !OFFICE_PRESETS.includes(p) && !hasOwnHall({ moduleType: type, layoutPreset: p.id })).map((p) => p.id);
     // 2.23: hob and sink too close, replaced by u-window; saved projects still find it
     if (RETIRED_PRESETS.includes(`${type}/${id}`)) { expect(ids).not.toContain(id); expect(getPreset(type, id)).toBeTruthy(); return; }
     expect(ids.indexOf(id)).toBe(ids.length - 1);

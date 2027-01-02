@@ -53,7 +53,7 @@ describe("business concepts", () => {
     expect(JSON.stringify(m.showcase.business)).not.toMatch(/€|\bEUR\b|\blei\b|\bRON\b/);
   });
 
-  it.each(LANGS)("%s: every page shows the right picture label, the permit note and contact, but no guest project", (locale, messages) => {
+  it.each(LANGS)("%s: every page shows the right picture label, the permit note and contact; only a concept with a template opens as a project", (locale, messages) => {
     for (const use of BUSINESS_USES) {
       const { container } = render(<NextIntlClientProvider locale={locale} messages={messages}><BusinessUsePage use={use} /></NextIntlClientProvider>);
       const s = messages.showcase;
@@ -69,7 +69,7 @@ describe("business concepts", () => {
       expect(container.textContent).toContain(permitText(use, s.business));
       expect(container.textContent?.includes(s.business.base)).toBe(!use.group);
       expect(container.querySelector("a[href^='/contact?about=']")).toBeTruthy();
-      expect(container.querySelector("a[href^='/project/new?use=']")).toBeNull();
+      expect(!!container.querySelector(`a[href='/project/new?use=${use.slug}']`)).toBe(!!use.template);
       expect(container.textContent?.includes(s.business.reuse.limits)).toBe(use.group !== "home");
       expect(container.textContent).not.toMatch(/showcase\.|business\./);
       cleanup();
@@ -95,6 +95,8 @@ describe("business concepts", () => {
   it("every group of the Concepts page has a link at the top, in the same order", () => {
     const { container } = render(<NextIntlClientProvider locale="ro" messages={ro}><ConceptJumps /><BusinessSection /></NextIntlClientProvider>);
     const links = [...container.querySelectorAll("nav a")].map((a) => a.getAttribute("href"));
+    // the annexes stand above this section, on the page itself
+    expect(links.shift()).toBe("#annexes");
     expect(links).toEqual([...container.querySelectorAll("section")].map((s) => `#${s.id}`));
   });
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { isBusinessProject } from "@/features/design/businessProject";
 import { useDesignStore, useDesignStats } from "../../store";
 import { useAuthStore } from "@/features/auth/store";
 import { isPlanUiActive } from "@/features/plan-limits/client";
@@ -258,6 +259,7 @@ export default function FinalizePage() {
                 </div>
                 </div>
               <p className="mt-2 text-[11px] text-brand-gray">{td("estimateNote")}</p>
+              {isBusinessProject(modules) && <p className="mt-2 text-xs text-brand-charcoal" data-testid="business-price-note">{tx("The equipment of your business, extra ventilation and a stronger power supply are not included. Their price is on request.")}</p>}
             </div>
           </div>
 

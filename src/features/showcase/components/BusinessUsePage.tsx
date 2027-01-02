@@ -58,6 +58,12 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
                 </div>
               ))}
             </dl>
+            {use.template && (
+              <div className="mt-6">
+                <Link href={`/project/new?use=${use.slug}`} data-testid="business-start" className="btn-primary min-h-[44px] justify-center px-7 py-3 text-center text-sm">{t("business.start")}</Link>
+                <p className="mt-3 max-w-2xl text-xs leading-relaxed text-brand-gray">{t("business.startNote")}</p>
+              </div>
+            )}
           </div>
         </section>
 

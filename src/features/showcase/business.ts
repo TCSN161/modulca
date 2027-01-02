@@ -3,8 +3,8 @@ import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
 /**
  * Concepts for businesses and events (Costin, 31 Dec 2026): a timber module with
  * a serving hatch. Kept apart from USE_CASES on purpose: these are not annexes of
- * a house, so they have no package price, no "no formalities" route and no guest
- * project. Commercial use → building permit (permits/route.ts), to be confirmed
+ * a house, so they have no package price and no "no formalities" route.
+ * With `template` they open as a project. Commercial use → building permit (permits/route.ts), to be confirmed
  * by an architect.
  *
  * Every picture is AI generated, made from our own 3D model, and carries the AI
@@ -27,20 +27,22 @@ export interface BusinessUse {
   open?: boolean;
   /** May stand in a private garden: the page says "ask the town hall" instead of "usually needs a permit". */
   askPermit?: boolean;
+  /** Ready-made building (BUILDING_PRESETS) that opens as a project: plan, 3D, drawings and cost. */
+  template?: string;
 }
 
 export const BUSINESS_USES: BusinessUse[] = [
   { slug: "christmas-chalet", pictures: ["evening", "night", "day", "dark"] },
-  { slug: "takeaway-coffee", pictures: ["day", "autumn", "winter", "dark"] },
+  { slug: "takeaway-coffee", template: "takeaway-coffee", pictures: ["day", "autumn", "winter", "dark"] },
   { slug: "street-food", pictures: ["day", "winter", "dark"] },
   { slug: "local-products", pictures: ["day", "autumn", "dark"] },
   { slug: "ticket-booth", pictures: ["day", "evening"] },
-  { slug: "glamping-cabin", group: "tourism", pictures: ["day", "evening", "winter", "dark"] },
+  { slug: "glamping-cabin", template: "cabin-glamping", group: "tourism", pictures: ["day", "evening", "winter", "dark"] },
   { slug: "guesthouse-cabin", group: "tourism", modules: 2, pictures: ["day", "autumn", "dark"] },
   { slug: "campsite-reception", group: "tourism", modules: 2, pictures: ["day", "side", "evening", "winter", "dark", "day-glazed", "side-glazed", "evening-glazed", "winter-glazed", "dark-glazed"] },
   { slug: "sauna-spa", group: "tourism", modules: 2, pictures: ["day", "evening", "winter", "dark"] },
   { slug: "pool-house", group: "tourism", modules: 2, askPermit: true, pictures: ["day", "evening"] },
-  { slug: "sales-office", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "sales-office", template: "sales-office", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "security-cabin", group: "firms", pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "site-office", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "meeting-room", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { trackFunnel } from "@/features/funnel/client";
 import { useDesignStats, useDesignStore } from "../../store";
+import { isBusinessProject } from "../../businessProject";
 import { ANNEX_TYPES, SOON_TEXT, annexKindForRoomType } from "../../annex/annexTypes";
 import { heightSpec, tallestVariant, type HeightVariant } from "../../annex/moduleHeight";
 import { uiLocale } from "../../rules/uiText";
@@ -41,10 +42,11 @@ type BoolKey = "basement" | "protectedZone" | "metropolitanZone" | "annexLightwe
  * only of annex room types → kind "annex"; one annex function → its type;
  * the tallest module sets the height (5.23: 2.50 / 3.00 / 3.30 m, moduleHeight.ts).
  */
-export function designAnnexDefaults(modules: { moduleType: string; heightVariant?: HeightVariant }[]): {
-  kind?: "annex"; annexType?: AnnexKind; annexHeightM?: number; variant?: HeightVariant;
+export function designAnnexDefaults(modules: { moduleType: string; layoutPreset?: string; heightVariant?: HeightVariant }[]): {
+  kind?: "annex"; annexType?: AnnexKind; annexHeightM?: number; variant?: HeightVariant; commercialUse?: boolean;
 } {
   if (!modules.length) return {};
+  if (isBusinessProject(modules)) return { kind: "annex", commercialUse: true };
   const kinds = modules.map((m) => annexKindForRoomType(m.moduleType));
   if (kinds.some((k) => !k)) return {};
   const unique = [...new Set(kinds)];
