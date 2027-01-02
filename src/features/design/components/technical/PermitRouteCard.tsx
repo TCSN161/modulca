@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { trackFunnel } from "@/features/funnel/client";
 import { useDesignStats, useDesignStore } from "../../store";
 import { isBusinessProject } from "../../businessProject";
-import { ANNEX_TYPES, SOON_TEXT, annexKindForRoomType } from "../../annex/annexTypes";
+import { ANNEX_TYPES, SOON_TEXT, annexKindOf, isGardenBathroom } from "../../annex/annexTypes";
 import { heightSpec, tallestVariant, type HeightVariant } from "../../annex/moduleHeight";
 import { uiLocale } from "../../rules/uiText";
 import {
@@ -47,7 +47,7 @@ export function designAnnexDefaults(modules: { moduleType: string; layoutPreset?
 } {
   if (!modules.length) return {};
   if (isBusinessProject(modules)) return { kind: "annex", commercialUse: true };
-  const kinds = modules.map((m) => annexKindForRoomType(m.moduleType));
+  const kinds = isGardenBathroom(modules) ? ["bathroom" as const] : modules.map(annexKindOf);
   if (kinds.some((k) => !k)) return {};
   const unique = [...new Set(kinds)];
   const variant = tallestVariant(modules.map((m) => m.heightVariant));
@@ -201,7 +201,7 @@ export default function PermitRouteCard({
                 <option value="">{t("options.unset")}</option>
                 {ANNEX_TYPES.map((a) => (
                   <option key={a.kind} value={a.kind}>
-                    {a.label[lang]}{a.status === "soon" ? ` (${SOON_TEXT[lang]})` : ""}
+                    {a.label[lang]}{a.status === "soon" && !a.model ? ` (${SOON_TEXT[lang]})` : ""}
                   </option>
                 ))}
               </select>

@@ -26,9 +26,6 @@ const FRONT = {
   solid: { type: "solid", opening: null },
 } as const;
 
-/** A bathroom with a closed front is entered from the room west of it. */
-const bathDoor = (room: string) => ({ kind: "door", a: room === "bedroom" ? 1.3 : 1.85, w: 0.8, hingeAtStart: false, inward: false });
-
 function planOf(use: UseCase) {
   const modules = withHouseDoors(buildModules(cellsWithLayout(use), { floor: "oak", wall: "alabaster" }));
   const built = modules.map(openJoints), sides = planSides(built);
@@ -38,7 +35,7 @@ function planOf(use: UseCase) {
     const inFront = at(m.row + 1, m.col);
     const walls: object[] = [...ps.ext, ...ps.shared]
       .filter((side) => side !== "south" || !!inFront)
-      .map((side) => ({ side, interior: ps.shared.includes(side), type: ps.walls[side].type, opening: side === "east" && at(m.row, m.col + 1)?.front === "solid" ? bathDoor(m.moduleType) : planOpening(built[i], side, ps) }));
+      .map((side) => ({ side, interior: ps.shared.includes(side), type: ps.walls[side].type, opening: planOpening(built[i], side, ps) }));
     if (!inFront && show.front !== "open") walls.push({ side: "south", interior: false, ...FRONT[show.front] });
     return {
       type: m.moduleType, x: o.x, z: o.z, parts: null, walls,

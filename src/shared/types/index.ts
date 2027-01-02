@@ -63,7 +63,7 @@ export interface BuildingPreset {
   id: string;
   label: string;
   description: string;
-  category: "house" | "studio" | "cabin" | "office" | "business";
+  category: "house" | "studio" | "cabin" | "office" | "business" | "annex";
   /** Grid cells to fill. */
   cells: PresetCell[];
 }
@@ -246,6 +246,34 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     cells: [
       [0, 0, "office"], [0, 1, "office"],
                         [1, 1, "office"],
+    ],
+  },
+  // ─── Annexes that start from a ready model (annexTypes.ts `model`) ───
+  {
+    id: "garden-bathroom",
+    label: "Garden Bathroom",
+    description: "One module with a shower, a washbasin and a toilet, entered from the garden",
+    category: "annex",
+    cells: [
+      [0, 0, "bathroom", "standard"],
+    ],
+  },
+  {
+    id: "carport",
+    label: "Carport",
+    description: "Two open modules under one flat roof, for one car",
+    category: "annex",
+    cells: [
+      [0, 0, "gazebo", "carport"], [0, 1, "gazebo", "carport-rear"],
+    ],
+  },
+  {
+    id: "technical-room",
+    label: "Technical Room",
+    description: "One module for the hot water tank, the battery, the electrical panel and the laundry",
+    category: "annex",
+    cells: [
+      [0, 0, "workshop", "technical"],
     ],
   },
   // ─── Business and events ───────────────────────────────

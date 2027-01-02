@@ -28,7 +28,7 @@ describe("5.17 AnnexEntryFlow", () => {
   it("type → height → preset → module placed, Design step opened", () => {
     renderFlow();
     expect(screen.getByText("Ce fel de anexă vrei?")).toBeTruthy();
-    expect((screen.getByTestId("annex-type-garage") as HTMLButtonElement).disabled).toBe(true);
+    for (const k of ["garage", "bathroom", "technical", "gym"]) expect((screen.getByTestId(`annex-type-${k}`) as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(screen.getByTestId("annex-type-shed-workshop"));
 
     fireEvent.click(screen.getByTestId("annex-height-low"));
@@ -43,6 +43,21 @@ describe("5.17 AnnexEntryFlow", () => {
 
     expect(useDesignStore.getState().modules[0]).toMatchObject({ moduleType: "workshop", layoutPreset: "garden-shed", heightVariant: "low" });
     expect(mockPush).toHaveBeenCalledWith("/project/p1/design");
+  });
+
+  it("a type with a ready model: type → height → the whole model, with its papers", () => {
+    for (const [kind, type, count, paper] of [["gym", "garden-office", 2, "790"], ["garage", "gazebo", 2, "790"], ["technical", "workshop", 1, "890"], ["bathroom", "bathroom", 1, "890"]] as const) {
+      const { unmount } = renderFlow();
+      fireEvent.click(screen.getByTestId(`annex-type-${kind}`));
+      fireEvent.click(screen.getByTestId("annex-height-medium"));
+      fireEvent.click(screen.getByTestId("annex-height-next"));
+      expect(screen.getByTestId("annex-model").querySelector("img")?.getAttribute("src"), kind).toMatch(/images\/plans/);
+      expect(screen.getByTestId("annex-papers").textContent, kind).toMatch(new RegExp(`Cu notificare.*${paper}`));
+      fireEvent.click(screen.getByTestId("annex-create"));
+      const { modules } = useDesignStore.getState();
+      expect(modules.map((m) => [m.moduleType, m.heightVariant]), kind).toEqual(Array(count).fill([type, "medium"]));
+      unmount();
+    }
   });
 
   it("sauna: the low module cannot be chosen", () => {

@@ -10,7 +10,7 @@
  *   one room is entered from the other. Never open by default.
  * - Interior doors lead toward circulation: hallway > living > kitchen >
  *   office > bedroom > storage. A bathroom opens to hallway > living >
- *   bedroom > office (never the kitchen, unless it has its own small hall:
+ *   bedroom > office > garden office (never the kitchen, unless it has its own small hall:
  *   halfBathLayouts.ts). A door is kept only if the furniture
  *   of both rooms still fits (layout checker, any preset / quarter turn);
  *   the hallway always takes it. A room without an interior door (an
@@ -49,7 +49,7 @@ export const isOpenWall = (t: WallType | undefined) => t === "shared" || t === "
 const RANK: Record<string, number> = { hallway: 0, living: 1, kitchen: 2, office: 3, bedroom: 4, storage: 5 };
 const rank = (type: string) => (type === "bathroom" ? 9 : RANK[type] ?? 6);
 /** Where a bathroom door may lead, best first. */
-const BATH_TARGETS = ["hallway", "living", "bedroom", "office"];
+const BATH_TARGETS = ["hallway", "living", "bedroom", "office", "garden-office"];
 /** With its own hall it is everybody's bathroom and may stand against the kitchen; through a bedroom or an office only when nothing else is there. */
 const HALL_BATH_TARGETS = ["hallway", "living", "kitchen"];
 /** 8.05: a storage room opens to the hallway, else the kitchen (pantry), before the living room's last free wall. */
@@ -183,6 +183,8 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
    */
   const connected = new Set<string>();
   const officesOnly = keys.every((k) => ["office", "bathroom", "storage"].includes(typeOf(k)) || isOutdoor(typeOf(k)));
+  /** One bedroom with its bathroom (a guest room): the bedroom is the way in (Costin, 2 Jan 2027). */
+  const guestRoom = [...rooms.keys()].every((g) => rooms.get(g)!.every((k) => INSIDE_ONLY.includes(typeOf(k)))) && keys.filter((k) => typeOf(k) === "bedroom").length === 1;
   const entrances: string[] = [];
   for (const g of order) {
     if (isAnnex(g)) {
@@ -198,7 +200,9 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
         const nk = nbKey(k, s);
         if (!nk || isOutdoor(typeOf(nk))) continue;
         const ng = group.get(nk)!;
-        if (ng === g || isAnnex(ng) || isBath(ng)) continue;
+        if (ng === g || isBath(ng)) continue;
+        // a garden office (or its gym) has its own front door, so it can lead to a bathroom; other annexes cannot
+        if (isAnnex(ng) && !(isBath(g) && typeOf(nk) === "garden-office")) continue;
         let score: number;
         if (isBath(g)) {
           score = BATH_TARGETS.indexOf(typeOf(nk));
@@ -206,7 +210,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
             const day = HALL_BATH_TARGETS.indexOf(typeOf(nk));
             score = day >= 0 ? day : score < 0 ? score : score + HALL_BATH_TARGETS.length;
           }
-          if (score < 0 || !connected.has(ng)) continue;
+          if (score < 0 || !(connected.has(ng) || isAnnex(ng))) continue;
         } else {
           if (roomRank(ng) >= roomRank(g)) continue;
           const pantry = typeOf(k) === "storage" ? STORAGE_TARGETS.indexOf(typeOf(nk)) : -1;
@@ -236,7 +240,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
       continue;
     }
     // a building with offices only: they are the way in, and the way to the bathroom
-    if (roomRank(g) <= (officesOnly ? RANK.office : RANK.kitchen)) connected.add(g);
+    if (roomRank(g) <= (officesOnly ? RANK.office : RANK.kitchen) || (guestRoom && !isBath(g))) connected.add(g);
     entrances.push(g);
   }
 
@@ -313,9 +317,9 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
 
   // 7. Windows
   for (const k of keys) {
-    if (isOutdoor(typeOf(k)) || isAnnexType(typeOf(k))) continue;
+    if (isOutdoor(typeOf(k))) continue;
     const cfg = out.get(k)!;
-    applyWindows(typeOf(k), cfg, exterior.get(k)!, hallAt(k));
+    if (!isAnnexType(typeOf(k))) applyWindows(typeOf(k), cfg, exterior.get(k)!, hallAt(k));
     // furniture that only a template asks for keeps the walls its boards hang on
     const asked = getPreset(typeOf(k), byKey.get(k)!.layoutPreset ?? "");
     if (asked?.onAsk) for (const s of asked.needsSolidWall ?? []) if (cfg[s] === "window") cfg[s] = "solid";

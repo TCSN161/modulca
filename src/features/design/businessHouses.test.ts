@@ -18,8 +18,8 @@ const MAT = { floor: "oak", wall: "alabaster" };
 const withTemplate = BUSINESS_USES.filter((b) => b.template);
 
 describe("business concepts that open as a project", () => {
-  it("the trial has three", () => {
-    expect(withTemplate.map((b) => b.slug)).toEqual(["christmas-chalet", "takeaway-coffee", "street-food", "local-products", "ticket-booth", "glamping-cabin", "sales-office"]);
+  it("the concepts with a template", () => {
+    expect(withTemplate.map((b) => b.slug)).toEqual(["christmas-chalet", "takeaway-coffee", "street-food", "local-products", "ticket-booth", "glamping-cabin", "sales-office", "garden-bathroom", "carport"]);
   });
 
   for (const use of withTemplate) it(`${use.slug}: the size of the page, its own furniture, no blocking rule`, () => {
@@ -33,7 +33,7 @@ describe("business concepts that open as a project", () => {
       return checkLayout(room, items).filter((v) => v.severity === "block").map((v) => `${v.ruleId} ${v.items.join(",")}`);
     });
     expect(blocks).toEqual([]);
-    expect(houseDoors(house).some((d) => !d.interior)).toBe(true);
+    expect(!!use.open || use.slug === "carport" || houseDoors(house).some((d) => !d.interior)).toBe(true);
   });
 
   it("the café serves through the hatch on the south, the staff enter from behind", () => {

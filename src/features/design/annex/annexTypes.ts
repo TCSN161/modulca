@@ -60,6 +60,11 @@ export interface AnnexType {
   /** Room type id used by the configurator (MODULE_TYPES / layouts), when it has one. */
   roomType?: string;
   label: LocalText;
+  /**
+   * No room type of its own, but a ready model opens as a project: slug for startUse.ts findStartModel.
+   * The calculator still leaves the "soon" kinds out.
+   */
+  model?: string;
   /** active = presets ship now; soon = stub, hidden from the palette. */
   status: "active" | "soon";
   /** R7 §11 thermal tier(s). */
@@ -138,27 +143,27 @@ export const ANNEX_TYPES: AnnexType[] = [
   },
   // Coming soon (stubs). The terrace/pergola and "other" rows exist only for the permit question.
   {
-    kind: "bathroom", status: "soon", tier: "T3", lowModuleOk: false,
+    kind: "bathroom", model: "garden-bathroom", status: "soon", tier: "T3", lowModuleOk: false,
     group: "C", likelyRoute: { route: "N1", sure: true },
     label: { ro: "Baie", en: "Bathroom", nl: "Badkamer" },
   },
   {
-    kind: "technical", status: "soon", tier: "T2–T3", lowModuleOk: true,
-    group: "C", likelyRoute: { route: "F1", sure: false, open: [1] },
+    kind: "technical", model: "technical-room", status: "soon", tier: "T2–T3", lowModuleOk: true,
+    group: "C", likelyRoute: { route: "N1", sure: false, open: [1] },
     label: { ro: "Spațiu tehnic", en: "Technical room", nl: "Technische ruimte" },
   },
   {
-    kind: "garage", status: "soon", tier: "T1–T2", lowModuleOk: false,
+    kind: "garage", model: "carport", status: "soon", tier: "T1–T2", lowModuleOk: false,
     group: "B", likelyRoute: { route: "N1", sure: true },
-    label: { ro: "Garaj", en: "Garage", nl: "Garage" },
+    label: { ro: "Garaj / adăpost auto", en: "Garage / carport", nl: "Garage / carport" },
     note: {
-      ro: "O mașină are nevoie de 2 module în lățime (interiorul de 2,5 m nu ajunge pentru deschiderea ușii).",
-      en: "A car needs 2 modules in width (a 2.5 m interior leaves no room to open the door).",
-      nl: "Een auto heeft 2 modules in de breedte nodig (2,5 m binnen laat geen ruimte om de deur te openen).",
+      ro: "Adăpost deschis, 2 module pentru o mașină. Un garaj închis cere 4 module (33 m²): într-un interior de 2,5 m nu se deschide ușa mașinii.",
+      en: "Open shelter, 2 modules for one car. A closed garage needs 4 modules (33 m²): a 2.5 m interior leaves no room to open the car door.",
+      nl: "Open overkapping, 2 modules voor één auto. Een dichte garage vraagt 4 modules (33 m²): 2,5 m binnen laat geen ruimte om het portier te openen.",
     },
   },
   {
-    kind: "gym", status: "soon", tier: "T3", lowModuleOk: false,
+    kind: "gym", model: "home-gym", status: "soon", tier: "T3", lowModuleOk: false,
     group: "B", likelyRoute: { route: "N1", sure: false, open: [1] },
     label: { ro: "Sală de sport privată", en: "Private gym", nl: "Privé-fitnessruimte" },
     note: {
@@ -186,6 +191,17 @@ export const ANNEX_ROOM_TYPES = ANNEX_TYPES.filter((a) => a.roomType).map((a) =>
 export function annexKindForRoomType(roomType: string): AnnexKind | undefined {
   return ANNEX_TYPES.find((a) => a.roomType === roomType)?.kind;
 }
+
+/** What a module is for, when its furniture says more than its room type. */
+const KIND_BY_PRESET: Record<string, AnnexKind> = { "workshop/technical": "technical", "gazebo/carport": "garage", "gazebo/carport-rear": "garage" };
+
+/** The annex function of one module; a room that is not an annex room type has none. */
+export function annexKindOf(m: { moduleType: string; layoutPreset?: string }): AnnexKind | undefined {
+  return KIND_BY_PRESET[`${m.moduleType}/${m.layoutPreset}`] ?? annexKindForRoomType(m.moduleType);
+}
+
+/** A building with bathrooms only cannot be a house: it is a garden bathroom. */
+export const isGardenBathroom = (modules: { moduleType: string }[]): boolean => modules.length > 0 && modules.every((m) => m.moduleType === "bathroom");
 
 export function annexType(kind: AnnexKind): AnnexType | undefined {
   return ANNEX_TYPES.find((a) => a.kind === kind);

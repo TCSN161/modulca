@@ -27,7 +27,7 @@ describe("defaults (non-destructive)", () => {
     }
   });
 
-  it("only garden-office desk-wide, cabin-only saunas and the 2.23 kitchen / bedroom move their door (every older preset stays centred, inward)", () => {
+  it("only garden-office desk-wide, cabin-only saunas and the 2.23 kitchen / bedrooms move their door (every older preset stays centred, inward)", () => {
     const moved = ROOM_LAYOUTS.flatMap((r) => r.presets.map((p) => ({ type: r.moduleType, p })))
       .filter(({ type, p }) => {
         const d = resolveDoor({ moduleType: type, layoutPreset: p.id }, p.doorSide ?? "south");
@@ -36,7 +36,7 @@ describe("defaults (non-destructive)", () => {
       .map(({ type, p }) => `${type}/${p.id}`);
     // hall beside the bathroom: the entrance leads into the hall, not to the inner wall; hall across the front: it opens out of the hall
     const halfBaths = [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS].map((p) => `bathroom/${p.id}`);
-    expect(moved.filter((n) => !halfBaths.includes(n)).sort()).toEqual(["bedroom/couple", "garden-office/desk-wide", "kitchen/one-wall"]);
+    expect(moved.filter((n) => !halfBaths.includes(n)).sort()).toEqual(["bedroom/couple", "bedroom/guest-suite", "garden-office/desk-wide", "kitchen/one-wall"]);
   });
 
   it("drops invalid stored values", () => {

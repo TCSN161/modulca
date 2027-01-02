@@ -95,6 +95,14 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "storage corner": "corner base 60 × 60 × 90, lift-up lid in the worktop",
   "boiler corner": "corner base 60 × 60 × 90, lift-up lid, water heater inside",
   "booth cabinet": "drawer cabinet 65 × 60 × 75, as high as the desk",
+  // public models (useLayouts.ts)
+  "stage piano": "stage piano on a stand 135 × 42 × 82",
+  speaker: "floor speaker 30 × 30 × 88",
+  guitar: "guitar on a stand 40 × 30 × 110",
+  "buffer tank": "hot water tank 60 × 60 × 170",
+  "battery cabinet": "battery cabinet 60 × 25 × 100, on the floor",
+  "electrical cabinet": "electrical panel 60 × 15 × 70, on the wall",
+  car: "car 440 × 180 × 150, stands across two modules",
   // 5.19 E1 annexes (artist studio)
   easel: "studio easel 70 × 60 footprint, canvas top 190 (needs the medium or tall module)",
 };

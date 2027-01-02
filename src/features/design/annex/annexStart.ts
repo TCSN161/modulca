@@ -22,9 +22,12 @@ export const ANNEX_ENTRY_TYPES: AnnexType[] = [
   ...ANNEX_TYPES.filter((a) => a.status === "soon"),
 ];
 
-/** Can the user start this type now (a room type with at least one preset)? */
+/** The layouts offered for a type: the ones made for a ready model (`onAsk`) stay with that model. */
+export const annexPresets = (a: AnnexType) => (a.roomType ? getPresetsForType(a.roomType).filter((p) => !p.onAsk) : []);
+
+/** Can the user start this type now (a room type with at least one preset, or a ready model)? */
 export function isAnnexStartable(a: AnnexType): boolean {
-  return a.status === "active" && !!a.roomType && getPresetsForType(a.roomType).length > 0;
+  return !!a.model || (a.status === "active" && annexPresets(a).length > 0);
 }
 
 /** Height variants allowed for a type: low only when the type's clear height allows it. */

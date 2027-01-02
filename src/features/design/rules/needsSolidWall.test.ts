@@ -18,7 +18,7 @@ const onSide = (type: RoomType, walls: ModuleWalls, items: ReturnType<typeof pre
 
 export function derivedNeeds(type: RoomType, furniture: Parameters<typeof presetItemToRuleItem>[0][]): Dir[] {
   if (type === "terrace") return [];
-  const items = furniture.filter((f) => !isInnerDoor(f.label)).map(presetItemToRuleItem);
+  const items = furniture.filter((f) => !isInnerDoor(f.label) && !f.outside).map(presetItemToRuleItem);
   return DIRS.filter((dir) => (["window", "shared"] as const).some((k) => onSide(type, { ...BASE, [dir]: k }, items, dir).length > 0));
 }
 

@@ -20,9 +20,9 @@ export const ANNEX_ENTRY_TEXT = {
   stepOf: { ro: "Pasul {n} din 3", en: "Step {n} of 3", nl: "Stap {n} van 3" },
   typeTitle: { ro: "Ce fel de anexă vrei?", en: "What kind of annex do you want?", nl: "Wat voor bijgebouw wil je?" },
   typeSubtitle: {
-    ro: "Un modul de 3 × 3 m (9 m² construiți), sub pragul de 20 m² al anexelor.",
-    en: "One 3 × 3 m module (9 m² built area), below the 20 m² annex threshold.",
-    nl: "Eén module van 3 × 3 m (9 m² bebouwd), onder de grens van 20 m² voor bijgebouwen.",
+    ro: "Unul sau două module de 3 × 3 m (9 sau 17,25 m² construiți), sub pragul de 20 m² al anexelor.",
+    en: "One or two 3 × 3 m modules (9 or 17.25 m² built area), below the 20 m² annex threshold.",
+    nl: "Eén of twee modules van 3 × 3 m (9 of 17,25 m² bebouwd), onder de grens van 20 m² voor bijgebouwen.",
   },
   heightTitle: { ro: "Cât de înalt vrei să fie înăuntru?", en: "How high should it be inside?", nl: "Hoe hoog moet het binnen zijn?" },
   heightSubtitle: {
@@ -51,6 +51,13 @@ export const ANNEX_ENTRY_TEXT = {
     en: "Furniture at real sizes. You can change it any time in the Configure step.",
     nl: "Meubels op ware grootte. Je kunt het altijd wijzigen in de stap Configureren.",
   },
+  modelTitle: { ro: "Așa începe proiectul", en: "This is how the project starts", nl: "Zo begint het project" },
+  modelSubtitle: {
+    ro: "Poți schimba apoi mobilierul, pereții și finisajele.",
+    en: "You can change the furniture, the walls and the finishes afterwards.",
+    nl: "De meubels, wanden en afwerking kun je daarna aanpassen.",
+  },
+  modelSize: { ro: "Module de 3 × 3 m: {n}", en: "3 × 3 m modules: {n}", nl: "Modules van 3 × 3 m: {n}" },
   replaceWarn: {
     ro: "Proiectul are deja {n} module. Anexa le înlocuiește (terenul desenat rămâne).",
     en: "This project already has {n} modules. The annex replaces them (a drawn plot stays).",

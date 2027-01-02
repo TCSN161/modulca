@@ -20,6 +20,7 @@ import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
 import { OFFICE_PRESETS } from "./officeLayouts";
 import { KIOSK_PRESETS, SALES_OFFICE_PRESETS } from "./businessLayouts";
+import { USE_PRESETS } from "./useLayouts";
 import { PRESET_ABOUT, PRESET_NAMES } from "./presetNames";
 import { RETIRED_PRESETS, ROOM_PRESETS } from "./roomPresets";
 import type { DoorSpec } from "./door";
@@ -533,6 +534,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
     ...(r.moduleType === "bathroom" ? [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS] : []),
     ...(r.moduleType === "office" ? [...OFFICE_PRESETS, ...SALES_OFFICE_PRESETS] : []),
+    ...(USE_PRESETS[r.moduleType] ?? []),
   ],
 }));
 
