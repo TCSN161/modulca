@@ -1062,7 +1062,8 @@
     "garden-office": "Garden Office",
     "artist-studio": "Artist Studio",
     "garden-lounge": "Garden Lounge",
-    "kiosk": "Serving Kiosk"
+    "kiosk": "Serving Kiosk",
+    "small-shop": "Small Shop"
   },
   "moduleShort": {
     "bedroom": "BED",
@@ -1080,7 +1081,8 @@
     "garden-office": "GAR",
     "artist-studio": "ART",
     "garden-lounge": "LNG",
-    "kiosk": "KSK"
+    "kiosk": "KSK",
+    "small-shop": "SHP"
   },
   "buildingPresets": {
     "house-compact": {
@@ -1206,6 +1208,26 @@
     "festival-bar": {
       "label": "Festival Bar",
       "description": "One module open on two sides, with two beer taps and room for six kegs"
+    },
+    "pop-up-shop": {
+      "label": "Pop-up Shop",
+      "description": "One module with shelves, a counter, plinths and a window bench"
+    },
+    "flower-shop": {
+      "label": "Flower Shop",
+      "description": "One module with a bouquet bench, flowers on steps and a sink"
+    },
+    "souvenir-press": {
+      "label": "Souvenirs and Press",
+      "description": "One module with a magazine wall, shelves, a counter and postcard stands"
+    },
+    "farm-shop": {
+      "label": "Farm Gate Shop",
+      "description": "Crates of vegetables under a roof; fridge, jars and scales in the closed module"
+    },
+    "tourist-info": {
+      "label": "Tourist Information Point",
+      "description": "One module with a desk for one adviser, a wall of leaflets and a bench"
     }
   },
   "quickPresets": {
@@ -2240,7 +2262,7 @@
           "fit1": "A work table for bouquets",
           "fit2": "Stepped stands with flower buckets",
           "fit3": "Three shelves for pots and vases",
-          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp.",
+          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp. The sink is on the plan but not in the pictures.",
           "metaTitle": "Timber flower shop, one 9 m² module",
           "metaDescription": "Concept for a flower shop in one timber module, 3 × 3 m: flowers on steps by the entrance, a bouquet table, shelves for pots and a wide glass door."
         },

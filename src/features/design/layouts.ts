@@ -21,6 +21,7 @@ import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
 import { OFFICE_PRESETS } from "./officeLayouts";
 import { KIOSK_PRESETS, SALES_OFFICE_PRESETS } from "./businessLayouts";
 import { FIRM_PRESETS } from "./firmLayouts";
+import { INFO_PRESETS, SHOP_PRESETS } from "./shopLayouts";
 import { USE_PRESETS } from "./useLayouts";
 import { PRESET_ABOUT, PRESET_NAMES } from "./presetNames";
 import { RETIRED_PRESETS, ROOM_PRESETS } from "./roomPresets";
@@ -85,6 +86,8 @@ export interface LayoutPreset {
   ownRoom?: boolean;
   /** With `onAsk`: exterior walls that get a window (a second hatch of a kiosk). */
   opensTo?: Facing[];
+  /** With `onAsk`: no wall and no door to the street (the open half of a farm shop). */
+  openFront?: boolean;
   /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
   note?: PresetText;
 }
@@ -134,6 +137,7 @@ const BASE_ROOM_LAYOUTS: RoomLayouts[] = [
   // 5.12 annex room types: gazebo, summer kitchen, sauna, workshop, garden office (+ 5.19 artist studio, garden lounge)
   ...ANNEX_ROOM_LAYOUTS,
   { moduleType: "kiosk", presets: KIOSK_PRESETS },
+  { moduleType: "small-shop", presets: SHOP_PRESETS },
   {
     moduleType: "bedroom",
     presets: [
@@ -538,7 +542,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(r.moduleType === "living" ? ROOM_PRESETS.living : []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
     ...(r.moduleType === "bathroom" ? [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS] : []),
-    ...(r.moduleType === "office" ? [...OFFICE_PRESETS, ...SALES_OFFICE_PRESETS, ...FIRM_PRESETS] : []),
+    ...(r.moduleType === "office" ? [...OFFICE_PRESETS, ...SALES_OFFICE_PRESETS, ...FIRM_PRESETS, ...INFO_PRESETS] : []),
     ...(USE_PRESETS[r.moduleType] ?? []),
   ],
 }));

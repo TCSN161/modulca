@@ -53,6 +53,8 @@ export const MODULE_TYPES: ModuleType[] = [
   { id: "garden-lounge",  label: "Garden Lounge",  color: "#7FA98C", icon: "🪑" },
   // business (1 Jan 2027): a module with a serving hatch, staff inside, customers outside
   { id: "kiosk",          label: "Serving Kiosk",  color: "#C98A3B", icon: "☕" },
+  // business: a small shop, customers step in
+  { id: "small-shop",     label: "Small Shop",     color: "#4F8A8B", icon: "🛍️" },
 ];
 
 /** Row, column, module type and, only where the house needs it, the layout of that module. */
@@ -356,6 +358,51 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     category: "business",
     cells: [
       [0, 0, "office", "meeting-four"], [0, 1, "office", "cowork-two"],
+    ],
+  },
+  {
+    id: "pop-up-shop",
+    label: "Pop-up Shop",
+    description: "One module with shelves, a counter, plinths and a window bench",
+    category: "business",
+    cells: [
+      [0, 0, "small-shop", "pop-up-shop"],
+    ],
+  },
+  {
+    id: "flower-shop",
+    label: "Flower Shop",
+    description: "One module with a bouquet bench, flowers on steps and a sink",
+    category: "business",
+    cells: [
+      [0, 0, "small-shop", "flower-shop"],
+    ],
+  },
+  {
+    id: "souvenir-press",
+    label: "Souvenirs and Press",
+    description: "One module with a magazine wall, shelves, a counter and postcard stands",
+    category: "business",
+    cells: [
+      [0, 0, "small-shop", "souvenir-press"],
+    ],
+  },
+  {
+    id: "farm-shop",
+    label: "Farm Gate Shop",
+    description: "Crates of vegetables under a roof; fridge, jars and scales in the closed module",
+    category: "business",
+    cells: [
+      [0, 0, "small-shop", "farm-fridge"], [0, 1, "small-shop", "farm-crates"],
+    ],
+  },
+  {
+    id: "tourist-info",
+    label: "Tourist Information Point",
+    description: "One module with a desk for one adviser, a wall of leaflets and a bench",
+    category: "business",
+    cells: [
+      [0, 0, "office", "tourist-info"],
     ],
   },
   {

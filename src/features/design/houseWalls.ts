@@ -327,6 +327,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
     // furniture that only a template asks for keeps the walls its boards hang on
     for (const s of askedOf(k)?.needsSolidWall ?? []) if (cfg[s] === "window") cfg[s] = "solid";
     for (const s of askedOf(k)?.opensTo ?? []) if (cfg[s] === "solid" && exterior.get(k)!.includes(s)) cfg[s] = "window";
+    if (askedOf(k)?.openFront && exterior.get(k)!.includes("south")) cfg.south = "none";
   }
   return out;
 }

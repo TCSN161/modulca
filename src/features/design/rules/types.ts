@@ -23,6 +23,8 @@ export type RoomType =
   | "artist-studio" | "garden-lounge"
   // business: staff inside, customers at the hatch (businessLayouts.ts)
   | "kiosk"
+  // business: one module where customers step in (shopLayouts.ts); "shop" below is the 4 m wide one
+  | "small-shop"
   // 5.13 rule-only room types (R1b §4.2): no module type uses them yet
   | "garage" | "gym" | "shop";
 

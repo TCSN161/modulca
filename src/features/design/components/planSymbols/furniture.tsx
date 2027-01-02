@@ -234,10 +234,23 @@ const planTable: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2); for (const
 const workwear: Draw = (p, w, d) => { shelf(p, w, d); for (let i = 0; i < 4; i++) p.circle((w / 8) * (1 + 2 * i), d * 0.5, 9, "accent", 2); };
 const doubleDesk: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2).grain(0, 0, w, d); laptop(p, w / 4, d * 0.42); laptop(p, (w * 3) / 4, d * 0.42); };
 
+/** Small shops (shopLayouts.ts). */
+const goods = (kind: "accent" | "green" | null, r: number, n: number): Draw => (p, w, d) => { shelf(p, w, d); for (let i = 0; i < n; i++) p.circle((w / (2 * n)) * (1 + 2 * i), d * 0.55, r, kind, 2); };
+const printRows: Draw = (p, w, d) => { shelf(p, w, d); for (let x = 6; x < w - 8; x += 14) p.rect(x, d * 0.4, 11, d * 0.45, "white", 0, 3); };
+const till: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2).rect(w * 0.56, d * 0.38, w * 0.24, 4, "screen", 1, 2).rect(w * 0.1, d * 0.3, w * 0.2, d * 0.4, "white", 1, 3); };
+const plinths: Draw = (p, w, d) => { p.rect(0, 0, w * 0.48, d, "white", 1).rect(w * 0.52, 0, w * 0.48, d, "white", 1).circle(w * 0.24, d / 2, d * 0.22, "accent", 2).circle(w * 0.76, d / 2, d * 0.3, null, 2); };
+const showBench: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 1); for (const x of [0.22, 0.5, 0.78]) p.circle(w * x, d / 2, d * 0.18, "accent", 2); };
+const flowerSteps: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 1).line(0, d / 3, w, d / 3, 3).line(0, (d * 2) / 3, w, (d * 2) / 3, 3); for (let i = 0; i < 15; i++) p.circle((w / 10) * (1 + 2 * (i % 5)), (d / 6) * (1 + 2 * Math.floor(i / 5)), d / 7.5, i % 2 ? "accent" : "green", 2); };
+const turning: Draw = (p, w, d) => { p.circle(w / 2, d / 2, w / 2 - 1, null, 2).rect(w * 0.2, d * 0.2, w * 0.6, d * 0.6, "white", 0, 2).circle(w / 2, d / 2, 2, null, 2); };
+const weighing: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2).rect(w / 2 - 15, d * 0.28, 30, d * 0.44, "metal", 2); };
+const crates: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 1); for (let i = 0; i < 4; i++) { const x = (i % 2) * (w / 2) + 4, y = Math.floor(i / 2) * (d / 2) + 4; p.rect(x, y, w / 2 - 8, d / 2 - 8, null, 1, 2); for (let k = 0; k < 10; k++) p.circle(x + 7 + (k % 5) * ((w / 2 - 22) / 4), y + 9 + Math.floor(k / 5) * (d / 2 - 26), 5, i % 2 ? "green" : "accent", 3); } };
+
 /** First match wins. */
 const SYMBOLS: [RegExp, Draw][] = [
   [/stage piano/i, piano], [/speaker/i, speaker], [/guitar/i, guitar], [/buffer tank/i, tank], [/battery cabinet|electrical cabinet/i, panelBox], [/^car$/i, car],
   [/gelato/i, gelato], [/lemonade/i, urns], [/beer tap/i, tapTower], [/kegs/i, kegs], [/monitor pair/i, twoScreens], [/plan table/i, planTable], [/workwear/i, workwear], [/double desk/i, doubleDesk],
+  [/ceramics shelf/i, goods("accent", 6, 6)], [/plant shelf/i, goods("green", 9, 5)], [/souvenir shelf/i, goods(null, 5, 7)], [/jar shelf/i, goods("accent", 5, 8)], [/magazine wall|leaflet wall/i, printRows],
+  [/till counter|information counter|bouquet bench/i, till], [/display plinths/i, plinths], [/window bench/i, showBench], [/flower stand/i, flowerSteps], [/postcard stand/i, turning], [/dairy cooler/i, fridge], [/weighing table/i, weighing], [/produce crates/i, crates],
   [/waste corner/i, wasteCorner], [/storage corner/i, lidCorner], [/boiler corner/i, boilerCorner],
   [/griddle/i, griddle], [/fryer/i, fryer], [/drink urns/i, urns], [/ticket terminal/i, terminal],
   [/under-counter fridge|fridge/i, fridge], [/sauna heater/i, heater], [/sauna bench|changing bench|picnic|slat/i, slats],

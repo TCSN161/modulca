@@ -212,6 +212,13 @@ def furniture(m, it):
             p.box(.03, d * .13, .9, w - .03, d * .88, .908, BLACK, .004)
             for a, b, r in ((.28, .32, .075), (.72, .32, .095), (.28, .7, .095), (.72, .7, .075)):
                 p.cyl(w * a, d * b, .908, .9095, r, mat("ring", "#4A4D50", .3))
+    elif l == "utility sink":  # the flower shop: cabinet, steel basin and tap
+        p.box(0, 0, 0, w, d, h - .03, WHITE, .003)
+        p.box(0, 0, h - .03, w, d, h, STONE)
+        p.box(w * .14, d * .24, h - .005, w * .86, d * .86, h + .004, STEEL, .01)
+        p.box(w * .2, d * .3, h, w * .8, d * .8, h + .007, mat("basin", "#6F7376", .35, 1), .02)
+        p.cyl(w / 2, d * .12, h, h + .3, .014, STEEL)
+        p.box(w / 2 - .011, d * .12, h + .28, w / 2 + .011, d * .46, h + .3, STEEL)
     elif l == "partition wall":  # inner wall of a split module, cut like the others; nothing over the doorway
         if not it["baseY"]:
             p.box(0, 0, 0, w, d, WALL_H, PLASTER)

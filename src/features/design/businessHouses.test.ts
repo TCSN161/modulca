@@ -19,7 +19,7 @@ const withTemplate = BUSINESS_USES.filter((b) => b.template);
 
 describe("business concepts that open as a project", () => {
   it("the concepts with a template", () => {
-    expect(withTemplate.map((b) => b.slug)).toEqual(["christmas-chalet", "takeaway-coffee", "street-food", "local-products", "ticket-booth", "glamping-cabin", "sales-office", "security-cabin", "site-office", "meeting-room", "garden-bathroom", "carport", "ice-cream", "festival-bar"]);
+    expect(withTemplate.map((b) => b.slug).sort()).toEqual(["pop-up-shop", "flower-shop", "souvenir-press", "farm-shop", "tourist-info", "christmas-chalet", "takeaway-coffee", "street-food", "local-products", "ticket-booth", "glamping-cabin", "sales-office", "security-cabin", "site-office", "meeting-room", "garden-bathroom", "carport", "ice-cream", "festival-bar"].sort());
   });
 
   for (const use of withTemplate) it(`${use.slug}: the size of the page, its own furniture, no blocking rule`, () => {
@@ -43,7 +43,7 @@ describe("business concepts that open as a project", () => {
   });
 
   it("commercial use needs a building permit and gets no annex file", () => {
-    for (const slug of ["takeaway-coffee", "street-food", "local-products", "christmas-chalet", "ticket-booth", "sales-office", "security-cabin", "site-office", "meeting-room", "ice-cream", "festival-bar"]) {
+    for (const slug of ["takeaway-coffee", "street-food", "local-products", "christmas-chalet", "ticket-booth", "sales-office", "security-cabin", "site-office", "meeting-room", "ice-cream", "festival-bar", "pop-up-shop", "flower-shop", "souvenir-press", "farm-shop", "tourist-info"]) {
       const modules = buildModules(findStartModel(slug)!.cells, MAT);
       expect(isBusinessProject(modules)).toBe(true);
       expect(isAnnexProject(modules)).toBe(false);
@@ -57,6 +57,14 @@ describe("business concepts that open as a project", () => {
       expect(roomGroups(house)).toHaveLength(2);
       expect(houseDoors(house).map((d) => [d.col, d.side, d.interior])).toEqual([[0, "east", true], [1, "south", false]]);
     }
+  });
+
+  it("the farm shop: a closed room with its own door beside a room open at the front", () => {
+    const house = withHouseDoors(buildModules(findStartModel("farm-shop")!.cells, MAT));
+    expect(house.map((m) => m.wallConfigs)).toEqual([
+      { north: "solid", south: "door", east: "solid", west: "solid" },
+      { north: "solid", south: "none", east: "solid", west: "solid" },
+    ]);
   });
 
   it("the festival bar serves on two sides", () => {
