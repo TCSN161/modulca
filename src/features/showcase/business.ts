@@ -17,6 +17,7 @@ import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
  */
 export interface BusinessUse {
   slug: string;
+  /** "<scene>-glazed" = the second variant (waiting area closed with glass), a set of its own on the page. */
   pictures: string[];
   /** Without a group: a module with a serving hatch. */
   group?: "tourism" | "firms" | "home";
@@ -34,7 +35,7 @@ export const BUSINESS_USES: BusinessUse[] = [
   { slug: "ticket-booth", pictures: ["day", "evening"] },
   { slug: "glamping-cabin", group: "tourism", pictures: ["day", "evening", "winter", "dark"] },
   { slug: "guesthouse-cabin", group: "tourism", modules: 2, pictures: ["day", "autumn", "dark"] },
-  { slug: "campsite-reception", group: "tourism", modules: 2, pictures: ["day", "evening", "winter"] },
+  { slug: "campsite-reception", group: "tourism", modules: 2, pictures: ["day", "side", "evening", "winter", "dark", "day-glazed", "side-glazed", "evening-glazed", "winter-glazed", "dark-glazed"] },
   { slug: "sauna-spa", group: "tourism", modules: 2, pictures: ["day", "evening", "winter", "dark"] },
   { slug: "pool-house", group: "tourism", modules: 2, askPermit: true, pictures: ["day", "evening"] },
   { slug: "sales-office", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
