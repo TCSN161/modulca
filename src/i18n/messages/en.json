@@ -1664,7 +1664,7 @@
     "business": {
       "title": "For businesses and events",
       "text": "The same timber module, with a hatch that opens upwards and a serving counter. These are concepts: we have not built one yet.",
-      "homeLink": "Running a business or an event? See the modules with a serving hatch",
+      "homeLink": "Running a business, a guesthouse or an event? See the concepts",
       "back": "All business concepts",
       "cardLine": "Concept · usually needs a permit",
       "inside": "Inside",
@@ -1680,6 +1680,17 @@
       "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
       "contactTitle": "Tell us what you would sell, and where",
       "contactText": "Write to us with the activity, the town and the period: all year or just a few weeks. A photo of the place helps.",
+      "tourism": {
+        "title": "For guesthouses, campsites and tourism",
+        "text": "Cabins, a reception, a sauna and a pool house, made of one or two timber modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. AI images based on our own 3D model: 3 × 3 m modules with a flat roof. People, setting and finishes are for guidance only. The deck, pool, tub and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "In Romania, overnight stays and commercial use normally need a building permit. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
+        "askLine": "Concept · ask the town hall which papers you need",
+        "ask": "Ask the town hall which papers you need, for the pool as well. In Romania, commercial use at a guesthouse or hotel normally needs a building permit. The town hall and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what you would offer your guests, and where",
+        "contactText": "Write to us with your idea, the town and how many places you have in mind. A photo of the place helps."
+      },
       "items": {
         "christmas-chalet": {
           "name": "Christmas market chalet",
@@ -1730,6 +1741,58 @@
           "fit3": "A shelf for leaflets and supplies",
           "metaTitle": "Timber ticket booth, one 3 × 3 m module",
           "metaDescription": "A ticket booth concept in one 3 × 3 m timber module, for festivals, museums and parks. Images, what fits and a pointer on permits."
+        },
+        "glamping-cabin": {
+          "name": "Glamping cabin",
+          "tagline": "A double bed and a glass wall facing the forest.",
+          "intro": "A double bed, a glass wall facing the forest and a timber deck with two armchairs. The bathroom is separate or in a second module. For campsites and landowners who want a few special places to stay.",
+          "fit1": "Double bed with bedside tables",
+          "fit2": "Glass wall towards the view",
+          "fit3": "Deck with two armchairs, in front of the module",
+          "metaTitle": "Timber glamping cabin, 3 × 3 m",
+          "metaDescription": "A glamping cabin concept: one 3 × 3 m timber module with a double bed, a glass wall and a deck. Images and a pointer on permits."
+        },
+        "guesthouse-cabin": {
+          "name": "Guest cabin",
+          "tagline": "One more room in the guesthouse garden, with its own bathroom.",
+          "intro": "A bedroom with a large glass door in one module, a hall and bathroom in the other. Guests have their own entrance and a table outside, a few steps from the guesthouse. For guesthouses that want one more room in the garden.",
+          "fit1": "Bedroom with a double bed",
+          "fit2": "Hall and bathroom in the second module",
+          "fit3": "Separate entrance and a table outside",
+          "metaTitle": "Timber guest cabin for guesthouses",
+          "metaDescription": "A guest cabin concept for guesthouses: two timber modules with a bedroom, hall and bathroom. Images, what fits and a pointer on permits."
+        },
+        "campsite-reception": {
+          "name": "Campsite reception",
+          "tagline": "A welcome desk and a place to wait, open or behind glass.",
+          "intro": "A welcome desk behind a large glass front and, next to it, a waiting area with a bench, maps and leaflets. A glass door leads straight to the desk. The waiting area can stay open at the front or be closed with glass. For campsites, guesthouses and adventure parks.",
+          "fit1": "Welcome desk with a glass door",
+          "fit2": "Waiting area with a bench, open or behind glass",
+          "fit3": "Two maps and leaflets",
+          "setOpen": "Open waiting area",
+          "setGlazed": "Closed with glass",
+          "metaTitle": "Timber campsite reception, two modules",
+          "metaDescription": "A reception concept for campsites and guesthouses: two timber modules with a welcome desk and a covered waiting area. Images and permits."
+        },
+        "sauna-spa": {
+          "name": "Sauna and spa",
+          "tagline": "A sauna in one module, a rest area in the other.",
+          "intro": "A sauna with benches on two levels in one module, a covered rest area with two loungers in the other. Outside, a cold-water tub. For guesthouses and small hotels that want guests in winter too.",
+          "fit1": "Sauna with benches on two levels",
+          "fit2": "Covered area for two loungers",
+          "fit3": "Room for a cold-water tub next to the modules",
+          "metaTitle": "Timber sauna and spa for guesthouses",
+          "metaDescription": "A sauna and spa concept for guesthouses and small hotels: two timber modules with a sauna and a rest area. Images and a pointer on permits."
+        },
+        "pool-house": {
+          "name": "Pool house",
+          "tagline": "Room to change, to store and to sit in the shade.",
+          "intro": "A closed room for changing and pool equipment, next to an open lounge with a sofa and a table. For gardens with a pool and for guesthouses.",
+          "fit1": "Closed room for changing",
+          "fit2": "Space for pool equipment",
+          "fit3": "Open, shaded lounge with a sofa and a table",
+          "metaTitle": "Timber pool house, two modules",
+          "metaDescription": "A pool house concept: two timber modules with a closed room for changing and an open, shaded lounge. Images, what fits and a pointer on papers."
         }
       }
     },
@@ -2410,6 +2473,12 @@
       "ask": "Write to us about the house",
       "scenes": {
         "day": "by day",
+        "side": "from another angle",
+        "day-glazed": "by day, glazed waiting area",
+        "side-glazed": "from another angle, glazed waiting area",
+        "evening-glazed": "in the evening, glazed waiting area",
+        "winter-glazed": "in winter, glazed waiting area",
+        "dark-glazed": "in dark timber, glazed waiting area",
         "morning": "in the morning",
         "sunset": "at sunset",
         "evening": "in the evening",

@@ -1,3 +1,5 @@
+import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
+
 /**
  * Concepts for businesses and events (Costin, 31 Dec 2026): a timber module with
  * a serving hatch. Kept apart from USE_CASES on purpose: these are not annexes of
@@ -9,10 +11,19 @@
  * label. Files: public/images/business/<slug>/<file>.webp (under 200 KB, no
  * metadata); the first one is the picture on the card. `file` is also the caption:
  * showcase.life.scenes.<file>. Texts: showcase.business.items.<slug>.
+ *
+ * 1 Jan 2027: a second group, for tourism (glamping, guesthouses, campsites), without the hatch.
  */
 export interface BusinessUse {
   slug: string;
+  /** "<scene>-glazed" = the second variant (waiting area closed with glass), a set of its own on the page. */
   pictures: string[];
+  /** Without a group: a module with a serving hatch. */
+  group?: "tourism";
+  /** 3 × 3 m modules in a row; 1 when missing. */
+  modules?: number;
+  /** May stand in a private garden: the page says "ask the town hall" instead of "usually needs a permit". */
+  askPermit?: boolean;
 }
 
 export const BUSINESS_USES: BusinessUse[] = [
@@ -21,10 +32,21 @@ export const BUSINESS_USES: BusinessUse[] = [
   { slug: "street-food", pictures: ["day", "winter", "dark"] },
   { slug: "local-products", pictures: ["day", "autumn", "dark"] },
   { slug: "ticket-booth", pictures: ["day", "evening"] },
+  { slug: "glamping-cabin", group: "tourism", pictures: ["day", "evening", "winter", "dark"] },
+  { slug: "guesthouse-cabin", group: "tourism", modules: 2, pictures: ["day", "autumn", "dark"] },
+  { slug: "campsite-reception", group: "tourism", modules: 2, pictures: ["day", "side", "evening", "winter", "dark", "day-glazed", "side-glazed", "evening-glazed", "winter-glazed", "dark-glazed"] },
+  { slug: "sauna-spa", group: "tourism", modules: 2, pictures: ["day", "evening", "winter", "dark"] },
+  { slug: "pool-house", group: "tourism", modules: 2, askPermit: true, pictures: ["day", "evening"] },
 ];
 
-/** One 3 × 3 m module, as in the 3D model behind the pictures; inside with the 0.25 m walls of layouts.ts. */
-export const BUSINESS_SIZE = { widthM: 3, depthM: 3, areaM2: 9, insideM2: 6.25, heightM: 2.48 };
+/**
+ * Outside size by the same rule as every other page (neighbours share one wall), height as in the 3D model
+ * behind the pictures. Inside only for one closed module, with the 0.25 m walls of layouts.ts.
+ */
+export function businessSize({ modules = 1 }: Pick<BusinessUse, "modules">) {
+  const cells = Array.from({ length: modules }, (_, col) => ({ row: 0, col }));
+  return { modules, widthM: rowLength(modules), depthM: 3, areaM2: builtAreaM2(cells), insideM2: modules === 1 ? 6.25 : null, heightM: 2.48 };
+}
 
 export const findBusinessUse = (slug: string | null | undefined) => BUSINESS_USES.find((b) => b.slug === slug);
 
