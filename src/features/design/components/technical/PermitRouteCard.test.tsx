@@ -76,13 +76,13 @@ describe("5.12 PermitRouteCard with an annex design", () => {
     expect(screen.getByTestId("permit-route").textContent).not.toContain("Probabil");
   });
 
-  it("questions show the annex type (with coming-soon stubs), attached and commercial use", () => {
+  it("questions show the annex type (every kind can start as a project since 2 Jan 2027), attached and commercial use", () => {
     let last: Partial<RouteInputs> = {};
     renderCard(answers, (n) => { last = n; });
     fireEvent.click(screen.getByRole("button", { name: /Răspunde/ }));
     const type = screen.getByLabelText("Ce fel de anexă?") as HTMLSelectElement;
     expect(type.value).toBe("shed-workshop");
-    expect(type.textContent).toContain("Garaj (în curând)");
+    expect(type.textContent).toContain("Garaj / adăpost auto");
     expect(screen.getByTestId("height-from-design").textContent).toContain("2.5");
     fireEvent.change(screen.getByLabelText("Lipită de casă (extindere)?"), { target: { value: "yes" } });
     expect(last.attached).toBe(true);

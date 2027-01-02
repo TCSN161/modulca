@@ -1151,6 +1151,18 @@
       "label": "Birou de echipă, în L",
       "description": "Un spațiu deschis din trei module, fiecare mobilat altfel"
     },
+    "garden-bathroom": {
+      "label": "Baie de grădină",
+      "description": "Un modul cu duș, lavoar și WC, cu intrare din grădină"
+    },
+    "carport": {
+      "label": "Adăpost auto",
+      "description": "Două module deschise sub un acoperiș plat, pentru o mașină"
+    },
+    "technical-room": {
+      "label": "Spațiu tehnic",
+      "description": "Un modul pentru rezervorul de apă caldă, baterie, tabloul electric și spălătorie"
+    },
     "takeaway-coffee": {
       "label": "Cafenea la pachet",
       "description": "Un modul cu trapă, espressor și vitrină pentru patiserie"
@@ -1291,6 +1303,7 @@
     "cat_studio": "garsoniere",
     "cat_cabin": "cabane",
     "cat_office": "birouri",
+    "cat_annex": "anexe",
     "cat_business": "afaceri",
     "presetModules": "{count, plural, one {# modul} few {# module} other {# de module}}",
     "modulesPlaced": "{count, plural, one {# modul așezat} few {# module așezate} other {# de module așezate}}",
@@ -3734,6 +3747,17 @@
     "business-use-usually-needs-a-building-permit-the-price-of-the-fittings-is-on-request": "Folosirea comercială cere de regulă autorizație de construire. Prețul dotărilor este la cerere.",
     "my-business": "Afacerea mea",
     "the-equipment-of-your-business-extra-ventilation-and-a-stronger-power-supply-are-not-included-their-price-is-on-request": "Echipamentele afacerii tale, ventilația suplimentară și un branșament electric mai puternic nu sunt incluse. Prețul lor este la cerere.",
+    "speaker": "Boxă",
+    "stage-piano": "Pian digital",
+    "guitar": "Chitară",
+    "car": "Mașină",
+    "buffer-tank": "Rezervor de apă caldă",
+    "battery-cabinet": "Baterie",
+    "electrical-cabinet": "Tablou electric",
+    "gym-rack": "Rack pentru haltere",
+    "dumbbell-rack": "Suport cu gantere",
+    "gym-bench": "Bancă de exerciții",
+    "floor-mat": "Saltea",
     "pastry-case": "Vitrină pentru patiserie",
     "espresso-machine": "Espressor",
     "scale-model": "Machetă",

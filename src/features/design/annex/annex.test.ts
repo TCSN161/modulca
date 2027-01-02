@@ -42,8 +42,8 @@ describe("annex catalogue", () => {
 describe("B0 findings in the presets", () => {
   const all = active.flatMap((a) => getPresetsForType(a.roomType!).map((p) => ({ type: a.roomType!, p })));
 
-  it("only grills are drawn outside, ≥ 61 cm from the module's outer face", () => {
-    const outside = all.flatMap(({ p }) => p.furniture.filter((f) => f.outside));
+  it("only grills (and the car of the carport, useLayouts.ts) are drawn outside, ≥ 61 cm from the module's outer face", () => {
+    const outside = all.flatMap(({ p }) => p.furniture.filter((f) => f.outside && f.label !== "Car"));
     expect(outside.length).toBe(2);
     for (const f of outside) {
       expect(f.label).toMatch(/grill/i);

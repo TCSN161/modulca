@@ -17,7 +17,7 @@ describe("3.12 furniture variant registry", () => {
       expect(existsSync(join(process.cwd(), "public", v.glb)), v.glb).toBe(true);
       expect(v.label.ro && v.label.en && v.label.nl, v.id).toBeTruthy();
       // 3.15: pegboard 0.05, backrest 0.10 deep; 3.17: rubber floor mat 0.02 high; 3.18: window seat = full 2.5 interior
-      for (const n of [v.w, v.d, v.h]) expect(n >= (v.type === "floor-mat" ? 0.005 : 0.03) && n <= 2.5, v.id).toBe(true);
+      for (const n of [v.w, v.d, v.h]) expect(n >= (v.type === "floor-mat" ? 0.005 : 0.03) && n <= (v.type === "car" ? 4.5 : 2.5), v.id).toBe(true);
       expect(variantById(v.id)).toBe(v);
     }
   });

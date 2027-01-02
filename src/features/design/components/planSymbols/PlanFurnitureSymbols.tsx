@@ -27,7 +27,7 @@ export default function PlanFurnitureSymbols({ items, look, people = 0, weight }
   // the wall over an inner door is above the cut and the doorway under it is what the plan shows
   const shown = items.filter((f) => !(isInnerWall(f.label) && f.mountY));
   const split = items.some((f) => isInnerWall(f.label));
-  const equipped = items.some((f) => /ticket terminal/i.test(f.label));
+  const equipped = items.some((f) => /ticket terminal|easel/i.test(f.label));
   const seats = items.filter((f) => /office chair/i.test(f.label)).slice(0, people);
   return (
     <g filter={look === "color" ? "url(#plan-shadow)" : undefined}>

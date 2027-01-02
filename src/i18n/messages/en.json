@@ -1151,6 +1151,18 @@
       "label": "Open Team Office, L-Shape",
       "description": "One open space of three modules, each furnished differently"
     },
+    "garden-bathroom": {
+      "label": "Garden Bathroom",
+      "description": "One module with a shower, a washbasin and a toilet, entered from the garden"
+    },
+    "carport": {
+      "label": "Carport",
+      "description": "Two open modules under one flat roof, for one car"
+    },
+    "technical-room": {
+      "label": "Technical Room",
+      "description": "One module for the hot water tank, the battery, the electrical panel and the laundry"
+    },
     "takeaway-coffee": {
       "label": "Takeaway Coffee",
       "description": "One module with a serving hatch, an espresso machine and a pastry case"
@@ -1291,6 +1303,7 @@
     "cat_studio": "studio",
     "cat_cabin": "cabin",
     "cat_office": "office",
+    "cat_annex": "annexes",
     "cat_business": "business",
     "presetModules": "{count, plural, one {# module} other {# modules}}",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} placed",

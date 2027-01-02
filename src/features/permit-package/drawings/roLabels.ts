@@ -48,6 +48,10 @@ export const FURNITURE_RO: Record<string, string> = {
   "Griddle": "Plită", "Fryer": "Friteuză", "Extractor Hood": "Hotă", "Warm Display": "Vitrină caldă",
   "Produce Shelf": "Raft produse", "Gift Shelf": "Raft daruri", "Drink Urns": "Băuturi calde", "Ticket Terminal": "Ecran și imprimantă",
   "Waste Corner": "Colț cu coș", "Storage Corner": "Colț cu capac", "Boiler Corner": "Colț cu boiler", "Booth Cabinet": "Corp cu sertare",
+  // public models (useLayouts.ts)
+  "Stage Piano": "Pian digital", "Speaker": "Boxă", "Guitar": "Chitară", "Buffer Tank": "Rezervor apă caldă",
+  "Battery Cabinet": "Baterie", "Electrical Cabinet": "Tablou electric", "Car": "Mașină",
+  "Gym Rack": "Rack haltere", "Dumbbell Rack": "Suport gantere", "Gym Bench": "Bancă de exerciții", "Floor Mat": "Saltea",
   // 5.19 E1 annex presets (annexLayoutsE1.ts)
   "Deck Box": "Ladă de depozitare", "Easel": "Șevalet", "Garden Table": "Masă de grădină",
 };

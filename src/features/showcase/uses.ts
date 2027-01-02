@@ -25,10 +25,8 @@ export type ShowItem = FurnitureItem & { glb?: string };
 export interface ShowModule {
   /** Configurator room type (MODULE_TYPES id). */
   type: string;
-  /** Furniture from this configurator preset … */
-  preset?: string;
-  /** … or a concept arrangement that the configurator does not have yet. */
-  items?: ShowItem[];
+  /** Furniture from this configurator preset (the ones made for a public model are in useLayouts.ts). */
+  preset: string;
   /** Concept props added on top of the preset. */
   extra?: ShowItem[];
   /** South side of the module in the picture ("doors" = double doors, shown open). */
@@ -60,45 +58,6 @@ const item = (
   extra: Partial<ShowItem> = {},
 ): ShowItem => ({ id, label, x, z, width, depth, height, color: "#8B7355", ...extra });
 
-const real = (name: string) => `/models/real/${name}.glb`;
-
-const GYM: ShowItem[] = [
-  item("rack", "Gym Rack", 0.3, 0.3, 1.35, 1.0, 2.1, { glb: real("gym-rack-135") }),
-  item("dumbbells", "Dumbbell Rack", 1.7, 0.25, 1.0, 0.5, 0.8, { glb: real("dumbbell-rack-100") }),
-  item("bench", "Gym Bench", 1.3, 1.35, 1.3, 0.55, 0.45, { glb: real("gym-bench-130") }),
-  item("mat", "Yoga Mat", 0.35, 1.75, 0.61, 0.9, 0.05, { glb: real("floor-mat-100"), color: "#6B8E6B" }),
-];
-
-const TERRACE: ShowItem[] = [
-  item("chair-w", "Outdoor Chair", 0.45, 1.25, 0.55, 0.55, 0.85, { glb: real("outdoor-chair-55"), facing: "east" }),
-  item("side", "Side Table", 1.2, 1.3, 0.45, 0.45, 0.45),
-  item("chair-e", "Outdoor Chair", 1.85, 1.25, 0.55, 0.55, 0.85, { glb: real("outdoor-chair-55"), facing: "west" }),
-  item("planter", "Planter", 1.8, 0.3, 0.8, 0.4, 0.45, { glb: real("planter-80"), color: "#4F7942" }),
-];
-
-/** In front of the shed doors: the north side stays free. */
-const TERRACE_SOUTH: ShowItem[] = [
-  item("chair-w", "Outdoor Chair", 0.45, 1.6, 0.55, 0.55, 0.85, { glb: real("outdoor-chair-55"), facing: "east" }),
-  item("side", "Side Table", 1.2, 1.65, 0.45, 0.45, 0.45),
-  item("chair-e", "Outdoor Chair", 1.85, 1.6, 0.55, 0.55, 0.85, { glb: real("outdoor-chair-55"), facing: "west" }),
-];
-
-const ATELIER: ShowItem[] = [
-  item("easel", "Easel", 0.45, 1.3, 0.7, 0.6, 1.65),
-  item("table", "Work Table", 0.25, 0.25, 1.2, 0.6, 0.75, { glb: real("desk-120"), color: "#C8A165" }),
-  item("shelf", "Wood Shelving", 1.65, 0.25, 0.89, 0.5, 1.79, { glb: real("shelving-wood-89"), color: "#C8A165" }),
-  item("stool", "Bar Stool", 1.25, 1.3, 0.35, 0.35, 0.7, { glb: real("stool-bar-35") }),
-];
-
-const MUSIC: ShowItem[] = [
-  item("speaker-w", "Speaker", 0.3, 0.27, 0.3, 0.3, 1.0, { color: "#262626" }),
-  item("piano", "Stage Piano", 0.75, 0.3, 1.35, 0.42, 0.82, { color: "#1C1C19" }),
-  item("speaker-e", "Speaker", 2.3, 0.27, 0.3, 0.3, 1.0, { color: "#262626" }),
-  item("stool", "Bar Stool", 1.25, 0.95, 0.35, 0.35, 0.7, { glb: real("stool-bar-35") }),
-  item("guitar", "Guitar", 0.35, 1.2, 0.4, 0.3, 1.05, { color: "#9A5A24" }),
-  item("sofa", "Sofa", 1.9, 1.15, 0.85, 1.4, 0.78, { color: "#6E7E5A", facing: "west" }),
-];
-
 export const USE_CASES: UseCase[] = [
   {
     // 6.04: E1 gazebo / covered terrace.
@@ -123,7 +82,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     slug: "music-room", render: true, route: "veryUnclear",
-    modules: [{ type: "living", items: MUSIC, front: "glass" }],
+    modules: [{ type: "living", preset: "music", front: "glass" }],
   },
   {
     slug: "library", render: true, route: "veryUnclear",
@@ -148,7 +107,7 @@ export const USE_CASES: UseCase[] = [
     annex: "garden-office", height: "medium",
     modules: [
       { type: "garden-office", preset: "desk-sofa", front: "glass" },
-      { type: "terrace", items: TERRACE, front: "open" },
+      { type: "terrace", preset: "two-chairs", front: "open" },
     ],
   },
   {
@@ -172,21 +131,21 @@ export const USE_CASES: UseCase[] = [
     slug: "art-studio", render: true, route: "veryUnclear",
     annex: "artist-studio", height: "medium",
     modules: [
-      { type: "workshop", items: ATELIER, front: "glass" },
+      { type: "workshop", preset: "painting", front: "glass" },
       { type: "garden-office", preset: "writer", front: "glass" },
     ],
   },
   {
     slug: "home-gym", render: true, route: "veryUnclear",
     modules: [
-      { type: "garden-office", items: GYM, front: "glass" },
+      { type: "garden-office", preset: "gym", front: "glass" },
       { type: "garden-office", preset: "yoga", front: "glass" },
     ],
   },
   {
     slug: "guest-room", render: true, route: "permit",
     modules: [
-      { type: "bedroom", preset: "alcove-guest", front: "glass" },
+      { type: "bedroom", preset: "guest-suite", front: "glass" },
       { type: "bathroom", preset: "standard", front: "solid" },
     ],
   },
@@ -202,7 +161,7 @@ export const USE_CASES: UseCase[] = [
   {
     slug: "office-bath-terrace", render: true, route: "over20",
     modules: [
-      { type: "terrace", items: TERRACE, front: "open" },
+      { type: "terrace", preset: "two-chairs", front: "open" },
       { type: "garden-office", preset: "desk-sofa", front: "glass" },
       { type: "bathroom", preset: "standard", front: "solid" },
     ],
@@ -213,16 +172,16 @@ export const USE_CASES: UseCase[] = [
     modules: [
       { type: "summer-kitchen", preset: "line", front: "open" },
       { type: "workshop", preset: "garden-shed", front: "doors" },
-      { type: "gazebo", preset: "lounge", front: "open" },
-      { type: "terrace", items: TERRACE_SOUTH, front: "open" },
+      { type: "gazebo", preset: "lounge-side", front: "open" },
+      { type: "terrace", preset: "two-chairs-front", front: "open" },
     ],
   },
   {
     slug: "office-gym-bath", render: true, route: "over20",
     modules: [
-      { type: "terrace", items: TERRACE, front: "open" },
+      { type: "terrace", preset: "two-chairs", front: "open" },
       { type: "garden-office", preset: "desk-sofa", front: "glass" },
-      { type: "garden-office", items: GYM, front: "glass", wallWest: true },
+      { type: "garden-office", preset: "gym", front: "glass", wallWest: true },
       { type: "bathroom", preset: "standard", front: "solid" },
     ],
   },
@@ -242,8 +201,7 @@ export function findUse(slug: string | null | undefined): UseCase | undefined {
 }
 
 export function moduleItems(m: ShowModule): ShowItem[] {
-  if (m.items) return m.items;
-  const preset = m.preset ? getPreset(m.type, m.preset)?.furniture ?? [] : [];
+  const preset = getPreset(m.type, m.preset)?.furniture ?? [];
   return m.extra ? [...preset, ...m.extra] : preset;
 }
 

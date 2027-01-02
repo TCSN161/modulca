@@ -6,10 +6,11 @@ import { useLocale } from "next-intl";
 import { uiLocale } from "../../rules/uiText";
 import { SOON_TEXT, type AnnexKind } from "../../annex/annexTypes";
 import { HEIGHT_ORDER, HEIGHT_TEXT, heightTitle, recommendTaller, recommendText, type HeightVariant } from "../../annex/moduleHeight";
-import { getPresetsForType, presetText } from "../../layouts";
+import { presetText } from "../../layouts";
 import {
   ANNEX_ENTRY_TYPES,
   allowedHeights,
+  annexPresets,
   isAnnexStartable,
   placedModuleCount,
   startAnnexProject,
@@ -18,6 +19,8 @@ import { ANNEX_ENTRY_TEXT as T, HEIGHT_PLAIN, fill } from "../../annex/annexEntr
 import { CATALOG_TEXT, routeLine } from "../../annex/annexCatalogText";
 import { annexDossier } from "@/features/annex-calculator/annexDossier";
 import { DOSSIER_ROUTE, dossierPrice } from "@/features/annex-calculator/annexDossierText";
+import { findStartModel, startUseProject, type StartModel } from "@/features/guest-project/startUse";
+import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import { useMoney } from "@/i18n/useMoney";
 import PresetPlanThumb from "./PresetPlanThumb";
 import GuestEntryNote from "@/features/guest-project/components/GuestEntryNote";
@@ -31,6 +34,10 @@ function paperLines(roomType: string, height: HeightVariant, presetId?: string) 
   if (roomType !== "workshop" || presetId) return [{ label: null, price: one(presetId) }];
   return [{ label: T.shed, price: one("garden-shed") }, { label: T.workshop, price: one() }];
 }
+
+/** The same for a ready model of one or more modules. */
+const modelPapers = (model: StartModel, heightVariant: HeightVariant) =>
+  [{ label: null, price: annexDossier(model.cells.map(({ row, col, moduleType, layoutPreset }) => ({ row, col, moduleType: moduleType!, layoutPreset, heightVariant })))! }];
 
 /**
  * 5.17 — "Vreau o anexă": annex type → module height → furnished preset,
@@ -57,7 +64,10 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
   }, [step]);
 
   const annex = ANNEX_ENTRY_TYPES.find((a) => a.kind === kind) ?? null;
-  const presets = useMemo(() => (annex?.roomType ? getPresetsForType(annex.roomType) : []), [annex]);
+  const presets = useMemo(() => (annex ? annexPresets(annex) : []), [annex]);
+
+  /** A type without layouts of its own opens one ready model; its card is already chosen. */
+  const model = useMemo(() => findStartModel(annex?.model), [annex]);
 
   const pickType = (k: AnnexKind) => {
     setKind(k);
@@ -67,6 +77,12 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
   };
 
   const create = () => {
+    if (model && height) {
+      setStarting(true);
+      startUseProject({ ...model, height });
+      router.push(`/project/${projectId}/design`);
+      return;
+    }
     if (!annex?.roomType || !height || !presetId) return;
     setStarting(true);
     startAnnexProject({ roomType: annex.roomType, height, presetId });
@@ -114,9 +130,9 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                         </span>
                       )}
                     </div>
-                    {ok && a.roomType && (
+                    {ok && !a.model && (
                       <div className="mt-1 text-[11px] text-brand-gray">
-                        {fill(T.presetCount[lang], getPresetsForType(a.roomType).length)}
+                        {fill(T.presetCount[lang], annexPresets(a).length)}
                       </div>
                     )}
                     {a.likelyRoute && (
@@ -162,9 +178,9 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                       <span className="mt-0.5 block text-xs leading-relaxed text-brand-gray">{HEIGHT_PLAIN[v][lang]}</span>
                       {!ok && <span className="mt-0.5 block text-xs text-amber-700">{T.lowNotAllowed[lang]}</span>}
                     </span>
-                    {ok && annex.roomType && (
+                    {ok && (annex.roomType || model) && (
                       <span className="shrink-0 space-y-1 sm:max-w-[45%] sm:text-right" data-testid={`annex-height-papers-${v}`}>
-                        {paperLines(annex.roomType, v).map((l) => (
+                        {(model ? modelPapers(model, v) : paperLines(annex.roomType!, v)).map((l) => (
                           <span key={l.label?.en ?? "one"} className="block text-xs">
                             <span className="block font-semibold text-brand-teal-800">{l.label && `${l.label[lang]}: `}{DOSSIER_ROUTE[l.price.route][lang]}</span>
                             <span className="block text-brand-gray">{dossierPrice(l.price, lang, eur)}</span>
@@ -196,11 +212,17 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
 
         {step === 3 && annex && height && (
           <section>
-            <h1 className="mb-1 text-2xl font-bold tracking-heading text-brand-charcoal">{T.presetTitle[lang]}</h1>
+            <h1 className="mb-1 text-2xl font-bold tracking-heading text-brand-charcoal">{(model ? T.modelTitle : T.presetTitle)[lang]}</h1>
             <p className="mb-6 text-sm text-brand-gray">
-              {annex.label[lang]} · {heightTitle(height, lang)}. {T.presetSubtitle[lang]}
+              {annex.label[lang]} · {heightTitle(height, lang)}. {(model ? T.modelSubtitle : T.presetSubtitle)[lang]}
             </p>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2" role="radiogroup" aria-label={T.presetTitle[lang]}>
+            {model && (
+              <figure className="max-w-xl overflow-hidden rounded-[12px] border-2 border-brand-amber-500 bg-white" data-testid="annex-model">
+                <PresetPlanImage id={model.plan} alt={annex.label[lang]} />
+                <figcaption className="px-4 py-3 text-sm text-brand-charcoal">{fill(T.modelSize[lang], model.cells.length)}</figcaption>
+              </figure>
+            )}
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2" role="radiogroup" aria-label={T.presetTitle[lang]} hidden={!!model}>
               {presets.map((p) => {
                 const txt = presetText(p, lang);
                 const on = presetId === p.id;
@@ -236,7 +258,7 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
                 {fill(T.replaceWarn[lang], existing)}
               </p>
             )}
-            {presetId && annex.roomType && paperLines(annex.roomType, height, presetId).map((l) => (
+            {(model ? modelPapers(model, height) : presetId && annex.roomType ? paperLines(annex.roomType, height, presetId) : []).map((l) => (
               <p key="papers" className="mt-4 text-sm text-brand-charcoal" data-testid="annex-papers">
                 <strong className="text-brand-teal-800">{DOSSIER_ROUTE[l.price.route][lang]}</strong> · {dossierPrice(l.price, lang, eur)}
               </p>
@@ -246,7 +268,7 @@ export default function AnnexEntryFlow({ projectId, onBack }: { projectId: strin
               <button
                 type="button"
                 onClick={create}
-                disabled={!presetId || starting}
+                disabled={(!presetId && !model) || starting}
                 className="btn-primary px-6 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
                 data-testid="annex-create"
               >

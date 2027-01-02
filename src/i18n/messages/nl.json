@@ -1151,6 +1151,18 @@
       "label": "Open teamkantoor, L-vorm",
       "description": "Eén open ruimte van drie modules, elk anders ingericht"
     },
+    "garden-bathroom": {
+      "label": "Tuinbadkamer",
+      "description": "Eén module met douche, wastafel en toilet, met de ingang vanuit de tuin"
+    },
+    "carport": {
+      "label": "Carport",
+      "description": "Twee open modules onder één plat dak, voor één auto"
+    },
+    "technical-room": {
+      "label": "Technische ruimte",
+      "description": "Eén module voor het warmwatervat, de batterij, de meterkast en de was"
+    },
     "takeaway-coffee": {
       "label": "Koffie om mee te nemen",
       "description": "Eén module met een verkoopluik, espressomachine en gebakvitrine"
@@ -1291,6 +1303,7 @@
     "cat_studio": "studio",
     "cat_cabin": "hut",
     "cat_office": "kantoor",
+    "cat_annex": "bijgebouwen",
     "cat_business": "zakelijk",
     "presetModules": "{count, plural, one {# module} other {# modules}}",
     "modulesPlaced": "{count, plural, one {# module} other {# modules}} geplaatst",
@@ -3734,6 +3747,17 @@
     "business-use-usually-needs-a-building-permit-the-price-of-the-fittings-is-on-request": "Voor zakelijk gebruik is meestal een bouwvergunning nodig. De prijs van de inrichting is op aanvraag.",
     "my-business": "Mijn zaak",
     "the-equipment-of-your-business-extra-ventilation-and-a-stronger-power-supply-are-not-included-their-price-is-on-request": "De apparatuur van je zaak, extra ventilatie en een zwaardere stroomaansluiting zijn niet inbegrepen. De prijs daarvan is op aanvraag.",
+    "speaker": "Luidspreker",
+    "stage-piano": "Stagepiano",
+    "guitar": "Gitaar",
+    "car": "Auto",
+    "buffer-tank": "Warmwatervat",
+    "battery-cabinet": "Batterij",
+    "electrical-cabinet": "Meterkast",
+    "gym-rack": "Halterrek",
+    "dumbbell-rack": "Dumbbellrek",
+    "gym-bench": "Fitnessbank",
+    "floor-mat": "Vloermat",
     "pastry-case": "Gebakvitrine",
     "espresso-machine": "Espressomachine",
     "scale-model": "Maquette",

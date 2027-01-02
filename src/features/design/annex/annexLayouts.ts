@@ -216,7 +216,7 @@ const LOT1_LAYOUTS: RoomLayouts[] = [
           { id: "desk", label: "Office Desk", x: 0.25, z: 0.25, width: 1.2, depth: 0.6, height: 0.74, color: "#C8A165" },
           { id: "drawers", label: "Drawer Unit", x: 1.45, z: 0.25, width: 0.42, depth: 0.55, height: 0.57, color: "#F0EDE5" },
           { id: "chair", label: "Office Chair", x: 0.7, z: 0.9, width: 0.65, depth: 0.65, height: 1.0, color: "#333333", facing: "north" },
-          { id: "sofa", label: "Guest Sofa", x: 1.9, z: 0.25, width: 0.85, depth: 1.6, height: 0.8, color: "#7A8088", facing: "west" },
+          { id: "sofa", label: "Guest Sofa", x: 1.9, z: 0.25, width: 0.85, depth: 1.5, height: 0.8, color: "#7A8088", facing: "west" },
         ],
       },
       {

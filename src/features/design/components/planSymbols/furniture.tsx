@@ -213,8 +213,21 @@ const wasteCorner: Draw = (p, w, d) => { counter(p, w, d); p.circle(w / 2, d / 2
 const lidCorner: Draw = (p, w, d) => { counter(p, w, d); p.rect(8, 8, w - 16, d - 16, null, 1, 2).line(w / 2 - 6, d - 12, w / 2 + 6, d - 12, 2); };
 const boilerCorner: Draw = (p, w, d) => { lidCorner(p, w, d); p.circle(w / 2, d / 2, 14, null, 3); };
 
+/** Pieces of the public models (useLayouts.ts). */
+const piano: Draw = (p, w, d) => { p.rect(0, 0, w, d, "dark", 1).rect(4, d * 0.5, w - 8, d * 0.42, "white", 1, 2); for (let x = 8; x < w - 6; x += 6) p.line(x, d * 0.5, x, d * 0.92, 3); };
+const speaker: Draw = (p, w, d) => { p.rect(0, 0, w, d, "dark", 2).circle(w / 2, d * 0.62, w * 0.28, null, 2); };
+const guitar: Draw = (p, w, d) => { p.circle(w * 0.34, d / 2, w * 0.3, "wood").circle(w * 0.34, d / 2, w * 0.1, null, 2).rect(w * 0.6, d / 2 - 2, w * 0.4, 4, "wood", 1, 2); };
+const tank: Draw = (p, w, d) => { p.circle(w / 2, d / 2, Math.min(w, d) * 0.47, "white").circle(w / 2, d / 2, Math.min(w, d) * 0.16, null, 2); };
+const panelBox: Draw = (p, w, d) => { p.rect(0, 0, w, d, "metal", 1).line(0, 0, w, d, 3).line(w, 0, 0, d, 3); };
+/** Nose at the front (bottom). */
+const car: Draw = (p, w, d) => {
+  p.rect(0, 0, w, d, "metal", Math.min(w, d) * 0.22).rect(w * 0.13, d * 0.26, w * 0.74, d * 0.42, "white", 10, 2);
+  p.line(w * 0.1, d * 0.74, w * 0.9, d * 0.74, 2).line(w * 0.14, d * 0.12, w * 0.86, d * 0.12, 2).line(w * 0.13, d * 0.47, w * 0.87, d * 0.47, 3);
+};
+
 /** First match wins. */
 const SYMBOLS: [RegExp, Draw][] = [
+  [/stage piano/i, piano], [/speaker/i, speaker], [/guitar/i, guitar], [/buffer tank/i, tank], [/battery cabinet|electrical cabinet/i, panelBox], [/^car$/i, car],
   [/waste corner/i, wasteCorner], [/storage corner/i, lidCorner], [/boiler corner/i, boilerCorner],
   [/griddle/i, griddle], [/fryer/i, fryer], [/drink urns/i, urns], [/ticket terminal/i, terminal],
   [/under-counter fridge|fridge/i, fridge], [/sauna heater/i, heater], [/sauna bench|changing bench|picnic|slat/i, slats],

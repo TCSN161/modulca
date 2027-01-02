@@ -9,6 +9,7 @@ import { annexType } from "./annexTypes";
 import {
   ANNEX_ENTRY_TYPES,
   allowedHeights,
+  annexPresets,
   annexStartCells,
   isAnnexStartable,
   placedModuleCount,
@@ -29,8 +30,9 @@ describe("5.17 'Vreau o anexă' entry", () => {
     expect(kinds).not.toContain("terrace-pergola");
     expect(kinds).not.toContain("other");
     const startable = ANNEX_ENTRY_TYPES.filter(isAnnexStartable).map((a) => a.kind);
-    expect(startable).toEqual(kinds.slice(0, 7));
-    for (const a of ANNEX_ENTRY_TYPES.filter(isAnnexStartable)) {
+    // 2 Jan 2027: the last four start from a ready model
+    expect(startable).toEqual(kinds);
+    for (const a of ANNEX_ENTRY_TYPES.filter((a) => isAnnexStartable(a) && !a.model)) {
       expect(getPresetsForType(a.roomType!).length).toBeGreaterThan(0);
     }
   });
@@ -86,8 +88,8 @@ describe("5.17 'Vreau o anexă' entry", () => {
   });
 
   it("every preset offered fits the walls of the automatically placed module", () => {
-    for (const a of ANNEX_ENTRY_TYPES.filter(isAnnexStartable)) {
-      for (const p of getPresetsForType(a.roomType!)) {
+    for (const a of ANNEX_ENTRY_TYPES.filter((a) => isAnnexStartable(a) && !a.model)) {
+      for (const p of annexPresets(a)) {
         useLandStore.setState(useLandStore.getInitialState(), true);
         startAnnexProject({ roomType: a.roomType!, height: "standard", presetId: p.id });
         const m = useDesignStore.getState().modules[0];
@@ -103,8 +105,8 @@ describe("5.17 'Vreau o anexă' entry", () => {
   });
 
   it("every annex preset has RO/EN/NL names", () => {
-    for (const a of ANNEX_ENTRY_TYPES.filter(isAnnexStartable)) {
-      for (const p of getPresetsForType(a.roomType!)) {
+    for (const a of ANNEX_ENTRY_TYPES.filter((a) => isAnnexStartable(a) && !a.model)) {
+      for (const p of annexPresets(a)) {
         expect(p.name?.ro && p.name.en && p.name.nl && p.about?.ro && p.about.nl).toBeTruthy();
       }
     }

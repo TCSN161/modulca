@@ -43,7 +43,7 @@ describe("5.19 E1 presets", () => {
       }
     }
     // lot 1 workshop presets keep their order
-    expect(getPresetsForType("workshop").map((p) => p.id)).toEqual(["workbench", "garden-shed", "creative"]);
+    expect(getPresetsForType("workshop").filter((p) => !p.onAsk).map((p) => p.id)).toEqual(["workbench", "garden-shed", "creative"]);
   });
 
   it.each(cases)("$name: no block / warn with its solid walls", ({ type, preset }) => {
@@ -76,7 +76,7 @@ describe("5.19 annex catalogue: groups and R9 routes", () => {
   it("the new types are palette types, startable from the entry, in order after lot 1", () => {
     for (const id of ["artist-studio", "garden-lounge"]) expect(MODULE_TYPES.some((m) => m.id === id)).toBe(true);
     const startable = ANNEX_ENTRY_TYPES.filter(isAnnexStartable).map((a) => a.kind);
-    expect(startable).toEqual(["gazebo", "summer-kitchen", "sauna", "shed-workshop", "garden-office", "artist-studio", "garden-lounge"]);
+    expect(startable).toEqual(["gazebo", "summer-kitchen", "sauna", "shed-workshop", "garden-office", "artist-studio", "garden-lounge", "bathroom", "technical", "garage", "gym"]);
   });
 
   it("every type but 'other' has a price group and a likely route", () => {

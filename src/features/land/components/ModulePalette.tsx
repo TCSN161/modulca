@@ -171,7 +171,7 @@ export default function ModulePalette() {
 
           {/* Category filter */}
           <div className="flex flex-wrap gap-1">
-            {(["house", "studio", "cabin", "office", "business"] as const).map((cat) => (
+            {(["house", "studio", "cabin", "annex", "office", "business"] as const).map((cat) => (
               <button
                 key={cat}
                 onClick={() => setPresetCategory(cat)}
