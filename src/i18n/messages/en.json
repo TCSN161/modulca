@@ -1671,12 +1671,16 @@
       "modelHeight": "Height in the model",
       "caption": "Concept, not a completed building. AI images based on our own 3D model: one 3 × 3 m module with a flat roof. People, setting and finishes are for guidance only.",
       "base": "A hatch that opens upwards, a serving counter and a separate staff door",
-      "services": "Power, water, ventilation and equipment are designed separately, for what you do. They are not included in the module.",
+      "equipment": "Power, water, ventilation and equipment are designed separately, for what you do. They are not included in the module.",
       "reuse": {
         "title": "Use it again",
         "hatch": "After the market, the festival or the season, the module can go to another place. Or it comes apart into panels and stays in storage until the next edition.",
         "tourism": "After the season, or when your plans change, the module can go to another place. Or it comes apart into panels and stays in storage until the next season.",
         "firms": "When the building work, the sale or the campaign ends, the module can go to your next project. Or it comes apart into panels and stays in storage until you need it again.",
+        "summer": "After the season, the module can go to another place. Or it comes apart into panels and stays in storage until next summer.",
+        "shops": "If the spot does not work, the module can go to another one. If it works well, you can add another module next to it.",
+        "events": "After the event, the module can go to the next one. Or it comes apart into panels and stays in storage until the next edition.",
+        "services": "If you move, the module can go to another place. If you have more customers, you can add another one next to it.",
         "limits": "Only if it is designed to come apart from the start. In each new place the paperwork is checked again. We do not have a built module yet, so we have not tried taking one apart ourselves."
       },
       "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
@@ -1707,6 +1711,53 @@
         "ask": "Ask the town hall which papers you need before you start. Water and drainage, sleeping in the building or sheltering a car can change them. The town hall and an architect confirm the exact rules for your place.",
         "contactTitle": "Tell us what you would like in your garden",
         "contactText": "Write to us with your idea, the town and how much room you have. A photo of the place helps."
+      },
+      "jump": {
+        "label": "Choose by use",
+        "home": "Home",
+        "business": "Kiosks and markets",
+        "summer": "Summer and food",
+        "shops": "Shops",
+        "events": "Events",
+        "tourism": "Tourism",
+        "firms": "Companies",
+        "services": "Services"
+      },
+      "summer": {
+        "title": "For ice cream, bars and the beach",
+        "text": "An ice cream kiosk, a bakery, a summer bar and a beach bar, made of one or two timber modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what you would sell, and where",
+        "contactText": "Write to us with the activity, the town and the period: all year or just a few weeks. A photo of the place helps."
+      },
+      "shops": {
+        "title": "For small shops",
+        "text": "A flower shop, souvenirs and press, parcels, a farm shop and tourist information, in one or two timber modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what you would sell, and where",
+        "contactText": "Write to us with the activity, the town and the period: all year or just a few weeks. A photo of the place helps."
+      },
+      "events": {
+        "title": "For festivals, weddings and fairs",
+        "text": "A bar, a stage, dressing rooms, toilets, a stand and a wedding pavilion, made of one or two modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "In Romania, public events can need extra papers, even for a temporary building. Commercial use normally needs a building permit. The town hall and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us which event you are planning",
+        "contactText": "Write to us with your idea, the town, the date and how many people you expect. A photo of the place helps."
+      },
+      "services": {
+        "title": "For salons, studios and workshops",
+        "text": "A barber shop, massage and yoga, photo and podcast, bicycle repair and pet grooming, in one or two modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "In Romania, a place where you receive customers normally needs a building permit. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what you do, and where",
+        "contactText": "Write to us with your activity, the town and how many customers you receive at once. A photo of the place helps."
       },
       "tourism": {
         "title": "For guesthouses, campsites and tourism",
@@ -1926,6 +1977,225 @@
           "note": "The model has no bathroom. Sleeping in it can change the papers you need: ask your local authority.",
           "metaTitle": "Garden room for a teenager",
           "metaDescription": "Bed and wardrobe in one module, desk and space for friends in the other, a few steps from the house. See the concept, 5.75 × 3 m."
+        },
+        "ice-cream": {
+          "name": "Ice cream and lemonade",
+          "tagline": "An ice cream kiosk with a glass case, lemonade and tables outside.",
+          "intro": "The ice cream is on view in a glass case on the counter. Next to it are two lemonade jars, and at the back there are shelves for cones, cups and fruit. The seller comes in through a side door and faces the customers.",
+          "fit1": "A glass case with twelve flavours",
+          "fit2": "Two lemonade jars with taps",
+          "fit3": "A work top and two shelves",
+          "note": "The sink, drainage and ventilation are not in the model. Hygiene rules are checked before the design.",
+          "metaTitle": "Timber ice cream kiosk, one 9 m² module",
+          "metaDescription": "Concept for an ice cream kiosk in one timber module, 3 × 3 m: a glass case with twelve flavours, lemonade by the glass and tables with parasols in the park."
+        },
+        "bakery": {
+          "name": "Pretzel and pastry bakery",
+          "tagline": "A small shop where customers can watch the dough being made.",
+          "intro": "One module is for kneading and baking, behind a large window. The other is the shop, with bread rings on the wall and warm pastries on the counter. A wide opening connects the two rooms.",
+          "fit1": "A three-deck oven and a tray rack",
+          "fit2": "A work table at the window",
+          "fit3": "A counter with a glass screen and bread shelves",
+          "note": "The sink, drainage and ventilation are not in the model. Hygiene rules are checked before the design.",
+          "metaTitle": "Modular pretzel and pastry bakery, 17.25 m²",
+          "metaDescription": "Concept for a bakery made of two timber modules, 5.75 × 3 m: a bakehouse with a window to the street, a three-deck oven and a shop with a counter."
+        },
+        "summer-bar": {
+          "name": "Summer bar with terrace",
+          "tagline": "A garden bar with a covered corner and shaded tables.",
+          "intro": "One module is the bar room, with its own door and window. The second is open, with stools at the bar window and a sofa in the shade. In front there is a timber terrace with tables, parasols and lights.",
+          "fit1": "A bar with shelves, fridge and taps",
+          "fit2": "Three stools and a sofa under the roof",
+          "fit3": "A terrace with three tables",
+          "note": "The sink, drainage and ventilation are not in the model. Hygiene rules are checked before the design.",
+          "metaTitle": "Summer bar with terrace, two timber modules",
+          "metaDescription": "Concept for a summer bar made of two timber modules, 5.75 × 3 m: a bar window, a covered corner with stools and a sofa, a terrace with tables and parasols."
+        },
+        "beach-bar": {
+          "name": "Changing rooms and beach bar",
+          "tagline": "Two changing cabins and a shaded bar, right on the beach.",
+          "intro": "One module has two separate cabins, each with a louvred door and a bench. The other is a bar open to the beach, with stools in the shade. At the end there is an outdoor shower.",
+          "fit1": "Two changing cabins with a bench",
+          "fit2": "A bar with three stools and shelves",
+          "fit3": "An outdoor shower and a towel rail",
+          "note": "Buildings on a beach have their own rules. The changing cabins are not for wheelchair users.",
+          "metaTitle": "Changing rooms and beach bar, two modules",
+          "metaDescription": "Concept for the beach made of two timber modules, 5.75 × 3 m: two changing cabins, a shaded bar with three stools and an outdoor shower."
+        },
+        "festival-bar": {
+          "name": "Festival bar",
+          "tagline": "A corner bar, open on two sides, for quick service.",
+          "intro": "The bar top runs around the corner, so people can order from two sides. Inside there are two sets of taps, a fridge and room for kegs. Staff come in through a door on the opposite side.",
+          "fit1": "An L-shaped bar with two sets of taps",
+          "fit2": "A fridge and bottle shelves",
+          "fit3": "Room for six kegs",
+          "note": "The sink, drainage and ventilation are not in the model. Hygiene rules are checked before the design.",
+          "metaTitle": "Modular festival bar, open on two sides",
+          "metaDescription": "Concept for a festival bar in one timber module, 3 × 3 m: an L-shaped bar open on two sides, two sets of taps, a fridge and room for six kegs."
+        },
+        "small-stage": {
+          "name": "Small stage and DJ booth",
+          "tagline": "The band on one side, the DJ on the other, under one roof.",
+          "intro": "Two open modules side by side make a small stage for a square, a garden or a courtyard. The drums and the singer fit on the left, the DJ desk on the right. The back wall hides the cables, and the lights sit under the front beam.",
+          "fit1": "A drum kit and a microphone",
+          "fit2": "A 1.80 m DJ desk",
+          "fit3": "Eight lights under the beam",
+          "note": "This is an open frame. An engineer must calculate wind resistance and anchoring.",
+          "metaTitle": "Small modular stage with a DJ booth",
+          "metaDescription": "A covered stage made of two modules, with room for a small band and a DJ. 5.75 × 3 m, 2.48 m high. See the concept for your own event."
+        },
+        "dressing-rooms": {
+          "name": "Artists' dressing rooms",
+          "tagline": "Two rooms, two doors, a quiet moment before the stage.",
+          "intro": "Each module is a separate room with its own door and a solid wall in between. Inside there is a table with a lit mirror and a rail for costumes. The window sits high and has a curtain, so light comes in and people do not look in.",
+          "fit1": "Two tables with a lit mirror",
+          "fit2": "Two clothes rails for costumes",
+          "fit3": "One stool at each mirror",
+          "metaTitle": "Artists' dressing rooms in two modules",
+          "metaDescription": "Two separate dressing rooms with lit mirrors and space for costumes, in two timber modules. See the concept for your own festival or stage."
+        },
+        "event-toilets": {
+          "name": "Event toilet block",
+          "tagline": "Three cubicles with their own doors and separate basins, so the queue keeps moving.",
+          "intro": "The first module has three toilet cubicles, each with its own door to the outside. The second is open and covered, with three basins and lit mirrors. People washing their hands stay out of the way of those waiting.",
+          "fit1": "Three toilet cubicles",
+          "fit2": "Three basins with mirrors",
+          "fit3": "Soap, paper towels and a bin",
+          "note": "None of the cubicles is for wheelchair users. If you need one, it takes more room.",
+          "metaTitle": "Modular toilet block for events",
+          "metaDescription": "Three toilet cubicles and three basins under one roof, in two timber modules. 5.75 × 3 m. See the concept for your own event."
+        },
+        "fair-stand": {
+          "name": "Fair and exhibition stand",
+          "tagline": "Open on two sides, so people walk in without asking.",
+          "intro": "One module, open at the front and on one side, with two solid walls for your products. The counter stands at the entrance and the long shelf at the back. There is still room for a high table where you can talk to a customer.",
+          "fit1": "A 1.25 m counter",
+          "fit2": "A 2.40 m shelf for samples",
+          "fit3": "A high table with a stool",
+          "note": "This is an open frame. An engineer must calculate wind resistance and anchoring.",
+          "metaTitle": "Timber fair stand, 3 × 3 m",
+          "metaDescription": "A stand open on two sides, with a counter, a sample shelf and a table for talks, in one 3 × 3 m module. See the concept for your own fair."
+        },
+        "wedding-pavilion": {
+          "name": "Wedding pavilion",
+          "tagline": "A place to say yes, with a roof in case it rains.",
+          "intro": "One open module, with light curtains and flowers, becomes the place for the ceremony. The couple stand under the roof and the guests sit outside, on both sides of the aisle. After the ceremony the same pavilion can hold the cake or the photo corner.",
+          "fit1": "The couple and a small ceremony table",
+          "fit2": "A wooden ring with flowers",
+          "fit3": "Curtains at the sides",
+          "note": "This is an open frame. An engineer must calculate wind resistance and anchoring.",
+          "metaTitle": "Timber wedding pavilion, 3 × 3 m",
+          "metaDescription": "An open pavilion for the ceremony, with curtains and room for flowers, in one 3 × 3 m module. See the concept and picture it in your garden."
+        },
+        "barber-shop": {
+          "name": "Barber shop and salon",
+          "tagline": "Two working chairs, a wash unit and a comfortable place to wait.",
+          "intro": "One module is for work: two chairs, two lit mirrors and a long counter for tools. The other holds the wash unit, the towel shelf and the waiting sofa. The glass door between them keeps some of the noise away from those who wait.",
+          "fit1": "Two barber chairs with mirrors",
+          "fit2": "A wash unit with a seat",
+          "fit3": "A sofa for waiting",
+          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp.",
+          "metaTitle": "Barber shop and salon in two modules",
+          "metaDescription": "A small salon with two work places, a wash unit and a waiting area, in two timber modules. 5.75 × 3 m. See the concept for your own business."
+        },
+        "massage-yoga": {
+          "name": "Massage and yoga studio",
+          "tagline": "One room for massage, one for movement, with greenery at the window.",
+          "intro": "The massage room has curtains, warm light and free space on both sides of the table. The yoga room is bright, with glass on two sides and room for two mats. Use them one at a time or both at once.",
+          "fit1": "A massage table",
+          "fit2": "Two yoga mats laid out",
+          "fit3": "Shelves for towels and accessories",
+          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp.",
+          "metaTitle": "Massage and yoga studio in two modules",
+          "metaDescription": "A massage room and a yoga room with a glass door in between, in two timber modules. 5.75 × 3 m. See the concept for your own studio."
+        },
+        "photo-podcast-studio": {
+          "name": "Photo and podcast studio",
+          "tagline": "Take photos on one side, record on the other.",
+          "intro": "The first module has a paper backdrop, two lights and room for the camera. The second has a round table, two microphones and soft panels on the wall. The door between them closes when you record.",
+          "fit1": "A 1.75 m wide backdrop and two lights",
+          "fit2": "A table with two microphones",
+          "fit3": "Soft wall panels",
+          "note": "The soft panels reduce echo in the room, but they do not stop noise from outside. The model has no toilet, and there is a step at the entrance.",
+          "metaTitle": "Photo and podcast studio in two modules",
+          "metaDescription": "A photo corner with backdrop and lights and a podcast room for two, in two timber modules. 5.75 × 3 m. See the concept for your own project."
+        },
+        "bike-repair": {
+          "name": "Bicycle repair shop",
+          "tagline": "Take the bike in at the counter and fix it next door, in the open air.",
+          "intro": "The left module is a small closed shop with a counter and shelves for parts. The right one is a covered workshop, open at the front, with a workbench and a repair stand. Bikes roll up a wide ramp, so nobody has to lift them.",
+          "fit1": "A repair stand",
+          "fit2": "A 2.20 m workbench with a tool board",
+          "fit3": "A counter and shelves for parts",
+          "note": "The shop has a step, the workshop has a ramp. The model has no toilet.",
+          "metaTitle": "Bicycle repair shop in two modules",
+          "metaDescription": "A small shop with a counter and a covered workshop with a ramp, in two timber modules. 5.75 × 3 m. See the concept for your own repair shop."
+        },
+        "pet-grooming": {
+          "name": "Pet grooming salon",
+          "tagline": "The bath, the grooming table and the shelves, a few steps apart.",
+          "intro": "A single module is enough for a small salon that takes one animal at a time. The bath is raised, so you do not work bent over, and it has a step for the dog. The grooming table stands near the window, with room to walk around.",
+          "fit1": "A raised bath with a step",
+          "fit2": "A grooming table with an arm",
+          "fit3": "Shelves for towels and shampoo",
+          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp.",
+          "metaTitle": "Pet grooming salon, 3 × 3 m",
+          "metaDescription": "A small grooming salon with a raised bath and a grooming table, in one single 3 × 3 m timber module. See the concept for your own business."
+        },
+        "flower-shop": {
+          "name": "Flower shop",
+          "tagline": "A small flower shop with flowers on view and a table for making bouquets.",
+          "intro": "The flowers stand in buckets on steps, outside and inside, so they can be seen from the street. The bouquet table faces the entrance. At the back there are shelves for pots and vases.",
+          "fit1": "A work table for bouquets",
+          "fit2": "Stepped stands with flower buckets",
+          "fit3": "Three shelves for pots and vases",
+          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp.",
+          "metaTitle": "Timber flower shop, one 9 m² module",
+          "metaDescription": "Concept for a flower shop in one timber module, 3 × 3 m: flowers on steps by the entrance, a bouquet table, shelves for pots and a wide glass door."
+        },
+        "souvenir-press": {
+          "name": "Souvenirs and press",
+          "tagline": "A small shop for postcards, magazines and keepsakes.",
+          "intro": "Magazines cover a whole wall, and the postcards are on two spinning stands by the entrance. On the counter and the shelves there are little houses, mugs and glass domes. The seller faces the door.",
+          "fit1": "A wall with five rows of magazines",
+          "fit2": "A counter and three shelves",
+          "fit3": "Two spinning postcard stands",
+          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp.",
+          "metaTitle": "Souvenir and press shop, one 9 m² module",
+          "metaDescription": "Concept for a souvenir and press shop in one timber module, 3 × 3 m: a magazine wall, postcard stands, a counter and a wide glass door."
+        },
+        "parcel-point": {
+          "name": "Parcel pick-up point",
+          "tagline": "Parcel lockers and a staffed window under one canopy.",
+          "intro": "The lockers have their own screen and open from the outside. Next to them, a member of staff can take in or hand over parcels at the window. Shelves cover the back wall, and staff have a separate door.",
+          "fit1": "A wall of lockers with a screen",
+          "fit2": "A window with a counter",
+          "fit3": "Five levels of parcel shelves",
+          "note": "There is a step at the entrance. A place open to everyone also needs a ramp to be designed.",
+          "metaTitle": "Modular parcel pick-up point, 9 m²",
+          "metaDescription": "Concept for a parcel point in one timber module, 3 × 3 m: lockers with a screen, a window with a counter, five levels of shelves and a canopy in front."
+        },
+        "farm-shop": {
+          "name": "Farm gate shop",
+          "tagline": "A self-service shop for what the farm produces.",
+          "intro": "The open module has sloping crates of vegetables and fruit under a roof. The closed module has a glass-door fridge for milk, cheese and eggs, shelves of jars and a table with scales. Customers pick what they want themselves.",
+          "fit1": "Eight sloping crates for vegetables and fruit",
+          "fit2": "A glass-door fridge",
+          "fit3": "Shelves of jars and a table with scales",
+          "note": "Milk, cheese and eggs have their own hygiene rules. The model has no toilet, and there is a step at the entrance.",
+          "metaTitle": "Modular farm gate shop, 17.25 m²",
+          "metaDescription": "Concept for a farm shop made of two timber modules, 5.75 × 3 m: vegetable crates under a roof, a fridge for milk and eggs, shelves and scales."
+        },
+        "tourist-info": {
+          "name": "Tourist information point",
+          "tagline": "A small place where visitors pick up a map and find out what to see.",
+          "intro": "The adviser stands at a desk facing the entrance. The back wall holds leaflets and pictures of the area, and there is a bench by the window. The large map is outside, on the end wall.",
+          "fit1": "A desk for one adviser",
+          "fit2": "A wall with five rows of leaflets",
+          "fit3": "A bench and a large map outside",
+          "note": "There is a step at the entrance. A place open to everyone also needs a ramp to be designed.",
+          "metaTitle": "Modular tourist information point, 9 m²",
+          "metaDescription": "Concept for a tourist information point in one timber module, 3 × 3 m: a desk, a leaflet wall, a bench and a large map on the outside wall."
         }
       }
     },

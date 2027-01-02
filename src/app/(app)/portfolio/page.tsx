@@ -9,7 +9,7 @@ import { getTranslations } from "next-intl/server";
 import Footer from "@/features/shared/components/Footer";
 import SiteHeader from "@/features/showcase/components/SiteHeader";
 import UseCard, { USE_GRID } from "@/features/showcase/components/UseCard";
-import BusinessSection from "@/features/showcase/components/BusinessCard";
+import BusinessSection, { ConceptJumps } from "@/features/showcase/components/BusinessCard";
 import LifeCard from "@/features/showcase/components/LifeCard";
 import { PackageNote } from "@/features/showcase/components/UseGroups";
 import ContactSection from "@/features/showcase/components/Contact";
@@ -32,6 +32,7 @@ export default function ConceptsPage() {
           <p className="label-caps mb-3">{t("concepts.label")}</p>
           <h1 className="mb-4 text-3xl font-bold tracking-heading text-brand-charcoal md:text-4xl">{t("concepts.title")}</h1>
           <p className="text-base leading-relaxed text-brand-gray">{t("concepts.subtitle")}</p>
+          <ConceptJumps />
         </section>
         <section className="mx-auto max-w-6xl px-4 pb-8">
           <div className={USE_GRID}>

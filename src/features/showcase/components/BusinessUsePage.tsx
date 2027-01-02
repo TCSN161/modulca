@@ -19,7 +19,7 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
   const name = item("name");
   const subject = t("contact.subjectUse", { name });
   /** Texts that differ between the serving hatch and the other groups. */
-  const own = (key: "caption" | "base" | "permit" | "ask" | "contactTitle" | "contactText") => t(use.group ? `business.${use.group}.${key}` : `business.${key}`);
+  const own = (key: "caption" | "base" | "permit" | "contactTitle" | "contactText") => t(use.group ? `business.${use.group}.${key}` : `business.${key}`);
   const { modules, widthM, depthM, areaM2, insideM2, heightM } = businessSize(use);
   const facts = [
     { label: t("detail.exterior"), value: `${fmt.number(widthM)} × ${fmt.number(depthM)} m` },
@@ -70,7 +70,7 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
                   <li key={text} className="flex gap-2"><span className="text-brand-olive-700">✓</span>{text}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t(use.group === "home" ? "business.home.services" : "business.services")}</p>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t(use.group === "home" ? "business.home.services" : "business.equipment")}</p>
               {t.has(`business.items.${use.slug}.note`) && <p className="mt-3 text-sm leading-relaxed text-brand-charcoal">{item("note")}</p>}
               {use.group !== "home" && (
                 <>
@@ -83,7 +83,7 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
             <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
               <h2 className="mb-3 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.route")}</h2>
               <span className="inline-block rounded-full bg-orange-100 px-2.5 py-1 text-[11px] font-semibold leading-tight text-orange-900">{t(use.askPermit ? "route.unclear.chip" : "route.permit.chip")}</span>
-              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{own(use.askPermit ? "ask" : "permit")}</p>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{use.askPermit ? t(`business.${use.group === "home" ? "home" : "tourism"}.ask`) : own("permit")}</p>
               <p className="mt-3 text-xs leading-relaxed text-brand-gray">{t("route.disclaimer")}</p>
             </div>
           </div>

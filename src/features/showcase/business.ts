@@ -12,7 +12,7 @@ import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
  * metadata); the first one is the picture on the card. `file` is also the caption:
  * showcase.life.scenes.<file>. Texts: showcase.business.items.<slug>.
  *
- * 1 Jan 2027: more groups, without the hatch: tourism, companies, more ideas for the home.
+ * 1 Jan 2027: more groups, without the hatch: tourism, companies, home, summer, small shops, events, services.
  * A file called "model-…" is a plain rendering of the 3D model, without AI: it gets the "3D rendering" label.
  */
 export interface BusinessUse {
@@ -20,9 +20,11 @@ export interface BusinessUse {
   /** "<scene>-glazed" = the second variant (waiting area closed with glass), a set of its own on the page. */
   pictures: string[];
   /** Without a group: a module with a serving hatch. */
-  group?: "tourism" | "firms" | "home";
+  group?: "tourism" | "firms" | "home" | "summer" | "shops" | "events" | "services";
   /** 3 × 3 m modules in a row; 1 when missing. */
   modules?: number;
+  /** An open frame, without an inside to measure. */
+  open?: boolean;
   /** May stand in a private garden: the page says "ask the town hall" instead of "usually needs a permit". */
   askPermit?: boolean;
 }
@@ -48,6 +50,26 @@ export const BUSINESS_USES: BusinessUse[] = [
   { slug: "garden-bathroom", group: "home", askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "carport", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
   { slug: "teen-room", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "ice-cream", group: "summer", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "bakery", group: "summer", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "summer-bar", group: "summer", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "beach-bar", group: "summer", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "festival-bar", group: "events", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "small-stage", group: "events", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "dressing-rooms", group: "events", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "event-toilets", group: "events", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "fair-stand", group: "events", open: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "wedding-pavilion", group: "events", open: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "barber-shop", group: "services", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "massage-yoga", group: "services", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "photo-podcast-studio", group: "services", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "bike-repair", group: "services", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "pet-grooming", group: "services", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "flower-shop", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "souvenir-press", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "parcel-point", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "farm-shop", group: "shops", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "tourist-info", group: "shops", pictures: ["model-light", "model-dark", "model-angle"] },
 ];
 
 export const isModelPicture = (file: string) => file.startsWith("model-");
@@ -56,9 +78,9 @@ export const isModelPicture = (file: string) => file.startsWith("model-");
  * Outside size by the same rule as every other page (neighbours share one wall), height as in the 3D model
  * behind the pictures. Inside only for one closed module, with the 0.25 m walls of layouts.ts.
  */
-export function businessSize({ modules = 1 }: Pick<BusinessUse, "modules">) {
+export function businessSize({ modules = 1, open }: Pick<BusinessUse, "modules" | "open">) {
   const cells = Array.from({ length: modules }, (_, col) => ({ row: 0, col }));
-  return { modules, widthM: rowLength(modules), depthM: 3, areaM2: builtAreaM2(cells), insideM2: modules === 1 ? 6.25 : null, heightM: 2.48 };
+  return { modules, widthM: rowLength(modules), depthM: 3, areaM2: builtAreaM2(cells), insideM2: modules === 1 && !open ? 6.25 : null, heightM: 2.48 };
 }
 
 export const findBusinessUse = (slug: string | null | undefined) => BUSINESS_USES.find((b) => b.slug === slug);
