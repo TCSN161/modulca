@@ -2135,7 +2135,7 @@
       "title": "Pentru afaceri și evenimente",
       "text": "Același modul din lemn, cu o trapă care se deschide în sus și un blat de servire. Sunt concepte: nu am construit încă niciunul.",
       "homeLink": "Ai o afacere, o pensiune sau organizezi evenimente? Vezi conceptele",
-      "back": "Toate conceptele pentru afaceri",
+      "back": "Toate conceptele",
       "cardLine": "Concept · de regulă cu autorizație",
       "inside": "La interior",
       "modelHeight": "Înălțime în model",
@@ -2153,6 +2153,8 @@
         "shops": "Dacă locul nu merge, modulul se poate duce în altul. Dacă merge bine, poți adăuga unul lângă el.",
         "events": "După eveniment, modulul se poate duce la următorul. Ori se desface în panouri și stă în depozit până la ediția următoare.",
         "services": "Dacă te muți, modulul se poate duce în alt loc. Dacă ai mai mulți clienți, poți adăuga unul lângă el.",
+        "community": "Dacă nevoile se schimbă, modulul se poate duce în alt loc. Dacă vin mai mulți oameni, poți adăuga unul lângă el.",
+        "farm": "Dacă muți ferma sau îți schimbi planurile, modulul se poate duce în alt loc. Dacă ai nevoie de mai mult, poți adăuga unul lângă el.",
         "limits": "Numai dacă e proiectat demontabil de la început. În fiecare loc nou se verifică din nou actele. Nu avem încă un modul construit, deci nu am încercat noi demontarea."
       },
       "permit": "Folosirea comercială cere de regulă autorizație de construire, chiar și temporar. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
@@ -2175,7 +2177,7 @@
       },
       "home": {
         "title": "Alte idei pentru acasă",
-        "text": "Seră, magazie de biciclete, baie de grădină, carport și cameră pentru adolescent. Sunt concepte: nu am construit încă niciunul.",
+        "text": "Seră, magazie de biciclete, baie de grădină, carport, cameră pentru adolescent, cramă, cameră de film, locuință pentru părinți și coteț. Sunt concepte: nu am construit încă niciunul.",
         "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa, mobila și mașina nu fac parte din modul.",
         "base": "Fațadă din lemn deschis sau închis la culoare",
         "services": "Curentul, apa, canalizarea și dotările se proiectează separat. Nu sunt incluse în modul.",
@@ -2188,6 +2190,7 @@
         "label": "Alege după folosire",
         "areaHome": "Acasă",
         "areaBusiness": "Afaceri și evenimente",
+        "areaCommunity": "Comunitate și fermă",
         "annexes": "Anexe de grădină",
         "home": "Alte idei pentru acasă",
         "business": "Ghișeu și târguri",
@@ -2196,7 +2199,9 @@
         "events": "Evenimente",
         "tourism": "Turism",
         "firms": "Firme",
-        "services": "Servicii"
+        "services": "Servicii",
+        "community": "Comunitate",
+        "farm": "Fermă"
       },
       "summer": {
         "title": "Pentru gelaterii, baruri și plajă",
@@ -2216,6 +2221,26 @@
         "contactTitle": "Spune-ne ce ai vrea să vinzi și unde",
         "contactText": "Scrie-ne activitatea, localitatea și perioada: tot anul sau numai câteva săptămâni. O poză cu locul ne ajută."
       },
+      "community": {
+        "title": "Pentru primării, școli și cluburi",
+        "text": "Vestiare, punct de informare, stație de autobuz, clasă în aer liber, prim ajutor și adăpost de urgență, din unul până la trei module. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "O clădire pentru public cere de regulă autorizație de construire. Pe teren public mai trebuie și acordul celui care îl administrează. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce îi trebuie comunității tale",
+        "contactText": "Scrie-ne ce vrei să faci, localitatea și câți oameni îl folosesc. O poză cu locul ne ajută."
+      },
+      "farm": {
+        "title": "Pentru fermă și animale",
+        "text": "Grajd mic, cameră de miere și cameră frigorifică, din două module. Sunt concepte: nu am construit încă niciunul.",
+        "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
+        "base": "Fațadă din lemn deschis sau închis la culoare",
+        "permit": "Întreabă la primărie ce acte îți trebuie, înainte să începi. Animalele, alimentele și vânzarea au reguli proprii, pe lângă cele pentru clădire. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "askLine": "Concept · întreabă la primărie ce acte cere",
+        "ask": "Întreabă la primărie ce acte îți trebuie, înainte să începi. Animalele, alimentele și vânzarea au reguli proprii, pe lângă cele pentru clădire. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
+        "contactTitle": "Spune-ne ce îți trebuie la fermă",
+        "contactText": "Scrie-ne ce vrei să faci, localitatea și ce animale sau produse ai. O poză cu locul ne ajută."
+      },
       "events": {
         "title": "Pentru festivaluri, nunți și târguri",
         "text": "Bar, scenă, cabine pentru artiști, toalete, stand și pavilion pentru nuntă, din unul sau două module. Sunt concepte: nu am construit încă niciunul.",
@@ -2227,7 +2252,7 @@
       },
       "services": {
         "title": "Pentru saloane, studiouri și ateliere",
-        "text": "Frizerie, masaj și yoga, foto și podcast, service de biciclete și salon pentru animale, din unul sau două module. Sunt concepte: nu am construit încă niciunul.",
+        "text": "Frizerie, masaj și yoga, foto și podcast, service de biciclete, salon pentru animale și spălătorie auto, din unul sau două module. Sunt concepte: nu am construit încă niciunul.",
         "caption": "Concept, nu o construcție realizată. Imaginile cu eticheta AI sunt făcute cu AI, după modelul nostru 3D. Oamenii, decorul și finisajele sunt orientative. Terasa și mobila nu fac parte din modul.",
         "base": "Fațadă din lemn deschis sau închis la culoare",
         "permit": "Un spațiu în care primești clienți cere de regulă autorizație de construire. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
@@ -2236,7 +2261,7 @@
       },
       "tourism": {
         "title": "Pentru pensiuni, campinguri și turism",
-        "text": "Cabane, recepție, saună și casă de piscină, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
+        "text": "Cabane, recepție, saună, casă de piscină și punct de închirieri, din unul sau două module din lemn. Sunt concepte: nu am construit încă niciunul.",
         "caption": "Concept, nu o construcție realizată. Imagini făcute cu AI, după modelul nostru 3D: module de 3 × 3 m, cu acoperiș plat. Oamenii, decorul și finisajele sunt orientative. Terasa, piscina, ciubărul și mobila nu fac parte din modul.",
         "base": "Fațadă din lemn deschis sau închis la culoare",
         "permit": "Cazarea și folosirea comercială cer de regulă autorizație de construire. Activitatea poate cere și alte avize. Regulile exacte pentru locul tău le confirmă primăria și un arhitect.",
@@ -2671,6 +2696,171 @@
           "note": "Intrarea are treaptă. Pentru un loc deschis tuturor mai trebuie proiectată o rampă.",
           "metaTitle": "Punct de informare turistică modular, 9 m²",
           "metaDescription": "Concept de punct de informare turistică într-un modul de lemn, 3 × 3 m: birou, perete cu pliante, bancă și o hartă mare pe peretele de afară."
+        },
+        "wine-cellar": {
+          "name": "Cramă și cameră de degustare",
+          "tagline": "Sticlele într-o parte, prietenii la masă în cealaltă.",
+          "intro": "Într-un modul stă crama: un raft pe tot peretele și două butoaie folosite ca mese. În celălalt este camera de degustare, cu o masă înaltă, patru scaune și un dulap lung pentru pahare. Ușa de sticlă le ține separate, dar crama se vede mereu de la masă.",
+          "fit1": "Un raft cu loc pentru 280 de sticle",
+          "fit2": "O masă înaltă cu patru scaune",
+          "fit3": "Un dulap lung cu două polițe",
+          "note": "Modelul nu are răcire, control al umidității, chiuvetă sau toaletă. Dacă primești clienți, actele pot fi altele.",
+          "metaTitle": "Cramă și cameră de degustare din două module",
+          "metaDescription": "O cramă cu raft pe tot peretele și o cameră de degustare, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru curtea ta."
+        },
+        "cinema-games-room": {
+          "name": "Cameră de film și jocuri",
+          "tagline": "Filmul într-o cameră, jocurile în cealaltă, fără să deranjezi casa.",
+          "intro": "Camera de film are un ecran de doi metri, canapea, draperii și lumini calde. În camera de jocuri încap o masă de fotbal, o țintă pentru săgeți și rafturi cu jocuri. Ușa de sticlă dintre ele se închide când începe filmul.",
+          "fit1": "Un ecran lat de 2 m, cu canapea",
+          "fit2": "O masă de fotbal",
+          "fit3": "Două polițe pentru jocuri",
+          "note": "Modelul nu este izolat special împotriva zgomotului, iar ventilația nu este desenată.",
+          "metaTitle": "Cameră de film și jocuri în grădină",
+          "metaDescription": "O cameră de film cu ecran de 2 m și una de jocuri, în două module de lemn în grădină. 5,75 × 3 m. Vezi conceptul pentru familia ta."
+        },
+        "parents-home": {
+          "name": "Locuință mică pentru părinți",
+          "tagline": "Aproape de familie, cu ușa și liniștea lor.",
+          "intro": "Trei module în rând: dormitorul, camera de zi cu o bucătărie mică și baia. Ușile glisează și sunt largi, iar în baie este loc de întoarcere de 1,5 × 1,5 m și un duș fără prag. O rampă lină duce la terasa din față.",
+          "fit1": "Un dormitor cu pat de 1,50 m și dulap",
+          "fit2": "O cameră de zi cu bucătărie mică",
+          "fit3": "O baie cu duș fără prag",
+          "note": "Înălțimea camerelor, încălzirea și ventilația se stabilesc la proiect. Nu am verificat modelul după un standard pentru scaun rulant.",
+          "metaTitle": "Locuință mică pentru părinți, din trei module",
+          "metaDescription": "Dormitor, cameră de zi cu bucătărie mică și baie fără prag, în trei module de lemn. 8,50 × 3 m. Vezi conceptul pentru părinții tăi."
+        },
+        "animal-shelter": {
+          "name": "Coteț și adăpost pentru animale",
+          "tagline": "Găinile într-o parte, caprele sau oile în cealaltă.",
+          "intro": "În stânga este un coteț închis, cu plasă în față, cuibare, stinghii și o ușă mică pentru găini. În dreapta este un adăpost deschis, cu paie, iesle și jgheab pentru apă. Ușa mare te lasă să intri în coteț în picioare, ca să cureți ușor.",
+          "fit1": "Șase cuibare și trei stinghii",
+          "fit2": "O iesle și un jgheab pentru apă",
+          "fit3": "Loc pentru baloți de paie",
+          "note": "Numărul de animale și distanța față de case au reguli locale. Întreabă la primărie.",
+          "metaTitle": "Coteț și adăpost pentru animale, din module",
+          "metaDescription": "Un coteț cu cuibare și un adăpost deschis cu iesle, sub același acoperiș, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru curtea ta."
+        },
+        "rental-point": {
+          "name": "Punct de închirieri",
+          "tagline": "Biciclete, schiuri și caiace, pe rând, după anotimp.",
+          "intro": "În modulul închis sunt tejgheaua, căștile, ghetele și schiurile. În cel deschis stau bicicletele și două caiace agățate pe perete. O rampă lată ajută la scos bicicletele, iar vara și iarna schimbi numai echipamentul, nu și locul.",
+          "fit1": "O tejghea cu raft pentru căști și ghete",
+          "fit2": "Două biciclete și două caiace sub acoperiș",
+          "fit3": "Un rastel pentru cinci perechi de schiuri",
+          "note": "Modelul nu are toaletă, iar rampa este scurtă: bună pentru biciclete, prea abruptă pentru scaun rulant.",
+          "metaTitle": "Punct de închirieri: biciclete, schiuri, caiace",
+          "metaDescription": "Un loc mic de închiriat biciclete, schiuri și caiace, din două module de lemn, unul deschis. 5,75 × 3 m. Vezi conceptul pentru afacerea ta."
+        },
+        "car-wash": {
+          "name": "Spălătorie auto și încărcare electrică",
+          "tagline": "Un acoperiș pentru o mașină, cu apă la un capăt și priză la celălalt.",
+          "intro": "Acoperișul are numai stâlpi și un perete la capăt, deci intri și lucrezi ușor în jurul mașinii. Pe perete stau spălătorul cu presiune și furtunul, iar pe jos sunt două rigole pentru apă. Stâlpul de încărcare stă separat, în afara locului de spălat.",
+          "fit1": "O mașină de până la 4,40 m, ca în desen",
+          "fit2": "Un spălător de perete cu furtun",
+          "fit3": "Un stâlp de încărcare, separat",
+          "note": "Apa murdară are nevoie de un separator, care nu este în model. Locul stâlpului de încărcare îl hotărăsc proiectantul și un electrician. Este un cadru deschis: vântul și ancorarea le calculează un inginer.",
+          "metaTitle": "Spălătorie auto cu încărcare, din două module",
+          "metaDescription": "Un acoperiș deschis pentru spălat și încărcat o mașină, din două module de lemn. 5,75 × 3 m, înălțime 2,48 m. Vezi conceptul pentru locul tău."
+        },
+        "sports-club": {
+          "name": "Club sportiv, vestiare",
+          "tagline": "Două vestiare și un loc acoperit pentru mingi, pentru un club mic.",
+          "intro": "Fiecare echipă are vestiarul ei, cu bancă în L, cuiere și raft sus. Între ele este un modul deschis, cu raft de mingi, tablă de tactică și bancă. Ferestrele vestiarelor sunt sus, iar ușile dau spre terasă.",
+          "fit1": "Două vestiare cu bancă și cuiere",
+          "fit2": "Raft pentru mingi",
+          "fit3": "Tablă de tactică și bancă sub acoperiș",
+          "note": "Modelul nu are dușuri, toalete sau ventilație, iar ușile vestiarelor dau direct spre terasă. Spune-ne ce îți trebuie.",
+          "metaTitle": "Vestiare modulare pentru club sportiv, 25,5 m²",
+          "metaDescription": "Concept de vestiare pentru un club sportiv din trei module de lemn, 8,5 × 3 m: două vestiare cu bancă și cuiere și un loc acoperit pentru mingi."
+        },
+        "town-hall-point": {
+          "name": "Punct de informare primărie",
+          "tagline": "Un loc mic unde oamenii depun cereri și primesc răspunsuri.",
+          "intro": "La stânga sunt două birouri, unul înalt și unul jos, cu loc pentru genunchi. Funcționarii stau cu fața la oameni. La dreapta este așteptarea, cu scaune, formulare și un panou de anunțuri. La intrare este desenată o rampă cu balustradă.",
+          "fit1": "Două birouri pentru funcționari",
+          "fit2": "Trei scaune de așteptare",
+          "fit3": "Suport pentru formulare și panou de anunțuri",
+          "note": "Modelul nu are toaletă. Rampa este desenată, dar trebuie verificată la proiect după reguli.",
+          "metaTitle": "Punct de informare pentru primărie, 17,25 m²",
+          "metaDescription": "Concept de punct de informare pentru primărie din două module de lemn, 5,75 × 3 m: două birouri, loc de așteptare, formulare și rampă la intrare."
+        },
+        "bus-stop": {
+          "name": "Stație de autobuz",
+          "tagline": "Un adăpost deschis, cu bancă lungă și geam spre drum.",
+          "intro": "Banca are spătar și două cotiere. Peretele din stânga este aproape tot din sticlă, ca să se vadă cine vine, iar lângă el este o bară de sprijin. Partea din dreapta este deschisă și duce la o rampă.",
+          "fit1": "Bancă lungă cu spătar",
+          "fit2": "Bară de sprijin",
+          "fit3": "Panou pentru orar lângă adăpost",
+          "note": "Este un cadru deschis: vântul și ancorarea trebuie calculate de un inginer. Rampa se verifică la proiect.",
+          "metaTitle": "Stație de autobuz modulară din lemn, 9 m²",
+          "metaDescription": "Concept de stație de autobuz într-un modul de lemn, 3 × 3 m: adăpost deschis cu bancă lungă, geam lateral, bară de sprijin, panou de orar și rampă."
+        },
+        "outdoor-classroom": {
+          "name": "Bibliotecă și clasă în aer liber",
+          "tagline": "O cameră cu cărți și o clasă deschisă, sub același acoperiș.",
+          "intro": "Biblioteca are rafturi pe doi pereți și o bancă moale pentru citit. Alături, modulul deschis are o tablă mare pe peretele din spate. Profesorul stă cu fața la elevi, iar elevii stau pe bănci, pe terasă și pe iarbă.",
+          "fit1": "Rafturi de cărți pe doi pereți",
+          "fit2": "Bancă pentru citit",
+          "fit3": "Tablă mare și bănci pentru elevi",
+          "note": "Partea deschisă are nevoie de calcul la vânt și de ancorare. Intrarea are treaptă; pentru toți elevii mai trebuie o rampă.",
+          "metaTitle": "Bibliotecă și clasă în aer liber, 17,25 m²",
+          "metaDescription": "Concept de bibliotecă și clasă în aer liber din două module de lemn, 5,75 × 3 m: rafturi pe doi pereți, bancă de citit, tablă mare și bănci afară."
+        },
+        "first-aid": {
+          "name": "Punct de prim ajutor",
+          "tagline": "Un cabinet mic și un loc acoperit de așteptare, aproape de oameni.",
+          "intro": "Pentru un ștrand, un camping, o pârtie sau un eveniment. În stânga este un cabinet cu pat de consultație, blat cu chiuvetă și dulapuri. În dreapta este un loc acoperit, cu bancă, la care ajungi pe o rampă lată. Ușa dintre ele glisează.",
+          "fit1": "Un pat de consultație",
+          "fit2": "Un blat cu chiuvetă și dulapuri",
+          "fit3": "Un loc acoperit de așteptare, cu rampă",
+          "note": "Este numai clădirea: avizele medicale se cer separat. Modelul nu are toaletă, iar panta rampei trebuie verificată la proiect.",
+          "metaTitle": "Punct de prim ajutor din două module",
+          "metaDescription": "Un cabinet mic cu pat și chiuvetă și un loc acoperit de așteptare, cu rampă lată, în două module de lemn. 5,75 × 3 m. Vezi conceptul."
+        },
+        "emergency-shelter": {
+          "name": "Adăpost de urgență",
+          "tagline": "Patru paturi și un loc pentru provizii, pregătite din timp.",
+          "intro": "Un loc simplu de dormit și de păstrat lucruri, pentru o comunitate, o cabană sau o familie. Într-un modul sunt patru paturi suprapuse, cu loc de trecere între ele. În celălalt sunt rafturile pentru apă, hrană și pături, plus o masă cu o bancă și două scaune.",
+          "fit1": "Patru paturi, suprapuse două câte două",
+          "fit2": "Rafturi pe tot peretele",
+          "fit3": "O masă cu o bancă și două scaune",
+          "note": "Nu este un adăpost de protecție civilă și nu este verificat pentru dezastre. Modelul nu are toaletă, încălzire sau rampă.",
+          "metaTitle": "Adăpost de urgență cu paturi și depozit",
+          "metaDescription": "Patru paturi într-un modul, rafturi pentru provizii și o masă în celălalt. Două module de lemn, 5,75 × 3 m. Vezi conceptul pentru comunitatea ta."
+        },
+        "small-stable": {
+          "name": "Grajd mic și loc pentru fân",
+          "tagline": "O boxă pentru un animal mic și un loc acoperit pentru fân și șa.",
+          "intro": "În stânga este o boxă cu paie, iesle în colț și ușă din două bucăți: jumătatea de sus stă deschisă, cea de jos închisă. În dreapta, sub același acoperiș, încap baloții, șeile și uneltele. Două rampe ajută la intrat și la scos roaba.",
+          "fit1": "O boxă cu iesle și ușă din două bucăți",
+          "fit2": "Loc pentru cinci baloți de fân",
+          "fit3": "Două suporturi de șa și cârlige pentru hamuri",
+          "note": "Boxa are circa 2,5 × 2,6 m: este prea mică pentru un cal mare. Mărimea pentru animalul tău o confirmă un medic veterinar.",
+          "metaTitle": "Grajd mic din două module, cu loc pentru fân",
+          "metaDescription": "O boxă pentru un ponei, un măgar sau câteva capre și un loc acoperit pentru fân și șei, în două module de lemn. 5,75 × 3 m. Vezi conceptul."
+        },
+        "honey-room": {
+          "name": "Stupină și cameră de miere",
+          "tagline": "O cameră pentru extras miere și un loc acoperit pentru lucrul cu ramele.",
+          "intro": "Camera închisă are centrifugă, blat cu chiuvetă, vas pentru limpezit mierea și rafturi cu borcane. Modulul deschis are masă de lucru, lăzi pentru stupi și cuier pentru costum. Stupii stau afară, la distanță de intrare.",
+          "fit1": "Centrifugă și vas pentru limpezit",
+          "fit2": "Blat cu chiuvetă și rafturi pentru borcane",
+          "fit3": "Masă de lucru și loc pentru lăzi",
+          "note": "Mierea are reguli sanitare proprii, iar stupii au reguli de distanță față de vecini. Apa și scurgerea nu sunt în model.",
+          "metaTitle": "Cameră de miere pentru stupină, 17,25 m²",
+          "metaDescription": "Concept pentru stupină din două module de lemn, 5,75 × 3 m: cameră de miere cu centrifugă, blat și rafturi, plus loc acoperit pentru rame și lăzi."
+        },
+        "cold-room": {
+          "name": "Cameră frigorifică și depozit",
+          "tagline": "Marfa rece într-o parte, cutiile și sacii în cealaltă.",
+          "intro": "Pentru o fermă, un magazin sau o bucătărie. În stânga este camera rece, cu pereți albi ușor de șters, rafturi metalice și o ușă groasă. În dreapta este un depozit acoperit, cu rafturi, loc pentru un palet și o rampă pe care urci cu căruciorul.",
+          "fit1": "Două rafturi metalice în camera rece",
+          "fit2": "Un raft înalt pentru cutii",
+          "fit3": "Un palet cu saci și un cărucior",
+          "note": "Izolația și aparatul de răcire se calculează la proiect. Alimentele au reguli sanitare proprii.",
+          "metaTitle": "Cameră frigorifică și depozit din două module",
+          "metaDescription": "O cameră rece cu rafturi metalice și un depozit acoperit, cu rampe, în două module. 5,75 × 3 m. Vezi conceptul pentru ferma sau magazinul tău."
         }
       }
     },

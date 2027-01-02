@@ -1,6 +1,6 @@
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
-import { BUSINESS_USES, businessImagePath, businessSize, isModelPicture, type BusinessUse } from "../business";
+import { askTextGroup, BUSINESS_USES, businessImagePath, businessSize, isModelPicture, type BusinessUse } from "../business";
 import type { Slide } from "../useSlides";
 import CardPhotos from "./CardPhotos";
 import { USE_GRID } from "./UseCard";
@@ -35,7 +35,7 @@ export function BusinessCard({ use }: { use: BusinessUse }) {
           {t("size.short", { width: fmt.number(widthM), depth: fmt.number(depthM), area: fmt.number(areaM2) })}
         </p>
         <p className="mt-auto border-t border-brand-bone-300 pt-2 text-xs font-semibold leading-snug text-brand-charcoal sm:text-sm">
-          {t(use.askPermit ? `business.${use.group === "home" ? "home" : "tourism"}.askLine` : "business.cardLine")}
+          {t(use.askPermit ? `business.${askTextGroup(use.group)}.askLine` : "business.cardLine")}
         </p>
       </div>
     </article>
@@ -46,6 +46,7 @@ export function BusinessCard({ use }: { use: BusinessUse }) {
 const JUMPS = [
   { area: "areaHome", ids: ["annexes", "home"] },
   { area: "areaBusiness", ids: ["business", "summer", "shops", "events", "tourism", "firms", "services"] },
+  { area: "areaCommunity", ids: ["community", "farm"] },
 ] as const;
 
 /** "Concepte" page: links to the groups below, because the page is long. */
@@ -82,6 +83,8 @@ export default function BusinessSection() {
     group("tourism"),
     group("firms"),
     group("services"),
+    group("community"),
+    group("farm"),
   ];
   return groups.map((g) => (
     <section key={g.id} id={g.id} className="scroll-mt-20">

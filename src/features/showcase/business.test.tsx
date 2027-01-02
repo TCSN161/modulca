@@ -7,7 +7,7 @@ import ro from "@/i18n/messages/ro.json";
 import en from "@/i18n/messages/en.json";
 import nl from "@/i18n/messages/nl.json";
 import { checkPermitRoute } from "@/features/design/permits/route";
-import { BUSINESS_USES, businessImagePath, businessSize, isModelPicture, type BusinessUse } from "./business";
+import { askTextGroup, BUSINESS_USES, businessImagePath, businessSize, isModelPicture, type BusinessUse } from "./business";
 import BusinessSection, { ConceptJumps } from "./components/BusinessCard";
 import BusinessUsePage from "./components/BusinessUsePage";
 import { findUse } from "./uses";
@@ -18,7 +18,7 @@ const files = BUSINESS_USES.flatMap((b) => b.pictures.map((p) => businessImagePa
 /** The permit text a page must show: its own group's, and "ask the town hall" where that fits better. */
 function permitText({ group, askPermit }: BusinessUse, b: typeof ro.showcase.business): string {
   if (!group) return b.permit;
-  if (askPermit) return group === "home" ? b.home.ask : b.tourism.ask;
+  if (askPermit) return b[askTextGroup(group)].ask;
   return b[group as Exclude<typeof group, "home">].permit;
 }
 
@@ -89,6 +89,7 @@ describe("business concepts", () => {
   it("two modules share one wall, as on every other page", () => {
     expect(businessSize({})).toMatchObject({ widthM: 3, areaM2: 9, insideM2: 6.25 });
     expect(businessSize({ modules: 2 })).toMatchObject({ widthM: 5.75, areaM2: 17.25, insideM2: null });
+    expect(businessSize({ modules: 3 })).toMatchObject({ widthM: 8.5, areaM2: 25.5, insideM2: null });
     expect(businessSize({ open: true }).insideM2).toBeNull();
   });
 

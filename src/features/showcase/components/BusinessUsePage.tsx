@@ -1,7 +1,7 @@
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
 import Footer from "@/features/shared/components/Footer";
-import { BUSINESS_USES, businessSize, isModelPicture, type BusinessUse } from "../business";
+import { askTextGroup, BUSINESS_USES, businessSize, isModelPicture, type BusinessUse } from "../business";
 import { BusinessCard, useBusinessPhotos } from "./BusinessCard";
 import { ContactButtons } from "./Contact";
 import LifeSlider from "./LifeSlider";
@@ -89,7 +89,7 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
             <div className="rounded-[16px] border border-brand-bone-300 bg-white p-6">
               <h2 className="mb-3 text-xl font-bold tracking-heading text-brand-charcoal">{t("detail.route")}</h2>
               <span className="inline-block rounded-full bg-orange-100 px-2.5 py-1 text-[11px] font-semibold leading-tight text-orange-900">{t(use.askPermit ? "route.unclear.chip" : "route.permit.chip")}</span>
-              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{use.askPermit ? t(`business.${use.group === "home" ? "home" : "tourism"}.ask`) : own("permit")}</p>
+              <p className="mt-4 text-sm leading-relaxed text-brand-gray">{use.askPermit ? t(`business.${askTextGroup(use.group)}.ask`) : own("permit")}</p>
               <p className="mt-3 text-xs leading-relaxed text-brand-gray">{t("route.disclaimer")}</p>
             </div>
           </div>
