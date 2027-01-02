@@ -25,6 +25,8 @@ export type RoomType =
   | "kiosk"
   // business: one module where customers step in (shopLayouts.ts); "shop" below is the 4 m wide one
   | "small-shop"
+  // business: one client at a time (serviceLayouts.ts)
+  | "service-room"
   // 5.13 rule-only room types (R1b §4.2): no module type uses them yet
   | "garage" | "gym" | "shop";
 

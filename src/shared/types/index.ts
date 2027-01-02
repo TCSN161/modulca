@@ -55,6 +55,8 @@ export const MODULE_TYPES: ModuleType[] = [
   { id: "kiosk",          label: "Serving Kiosk",  color: "#C98A3B", icon: "☕" },
   // business: a small shop, customers step in
   { id: "small-shop",     label: "Small Shop",     color: "#4F8A8B", icon: "🛍️" },
+  // business: barber, yoga, photo studio, pet grooming
+  { id: "service-room",   label: "Salon or Studio", color: "#A8688A", icon: "💈" },
 ];
 
 /** Row, column, module type and, only where the house needs it, the layout of that module. */
@@ -403,6 +405,51 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
     category: "business",
     cells: [
       [0, 0, "office", "tourist-info"],
+    ],
+  },
+  {
+    id: "barber-shop",
+    label: "Barber Shop and Salon",
+    description: "Two barber chairs with mirrors; wash unit and waiting sofa in the second module",
+    category: "business",
+    cells: [
+      [0, 0, "service-room", "barber-wash"], [0, 1, "service-room", "barber-chairs"],
+    ],
+  },
+  {
+    id: "massage-yoga",
+    label: "Massage and Yoga Studio",
+    description: "A massage room and a yoga room with two mats, with a door in between",
+    category: "business",
+    cells: [
+      [0, 0, "service-room", "massage-room"], [0, 1, "service-room", "yoga-mats"],
+    ],
+  },
+  {
+    id: "photo-podcast-studio",
+    label: "Photo and Podcast Studio",
+    description: "A photo corner with a backdrop and lights, and a podcast room for two",
+    category: "business",
+    cells: [
+      [0, 0, "service-room", "photo-set"], [0, 1, "service-room", "podcast-room"],
+    ],
+  },
+  {
+    id: "bike-repair",
+    label: "Bicycle Repair Shop",
+    description: "A small shop with a counter and a covered workshop, open at the front",
+    category: "business",
+    cells: [
+      [0, 0, "small-shop", "bike-counter"], [0, 1, "small-shop", "bike-workshop"],
+    ],
+  },
+  {
+    id: "pet-grooming",
+    label: "Pet Grooming Salon",
+    description: "One module with a raised bath, a grooming table and shelves",
+    category: "business",
+    cells: [
+      [0, 0, "service-room", "pet-grooming"],
     ],
   },
   {

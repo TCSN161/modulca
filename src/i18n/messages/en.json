@@ -1063,7 +1063,8 @@
     "artist-studio": "Artist Studio",
     "garden-lounge": "Garden Lounge",
     "kiosk": "Serving Kiosk",
-    "small-shop": "Small Shop"
+    "small-shop": "Small Shop",
+    "service-room": "Salon or Studio"
   },
   "moduleShort": {
     "bedroom": "BED",
@@ -1082,7 +1083,8 @@
     "artist-studio": "ART",
     "garden-lounge": "LNG",
     "kiosk": "KSK",
-    "small-shop": "SHP"
+    "small-shop": "SHP",
+    "service-room": "SAL"
   },
   "buildingPresets": {
     "house-compact": {
@@ -1228,6 +1230,26 @@
     "tourist-info": {
       "label": "Tourist Information Point",
       "description": "One module with a desk for one adviser, a wall of leaflets and a bench"
+    },
+    "barber-shop": {
+      "label": "Barber Shop and Salon",
+      "description": "Two barber chairs with mirrors; wash unit and waiting sofa in the second module"
+    },
+    "massage-yoga": {
+      "label": "Massage and Yoga Studio",
+      "description": "A massage room and a yoga room with two mats, with a door in between"
+    },
+    "photo-podcast-studio": {
+      "label": "Photo and Podcast Studio",
+      "description": "A photo corner with a backdrop and lights, and a podcast room for two"
+    },
+    "bike-repair": {
+      "label": "Bicycle Repair Shop",
+      "description": "A small shop with a counter and a covered workshop, open at the front"
+    },
+    "pet-grooming": {
+      "label": "Pet Grooming Salon",
+      "description": "One module with a raised bath, a grooming table and shelves"
     }
   },
   "quickPresets": {
@@ -2218,7 +2240,7 @@
           "fit1": "A massage table",
           "fit2": "Two yoga mats laid out",
           "fit3": "Shelves for towels and accessories",
-          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp.",
+          "note": "The model has no toilet, and there is a step at the entrance. Tell us if you need a toilet or a ramp. The curtains and the large plant are only in the pictures, not in the plan.",
           "metaTitle": "Massage and yoga studio in two modules",
           "metaDescription": "A massage room and a yoga room with a glass door in between, in two timber modules. 5.75 × 3 m. See the concept for your own studio."
         },
@@ -2240,7 +2262,7 @@
           "fit1": "A repair stand",
           "fit2": "A 2.20 m workbench with a tool board",
           "fit3": "A counter and shelves for parts",
-          "note": "The shop has a step, the workshop has a ramp. The model has no toilet.",
+          "note": "The shop has a step, the workshop has a ramp. The model has no toilet. The ramp is in the pictures, but not drawn in the plan.",
           "metaTitle": "Bicycle repair shop in two modules",
           "metaDescription": "A small shop with a counter and a covered workshop with a ramp, in two timber modules. 5.75 × 3 m. See the concept for your own repair shop."
         },

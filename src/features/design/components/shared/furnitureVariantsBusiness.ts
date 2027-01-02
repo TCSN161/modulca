@@ -1,6 +1,6 @@
 /**
  * Furniture of the business templates (businessLayouts.ts), real size, generic shapes without brands or text.
- * Source: scripts/blender/business_pieces.py; then useLayouts.ts (room_pieces.py), firmLayouts.ts and two kiosks (firm_pieces.py), shopLayouts.ts (shop_pieces.py). Same pattern as furnitureVariantsE1.ts.
+ * Source: scripts/blender/business_pieces.py; then useLayouts.ts (room_pieces.py), firmLayouts.ts and two kiosks (firm_pieces.py), shopLayouts.ts (shop_pieces.py), serviceLayouts.ts (service_pieces.py). Same pattern as furnitureVariantsE1.ts.
  */
 import type { FurnitureVariant } from "./furnitureVariants";
 
@@ -8,7 +8,8 @@ export type BusinessType = "pastry-case" | "espresso-machine" | "scale-model" | 
   | "griddle" | "fryer" | "extractor-hood" | "warm-display" | "produce-shelf" | "gift-shelf" | "drink-urns" | "ticket-terminal" | "waste-corner" | "storage-corner" | "booth-cabinet"
   | "stage-piano" | "speaker" | "guitar" | "easel" | "buffer-tank" | "battery-cabinet" | "electrical-cabinet" | "car"
   | "gelato-display" | "lemonade-jars" | "cone-shelf" | "beer-tap" | "bottle-shelf" | "beer-kegs" | "key-board" | "panel-heater" | "monitor-pair" | "plan-table" | "workwear-rack" | "planning-board" | "wall-screen" | "double-desk" | "coffee-cabinet"
-  | "ceramics-shelf" | "plant-shelf" | "souvenir-shelf" | "jar-shelf" | "magazine-wall" | "leaflet-wall" | "till-counter" | "information-counter" | "display-plinths" | "window-bench" | "waiting-bench" | "flower-stand" | "bouquet-bench" | "postcard-stand" | "dairy-cooler" | "weighing-table" | "produce-crates";
+  | "ceramics-shelf" | "plant-shelf" | "souvenir-shelf" | "jar-shelf" | "magazine-wall" | "leaflet-wall" | "till-counter" | "information-counter" | "display-plinths" | "window-bench" | "waiting-bench" | "flower-stand" | "bouquet-bench" | "postcard-stand" | "dairy-cooler" | "weighing-table" | "produce-crates"
+  | "barber-station" | "barber-chair" | "wash-unit" | "towel-shelf" | "waiting-sofa" | "massage-table" | "yoga-shelf" | "studio-mat" | "potted-plants" | "low-towel-shelf" | "barber-mirror" | "round-mirror" | "paper-backdrop" | "paper-sweep" | "studio-light" | "camera-tripod" | "podcast-table" | "acoustic-panels" | "pet-bath" | "pet-step" | "grooming-table" | "parts-shelf" | "bike-workbench" | "tool-board" | "air-compressor" | "repair-stand";
 
 const v = (id: string, type: BusinessType, ro: string, en: string, nl: string, w: number, d: number, h: number): FurnitureVariant =>
   ({ id, type, label: { ro, en, nl }, w, d, h, glb: `/models/real/${id}.glb` });
@@ -69,6 +70,32 @@ export const BUSINESS_VARIANTS: Record<BusinessType, FurnitureVariant[]> = {
   "dairy-cooler": [v("dairy-cooler-65", "dairy-cooler", "Frigider cu ușă de sticlă 65", "Glass-door fridge 65", "Koelkast met glazen deur 65", 0.65, 0.65, 1.95)],
   "weighing-table": [v("weighing-table-120", "weighing-table", "Masă cu cântar 120", "Table with scales 120", "Tafel met weegschaal 120", 1.2, 0.6, 0.9)],
   "produce-crates": [v("produce-crates-125", "produce-crates", "Patru lăzi înclinate 125", "Four tilted crates 125", "Vier schuine kisten 125", 1.25, 0.8, 1.15)],
+  "barber-station": [v("barber-station-125", "barber-station", "Blat de frizerie 125", "Barber worktop 125", "Kapperswerkblad 125", 1.25, 0.35, 0.9)],
+  "barber-chair": [v("barber-chair-62", "barber-chair", "Scaun de frizerie 62", "Barber chair 62", "Kappersstoel 62", 0.62, 0.87, 1.1)],
+  "wash-unit": [v("wash-unit-70", "wash-unit", "Spălător cu scaun 70", "Wash unit with seat 70", "Wasunit met stoel 70", 0.7, 1.25, 1)],
+  "towel-shelf": [90, 125].map((w) => v(`towel-shelf-${w}`, "towel-shelf", `Raft cu prosoape ${w}`, `Towel shelf ${w}`, `Handdoekenrek ${w}`, w / 100, 0.35, 1.8)),
+  "waiting-sofa": [v("waiting-sofa-140", "waiting-sofa", "Canapea de așteptare 140", "Waiting sofa 140", "Wachtbank 140", 1.4, 0.75, 0.78)],
+  "massage-table": [v("massage-table-70", "massage-table", "Masă de masaj 70", "Massage table 70", "Massagetafel 70", 0.7, 1.9, 0.75)],
+  "yoga-shelf": [v("yoga-shelf-125", "yoga-shelf", "Raft jos pentru yoga 125", "Low yoga shelf 125", "Lage yogakast 125", 1.25, 0.35, 0.8)],
+  "potted-plants": [v("potted-plants-75", "potted-plants", "Plante în ghivece 75", "Potted plants 75", "Planten in potten 75", 0.75, 0.28, 0.32)],
+  "low-towel-shelf": [v("low-towel-shelf-90", "low-towel-shelf", "Raft jos cu prosoape 90", "Low towel shelf 90", "Laag handdoekenrek 90", 0.9, 0.35, 0.9)],
+  "studio-mat": [v("studio-mat-175", "studio-mat", "Saltea de yoga 175", "Yoga mat 175", "Yogamat 175", 0.6, 1.75, 0.01)],
+  "barber-mirror": [v("barber-mirror-90", "barber-mirror", "Oglindă luminată 90", "Lit mirror 90", "Verlichte spiegel 90", 0.9, 0.05, 0.9)],
+  "round-mirror": [v("round-mirror-90", "round-mirror", "Oglindă rotundă 90", "Round mirror 90", "Ronde spiegel 90", 0.9, 0.04, 0.9)],
+  "paper-backdrop": [v("paper-backdrop-175", "paper-backdrop", "Fundal de hârtie 175", "Paper backdrop 175", "Papieren achtergrond 175", 1.75, 0.25, 2.19)],
+  "paper-sweep": [v("paper-sweep-175", "paper-sweep", "Hârtie pe podea 175", "Paper on the floor 175", "Papier op de vloer 175", 1.64, 1.2, 0.01)],
+  "studio-light": [v("studio-light-55", "studio-light", "Lumină de studio 55", "Studio light 55", "Studiolamp 55", 0.52, 0.41, 1.95)],
+  "camera-tripod": [v("camera-tripod-60", "camera-tripod", "Aparat pe trepied 60", "Camera on tripod 60", "Camera op statief 60", 0.54, 0.45, 1.48)],
+  "podcast-table": [v("podcast-table-90", "podcast-table", "Masă cu două microfoane 90", "Table with two microphones 90", "Tafel met twee microfoons 90", 0.9, 0.9, 1.09)],
+  "acoustic-panels": [v("acoustic-panels-125", "acoustic-panels", "Panouri moi pe perete 125", "Soft wall panels 125", "Zachte wandpanelen 125", 1.25, 0.05, 1.19)],
+  "pet-bath": [v("pet-bath-120", "pet-bath", "Cadă ridicată pentru animale 120", "Raised pet bath 120", "Verhoogd dierenbad 120", 1.2, 0.7, 1.25)],
+  "pet-step": [v("pet-step-50", "pet-step", "Treaptă pentru câine 50", "Dog step 50", "Opstap voor de hond 50", 0.5, 0.4, 0.46)],
+  "grooming-table": [v("grooming-table-100", "grooming-table", "Masă de tuns cu braț 100", "Grooming table with arm 100", "Trimtafel met arm 100", 1, 0.6, 1.44)],
+  "parts-shelf": [v("parts-shelf-125", "parts-shelf", "Raft cu piese 125", "Parts shelf 125", "Rek met onderdelen 125", 1.25, 0.3, 1.74)],
+  "bike-workbench": [v("bike-workbench-220", "bike-workbench", "Banc de lucru cu sertare 220", "Workbench with drawers 220", "Werkbank met laden 220", 2.2, 0.6, 1.04)],
+  "tool-board": [v("tool-board-220", "tool-board", "Panou cu scule 220", "Tool board 220", "Gereedschapsbord 220", 2.2, 0.04, 0.8)],
+  "air-compressor": [v("air-compressor-30", "air-compressor", "Compresor de aer 30", "Air compressor 30", "Luchtcompressor 30", 0.3, 0.55, 0.65)],
+  "repair-stand": [v("repair-stand-170", "repair-stand", "Stand de reparații cu bicicletă 170", "Repair stand with bicycle 170", "Montagestandaard met fiets 170", 1.7, 0.58, 1.49)],
   "double-desk": [v("double-desk-180", "double-desk", "Birou lung 180 cu două locuri", "Long desk 180 for two", "Lang bureau 180 voor twee", 1.8, 0.6, 0.74)],
 };
 
@@ -130,4 +157,30 @@ export const BUSINESS_LABELS: Record<string, BusinessType> = {
   "dairy cooler": "dairy-cooler",
   "weighing table": "weighing-table",
   "produce crates": "produce-crates",
+  "barber station": "barber-station",
+  "barber chair": "barber-chair",
+  "wash unit": "wash-unit",
+  "towel shelf": "towel-shelf",
+  "waiting sofa": "waiting-sofa",
+  "massage table": "massage-table",
+  "yoga shelf": "yoga-shelf",
+  "studio mat": "studio-mat",
+  "potted plants": "potted-plants",
+  "low towel shelf": "low-towel-shelf",
+  "barber mirror": "barber-mirror",
+  "round mirror": "round-mirror",
+  "paper backdrop": "paper-backdrop",
+  "paper sweep": "paper-sweep",
+  "studio light": "studio-light",
+  "camera tripod": "camera-tripod",
+  "podcast table": "podcast-table",
+  "acoustic panels": "acoustic-panels",
+  "pet bath": "pet-bath",
+  "pet step": "pet-step",
+  "grooming table": "grooming-table",
+  "parts shelf": "parts-shelf",
+  "bike workbench": "bike-workbench",
+  "tool board": "tool-board",
+  "air compressor": "air-compressor",
+  "repair stand": "repair-stand",
 };

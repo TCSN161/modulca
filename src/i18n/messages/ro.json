@@ -1063,7 +1063,8 @@
     "artist-studio": "Atelier de artist",
     "garden-lounge": "Lounge de grădină",
     "kiosk": "Ghișeu de servire",
-    "small-shop": "Magazin mic"
+    "small-shop": "Magazin mic",
+    "service-room": "Salon sau studio"
   },
   "moduleShort": {
     "bedroom": "DOR",
@@ -1082,7 +1083,8 @@
     "artist-studio": "ART",
     "garden-lounge": "LNG",
     "kiosk": "GHI",
-    "small-shop": "MAG"
+    "small-shop": "MAG",
+    "service-room": "SAL"
   },
   "buildingPresets": {
     "house-compact": {
@@ -1228,6 +1230,26 @@
     "tourist-info": {
       "label": "Punct de informare turistică",
       "description": "Un modul cu ghișeu pentru un consilier, perete cu pliante și bancă"
+    },
+    "barber-shop": {
+      "label": "Frizerie și salon",
+      "description": "Două scaune cu oglinzi, iar în al doilea modul spălător și canapea de așteptare"
+    },
+    "massage-yoga": {
+      "label": "Studio de masaj și yoga",
+      "description": "O cameră de masaj și una de yoga cu două saltele, cu ușă între ele"
+    },
+    "photo-podcast-studio": {
+      "label": "Studio foto și podcast",
+      "description": "Un colț foto cu fundal și lumini și o cameră de podcast pentru doi"
+    },
+    "bike-repair": {
+      "label": "Service de biciclete",
+      "description": "Un magazin mic cu tejghea și un atelier acoperit, deschis în față"
+    },
+    "pet-grooming": {
+      "label": "Salon pentru câini și pisici",
+      "description": "Un modul cu cadă ridicată, masă de tuns și rafturi"
     }
   },
   "quickPresets": {
@@ -2677,7 +2699,7 @@
           "fit1": "O masă de masaj",
           "fit2": "Două saltele de yoga întinse",
           "fit3": "Rafturi pentru prosoape și accesorii",
-          "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă.",
+          "note": "Modelul nu are toaletă, iar intrarea are treaptă. Spune-ne dacă ai nevoie de toaletă sau de rampă. Perdelele și planta mare sunt doar în poze, nu și în plan.",
           "metaTitle": "Studio de masaj și yoga din două module",
           "metaDescription": "O cameră de masaj și una de yoga, cu ușă de sticlă între ele, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru studioul tău."
         },
@@ -2699,7 +2721,7 @@
           "fit1": "Un stand de reparații",
           "fit2": "Un banc de lucru de 2,20 m cu panou de scule",
           "fit3": "O tejghea și rafturi pentru piese",
-          "note": "Magazinul are treaptă, atelierul are rampă. Modelul nu are toaletă.",
+          "note": "Magazinul are treaptă, atelierul are rampă. Modelul nu are toaletă. Rampa se vede în poze, dar nu este desenată în plan.",
           "metaTitle": "Service de biciclete din două module",
           "metaDescription": "Magazin mic cu tejghea și atelier acoperit cu rampă, în două module de lemn. 5,75 × 3 m. Vezi conceptul pentru service-ul tău de biciclete."
         },
@@ -3857,6 +3879,32 @@
     "dairy-cooler": "Frigider cu ușă de sticlă",
     "weighing-table": "Masă cu cântar",
     "produce-crates": "Patru lăzi înclinate",
+    "barber-station": "Blat de frizerie",
+    "barber-mirror": "Oglindă luminată",
+    "barber-chair": "Scaun de frizerie",
+    "wash-unit": "Spălător cu scaun",
+    "towel-shelf": "Raft cu prosoape",
+    "waiting-sofa": "Canapea de așteptare",
+    "massage-table": "Masă de masaj",
+    "yoga-shelf": "Raft jos pentru yoga",
+    "potted-plants": "Plante în ghivece",
+    "low-towel-shelf": "Raft jos cu prosoape",
+    "studio-mat": "Saltea de yoga",
+    "round-mirror": "Oglindă rotundă",
+    "paper-backdrop": "Fundal de hârtie",
+    "paper-sweep": "Hârtie pe podea",
+    "studio-light": "Lumină de studio",
+    "camera-tripod": "Aparat pe trepied",
+    "podcast-table": "Masă cu două microfoane",
+    "acoustic-panels": "Panouri moi pe perete",
+    "pet-bath": "Cadă ridicată pentru animale",
+    "pet-step": "Treaptă pentru câine",
+    "grooming-table": "Masă de tuns cu braț",
+    "parts-shelf": "Raft cu piese",
+    "bike-workbench": "Banc de lucru cu sertare",
+    "tool-board": "Panou cu scule",
+    "air-compressor": "Compresor de aer",
+    "repair-stand": "Stand de reparații cu bicicletă",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Votul e salvat. La imaginea ta contează pe jumătate.",
     "thank-you-for-your-vote": "Mulțumim pentru vot!",
     "the-vote-could-not-be-saved-please-try-again": "Votul nu a putut fi salvat. Încearcă din nou.",

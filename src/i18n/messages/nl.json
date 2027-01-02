@@ -1063,7 +1063,8 @@
     "artist-studio": "Kunstenaarsatelier",
     "garden-lounge": "Tuinlounge",
     "kiosk": "Verkoopkiosk",
-    "small-shop": "Kleine winkel"
+    "small-shop": "Kleine winkel",
+    "service-room": "Salon of studio"
   },
   "moduleShort": {
     "bedroom": "SLP",
@@ -1082,7 +1083,8 @@
     "artist-studio": "KUN",
     "garden-lounge": "LNG",
     "kiosk": "KSK",
-    "small-shop": "WNK"
+    "small-shop": "WNK",
+    "service-room": "SAL"
   },
   "buildingPresets": {
     "house-compact": {
@@ -1228,6 +1230,26 @@
     "tourist-info": {
       "label": "Toeristisch informatiepunt",
       "description": "Eén module met een balie voor één adviseur, een folderwand en een bank"
+    },
+    "barber-shop": {
+      "label": "Kapper en salon",
+      "description": "Twee stoelen met spiegels, en in de tweede module een wasunit en een wachtbank"
+    },
+    "massage-yoga": {
+      "label": "Massage- en yogastudio",
+      "description": "Een massagekamer en een yogakamer met twee matten, met een deur ertussen"
+    },
+    "photo-podcast-studio": {
+      "label": "Foto- en podcaststudio",
+      "description": "Een fotohoek met achtergrond en lampen en een podcastkamer voor twee"
+    },
+    "bike-repair": {
+      "label": "Fietsenwerkplaats",
+      "description": "Een kleine winkel met balie en een overdekte werkplaats, open aan de voorkant"
+    },
+    "pet-grooming": {
+      "label": "Trimsalon voor honden en katten",
+      "description": "Eén module met een verhoogd bad, een trimtafel en planken"
     }
   },
   "quickPresets": {
@@ -2677,7 +2699,7 @@
           "fit1": "Een massagetafel",
           "fit2": "Twee uitgerolde yogamatten",
           "fit3": "Planken voor handdoeken en accessoires",
-          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
+          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt. De gordijnen en de grote plant staan alleen op de beelden, niet op de plattegrond.",
           "metaTitle": "Massage- en yogastudio in twee modules",
           "metaDescription": "Een massagekamer en een yogakamer met een glazen deur ertussen, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je eigen studio."
         },
@@ -2699,7 +2721,7 @@
           "fit1": "Een reparatiestandaard",
           "fit2": "Een werkbank van 2,20 m met gereedschapsbord",
           "fit3": "Een balie en planken voor onderdelen",
-          "note": "De winkel heeft een opstap, de werkplaats een oprit. Het model heeft geen toilet.",
+          "note": "De winkel heeft een opstap, de werkplaats een oprit. Het model heeft geen toilet. De oprit staat op de beelden, maar is niet op de plattegrond getekend.",
           "metaTitle": "Fietsenwerkplaats in twee modules",
           "metaDescription": "Een kleine winkel met balie en een overdekte werkplaats met oprit, in twee houten modules. 5,75 × 3 m. Bekijk het concept voor je werkplaats."
         },
@@ -3857,6 +3879,32 @@
     "dairy-cooler": "Koelkast met glazen deur",
     "weighing-table": "Tafel met weegschaal",
     "produce-crates": "Vier schuine kisten",
+    "barber-station": "Kapperswerkblad",
+    "barber-mirror": "Verlichte spiegel",
+    "barber-chair": "Kappersstoel",
+    "wash-unit": "Wasunit met stoel",
+    "towel-shelf": "Handdoekenrek",
+    "waiting-sofa": "Wachtbank",
+    "massage-table": "Massagetafel",
+    "yoga-shelf": "Lage yogakast",
+    "potted-plants": "Planten in potten",
+    "low-towel-shelf": "Laag handdoekenrek",
+    "studio-mat": "Yogamat",
+    "round-mirror": "Ronde spiegel",
+    "paper-backdrop": "Papieren achtergrond",
+    "paper-sweep": "Papier op de vloer",
+    "studio-light": "Studiolamp",
+    "camera-tripod": "Camera op statief",
+    "podcast-table": "Tafel met twee microfoons",
+    "acoustic-panels": "Zachte wandpanelen",
+    "pet-bath": "Verhoogd dierenbad",
+    "pet-step": "Opstap voor de hond",
+    "grooming-table": "Trimtafel met arm",
+    "parts-shelf": "Rek met onderdelen",
+    "bike-workbench": "Werkbank met laden",
+    "tool-board": "Gereedschapsbord",
+    "air-compressor": "Luchtcompressor",
+    "repair-stand": "Montagestandaard met fiets",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Je stem is bewaard. Bij je eigen beeld telt die half.",
     "thank-you-for-your-vote": "Bedankt voor je stem!",
     "the-vote-could-not-be-saved-please-try-again": "De stem kon niet worden bewaard. Probeer het opnieuw.",

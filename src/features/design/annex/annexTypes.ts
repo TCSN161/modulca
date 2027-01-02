@@ -231,6 +231,8 @@ export const ANNEX_DEFAULT_WALLS: Record<string, "open" | Partial<Record<"north"
   kiosk: { south: "window", north: "door" },
   // not an annex either: customers come in from the street, shelves on the solid walls (shopLayouts.ts)
   "small-shop": { south: "door", east: "window" },
+  // barber, yoga, photo studio, pet grooming (serviceLayouts.ts)
+  "service-room": { south: "door", east: "window" },
 };
 
 /**

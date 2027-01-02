@@ -61,6 +61,7 @@ export const nl: PresentationMessages = {
     "garden-lounge": "Tuinkamer",
     kiosk: "Verkoopkiosk",
     "small-shop": "Kleine winkel",
+    "service-room": "Salon of studio",
   },
   roomCount: {
     bedroom: "{count, plural, one {# slaapkamer} other {# slaapkamers}}",
@@ -80,6 +81,7 @@ export const nl: PresentationMessages = {
     "garden-lounge": "{count, plural, one {# tuinkamer} other {# tuinkamers}}",
     kiosk: "{count, plural, one {# verkoopkiosk} other {# verkoopkiosken}}",
     "small-shop": "{count, plural, one {# kleine winkel} other {# kleine winkels}}",
+    "service-room": "{count, plural, one {# salon of studio} other {# salons of studio''s}}",
   },
   finish: { basic: "Basic", standard: "Standaard", premium: "Premium" },
   common: {
