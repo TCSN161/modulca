@@ -127,11 +127,14 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
     return byKey.has(nk) ? nk : undefined;
   };
 
+  const askedOf = (k: string) => { const p = getPreset(typeOf(k), byKey.get(k)!.layoutPreset ?? ""); return p?.onAsk ? p : undefined; };
+  const ownRoom = (k: string) => !!askedOf(k)?.ownRoom;
+
   // 1. Rooms (groups of joined modules)
   const links: [string, string][] = [];
   for (const k of keys) for (const s of ["east", "south"] as WallSide[]) {
     const nk = nbKey(k, s);
-    if (nk && sameSpace(typeOf(k), typeOf(nk))) links.push([k, nk]);
+    if (nk && sameSpace(typeOf(k), typeOf(nk)) && !ownRoom(k) && !ownRoom(nk)) links.push([k, nk]);
   }
   const group = groupsOf(keys, links);
 
@@ -157,7 +160,8 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
     const g = group.get(k)!;
     rooms.set(g, [...(rooms.get(g) ?? []), k]);
   }
-  const roomRank = (g: string) => Math.min(...rooms.get(g)!.map((k) => rank(typeOf(k))));
+  /** A template's closed room stands behind the same kind of room next to it: entered from there. */
+  const roomRank = (g: string) => Math.min(...rooms.get(g)!.map((k) => rank(typeOf(k)) + (ownRoom(k) ? 0.5 : 0)));
   const isBath = (g: string) => rooms.get(g)!.every((k) => typeOf(k) === "bathroom");
   const isAnnex = (g: string) => rooms.get(g)!.some((k) => isAnnexType(typeOf(k)));
 
@@ -233,7 +237,7 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
       if (!pick || penalty < pick.penalty) pick = { door: d, penalty };
       if (penalty === 0) break;
     }
-    const mustStayInside = rooms.get(g)!.every((k) => INSIDE_ONLY.includes(typeOf(k)));
+    const mustStayInside = rooms.get(g)!.every((k) => INSIDE_ONLY.includes(typeOf(k)) || ownRoom(k));
     if (pick && (pick.penalty === 0 || mustStayInside)) {
       setDoor(out, pick.door, "door");
       connected.add(g);
@@ -321,8 +325,8 @@ export function computeHouseWalls(cells: HouseCell[], access: WallSide = "south"
     const cfg = out.get(k)!;
     if (!isAnnexType(typeOf(k))) applyWindows(typeOf(k), cfg, exterior.get(k)!, hallAt(k));
     // furniture that only a template asks for keeps the walls its boards hang on
-    const asked = getPreset(typeOf(k), byKey.get(k)!.layoutPreset ?? "");
-    if (asked?.onAsk) for (const s of asked.needsSolidWall ?? []) if (cfg[s] === "window") cfg[s] = "solid";
+    for (const s of askedOf(k)?.needsSolidWall ?? []) if (cfg[s] === "window") cfg[s] = "solid";
+    for (const s of askedOf(k)?.opensTo ?? []) if (cfg[s] === "solid" && exterior.get(k)!.includes(s)) cfg[s] = "window";
   }
   return out;
 }

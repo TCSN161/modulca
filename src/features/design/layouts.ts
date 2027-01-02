@@ -20,6 +20,7 @@ import { SMALL_SPACE_LAYOUTS } from "./smallSpaceLayouts";
 import { OPEN_DAY_LAYOUTS } from "./openDayLayouts";
 import { OFFICE_PRESETS } from "./officeLayouts";
 import { KIOSK_PRESETS, SALES_OFFICE_PRESETS } from "./businessLayouts";
+import { FIRM_PRESETS } from "./firmLayouts";
 import { USE_PRESETS } from "./useLayouts";
 import { PRESET_ABOUT, PRESET_NAMES } from "./presetNames";
 import { RETIRED_PRESETS, ROOM_PRESETS } from "./roomPresets";
@@ -80,6 +81,10 @@ export interface LayoutPreset {
   byChoice?: boolean;
   /** Only for a template that asks for it, or chosen by hand: never furnishes or shapes another building. */
   onAsk?: boolean;
+  /** With `onAsk`: a room of its own, with a door to the same kind of room next to it (meeting room beside an office). */
+  ownRoom?: boolean;
+  /** With `onAsk`: exterior walls that get a window (a second hatch of a kiosk). */
+  opensTo?: Facing[];
   /** Short caveat always shown with the preset (e.g. a confirmed rule exception). */
   note?: PresetText;
 }
@@ -533,7 +538,7 @@ export const ROOM_LAYOUTS: RoomLayouts[] = BASE_ROOM_LAYOUTS.map((r) => ({
     ...(r.moduleType === "living" ? ROOM_PRESETS.living : []),
     ...(MODULE_RENDER_PRESETS[r.moduleType] ?? []),
     ...(r.moduleType === "bathroom" ? [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS] : []),
-    ...(r.moduleType === "office" ? [...OFFICE_PRESETS, ...SALES_OFFICE_PRESETS] : []),
+    ...(r.moduleType === "office" ? [...OFFICE_PRESETS, ...SALES_OFFICE_PRESETS, ...FIRM_PRESETS] : []),
     ...(USE_PRESETS[r.moduleType] ?? []),
   ],
 }));
