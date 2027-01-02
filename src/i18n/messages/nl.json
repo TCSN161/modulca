@@ -90,39 +90,71 @@
       "metaTitle": "Cookiebeleid",
       "metaDescription": "ModulCA-cookiebeleid — gedetailleerde lijst van cookies die wij gebruiken, doel, duur en jouw toestemmingsopties.",
       "title": "Cookiebeleid",
+      "date": "29 december 2026",
       "table": {
         "cookie": "Cookie",
         "source": "Bron",
         "purpose": "Doel",
         "duration": "Duur"
       },
-      "sections": {
-        "whatAre": {
-          "title": "1. Wat zijn cookies?"
+      "intro": "Hier zie je wat de site in je browser bewaart, waarom en hoe lang. De lijst is op 29 december 2026 op de site gecontroleerd.",
+      "essential": {
+        "title": "1. Strikt noodzakelijk",
+        "text": "Zonder deze werkt de site niet goed. Ze hangen niet af van je keuze in de banner."
+      },
+      "analytics": {
+        "title": "2. Statistieken, alleen als je op “Accepteren” klikt",
+        "text": "Ze laten ons zien hoe de site wordt gebruikt. Klik je op “Weigeren”, dan worden ze niet geladen en werkt de site hetzelfde."
+      },
+      "always": {
+        "title": "3. Zonder cookies, bij elk bezoek",
+        "vercel": "Vercel Analytics en Speed Insights: aantal bezoeken en snelheid van de pagina's. Ze plaatsen geen cookies.",
+        "sentry": "Sentry: meldingen als er een fout optreedt. Het laat niets in de browser achter."
+      },
+      "storage": {
+        "title": "4. Opslag in de browser",
+        "text": "In je browser bewaren we ook je aanmelding, het project waaraan je werkt, je keuze in de banner en enkele voorkeuren. Je kunt ze in je browserinstellingen verwijderen. Let op: een project dat niet in een account is opgeslagen, gaat verloren."
+      },
+      "change": {
+        "title": "5. Van gedachten veranderd?",
+        "text": "Klik op de knop. We verwijderen je keuze en de statistiekcookies van de site en vragen het je opnieuw. Cookies die Microsoft op eigen adressen plaatst, kun je in je browser verwijderen.",
+        "button": "Keuze wijzigen"
+      },
+      "questions": {
+        "title": "6. Vragen",
+        "text": "Schrijf ons op {email}. Meer over je gegevens:",
+        "link": "Privacybeleid"
+      },
+      "rows": {
+        "auth": {
+          "source": "ModulCA",
+          "purpose": "Onthoudt dat je bent aangemeld",
+          "duration": "30 dagen"
         },
-        "choices": {
-          "title": "2. Jouw keuzes"
+        "locale": {
+          "source": "ModulCA",
+          "purpose": "De taal die je hebt gekozen",
+          "duration": "1 jaar"
         },
-        "essential": {
-          "title": "3. Essentiële cookies (altijd actief)"
+        "stripe": {
+          "source": "Stripe",
+          "purpose": "Betaling en fraudebescherming, alleen op de betaalpagina van Stripe",
+          "duration": "Bepaald door Stripe"
         },
-        "analytics": {
-          "title": "4. Analysecookies (opt-in)"
+        "ga": {
+          "source": "Google Analytics",
+          "purpose": "Hoeveel bezoekers we hebben en welke pagina's ze zien",
+          "duration": "Maximaal 2 jaar"
         },
-        "cookieless": {
-          "title": "5. Cookieloze analyse (altijd aan, geen persoonsgegevens)"
+        "clarity": {
+          "source": "Microsoft Clarity",
+          "purpose": "Legt vast hoe de pagina wordt gebruikt",
+          "duration": "1 jaar en 1 dag"
         },
-        "localStorage": {
-          "title": "6. localStorage (technisch, geen cookies)"
-        },
-        "thirdParty": {
-          "title": "7. Externe verwerkers"
-        },
-        "dnt": {
-          "title": "8. Do Not Track (DNT)"
-        },
-        "questions": {
-          "title": "9. Vragen of zorgen"
+        "ms": {
+          "source": "Microsoft (clarity.ms, bing.com)",
+          "purpose": "Herkent de browser in diensten van Microsoft",
+          "duration": "Tot ongeveer 13 maanden"
         }
       }
     },

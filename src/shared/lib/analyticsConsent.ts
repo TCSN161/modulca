@@ -18,3 +18,16 @@ export function storeConsent(c: "granted" | "denied"): void {
     localStorage.setItem(CONSENT_KEY, c);
   } catch { /* storage blocked: the banner asks again next time */ }
 }
+
+/** Forget the choice and delete the statistics cookies on our own domain (GA and Clarity set them on .modulca.eu). */
+export function clearConsent(): void {
+  try {
+    localStorage.removeItem(CONSENT_KEY);
+  } catch { /* storage blocked: nothing was stored */ }
+  const host = window.location.hostname.replace(/^www\./, "");
+  for (const pair of document.cookie.split(";")) {
+    const name = pair.split("=")[0].trim();
+    if (!/^(_ga|_clck|_clsk)/.test(name)) continue;
+    for (const domain of ["", `; domain=.${host}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`;
+  }
+}

@@ -90,39 +90,71 @@
       "metaTitle": "Cookie Policy",
       "metaDescription": "ModulCA cookie policy — detailed list of cookies we use, purpose, duration, and your consent options.",
       "title": "Cookie Policy",
+      "date": "29 December 2026",
       "table": {
         "cookie": "Cookie",
         "source": "Source",
         "purpose": "Purpose",
         "duration": "Duration"
       },
-      "sections": {
-        "whatAre": {
-          "title": "1. What Are Cookies?"
+      "intro": "Here you see what the site keeps in your browser, why and for how long. The list was checked on the site on 29 December 2026.",
+      "essential": {
+        "title": "1. Strictly necessary",
+        "text": "Without them the site does not work properly. They do not depend on your choice in the banner."
+      },
+      "analytics": {
+        "title": "2. Statistics, only if you press “Accept”",
+        "text": "They show us how the site is used. If you press “Decline”, they are not loaded and the site works the same."
+      },
+      "always": {
+        "title": "3. Without cookies, on every visit",
+        "vercel": "Vercel Analytics and Speed Insights: number of visits and page speed. They set no cookies.",
+        "sentry": "Sentry: reports when an error occurs. It leaves nothing in the browser."
+      },
+      "storage": {
+        "title": "4. Browser storage",
+        "text": "We also keep in your browser your sign-in, the project you are working on, your choice in the banner and a few preferences. You can delete them in your browser settings. Note: a project not saved to an account is lost."
+      },
+      "change": {
+        "title": "5. Changed your mind?",
+        "text": "Press the button. We delete your choice and the site's statistics cookies, then ask you again. Those set by Microsoft on its own addresses can be deleted in your browser.",
+        "button": "Change my choice"
+      },
+      "questions": {
+        "title": "6. Questions",
+        "text": "Write to us at {email}. More about your data:",
+        "link": "Privacy Policy"
+      },
+      "rows": {
+        "auth": {
+          "source": "ModulCA",
+          "purpose": "Remembers that you are signed in",
+          "duration": "30 days"
         },
-        "choices": {
-          "title": "2. Your Choices"
+        "locale": {
+          "source": "ModulCA",
+          "purpose": "The language you chose",
+          "duration": "1 year"
         },
-        "essential": {
-          "title": "3. Essential Cookies (Always Active)"
+        "stripe": {
+          "source": "Stripe",
+          "purpose": "Payment and fraud protection, only on Stripe's payment page",
+          "duration": "Set by Stripe"
         },
-        "analytics": {
-          "title": "4. Analytics Cookies (Opt-In)"
+        "ga": {
+          "source": "Google Analytics",
+          "purpose": "How many visitors we have and which pages they see",
+          "duration": "At most 2 years"
         },
-        "cookieless": {
-          "title": "5. Cookieless Analytics (Always On, No PII)"
+        "clarity": {
+          "source": "Microsoft Clarity",
+          "purpose": "Records how the page is used",
+          "duration": "1 year and 1 day respectively"
         },
-        "localStorage": {
-          "title": "6. localStorage (Technical, Not Cookies)"
-        },
-        "thirdParty": {
-          "title": "7. Third-Party Processors"
-        },
-        "dnt": {
-          "title": "8. Do Not Track (DNT)"
-        },
-        "questions": {
-          "title": "9. Questions or Concerns"
+        "ms": {
+          "source": "Microsoft (clarity.ms, bing.com)",
+          "purpose": "Recognises the browser across Microsoft services",
+          "duration": "Up to about 13 months"
         }
       }
     },
