@@ -1186,6 +1186,26 @@
     "sales-office": {
       "label": "Sales Office for Developers",
       "description": "Scale model and samples in one room, a table for clients in the other"
+    },
+    "security-cabin": {
+      "label": "Security Cabin",
+      "description": "One module with a desk facing the barrier, a coffee worktop and a key board"
+    },
+    "site-office": {
+      "label": "Site Office",
+      "description": "Plan table and workwear at the entrance, two desks in the other room"
+    },
+    "meeting-room": {
+      "label": "Meeting Room and Coworking",
+      "description": "A meeting table for four in one room, two workplaces and coffee in the other"
+    },
+    "ice-cream": {
+      "label": "Ice Cream and Lemonade",
+      "description": "One module with a serving hatch, twelve flavours and lemonade"
+    },
+    "festival-bar": {
+      "label": "Festival Bar",
+      "description": "One module open on two sides, with two beer taps and room for six kegs"
     }
   },
   "quickPresets": {
@@ -2056,7 +2076,7 @@
           "fit1": "A glass case with twelve flavours",
           "fit2": "Two lemonade jars with taps",
           "fit3": "A work top and two shelves",
-          "note": "The sink, drainage and ventilation are not in the model. Hygiene rules are checked before the design.",
+          "note": "The sink is on the plan but does not show in the pictures. Drainage and ventilation are settled in the design, once the hygiene rules are checked.",
           "metaTitle": "Timber ice cream kiosk, one 9 m² module",
           "metaDescription": "Concept for an ice cream kiosk in one timber module, 3 × 3 m: a glass case with twelve flavours, lemonade by the glass and tables with parasols in the park."
         },
@@ -2100,7 +2120,7 @@
           "fit1": "An L-shaped bar with two sets of taps",
           "fit2": "A fridge and bottle shelves",
           "fit3": "Room for six kegs",
-          "note": "The sink, drainage and ventilation are not in the model. Hygiene rules are checked before the design.",
+          "note": "The sink is on the plan but does not show in the pictures. Drainage and ventilation are settled in the design, once the hygiene rules are checked.",
           "metaTitle": "Modular festival bar, open on two sides",
           "metaDescription": "Concept for a festival bar in one timber module, 3 × 3 m: an L-shaped bar open on two sides, two sets of taps, a fridge and room for six kegs."
         },

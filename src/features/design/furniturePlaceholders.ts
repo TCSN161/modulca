@@ -103,6 +103,22 @@ export const PLACEHOLDER_LABELS: Record<string, string> = {
   "battery cabinet": "battery cabinet 60 × 25 × 100, on the floor",
   "electrical cabinet": "electrical panel 60 × 15 × 70, on the wall",
   car: "car 440 × 180 × 150, stands across two modules",
+  // firms and two kiosks (firmLayouts.ts, businessLayouts.ts)
+  "gelato display": "gelato display 100 × 50 × 35 on the worktop, twelve tubs",
+  "lemonade jars": "two lemonade jars with a tap 55 × 30 × 45, on the worktop",
+  "cone shelf": "shelf 90 × 30 × 180 for cones, cups and syrups",
+  "beer tap": "beer tap with three handles 40 × 20 × 45, on the counter",
+  "bottle shelf": "two wall boards for bottles 120 × 20",
+  "beer kegs": "six slim kegs 75 × 50 × 60, on the floor",
+  "key board": "key board 60 × 50, on the wall",
+  "panel heater": "electric panel heater 80 × 10 × 45, against the wall",
+  "coffee cabinet": "base cabinet with worktop 95 × 60 × 90, no cooking",
+  "monitor pair": "two screens and a keyboard 100 × 25, on the desk",
+  "plan table": "standing-height table 140 × 70 × 90 for drawings",
+  "workwear rack": "rack 100 × 35 × 180 for helmets, vests and boots",
+  "planning board": "planning board 120 × 90, on the wall",
+  "wall screen": "screen 120 × 70, on the wall",
+  "double desk": "desk 180 × 60 × 74 with two places",
   // 5.19 E1 annexes (artist studio)
   easel: "studio easel 70 × 60 footprint, canvas top 190 (needs the medium or tall module)",
 };

@@ -331,6 +331,51 @@ export const BUILDING_PRESETS: BuildingPreset[] = [
       [0, 0, "office", "scale-model"], [0, 1, "office", "client-table"],
     ],
   },
+  {
+    id: "security-cabin",
+    label: "Security Cabin",
+    description: "One module with a desk facing the barrier, a coffee worktop and a key board",
+    category: "business",
+    cells: [
+      [0, 0, "office", "security-post"],
+    ],
+  },
+  {
+    id: "site-office",
+    label: "Site Office",
+    description: "Plan table and workwear at the entrance, two desks in the other room",
+    category: "business",
+    cells: [
+      [0, 0, "office", "site-desks"], [0, 1, "office", "plan-table"],
+    ],
+  },
+  {
+    id: "meeting-room",
+    label: "Meeting Room and Coworking",
+    description: "A meeting table for four in one room, two workplaces and coffee in the other",
+    category: "business",
+    cells: [
+      [0, 0, "office", "meeting-four"], [0, 1, "office", "cowork-two"],
+    ],
+  },
+  {
+    id: "ice-cream",
+    label: "Ice Cream and Lemonade",
+    description: "One module with a serving hatch, twelve flavours and lemonade",
+    category: "business",
+    cells: [
+      [0, 0, "kiosk", "ice-cream"],
+    ],
+  },
+  {
+    id: "festival-bar",
+    label: "Festival Bar",
+    description: "One module open on two sides, with two beer taps and room for six kegs",
+    category: "business",
+    cells: [
+      [0, 0, "kiosk", "festival-bar"],
+    ],
+  },
 ];
 
 /** Templates by what the building is for: a glamping pod is a place to stay, but it is let to guests. */

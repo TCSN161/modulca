@@ -225,9 +225,19 @@ const car: Draw = (p, w, d) => {
   p.line(w * 0.1, d * 0.74, w * 0.9, d * 0.74, 2).line(w * 0.14, d * 0.12, w * 0.86, d * 0.12, 2).line(w * 0.13, d * 0.47, w * 0.87, d * 0.47, 3);
 };
 
+/** Firms and two kiosks (firmLayouts.ts, businessLayouts.ts). */
+const gelato: Draw = (p, w, d) => { p.rect(0, 0, w, d, "metal", 1); for (let i = 0; i < 12; i++) p.rect(3 + (i % 6) * ((w - 6) / 6), 4 + Math.floor(i / 6) * (d / 2 - 3), (w - 6) / 6 - 2, d / 2 - 6, i % 2 ? "white" : null, 3, 2); };
+const tapTower: Draw = (p, w, d) => { p.rect(0, d * 0.3, w, d * 0.35, "metal", 3); for (const x of [0.15, 0.5, 0.85]) p.circle(w * x, d * 0.75, 1.8, null, 2); };
+const kegs: Draw = (p, w, d) => { for (let i = 0; i < 6; i++) p.circle((w / 6) * (1 + 2 * (i % 3)), (d / 4) * (i < 3 ? 1 : 3), Math.min(w / 6, d / 4) * 0.94, "metal").circle((w / 6) * (1 + 2 * (i % 3)), (d / 4) * (i < 3 ? 1 : 3), 4, null, 2); };
+const twoScreens: Draw = (p, w) => { p.rect(1, 5, w / 2 - 3, 3, "screen", 1, 2).rect(w / 2 + 2, 5, w / 2 - 3, 3, "screen", 1, 2).rect(w * 0.3, 14, w * 0.4, 9, null, 1, 3); };
+const planTable: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2); for (const x of [w * 0.08, w * 0.52]) p.rect(x, d * 0.2, w * 0.4, d * 0.58, "white", 0, 2).rect(x + 6, d * 0.3, w * 0.24, d * 0.38, null, 0, 3); };
+const workwear: Draw = (p, w, d) => { shelf(p, w, d); for (let i = 0; i < 4; i++) p.circle((w / 8) * (1 + 2 * i), d * 0.5, 9, "accent", 2); };
+const doubleDesk: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2).grain(0, 0, w, d); laptop(p, w / 4, d * 0.42); laptop(p, (w * 3) / 4, d * 0.42); };
+
 /** First match wins. */
 const SYMBOLS: [RegExp, Draw][] = [
   [/stage piano/i, piano], [/speaker/i, speaker], [/guitar/i, guitar], [/buffer tank/i, tank], [/battery cabinet|electrical cabinet/i, panelBox], [/^car$/i, car],
+  [/gelato/i, gelato], [/lemonade/i, urns], [/beer tap/i, tapTower], [/kegs/i, kegs], [/monitor pair/i, twoScreens], [/plan table/i, planTable], [/workwear/i, workwear], [/double desk/i, doubleDesk],
   [/waste corner/i, wasteCorner], [/storage corner/i, lidCorner], [/boiler corner/i, boilerCorner],
   [/griddle/i, griddle], [/fryer/i, fryer], [/drink urns/i, urns], [/ticket terminal/i, terminal],
   [/under-counter fridge|fridge/i, fridge], [/sauna heater/i, heater], [/sauna bench|changing bench|picnic|slat/i, slats],
@@ -235,7 +245,7 @@ const SYMBOLS: [RegExp, Draw][] = [
   [/l-sofa/i, cornerSofa], [/sofa/i, sofa], [/coffee table/i, coffeeTable], [/side table/i, roundTable], [/round table/i, roundTable],
   [/workbench/i, workbench], [/^bare desk/i, bareDesk], [/desk/i, desk], [/console table|media console|tv unit/i, tvUnit], [/\btable\b/i, table],
   [/headboard|shelf|shelves|shelving|bookcase/i, shelf], [/daybed|\bbed\b/i, bed], [/nightstand/i, nightstand], [/wardrobe/i, wardrobe],
-  [/kitchen sink|sink cabinet|utility sink/i, sink], [/stove|hob/i, hob], [/counter|corner cabinet|island/i, counter],
+  [/kitchen sink|sink cabinet|utility sink/i, sink], [/stove|hob/i, hob], [/counter|corner cabinet|coffee cabinet|island/i, counter],
   [/toilet/i, toilet], [/vanity|basin/i, basin], [/shower/i, shower], [/\btub\b/i, tub], [/washer|dryer/i, washer],
   [/planter/i, planter], [/rug|runner|mat\b/i, rug], [/sideboard|shoe cabinet/i, sideboard], [/drawer unit|file cabinet/i, drawers],
   [/bench|deck box/i, slats], [/\btv\b|screen/i, screen], [/partition wall/i, innerWall], [/inner door/i, plain], [/partition/i, partition], [/grill|bbq/i, grill], [/easel/i, easel], [/cabinet/i, cabinet],

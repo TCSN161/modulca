@@ -1186,6 +1186,26 @@
     "sales-office": {
       "label": "Verkoopkantoor voor ontwikkelaars",
       "description": "Maquette en stalen in de ene ruimte, een tafel voor klanten in de andere"
+    },
+    "security-cabin": {
+      "label": "Portiersloge",
+      "description": "Eén module met een bureau naar de slagboom, een koffieblad en een sleutelbord"
+    },
+    "site-office": {
+      "label": "Bouwkeet",
+      "description": "Tekentafel en werkkleding bij de ingang, twee bureaus in de andere ruimte"
+    },
+    "meeting-room": {
+      "label": "Vergaderruimte en coworking",
+      "description": "Vergadertafel voor vier in de ene ruimte, twee werkplekken en koffie in de andere"
+    },
+    "ice-cream": {
+      "label": "IJssalon en limonade",
+      "description": "Eén module met een verkoopluik, twaalf smaken en limonade"
+    },
+    "festival-bar": {
+      "label": "Festivalbar",
+      "description": "Eén module, open aan twee kanten, met twee taps en plaats voor zes fusten"
     }
   },
   "quickPresets": {
@@ -2515,7 +2535,7 @@
           "fit1": "Een vitrine met twaalf smaken",
           "fit2": "Twee limonadetaps",
           "fit3": "Een werkblad en twee planken",
-          "note": "De gootsteen, afvoer en ventilatie zitten niet in het model. De hygiëneregels worden vóór het ontwerp nagekeken.",
+          "note": "De spoelbak staat op de plattegrond, maar is niet te zien op de afbeeldingen. Afvoer en ventilatie volgen in het ontwerp, na controle van de hygiëneregels.",
           "metaTitle": "Houten ijskiosk, één module van 9 m²",
           "metaDescription": "Concept voor een ijskiosk in één houten module, 3 × 3 m: een vitrine met twaalf smaken, limonade per glas en tafels met parasols in het park."
         },
@@ -2559,7 +2579,7 @@
           "fit1": "Een L-vormige bar met twee taps",
           "fit2": "Een koelkast en planken voor flessen",
           "fit3": "Plek voor zes fusten",
-          "note": "De gootsteen, afvoer en ventilatie zitten niet in het model. De hygiëneregels worden vóór het ontwerp nagekeken.",
+          "note": "De spoelbak staat op de plattegrond, maar is niet te zien op de afbeeldingen. Afvoer en ventilatie volgen in het ontwerp, na controle van de hygiëneregels.",
           "metaTitle": "Modulaire festivalbar, open aan twee kanten",
           "metaDescription": "Concept voor een festivalbar in één houten module, 3 × 3 m: een L-vormige bar, open aan twee kanten, met twee taps, een koelkast en plek voor zes fusten."
         },
@@ -3783,6 +3803,21 @@
     "storage-corner": "Hoek met deksel",
     "boiler-corner": "Hoek met boiler",
     "booth-cabinet": "Ladekast",
+    "gelato-display": "IJsvitrine",
+    "lemonade-jars": "Twee limonadekannen",
+    "cone-shelf": "Rek voor hoorntjes en bekers",
+    "beer-tap": "Biertap",
+    "bottle-shelf": "Flessenplank",
+    "beer-kegs": "Zes bierfusten",
+    "key-board": "Sleutelbord",
+    "panel-heater": "Elektrische kachel",
+    "coffee-cabinet": "Kastje met koffieblad",
+    "monitor-pair": "Twee schermen en een toetsenbord",
+    "plan-table": "Hoge tekentafel",
+    "workwear-rack": "Rek voor helmen, hesjes en laarzen",
+    "planning-board": "Planbord",
+    "wall-screen": "Wandscherm",
+    "double-desk": "Lang bureau voor twee",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Je stem is bewaard. Bij je eigen beeld telt die half.",
     "thank-you-for-your-vote": "Bedankt voor je stem!",
     "the-vote-could-not-be-saved-please-try-again": "De stem kon niet worden bewaard. Probeer het opnieuw.",

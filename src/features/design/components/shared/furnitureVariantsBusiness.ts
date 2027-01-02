@@ -1,12 +1,13 @@
 /**
  * Furniture of the business templates (businessLayouts.ts), real size, generic shapes without brands or text.
- * Source: scripts/blender/business_pieces.py; the last eight are for useLayouts.ts (room_pieces.py). Same pattern as furnitureVariantsE1.ts.
+ * Source: scripts/blender/business_pieces.py; then useLayouts.ts (room_pieces.py), firmLayouts.ts and two kiosks (firm_pieces.py). Same pattern as furnitureVariantsE1.ts.
  */
 import type { FurnitureVariant } from "./furnitureVariants";
 
 export type BusinessType = "pastry-case" | "espresso-machine" | "scale-model" | "sample-board" | "plans-board"
   | "griddle" | "fryer" | "extractor-hood" | "warm-display" | "produce-shelf" | "gift-shelf" | "drink-urns" | "ticket-terminal" | "waste-corner" | "storage-corner" | "booth-cabinet"
-  | "stage-piano" | "speaker" | "guitar" | "easel" | "buffer-tank" | "battery-cabinet" | "electrical-cabinet" | "car";
+  | "stage-piano" | "speaker" | "guitar" | "easel" | "buffer-tank" | "battery-cabinet" | "electrical-cabinet" | "car"
+  | "gelato-display" | "lemonade-jars" | "cone-shelf" | "beer-tap" | "bottle-shelf" | "beer-kegs" | "key-board" | "panel-heater" | "monitor-pair" | "plan-table" | "workwear-rack" | "planning-board" | "wall-screen" | "double-desk" | "coffee-cabinet";
 
 const v = (id: string, type: BusinessType, ro: string, en: string, nl: string, w: number, d: number, h: number): FurnitureVariant =>
   ({ id, type, label: { ro, en, nl }, w, d, h, glb: `/models/real/${id}.glb` });
@@ -36,6 +37,21 @@ export const BUSINESS_VARIANTS: Record<BusinessType, FurnitureVariant[]> = {
   "battery-cabinet": [v("battery-60", "battery-cabinet", "Baterie 60", "Battery 60", "Batterij 60", 0.6, 0.25, 1.0)],
   "electrical-cabinet": [v("electrical-panel-60", "electrical-cabinet", "Tablou electric 60", "Electrical panel 60", "Meterkast 60", 0.6, 0.15, 0.7)],
   car: [v("car-440", "car", "Mașină 440×180", "Car 440×180", "Auto 440×180", 1.8, 4.4, 1.5)],
+  "gelato-display": [v("gelato-display-100", "gelato-display", "Vitrină de înghețată 100", "Gelato display 100", "IJsvitrine 100", 1, 0.5, 0.35)],
+  "lemonade-jars": [v("lemonade-jars-55", "lemonade-jars", "Două vase cu limonadă", "Two lemonade jars", "Twee limonadekannen", 0.55, 0.3, 0.45)],
+  "cone-shelf": [v("cone-shelf-90", "cone-shelf", "Raft pentru cornete și pahare 90", "Shelf for cones and cups 90", "Rek voor hoorntjes en bekers 90", 0.9, 0.3, 1.8)],
+  "beer-tap": [v("beer-tap-40", "beer-tap", "Dozator de bere", "Beer tap", "Biertap", 0.4, 0.2, 0.45)],
+  "bottle-shelf": [v("bottle-shelf-120", "bottle-shelf", "Raft de sticle 120", "Bottle shelf 120", "Flessenplank 120", 1.2, 0.2, 0.74)],
+  "beer-kegs": [v("kegs-75", "beer-kegs", "Șase butoaie de bere", "Six beer kegs", "Zes bierfusten", 0.75, 0.5, 0.6)],
+  "key-board": [v("key-board-60", "key-board", "Panou pentru chei 60", "Key board 60", "Sleutelbord 60", 0.6, 0.04, 0.5)],
+  "panel-heater": [v("panel-heater-80", "panel-heater", "Radiator electric 80", "Electric panel heater 80", "Elektrische kachel 80", 0.8, 0.1, 0.45)],
+  "monitor-pair": [v("monitor-pair-100", "monitor-pair", "Două ecrane și tastatură", "Two screens and a keyboard", "Twee schermen en een toetsenbord", 1, 0.25, 0.42)],
+  "plan-table": [v("plan-table-140", "plan-table", "Masă înaltă pentru planuri 140", "High table for drawings 140", "Hoge tekentafel 140", 1.4, 0.7, 0.9)],
+  "workwear-rack": [v("workwear-rack-100", "workwear-rack", "Raft cu căști, veste și cizme 100", "Rack for helmets, vests and boots 100", "Rek voor helmen, hesjes en laarzen 100", 1, 0.35, 1.8)],
+  "planning-board": [v("planning-board-120", "planning-board", "Panou de planificare 120", "Planning board 120", "Planbord 120", 1.2, 0.04, 0.9)],
+  "wall-screen": [v("wall-screen-120", "wall-screen", "Ecran de perete 120", "Wall screen 120", "Wandscherm 120", 1.2, 0.06, 0.7)],
+  "coffee-cabinet": [v("coffee-cabinet-95", "coffee-cabinet", "Dulap cu blat pentru cafea 95", "Coffee cabinet with worktop 95", "Kastje met koffieblad 95", 0.95, 0.6, 0.9)],
+  "double-desk": [v("double-desk-180", "double-desk", "Birou lung 180 cu două locuri", "Long desk 180 for two", "Lang bureau 180 voor twee", 1.8, 0.6, 0.74)],
 };
 
 export const BUSINESS_LABELS: Record<string, BusinessType> = {
@@ -64,4 +80,19 @@ export const BUSINESS_LABELS: Record<string, BusinessType> = {
   "battery cabinet": "battery-cabinet",
   "electrical cabinet": "electrical-cabinet",
   car: "car",
+  "gelato display": "gelato-display",
+  "lemonade jars": "lemonade-jars",
+  "cone shelf": "cone-shelf",
+  "beer tap": "beer-tap",
+  "bottle shelf": "bottle-shelf",
+  "beer kegs": "beer-kegs",
+  "key board": "key-board",
+  "panel heater": "panel-heater",
+  "monitor pair": "monitor-pair",
+  "plan table": "plan-table",
+  "workwear rack": "workwear-rack",
+  "planning board": "planning-board",
+  "wall screen": "wall-screen",
+  "coffee cabinet": "coffee-cabinet",
+  "double desk": "double-desk",
 };

@@ -1186,6 +1186,26 @@
     "sales-office": {
       "label": "Birou de vânzări pentru dezvoltatori",
       "description": "Macheta și mostrele într-o încăpere, masa pentru clienți în cealaltă"
+    },
+    "security-cabin": {
+      "label": "Cabină de pază",
+      "description": "Un modul cu birou spre barieră, blat pentru cafea și panou pentru chei"
+    },
+    "site-office": {
+      "label": "Birou de șantier",
+      "description": "Masă de planuri și echipament la intrare, două birouri în cealaltă încăpere"
+    },
+    "meeting-room": {
+      "label": "Sală de ședințe și coworking",
+      "description": "Masă pentru patru persoane într-o încăpere, două locuri de lucru și cafea în cealaltă"
+    },
+    "ice-cream": {
+      "label": "Gelaterie și limonadă",
+      "description": "Un modul cu trapă, douăsprezece sortimente și limonadă"
+    },
+    "festival-bar": {
+      "label": "Bar de festival",
+      "description": "Un modul deschis pe două laturi, cu două dozatoare și loc pentru șase butoaie"
     }
   },
   "quickPresets": {
@@ -2515,7 +2535,7 @@
           "fit1": "Vitrină cu douăsprezece sortimente",
           "fit2": "Două vase de limonadă cu robinet",
           "fit3": "Blat de lucru și două rafturi",
-          "note": "Chiuveta, scurgerea și ventilația nu sunt în model. Regulile sanitare se verifică înainte de proiect.",
+          "note": "Chiuveta este în plan, dar nu se vede în poze. Scurgerea și ventilația se stabilesc la proiect, după verificarea regulilor sanitare.",
           "metaTitle": "Gelaterie modulară din lemn, 9 m²",
           "metaDescription": "Concept de gelaterie într-un modul de lemn, 3 × 3 m: vitrină cu douăsprezece sortimente, limonadă la pahar și mese cu umbrele în parc."
         },
@@ -2559,7 +2579,7 @@
           "fit1": "Blat în L cu două dozatoare",
           "fit2": "Frigider și rafturi pentru sticle",
           "fit3": "Loc pentru șase butoaie",
-          "note": "Chiuveta, scurgerea și ventilația nu sunt în model. Regulile sanitare se verifică înainte de proiect.",
+          "note": "Chiuveta este în plan, dar nu se vede în poze. Scurgerea și ventilația se stabilesc la proiect, după verificarea regulilor sanitare.",
           "metaTitle": "Bar de festival modular, deschis pe colț",
           "metaDescription": "Concept de bar de festival într-un modul de lemn, 3 × 3 m: blat în L deschis pe două laturi, două dozatoare, frigider și loc pentru șase butoaie."
         },
@@ -3783,6 +3803,21 @@
     "storage-corner": "Colț cu capac",
     "boiler-corner": "Colț cu boiler",
     "booth-cabinet": "Corp cu sertare",
+    "gelato-display": "Vitrină de înghețată",
+    "lemonade-jars": "Două vase cu limonadă",
+    "cone-shelf": "Raft pentru cornete și pahare",
+    "beer-tap": "Dozator de bere",
+    "bottle-shelf": "Raft de sticle",
+    "beer-kegs": "Șase butoaie de bere",
+    "key-board": "Panou pentru chei",
+    "panel-heater": "Radiator electric",
+    "coffee-cabinet": "Dulap cu blat pentru cafea",
+    "monitor-pair": "Două ecrane și tastatură",
+    "plan-table": "Masă înaltă pentru planuri",
+    "workwear-rack": "Raft cu căști, veste și cizme",
+    "planning-board": "Panou de planificare",
+    "wall-screen": "Ecran de perete",
+    "double-desk": "Birou lung cu două locuri",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Votul e salvat. La imaginea ta contează pe jumătate.",
     "thank-you-for-your-vote": "Mulțumim pentru vot!",
     "the-vote-could-not-be-saved-please-try-again": "Votul nu a putut fi salvat. Încearcă din nou.",

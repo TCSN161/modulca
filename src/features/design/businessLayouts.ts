@@ -8,7 +8,7 @@
  * The furniture runs without gaps along the hatch wall (Costin, 2 Jan 2027). A corner that two runs close off is
  * reached from above: a lift-up lid (storage, or the water heater next to the sink) or a waste opening.
  *
- * The office presets are used only when a template asks for them (`onAsk`).
+ * The office presets, and the kiosks of 2 Jan, are used only when a template asks for them (`onAsk`).
  */
 import type { LayoutPreset, PresetText } from "./layouts";
 
@@ -109,6 +109,47 @@ export const KIOSK_PRESETS: LayoutPreset[] = [
       { id: "leaflets", label: "Bookshelf", x: 0.25, z: 0.65, width: 0.35, depth: 1.0, height: 1.8, color: WOOD, facing: "east" },
       { id: "supplies", label: "Wood Shelving", x: 2.25, z: 0.65, width: 0.5, depth: 0.89, height: 1.79, color: WOOD, facing: "west" },
     ], { needsSolidWall: ["east", "west"], doorSide: "north" }),
+  preset("ice-cream",
+    { ro: "Înghețată și limonadă", en: "Ice Cream and Lemonade", nl: "IJs en limonade" },
+    {
+      ro: "Vitrină cu douăsprezece sortimente la trapă, limonadă, chiuvetă, congelator și raft pentru cornete",
+      en: "Display with twelve flavours at the hatch, lemonade, sink, freezer and a shelf for cones",
+      nl: "Vitrine met twaalf smaken aan het luik, limonade, spoelbak, vriezer en een rek voor hoorntjes",
+    },
+    [
+      { id: "corner-west", label: "Waste Corner", x: 0.25, z: 2.15, width: 0.6, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "counter-front", label: "Kitchen Counter", x: 0.85, z: 2.15, width: 0.65, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "counter-end", label: "Kitchen Counter", x: 1.5, z: 2.15, width: 0.65, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "corner-east", label: "Boiler Corner", x: 2.15, z: 2.15, width: 0.6, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "gelato", label: "Gelato Display", x: 1.0, z: 2.23, width: 1.0, depth: 0.5, height: 0.35, color: GLASS, facing: "north", mountY: 0.9 },
+      { id: "counter-side", label: "Kitchen Counter", x: 0.25, z: 1.55, width: 0.6, depth: 0.6, height: 0.9, color: WOOD, facing: "east" },
+      { id: "cones", label: "Cone Shelf", x: 0.25, z: 0.65, width: 0.3, depth: 0.9, height: 1.8, color: WOOD, facing: "east" },
+      { id: "lemonade", label: "Lemonade Jars", x: 0.3, z: 1.58, width: 0.3, depth: 0.55, height: 0.45, color: "#F0D964", facing: "east", mountY: 0.9 },
+      { id: "sink", label: "Sink Cabinet", x: 2.15, z: 1.35, width: 0.6, depth: 0.8, height: 0.9, color: WOOD, facing: "west" },
+      { id: "freezer", label: "Under-counter Fridge", x: 2.17, z: 0.8, width: 0.58, depth: 0.55, height: 0.85, color: "#F5F5F5", facing: "west" },
+    ], { needsSolidWall: ["west"], doorSide: "north", onAsk: true }),
+  // open on two sides: the counter runs round the corner
+  preset("festival-bar",
+    { ro: "Bar de festival", en: "Festival Bar", nl: "Festivalbar" },
+    {
+      ro: "Blat în L cu două dozatoare, chiuvetă, frigider, raft de sticle și loc pentru șase butoaie",
+      en: "L-shaped counter with two beer taps, sink, fridge, bottle shelf and room for six kegs",
+      nl: "L-vormige bar met twee taps, spoelbak, koelkast, flessenplank en plaats voor zes fusten",
+    },
+    [
+      { id: "corner-west", label: "Waste Corner", x: 0.25, z: 2.15, width: 0.6, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "counter-front", label: "Kitchen Counter", x: 0.85, z: 2.15, width: 0.65, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "counter-end", label: "Kitchen Counter", x: 1.5, z: 2.15, width: 0.65, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "corner-east", label: "Storage Corner", x: 2.15, z: 2.15, width: 0.6, depth: 0.6, height: 0.9, color: WOOD, facing: "north" },
+      { id: "counter-side-1", label: "Kitchen Counter", x: 2.15, z: 1.5, width: 0.6, depth: 0.65, height: 0.9, color: WOOD, facing: "west" },
+      { id: "counter-side-2", label: "Kitchen Counter", x: 2.15, z: 0.85, width: 0.6, depth: 0.65, height: 0.9, color: WOOD, facing: "west" },
+      { id: "tap-front", label: "Beer Tap", x: 1.0, z: 2.4, width: 0.4, depth: 0.2, height: 0.45, color: STEEL, facing: "north", mountY: 0.9 },
+      { id: "tap-side", label: "Beer Tap", x: 2.4, z: 1.3, width: 0.2, depth: 0.4, height: 0.45, color: STEEL, facing: "west", mountY: 0.9 },
+      { id: "sink", label: "Sink Cabinet", x: 0.25, z: 1.35, width: 0.6, depth: 0.8, height: 0.9, color: WOOD, facing: "east" },
+      { id: "fridge", label: "Under-counter Fridge", x: 0.25, z: 0.8, width: 0.58, depth: 0.55, height: 0.85, color: "#F5F5F5", facing: "east" },
+      { id: "bottles", label: "Bottle Shelf", x: 0.25, z: 0.85, width: 0.2, depth: 1.2, height: 0.74, color: WOOD, facing: "east", mountY: 1.35 },
+      { id: "kegs", label: "Beer Kegs", x: 0.25, z: 0.27, width: 0.75, depth: 0.5, height: 0.6, color: STEEL },
+    ], { needsSolidWall: ["west"], doorSide: "north", opensTo: ["east"], onAsk: true }),
 ];
 
 export const SALES_OFFICE_PRESETS: LayoutPreset[] = [

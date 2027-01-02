@@ -19,7 +19,7 @@ const withTemplate = BUSINESS_USES.filter((b) => b.template);
 
 describe("business concepts that open as a project", () => {
   it("the concepts with a template", () => {
-    expect(withTemplate.map((b) => b.slug)).toEqual(["christmas-chalet", "takeaway-coffee", "street-food", "local-products", "ticket-booth", "glamping-cabin", "sales-office", "garden-bathroom", "carport"]);
+    expect(withTemplate.map((b) => b.slug)).toEqual(["christmas-chalet", "takeaway-coffee", "street-food", "local-products", "ticket-booth", "glamping-cabin", "sales-office", "security-cabin", "site-office", "meeting-room", "garden-bathroom", "carport", "ice-cream", "festival-bar"]);
   });
 
   for (const use of withTemplate) it(`${use.slug}: the size of the page, its own furniture, no blocking rule`, () => {
@@ -43,12 +43,25 @@ describe("business concepts that open as a project", () => {
   });
 
   it("commercial use needs a building permit and gets no annex file", () => {
-    for (const slug of ["takeaway-coffee", "street-food", "local-products", "christmas-chalet", "ticket-booth", "sales-office"]) {
+    for (const slug of ["takeaway-coffee", "street-food", "local-products", "christmas-chalet", "ticket-booth", "sales-office", "security-cabin", "site-office", "meeting-room", "ice-cream", "festival-bar"]) {
       const modules = buildModules(findStartModel(slug)!.cells, MAT);
       expect(isBusinessProject(modules)).toBe(true);
       expect(isAnnexProject(modules)).toBe(false);
       expect(checkPermitRoute(designAnnexDefaults(modules)).route).toBe("ac");
     }
+  });
+
+  it("a room of its own is entered from the room with the front door", () => {
+    for (const slug of ["site-office", "meeting-room"]) {
+      const house = withHouseDoors(buildModules(findStartModel(slug)!.cells, MAT));
+      expect(roomGroups(house)).toHaveLength(2);
+      expect(houseDoors(house).map((d) => [d.col, d.side, d.interior])).toEqual([[0, "east", true], [1, "south", false]]);
+    }
+  });
+
+  it("the festival bar serves on two sides", () => {
+    const [m] = buildModules(findStartModel("festival-bar")!.cells, MAT);
+    expect(m.wallConfigs).toEqual({ north: "door", south: "window", east: "window", west: "solid" });
   });
 
   it("the furniture of the sales office stays out of other offices", () => {
@@ -65,7 +78,7 @@ describe("business concepts that open as a project", () => {
 
   it("an annex page still opens its own model, an unknown one nothing", () => {
     expect(findStartModel("sauna")?.height).toBe("medium");
-    expect(findStartModel("festival-bar")).toBeUndefined();
+    expect(findStartModel("small-stage")).toBeUndefined();
     expect(findStartModel(null)).toBeUndefined();
   });
 });
