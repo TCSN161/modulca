@@ -2414,6 +2414,7 @@
     },
     "plan": {
       "alt": "Schematische plattegrond: {name}",
+      "captionTop": "De plattegrond van bovenaf, met de meubels van het model. Geen uitvoeringstekening.",
       "caption": "Schematisch bovenaanzicht, ingang onderaan. Geen uitvoeringstekening."
     },
     "size": {

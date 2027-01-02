@@ -2414,6 +2414,7 @@
     },
     "plan": {
       "alt": "Plan schematic: {name}",
+      "captionTop": "Planul văzut de sus, cu mobilierul din model. Nu este desen de execuție.",
       "caption": "Plan schematic, văzut de sus, cu intrarea jos. Nu este desen de execuție."
     },
     "size": {
