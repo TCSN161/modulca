@@ -76,6 +76,16 @@ describe("business concepts", () => {
     }
   });
 
+  it.each(LANGS)("%s: the reception has two variants, each with its own button", (locale, messages) => {
+    const use = BUSINESS_USES.find((b) => b.slug === "campsite-reception")!;
+    const item = messages.showcase.business.items["campsite-reception"];
+    render(<NextIntlClientProvider locale={locale} messages={messages}><BusinessUsePage use={use} /></NextIntlClientProvider>);
+    expect(screen.getByRole("button", { name: item.setOpen }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: item.setGlazed }));
+    expect(screen.getByRole("button", { name: item.setGlazed }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText(new RegExp(`${messages.showcase.life.scenes["day-glazed"]} · 6 / 10`))).toBeTruthy();
+  });
+
   it("two modules share one wall, as on every other page", () => {
     expect(businessSize({})).toMatchObject({ widthM: 3, areaM2: 9, insideM2: 6.25 });
     expect(businessSize({ modules: 2 })).toMatchObject({ widthM: 5.75, areaM2: 17.25, insideM2: null });

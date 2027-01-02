@@ -87,7 +87,7 @@
 
   /* Label style — uppercase, semibold, tracked */
   .label-caps {
-    @apply text-[10px] font-bold uppercase tracking-[0.08em] text-brand-olive-700;
+    @apply text-[11px] font-bold uppercase tracking-[0.08em] text-brand-olive-700;
   }
 
   /* Card base */
