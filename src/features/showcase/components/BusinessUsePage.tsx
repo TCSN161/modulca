@@ -5,6 +5,7 @@ import { askTextGroup, BUSINESS_USES, businessSize, isModelPicture, type Busines
 import { BusinessCard, useBusinessPhotos } from "./BusinessCard";
 import { ContactButtons } from "./Contact";
 import LifeSlider from "./LifeSlider";
+import { PresetPlanImage } from "@/shared/components/PresetPlanImage";
 import SiteHeader from "./SiteHeader";
 import { USE_GRID } from "./UseCard";
 
@@ -61,7 +62,7 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
             {use.template && (
               <div className="mt-6">
                 <Link href={`/project/new?use=${use.slug}`} data-testid="business-start" className="btn-primary min-h-[44px] justify-center px-7 py-3 text-center text-sm">{t("business.start")}</Link>
-                <p className="mt-3 max-w-2xl text-xs leading-relaxed text-brand-gray">{t("business.startNote")}</p>
+                <p className="mt-3 max-w-2xl text-xs leading-relaxed text-brand-gray">{t("business.startNote")}{use.outside && ` ${t("business.cratesNote")}`}</p>
               </div>
             )}
           </div>
@@ -76,6 +77,12 @@ export default function BusinessUsePage({ use }: { use: BusinessUse }) {
                   <li key={text} className="flex gap-2"><span className="text-brand-olive-700">✓</span>{text}</li>
                 ))}
               </ul>
+              {use.template && (
+                <figure className="mt-5">
+                  <div className="overflow-hidden rounded-[12px]">{/* one module is small in its garden: closer */}<PresetPlanImage id={use.template} alt={t("plan.alt", { name })} className={modules === 1 ? "scale-[1.8]" : "scale-[1.3]"} /></div>
+                  <figcaption className="mt-2 text-xs text-brand-gray">{t("plan.captionTop")}</figcaption>
+                </figure>
+              )}
               <p className="mt-4 text-sm leading-relaxed text-brand-gray">{t(use.group === "home" ? "business.home.services" : "business.equipment")}</p>
               {t.has(`business.items.${use.slug}.note`) && <p className="mt-3 text-sm leading-relaxed text-brand-charcoal">{item("note")}</p>}
               {use.group !== "home" && (

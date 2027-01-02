@@ -29,14 +29,16 @@ export interface BusinessUse {
   askPermit?: boolean;
   /** Ready-made building (BUILDING_PRESETS) that opens as a project: plan, 3D, drawings and cost. */
   template?: string;
+  /** The pictures show crates in front of the hatch; the model does not have them. */
+  outside?: boolean;
 }
 
 export const BUSINESS_USES: BusinessUse[] = [
-  { slug: "christmas-chalet", pictures: ["evening", "night", "day", "dark"] },
+  { slug: "christmas-chalet", template: "christmas-chalet", pictures: ["evening", "night", "day", "dark"] },
   { slug: "takeaway-coffee", template: "takeaway-coffee", pictures: ["day", "autumn", "winter", "dark"] },
-  { slug: "street-food", pictures: ["day", "winter", "dark"] },
-  { slug: "local-products", pictures: ["day", "autumn", "dark"] },
-  { slug: "ticket-booth", pictures: ["day", "evening"] },
+  { slug: "street-food", template: "street-food", pictures: ["day", "winter", "dark"] },
+  { slug: "local-products", template: "local-products", outside: true, pictures: ["day", "autumn", "dark"] },
+  { slug: "ticket-booth", template: "ticket-booth", pictures: ["day", "evening"] },
   { slug: "glamping-cabin", template: "cabin-glamping", group: "tourism", pictures: ["day", "evening", "winter", "dark"] },
   { slug: "guesthouse-cabin", group: "tourism", modules: 2, pictures: ["day", "autumn", "dark"] },
   { slug: "campsite-reception", group: "tourism", modules: 2, pictures: ["day", "side", "evening", "winter", "dark", "day-glazed", "side-glazed", "evening-glazed", "winter-glazed", "dark-glazed"] },

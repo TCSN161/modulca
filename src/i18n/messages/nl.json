@@ -1155,6 +1155,22 @@
       "label": "Koffie om mee te nemen",
       "description": "Eén module met een verkoopluik, espressomachine en gebakvitrine"
     },
+    "street-food": {
+      "label": "Eetkraam",
+      "description": "Eén module met een verkoopluik, bakplaat, friteuse en afzuigkap"
+    },
+    "local-products": {
+      "label": "Kraam met streekproducten",
+      "description": "Eén module met een verkoopluik, twee rekken en een koelkast"
+    },
+    "christmas-chalet": {
+      "label": "Kerstmarkthuisje",
+      "description": "Eén module met een verkoopluik, ketels voor warme dranken en een cadeaurek"
+    },
+    "ticket-booth": {
+      "label": "Kassahokje",
+      "description": "Eén module met een raam onder het luik en twee verkoopplekken"
+    },
     "sales-office": {
       "label": "Verkoopkantoor voor ontwikkelaars",
       "description": "Maquette en stalen in de ene ruimte, een tafel voor klanten in de andere"
@@ -2141,6 +2157,7 @@
       "modelHeight": "Hoogte in het model",
       "start": "Open het model in 3D, zonder account",
       "startNote": "Je begint met de plattegrond van dit concept, met de meubels, en past aan wat je wilt. Het terras is niet inbegrepen. De modules zijn eerst 3,30 m hoog, hoger dan op de beelden; de hoogte kun je wijzigen. De prijs van de inrichting is op aanvraag.",
+      "cratesNote": "De groentekisten voor de kraam staan niet in het 3D-model.",
       "caption": "Concept, geen gerealiseerd gebouw. AI-beelden op basis van ons eigen 3D-model: één module van 3 × 3 m met een plat dak. Mensen, omgeving en afwerking zijn ter indicatie.",
       "base": "Een luik dat omhoog opent, een verkoopbalie en een aparte personeelsdeur",
       "equipment": "Stroom, water, ventilatie en apparatuur worden apart ontworpen, passend bij je activiteit. Ze zijn niet bij de module inbegrepen.",
@@ -3730,6 +3747,18 @@
     "scale-model": "Maquette",
     "sample-board": "Stalenwand",
     "plans-board": "Bord met plattegronden",
+    "griddle": "Bakplaat",
+    "fryer": "Friteuse",
+    "extractor-hood": "Afzuigkap",
+    "warm-display": "Warmhoudvitrine",
+    "produce-shelf": "Rek met streekproducten",
+    "gift-shelf": "Cadeaurek",
+    "drink-urns": "Warme dranken",
+    "ticket-terminal": "Scherm en ticketprinter",
+    "waste-corner": "Hoek met afvalbak",
+    "storage-corner": "Hoek met deksel",
+    "boiler-corner": "Hoek met boiler",
+    "booth-cabinet": "Ladekast",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Je stem is bewaard. Bij je eigen beeld telt die half.",
     "thank-you-for-your-vote": "Bedankt voor je stem!",
     "the-vote-could-not-be-saved-please-try-again": "De stem kon niet worden bewaard. Probeer het opnieuw.",

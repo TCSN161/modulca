@@ -27,6 +27,7 @@ export default function PlanFurnitureSymbols({ items, look, people = 0, weight }
   // the wall over an inner door is above the cut and the doorway under it is what the plan shows
   const shown = items.filter((f) => !(isInnerWall(f.label) && f.mountY));
   const split = items.some((f) => isInnerWall(f.label));
+  const equipped = items.some((f) => /ticket terminal/i.test(f.label));
   const seats = items.filter((f) => /office chair/i.test(f.label)).slice(0, people);
   return (
     <g filter={look === "color" ? "url(#plan-shadow)" : undefined}>
@@ -35,7 +36,7 @@ export default function PlanFurnitureSymbols({ items, look, people = 0, weight }
         const front = frontOf(f, items), side = front === "east" || front === "west";
         const p = new Pen(look, weight);
         if (isInnerDoor(f.label)) innerDoor(p, side ? d : w, side ? w : d, endAtInnerWall(f, items, "right"));
-        else drawFurniture(p, f.label, side ? d : w, side ? w : d, low(f) === 3);
+        else drawFurniture(p, equipped && /desk/i.test(f.label) && !/chair/i.test(f.label) ? `Bare ${f.label}` : f.label, side ? d : w, side ? w : d, low(f) === 3);
         // a bathroom with its own hall is laid out around the glass: you step out on the other side
         if (split && /shower/i.test(f.label)) showerGlass(p, side ? d : w, side ? w : d, f.label);
         const at = { south: `translate(${x} ${z})`, north: `translate(${x + w} ${z + d}) rotate(180)`, east: `translate(${x} ${z + d}) rotate(-90)`, west: `translate(${x + w} ${z}) rotate(90)` }[front];

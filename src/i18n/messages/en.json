@@ -1155,6 +1155,22 @@
       "label": "Takeaway Coffee",
       "description": "One module with a serving hatch, an espresso machine and a pastry case"
     },
+    "street-food": {
+      "label": "Street Food",
+      "description": "One module with a serving hatch, a griddle, a fryer and an extractor hood"
+    },
+    "local-products": {
+      "label": "Local Products Stand",
+      "description": "One module with a serving hatch, two shelves and a fridge"
+    },
+    "christmas-chalet": {
+      "label": "Christmas Market Chalet",
+      "description": "One module with a serving hatch, hot drink urns and a gift shelf"
+    },
+    "ticket-booth": {
+      "label": "Ticket Booth",
+      "description": "One module with a window under the hatch and two sales positions"
+    },
     "sales-office": {
       "label": "Sales Office for Developers",
       "description": "Scale model and samples in one room, a table for clients in the other"
@@ -1682,6 +1698,7 @@
       "modelHeight": "Height in the model",
       "start": "Open the model in 3D, no account",
       "startNote": "You start from the plan of this concept, with its furniture, and change what you want. The deck is not included. The modules start at 3.30 m high, taller than in the pictures; you can change the height. The fittings are priced on request.",
+      "cratesNote": "The vegetable crates in front of the stand are not in the 3D model.",
       "caption": "Concept, not a completed building. AI images based on our own 3D model: one 3 × 3 m module with a flat roof. People, setting and finishes are for guidance only.",
       "base": "A hatch that opens upwards, a serving counter and a separate staff door",
       "equipment": "Power, water, ventilation and equipment are designed separately, for what you do. They are not included in the module.",

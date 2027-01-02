@@ -29,4 +29,11 @@ describe("the serving hatch on the technical sheets", () => {
     const turned = { ...cafe, wallConfigs: { ...cafe.wallConfigs, south: "solid" as const, west: "window" as const } };
     expect(sheet("section-aa", turned).querySelectorAll('[data-testid="hatch"]')).toHaveLength(2);
   });
+
+  it("the ticket booth keeps its glass under the flap", () => {
+    const booth = { ...cafe, layoutPreset: "ticket-booth" };
+    const glass = (m: typeof cafe) => sheet("front-elevation", m).querySelectorAll('rect[fill="#E3EEF5"]').length;
+    expect([glass(booth), glass(cafe)]).toEqual([1, 0]);
+    expect(sheet("front-elevation", booth).querySelectorAll('[data-testid="hatch"]')).toHaveLength(1);
+  });
 });

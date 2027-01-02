@@ -158,7 +158,7 @@ const CHECKS: { [K in CheckSpec["type"]]: (c: Ctx, s: Extract<CheckSpec, { type:
       const zone = zoneFromSide(side, span.lo, span.hi, 0, s.zone);
       for (const it of c.targets) {
         // A2: items fully below the sill (high window) or above the head are fine
-        if (isFlat(it, FLAT_HEIGHT) || it.base >= o.head || it.top <= o.sill) continue;
+        if (it.tags.includes("at-hatch") || isFlat(it, FLAT_HEIGHT) || it.base >= o.head || it.top <= o.sill) continue;
         const { dx, dz } = rectOverlap(it, zone);
         if (dx <= 1 || dz <= 1 || it.top <= s.okTop) continue;
         push(c, it.top > s.blockAbove ? "block" : "warn", [it.id], `top ${r1(it.top)} cm within ${s.zone} cm of the window on side ${o.side}`, it.top, s.okTop);
@@ -171,7 +171,7 @@ const CHECKS: { [K in CheckSpec["type"]]: (c: Ctx, s: Extract<CheckSpec, { type:
       const mounted = it.base > 0;
       const tall = !mounted && it.top >= s.tallHeight;
       if (!mounted && !tall && !it.tags.some((t) => t === "wardrobe" || t === "tv")) continue;
-      if (it.tags.includes("partition")) continue; // free-standing divider (5.12 sauna cabin)
+      if (it.tags.includes("partition") || it.tags.includes("at-hatch")) continue; // free-standing divider (5.12 sauna cabin); on the worktop
       const back = opposite[it.front];
       const face = faceOf(it, back);
       const walls = c.sides.filter((w) => w.axis === face.axis && w.inward === it.front &&
