@@ -62,6 +62,7 @@ export const en = {
     "garden-lounge": "Garden lounge",
     kiosk: "Serving kiosk",
     "small-shop": "Small shop",
+    "service-room": "Salon or studio",
   },
   roomCount: {
     bedroom: "{count, plural, one {# bedroom} other {# bedrooms}}",
@@ -81,6 +82,7 @@ export const en = {
     "garden-lounge": "{count, plural, one {# garden lounge} other {# garden lounges}}",
     kiosk: "{count, plural, one {# serving kiosk} other {# serving kiosks}}",
     "small-shop": "{count, plural, one {# small shop} other {# small shops}}",
+    "service-room": "{count, plural, one {# salon or studio} other {# salons or studios}}",
   },
   finish: { basic: "Basic", standard: "Standard", premium: "Premium" },
   common: {

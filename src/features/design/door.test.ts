@@ -36,7 +36,7 @@ describe("defaults (non-destructive)", () => {
       .map(({ type, p }) => `${type}/${p.id}`);
     // hall beside the bathroom: the entrance leads into the hall, not to the inner wall; hall across the front: it opens out of the hall
     const halfBaths = [...HALF_BATH_PRESETS, ...FRONT_HALL_PRESETS].map((p) => `bathroom/${p.id}`);
-    expect(moved.filter((n) => !halfBaths.includes(n)).sort()).toEqual(["bedroom/couple", "bedroom/guest-suite", "garden-office/desk-wide", "kitchen/one-wall", "office/cowork-two", "office/security-post", "office/site-desks", "office/tourist-info", "small-shop/farm-crates", "small-shop/farm-fridge", "small-shop/flower-shop", "small-shop/pop-up-shop", "small-shop/souvenir-press"]);
+    expect(moved.filter((n) => !halfBaths.includes(n)).sort()).toEqual(["bedroom/couple", "bedroom/guest-suite", "garden-office/desk-wide", "kitchen/one-wall", "office/cowork-two", "office/security-post", "office/site-desks", "office/tourist-info", "service-room/barber-chairs", "service-room/pet-grooming", "service-room/photo-set", "service-room/yoga-mats", "small-shop/bike-counter", "small-shop/farm-crates", "small-shop/farm-fridge", "small-shop/flower-shop", "small-shop/pop-up-shop", "small-shop/souvenir-press"]);
   });
 
   it("drops invalid stored values", () => {

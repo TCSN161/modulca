@@ -179,7 +179,7 @@ export const ROOM_RULES: LayoutRule[] = [
     // roof leaves its grill out (layoutRotation.ts getModuleLayout)
     id: "ANX-01", severity: "block",
     rooms: ["bedroom", "kitchen", "bathroom", "living", "office", "storage", "hallway",
-      "gazebo", "summer-kitchen", "sauna", "workshop", "garden-office", "artist-studio", "garden-lounge", "kiosk", "small-shop"],
+      "gazebo", "summer-kitchen", "sauna", "workshop", "garden-office", "artist-studio", "garden-lounge", "kiosk", "small-shop", "service-room"],
     check: { type: "notIndoors" },
     appliesTo: { itemTags: ["grill"] },
     text: {

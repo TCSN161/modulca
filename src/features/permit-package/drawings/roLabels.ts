@@ -41,7 +41,7 @@ export const FURNITURE_RO: Record<string, string> = {
   "Vanity": "Lavoar", "Wall Shelf": "Raft de perete", "Wall TV": "TV pe perete", "Wardrobe": "Dulap haine",
   "Washer": "Mașină de spălat", "Water Heater": "Boiler", "Whiteboard": "Tablă", "Window Seat": "Bancă la fereastră",
   "Wood Shelving": "Rafturi lemn", "Work Stool": "Taburet de lucru", "Workbench": "Banc de lucru",
-  "Yoga Mat": "Saltea yoga",
+  "Potted Plants": "Plante", "Low Towel Shelf": "Raft prosoape", "Studio Mat": "Saltea yoga",
   // business templates (businessLayouts.ts)
   "Pastry Case": "Vitrină patiserie", "Espresso Machine": "Espressor", "Scale Model": "Machetă",
   "Sample Board": "Panou mostre", "Plans Board": "Panou planuri",
@@ -60,6 +60,11 @@ export const FURNITURE_RO: Record<string, string> = {
   "Ceramics Shelf": "Raft ceramică", "Plant Shelf": "Raft plante", "Souvenir Shelf": "Raft suveniruri", "Jar Shelf": "Raft borcane", "Magazine Wall": "Perete reviste", "Leaflet Wall": "Pliante",
   "Till Counter": "Tejghea", "Information Counter": "Ghișeu informare", "Display Plinths": "Socluri", "Window Bench": "Bancă vitrină", "Waiting Bench": "Bancă", "Flower Stand": "Trepte flori",
   "Bouquet Bench": "Masă buchete", "Postcard Stand": "Vederi", "Dairy Cooler": "Frigider vitrină", "Weighing Table": "Masă cântar", "Produce Crates": "Lăzi legume",
+  // rooms for services (serviceLayouts.ts)
+  "Barber Station": "Blat frizerie", "Barber Mirror": "Oglindă", "Barber Chair": "Scaun frizerie", "Wash Unit": "Spălător", "Towel Shelf": "Raft prosoape", "Waiting Sofa": "Canapea", "Massage Table": "Masă masaj",
+  "Yoga Shelf": "Raft yoga", "Yoga Mat": "Saltea yoga", "Round Mirror": "Oglindă", "Paper Backdrop": "Fundal foto", "Paper Sweep": "Hârtie", "Studio Light": "Lumină",
+  "Camera Tripod": "Trepied", "Podcast Table": "Masă podcast", "Acoustic Panels": "Panouri moi", "Pet Bath": "Cadă", "Pet Step": "Treaptă", "Grooming Table": "Masă de tuns",
+  "Parts Shelf": "Raft piese", "Bike Workbench": "Banc de lucru", "Tool Board": "Panou scule", "Air Compressor": "Compresor", "Repair Stand": "Stand reparații",
   // 5.19 E1 annex presets (annexLayoutsE1.ts)
   "Deck Box": "Ladă de depozitare", "Easel": "Șevalet", "Garden Table": "Masă de grădină",
 };

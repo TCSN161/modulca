@@ -23,6 +23,7 @@ export const LIVED_IN_RO: Record<string, string> = {
   workshop: "atelier",
   kiosk: "ghișeu de servire",
   "small-shop": "magazin mic",
+  "service-room": "salon sau studio",
 };
 
 /** Romanian names of the lived-in uses placed on a low module (unique, in module order). */

@@ -245,12 +245,35 @@ const turning: Draw = (p, w, d) => { p.circle(w / 2, d / 2, w / 2 - 1, null, 2).
 const weighing: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2).rect(w / 2 - 15, d * 0.28, 30, d * 0.44, "metal", 2); };
 const crates: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 1); for (let i = 0; i < 4; i++) { const x = (i % 2) * (w / 2) + 4, y = Math.floor(i / 2) * (d / 2) + 4; p.rect(x, y, w / 2 - 8, d / 2 - 8, null, 1, 2); for (let k = 0; k < 10; k++) p.circle(x + 7 + (k % 5) * ((w / 2 - 22) / 4), y + 9 + Math.floor(k / 5) * (d / 2 - 26), 5, i % 2 ? "green" : "accent", 3); } };
 
+/** Rooms for services (serviceLayouts.ts). */
+const station: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 2).rect(w * 0.18, 1, w * 0.64, 3, "screen", 1, 2).circle(w * 0.86, d * 0.6, 4, "metal", 2); };
+const barberChair: Draw = (p, w, d) => { p.rect(w * 0.14, d * 0.05, w * 0.72, d * 0.62, "accent", 8).rect(w * 0.18, d * 0.04, w * 0.64, d * 0.14, null, 4, 2).rect(0, d * 0.18, w * 0.1, d * 0.42, "dark", 3, 2).rect(w * 0.9, d * 0.18, w * 0.1, d * 0.42, "dark", 3, 2).rect(w * 0.2, d * 0.84, w * 0.6, d * 0.14, "metal", 2, 2); };
+const washUnit: Draw = (p, w, d) => { p.rect(0, 0, w, d * 0.36, "white", 4).circle(w / 2, d * 0.19, w * 0.27, null, 2).circle(w / 2, d * 0.19, 2.5, null, 2).rect(w * 0.1, d * 0.38, w * 0.8, d * 0.4, "accent", 6).rect(w * 0.14, d * 0.8, w * 0.72, d * 0.19, "accent", 5, 2); };
+const towels: Draw = (p, w, d) => { shelf(p, w, d); for (let x = 6; x < w - 14; x += 20) p.rect(x, d * 0.36, 15, d * 0.5, "white", 3, 3); };
+const massage: Draw = (p, w, d) => { p.rect(0, 0, w, d, "white", 6).circle(w / 2, d * 0.09, w * 0.16, null, 2).rect(1, d * 0.68, w - 2, d * 0.3, "accent", 5, 2); };
+const yogaShelf: Draw = (p, w, d) => { shelf(p, w, d); for (let i = 0; i < 6; i++) p.circle((w / 12) * (1 + 2 * i), d * 0.6, 5, "accent", 2); };
+const pots: Draw = (p, w, d) => { for (const x of [0.2, 0.5, 0.8]) leaves(p, w * x, d * 0.5, d * 0.46, Math.round(w * x)); };
+const yogaMat: Draw = (p, w, d) => { p.rect(0, 0, w, d, "accent", 2).line(3, d - 5, w - 3, d - 5, 3); };
+const backdrop: Draw = (p, w, d) => { p.rect(0, d * 0.34, w, d * 0.4, "white", 3).line(0, 0, 0, d, 2).line(w, 0, w, d, 2); };
+const studioLight: Draw = (p, w, d) => { p.circle(w / 2, d / 2, 2.5, null, 2).rect(0, d * 0.2, w, d * 0.5, "dark", 2).rect(3, d * 0.72, w - 6, 3, "white", 1, 2); };
+const tripod: Draw = (p, w, d) => { for (const a of [90, 210, 330]) { const t = (a * Math.PI) / 180; p.line(w / 2, d / 2, w / 2 + Math.cos(t) * w * 0.46, d / 2 - Math.sin(t) * d * 0.46, 2); } p.rect(w / 2 - 8, d / 2 - 5, 16, 10, "dark", 2).rect(w / 2 - 4, d / 2 + 5, 8, 7, "metal", 1, 2); };
+const podcast: Draw = (p, w, d) => { p.circle(w / 2, d / 2, w / 2 - 1, "wood"); for (const s of [0.28, 0.72]) p.line(w / 2, d * 0.24, w * s, d / 2, 2).circle(w * s, d / 2, 4, "dark", 2); p.rect(w / 2 - 9, d / 2 - 8, 18, 16, "metal", 2, 2); };
+const petBath: Draw = (p, w, d) => { p.rect(0, 0, w, d, "white", 3).rect(w * 0.06, d * 0.14, w * 0.88, d * 0.76, null, 8, 2).circle(w * 0.72, d * 0.14, 3, "metal", 2).circle(w / 2, d * 0.55, 2.5, null, 2); };
+const steps: Draw = (p, w, d) => { p.rect(0, 0, w, d, "wood", 1).line(0, d / 2, w, d / 2, 2); };
+const groomTable: Draw = (p, w, d) => { p.rect(0, 0, w, d, "green", 3).rect(3, 3, w - 6, d - 6, null, 2, 3).circle(w * 0.94, d * 0.1, 2.5, "metal", 2).line(w * 0.94, d * 0.1, w * 0.55, d * 0.34, 2); };
+const partsShelf: Draw = (p, w, d) => { shelf(p, w, d); for (let i = 0; i < 5; i++) { const x = (w / 10) * (1 + 2 * i); if (i % 2) p.rect(x - 9, d * 0.34, 18, d * 0.5, "wood", 1, 2); else p.circle(x, d * 0.58, 9, null, 2); } };
+const compressor: Draw = (p, w, d) => { p.rect(w * 0.08, d * 0.06, w * 0.84, d * 0.88, "accent", 8).rect(w * 0.22, d * 0.2, w * 0.56, d * 0.4, "dark", 2, 2); };
+/** A bicycle seen from above, held at the seat post. */
+const bike: Draw = (p, w, d) => { p.circle(w / 2, d * 0.3, 16, "metal", 2).rect(0, d / 2 - 2, w * 0.38, 4, "dark", 2).rect(w * 0.62, d / 2 - 2, w * 0.38, 4, "dark", 2).line(w * 0.2, d / 2, w * 0.8, d / 2, 1).rect(w * 0.28, d / 2 - 6, w * 0.14, 12, "wood", 5, 2).line(w * 0.71, 2, w * 0.71, d - 2, 1); };
+
 /** First match wins. */
 const SYMBOLS: [RegExp, Draw][] = [
   [/stage piano/i, piano], [/speaker/i, speaker], [/guitar/i, guitar], [/buffer tank/i, tank], [/battery cabinet|electrical cabinet/i, panelBox], [/^car$/i, car],
   [/gelato/i, gelato], [/lemonade/i, urns], [/beer tap/i, tapTower], [/kegs/i, kegs], [/monitor pair/i, twoScreens], [/plan table/i, planTable], [/workwear/i, workwear], [/double desk/i, doubleDesk],
   [/ceramics shelf/i, goods("accent", 6, 6)], [/plant shelf/i, goods("green", 9, 5)], [/souvenir shelf/i, goods(null, 5, 7)], [/jar shelf/i, goods("accent", 5, 8)], [/magazine wall|leaflet wall/i, printRows],
   [/till counter|information counter|bouquet bench/i, till], [/display plinths/i, plinths], [/window bench/i, showBench], [/flower stand/i, flowerSteps], [/postcard stand/i, turning], [/dairy cooler/i, fridge], [/weighing table/i, weighing], [/produce crates/i, crates],
+  [/barber station/i, station], [/barber chair/i, barberChair], [/wash unit/i, washUnit], [/towel shelf/i, towels], [/potted plants/i, pots], [/massage table/i, massage], [/yoga shelf/i, yogaShelf], [/studio mat/i, yogaMat], [/paper backdrop/i, backdrop], [/paper sweep/i, plain],
+  [/studio light/i, studioLight], [/camera tripod/i, tripod], [/podcast table/i, podcast], [/pet bath/i, petBath], [/pet step/i, steps], [/grooming table/i, groomTable], [/parts shelf/i, partsShelf], [/air compressor/i, compressor], [/repair stand/i, bike],
   [/waste corner/i, wasteCorner], [/storage corner/i, lidCorner], [/boiler corner/i, boilerCorner],
   [/griddle/i, griddle], [/fryer/i, fryer], [/drink urns/i, urns], [/ticket terminal/i, terminal],
   [/under-counter fridge|fridge/i, fridge], [/sauna heater/i, heater], [/sauna bench|changing bench|picnic|slat/i, slats],

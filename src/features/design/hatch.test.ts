@@ -3,6 +3,7 @@ import { isGlazedHatch, isHatch } from "./hatch";
 import { KIOSK_PRESETS, SALES_OFFICE_PRESETS } from "./businessLayouts";
 import { FIRM_PRESETS } from "./firmLayouts";
 import { INFO_PRESETS, SHOP_PRESETS } from "./shopLayouts";
+import { BIKE_PRESETS, SERVICE_PRESETS } from "./serviceLayouts";
 import { realGlbPath } from "./components/shared/realModels";
 import { readFileSync } from "node:fs";
 
@@ -21,7 +22,9 @@ describe("business pieces in 3D", () => {
     expect(pieces).toHaveLength(53);
     const shop = [...SHOP_PRESETS, ...INFO_PRESETS].flatMap((p) => p.furniture).filter((f) => !/Utility Sink|Office Chair/.test(f.label));
     expect(shop).toHaveLength(26);
-    for (const f of [...pieces, ...shop]) {
+    const service = [...SERVICE_PRESETS, ...BIKE_PRESETS].flatMap((p) => p.furniture).filter((f) => !/^Chair|Bar Stool/.test(f.label));
+    expect(service).toHaveLength(39);
+    for (const f of [...pieces, ...shop, ...service]) {
       const turned = f.facing === "east" || f.facing === "west";
       const glb = realGlbPath(f.label, turned ? f.depth : f.width, turned ? f.width : f.depth);
       expect(glb, f.label).toBeTruthy();

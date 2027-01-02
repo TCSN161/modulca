@@ -5,7 +5,10 @@ import { useDesignStore } from "../../store";
 import { getPresetsForType, fallbackPreset, getPreset, presetText, FLOOR_MATERIALS, WALL_MATERIALS } from "../../layouts";
 import { useLocale, useTranslations } from "next-intl";
 import { presetFitsWalls } from "../../rules/adapt";
+import { checkLayout } from "../../rules/check";
+import { houseRoomCheckInput } from "../../rules/houseRoom";
 import { placePreset, type LayoutRotation } from "../../layoutRotation";
+import { withHouseDoors } from "../../houseDoors";
 import { roomGroups } from "../../rooms";
 import { bestRotation } from "../../rules/suggestRotation";
 import { DIR_TEXT, RULE_UI, uiLocale } from "../../rules/uiText";
@@ -57,6 +60,12 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mod?.moduleType, mod?.heightVariant, wallsKey]);
 
+  // the layout in use, with the doors where the house has them: the same check as "Layout check" in the 3D view
+  const inUseFits = useMemo(() => {
+    const room = houseRoomCheckInput(withHouseDoors(modules), moduleRow, moduleCol);
+    return !!room && checkLayout(room.room, room.items).every((v) => v.severity === "recommend");
+  }, [modules, moduleRow, moduleCol]);
+
   if (!mod) return null;
 
   // A1 (5.10): rules warn, they never block. Every preset stays listed; one that
@@ -69,6 +78,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
   const presets = active && !offered.includes(active) ? [active, ...offered] : offered;
   const missingSides = (preset: (typeof presets)[number]) => {
     const p = placePreset(preset, fits.get(preset.id)?.rotation ?? 0, fits.get(preset.id)?.mirrored ?? false);
+    if (preset.id === mod.layoutPreset && inUseFits) return [];
     return (p.needsSolidWall ?? []).filter((d) => !presetFitsWalls({ ...p, needsSolidWall: [d] }, mod.wallConfigs));
   };
   const modulePrice = moduleEstimate(mod, finishLevel).total;
@@ -130,7 +140,7 @@ export default function ConfigPanel({ moduleRow, moduleCol }: ConfigPanelProps) 
                 // the coarse solid-wall note only when the checker finds something at the best turn
                 const missing = fit && fit.penalty === 0 ? [] : missingSides(preset);
                 // fits the solid walls but still clashes with a door / path at every turn
-                const doorMisfit = !missing.length && !!fit && fit.penalty >= 100;
+                const doorMisfit = !(preset.id === mod.layoutPreset && inUseFits) && !missing.length && !!fit && fit.penalty >= 100;
                 const text = presetText(preset, lang, mod.moduleType);
                 return (
                   <button

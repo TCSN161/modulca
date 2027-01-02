@@ -5,6 +5,10 @@ import { NextIntlClientProvider } from "next-intl";
 import ro from "@/i18n/messages/ro.json";
 import ConfigPanel from "./ConfigPanel";
 import { useDesignStore, type ModuleConfig } from "../../store";
+import { buildModules } from "../../landSync";
+import { findStartModel } from "@/features/guest-project/startUse";
+
+const BARBER = buildModules(findStartModel("barber-shop")!.cells, { floor: "oak", wall: "alabaster" });
 
 const bedroom: ModuleConfig = {
   row: 0, col: 0, moduleType: "bedroom", label: "Bedroom 1", layoutPreset: "rest",
@@ -47,5 +51,17 @@ describe("ConfigPanel preset list", () => {
     fireEvent.click(pick()!);
     expect(useDesignStore.getState().modules[0].wallColor).toBe("timber-panelling");
     expect(screen.getByTestId("lining-note").textContent).toContain("duș");
+  });
+
+  it("the layout in use carries no remark when the room check finds nothing with the real doors", () => {
+    useDesignStore.setState({ modules: BARBER });
+    render(
+      <NextIntlClientProvider locale="ro" messages={ro}>
+        <ConfigPanel moduleRow={BARBER[1].row} moduleCol={BARBER[1].col} />
+      </NextIntlClientProvider>,
+    );
+    const inUse = screen.getByRole("button", { name: /^Două scaune de frizerie/ });
+    expect(inUse.textContent).toContain("✓");
+    expect(inUse.textContent).not.toContain("⚠");
   });
 });

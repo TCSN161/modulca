@@ -74,7 +74,7 @@ describe("business concepts", () => {
       expect(container.textContent).not.toMatch(/showcase\.|business\./);
       cleanup();
     }
-  });
+  }, 20_000); // renders all 55 pages
 
   it.each(LANGS)("%s: the reception has two variants, each with its own button", (locale, messages) => {
     const use = BUSINESS_USES.find((b) => b.slug === "campsite-reception")!;
