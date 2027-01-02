@@ -1,6 +1,6 @@
 import Link from "@/shared/components/SiteLink";
 import { useFormatter, useTranslations } from "next-intl";
-import { BUSINESS_USES, businessImagePath, businessSize, type BusinessUse } from "../business";
+import { BUSINESS_USES, businessImagePath, businessSize, isModelPicture, type BusinessUse } from "../business";
 import type { Slide } from "../useSlides";
 import CardPhotos from "./CardPhotos";
 import { USE_GRID } from "./UseCard";
@@ -11,6 +11,9 @@ export function useBusinessPhotos(use: BusinessUse): Slide[] {
   const name = t(`business.items.${use.slug}.name`);
   return use.pictures.map((file) => {
     const caption = t(`life.scenes.${file}`);
+    if (isModelPicture(file)) {
+      return { src: businessImagePath(use.slug, file), badge: t("business.model.badge"), shortBadge: t("business.model.short"), caption, alt: t("business.model.alt", { name, scene: caption }) };
+    }
     return { src: businessImagePath(use.slug, file), badge: t("life.badge"), shortBadge: tr("aiImage"), caption, alt: t("life.alt", { name, scene: caption }) };
   });
 }
@@ -32,19 +35,22 @@ export function BusinessCard({ use }: { use: BusinessUse }) {
           {t("size.short", { width: fmt.number(widthM), depth: fmt.number(depthM), area: fmt.number(areaM2) })}
         </p>
         <p className="mt-auto border-t border-brand-bone-300 pt-2 text-xs font-semibold leading-snug text-brand-charcoal sm:text-sm">
-          {t(use.askPermit ? "business.tourism.askLine" : "business.cardLine")}
+          {t(use.askPermit ? `business.${use.group}.askLine` : "business.cardLine")}
         </p>
       </div>
     </article>
   );
 }
 
-/** "Concepte" page: the business concepts, apart from the garden annexes: serving hatches, then tourism. */
+/** "Concepte" page: the business concepts, apart from the garden annexes: more for the home, serving hatches, tourism, companies. */
 export default function BusinessSection() {
   const t = useTranslations("showcase.business");
+  const group = (id: NonNullable<BusinessUse["group"]>) => ({ id, title: t(`${id}.title`), text: t(`${id}.text`), uses: BUSINESS_USES.filter((b) => b.group === id) });
   const groups = [
+    group("home"),
     { id: "business", title: t("title"), text: t("text"), uses: BUSINESS_USES.filter((b) => !b.group) },
-    { id: "tourism", title: t("tourism.title"), text: t("tourism.text"), uses: BUSINESS_USES.filter((b) => b.group === "tourism") },
+    group("tourism"),
+    group("firms"),
   ];
   return groups.map((g) => (
     <section key={g.id} id={g.id} className="scroll-mt-20">

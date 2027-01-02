@@ -12,14 +12,15 @@ import { builtAreaM2, rowLength } from "@/features/design/sharedWalls";
  * metadata); the first one is the picture on the card. `file` is also the caption:
  * showcase.life.scenes.<file>. Texts: showcase.business.items.<slug>.
  *
- * 1 Jan 2027: a second group, for tourism (glamping, guesthouses, campsites), without the hatch.
+ * 1 Jan 2027: more groups, without the hatch: tourism, companies, more ideas for the home.
+ * A file called "model-…" is a plain rendering of the 3D model, without AI: it gets the "3D rendering" label.
  */
 export interface BusinessUse {
   slug: string;
   /** "<scene>-glazed" = the second variant (waiting area closed with glass), a set of its own on the page. */
   pictures: string[];
   /** Without a group: a module with a serving hatch. */
-  group?: "tourism";
+  group?: "tourism" | "firms" | "home";
   /** 3 × 3 m modules in a row; 1 when missing. */
   modules?: number;
   /** May stand in a private garden: the page says "ask the town hall" instead of "usually needs a permit". */
@@ -37,7 +38,19 @@ export const BUSINESS_USES: BusinessUse[] = [
   { slug: "campsite-reception", group: "tourism", modules: 2, pictures: ["day", "side", "evening", "winter", "dark", "day-glazed", "side-glazed", "evening-glazed", "winter-glazed", "dark-glazed"] },
   { slug: "sauna-spa", group: "tourism", modules: 2, pictures: ["day", "evening", "winter", "dark"] },
   { slug: "pool-house", group: "tourism", modules: 2, askPermit: true, pictures: ["day", "evening"] },
+  { slug: "sales-office", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "security-cabin", group: "firms", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "site-office", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "meeting-room", group: "firms", modules: 2, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "pop-up-shop", group: "firms", pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "greenhouse", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "bike-shed", group: "home", askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "garden-bathroom", group: "home", askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "carport", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
+  { slug: "teen-room", group: "home", modules: 2, askPermit: true, pictures: ["model-light", "model-dark", "model-angle"] },
 ];
+
+export const isModelPicture = (file: string) => file.startsWith("model-");
 
 /**
  * Outside size by the same rule as every other page (neighbours share one wall), height as in the 3D model

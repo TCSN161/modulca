@@ -1675,11 +1675,39 @@
       "reuse": {
         "title": "Use it again",
         "hatch": "After the market, the festival or the season, the module can go to another place. Or it comes apart into panels and stays in storage until the next edition.",
+        "tourism": "After the season, or when your plans change, the module can go to another place. Or it comes apart into panels and stays in storage until the next season.",
+        "firms": "When the building work, the sale or the campaign ends, the module can go to your next project. Or it comes apart into panels and stays in storage until you need it again.",
         "limits": "Only if it is designed to come apart from the start. In each new place the paperwork is checked again. We do not have a built module yet, so we have not tried taking one apart ourselves."
       },
       "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
       "contactTitle": "Tell us what you would sell, and where",
       "contactText": "Write to us with the activity, the town and the period: all year or just a few weeks. A photo of the place helps.",
+      "model": {
+        "badge": "3D rendering of our own model",
+        "short": "3D rendering",
+        "alt": "3D rendering: {name}, {scene}",
+        "caption": "Concept, not a completed building. Renderings of our own 3D model: 3 × 3 m modules with a flat roof. Setting and finishes are for guidance only. The deck and furniture are not part of the module."
+      },
+      "firms": {
+        "title": "For companies and developers",
+        "text": "A sales office, a security cabin, a site office, a meeting room and a small shop, made of one or two timber modules. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck and furniture are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "permit": "In Romania, commercial use normally needs a building permit, even when temporary. Your activity may need other approvals too. The town hall and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what you need it for, and where",
+        "contactText": "Write to us with your activity, the town, how many people will use it and for how long. A photo of the place helps."
+      },
+      "home": {
+        "title": "More ideas for your home",
+        "text": "A greenhouse, a bicycle shed, a garden bathroom, a carport and a teenager's room. These are concepts: we have not built one yet.",
+        "caption": "Concept, not a completed building. Pictures with the AI label are AI images based on our own 3D model. People, setting and finishes are for guidance only. The deck, furniture and car are not part of the module.",
+        "base": "Light or dark timber cladding",
+        "services": "Power, water, drainage and equipment are designed separately. They are not included in the module.",
+        "askLine": "Concept · ask the town hall which papers you need",
+        "ask": "Ask the town hall which papers you need before you start. Water and drainage, sleeping in the building or sheltering a car can change them. The town hall and an architect confirm the exact rules for your place.",
+        "contactTitle": "Tell us what you would like in your garden",
+        "contactText": "Write to us with your idea, the town and how much room you have. A photo of the place helps."
+      },
       "tourism": {
         "title": "For guesthouses, campsites and tourism",
         "text": "Cabins, a reception, a sauna and a pool house, made of one or two timber modules. These are concepts: we have not built one yet.",
@@ -1793,6 +1821,111 @@
           "fit3": "Open, shaded lounge with a sofa and a table",
           "metaTitle": "Timber pool house, two modules",
           "metaDescription": "A pool house concept: two timber modules with a closed room for changing and an open, shaded lounge. Images, what fits and a pointer on papers."
+        },
+        "sales-office": {
+          "name": "Sales office for developers",
+          "tagline": "A place next to the site where buyers see the scale model and the plans.",
+          "intro": "One module holds the scale model of the neighbourhood, beside a wall of finish samples. The other has a meeting table, with the apartment plans on the wall. A wide opening connects the two rooms.",
+          "fit1": "The scale model on a plinth",
+          "fit2": "A table for one adviser and two clients",
+          "fit3": "A sample wall with a bench",
+          "metaTitle": "Modular sales office for developers",
+          "metaDescription": "Concept for a sales office made of two timber modules, 17.25 m²: scale model, finish samples and a meeting table, right next to the site."
+        },
+        "security-cabin": {
+          "name": "Security cabin",
+          "tagline": "A guard post with windows on three sides and a desk facing the barrier.",
+          "intro": "The desk stands below the window to the road, with two screens and the radio. The barrier and the entrance are in view from the chair. At the back there is a coffee counter and a key board.",
+          "fit1": "A desk with two screens",
+          "fit2": "A counter with cupboards and a key board",
+          "fit3": "A small heater",
+          "note": "The model has no toilet. Tell us if you need one, or if there is one nearby.",
+          "metaTitle": "Modular timber security cabin, 9 m²",
+          "metaDescription": "Concept for a security cabin made of one timber module, 3 × 3 m: windows on three sides, a desk facing the barrier, a coffee counter and a key board."
+        },
+        "site-office": {
+          "name": "Site office",
+          "tagline": "Two work places and a table for drawings, a few steps from the works.",
+          "intro": "By the entrance there is a standing table for drawings, with helmets, vests and boots on the back wall. Behind the inner door, two desks at the window look out on the yard. A planning board hangs next to the door.",
+          "fit1": "Two desks with screens",
+          "fit2": "A standing table for drawings",
+          "fit3": "Shelves and hooks for safety gear",
+          "note": "The model has no toilet. Tell us if you need one, or if there is one nearby.",
+          "metaTitle": "Modular timber site office, 17.25 m²",
+          "metaDescription": "Concept for a site office made of two timber modules, 17.25 m²: two work places, a table for drawings and room for helmets, vests and boots."
+        },
+        "meeting-room": {
+          "name": "Meeting room and coworking",
+          "tagline": "A small meeting room and two work places, with glass in between.",
+          "intro": "One module has a table for four, with a screen on the wall. The other has two work places at the window and a coffee counter. A glass wall with a sliding door separates them.",
+          "fit1": "A meeting table for four",
+          "fit2": "A long desk with two seats",
+          "fit3": "A coffee counter with cupboards",
+          "metaTitle": "Modular meeting room and coworking space",
+          "metaDescription": "Concept made of two timber modules, 17.25 m²: a meeting room for four, two work places and a coffee counter, in your company's courtyard."
+        },
+        "pop-up-shop": {
+          "name": "Pop-up shop or showroom",
+          "tagline": "A small shop with display windows on two sides and a wide glass door.",
+          "intro": "Shelves cover the back wall, and the products can be seen from the street through the front and side windows. The counter is placed so that the seller sees the entrance. The images show a ceramics shop.",
+          "fit1": "A wall of shelves",
+          "fit2": "A counter with room for the seller",
+          "fit3": "Plinths and a display bench",
+          "metaTitle": "Timber pop-up shop, one 9 m² module",
+          "metaDescription": "Concept for a pop-up shop or showroom in one timber module, 3 × 3 m: display windows on two sides, a wall of shelves, a counter and a wide glass door."
+        },
+        "greenhouse": {
+          "name": "Greenhouse and winter garden",
+          "tagline": "Plants on one side, you on the other, with a glass door in between.",
+          "intro": "The first module is a greenhouse, with glass at the front, the side and in the roof, and work tables for your pots. The second is a quiet corner with two armchairs, where you can sit among the plants even when it rains. The sliding door between them keeps the moisture with the plants.",
+          "fit1": "Two long tables for pots and seedlings",
+          "fit2": "Two armchairs and a side table",
+          "fit3": "Tall plants, up to the ceiling",
+          "metaTitle": "Timber greenhouse and winter garden",
+          "metaDescription": "A greenhouse with a glass roof and a place to sit among the plants, in two 3 × 3 m modules. See the concept and adapt it to your own garden."
+        },
+        "bike-shed": {
+          "name": "Bicycle shed",
+          "tagline": "Every bike rolls straight out, without moving the others.",
+          "intro": "Two large doors open almost the whole front, and a wide ramp takes care of the step. The bikes stand side by side, each with its front wheel in a stand. Above them there is a long shelf for helmets and tools.",
+          "fit1": "Three adult bikes and one child's bike",
+          "fit2": "Helmets and tools on the shelf",
+          "fit3": "The pump and the locks on the wall",
+          "metaTitle": "Timber bicycle shed, 3 × 3 m",
+          "metaDescription": "A timber shed for four bicycles, with two large doors and a wide ramp. One single 3 × 3 m module. See the concept and adapt it to your family."
+        },
+        "garden-bathroom": {
+          "name": "Garden bathroom",
+          "tagline": "A full bathroom next to the pool, the gazebo or the vegetable garden.",
+          "intro": "One single module holds a washbasin, a toilet and a walk-in shower, with room to move around. Frosted windows let the light in and keep the view out. Outside, on the side wall, there is a second shower for summer days.",
+          "fit1": "A washbasin with a cabinet and mirror",
+          "fit2": "A wall-hung toilet",
+          "fit3": "A shower of about 90 × 90 cm",
+          "note": "It needs water, drainage and electricity at the chosen spot.",
+          "metaTitle": "Timber garden bathroom, 3 × 3 m",
+          "metaDescription": "Toilet, washbasin and shower in one single 3 × 3 m module, plus an outdoor shower for summer. See the concept and what needs to be prepared."
+        },
+        "carport": {
+          "name": "Carport",
+          "tagline": "A roof for one car, open at the sides so you can open the doors.",
+          "intro": "Two modules in a row cover an ordinary car of about 4.40 m. The long sides are open, because a car with its doors open does not fit well between two walls 3 m apart. A slatted wall closes the end in front of the bonnet.",
+          "fit1": "One car of about 4.40 × 1.80 m",
+          "fit2": "About 75 cm of free space behind it",
+          "fit3": "A wall charging point, if you need one",
+          "note": "For a car longer than about 4.70 m, or for a closed garage, you need a different, larger solution.",
+          "metaTitle": "Timber carport for one car",
+          "metaDescription": "A flat-roofed timber carport, 5.75 × 3 m, open at the sides so the car doors can open. See the concept and the measurements."
+        },
+        "teen-room": {
+          "name": "Teenager's room",
+          "tagline": "A place of their own, a few steps from the house.",
+          "intro": "One module holds the bed and the wardrobe, the other the desk, the shelves and a soft chair for friends. The sliding door between them separates sleep from homework and music. Outside, a small deck links the room to the garden.",
+          "fit1": "A 90 × 200 cm bed and a wardrobe",
+          "fit2": "A 1.50 m desk with a chair",
+          "fit3": "A beanbag and a guitar on the wall",
+          "note": "The model has no bathroom. Sleeping in it can change the papers you need: ask your local authority.",
+          "metaTitle": "Garden room for a teenager",
+          "metaDescription": "Bed and wardrobe in one module, desk and space for friends in the other, a few steps from the house. See the concept, 5.75 × 3 m."
         }
       }
     },
@@ -2494,7 +2627,10 @@
         "family": "with the family",
         "barbecue": "at a barbecue",
         "flowers": "among the flowers",
-        "dark": "in dark timber too"
+        "dark": "in dark timber too",
+        "model-light": "in light timber",
+        "model-dark": "in dark timber",
+        "model-angle": "from another angle"
       },
       "items": {
         "gazebo": {
