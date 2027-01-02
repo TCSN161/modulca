@@ -1062,7 +1062,8 @@
     "garden-office": "Tuinkantoor",
     "artist-studio": "Kunstenaarsatelier",
     "garden-lounge": "Tuinlounge",
-    "kiosk": "Verkoopkiosk"
+    "kiosk": "Verkoopkiosk",
+    "small-shop": "Kleine winkel"
   },
   "moduleShort": {
     "bedroom": "SLP",
@@ -1080,7 +1081,8 @@
     "garden-office": "TUIN",
     "artist-studio": "KUN",
     "garden-lounge": "LNG",
-    "kiosk": "KSK"
+    "kiosk": "KSK",
+    "small-shop": "WNK"
   },
   "buildingPresets": {
     "house-compact": {
@@ -1206,6 +1208,26 @@
     "festival-bar": {
       "label": "Festivalbar",
       "description": "Eén module, open aan twee kanten, met twee taps en plaats voor zes fusten"
+    },
+    "pop-up-shop": {
+      "label": "Pop-upwinkel",
+      "description": "Eén module met schappen, toonbank, sokkels en een etalagebank"
+    },
+    "flower-shop": {
+      "label": "Bloemenwinkel",
+      "description": "Eén module met een werktafel voor boeketten, bloemen op treden en een spoelbak"
+    },
+    "souvenir-press": {
+      "label": "Souvenirs en tijdschriften",
+      "description": "Eén module met een tijdschriftenwand, schappen, toonbank en kaartenmolens"
+    },
+    "farm-shop": {
+      "label": "Boerderijwinkel",
+      "description": "Kisten met groente onder een dak; koelkast, potten en weegschaal in de gesloten module"
+    },
+    "tourist-info": {
+      "label": "Toeristisch informatiepunt",
+      "description": "Eén module met een balie voor één adviseur, een folderwand en een bank"
     }
   },
   "quickPresets": {
@@ -2697,7 +2719,7 @@
           "fit1": "Een werktafel voor boeketten",
           "fit2": "Treden met bloemenemmers",
           "fit3": "Drie planken voor potten en vazen",
-          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt.",
+          "note": "Het model heeft geen toilet en er is een opstap bij de ingang. Laat ons weten of je een toilet of een oprit nodig hebt. De spoelbak staat op de plattegrond, maar niet op de beelden.",
           "metaTitle": "Houten bloemenwinkel, één module van 9 m²",
           "metaDescription": "Concept voor een bloemenwinkel in één houten module, 3 × 3 m: bloemen op treden bij de ingang, een boekettentafel, planken voor potten en een glazen deur."
         },
@@ -3810,6 +3832,23 @@
     "planning-board": "Planbord",
     "wall-screen": "Wandscherm",
     "double-desk": "Lang bureau voor twee",
+    "ceramics-shelf": "Rek met keramiek",
+    "plant-shelf": "Plantenrek",
+    "souvenir-shelf": "Souvenirrek",
+    "jar-shelf": "Rek met potten",
+    "magazine-wall": "Tijdschriftenwand",
+    "leaflet-wall": "Folderwand",
+    "till-counter": "Toonbank met kassa",
+    "information-counter": "Informatiebalie",
+    "display-plinths": "Twee sokkels",
+    "window-bench": "Etalagebank",
+    "waiting-bench": "Bank met kussen",
+    "flower-stand": "Bloementrap met emmers",
+    "bouquet-bench": "Werktafel voor boeketten",
+    "postcard-stand": "Draaibare kaartenmolen",
+    "dairy-cooler": "Koelkast met glazen deur",
+    "weighing-table": "Tafel met weegschaal",
+    "produce-crates": "Vier schuine kisten",
     "your-vote-is-saved-on-your-own-image-it-counts-half": "Je stem is bewaard. Bij je eigen beeld telt die half.",
     "thank-you-for-your-vote": "Bedankt voor je stem!",
     "the-vote-could-not-be-saved-please-try-again": "De stem kon niet worden bewaard. Probeer het opnieuw.",

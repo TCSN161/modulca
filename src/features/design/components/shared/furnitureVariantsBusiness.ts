@@ -1,13 +1,14 @@
 /**
  * Furniture of the business templates (businessLayouts.ts), real size, generic shapes without brands or text.
- * Source: scripts/blender/business_pieces.py; then useLayouts.ts (room_pieces.py), firmLayouts.ts and two kiosks (firm_pieces.py). Same pattern as furnitureVariantsE1.ts.
+ * Source: scripts/blender/business_pieces.py; then useLayouts.ts (room_pieces.py), firmLayouts.ts and two kiosks (firm_pieces.py), shopLayouts.ts (shop_pieces.py). Same pattern as furnitureVariantsE1.ts.
  */
 import type { FurnitureVariant } from "./furnitureVariants";
 
 export type BusinessType = "pastry-case" | "espresso-machine" | "scale-model" | "sample-board" | "plans-board"
   | "griddle" | "fryer" | "extractor-hood" | "warm-display" | "produce-shelf" | "gift-shelf" | "drink-urns" | "ticket-terminal" | "waste-corner" | "storage-corner" | "booth-cabinet"
   | "stage-piano" | "speaker" | "guitar" | "easel" | "buffer-tank" | "battery-cabinet" | "electrical-cabinet" | "car"
-  | "gelato-display" | "lemonade-jars" | "cone-shelf" | "beer-tap" | "bottle-shelf" | "beer-kegs" | "key-board" | "panel-heater" | "monitor-pair" | "plan-table" | "workwear-rack" | "planning-board" | "wall-screen" | "double-desk" | "coffee-cabinet";
+  | "gelato-display" | "lemonade-jars" | "cone-shelf" | "beer-tap" | "bottle-shelf" | "beer-kegs" | "key-board" | "panel-heater" | "monitor-pair" | "plan-table" | "workwear-rack" | "planning-board" | "wall-screen" | "double-desk" | "coffee-cabinet"
+  | "ceramics-shelf" | "plant-shelf" | "souvenir-shelf" | "jar-shelf" | "magazine-wall" | "leaflet-wall" | "till-counter" | "information-counter" | "display-plinths" | "window-bench" | "waiting-bench" | "flower-stand" | "bouquet-bench" | "postcard-stand" | "dairy-cooler" | "weighing-table" | "produce-crates";
 
 const v = (id: string, type: BusinessType, ro: string, en: string, nl: string, w: number, d: number, h: number): FurnitureVariant =>
   ({ id, type, label: { ro, en, nl }, w, d, h, glb: `/models/real/${id}.glb` });
@@ -51,6 +52,23 @@ export const BUSINESS_VARIANTS: Record<BusinessType, FurnitureVariant[]> = {
   "planning-board": [v("planning-board-120", "planning-board", "Panou de planificare 120", "Planning board 120", "Planbord 120", 1.2, 0.04, 0.9)],
   "wall-screen": [v("wall-screen-120", "wall-screen", "Ecran de perete 120", "Wall screen 120", "Wandscherm 120", 1.2, 0.06, 0.7)],
   "coffee-cabinet": [v("coffee-cabinet-95", "coffee-cabinet", "Dulap cu blat pentru cafea 95", "Coffee cabinet with worktop 95", "Kastje met koffieblad 95", 0.95, 0.6, 0.9)],
+  "ceramics-shelf": [v("ceramics-shelf-125", "ceramics-shelf", "Raft cu ceramică 125", "Ceramics shelf 125", "Rek met keramiek 125", 1.25, 0.2, 1.8)],
+  "plant-shelf": [v("plant-shelf-125", "plant-shelf", "Raft cu plante 125", "Plant shelf 125", "Plantenrek 125", 1.25, 0.3, 1.8)],
+  "souvenir-shelf": [v("souvenir-shelf-125", "souvenir-shelf", "Raft cu suveniruri 125", "Souvenir shelf 125", "Souvenirrek 125", 1.25, 0.2, 1.8)],
+  "jar-shelf": [v("jar-shelf-125", "jar-shelf", "Raft cu borcane 125", "Shelf of jars 125", "Rek met potten 125", 1.25, 0.3, 1.8)],
+  "magazine-wall": [v("magazine-wall-200", "magazine-wall", "Perete de reviste 200", "Magazine wall 200", "Tijdschriftenwand 200", 2, 0.2, 1.9)],
+  "leaflet-wall": [v("leaflet-wall-125", "leaflet-wall", "Perete cu pliante 125", "Leaflet wall 125", "Folderwand 125", 1.25, 0.2, 1.9)],
+  "till-counter": [v("till-counter-120", "till-counter", "Tejghea cu casă 120", "Counter with till 120", "Toonbank met kassa 120", 1.2, 0.5, 0.9)],
+  "information-counter": [v("information-counter-120", "information-counter", "Ghișeu de informare 120", "Information desk 120", "Informatiebalie 120", 1.2, 0.5, 0.9)],
+  "display-plinths": [v("display-plinths-90", "display-plinths", "Două socluri de expunere 90", "Two display plinths 90", "Twee sokkels 90", 0.9, 0.4, 0.9)],
+  "window-bench": [v("window-bench-90", "window-bench", "Bancă de vitrină 90", "Window display bench 90", "Etalagebank 90", 0.9, 0.4, 0.45)],
+  "waiting-bench": [v("waiting-bench-150", "waiting-bench", "Bancă cu pernă 150", "Bench with cushion 150", "Bank met kussen 150", 1.5, 0.4, 0.45)],
+  "flower-stand": [v("flower-stand-140", "flower-stand", "Trepte cu găleți de flori 140", "Flower steps with buckets 140", "Bloementrap met emmers 140", 1.4, 0.45, 0.9)],
+  "bouquet-bench": [v("bouquet-bench-80", "bouquet-bench", "Masă de lucru pentru buchete 80", "Bouquet bench 80", "Werktafel voor boeketten 80", 0.8, 0.5, 0.9)],
+  "postcard-stand": [v("postcard-stand-42", "postcard-stand", "Suport rotativ pentru vederi 42", "Turning postcard stand 42", "Draaibare kaartenmolen 42", 0.42, 0.42, 1.4)],
+  "dairy-cooler": [v("dairy-cooler-65", "dairy-cooler", "Frigider cu ușă de sticlă 65", "Glass-door fridge 65", "Koelkast met glazen deur 65", 0.65, 0.65, 1.95)],
+  "weighing-table": [v("weighing-table-120", "weighing-table", "Masă cu cântar 120", "Table with scales 120", "Tafel met weegschaal 120", 1.2, 0.6, 0.9)],
+  "produce-crates": [v("produce-crates-125", "produce-crates", "Patru lăzi înclinate 125", "Four tilted crates 125", "Vier schuine kisten 125", 1.25, 0.8, 1.15)],
   "double-desk": [v("double-desk-180", "double-desk", "Birou lung 180 cu două locuri", "Long desk 180 for two", "Lang bureau 180 voor twee", 1.8, 0.6, 0.74)],
 };
 
@@ -95,4 +113,21 @@ export const BUSINESS_LABELS: Record<string, BusinessType> = {
   "wall screen": "wall-screen",
   "coffee cabinet": "coffee-cabinet",
   "double desk": "double-desk",
+  "ceramics shelf": "ceramics-shelf",
+  "plant shelf": "plant-shelf",
+  "souvenir shelf": "souvenir-shelf",
+  "jar shelf": "jar-shelf",
+  "magazine wall": "magazine-wall",
+  "leaflet wall": "leaflet-wall",
+  "till counter": "till-counter",
+  "information counter": "information-counter",
+  "display plinths": "display-plinths",
+  "window bench": "window-bench",
+  "waiting bench": "waiting-bench",
+  "flower stand": "flower-stand",
+  "bouquet bench": "bouquet-bench",
+  "postcard stand": "postcard-stand",
+  "dairy cooler": "dairy-cooler",
+  "weighing table": "weighing-table",
+  "produce crates": "produce-crates",
 };

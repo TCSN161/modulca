@@ -317,7 +317,7 @@ PIECES = {"pastry-case-90": pastry_case, "espresso-machine-54": espresso_machine
           "produce-shelf-120": lambda: shelf_unit(produce), "gift-shelf-120": lambda: shelf_unit(gifts), "drink-urns-80": urns,
           "ticket-terminal-50": ticket_terminal,
           "corner-waste-60": corner_waste, "corner-lid-60": corner_lid, "booth-cabinet-65": booth_cabinet}
-for extra in ("room_pieces.py", "firm_pieces.py"):
+for extra in ("room_pieces.py", "firm_pieces.py", "shop_pieces.py"):
     exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), extra), encoding="utf-8").read(), extra, "exec"))
 if os.environ.get("ONLY"):  # ONLY=fryer-40,hood-120: just these files
     PIECES = {k: v for k, v in PIECES.items() if k in os.environ["ONLY"].split(",")}

@@ -56,6 +56,10 @@ export const FURNITURE_RO: Record<string, string> = {
   "Gelato Display": "Vitrină înghețată", "Lemonade Jars": "Limonadă", "Cone Shelf": "Raft cornete", "Beer Tap": "Dozator bere", "Bottle Shelf": "Raft sticle",
   "Beer Kegs": "Butoaie", "Key Board": "Panou chei", "Panel Heater": "Radiator", "Coffee Cabinet": "Dulap cafea", "Monitor Pair": "Două ecrane", "Plan Table": "Masă planuri",
   "Workwear Rack": "Echipament de lucru", "Planning Board": "Panou planificare", "Wall Screen": "Ecran pe perete", "Double Desk": "Birou dublu",
+  // small shops (shopLayouts.ts)
+  "Ceramics Shelf": "Raft ceramică", "Plant Shelf": "Raft plante", "Souvenir Shelf": "Raft suveniruri", "Jar Shelf": "Raft borcane", "Magazine Wall": "Perete reviste", "Leaflet Wall": "Pliante",
+  "Till Counter": "Tejghea", "Information Counter": "Ghișeu informare", "Display Plinths": "Socluri", "Window Bench": "Bancă vitrină", "Waiting Bench": "Bancă", "Flower Stand": "Trepte flori",
+  "Bouquet Bench": "Masă buchete", "Postcard Stand": "Vederi", "Dairy Cooler": "Frigider vitrină", "Weighing Table": "Masă cântar", "Produce Crates": "Lăzi legume",
   // 5.19 E1 annex presets (annexLayoutsE1.ts)
   "Deck Box": "Ladă de depozitare", "Easel": "Șevalet", "Garden Table": "Masă de grădină",
 };

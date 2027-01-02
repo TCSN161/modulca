@@ -43,7 +43,8 @@ const TAG_RULES: [RegExp, ItemTag[]][] = [
   [/\b(tv|screen)\b/i, ["tv"]],
   [/fridge/i, ["fridge", "fixture"]],
   [/kitchen sink|sink cabinet/i, ["sink", "worktop", "fixture"]],
-  [/(?<!under-)counter/i, ["counter", "worktop"]],
+  // a shop counter is not a kitchen worktop: no 90 cm work aisle on the customers' side
+  [/(?<!under-|till |information )counter/i, ["counter", "worktop"]],
   // 2.23: a low fridge has worktop on top
   [/under-counter fridge/i, ["counter"]],
   [/stove|\bhob\b/i, ["hob", "worktop", "fixture"]],

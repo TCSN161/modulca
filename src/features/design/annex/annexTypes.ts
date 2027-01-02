@@ -229,6 +229,8 @@ export const ANNEX_DEFAULT_WALLS: Record<string, "open" | Partial<Record<"north"
   "garden-lounge": { south: "none" },
   // not an annex (never in ANNEX_TYPES): the hatch is drawn as the south window, the staff door is behind
   kiosk: { south: "window", north: "door" },
+  // not an annex either: customers come in from the street, shelves on the solid walls (shopLayouts.ts)
+  "small-shop": { south: "door", east: "window" },
 };
 
 /**
