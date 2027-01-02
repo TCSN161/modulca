@@ -1,6 +1,6 @@
 # A house plan as a real 3D render seen from above (Cycles), from the same data as the 2D plans.
 #   blender --background --factory-startup --python plan_topview.py -- <house.json> <out.png>
-# Env: SAMPLES (64), PX (1400, long side), GARDEN (1), ASPECT (none, width / height).
+# Env: SAMPLES (64), PX (1400, long side), GARDEN (1), ASPECT (none, width / height), MARGIN (2.3 m of garden).
 # Plan frame: x west->east, z north->south, metres. Blender: X = x, Y = -z, Z up.
 import bpy, json, math, os, random, sys
 from mathutils import Vector
@@ -8,7 +8,7 @@ from mathutils import Vector
 SRC, OUT = sys.argv[sys.argv.index("--") + 1:][:2]
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SAMPLES, PX, GARDEN = int(os.environ.get("SAMPLES", "64")), int(os.environ.get("PX", "1400")), os.environ.get("GARDEN", "1") == "1"
-WALL_H, T, CAM_H, MARGIN = 2.3, 0.25, 21.0, 2.3
+WALL_H, T, CAM_H, MARGIN = 2.3, 0.25, 21.0, float(os.environ.get("MARGIN", "2.3"))
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -290,6 +290,29 @@ def furniture(m, it):
         for u in (.05, w - .09):
             for v in (.05, d - .09):
                 p.box(u, v, 0, u + .04, v + .04, h - .035, WALNUT if low else WOOD)
+    elif "piano" in l:
+        p.box(0, 0, h - .14, w, d, h, BLACK, .01)
+        p.box(.1, d * .55, h, w - .1, d - .02, h + .006, WHITE)
+        for i in range(int((w - .2) / .07)):
+            p.box(.14 + i * .07, d * .55, h, .165 + i * .07, d * .8, h + .012, BLACK)
+    elif "speaker" in l:
+        p.box(0, 0, 0, w, d, h, BLACK, .01)
+    elif "guitar" in l:
+        for v, r in ((.3, .15), (.52, .12)):
+            p.cyl(w / 2, d * v, .25, .33, r, mat("guitar", "#9A5A24", .35))
+        p.cyl(w / 2, d * .34, .33, .332, .045, BLACK)
+        p.box(w / 2 - .025, d * .6, .29, w / 2 + .025, d * .6 + .5, .345, WALNUT)
+    elif "easel" in l:
+        p.box(.05, d * .3, .6, w - .05, d * .34, 1.5, WHITE).rotation_euler = (-.3, 0, 0)
+        for u in (.08, w - .11):
+            p.box(u, d * .2, 0, u + .03, d * .23, h, WALNUT).rotation_euler = (-.3, 0, 0)
+        p.box(.02, d * .5, .58, w - .02, d * .62, .61, WALNUT)
+    elif "board game" in l:
+        p.box(0, 0, 0, w, d, .012, mat("game", "#2F5D50", .6))
+        for i in range(4):
+            p.cyl(w * (.2 + .2 * i), d * (.25 if i % 2 else .7), .012, .035, .018, FABRIC2 if i % 2 else WHITE)
+    elif "cushion" in l:
+        p.box(0, 0, 0, w, d, h, mat("cushion" + it.get("color", ""), it.get("color", "#A8662F"), .95), .06)
     elif "chair" in l:
         return glb("/models/real/chair-back-41.glb", m, it, min(it["w"] / .4, it["d"] / .4, 1))
     else:
@@ -308,7 +331,7 @@ def decor(m):
             box(x + w * .18, y + d * .25, h, x + w * .18 + .21, y + d * .25 + .15, h + .025, FABRIC2, .003)
             box(x + w * .2, y + d * .27, h + .025, x + w * .2 + .19, y + d * .27 + .14, h + .045, LINEN, .003)
             cyl(x + w * .76, y + d * .5, h, h + .08, .04, WHITE)
-        if "dining table" in l or "round table" in l:
+        if ("dining table" in l or "round table" in l) and not any("board game" in i["label"].lower() for i in m["items"]):
             cyl(x + w / 2, y + d / 2, h, h + .06, .07, WHITE, .13)
             for a in range(4):
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=.036, location=(x + w / 2 + .045 * math.cos(a * 1.57), -(y + d / 2 + .045 * math.sin(a * 1.57)), h + .075))
@@ -356,6 +379,18 @@ for m in mods:
                     wall_box(m, side, s0, s1, sill + .03, WALL_H - .1, .08, .16, WHITE)
                 wall_box(m, side, a, b, WALL_H - .16, WALL_H - .1, .08, .16, WHITE)
                 wall_box(m, side, a + .06, b - .06, sill + .03, WALL_H - .16, .115, .125, GLASS)
+            elif o["kind"] in ("glass", "doors"):  # the front of a concept picture: a glass wall, or double doors standing open
+                wall_box(m, side, a, b, -.005, .012, 0, T, WALNUT)
+                if o["kind"] == "glass":
+                    for s0, s1 in ((a, a + .06), (b - .06, b), ((a + b) / 2 - .03, (a + b) / 2 + .03)):
+                        wall_box(m, side, s0, s1, 0, WALL_H - .1, .08, .16, BLACK)
+                    wall_box(m, side, a, b, WALL_H - .16, WALL_H - .1, .08, .16, BLACK)
+                    wall_box(m, side, a + .06, b - .06, .02, WALL_H - .16, .115, .125, GLASS)
+                else:
+                    for s0 in (a, b - .04):
+                        wall_box(m, side, s0, s0 + .04, .01, 2.05, -.84, .06, WALNUT, .004)
+                if front is None:
+                    front = (side, m["x"] + (a + b) / 2, m["z"] + 3)
             else:
                 wall_box(m, side, a, b, -.005, .012, 0, T, WALNUT)
                 for s0, s1 in ((a, a + .04), (b - .04, b)):
@@ -382,8 +417,9 @@ R = 40
 box(-R, -R, -.3, R, R, -.12, LAWN if GARDEN else mat("paper", "#E9E7E2", .9))
 if GARDEN:
     side, fx, fy = front or ("south", W / 2, H)
-    path = {"north": (fx - .75, -R, fx + .75, fy - 1.25), "south": (fx - .75, fy + 1.25, fx + .75, R), "west": (-R, fy - .75, fx - 1.25, fy + .75), "east": (fx + 1.25, fy - .75, R, fy + .75)}[side]
-    deck = {"north": (fx - 1.2, fy - 1.25, fx + 1.2, fy - .03), "south": (fx - 1.2, fy + .03, fx + 1.2, fy + 1.25), "west": (fx - 1.25, fy - 1.2, fx - .03, fy + 1.2), "east": (fx + .03, fy - 1.2, fx + 1.25, fy + 1.2)}[side]
+    far = (-R, -R, -R, -R)  # no wall with a door or glass at all: an open terrace has no extra deck
+    path = far if front is None else {"north": (fx - .75, -R, fx + .75, fy - 1.25), "south": (fx - .75, fy + 1.25, fx + .75, R), "west": (-R, fy - .75, fx - 1.25, fy + .75), "east": (fx + 1.25, fy - .75, R, fy + .75)}[side]
+    deck = far if front is None else {"north": (fx - 1.2, fy - 1.25, fx + 1.2, fy - .03), "south": (fx - 1.2, fy + .03, fx + 1.2, fy + 1.25), "west": (fx - 1.25, fy - 1.2, fx - .03, fy + 1.2), "east": (fx + .03, fy - 1.2, fx + 1.25, fy + 1.2)}[side]
     box(path[0], path[1], -.12, path[2], path[3], -.09, PAVER)
     # a serving hatch: paving where the customers stand
     hatch = [(q["x"], q["z"] + 3.03, q["x"] + 3, q["z"] + 4.6) for q in mods if q["type"] == "kiosk"]

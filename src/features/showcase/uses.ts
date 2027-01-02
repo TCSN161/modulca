@@ -264,6 +264,8 @@ export function sizeOf(u: UseCase) {
 }
 
 export const imagePath = (slug: string) => `/images/uses/${slug}.jpg`;
+/** Seen from above, rendered from the same data (exportUsePlans.test.ts). */
+export const planImagePath = (slug: string) => `/images/plans/uses/${slug}.webp`;
 
 /** Public contact. WhatsApp shows only when a number is configured. */
 export const CONTACT_EMAIL = "contact@modulca.eu";
